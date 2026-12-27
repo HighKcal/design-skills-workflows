@@ -1,0 +1,56 @@
+# 앱 디자인 작업실
+
+**보이는 차이를 믿고 한 번 누르면, 예상한 일이 일어날까?** 앱을 만들어 움직여 보고, 덜 헷갈리게 하는 제작 방법을 새 의뢰에서 다시 시험한다. 모든 명령과 경로의 기준은 이 저장소의 `app/`이다.
+
+[제작 스킬 후보](draft/design-app-flows/SKILL.md) · [후보별로 고친 이유](research/iterations.md) · [실행 환경](research/README.md) · [연구 절차](App_Design_Workflow.txt) · [현재 상태](NEXT.md)
+
+## 브라우저에서 바로 해 보기
+
+각 앱은 HTML 한 파일이다. 저장소 웹 화면에서는 해당 파일을 내려받아 브라우저로 연다. 모두 가상의 자료를 쓴다. 서버가 필요 없다.
+
+| [틈](examples/teum/index.html) | [소리섬](examples/soriseom/index.html) | [한집 한말](examples/housewords/index.html) | [겹길](examples/gyeopgil/index.html) |
+|---|---|---|---|
+| [![1분 비는 두 일정](examples/teum/gap.png)](examples/teum/README.md) | [![여섯 장의 공연 포스터](examples/soriseom/posters.png)](examples/soriseom/README.md) | [![한 단어를 다른 뜻으로 쓰는 두 집](examples/housewords/preview.png)](examples/housewords/README.md) | [![같은 이름의 인쇄 골목 두 코스](examples/gyeopgil/preview.png)](examples/gyeopgil/README.md) |
+| 첫 일정의 **+**를 같은 자리에서 두 번 누른다. | **소금 정원**을 고르고 격자로 전환한다. | 풀이를 고친 다음 방문자에게 공개된 사전을 본다. | 동쪽 코스 안내 저장이 실패한 뒤 관심을 해제한다. |
+| [맞닿았다가 겹치는 경계](examples/teum/README.md) | [시간과 그림을 읽는 두 구도](research/lineup.md) | [두 집의 초안을 오가는 법](examples/housewords/README.md) | [실패한 기록을 찾아 재시도](examples/gyeopgil/README.md) |
+
+파일로 연 브라우저의 저장 방식은 환경마다 다를 수 있다. [같은 내용을 쓴 직후와 다시 열었을 때의 차이](research/README.md#파일을-다시-열-때-저장값이-사라질-경우)를 재현했다.
+
+## 앱으로 조작하기
+
+| [달아, 아직 안 자?](examples/moonbook/README.md) · Android View | [달꽃 퀼트](examples/dalkkot/README.md) · GTK 4 |
+|---|---|
+| [![고슴도치와 달이 꽃줄기를 잡고 있다](examples/moonbook/flower.png)](examples/moonbook/README.md) | [![비슷한 두 천의 변을 비교한다](examples/dalkkot/preview.png)](examples/dalkkot/README.md) |
+| 친구와 선물을 골라 말을 적는다. 아이 앞에서 그림을 짚어도 편집 화면이 나오지 않는지 본다. [시험 APK 만들기](examples/moonbook/README.md#android-15-시험용-apk) | 천과 자리를 번갈아 고른다. F2로 전체 무늬를 본 뒤 마지막 조각을 되돌린다. [실행과 저장](examples/dalkkot/README.md#실행) |
+
+| [항구의 모양](examples/harbor/README.md) · Qt Quick | [산란](examples/scatter/README.md) · Qt Quick |
+|---|---|
+| [![먹판과 주홍판의 교정쇄](examples/harbor/preview.png)](examples/harbor/README.md) | [![지금 짚은 막대와 먼저 고른 구간](examples/scatter/pinned.png)](examples/scatter/README.md) |
+| 맞춤표를 겹쳐 확정하고 0.1mm 더 옮긴다. 다른 쪽을 거쳐 돌아와 Esc로 직전 확정값을 확인한다. | 12~15초를 고르고 왼쪽 키로 11초를 본다. 위쪽 저장을 누르면 어느 초가 추가되는지 살핀다. |
+
+후속 앱은 비교가 끝난 뒤 다시 다듬었다. 추가 제작 기회가 있었으므로 스킬의 효과를 판정할 때는 아래의 동결 원본만 쓴다.
+
+## 제작할 때 꺼내 쓰기
+
+[design-app-flows](draft/design-app-flows/SKILL.md)는 현재 시험 중인 제작 스킬이다. 화면 구성과 실제 조작을 함께 다루는 요청에 쓴다. 해당 폴더에는 본문, [상황별 확인법](draft/design-app-flows/references/interaction-checks.md), [브라우저 검사 함수](draft/design-app-flows/scripts/inspect-web.mjs)가 들어 있다. 기존 프로젝트의 실행 환경을 따른다.
+
+> `design-app-flows`를 사용해 이 앱의 좌석 선택 화면을 개선해 줘. 동행 두 명이 같은 줄에 앉을 수 있는지 보고, 다른 날짜를 살펴본 뒤 돌아와 이어서 고르고 싶어. 기존 예약 자료는 그대로 두고 시험 데이터로 좁은 창과 키보드 조작을 확인해 줘.
+
+[이름과 설명의 분류 시험](research/routing/README.md)과 스킬을 제공한 뒤의 제작 비교를 구분한다. 자동 호출과 실제 사용자의 선호는 검증하지 않았다. 채택본과 진행 중인 후보의 상태는 [인수인계](NEXT.md)에서 확인한다.
+
+## 어떤 근거로 바꿨나
+
+- [공개 제품과 제작 과정](research/evidence.md)에서 iPhone 기본 앱의 맥락, Apple과 Microsoft의 공개 방법, 실제 이용자의 호평과 이견, 오픈소스 구현을 대조했다.
+- [정지 검토의 순서](research/order.md)와 [조작 결과를 미리 알려 주는 문제](research/firstlook.md)를 따로 시험했다. 검토자는 한 안씩 보고 첫 기록을 남긴다. 직접 사용과 코드를 확인하는 사람도 분리한다. 여기 기록한 익명 비교는 AI 검토다.
+- 비교 원본과 검토, 선택 이유는 [0001 산책](runs/0001/result.md) · [0002 퀼트](runs/0002/result.md) · [0003 교정쇄](runs/0003/result.md) · [0004 사전](runs/0004/result.md) · [0005 그림책](runs/0005/result.md) · [0006 측정](runs/0006/result.md)에서 살펴볼 수 있다.
+
+## 검증을 다시 실행하기
+
+```bash
+python3 -B lab.py status
+python3 -B -m research.checkpoint
+python3 -B -m unittest discover -s tests
+python3 -B -m research.archive 0006 --rebuild
+```
+
+Python과 Pillow가 필요하다. 마지막 명령은 종료한 비교의 익명 사본과 오프라인 비교 페이지를 복원한다. 비공개 계획이 빠진 공개 사본에서는 그 부분이 미검증으로 표시된다. 실행을 준비할 때는 [모바일 웹·GTK·Qt](research/README.md), [Android](research/android/README.md), [Compose Desktop](research/compose/README.md), [Flutter](research/flutter/README.md) 중 필요한 환경을 고른다. 각 문서에 실제로 실행한 범위와 실기기에서 더 확인할 일을 구분했다.
