@@ -1,6 +1,6 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-27 11:57 UTC · `app/` · 0006 closed · hold · 비교 기준은 제작 스킬 미사용
+2026-12-27 12:07 UTC · `app/` · 0006 closed · hold · 비교 기준은 제작 스킬 미사용
 
 재개 시 루트 공통 규칙, [실행 지시문](App_Design_Workflow.txt), 앱 Git 변경, `python3 -B lab.py status`와 최근 회차를 대조한다. 모든 실행은 `app/`에서 한다. 앞 회차의 동결본과 공개한 검토를 변경하지 않는다. 설치와 검증은 [연구 환경](research/README.md)을 따른다.
 
@@ -9,12 +9,12 @@
 - [첫 후보](runs/0001/result.md)와 [GTK](runs/0002/result.md), [두 번째 후보](runs/0003/result.md)와 [모바일 사전](runs/0004/result.md)에서 각기 선호가 갈렸다. 네 번째 회차 뒤 [순서를 바꾼 독립 검토](research/order.md)를 도입했다. [후보별 변경 이유](research/iterations.md)와 [원문 근거](research/evidence.md)를 이어 쓴다. 실제 사용자의 선호, 스킬 자동 호출, 실기기 반응은 미검증이다.
 - [세 번째 후보](draft/design-app-flows/SKILL.md) `5873ac0` 지문 `f862667f2d32774efcc61d3c6ca8faeb0aae852d9deaf502b48c9098d373445d`. [그림책](runs/0005/result.md) `851cb20`에서 초안 보호와 손·선물의 맞닿음, [산란](runs/0006/result.md)에서 구간 유지와 저장 예고가 갈렸다. 후보를 쓴 안이 두 번 모두 직접 사용에서, 미사용 안이 두 번 모두 정지 검토에서 선택됐다. 같은 모델의 AI 검토다. 미채택 후보를 기준으로 올리지 않는다.
 - 0006은 `e4ff67e`로 반영했다. 두 크기에서 각 72개 지점·7개 구간과 저장 목록 21개, 5개 장면의 대응을 검증했다. `python3 -B -m research.archive 0006`과 두 엔진 미리 보기 확인. 포인터 뒤 화살표와 Space, 움직이는 목록, 가운데가 가려진 막대의 별도 검사를 남겼다. 검토자의 원문을 보존했다.
-- 비교와 별개로 다듬은 예제는 [겹길](examples/gyeopgil/README.md) `d6cd5b6`, [달꽃 퀼트](examples/dalkkot/README.md) `a0b17d2`, [항구의 모양](examples/harbor/README.md) `473cb75`, [한집 한말](examples/housewords/README.md) `3c4979d`. 결과를 별도 승리로 합산하지 않는다.
+- 비교와 별개로 다듬은 예제는 [겹길](examples/gyeopgil/README.md) `d6cd5b6`, [달꽃 퀼트](examples/dalkkot/README.md) `a0b17d2`, [항구의 모양](examples/harbor/README.md) `473cb75`, [한집 한말](examples/housewords/README.md) `3c4979d`, [달아, 아직 안 자?](examples/moonbook/README.md) `ae3d026`, [산란](examples/scatter/README.md). 결과를 별도 승리로 합산하지 않는다.
 - 0006을 닫은 뒤 [별도 시험](research/intent.md)에서 새 AI 두 명은 조작 전 여섯 상태의 결과를 모두 맞혔다. 이웃을 본 뒤의 명확함에서는 원래 정지 선호와 달리 독립 선택을 골랐다. 비교의 승패에 포함하지 않는다. 절차 v2.4 `47d0e48`부터 예측이 중요한 경우 결과를 공개하기 전에 관찰을 보관한다.
 
 ## 다음 작업
 
-1. [Android 15 로컬 호스트](research/android/README.md) `e4e1481`에서 유효하지 않은 선택을 성공으로 세던 검사를 `8391908`로 고쳤다. 별도 그림책 예제와 검사에서 역방향 선택, 한글 조합 중 확인, 긴 글의 마지막 줄 복귀를 확인했다. 세 입력란의 24개 상태와 줄 끝·조합 범위 검사는 `2f5c7cc`로 반영했다. [그림책](examples/moonbook/README.md)에서 10회 실행과 157개 상태로 대조했다. 0005를 재실행해 대표 화면 8장이 그대로인 것도 확인했다. 별도 Qt 예제로 첫 저장 증가량과 선택 유지를 함께 확인한다.
+1. [Android 15 로컬 호스트](research/android/README.md) `e4e1481`에서 유효하지 않은 선택을 성공으로 세던 검사를 `8391908`로 고쳤다. 별도 그림책 예제와 검사에서 역방향 선택, 한글 조합 중 확인, 긴 글의 마지막 줄 복귀를 확인했다. 세 입력란의 24개 상태와 줄 끝·조합 범위 검사는 `2f5c7cc`로 반영했다. [그림책](examples/moonbook/README.md)에서 10회 실행과 157개 상태로 대조했다. 0005를 재실행해 대표 화면 8장이 그대로인 것도 확인했다. 산란 예제에서 12–15초를 고정하고 11초로 나가도 세 개만 추가했다. 독립 검토에서 보이지 않던 막대 초점·가려진 저장 행을 고쳐 `bash research/env.sh qt -m unittest tests.scatter_test`로 5개 확인. 다음은 Android 15의 공개 API만 참조해 컴파일하는 검사다.
 2. [Compose JVM](research/compose/README.md) `d484018`은 두 JVM 각 13장 일치. Flutter 시험 환경을 별도 구성한다. 독립 실행 실험은 `.local/flutter-probe/`와 `.local/flutter-widget/`에 있다. 실기 키보드·OS 전달·실제 터치는 확인하지 않았다.
 3. 시각적 관계와 다음 조작을 모두 확인하도록 다음 후보를 고정한다. 아래 새 자료는 내용 미열람이다. 후보 고정 후 해당 과제 준비 시점에만 지문부터 대조한다. 검토용 메모는 공개하지 않는다.
 
