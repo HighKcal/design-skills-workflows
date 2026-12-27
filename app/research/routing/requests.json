@@ -1,0 +1,98 @@
+[
+  {
+    "id": "58216",
+    "request": "모바일에서 앱 소개가 먼저 보이고 아래에 설치 버튼과 자주 묻는 질문이 나오는 홍보용 랜딩 페이지를 만들어 줘."
+  },
+  {
+    "id": "80731",
+    "request": "In our desktop photo organizer, Shift-click selects the wrong range after sorting. Fix that and keep the selection visible."
+  },
+  {
+    "id": "19462",
+    "request": "Flutter로 태블릿용 레시피 화면을 만들어 줘. 왼쪽에서 요리를 고르면 오른쪽에 재료와 순서가 나오면 돼."
+  },
+  {
+    "id": "36945",
+    "request": "Could you put together a welcome screen for the demo? We’ll be showing it on a tablet."
+  },
+  {
+    "id": "94627",
+    "request": "What’s the difference between aria-label and aria-labelledby? Give me a small example of each."
+  },
+  {
+    "id": "52108",
+    "request": "앱에서 쓰는 즐겨찾기 조회 API에 다음 페이지 커서를 추가해 줘. 서버 코드와 응답 테스트만 바꿔 줘."
+  },
+  {
+    "id": "27659",
+    "request": "Our mobile web app uses Vue. Build a bottom sheet for choosing tags and let me undo the last choice without closing it."
+  },
+  {
+    "id": "73842",
+    "request": "독서 기록 앱의 서재 화면을 소재로 도서 모임 홍보 포스터 한 장을 디자인해 주세요."
+  },
+  {
+    "id": "41367",
+    "request": "모바일 앱에서 할 일 이름을 고치려면 메뉴를 세 번 열어야 해요. 목록에서 바로 고치고 저장하게 바꿔 주세요."
+  },
+  {
+    "id": "69253",
+    "request": "After I hit Sync in the desktop app, the item count takes a minute to catch up. Can you fix the delay?"
+  },
+  {
+    "id": "25834",
+    "request": "Write a one-page user guide that explains how to rearrange panels in the desktop editor."
+  },
+  {
+    "id": "92571",
+    "request": "앱 안의 React 웹뷰에서 댓글을 쓸 때 키보드가 전송 버튼을 가려요. 입력 중에도 버튼이 보이게 수정해 줘."
+  },
+  {
+    "id": "36179",
+    "request": "Design a desktop app screen for comparing two drafts side by side. Show how I’d accept or skip each change."
+  },
+  {
+    "id": "81726",
+    "request": "WCAG에서 키보드 접근성과 초점 순서를 어떻게 구분하는지 초보자도 이해하게 설명해 주세요."
+  },
+  {
+    "id": "54693",
+    "request": "앱에서 보관함이 비었을 때 뜨는 안내를 좀 다듬어 주세요."
+  },
+  {
+    "id": "28517",
+    "request": "In our React Native reader, closing the font picker sends screen reader focus to the top. Return it to the button that opened the picker."
+  },
+  {
+    "id": "70439",
+    "request": "Add a --compact flag to the task list CLI so each result fits on a single terminal line."
+  },
+  {
+    "id": "15783",
+    "request": "SwiftUI로 휴대폰용 습관 기록 첫 화면을 만들어 줘. 오늘 한 일을 누르면 체크되고 한 번 더 누르면 취소되게 해 줘."
+  },
+  {
+    "id": "63921",
+    "request": "앱 설정 화면에 있는 한국어 버튼 문구를 영어로 번역해서 문자열 파일만 업데이트해 줘."
+  },
+  {
+    "id": "49268",
+    "request": "Can you add a retry action to the failed upload row in our tablet app and show progress there when I tap it?"
+  },
+  {
+    "id": "87315",
+    "request": "검색 결과에서 항목을 열었다가 뒤로 가면 필터가 풀려요. 선택한 조건이 남도록 고쳐 주세요."
+  },
+  {
+    "id": "32486",
+    "request": "Our Flutter app’s release build is failing during dependency resolution. Fix the package versions so it compiles again."
+  },
+  {
+    "id": "96134",
+    "request": "휴대폰 가계부 앱에서 항목을 밀어 지우면 잠깐 실행 취소 버튼이 뜨도록 바꿔 주세요."
+  },
+  {
+    "id": "68352",
+    "request": "Calculate the drop-off between the three onboarding screens from the exported event log and give me a CSV."
+  }
+]

@@ -1,0 +1,60 @@
+{
+  "initial": {
+    "description": "name: design-app-flows\ndescription: Design, implement, or refine interactive mobile and desktop app screens in the existing stack. Use for app navigation, information hierarchy, touch or keyboard flows, and state changes that must remain understandable across views. 앱 화면 설계·구현과 조작 흐름 개선에 사용한다.",
+    "decisions": {
+      "58216": "no",
+      "80731": "yes",
+      "19462": "yes",
+      "36945": "no",
+      "94627": "no",
+      "52108": "no",
+      "27659": "yes",
+      "73842": "no",
+      "41367": "yes",
+      "69253": "yes",
+      "25834": "no",
+      "92571": "yes",
+      "36179": "yes",
+      "81726": "no",
+      "54693": "yes",
+      "28517": "yes",
+      "70439": "no",
+      "15783": "yes",
+      "63921": "no",
+      "49268": "yes",
+      "87315": "yes",
+      "32486": "no",
+      "96134": "yes",
+      "68352": "no"
+    }
+  },
+  "revision": {
+    "description": "name: design-app-flows\ndescription: Design, implement, or refine an interactive mobile, tablet, or desktop app in its existing stack. Use for native or browser-based app screens, visual hierarchy, responsive navigation, editing, state feedback, and touch or keyboard flow fixes. 앱 화면·조작 흐름의 설계, 구현, 사용성 개선에 쓴다. 홍보 웹사이트, 문서, 순수 백엔드 작업은 제외한다.",
+    "decisions": {
+      "58216": "no",
+      "80731": "yes",
+      "19462": "yes",
+      "36945": "no",
+      "94627": "no",
+      "52108": "no",
+      "27659": "yes",
+      "73842": "no",
+      "41367": "yes",
+      "69253": "yes",
+      "25834": "no",
+      "92571": "yes",
+      "36179": "yes",
+      "81726": "no",
+      "54693": "yes",
+      "28517": "yes",
+      "70439": "no",
+      "15783": "yes",
+      "63921": "no",
+      "49268": "yes",
+      "87315": "yes",
+      "32486": "no",
+      "96134": "yes",
+      "68352": "no"
+    }
+  }
+}
