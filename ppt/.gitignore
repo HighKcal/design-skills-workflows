@@ -1,0 +1,17 @@
+# Local locks, package caches, isolated render profiles and authoring work
+.lab.lock
+.work/
+.venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+~$*
+.~lock.*#
+# A run's frozen inputs, final originals, reviews and state are the evidence.
+# Rebuild previews locally. Never publish the blind copies or temporary exports.
+runs/*/pair/
+runs/*/compare.html
+runs/*/before/views/
+runs/*/after/views/
+runs/*/work/
