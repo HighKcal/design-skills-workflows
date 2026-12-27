@@ -125,6 +125,42 @@ for(const engine of ['chromium','firefox','webkit']){
       }
     })
   })
+  test(engine+' gallery can resize repeatedly without a resize feedback loop',async()=>{
+    await withBrowser(engine,async browser=>{
+      const page=await browser.newPage({viewport:screens[1],locale:'ko-KR'})
+      const errors=[]
+      page.on('pageerror',error=>errors.push(error.message))
+      // Resize notifications can be reported to the window without a Playwright pageerror.
+      await page.addInitScript(()=>{
+        window.resizeWarnings=[]
+        window.addEventListener('error',event=>{
+          if(event.message?.includes('ResizeObserver'))window.resizeWarnings.push(event.message)
+        })
+      })
+      await page.goto(gallery.href)
+      for(const id of ['cinema','journal','stock']){
+        await page.locator('[data-id="'+id+'"]').click()
+        await loaded(page)
+        for(const width of [320,1440,390,768,1024,380,760,761,390,521,519,964,1280,980,982,850,411]){
+          await page.setViewportSize({width,height:740})
+          await settle(page)
+          await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>done())))
+          const geometry=await page.evaluate(()=>{
+            const board=document.querySelector('#stage')
+            const frame=document.querySelector('iframe').getBoundingClientRect()
+            const expected=Math.min(board.clientWidth/390,innerWidth<=760?1:680/844)
+            return [frame.width,frame.height,expected]
+          })
+          const [w,h,k]=geometry
+          assert.ok(Math.abs(w-390*k)<1 && Math.abs(h-844*k)<1,
+            engine+' '+id+' '+width+' '+JSON.stringify(geometry))
+        }
+      }
+      assert.deepEqual(await page.evaluate(()=>window.resizeWarnings),[])
+      assert.deepEqual(errors,[])
+      await page.close()
+    })
+  })
   test(engine+' titles leave room for the launch link when text grows',async()=>{
     await withBrowser(engine,async browser=>{
       const page=await browser.newPage({viewport:screens[3],reducedMotion:'reduce',locale:'ko-KR'})

@@ -197,4 +197,14 @@ const method=document.querySelector('dialog')
 $('about').onclick=()=>{method.showModal();method.scrollTop=0;$('method-title').focus({preventScroll:true})}
 $('dismiss').onclick=()=>method.close()
 updateCase(cases[0])
-new ResizeObserver(sizeFrame).observe($('stage'))
+// The frame sets the stage height. Never resize it from inside the same delivery.
+narrow.addEventListener('change',sizeFrame)
+let measuredWidth=$('stage').clientWidth
+let pendingFrame
+new ResizeObserver(()=>{
+  const width=$('stage').clientWidth
+  if(measuredWidth===width)return
+  measuredWidth=width
+  cancelAnimationFrame(pendingFrame)
+  pendingFrame=requestAnimationFrame(sizeFrame)
+}).observe($('stage'))
