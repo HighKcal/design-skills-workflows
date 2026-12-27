@@ -4,6 +4,14 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## 탑 속의 탑 · 에펠탑에서 사라진 것
+
+| [사진의 빈 곳에 들어간 제목](examples/탑-속의-탑.pptx) | [사진과 정면도를 잇는 본문](examples/eiffel/README.md) |
+| --- | --- |
+| [![기둥 사이의 하늘에 속의 두 글자가 들어갔다](examples/eiffel/p1.jpg)](examples/탑-속의-탑.pptx) | [![목재 격자의 절반만 설계도로 바꾼 장면](examples/eiffel/p3.jpg)](examples/eiffel/README.md) |
+
+[한국어 건축 특집 8장](examples/탑-속의-탑.pptx) · [표지 네 안과 마지막 두 장](examples/eiffel/README.md). 1888년 공사 사진에서 찾은 나무 탑이 다음 장 같은 자리에 도면으로 돌아온다. 도판집은 ETH-Bibliothek Zürich 소장.
+
 ## 읽지 마세요 · 과학의 밤에 관객과 함께하는 3분
 
 | [이미 읽은 제목](examples/읽지-마세요.pptx) | [색은 그대로 두고](examples/ink/p11.jpg) | [글자만 빼면](examples/ink/README.md) |
