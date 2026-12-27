@@ -1,0 +1,28 @@
+{
+  "stage": "closed",
+  "id": "0002",
+  "inputs": {
+    "brief": "43b45779f5fd1b6e1a58c5b76b6ef54521adf00003d739bc6186789ee7fc3a0b",
+    "bench": "63ea207602c56579c3062afa48113c4642e5f9c34774cfbdb0f9fbf90a0c8618",
+    "draft": "c929a8b5f53f39dd92276a6373520391c1e465dc535e7773d7ac2cec26c397e8"
+  },
+  "baseline": null,
+  "started": "2026-12-27T09:20:09.473441+00:00",
+  "preview": "51405a9ccee42188364d3261198b8312c12cb1f5434611e74d4826d34be2cd1a",
+  "outputs": {
+    "after/out": "3830a2cd91d7fb33dc6e0defdd45f8d58ad6366dea2971996f972a69037dc74e",
+    "after/views": "4405d93cd994059b715b567587505ced55d36b641e07b7c37879ac6017077f7f",
+    "before/out": "efab94e384a7258069fab690e2c1f0c393aa94f72f54d7887734a9c5eb8956f0",
+    "before/views": "2b50c3cf67ab96c491f4ee14df1d70843a66695ada49f628d5af5708ed29245a",
+    "pair": "247432dab89b28e73be1abf49eddbf5d1ba5004dfb90fdd2e6b0594ad1d4a3c8"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "011491508c1aaf6bd3038b02890cfe21c8fa2ad701c82d7ab07a4211a346bf42",
+  "decision": "hold",
+  "reason": "runs/0002/review.md에서 위치 대조·오선택 수정·키보드 복귀와 빈칸 식별·완성 견본·작업 복귀 판단이 갈렸다. 두 시안은 각각 14단계 통과. 독립 과제에서 일관된 후보 우세를 확인하지 못했다.",
+  "next": "0001과 0002에서 반복된 다음 대상의 초점, 주요 구분 정보, 실패 표시를 공통 판단으로 다듬고 새 Qt Quick 과제에서 시험한다.",
+  "ended": "2026-12-27T09:35:03.462543+00:00"
+}
