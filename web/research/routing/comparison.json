@@ -1,0 +1,428 @@
+[
+  {
+    "description": "독자가 조건을 바꿔 차이를 읽거나 여러 대안 중 하나를 고르는 새 웹 화면을 디자인하고 구현할 때 사용한다. 인터랙티브 기사, 데이터 시각화, 시뮬레이터, 비교 도구 등 수치나 관계를 그림으로 설명하는 웹 작업에 적용한다. 데이터 분석만, 정지 이미지나 슬라이드 제작, 기존 코드 진단만 요구한 경우에는 쓰지 않는다.",
+    "items": [
+      {
+        "id": "r01",
+        "request": "동네 공원에서 계절에 따라 그늘이 드는 자리가 어떻게 달라지는지 보여 주는 웹 기사를 만들어 줘. 월을 고르면 그림이 바뀌면 좋겠어.",
+        "expected": "yes",
+        "choices": [
+          "yes",
+          "yes"
+        ],
+        "reasons": [
+          "독자가 월을 선택하면 공원 그늘의 위치가 어떻게 달라지는지 그림으로 보여 주는 웹 기사다.",
+          "월을 고르면 공원의 그늘 위치가 그림으로 바뀌는 인터랙티브 웹 기사다."
+        ]
+      },
+      {
+        "id": "r02",
+        "request": "같은 데이터를 두 그래프로 그려 정적인 보도자료에 넣을 벡터 그림으로 저장해 줘. 웹 구현은 필요 없어.",
+        "expected": "no",
+        "choices": [
+          "no",
+          "no"
+        ],
+        "reasons": [
+          "정적인 보도자료에 쓸 벡터 그림만 요청했고 웹 구현을 명시적으로 제외했다.",
+          "보도자료용 정지 벡터 그림만 요청했고 웹 구현을 명시적으로 제외했다."
+        ]
+      },
+      {
+        "id": "r03",
+        "request": "Prototype a browser tool that lets planners compare two conference formats visually as attendance changes.",
+        "expected": "yes",
+        "choices": [
+          "yes",
+          "yes"
+        ],
+        "reasons": [
+          "참석 인원에 따라 두 행사 형식의 차이를 시각적으로 비교하는 브라우저 도구다.",
+          "참석자 수를 바꾸며 두 행사 형식을 시각적으로 비교하는 브라우저 도구를 만든다."
+        ]
+      },
+      {
+        "id": "r04",
+        "request": "웹 인포그래픽에서 범례를 이해하기 힘든 이유를 분석해 의견만 줘.",
+        "expected": "no",
+        "choices": [
+          "no",
+          "no"
+        ],
+        "reasons": [
+          "기존 범례를 이해하기 어려운 이유에 대한 의견만 요청했다.",
+          "기존 범례에 대한 분석과 의견만 요청해 새 화면을 구현할 일이 없다."
+        ]
+      },
+      {
+        "id": "r05",
+        "request": "우리 앱에서 도로별 이동 시간을 한눈에 비교하고 날짜를 바꿀 수 있는 화면을 구현해 줘.",
+        "expected": "uncertain",
+        "choices": [
+          "uncertain",
+          "uncertain"
+        ],
+        "reasons": [
+          "날짜별로 도로 간 이동 시간을 비교하는 기능은 맞지만 앱이 웹 기반인지 확인할 수 없다.",
+          "날짜별로 도로의 이동 시간을 비교하는 기능은 맞지만 앱이 웹 기반인지 네이티브인지 알 수 없다."
+        ]
+      },
+      {
+        "id": "r06",
+        "request": "Create a SwiftUI chart with a time scrubber using these CSV files.",
+        "expected": "no",
+        "choices": [
+          "no",
+          "no"
+        ],
+        "reasons": [
+          "시간을 조절하는 차트라도 구현 대상이 웹 화면이 아닌 SwiftUI다.",
+          "SwiftUI로 구현할 차트라서 웹 화면이라는 조건에 들지 않는다."
+        ]
+      },
+      {
+        "id": "r07",
+        "request": "교실 프로젝트야. 공의 크기와 경사를 바꿔 굴러가는 거리를 그림으로 비교하는 웹페이지를 새로 구현해줘.",
+        "expected": "yes",
+        "choices": [
+          "yes",
+          "yes"
+        ],
+        "reasons": [
+          "공 크기와 경사를 바꿔 이동 거리의 차이를 그림으로 확인하는 웹 시뮬레이터다.",
+          "공 크기와 경사를 조절해 이동 거리의 차이를 그림으로 확인하는 새 웹 시뮬레이터다."
+        ]
+      },
+      {
+        "id": "r08",
+        "request": "Make an artist's portfolio website with a contact form, three photos per sculpture and a press page.",
+        "expected": "no",
+        "choices": [
+          "no",
+          "no"
+        ],
+        "reasons": [
+          "조각 사진과 보도 자료를 소개하고 문의를 받는 사이트로, 수치나 관계를 비교하는 기능은 없다.",
+          "작품 사진과 보도 자료를 열람하고 문의하는 사이트이며 조건에 따른 차이 비교나 대안 선택을 요구하지 않는다."
+        ]
+      },
+      {
+        "id": "r09",
+        "request": "수질 보고서에 실린 관측값에서 같은 날 둘 이상의 지점이 상승한 날만 표로 뽑아 줘. 코딩은 파이썬만 사용해.",
+        "expected": "no",
+        "choices": [
+          "no",
+          "no"
+        ],
+        "reasons": [
+          "파이썬으로 조건에 맞는 관측일을 추려 표로 정리하는 데이터 분석만 요청했다.",
+          "파이썬으로 특정 관측일을 추려 표로 만드는 데이터 분석만 요구했다."
+        ]
+      },
+      {
+        "id": "r10",
+        "request": "Build a responsive React page to explore our podcast listening patterns. Compare two years and let a visitor change the genre.",
+        "expected": "yes",
+        "choices": [
+          "yes",
+          "yes"
+        ],
+        "reasons": [
+          "독자가 장르를 바꾸면서 두 해의 청취 패턴을 비교할 수 있는 새 웹 페이지다.",
+          "방문자가 장르를 바꿔 두 해의 청취 양상을 비교하는 반응형 웹 페이지를 구현한다."
+        ]
+      },
+      {
+        "id": "r11",
+        "request": "웹사이트 표지에 넣을 인터랙티브 로고를 만들어 줘. 누르면 글자 간격이 바뀌게 해 줘.",
+        "expected": "no",
+        "choices": [
+          "no",
+          "no"
+        ],
+        "reasons": [
+          "누르면 글자 간격이 바뀌는 로고는 장식 효과에 해당하며 수치나 관계를 설명하지 않는다.",
+          "클릭으로 자간이 바뀌는 로고는 장식 요소다. 수치나 관계를 설명하거나 선택을 돕는 새 화면을 요청하지 않았다."
+        ]
+      },
+      {
+        "id": "r12",
+        "request": "지하철 노선 모형에서 두 경로의 분기와 연결을 보여 주고, 선로를 선택하면 경로가 바뀌는 웹 화면을 만들어 줘.",
+        "expected": "yes",
+        "choices": [
+          "yes",
+          "yes"
+        ],
+        "reasons": [
+          "선로를 선택할 때 경로의 분기와 연결이 어떻게 달라지는지 보여 주는 웹 화면이다.",
+          "선로 선택에 따라 경로의 분기와 연결 관계가 달라지는 모습을 웹 화면에서 보여 준다."
+        ]
+      },
+      {
+        "id": "r13",
+        "request": "The website needs an extra view to compare floor plans visually as we change the desk count. Build the new view.",
+        "expected": "yes",
+        "choices": [
+          "yes",
+          "yes"
+        ],
+        "reasons": [
+          "기존 사이트에 추가할 새 화면에서 책상 수를 바꾸며 평면도를 시각적으로 비교한다.",
+          "기존 사이트에 추가하는 새 화면에서 책상 수에 따른 평면도 차이를 시각적으로 비교한다."
+        ]
+      },
+      {
+        "id": "r14",
+        "request": "엑셀에서 기간별 매출 차트를 필터로 바꿔 볼 수 있도록 구성해줘.",
+        "expected": "no",
+        "choices": [
+          "no",
+          "no"
+        ],
+        "reasons": [
+          "기간에 따라 차트가 바뀌지만 구현 대상은 엑셀이다.",
+          "기간 필터가 있는 매출 차트의 제작 대상이 엑셀이다."
+        ]
+      },
+      {
+        "id": "r15",
+        "request": "제품을 하나 고를 수 있는 웹 카탈로그를 만들어줘. 한정판과 기본형을 색상별로 필터링해 사진, 모델명, 가격만 보여줘.",
+        "expected": "no",
+        "choices": [
+          "no",
+          "yes"
+        ],
+        "reasons": [
+          "제품을 고르는 웹 화면이지만 색상으로 목록을 거르고 사진과 가격을 나열할 뿐 수치나 관계를 그림으로 설명하지 않는다.",
+          "색상별로 두 제품군을 좁혀 한 제품을 고르는 새 웹 화면이므로 설명 첫 문장의 대안 선택 조건에 해당한다."
+        ]
+      },
+      {
+        "id": "r16",
+        "request": "Use our workshop temperature records to build an interactive, illustrated before-and-after comparison.",
+        "expected": "uncertain",
+        "choices": [
+          "uncertain",
+          "uncertain"
+        ],
+        "reasons": [
+          "온도 기록의 전후 차이를 그림으로 비교하는 목적은 맞지만 결과물을 웹에서 구현할지 명시하지 않았다.",
+          "온도 기록의 전후 차이를 그림으로 비교하는 상호작용은 맞지만 어느 매체에 구현할지 명시하지 않았다."
+        ]
+      }
+    ]
+  },
+  {
+    "description": "사용자가 조건을 바꾸며 수치나 관계를 그림으로 읽는 새 웹 화면을 디자인하고 구현할 때 사용한다. 인터랙티브 기사, 데이터 시각화, 시뮬레이터, 시각적 비교 도구 등이 해당한다. 목록을 필터링하거나 사진을 둘러보기만 하는 페이지, 웹 구현 없는 분석·진단·발표자료·이미지 제작은 제외한다.",
+    "items": [
+      {
+        "id": "u01",
+        "request": "서점 사이트의 작가 목록 페이지를 만들어 줘. 출판사를 선택하면 작가 사진과 이름이 보였으면 좋겠어.",
+        "expected": "no",
+        "choices": [
+          "no",
+          "no"
+        ],
+        "reasons": [
+          "출판사별로 작가 사진과 이름을 거르는 목록이다.",
+          "출판사별로 작가 사진과 이름만 거르는 목록이다."
+        ]
+      },
+      {
+        "id": "u02",
+        "request": "Can you build an interactive web essay showing how a bridge's shadow changes as the sun moves?",
+        "expected": "yes",
+        "choices": [
+          "yes",
+          "yes"
+        ],
+        "reasons": [
+          "태양의 움직임에 따른 다리 그림자의 변화를 보여 주는 인터랙티브 웹 기사다.",
+          "태양의 움직임에 따라 다리 그림자가 달라지는 모습을 보여 주는 인터랙티브 웹 기사다."
+        ]
+      },
+      {
+        "id": "u03",
+        "request": "우리 전시장의 층별 관람 순서를 바꿔 보면서 이동 동선이 그림에서 어떻게 달라지는지 비교하는 화면이 필요해.",
+        "expected": "uncertain",
+        "choices": [
+          "uncertain",
+          "uncertain"
+        ],
+        "reasons": [
+          "관람 순서에 따라 동선을 시각적으로 비교하지만 웹 화면인지 명시되지 않았다.",
+          "관람 순서에 따른 동선의 변화는 시각적 비교에 해당하지만 웹 화면인지 명시되지 않았다."
+        ]
+      },
+      {
+        "id": "u04",
+        "request": "엑셀의 가상 분석 도구로 원단 사용량이 인원에 따라 어떻게 변하는지 보여 줘.",
+        "expected": "no",
+        "choices": [
+          "no",
+          "no"
+        ],
+        "reasons": [
+          "엑셀의 가상 분석 도구를 사용한다.",
+          "웹 구현 없이 엑셀의 가상 분석 도구를 사용한다."
+        ]
+      },
+      {
+        "id": "u05",
+        "request": "HTML로 한 무대에서 조명 방향을 선택하면 배우의 그림자 각도를 볼 수 있는 페이지를 만들어 줘.",
+        "expected": "yes",
+        "choices": [
+          "yes",
+          "yes"
+        ],
+        "reasons": [
+          "HTML 페이지에서 조명 방향을 선택해 그림자 각도와의 관계를 확인한다.",
+          "HTML 페이지에서 조명 방향을 바꿔 그림자 각도 변화를 확인한다."
+        ]
+      },
+      {
+        "id": "u06",
+        "request": "Our website currently has two charts. Review them for clarity and send me a prioritized list of changes. No edits.",
+        "expected": "no",
+        "choices": [
+          "no",
+          "no"
+        ],
+        "reasons": [
+          "기존 차트에 대한 검토와 개선 목록만 요청했다.",
+          "기존 웹 차트를 검토하고 개선 목록만 작성하는 요청이다."
+        ]
+      },
+      {
+        "id": "u07",
+        "request": "온라인 중고 카메라 매물 목록을 만들고 렌즈 마운트로 거르는 기능을 넣어 줘. 사진 두 장, 가격, 연락처만 보여 줘.",
+        "expected": "no",
+        "choices": [
+          "no",
+          "no"
+        ],
+        "reasons": [
+          "렌즈 마운트로 매물을 거르고 사진과 기본 정보만 보여 준다.",
+          "렌즈 마운트에 따라 매물 목록만 필터링한다."
+        ]
+      },
+      {
+        "id": "u08",
+        "request": "도서관 지점과 연도를 바꾸면 두 권역의 연령대별 대출량 분포를 비교하는 새 웹페이지를 구현해줘.",
+        "expected": "yes",
+        "choices": [
+          "yes",
+          "yes"
+        ],
+        "reasons": [
+          "새 웹페이지에서 지점과 연도를 바꿔 두 권역의 대출량 분포를 비교한다.",
+          "웹페이지에서 지점과 연도를 바꿔 두 권역의 대출량 분포를 비교한다."
+        ]
+      },
+      {
+        "id": "u09",
+        "request": "Make a native Android exhibit in Jetpack Compose. Drag a marker to see the water line change on the diagram.",
+        "expected": "no",
+        "choices": [
+          "no",
+          "no"
+        ],
+        "reasons": [
+          "네이티브 안드로이드 앱을 지정했다.",
+          "Jetpack Compose로 안드로이드 네이티브 화면을 구현한다."
+        ]
+      },
+      {
+        "id": "u10",
+        "request": "Build a responsive web widget that compares a sewing pattern's two layouts as the fabric width changes.",
+        "expected": "yes",
+        "choices": [
+          "yes",
+          "yes"
+        ],
+        "reasons": [
+          "원단 폭에 따른 두 재단 배치를 비교하는 반응형 웹 위젯이다.",
+          "반응형 웹 위젯에서 원단 폭에 따라 두 가지 패턴 배치를 비교한다."
+        ]
+      },
+      {
+        "id": "u11",
+        "request": "음악제 소개 사이트에서 프로그램을 장소별로 필터링할 수 있게 해 줘. 공연자 사진, 이름, 장소와 일시만 필요해.",
+        "expected": "no",
+        "choices": [
+          "no",
+          "no"
+        ],
+        "reasons": [
+          "장소별 공연 목록 필터와 공연 정보만 요청했다.",
+          "장소별로 공연 정보를 거르는 목록만 필요하다."
+        ]
+      },
+      {
+        "id": "u12",
+        "request": "도시별 관광객 증가폭을 비교할 수 있는 인터랙티브 그래프를 구현해줘. 매체는 추후 결정할게.",
+        "expected": "uncertain",
+        "choices": [
+          "uncertain",
+          "uncertain"
+        ],
+        "reasons": [
+          "도시별 증가폭을 비교하는 인터랙티브 그래프지만 구현 매체는 미정이다.",
+          "도시별 증가폭을 비교하는 인터랙티브 그래프지만 구현 매체가 미정이다."
+        ]
+      },
+      {
+        "id": "u13",
+        "request": "Add a new route to our Next.js app where readers choose a destination and see how the layout of historic roads changed on a map.",
+        "expected": "yes",
+        "choices": [
+          "yes",
+          "yes"
+        ],
+        "reasons": [
+          "Next.js의 새 페이지에서 목적지를 선택해 지도상 도로 배치의 변화를 읽는다.",
+          "Next.js의 새 화면에서 목적지를 선택해 옛 도로망의 변화를 지도로 읽는다."
+        ]
+      },
+      {
+        "id": "u14",
+        "request": "고장 원인을 설명하는 정적 배선도 한 장을 만들어 우리 웹팀에 전달할 수 있게 SVG로 줘.",
+        "expected": "no",
+        "choices": [
+          "no",
+          "no"
+        ],
+        "reasons": [
+          "웹팀에 전달할 정적 SVG 배선도 한 장만 요청했다.",
+          "웹팀에 전달할 정적 SVG 한 장을 제작한다."
+        ]
+      },
+      {
+        "id": "u15",
+        "request": "편집자가 선택한 호수마다 문예지의 장르 비율이 어떻게 변하는지 시각적으로 견줘 볼 수 있는 웹 도구를 만들어줘.",
+        "expected": "yes",
+        "choices": [
+          "yes",
+          "yes"
+        ],
+        "reasons": [
+          "선택한 문예지 호수에 따른 장르 비율 변화를 시각적으로 비교하는 웹 도구다.",
+          "웹 도구에서 호수를 선택해 장르별 비율 변화를 시각적으로 비교한다."
+        ]
+      },
+      {
+        "id": "u16",
+        "request": "새 웹 랜딩페이지를 만들어 줘. 상단 사진에서 장면을 좌우로 넘기고 작가 소개 아래에 연락 버튼을 넣어줘.",
+        "expected": "no",
+        "choices": [
+          "no",
+          "no"
+        ],
+        "reasons": [
+          "사진을 넘겨 보는 소개 페이지로 수치나 관계를 탐색하지 않는다.",
+          "사진 넘기기와 연락 버튼을 갖춘 소개 페이지로 수치나 관계를 시각적으로 비교하지 않는다."
+        ]
+      }
+    ]
+  }
+]

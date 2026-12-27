@@ -3,6 +3,7 @@ import { outputFolder } from '../browser.mjs'
 import { mkdtemp } from 'node:fs/promises'
 import { strict as assert } from 'node:assert'
 import { mount } from './fixture.mjs'
+import { variants } from './variants.mjs'
 
 import { chromium, firefox, webkit } from 'playwright'
 const engines = {chromium,firefox,webkit}
@@ -87,18 +88,7 @@ async function experiment(browser, viewport) {
     const lines = []
     for (const [task, states] of Object.entries(reference)) {
       const graph = task === 'bars'
-      const variants = [
-        ['SVG',false,false,'ok'],
-        ['Canvas',true,true,'ok'],
-        ['HTML',false,true,'ok'],
-        ['SVG',false,false,'alternate'],
-        ['SVG',false,false,'miskey'],
-        ['SVG',false,false,'swap'],
-        ['HTML',false,true,graph ? 'bias' : 'fork'],
-        ['SVG',false,false,'cover'],
-        ['Canvas',true,true,'stale'],
-      ]
-      for (const [renderer,upright,reversed,fault] of variants) {
+      for (const [renderer,upright,reversed,fault] of variants(task)) {
         await page.evaluate(mount,{task,renderer,upright,reversed,fault})
         const plot = page.getByRole('img')
         let captionOK=true, changes=true, always=true, template=true, semantics=true
