@@ -28,6 +28,14 @@
 | [![먹판과 주홍판의 교정쇄](examples/harbor/preview.png)](examples/harbor/README.md) | [![지금 짚은 막대와 먼저 고른 구간](examples/scatter/pinned.png)](examples/scatter/README.md) |
 | 맞춤표를 겹쳐 확정하고 0.1mm 더 옮긴다. 다른 쪽을 거쳐 돌아와 Esc로 직전 확정값을 확인한다. | 12~15초를 고르고 왼쪽 키로 11초를 본다. 위쪽 저장을 누르면 어느 초가 추가되는지 살핀다. |
 
+### [금요 탁구](examples/rallyday/README.md) · Flutter
+
+| [![첫 자리 교대](examples/rallyday/change.png)](examples/rallyday/README.md) | [![같은 점수, 다른 안내](examples/rallyday/undo.png)](research/action-reading.md) | [![승리 뒤 마지막 공 정정](examples/rallyday/win.png)](examples/rallyday/README.md) |
+|---|---|---|
+| 4 대 4에서 왼쪽을 누른다. | 왼쪽을 한 번 더 누르고 취소한다. | 승부가 난 뒤 마지막 공을 고친다. |
+
+두 선수가 자리를 맞바꿔도 심판은 같은 의자에 앉아 있다. [한 번 더 취소하면 무엇이 달라질까?](research/action-reading.md)
+
 ### [풀숲의 토끼](examples/playhouse/README.md) · Compose Desktop
 
 [![무대에서 풀잎과 귀가 맞닿는 지점을 찾는다](examples/playhouse/preview.png)](examples/playhouse/README.md)
