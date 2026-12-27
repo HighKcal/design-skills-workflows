@@ -223,3 +223,7 @@ try {
 `./with-env node --test tests/review-console.test.mjs tests/downloads.test.mjs`에서 같은 초기 조건·입력·둘째 안의 빈 상태와 늦은 다운로드를 확인한다.
 
 [사진을 밀고 바로 누르는 경로](framing/gesture.md)는 Chromium에서 터치 시작·종료, 실제 클릭과 선택 결과가 어떻게 달라지는지 확인하는 작은 대조다. 특정 지연 시간을 성공 조건으로 사용하지 않는다.
+
+### 문서 끝에서 다시 앞쪽 제어로 이동
+
+[Tab과 Shift+Tab을 사용한 실험](focus/README.md)에서는 Firefox에서 메모 칸을 거친 뒤 앞쪽 두 단추가 순방향으로 다시 나오지 않았다. [tabRoute](focus/tab.mjs)는 키를 누를 때마다 도착한 요소를 기록한다. `reverse: false`로 순방향 경로를 따로 확인할 수 있다. 기본값은 문서 본체를 두 번 만나면 한 번 반대로 간다. 성공과 이때의 방향 전환, 실제 초점 표시, 의도한 동작의 성공을 구분한다.

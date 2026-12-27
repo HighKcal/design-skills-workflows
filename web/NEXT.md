@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-27 13:58 UTC. **web/ 전담, 0004 making, 기준은 제작 스킬 미사용.** 채택본·seed·배포본 없음. 루트에서 web/만 Git 상태와 두 diff를 확인한 다음, web/에서 `python3 lab.py status`와 `./with-env python3 -m research.history`를 대조한다. 같은 회차를 다시 시작하지 않는다.
+2026-12-27 14:11 UTC. **web/ 전담, 0004 making, 기준은 제작 스킬 미사용.** 채택본·seed·배포본 없음. 루트에서 web/만 Git 상태와 두 diff를 확인한 다음, web/에서 `python3 lab.py status`와 `./with-env python3 -m research.history`를 대조한다. 같은 회차를 다시 시작하지 않는다.
 
 ## 결정과 근거
 
@@ -31,3 +31,7 @@
 - 13:45 UTC에 tide·clay·reed가 두 차례를 마쳤고 loom·arch·wave를 새로 배정했다. 자리가 비면 차례로 bell·soil을 배정한다. 드래그 직후 누른 전체 보기 탭이 누락된다는 제작자 보고가 있어 검증 시 양쪽에 같은 경로를 적용한다. 제작자 보고는 work/0004/main/notes.md에 있다.
 - 공통 검사 Node 149건, Python 2건 통과. 로그는 work/0004/main/core-web.log와 core-python.log다. 이 실행 중 추가한 검토 도구와 다운로드는 따로 8건 통과했고 전체 재실행은 별도로 한다. 끝난 제작물은 work/0004/main/verify.py --collect에 해당 폴더명만 전달해 바이트를 대조하고 복사한다.
 - 9822334 원격 확인. 첫 두 기사에서 원고·출처·선택 24경로, 키보드·확대·터치·외부 복귀 48경로 예비 확인. 36번의 복귀 중 선택과 답이 어긋난 경우는 없었다. work/0004/main/eyes.md, story1-*-paths.jsonl, exposures-KaZzeH에 직접 관찰과 대조가 있다. 모의 터치에서 양쪽 모두 빠른 드래그 다음 탭이 빠졌다. [체크박스로 원인 분리](research/framing/gesture.md) 52회씩 2세트와 가림·입력 검사 2건을 확인했다. swipe.jsonl와 gesture-timing.jsonl은 별도 추가 진단이다. 클릭 도착·상태 변화를 구별한다. 실제 휴대전화 결과는 미확인이다.
+- d834ddd 원격 확인. 13:58 UTC에 loom 완료, bell 배정. work/0004/main/times.md에서 남은 배정을 확인한다. 첫 편성 도구 두 안을 390에서 직접 사용해 Study부터 시작한 뒤 잘못 고른 Warm-up을 교체하고 내려받은 두 파일에서 번호·문구를 확인했다. 운영자의 관찰은 별도의 표로 세지 않는다.
+- 14:00 UTC에 arch 완료. soil까지 여덟 제작자를 모두 배정했다. work/0004/main/times.md로 완료를 확인한다. 먼저 완료한 tide, reed, clay, loom, arch의 원본 사본과 동결 자료를 대조했다. 현재 0004 making이며 중복 배정하지 않는다.
+- 14:01 UTC wave 완료, 동일성 확인. 여섯 원본을 수집했다. objects1 화면 예행은 work/0004/exposures-4e8psd. 최초 관찰은 work/0004/main/eyes.md에 추가했다. bell·soil이 각 두 차례를 마치면 동일성 확인 후 수집한다.
+- 공통 검사 Node 153건과 Python 2건 통과. work/0004/main/core-next.log와 core-next-python.log다. 그 뒤 추가한 [키보드 경로](research/focus/README.md)는 36조건 3회 일치, 3엔진 회귀 검사 두 차례 통과. Firefox에서 편성 도구 세 안 모두 Tab만 반복하면 메모로 돌아갔다. 스크립트 없는 문서의 단추·입력란·링크로 재현해 순방향이 반복되면 역방향도 시도하도록 절차를 고쳤다. smoke-lesson.jsonl와 smoke-ff-2.jsonl에 수리 전후가 있다. 공통 검사와 원본에 같은 절차를 다시 적용한다. 기술 항목 판정은 미완료다.
