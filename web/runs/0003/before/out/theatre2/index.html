@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf4e4">
+  <title>오늘 밤 거인은 누구? | 토요일의 서랍</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <path id="spark" d="M0 -13 Q1 -1 10 0 Q1 1 0 13 Q-1 1 -10 0 Q-1 -1 0 -13Z"/>
+      <g id="nut" stroke="#472331" stroke-width="2.6" stroke-linejoin="round">
+        <path fill="#f1a832" d="M-16 0 Q-16 21 0 24 Q19 15 16 -3Z"/>
+        <path fill="#904123" d="M-20 2 Q-20 -14 -4 -15 L-4 -22 L1 -23 L2 -15 Q20 -14 20 0 Q1 6 -20 2Z"/>
+        <path fill="none" stroke="#ffe186" d="M-10 8Q-8 15 -4 16"/>
+        <path stroke="#d78a46" fill="none" d="M-13 -4L-9 -8M-4 -4L0 -8M5 -4L9 -8"/>
+      </g>
+      <g id="rabbit">
+        <path d="M-102 0 C-161 -4 -142 -51 -105 -54 Q-137 -149 -82 -238 C-154 -266 -161 -362 -84 -396 C-186 -612 -48 -656 -22 -408 L6 -407 C13 -728 165 -580 61 -394 Q141 -383 127 -306 Q124 -261 75 -240 L67 -221 Q152 -219 150 -281 Q191 -298 194 -258 Q184 -173 86 -158 Q126 -65 90 -39 Q150 -39 142 0 L34 0 Q3 -5 9 -41 L-22 -40 Q-16 -5 -44 0Z"/>
+        <circle cx="-116" cy="-107" r="43"/>
+        <path class="cut" d="M-79 -430 Q-140 -579 -89 -533 Q-60 -486 -54 -429ZM28 -436 Q59 -599 84 -541 Q84 -505 51 -427Z"/>
+        <ellipse class="cut" cx="-49" cy="-332" rx="13" ry="18"/>
+        <ellipse class="cut" cx="61" cy="-334" rx="13" ry="18"/>
+        <path class="cut" d="M-9 -318 Q6 -326 22 -318 L7 -303Z M-55 -237 L-1 -218 L55 -243V-183 L0 -207 L-55 -181Z"/>
+        <path class="detail" d="M7 -307 Q-4 -275 -27 -298 M7 -307Q17 -279 40 -299 M-87 -144 Q-46 -85 -8 -145"/>
+      </g>
+      <g id="cat">
+        <path d="M-171 0Q-177 -30 -122 -43 Q-151 -139 -104 -225Q-179 -246 -174 -336 L-182 -464 Q-183 -482 -166 -478 L-87 -402 Q-30 -419 48 -401 L121 -470Q137 -479 137 -456L131 -326Q132 -260 64 -230Q119 -156 98 -41 Q145 -30 134 0L14 0Q-3 -11 -3 -45H-35Q-33 -18 -45 0Z"/>
+        <g fill="none" stroke="currentColor" stroke-linecap="round">
+          <path stroke-width="38" d="M68 -67 C262 -26 126 -190 204 -225 C238 -244 259 -216 240 -187"/>
+          <path stroke-width="9" d="M68 -305L193 -342M74 -296L193 -282M-87 -299L-221 -317M-94 -282L-219 -254"/>
+        </g>
+        <path class="cut" d="M-156 -423 L-108 -382 L-149 -362Z M112 -423L73 -386 L109 -364Z M-38 -317Q-19 -327 -3 -317L-21 -301Z M-104 -235Q-18 -201 61 -243 L67 -224Q-17 -181 -109 -216Z"/>
+        <g class="detail">
+          <path d="M-104 -327 Q-81 -359 -59 -330 M16 -332Q36 -362 59 -336 M-54 -294Q-38 -275 -21 -304Q-9 -276 11 -296"/>
+          <path d="M-71 -161L-64 -63 M28 -157L24 -63"/>
+        </g>
+        <circle class="cut" cx="-21" cy="-182" r="16"/>
+      </g>
+      <g id="chick" transform="scale(.83 1)">
+        <path d="M-77 0 Q-81 -16 -51 -20L-50 -55 Q-108 -84 -91 -158L-123 -184L-82 -202Q-68 -229 -33 -236Q-61 -280 -23 -258 Q-21 -294 3 -244Q49 -272 21 -233Q77 -221 86 -151 Q122 -164 104 -127 Q99 -74 39 -52 L39 -18Q60 0 20 0H-12 Q-20 -13 21 -19L18 -47L-31 -47L-31 -20Q-17 -5 -37 0Z"/>
+        <circle cx="-38" cy="-192" r="11" class="cut"/>
+        <path class="detail" d="M-6 -160 Q12 -192 58 -151 Q28 -82 -6 -131"/>
+        <path class="cut" d="M-63 -119 Q-57 -84 -26 -82 Q-52 -97 -63 -119"/>
+      </g>
+      <g id="crown" stroke-linejoin="round">
+        <path fill="#efab1d" stroke="#6a330e" stroke-width="3.5" d="M-26 -4L-32 -34L-13 -23L0 -43L13 -23L32 -34L26 -4Z"/>
+        <path stroke="#6a330e" stroke-width="3" d="M-27 2L27 2"/>
+        <circle cx="0" cy="-18" r="4" fill="#99381d"/>
+        <path stroke="#a34c17" stroke-width="3" d="M-39 -19L-47 -22M39 -19L47 -22M-36 -4L-43 0M36 -4L43 0"/>
+      </g>
+      <g id="lamp" stroke="#362338" stroke-width="3.3" stroke-linejoin="round">
+        <path d="M-2 10L-2 21 M-13 21L10 21" stroke-linecap="round"/>
+        <rect x="9" y="-6" width="8" height="11" fill="#e9a22a"/>
+        <path fill="#bb4634" d="M-10 -11 H7 Q12 -11 12 -6V6 Q12 11 7 11H-10L-19 15V-15Z"/>
+        <circle cx="0" cy="0" r="4" fill="#ffdb77"/>
+        <path d="M-26 0H-37 M-26 -10L-34 -16M-26 10L-34 16" stroke="#a84923" stroke-linecap="round"/>
+      </g>
+    </defs>
+  </svg>
+  <header class="mast wrap">
+    <div class="brand">
+      <svg viewBox="0 0 54 52" width="44" height="44" aria-hidden="true">
+        <g stroke="#342237" stroke-width="2.8" stroke-linejoin="round">
+          <path fill="#ffc14a" d="M13 19A14 14 0 1 1 41 19Z"/>
+          <path fill="#be442f" d="M5 16H48V41H5Z"/>
+          <path fill="#ffe097" d="M5 20L13 31H42L48 20Z"/>
+          <path fill="#e35636" d="M2 27H51V46H2Z"/>
+          <path fill="#fff1c9" d="M20 31H34V36H20Z"/>
+        </g>
+        <use href="#spark" x="46" y="8" transform="translate(22 4) scale(.5)" fill="#342237"/>
+        <use href="#spark" transform="translate(6 9) scale(.48)" fill="#342237"/>
+      </svg>
+      <span id="magazine"></span>
+    </div>
+    <div class="series">
+      <svg width="38" height="24" viewBox="0 0 38 24" aria-hidden="true">
+        <path d="M1 12H21" stroke="currentColor"/><use href="#spark" fill="currentColor" transform="translate(29 12) scale(.74)"/>
+      </svg>
+      <span id="series"></span>
+    </div>
+  </header>
+  <main>
+    <article>
+      <div class="spread wrap">
+        <header class="story">
+          <h1><span class="line">오늘 밤
+            <svg viewBox="0 0 126 74" aria-hidden="true">
+              <g transform="rotate(12 56 36)">
+                <path fill="#f5b334" d="M66 3A34 34 0 1 0 89 52Q43 59 66 3Z"/>
+                <path d="M45 32Q51 39 57 32M50 48Q58 52 62 45" fill="none" stroke="#40233b" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <use href="#spark" transform="translate(88 21) scale(1.2)" fill="#b8402d"/>
+              <use href="#spark" transform="translate(111 42) scale(.74)" fill="#40233b"/>
+              <use href="#spark" transform="translate(12 18) scale(.76)" fill="#40233b"/>
+            </svg>
+          </span> <span class="line"><em>거인</em>은 누구<span class="question">?</span></span></h1>
+          <p class="byline" id="byline"></p>
+          <p class="intro" id="intro"></p>
+          <div class="casting">
+            <svg class="divider" viewBox="0 0 320 32" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 16H137 M183 16H320" stroke="#ad8164" stroke-width="1.4" stroke-dasharray="3 4"/>
+              <use href="#nut" transform="translate(160 16) rotate(25) scale(.64)"/>
+            </svg>
+            <p id="castingRule"></p>
+            <p id="setup"></p>
+            <p class="short-setup">세 친구는 꼼짝 않고 서 있어요. 막에서 조명까지의 거리만 바꿔 봐요.</p>
+          </div>
+        </header>
+        <section class="performance" aria-label="그림자극 리허설">
+          <div class="theatre">
+            <svg id="stage" class="illustration" viewBox="0 0 860 480" role="img" aria-labelledby="sceneDescription" xmlns="http://www.w3.org/2000/svg">
+              <title id="sceneDescription"></title>
+              <defs>
+                <radialGradient id="light" cx=".5" cy=".58" r=".68">
+                  <stop offset="0" stop-color="#fffce2"/>
+                  <stop offset=".54" stop-color="#ffe8a4"/>
+                  <stop offset=".83" stop-color="#efad61"/>
+                  <stop offset="1" stop-color="#bb6c43"/>
+                </radialGradient>
+                <linearGradient id="velvet" x1="0" x2="1" y1="0" y2=".25">
+                  <stop stop-color="#772537"/><stop offset=".26" stop-color="#bd352b"/>
+                  <stop offset=".72" stop-color="#d54830"/><stop offset="1" stop-color="#991e30"/>
+                </linearGradient>
+                <linearGradient id="fringe" x2="0" y2="1">
+                  <stop stop-color="#ffe698"/><stop offset="1" stop-color="#e9a036"/>
+                </linearGradient>
+                <pattern id="fabric" patternUnits="userSpaceOnUse" width="6" height="6">
+                  <path d="M0 0L6 6" stroke="#642138" stroke-width="1" opacity=".12"/>
+                </pattern>
+                <g id="curtain">
+                  <path fill="#621d34" d="M6 11H203Q187 196 80 286Q131 328 101 470H4Z"/>
+                  <path fill="url(#velvet)" d="M7 11H193Q164 215 65 280Q113 313 92 462H5Z"/>
+                  <path fill="#761f32" d="M23 16 L60 16Q22 179 38 264Q6 141 23 16ZM94 15H157Q123 180 55 263 Q96 155 94 15Z M42 307Q66 374 58 463H34Q53 388 42 307ZM8 344Q26 405 17 465H3Z"/>
+                  <path fill="#ed653b" d="M81 64Q73 140 40 234Q60 190 81 64ZM126 134Q109 200 69 235Q106 184 126 134ZM53 306Q77 345 77 427Q69 352 53 306Z"/>
+                  <path fill="url(#fabric)" d="M7 11H193Q164 215 65 280Q113 313 92 462H5Z"/>
+                  <path fill="none" stroke="#f8b34f" stroke-width="4" d="M198 15Q182 193 74 282Q124 338 97 458"/>
+                  <path d="M3 272L75 265Q90 275 72 291L3 303Z" fill="url(#fringe)" stroke="#7c3724" stroke-width="3"/>
+                  <path d="M8 288L75 278" stroke="#b16c23" stroke-width="3"/>
+                  <path d="M75 282Q102 276 109 320" stroke="#b36522" stroke-width="6" fill="none"/>
+                  <path d="M75 281Q102 277 109 320" stroke="#ffce55" stroke-width="3" fill="none"/>
+                  <path d="M104 311L118 308L132 341Q122 352 101 349Z" fill="url(#fringe)" stroke="#994226" stroke-width="2"/>
+                  <circle cx="109" cy="309" r="8" fill="#ffe08a" stroke="#a25425" stroke-width="2"/>
+                </g>
+                <g id="swag">
+                  <path d="M0 4H435Q283 165 96 121Q48 111 0 79Z" fill="#77212e"/>
+                  <path d="M0 3H430Q254 175 0 70Z" fill="url(#fringe)"/>
+                  <path d="M0 2H427Q228 157 0 62Z" fill="url(#velvet)"/>
+                  <path d="M11 8H86Q165 79 354 32Q111 106 11 8ZM133 8H235Q294 24 379 8Q277 45 133 8Z" fill="#912230"/>
+                  <path d="M38 39Q155 111 326 51Q162 127 38 39Z" fill="#e9623d"/>
+                  <path d="M0 3H430Q254 160 0 65Z" fill="url(#fabric)"/>
+                  <path d="M4 57Q210 152 424 5" fill="none" stroke="#ffc556" stroke-width="2.5"/>
+                  <g id="swagStars" fill="#ffcc64"></g>
+                </g>
+                <g id="pine">
+                  <path d="M-3 0V-25H-29L-14 -47L-26 -46L-10 -70H-20L0 -111L20 -70H11L27 -46L14 -47L31 -25H4V0Z"/>
+                </g>
+                <g id="leaf">
+                  <path d="M0 0 Q-8 -35 -30 -55Q-8 -38 1 -3Q-2 -38 18 -69Q1 -26 5 0Z"/>
+                  <path d="M-20 -38Q-53 -30 -47 -65Q-24 -64 -20 -38M-6 -17Q-34 -6 -38 -36Q-11 -30 -6 -17 M10 -31 Q10 -62 42 -61 Q40 -38 10 -31 M6 -11 Q24 -44 41 -37Q33 -11 6 -11"/>
+                </g>
+              </defs>
+              <rect x="4" y="6" width="852" height="462" rx="15" fill="url(#light)"/>
+              <clipPath id="screen"><rect width="860" height="451"/></clipPath>
+              <g fill="#fffce4" opacity=".27" id="rays" clip-path="url(#screen)"></g>
+              <g id="stars"></g>
+              <path fill="#d9914d" opacity=".32" d="M74 339Q235 386 320 417Q418 369 497 409Q677 379 802 260V459H74Z"/>
+              <path fill="#c87a43" opacity=".34" d="M35 327Q148 290 341 440Q606 311 828 381V463H35Z"/>
+              <g id="woods" fill="#ad532f" opacity=".36"></g>
+              <g fill="#83422f">
+                <use href="#leaf" transform="translate(116 453) rotate(8) scale(1.05)"/>
+                <use href="#leaf" transform="translate(324 453) rotate(-16) scale(.51)"/>
+                <use href="#leaf" transform="translate(536 453) rotate(14) scale(.42)"/>
+                <use href="#leaf" transform="translate(739 453) rotate(30) scale(1.12)"/>
+              </g>
+              <use href="#curtain"/>
+              <use href="#curtain" transform="translate(860 0) scale(-1 1)"/>
+              <use href="#swag"/>
+              <use href="#swag" transform="translate(860 0) scale(-1 1)"/>
+              <path d="M0 10Q0 2 9 2H850Q860 2 860 10V21H0Z" fill="#642036"/>
+              <path d="M6 11H854" stroke="#efa938" stroke-width="4"/>
+              <g transform="translate(430 40)">
+                <path d="M-73 -24L-47 9L-20 4Q0 67 20 4L47 9L73 -24Z" fill="#982734" stroke="#f5be58" stroke-width="4"/>
+                <circle r="36" fill="#e8a33c" stroke="#632738" stroke-width="4"/>
+                <circle r="29" fill="#ffdf89" stroke="#b96926" stroke-width="2"/>
+                <use href="#nut" transform="rotate(19)"/>
+              </g>
+              <g id="players" class="players"></g>
+              <path d="M4 453H856V477H4Z" fill="#4b2630"/>
+              <path d="M2 452H858V462H2Z" fill="#b35031" stroke="#592333" stroke-width="4"/>
+              <path d="M6 455H854" stroke="#ed9252" stroke-width="3"/>
+              <g id="footlights" fill="#ffda75"></g>
+            </svg>
+            <div class="measurements" id="measurements"></div>
+          </div>
+          <p class="legend"><span aria-hidden="true"></span>점선은 첫 장면(조명 100cm)의 그림자 키예요.</p>
+          <div class="controls" role="group" aria-labelledby="distanceTitle">
+            <h2 id="distanceTitle">
+              <svg viewBox="-42 -22 65 48" width="45" height="34" aria-hidden="true"><use href="#lamp"/></svg>
+              조명 거리
+            </h2>
+            <div id="choices"></div>
+          </div>
+          <p class="result" aria-live="polite" aria-atomic="true">
+            <svg width="30" height="25" viewBox="-49 -48 98 55" aria-hidden="true"><use href="#crown"/></svg>
+            <span id="announcement"></span>
+            <span class="reader" id="summary"></span>
+          </p>
+        </section>
+      </div>
+      <section class="backstage wrap" aria-labelledby="closingTitle">
+        <div class="ending">
+          <h2 id="closingTitle">막 뒤를 살짝 들춰 볼까요?</h2>
+          <p id="closing"></p>
+        </div>
+        <figure>
+          <svg id="map" viewBox="0 0 580 226" class="illustration" role="img" aria-labelledby="mapTitle">
+            <title id="mapTitle"></title>
+            <defs>
+              <linearGradient id="beam">
+                <stop stop-color="#ffd659" stop-opacity=".18"/>
+                <stop offset="1" stop-color="#ffcf40" stop-opacity=".82"/>
+              </linearGradient>
+            </defs>
+            <path id="cone" fill="url(#beam)" stroke="#ca8726" stroke-width="1.4"/>
+            <rect x="36" y="9" width="12" height="207" rx="3" fill="#ae402c"/>
+            <text x="14" y="120">막</text>
+            <g id="positions"></g>
+            <g id="lampMarker">
+              <use href="#lamp" transform="translate(0 191) scale(1.35)"/>
+              <text id="distanceLabel" x="-63" y="199" text-anchor="end"></text>
+            </g>
+          </svg>
+          <figcaption>막에서 인형과 조명까지 잰 거리</figcaption>
+        </figure>
+      </section>
+      <footer class="wrap">
+        <svg viewBox="-30 -30 60 60" width="25" height="25" aria-hidden="true"><use href="#nut" transform="rotate(22)"/></svg>
+        <p id="note"></p>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

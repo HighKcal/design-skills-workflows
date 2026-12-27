@@ -22,7 +22,8 @@ test('closed runs can only render to fresh folders',async()=>{
 
 const replayCases={
   '0001':{cinema:/작품/,print:/견적/},
-  '0002':{journal1:/그림/,journal2:/그림/,stock1:/담을/,stock2:/담을/}
+  '0002':{journal1:/그림/,journal2:/그림/,stock1:/담을/,stock2:/담을/},
+  '0003':{theatre1:/자란/,theatre2:/자란/,fair1:/선택한/,fair2:/선택한/}
 }
 
 for(const [id,tasks] of Object.entries(replayCases))test('portable replay '+id+' has one neutral page per pair',async()=>{

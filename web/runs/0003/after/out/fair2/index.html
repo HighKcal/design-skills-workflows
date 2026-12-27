@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marbling in Motion · Little Fold Paper Fair</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="marble" aria-hidden="true">
+      <svg viewBox="0 0 640 220" preserveAspectRatio="none" focusable="false" id="print"></svg>
+    </div>
+    <div class="page">
+      <div class="imprint">
+        <svg viewBox="0 0 40 32" width="40" height="32" aria-hidden="true">
+          <path d="M1 2 14 8 26 2 39 8V30L26 24 14 30 1 24Z" fill="#274db8"/>
+          <path d="M14 8 26 2V24L14 30Z" fill="#e96a46"/>
+          <path d="M26 2 39 8 26 14Z" fill="#f4bd4c"/>
+          <path d="M1 2 14 8V15Z" fill="#55a991"/>
+        </svg>
+        <strong id="event"></strong>
+        <span class="day" id="day"></span>
+      </div>
+      <h1>Marbling <em>in Motion</em></h1>
+      <div class="length" role="radiogroup" aria-labelledby="duration-title">
+        <span id="duration-title">Demo length</span>
+        <div id="durations"></div>
+      </div>
+    </div>
+  </header>
+  <main class="page">
+    <table aria-label="Compare clash minutes by demo time and session" role="table">
+      <colgroup>
+        <col class="names">
+        <col span="4">
+      </colgroup>
+      <thead role="rowgroup">
+        <tr id="starts" role="row">
+          <th scope="col" role="columnheader"><span>Choose a time</span></th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup" id="chart">
+        <tr role="row" id="totals">
+          <th scope="row" role="rowheader">
+            <div class="summary">
+              <span class="section-title">Clash minutes</span>
+              <span class="how">Tick the sessions to count. A minute shared with two sessions counts twice. Back-to-back sessions don’t clash.</span>
+              <span class="scale" aria-hidden="true"></span>
+            </div>
+          </th>
+        </tr>
+      </tbody>
+      <tbody id="sessions" role="rowgroup"></tbody>
+    </table>
+    <section class="sheet" aria-labelledby="sheet-title">
+      <div class="entry">
+        <h2 id="sheet-title">Running sheet</h2>
+        <p id="line"></p>
+      </div>
+      <button id="copy" type="button">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round">
+            <path d="M15 7V3H3v14h4"/>
+            <rect x="8" y="7" width="13" height="14" rx="1"/>
+          </g>
+        </svg>
+        <span>Copy line</span>
+      </button>
+      <span id="message" role="status"></span>
+      <textarea id="manual" aria-label="Running sheet line for manual copying" rows="3" readonly hidden></textarea>
+    </section>
+    <p class="mobile-note">Tick the sessions to count. A minute shared with two sessions counts twice. Back-to-back sessions don’t clash.</p>
+    <div class="sr" role="status" id="announce"></div>
+  </main>
+</body>
+</html>

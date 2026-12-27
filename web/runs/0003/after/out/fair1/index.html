@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marbling in Motion · Little Fold Paper Fair</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <div class="selvedge" aria-hidden="true"></div>
+  <main>
+    <header>
+      <div>
+        <div class="imprint">
+          <svg width="37" height="29" viewBox="0 0 40 31" aria-hidden="true">
+            <path fill="#223443" d="M1 1l10 5v24L1 25zm19 0 9 5v24l-9-5z"/>
+            <path fill="#ce4932" d="M11 6 20 1v24l-9 5z"/>
+            <path fill="#246d69" d="M29 6 39 1v24l-10 5z"/>
+          </svg>
+          <strong id="event-name"></strong>
+          <span id="programme"></span>
+        </div>
+        <h1 id="demo"></h1>
+      </div>
+      <fieldset>
+        <legend>Demo length</legend>
+        <div id="lengths"></div>
+      </fieldset>
+    </header>
+
+    <noscript>Turn on JavaScript to compare demo times.</noscript>
+    <section aria-label="Compare clash minutes">
+      <table>
+        <caption class="sr">Choose a start time and compare the minutes shared with each session.</caption>
+        <colgroup><col class="names"><col span="4"></colgroup>
+        <thead>
+          <tr class="comparison">
+            <td class="reading">
+              <div id="recommendation" role="status" aria-atomic="true"></div>
+              <p class="method">A minute shared with two sessions counts twice. Starting as another session ends adds zero.</p>
+            </td>
+            <td class="graph" colspan="4">
+              <div class="plot" aria-hidden="true" id="plot"></div>
+            </td>
+          </tr>
+          <tr id="starts">
+            <th scope="row" id="prompt">Choose a start<span>Ends at</span></th>
+          </tr>
+          <tr class="key">
+            <th scope="row">
+              <div><span>Sessions to count</span><button type="button" id="toggle">Clear all</button></div>
+            </th>
+            <td colspan="4">Overlap in minutes</td>
+          </tr>
+        </thead>
+        <tbody id="sessions"></tbody>
+      </table>
+    </section>
+
+    <section class="running" aria-labelledby="sheet-heading">
+      <div class="proof">
+        <h2 id="sheet-heading">Running sheet</h2>
+        <p id="line" tabindex="-1"></p>
+      </div>
+      <button id="copy" type="button">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path class="pages" d="M7 7h10v11H7zM4 13H2V2h10v2"/>
+          <path class="check" d="M2 10l5 5L18 4"/>
+        </svg>
+        <span>Copy line</span>
+      </button>
+      <span id="notice" role="status" aria-atomic="true"></span>
+    </section>
+  </main>
+</body>
+</html>

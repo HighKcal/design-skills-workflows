@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#122b35">
+  <title>오늘 밤 거인은 누구? | 토요일의 서랍</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="library" aria-hidden="true">
+    <defs>
+      <path id="glint" d="M0-11Q.8-1.8 7.5 0Q1.1 1.2 0 11Q-1.4 1.9-7.5 0Q-1-1.7 0-11Z"/>
+      <symbol id="acorn" viewBox="0 0 42 45">
+        <path d="M8 20C8 34 13 38 20 40L22 43L24 40Q36 37 35 19Z" fill="#ecaa51"/>
+        <path d="M14 24Q14 30 18 33M20 9Q18 5 23 2" fill="none" stroke="#ffdd92" stroke-width="3" stroke-linecap="round"/>
+        <path d="M4 20C3 1 38 1 39 19Q27 25 4 20" fill="#dd6b43"/>
+        <path d="M10 14L14 17 18 14 22 17 26 14 30 17 34 14" stroke="#ffb96f" fill="none" stroke-width="2"/>
+      </symbol>
+      <symbol id="crown" viewBox="0 0 34 27">
+        <path fill="currentColor" d="M2 6L11 13L17 2L23 13L32 6L28 21H6ZM6 23H28V26H6Z"/>
+        <g fill="currentColor"><circle cx="2.5" cy="6" r="2.5"/><circle cx="31" cy="6" r="2.5"/><circle cx="17" cy="3" r="2.5"/></g>
+      </symbol>
+      <symbol id="lantern" viewBox="0 0 46 40">
+        <path fill="currentColor" d="M18 11L35 7V27L18 23H9Q3 23 3 17T9 11ZM10 26H19L22 34H8Z"/>
+        <path d="M38 13L43 10M38 17H45M38 21L43 24M8 35H24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="rabbit" viewBox="0 0 144 200">
+        <path fill="currentColor" d="M38 158Q24 147 17 157Q6 153 8 165Q0 172 10 179Q12 188 26 183L31 179Q29 192 39 200H105Q114 199 107 192Q103 188 92 188Q97 170 87 151Q104 159 110 143Q113 136 106 134L89 136L86 122Q126 119 124 95L131 90L119 86Q115 69 95 62Q108 24 100 5Q98 0 94 0Q80 0 74 58L69 58C66 41 51 4 39 5C24 8 34 52 55 67Q26 90 50 114L52 123Z"/>
+        <path fill="var(--light)" d="M61 62Q39 41 42 16Q54 26 61 62M82 59Q85 22 94 11Q98 32 87 60M53 119Q71 127 86 121L87 127Q70 134 53 125M71 181Q70 166 55 162Q76 163 76 181Q90 181 91 190Q86 185 69 185Z"/>
+        <circle cx="96" cy="84" r="4.7" fill="var(--light)"/>
+        <path d="M108 101Q113 106 122 101M65 135Q72 148 86 150" fill="none" stroke="var(--light)" stroke-width="3" stroke-linecap="round"/>
+        <path fill="currentColor" d="M55 128L31 132L35 138L27 146L53 139Z"/>
+      </symbol>
+      <symbol id="cat" viewBox="0 0 168 200">
+        <path fill="currentColor" d="M71 176Q59 160 68 135Q75 117 82 99Q52 91 52 62L55 4Q56 0 59 0L89 21Q107 17 121 23L148 3L154 67Q152 93 126 99L140 157Q151 185 137 194Q148 199 138 200H69Q41 198 30 179Q21 162 32 137C46 109 24 104 19 117C15 129 0 122 4 107C12 80 59 88 57 122C55 145 30 168 71 176Z"/>
+        <path fill="var(--light)" d="M62 12L79 27L62 34ZM139 18L129 28L144 36ZM70 57Q84 44 93 62Q79 69 70 57M115 62Q124 44 137 57Q124 69 115 62M98 70H110L104 76ZM84 103Q104 111 125 103L126 109Q104 117 82 109M21 96L27 108L34 108L29 95M44 103L35 111L40 115L50 110M37 138L51 143L53 137L39 133M31 156L44 158L46 152L33 150Z"/>
+        <g fill="currentColor"><ellipse cx="83" cy="58" rx="3.4" ry="6"/><ellipse cx="124" cy="58" rx="3.4" ry="6"/></g>
+        <g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M64 64L31 58M65 71L28 75M69 79L42 89M144 64L166 57M145 71L166 75M143 79L164 88"/></g>
+        <path d="M94 79Q101 85 104 76Q108 85 116 79M84 144Q89 163 87 186Q76 186 74 194M122 144Q118 171 121 184Q135 185 136 194M104 154V196" fill="none" stroke="var(--light)" stroke-width="3.3" stroke-linecap="round"/>
+        <circle cx="104" cy="119" r="5.5" fill="var(--light)"/>
+      </symbol>
+      <symbol id="chick" viewBox="0 0 110 200">
+        <path fill="currentColor" d="M65 34Q82 23 88 31Q79 33 78 41Q108 55 96 97L90 105Q105 120 101 140Q112 128 110 143Q110 158 93 159Q85 171 73 173L74 191H83Q89 199 83 200H53Q45 197 55 192L65 191L64 174H48L43 192H49Q54 199 48 200H17Q8 198 15 193L33 191L37 171Q5 157 15 125L24 103Q11 97 11 82L0 72L16 64Q26 39 48 36Q33 13 18 17Q27 3 48 22Q41 3 52 0Q59 0 62 8Q54 19 59 31Q70 4 82 9Q68 15 65 34Z"/>
+        <path fill="var(--light)" d="M21 72L9 74L22 78ZM49 115Q80 92 86 114Q77 105 62 114Q78 111 90 138Q73 159 53 138Q83 151 78 134Q74 128 48 124Z"/>
+        <circle cx="42" cy="68" r="7" fill="var(--light)"/>
+        <path fill="none" stroke="var(--light)" stroke-width="3" stroke-linecap="round" d="M39 108Q48 103 54 105M30 128L29 137M38 138L36 145"/>
+      </symbol>
+    </defs>
+  </svg>
+  <header class="masthead wrap">
+    <span class="brand">
+      <svg viewBox="0 0 46 41" aria-hidden="true">
+        <path d="M4 9H40V35H4ZM1 5H43V10H1ZM8 35V40M36 35V40M4 21H40" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M18 15H26M18 28H26" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      토요일의 서랍
+    </span>
+    <span class="series"><svg viewBox="-10 -12 20 24" aria-hidden="true"><use href="#glint"/></svg>막이 오르기 전</span>
+  </header>
+  <main>
+    <article>
+      <div class="focus wrap">
+        <header class="lead">
+          <div class="kicker"><svg aria-hidden="true"><use href="#acorn"/></svg>한밤의 도토리 숲</div>
+          <h1>오늘 밤<span class="space"> </span><span>거인은 누구<span class="question">?</span></span></h1>
+          <p id="byline"></p>
+          <p id="intro"></p>
+          <p id="rule"></p>
+        </header>
+        <section class="controls" aria-label="조명 옮기기">
+          <fieldset>
+            <legend><svg aria-hidden="true"><use href="#lantern"/></svg>막에서 조명까지</legend>
+            <div id="choices"></div>
+          </fieldset>
+          <p class="hint">세 친구의 발은 나란히, 테이프를 눌러 조명만 옮겨 봐요.</p>
+        </section>
+        <figure class="theatre" aria-label="조명 거리에 따른 세 그림자의 키">
+          <div class="scene">
+            <svg class="background" viewBox="0 0 800 426" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <g id="twig" fill="currentColor">
+                  <path d="M0 0Q75-41 110-119Q115-62 0 8M47-30L30-104Q63-80 47-30M67-49Q78-100 47-134Q45-86 67-49M82-66Q138-66 145-90Q107-90 82-66M32-21Q107-48 133-33Q104-7 32-21M86-82Q120-117 105-160Q83-130 86-82M105-117Q124-151 150-146Q149-128 105-117M21-9Q83-8 98 5L0 10Z"/>
+                  <circle cx="155" cy="-36" r="9"/><circle cx="138" cy="-20" r="6"/><circle cx="175" cy="-17" r="5"/>
+                </g>
+                <g id="drape">
+                  <path fill="#952b2d" d="M0 0H40V426H0Z"/>
+                  <g transform="matrix(.73 0 .078 1 -1 0)">
+                  <path fill="#73222a" d="M0 0H218Q170 175 72 246L122 426H0Z"/>
+                  <path fill="#b43932" d="M0 0H186Q158 172 60 239Q82 318 103 426H0Z"/>
+                  <path fill="#dd5140" d="M30 0H128Q104 170 48 247L71 426H12Z"/>
+                  <path fill="#77232c" d="M93 0Q81 172 43 233Q95 194 114 38M38 253Q34 331 50 426H24ZM63 261Q72 361 91 426H76Z"/>
+                  <path fill="#a12d31" d="M0 0H50Q51 97 23 231L19 426H0Z"/>
+                  <path fill="#f27e4b" d="M58 1Q59 110 35 218Q77 74 70 1M36 255L66 426H59ZM170 15Q147 168 71 225Q147 150 156 15Z"/>
+                  <path fill="#edac55" d="M0 223Q38 247 78 229L83 246Q31 265 0 244ZM73 243L79 298L90 313L66 314L74 297Z"/>
+                  <path stroke="#ffda77" fill="none" stroke-width="3" d="M0 228Q42 251 79 234M80 250L101 413"/>
+                  <circle cx="76" cy="293" r="6" fill="#ab552d"/>
+                  </g>
+                </g>
+                <g id="swag">
+                  <path fill="#65212b" d="M0 0H400Q260 120 111 47Q57 75 0 75Z"/>
+                  <path fill="#ac3634" d="M0 0H399Q223 114 115 37Q61 66 0 63Z"/>
+                  <path fill="#d64a39" d="M94 0Q163 98 385 0Q183 60 156 0ZM0 0H91Q42 60 0 51Z"/>
+                  <path fill="#f48154" d="M143 16Q250 62 352 8Q235 57 143 16"/>
+                  <path fill="none" stroke="#f0b453" stroke-width="4" d="M0 66Q65 66 114 42Q246 118 399 1"/>
+                </g>
+              </defs>
+              <g fill="#c97b31" opacity=".52">
+                <path d="M305 98Q246 122 281 175Q308 205 339 175Q300 180 292 145Q287 116 305 98Z"/>
+                <use href="#glint" transform="translate(243 165) scale(.9)"/>
+                <use href="#glint" transform="translate(351 128) scale(.7)"/>
+                <use href="#glint" transform="translate(452 116) scale(.9)"/>
+                <use href="#glint" transform="translate(516 159) scale(1.4)"/>
+                <use href="#glint" transform="translate(168 199) scale(1.4)"/>
+                <use href="#glint" transform="translate(684 187)"/>
+                <use href="#glint" transform="translate(476 197) scale(.55)"/>
+              </g>
+              <g color="#a25332" opacity=".5">
+                <use href="#twig" transform="translate(44 424) scale(.83)"/>
+                <use href="#twig" transform="translate(767 429) scale(-.9 .9)"/>
+              </g>
+              <use href="#drape"/><use href="#drape" transform="translate(800) scale(-1 1)"/>
+              <use href="#swag"/><use href="#swag" transform="translate(800) scale(-1 1)"/>
+              <use href="#acorn" x="378" y="5" width="44" height="47"/>
+            </svg>
+            <div id="shadows"></div>
+          </div>
+          <figcaption>
+            <div id="details"></div>
+            <div class="key"><span><i class="first"></i>처음 키 (조명 100cm)</span><span><i class="extra"></i>처음보다 자란 길이</span></div>
+            <p id="verdict"></p>
+          </figcaption>
+        </figure>
+        <div class="sr" role="status" aria-atomic="true" id="summary"></div>
+      </div>
+      <section class="after">
+        <div class="wrap">
+          <div class="explain">
+            <div class="story">
+              <h2>발밑에 숨은 비밀</h2>
+              <p id="closing"></p>
+            </div>
+            <div class="diagrams">
+              <h3>옆에서 본 병아리와 조명</h3>
+              <div id="rays"></div>
+              <p class="fine">병아리 인형의 키는 <b>6cm</b>, 막까지는 늘 <b>40cm</b>예요.</p>
+            </div>
+          </div>
+          <p id="note"></p>
+        </div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

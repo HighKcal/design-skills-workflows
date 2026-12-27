@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ef">
+  <title>Marbling in Motion · Little Fold Paper Fair</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 40 36">
+        <path fill="#314bcd" d="M0 2 13 9 26 2 39 9 39 34 26 27 13 34 0 27Z"/>
+        <path fill="#9aaaff" d="M13 9 26 2 26 27 13 34Z"/>
+        <path fill="#172e86" d="M0 27 13 19 13 34Z"/>
+        <path fill="#fffef7" d="M13 19 26 12 26 27Z"/>
+      </svg>
+      <span id="fair"></span>
+    </div>
+    <div class="day">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="16" rx="2"/>
+        <path d="M7 3V7 M17 3V7 M3 10H21 M7.5 14h1 M12 14h1 M7.5 17h1"/>
+      </svg>
+      <span><span id="day"></span><span class="long"> programme</span></span>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <div class="title">
+        <h1 id="demo"></h1>
+        <p>Choose a start time with the fewest clash minutes.</p>
+      </div>
+      <svg id="papers" viewBox="0 0 208 158" aria-hidden="true">
+        <defs>
+          <clipPath id="paper">
+            <rect x="-39" y="-106" width="78" height="119" rx="2"/>
+          </clipPath>
+        </defs>
+        <g id="swatches" transform="translate(104 120)"></g>
+        <circle cx="104" cy="120" r="4.2" fill="#f8f6ef" stroke="#17203a" stroke-width=".9"/>
+        <circle cx="104" cy="120" r="1.9" fill="#17203a"/>
+      </svg>
+      <fieldset class="duration">
+        <legend>Demo length</legend>
+        <div id="lengths"></div>
+      </fieldset>
+    </div>
+    <section aria-label="Compare start times" class="comparison">
+      <div class="matrix">
+        <table aria-describedby="explanation">
+          <caption class="sr">Choose a start time. Overlaps with counted sessions in minutes.</caption>
+          <colgroup>
+            <col class="session-name">
+            <col span="4">
+          </colgroup>
+          <thead>
+            <tr id="starts">
+              <th scope="col">
+                <div class="include">
+                  <span>Sessions<span class="long"> to count</span></span>
+                  <button type="button" id="toggle">Clear all</button>
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="sessions"></tbody>
+          <tfoot>
+            <tr id="totals">
+              <th scope="row">Total clash <span>minutes</span></th>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <div id="explanation">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.5"/>
+          <path d="M12 11v5.5M12 7.5V8"/>
+        </svg>
+        <span id="note"></span>
+      </div>
+      <div class="sr" id="result" role="status"></div>
+    </section>
+    <section class="sheet" aria-labelledby="sheet-title">
+      <div class="summary">
+        <h2 id="sheet-title">Running sheet</h2>
+        <p id="line"></p>
+      </div>
+      <button type="button" id="copy">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <g class="sheets">
+            <rect x="8" y="8" width="13" height="13" rx="2"/>
+            <path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/>
+          </g>
+          <path class="check" d="m4 13 5 5L20 6"/>
+        </svg>
+        <span>Copy line</span>
+      </button>
+      <p role="status" class="sr" id="feedback"></p>
+    </section>
+  </main>
+</body>
+</html>

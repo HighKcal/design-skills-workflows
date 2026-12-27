@@ -1,0 +1,28 @@
+{
+  "stage": "closed",
+  "id": "0003",
+  "inputs": {
+    "brief": "2b63da605cba4ab786d918f4eda237b28d3322cb4b48fa41fc046e43ad280aba",
+    "bench": "55415b1d868493a5093584c1f5cced0e8929734847b770500fadba8db46e5ff7",
+    "draft": "2416b3604c80a65f7733ac588cd2346bf71146b1cd5611e93bf89a8a4395da3e"
+  },
+  "baseline": null,
+  "started": "2026-12-27T11:18:47.965413+00:00",
+  "preview": "9c4b0084a052b2a915ffe9fefccd2368bc271854f9eccc7384dff2730af8f748",
+  "outputs": {
+    "before/out": "57db8c749997cad967a585491c1d9ec0cea39e04a850cf833acdfa2b53aed4c3",
+    "before/views": "f9e82c6a8d053dd793921a4107f0512973bd64d514ce260bdbb81d0e59ffd336",
+    "after/out": "374a8f357e7af5c8443b12f232271b18b70b551c35795d00cc0d3423cc2c9794",
+    "after/views": "5868952e81532030cb7416ce785b5f03db9bd5cf1ce271682c2a009a1cc8e144",
+    "pair": "75975afe27d32c4d5fb22fab83146ed0715871b6d2f1152e2ada802c19dcc66c"
+  },
+  "order": [
+    "before",
+    "after"
+  ],
+  "review": "71a9e0922fb1903a7405f31c6c83ca3de54f3af4e9714e089fa890ad02282720",
+  "decision": "keep",
+  "reason": "두 번째 편성 도구는 시각 완성도에서 후보가 4표였지만 명료성은 기준이 4표였다. 두 번째 기사 후보는 브라우저 복귀 후 거리와 그림도 어긋났다. 복귀 경로를 제외해도 keep이다. runs/0003/review.md와 checks/verdict.mjs 참조.",
+  "next": "선택 열·합계·복사문의 연결과 복귀 검사를 보존하고, 다음 의뢰에서는 사진이 전달해야 할 차이를 먼저 정한 뒤 새 독자가 첫 노출에서 찾는 근거와 편집 후 결과를 대조한다.",
+  "ended": "2026-12-27T12:13:45.263744+00:00"
+}

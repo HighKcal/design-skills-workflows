@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>오늘 밤 거인은 누구? | 토요일의 서랍</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <path id="star" d="M0-12 Q1-1 9 0 Q1 1 0 12 Q-1 1-9 0 Q-1-1 0-12Z"/>
+      <path id="spark" d="M0-10 2.6-3.7 9.7-3.2 4.3 1.4 6 8.2 0 4.4-6 8.2-4.3 1.4-9.7-3.2-2.6-3.7Z"/>
+      <g id="crown">
+        <path d="M-15-7-7-2 0-11 7-2 15-7 12 7Q0 4-12 7Z" fill="#ffcf57" stroke="#632832" stroke-width="1.4" stroke-linejoin="round"/>
+        <circle cx="-15" cy="-7" r="2" fill="#632832"/><circle cx="0" cy="-11" r="2" fill="#632832"/><circle cx="15" cy="-7" r="2" fill="#632832"/>
+        <path d="m0-3 2 3-2 3-2-3Z" fill="#b93434"/>
+      </g>
+      <g id="lamp" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 19 4 21M15 12 5 8M20 7 16 1" fill="none"/>
+        <path d="M26 8 13 27 31 31 40 18Z" fill="#f0a942"/>
+        <path d="m38 18 6 3-8 12-5-2M15 26l-5 2 8-15 8-7" fill="#fff6dd"/>
+        <path d="m20 29 1 6h10l2-4M25 35v6m-9 0h18" fill="none"/>
+        <circle cx="28" cy="24" r="3" fill="#fff6dd"/>
+      </g>
+      <g id="branch" fill="currentColor">
+        <path d="M6 110Q21 61 57 24L54 22Q19 54 1 110Z"/>
+        <path d="M18 74Q-4 64 6 36Q24 46 18 74M27 58Q7 37 25 22Q34 38 27 58M42 39Q30 15 51 2Q56 25 42 39M52 30Q62 6 82 12Q77 30 52 30M36 49Q53 34 78 43Q66 60 36 49M20 74Q41 50 60 68Q53 79 20 74M10 95Q25 76 49 89Q46 102 10 95"/>
+      </g>
+      <g id="fold">
+        <path d="M0 0H90Q98 150 30 245Q41 304 76 380H0Z" fill="#681735"/>
+        <path d="M0 0H86Q88 160 28 246Q43 325 62 380H0Z" fill="#ad2538"/>
+        <path d="M0 0H61Q70 122 25 244Q32 145 0 72Z" fill="#d04439"/>
+        <path d="M0 0H31Q62 140 19 241Q28 103 0 70Z" fill="#821d35"/>
+        <path d="M59 0Q88 105 25 244Q71 86 46 0Z" fill="#902035"/>
+        <path d="M0 129Q10 202 15 246L0 268ZM23 249Q23 312 46 380H18Q26 320 23 249Z" fill="#791934"/>
+        <path d="M18 250Q16 358 7 380H0Q12 314 8 250ZM26 249Q38 345 57 380H47Z" fill="#e04e3c"/>
+        <path d="M84 0Q95 135 29 244Q42 315 69 380" fill="none" stroke="#f5ba58" stroke-width="3"/>
+        <path d="M0 238Q15 238 32 247L29 259Q14 253 0 253Z" fill="#edad44" stroke="#681735" stroke-width="1"/>
+        <path d="M0 241Q17 242 31 250M1 248Q12 248 30 255" stroke="#ffe28b" stroke-width="2" fill="none"/>
+        <path d="M28 255q21 13 9 32" stroke="#9a512b" stroke-width="3" fill="none"/>
+        <path d="M28 255q19 13 8 32" stroke="#f0b347" stroke-width="2" fill="none"/>
+        <path d="M37 277Q48 294 39 310L23 305Q21 294 37 277" fill="#d8882e"/>
+        <path d="M36 280 28 305M39 281 34 307" stroke="#ffd671" stroke-width="2"/>
+        <circle cx="37" cy="279" r="6" fill="#f7ba46"/><circle cx="35" cy="277" r="2" fill="#fff4a1"/>
+      </g>
+      <g id="swag">
+        <path d="M0-10V1Q58 102 195 41Q279 99 390 2V-10Z" fill="#6f1933"/>
+        <path d="M0-10V1Q58 96 195 32Q279 90 390 0V-10Z" fill="#c23838"/>
+        <path d="M9 0Q84 72 195 23Q259 73 387 0Q266 48 191 4Q103 52 9 0" fill="#891932"/>
+        <path d="M33 0Q88 45 182 4Q100 26 33 0M223 0Q277 41 362 0" fill="#e0583b"/>
+        <path d="M0-3Q58 97 195 35Q279 92 390 1" stroke="#f0b04f" stroke-width="3.7" fill="none"/>
+        <path d="M0-9Q58 93 195 29Q279 86 390-5" stroke="#ffcf73" stroke-width="1.2" fill="none"/>
+        <path d="M195 0Q195 28 197 43" stroke="#f6c76f" stroke-width="3"/>
+        <use href="#spark" transform="translate(196 39) rotate(-12) scale(1.25)" fill="#ffce67"/>
+      </g>
+    </defs>
+  </svg>
+  <div class="folio">
+    <header class="mast">
+      <div class="wordmark">
+        <svg viewBox="0 0 56 49" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="2.3" stroke-linejoin="round">
+            <path fill="#fff3ca" d="m3 22 16-10 33 2v18L35 45 3 41Z"/>
+            <path fill="#ecab46" d="m3 22 32 2v21L3 41Z"/>
+            <path fill="#ab4835" d="M35 24 52 14V32L35 45Z"/>
+            <path fill="none" d="M10 23 22 16 46 18M42 21v12"/>
+            <path fill="#fff7cd" d="M14 31q6 10 10 1Z"/>
+          </g>
+          <use href="#star" transform="translate(25 10) scale(.85)" fill="#9d252c"/>
+          <use href="#star" transform="translate(37 6) scale(.47)" fill="currentColor"/>
+        </svg>
+        <span id="magazine"></span>
+      </div>
+      <span id="byline"></span>
+    </header>
+    <main>
+      <article>
+        <div class="spread">
+          <div class="story">
+            <div class="series">
+              <svg viewBox="0 0 30 23" aria-hidden="true"><path d="M1 2h28v19h-5l-3-6q6-5 5-11Q15 11 4 4Q4 11 9 15L6 21H1Z" fill="currentColor"/><use href="#spark" transform="translate(15 14) scale(.55)" fill="currentColor"/></svg>
+              <span id="series"></span>
+            </div>
+            <h1>
+              오늘 밤
+              <svg class="moon" viewBox="0 0 124 86" aria-hidden="true">
+                <g transform="translate(61 42) rotate(-18)">
+                  <path d="M6-33A34 34 0 1 0 35 9Q5 22-5-4Q-10-17 6-33Z" fill="#edab39"/>
+                  <path d="M-17 21Q3 36 25 16Q-8 26-8-4Q-8 13-17 21" fill="#fac756"/>
+                  <path d="M-24 3q4 6 9 1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="-18" cy="12" r="3.6" fill="#d96439"/>
+                </g>
+                <use href="#star" transform="translate(76 23) scale(.86)" fill="#aa2a33"/>
+                <use href="#star" transform="translate(18 60) scale(.7)" fill="currentColor"/>
+                <use href="#star" transform="translate(102 53) scale(.52)" fill="currentColor"/>
+                <use href="#spark" transform="translate(28 9) rotate(10) scale(.46)" fill="#ecab36"/>
+                <circle cx="46" cy="79" r="2" fill="#b62b2b"/><circle cx="97" cy="20" r="2.2" fill="currentColor"/>
+              </svg>
+              <span class="last-line"><em>거인</em>은 누구?</span>
+            </h1>
+            <p id="intro"></p>
+            <div class="rule">
+              <svg class="director" viewBox="0 0 112 112" aria-hidden="true">
+                <g stroke="#28263b" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M47 80Q47 103 29 98M58 82Q59 104 77 97" fill="none" stroke-width="3.7"/>
+                  <path d="M45 73q-12-24-26-7M18 67q-5-4-6-9m6 9-10-2m10 2-8 5" stroke-width="2.8" fill="none"/>
+                  <g transform="rotate(-14 45 50)">
+                    <path d="M22 33Q16 71 45 86L50 91 55 85Q79 73 70 33Z" fill="#e99f4b" stroke-width="2.4"/>
+                    <path d="M27 51Q31 77 48 79Q64 78 68 52Q66 41 47 40Q28 42 27 51Z" stroke="none" fill="#ffdc8d"/>
+                    <path d="M30 32Q17 0 56 13Q74 17 77 35Q68 42 16 38L17 31Z" fill="#38344f" stroke-width="2.5"/>
+                    <path d="M40 11Q34 2 50 4L47 11" fill="#705037" stroke-width="2.1"/>
+                    <path d="M28 21Q25 23 25 28M35 18l-4 8M42 17l-4 7" stroke="#d39860" stroke-width="1.6"/>
+                    <path d="M40 50v4m17-4v4" stroke-width="4"/>
+                    <circle cx="49" cy="60" r="3.3" fill="#28263b"/>
+                    <path d="M33 59h4m23 0h4" stroke="#d25234" stroke-width="4"/>
+                  </g>
+                  <path d="M63 64 94 37 104 72 66 71Z" fill="#b43237" stroke-width="2.5"/>
+                  <ellipse cx="99" cy="54.5" rx="5" ry="18" transform="rotate(-16 99 54)" fill="#f7c968" stroke-width="2.4"/>
+                  <path d="M67 79Q84 87 77 68" fill="none" stroke-width="3.2"/>
+                  <circle cx="75" cy="69" r="4.5" fill="#ffdc8d" stroke-width="2"/>
+                  <path d="m90 27 4-10m5 13 9-6m-27 1-3-9" fill="none" stroke-width="2.7"/>
+                </g>
+              </svg>
+              <p id="castingRule"></p>
+            </div>
+            <p id="setup"></p>
+          </div>
+
+          <section class="theatre" aria-label="그림자 오디션">
+            <figure aria-label="세 친구의 그림자 키 비교">
+              <div class="screen">
+                <svg class="wings" viewBox="0 0 780 380" preserveAspectRatio="none" aria-hidden="true">
+                  <use href="#branch" transform="translate(30 268) scale(.86 1.12)" color="#e5a758"/>
+                  <use href="#branch" transform="translate(750 268) scale(-.86 1.12)" color="#e5a758"/>
+                  <use href="#fold" transform="scale(.78 1)"/>
+                  <use href="#fold" transform="translate(780 0) scale(-.78 1)"/>
+                  <use href="#swag"/>
+                  <use href="#swag" transform="translate(780 0) scale(-1 1)"/>
+                </svg>
+                <svg class="badge" viewBox="0 0 100 80" aria-hidden="true">
+                  <path d="M4-4Q10 54 50 67Q90 54 96-4Z" fill="#771b33" stroke="#f0ae44" stroke-width="3"/>
+                  <path d="M10-4Q15 49 50 60Q85 49 90-4" fill="#a82738" stroke="#ffcb6b" stroke-width="1.3"/>
+                  <g transform="translate(50 27) rotate(18)" fill="#ffcd64">
+                    <path d="M-12-1Q-14 12 0 19Q14 12 12-1Z"/>
+                    <path d="M-15-3Q-15-15 0-15Q15-15 15-3Z"/>
+                    <path d="M0-14Q-1-20 4-22" stroke="#ffcd64" fill="none" stroke-width="3.5"/>
+                  </g>
+                  <use href="#star" transform="translate(26 19) scale(.48)" fill="#ffe099"/>
+                  <use href="#star" transform="translate(75 15) scale(.55)" fill="#ffe099"/>
+                </svg>
+                <div class="plot" aria-hidden="true">
+                  <div class="ruler"></div>
+                  <div id="actors" class="columns"></div>
+                </div>
+              </div>
+              <figcaption>
+                <div id="readings" class="columns"></div>
+                <div class="key">
+                  <span><span class="dash"></span>처음 키 (조명 100cm)</span>
+                  <span><span class="measure"></span>자란 길이</span>
+                </div>
+              </figcaption>
+            </figure>
+            <fieldset>
+              <legend class="sr-only">막에서 조명까지의 거리를 선택하세요</legend>
+              <div class="control-name">
+                <svg viewBox="0 0 48 45" aria-hidden="true"><use href="#lamp"/></svg>
+                <div>조명을 옮겨 봐요 <span>막에서 조명까지</span></div>
+              </div>
+              <div class="stops"></div>
+            </fieldset>
+            <div class="verdict">
+              <svg viewBox="-20 -15 40 25" aria-hidden="true"><use href="#crown"/></svg>
+              <p role="status" aria-atomic="true" id="cast"></p>
+            </div>
+          </section>
+        </div>
+        <section class="behind">
+          <div class="explanation">
+            <h2>막 뒤를 살짝 들춰 볼까요?</h2>
+            <p id="closing"></p>
+          </div>
+          <figure class="positions">
+            <figcaption>막에서 인형까지의 거리와 실제 키</figcaption>
+            <div class="rail"></div>
+          </figure>
+        </section>
+        <footer><p id="note"></p><svg viewBox="-12 -12 24 24" aria-hidden="true"><use href="#star"/></svg></footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>
