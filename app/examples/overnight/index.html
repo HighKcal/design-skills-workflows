@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff2cc">
+<title>산 너머 한 밤</title>
+<style>
+:root {
+  color-scheme:light;
+  --ink:#163e35; --forest:#153d33; --paper:#fffaf0; --faint:#e2ddc8;
+  --soft:#536a5a; --accent:#e86132; --mark:#1f624c; --ochre:#ffd672;
+  --space:clamp(16px,5.4vw,30px);
+  font:100%/1.42 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;
+  color:var(--ink); background:#e6e5cf;
+  -webkit-text-size-adjust:100%; text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul{margin:0;padding:0}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);overflow-wrap:anywhere;word-break:keep-all;letter-spacing:-.035em}
+svg{display:block;pointer-events:none}
+button{
+  font:inherit;color:inherit;letter-spacing:inherit;position:relative;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  min-width:0;min-height:46px;line-height:1.4;
+  border:0;border-radius:0;background:none;padding:0;
+  text-decoration:none;touch-action:manipulation;
+  -webkit-appearance:none;appearance:none;
+  -webkit-user-select:none;user-select:none;
+}
+button:disabled,button[aria-disabled=true]{cursor:default}
+button:focus-visible {outline:3px solid #005fb7;outline-offset:2px;border-radius:8px;z-index:1}
+button:enabled:not([aria-disabled=true]):active{background-color:#e3e8d5}
+[hidden]{display:none!important}
+.sr{position:fixed;left:0;top:0;width:1px;height:1px;clip-path:inset(50%);pointer-events:none}
+#camp{margin:auto;background:var(--paper);max-width:540px;min-height:100vh;min-height:100svh}
+#intro{isolation:isolate}
+#sky{
+  position:relative;color:var(--forest);padding:calc(env(safe-area-inset-top) + 7%) 0 0 5.7%;
+  background:linear-gradient(#fff5d6,#ffe9b5);
+}
+#sky::after{content:"";display:block;padding-bottom:24%}
+#art{position:absolute;inset:auto 0 0;width:100%;height:auto;z-index:0}
+#word{width:57%;position:relative;margin:0 0 8px;transform:rotate(-2deg)}
+#summary{
+  line-height:1.35;display:flex;align-items:center;gap:0 .35em;position:relative;flex-wrap:wrap;
+  width:64%;font-size:.9rem;font-weight:550;
+}
+#summary strong{font-weight:850;font-size:1.14em}
+#summary .amount{font-family:inherit;font-variant-numeric:tabular-nums}
+.star,.nyx,#sky .night{display:none}
+#sky .ridge1{fill:#adc1a5}
+#sky .ridge2{fill:#72a08a}
+#sky .ridge3{fill:#3d796a}
+#sky .ridge4{fill:#235645}
+#sky .dark{fill:#153d33}
+#sky .haze{fill:#fff1c7}
+#sky .snow{fill:#ffeabc}
+#sky .stripe{stroke:#f8e4ae}
+#sky .cloud{fill:#fff9e6}
+#sky .wall{fill:#f49a30}
+#sky .flap{fill:#ffcf58}
+#sky .shade{fill:#ce5527}
+#sky .rope{stroke:#ffefb0}
+#sky .tentline{stroke:#683c22}
+#sky .light{fill:#fff3ad}
+body[data-phase="1"]{--forest:#172e3c;--ink:#1a3943;--soft:#50606a;--mark:#245e71}
+body[data-phase="1"] #sky{background:linear-gradient(#192e47,#66879b);color:var(--paper)}
+body[data-phase="1"] #sky .day{display:none}
+body[data-phase="1"] #sky .night{display:initial}
+body[data-phase="1"] #sky .ridge1{fill:#778c98}
+body[data-phase="1"] #sky .ridge2{fill:#536f84}
+body[data-phase="1"] #sky .ridge3{fill:#3f6475}
+body[data-phase="1"] #sky .ridge4{fill:#304f61}
+body[data-phase="1"] #sky .dark{fill:#172e3c}
+body[data-phase="1"] #sky .haze{fill:#70879b}
+body[data-phase="1"] #sky .snow{fill:#c2c7be}
+body[data-phase="1"] #sky .stripe{stroke:#587a8a}
+body[data-phase="1"] #sky .cloud{fill:#557185}
+body[data-phase="1"] #sky .wall{fill:#e17132}
+body[data-phase="1"] #sky .flap{fill:#f9bd4c}
+body[data-phase="1"] #sky .shade{fill:#923d32}
+#phases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:7px 3% 0;background:var(--forest);color:var(--paper)}
+#phases button{border-radius:15px 15px 0 0;gap:6px;padding:10px 5px 12px;min-height:50px;font-size:.97rem;font-weight:650;flex-wrap:wrap}
+#phases button:focus-visible{outline-color:#58b1ff;outline-offset:-4px}
+#phases button[aria-pressed="true"]{background:var(--paper);color:var(--ink);font-weight:800}
+#phases button[aria-pressed="false"]:active{background:#356253}
+#phases svg{width:21px;flex-shrink:0}
+#phases button[aria-pressed="false"] svg{color:#f8da8a}
+#phases button[aria-pressed="true"] svg{color:#b94c20}
+#phases .dayofweek{font-size:.83em;white-space:normal}
+#bags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 var(--space);border-bottom:1.5px solid #b6c3ac}
+#bags button{flex-direction:column;padding:13px 0 11px;gap:3px;font-weight:600;font-size:.92rem;color:var(--soft)}
+#bags button[aria-pressed=true]{font-weight:850;color:var(--ink)}
+#bags button[aria-pressed=true]::after{
+  content:"";position:absolute;inset:auto 3% -2px;height:4px;background:var(--mark);border-radius:5px;
+}
+#bags button svg{height:clamp(44px,6.8vh,58px);max-width:83%;margin-bottom:2px;transform:rotate(-4deg)}
+#bags button[aria-pressed=false] svg{filter:saturate(.75);transform:scale(.91) rotate(3deg)}
+#bags button:nth-child(2) svg{transform:rotate(-1deg)}
+#bags button:nth-child(2)[aria-pressed=false] svg{transform:scale(.91)}
+#bags small{font:650 .816rem/1.15 ui-rounded,system-ui,sans-serif;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+#bags [aria-pressed=true] small{color:var(--mark);font-weight:800}
+#bags small[data-complete=true]::before{content:"✓ ";font-weight:800}
+#checklist{padding:6px var(--space) calc(env(safe-area-inset-bottom) + 13px)}
+#bagTitle{display:none}
+#items{display:flex;flex-direction:column;min-height:clamp(224px,33vh,294px)}
+#items button{
+  width:100%;text-align:left;justify-content:start;min-height:clamp(56px,8.25vh,74px);
+  display:grid;grid-template-columns:43px minmax(0,1fr) auto 31px;
+  gap:clamp(9px,3.2vw,18px);padding:8px 5px 8px 0;
+  border-bottom:1px dashed #d5d5be;
+}
+#items .picture{width:43px}
+#items .name{font-size:1.1rem;font-weight:700;line-height:1.38}
+#items .qty{font-size:.93rem;font-weight:500;color:var(--soft);text-align:right}
+.tick{
+  place-self:center;display:grid;place-items:center;
+  width:28px;height:28px;background:#fffefa;border:2px solid #7b8b75;border-radius:8px;
+}
+.tick svg{width:22px;visibility:hidden;color:#fff}
+[aria-checked=true] .tick{background:var(--mark);border-color:var(--mark)}
+[aria-checked=true] .tick svg{visibility:visible}
+[aria-checked=true] .name{color:var(--soft);text-decoration:line-through;text-decoration-thickness:1.5px}
+[aria-checked=true] .picture{opacity:.76}
+#actions{padding-top:17px}
+.primary{
+  background:var(--forest);color:white;gap:10px;width:100%;border-radius:13px;
+  font-size:1.06rem;font-weight:760;min-height:56px;padding:13px;line-height:1.44;
+}
+.primary svg{width:25px;flex-shrink:0;color:var(--ochre)}
+.primary:enabled:not([aria-disabled=true]):active{background:#265b4d}
+.primary[aria-disabled=true]{background:#e1ead7;color:var(--mark)}
+.primary[aria-disabled=true] svg{color:var(--mark)}
+#sub{display:flex;justify-content:space-between;align-items:stretch;margin-top:4px;gap:8px}
+#sub button{font-size:.856rem;gap:4px;line-height:1.45;font-weight:635;min-height:50px}
+#sub button:active{border-radius:8px}
+#sub svg{width:17px;flex-shrink:0}
+#undo{color:var(--mark);margin-right:auto}
+#clear{margin-left:auto;color:var(--soft)}
+#clear[aria-disabled=true]{opacity:.54}
+#empty{display:flex;min-height:clamp(224px,33vh,294px);flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;padding:18px 0}
+#empty svg{width:74px}
+#empty h3{font-size:1.1rem}
+#empty p{font-size:.941rem;color:var(--soft);max-width:17em}
+.warning{font-size:.9rem;line-height:1.5;color:#993613;padding:10px}
+dialog{box-sizing:border-box;color:var(--ink);padding:22px;border:none;border-radius:20px;background:var(--paper);max-width:min(92%,390px);max-height:85vh;max-height:85dvh;width:100%;margin:auto}
+dialog::backdrop{background:rgba(13,34,28,.62)}
+#question{font-size:1.34rem;font-weight:800;line-height:1.43}
+#why{font-size:1rem;margin:9px auto 10px;color:var(--soft)}
+#removing{list-style:none;display:flex;flex-wrap:wrap;gap:5px 12px;margin-bottom:20px}
+#removing li{font-size:.95rem;font-weight:650}
+#removing li::before{content:"− ";color:#b13512;font-weight:700}
+#choices{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr);gap:10px}
+#choices button{background:#e1e6d6;border-radius:12px;font-weight:700;min-height:52px;padding:6px}
+#choices #yes{color:white;background:#a5381a}
+#choices #yes:active{background:#762412}
+html:has(dialog[open]){overflow:hidden}
+@media (max-height:680px){
+  #bags button{padding-block:9px}
+  #items button{min-height:54px}
+  #items{min-height:216px}
+  #actions{padding-top:12px}
+  .primary{min-height:51px}
+}
+@media (min-width:690px) and (orientation:landscape) {
+  #camp{display:grid;grid-template-columns:minmax(338px,45%) minmax(0,1fr);max-width:1000px}
+  #intro{display:flex;flex-direction:column;border-right:1px dashed #b3baa8}
+  #sky{flex-grow:1;min-height:180px;display:flex;flex-direction:column;justify-content:center}
+  #word{width:78%;margin-bottom:16px}
+  #summary{font-size:1.04rem}
+  #bags{margin:0 14px 20px}
+  #bags button{padding-block:20px 16px}
+  #bags button svg{height:56px}
+  #checklist{align-self:center;padding:calc(20px + env(safe-area-inset-top)) 25px calc(12px + env(safe-area-inset-bottom))}
+  #bagTitle{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:7px;border-bottom:2px solid var(--mark);padding:0 0 12px;font-size:1.45rem}
+  #bagTitle small{font-size:1rem;color:var(--soft);white-space:normal}
+  #items{min-height:clamp(224px,47vh,310px)}
+  #items button{min-height:clamp(56px,11.75vh,78px)}
+  #actions{padding-top:21px}
+}
+@media (prefers-reduced-motion:no-preference){
+  #bags button svg{transition:transform .2s}
+  @keyframes draw{from{stroke-dashoffset:28}to{stroke-dashoffset:0}}
+  .tick svg path{stroke-dasharray:28}
+  [aria-checked=true] .tick svg path{animation:draw .2s ease-out}
+}
+@media (forced-colors:active){
+  button{border:1px solid ButtonText}
+  button[aria-pressed=true]{outline:3px solid Highlight;outline-offset:-4px}
+}
+</style>
+</head>
+<body>
+<main id="camp">
+<div id="intro">
+<header id="sky">
+<!-- scene -->
+<svg id="art" viewBox="0 0 390 167" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+  <g id="pine">
+    <path d="M-.7 -47L-2 -42L-1 -42L-4 -37L-3 -37L-7 -32L-4 -33L-8 -27L-4 -29L-10 -22L-8 -22L-11 -18L-6 -20L-13 -12L-9 -13L-14 -8L-6 -10L-9 -6L-2 -8L-1.5 1H2L1.5 -9L9 -7L6 -11L15 -8L9 -14L12 -13L6 -20L11 -18L9 -22L11 -21L5 -28L8 -27L4 -33L7 -32L3 -37L4 -37L1 -43L2 -42Z"/>
+  </g>
+  <g id="cedar">
+    <path d="M0 -87L-3 -78L-2 -79L-6 -73L-2 -75L-4 -72L-3 -72L-8 -67L-2 -69L-6 -64L-5 -64L-11 -60L-3 -62L-6 -59L-5 -59L-12 -53L-6 -54L-8 -52L-4 -53L-11 -47L-9 -47L-14 -43L-8 -44L-9 -42L-3 -44L-8 -38L-6 -38L-16 -31L-9 -32L-12 -29L-3 -32L-6 -28L-5 -28L-11 -24L-10 -24L-17 -20L-10 -21L-12 -19L-7 -20L-1 -24L-2 2H2L1 -25L8 -20L13 -19L11 -21L18 -20L9 -26L11 -26L4 -33L12 -30L10 -33L16 -32L8 -38L9 -38L4 -44L11 -41L9 -44L14 -43L5 -51L9 -50L6 -54L11 -53L5 -60L7 -59L4 -62L10 -60L5 -65L6 -64L3 -70L8 -67L3 -74L5 -73L2 -79L3 -78Z"/>
+  </g>
+  <g id="swallow"><path d="M-10 -2Q-5 -3 0 1Q5 -4 11 -3Q6 -2 .7 4Q-2 1 -10 -2Z"/></g>
+  <g id="spark"><path d="M0 -5Q1 -1 4 0Q1 1 0 5Q-1 1 -4 0Q-1 -1 0 -5Z"/></g>
+  <g id="grove">
+    <use href="#pine" transform="translate(0 0) scale(.46 .5)"/>
+    <use href="#pine" transform="translate(7 1) scale(.62 .69)"/>
+    <use href="#pine" transform="translate(15 1) scale(.6 .45)"/>
+    <use href="#pine" transform="translate(20 1) scale(.48 .56)"/>
+    <use href="#pine" transform="translate(25 0) scale(.65 .75)"/>
+    <use href="#pine" transform="translate(34 1) scale(.48 .5)"/>
+  </g>
+</defs>
+<g class="day">
+  <path fill="#ffd187" d="M273 65C257 42 275 13 298 12C326 11 342 42 329 63C312 85 286 80 273 65Z"/>
+  <path fill="#f9783c" d="M299 16C319 16 335 35 327 55C320 76 290 82 276 61C262 39 276 17 299 16Z"/>
+  <g class="dark">
+    <use href="#swallow" transform="translate(235 66) rotate(-11) scale(.74)"/>
+    <use href="#swallow" transform="translate(251 52) rotate(8) scale(.55)"/>
+    <use href="#swallow" transform="translate(217 75) rotate(3) scale(.47)"/>
+  </g>
+</g>
+<g class="night" fill="#ffecae">
+  <path d="M312 16Q286 15 282 35C276 62 312 76 327 52C309 57 291 32 312 16Z"/>
+  <use href="#spark" transform="translate(258 41)"/>
+  <use href="#spark" transform="translate(228 63) scale(.66)"/>
+  <use href="#spark" transform="translate(339 14) scale(.72)"/>
+  <circle cx="247" cy="12" r="1.2"/><circle cx="202" cy="76" r="1.1"/>
+  <circle cx="351" cy="54" r="1.3"/><circle cx="323" cy="33" r="1.5"/>
+  <circle cx="115" cy="16" r="1.2"/><circle cx="16" cy="22" r="1.2"/>
+  <circle cx="178" cy="69" r="1.4"/><circle cx="269" cy="62" r="1.1"/>
+</g>
+<g class="cloud">
+  <path d="M251 55L270 52L272 50L290 50L293 53L311 54L264 56Z"/>
+  <path d="M313 32L337 30L344 27L351 27L359 30L377 32Z"/>
+  <path d="M315 37L324 36L331 37L323 38Z"/>
+  <path d="M162 88L181 86L188 83L201 83L206 86L224 88Z"/>
+</g>
+<path class="ridge1" d="M0 95L9 92L22 100L33 99L49 105L62 98L70 101L79 96L110 110L133 102L139 104L150 99L168 102L193 94L201 96L222 89L237 90L266 78L275 79L291 68L301 70L329 50L339 54L345 51L370 68L390 58V166H0Z"/>
+<path class="snow" d="M292 69L303 69L329 50L339 54L345 51L364 64L347 58L345 61L336 56L331 58L328 55L317 65L322 58L306 70Z"/>
+<g class="ridge2">
+  <path d="M0 108L22 104L35 107L62 105L81 113L97 112L117 108L130 109L151 103L158 105L175 99L182 101L196 96L217 101L242 90L255 94L292 83L317 79L333 82L349 72L362 75L390 61V167H0Z"/>
+  <use href="#grove" transform="translate(340 79) scale(.85 .38)"/>
+  <use href="#grove" transform="translate(317 84) scale(.7 .27)"/>
+  <use href="#grove" transform="translate(232 96) scale(.72 .3)"/>
+  <use href="#grove" transform="translate(190 101) scale(.85 .24)"/>
+</g>
+<g class="ridge3">
+  <path d="M0 110L21 111L37 117L68 117L85 122L97 119L119 118L129 113L143 114L158 111L175 112L196 107L213 109L233 106L259 107L270 100L298 104L323 92L344 91L382 70L390 73V167H0Z"/>
+  <use href="#grove" transform="translate(26 121) scale(.88 .48)"/>
+  <use href="#grove" transform="translate(64 124) scale(.83 .46)"/>
+  <use href="#grove" transform="translate(110 119) scale(.8 .34)"/>
+  <use href="#grove" transform="translate(137 116) scale(.65 .48)"/>
+  <use href="#grove" transform="translate(162 115) scale(.7 .67)"/>
+  <use href="#grove" transform="translate(189 110) scale(.7 .45)"/>
+  <use href="#grove" transform="translate(211 111) scale(.76 .53)"/>
+  <use href="#grove" transform="translate(276 106) scale(.95 .76)"/>
+  <use href="#grove" transform="translate(315 105) scale(.75 .67)"/>
+  <use href="#grove" transform="translate(330 101) scale(.88 .9)"/>
+</g>
+<path class="haze" d="M56 128L167 113L230 114L251 136L113 149Z"/>
+<path class="ridge2" d="M119 124L224 118L156 124L212 124L133 127L171 129L117 133L70 130Z"/>
+<path class="stripe" fill="none" d="M113 127H145M155 126H169M167 121H191M176 127H195M136 131H156"/>
+<g class="ridge4">
+  <path d="M0 109L23 116L42 115L83 126L136 132L164 138L196 135L209 127L231 125L285 125L315 117L337 110L390 97L390 167H0Z"/>
+  <use href="#pine" transform="translate(44 125) scale(.82 .58)"/>
+  <use href="#pine" transform="translate(70 128) scale(.67 .66)"/>
+  <use href="#grove" transform="translate(86 135) scale(.72 .58)"/>
+  <use href="#cedar" transform="translate(221 132) scale(.87 .6)"/>
+  <use href="#pine" transform="translate(235 133) scale(.85 .85)"/>
+  <use href="#cedar" transform="translate(334 123) scale(.74 .74)"/>
+  <use href="#cedar" transform="translate(313 132) scale(.98 .75)"/>
+  <use href="#pine" transform="translate(363 113) scale(1.16 1.8)"/>
+</g>
+<g class="dark">
+  <path d="M0 120L51 132L81 140L114 145L185 149L201 146L251 144L306 137L343 122L366 121L390 109V167H0Z"/>
+  <use href="#cedar" transform="translate(4 135) scale(.95 .84)"/>
+  <use href="#pine" transform="translate(22 133) scale(.86 .86)"/>
+  <use href="#pine" transform="translate(33 140) scale(.85 .72)"/>
+  <use href="#cedar" transform="translate(51 148) scale(.76 .5)"/>
+  <use href="#grove" transform="translate(60 145) scale(.88 .49)"/>
+  <use href="#cedar" transform="translate(385 156) scale(1.59 1.72)"/>
+  <use href="#cedar" transform="translate(361 142) scale(1.24 1.24)"/>
+  <use href="#pine" transform="translate(341 143) scale(1.16 1.1)"/>
+  <path d="M135 147L130 140L135 142L133 136L141 144L141 138L145 144L152 141L150 146Z"/>
+</g>
+<g fill="none" stroke="#163e35" stroke-width="1.6" stroke-linecap="round">
+  <path d="M163 141L166 86M166 90Q200 111 255 83" stroke-width="1.5"/>
+  <path d="M162 142L166 89M168 89L133 142" stroke-width="1"/>
+</g>
+<path fill="#f57841" d="M174 95L184 97L175 105ZM228 91L238 88L235 99Z"/>
+<path fill="#ffda72" d="M187 98L197 98L192 107ZM215 94L225 91L222 102Z"/>
+<path fill="#fff3ce" d="M201 97L211 96L206 106Z"/>
+<g class="rope" stroke-width="1" fill="none">
+  <path d="M254 82L187 144M254 82L292 146M293 92L344 139"/>
+</g>
+<path fill="#d2873e" d="M187 147L204 136L316 132L336 140L319 142L324 145L253 152L217 151Z"/>
+<path class="wall" d="M253 81L297 89Q309 117 328 137L274 145Z"/>
+<path class="flap" d="M253 81Q225 119 198 141L274 146Q258 114 253 81Z"/>
+<path class="shade" d="M253 81Q264 108 280 132L275 145Q258 117 253 81ZM270 85L297 89L300 95Z"/>
+<path class="shade" d="M214 139Q237 115 250 92L257 143Z"/>
+<path fill="#683d28" d="M218 139Q240 116 250 99L249 141Z"/>
+<path fill="#213f35" d="M229 139L250 116L249 141Z"/>
+<path fill="#f9902e" d="M250 94L233 138L247 119Z"/>
+<path class="flap" d="M219 138L230 128L236 130L243 138Z"/>
+<path fill="#ffedab" d="M245 142L251 98L254 141Z"/>
+<path stroke="#a4571d" stroke-width="1.1" fill="none" d="M280 87Q290 115 306 139M253 81L297 89M213 142L275 146L327 137"/>
+<g fill="#fff1a6">
+  <path d="M253 80L290 85L297 89L274 86Z"/>
+  <path d="M284 107L297 108L304 119L289 119Z"/>
+</g>
+<path stroke="#af5829" fill="none" d="M292 106L298 121M287 113L301 114"/>
+<path class="tentline" fill="none" stroke-width="1.2" d="M253 76L255 84M248 78L255 84M296 85L299 91M190 140L188 146M345 135L343 142"/>
+<g fill="#ffda77">
+  <path d="M172 144L151 148L157 150L139 151L155 153L171 151L184 153L181 148L193 144Z"/>
+  <path d="M213 154L240 155L221 156ZM261 153L282 152L276 154Z"/>
+</g>
+<path stroke-width="3.7" stroke="#563820" stroke-linecap="round" d="M158 148L180 143M161 143L178 148"/>
+<path fill="#f67d2e" d="M165 144C154 137 165 135 164 122Q170 125 171 132L176 126C174 136 184 141 173 145Z"/>
+<path fill="#fff3a6" d="M166 145Q161 140 169 133Q169 139 173 136Q176 141 171 145Z"/>
+<path fill="#ffdd72" d="M170 120L172 115L172 120ZM180 122L182 119L182 122ZM163 116L162 112L164 114Z"/>
+<path class="dark" d="M293 149L301 140L307 145L311 134L314 139L326 129L326 139L337 136L347 142L357 146L349 160Z"/>
+<g class="ridge3"><path d="M48 155L44 146L51 152L50 144L56 153L61 148L57 157ZM103 158L91 148L105 155L100 146L108 155L112 151L112 160ZM343 151L337 144L343 147L344 142L348 148L355 143L351 151Z"/></g>
+</svg>
+<h1>
+<span class="sr">산 너머 한 밤</span>
+<svg id="word" aria-hidden="true" viewBox="0 0 235 49">
+<g stroke="currentColor" stroke-linejoin="round" stroke-width="1.6" fill="currentColor" fill-rule="evenodd">
+<path d="M12 4L19 5L17 11Q19 16 26 19L23 25Q17 22 14 17Q9 25 4 27L1 22Q10 16 12 4ZM29 3L36 2V12L42 11V17L36 18V29H29ZM8 31L15 30L16 39L37 38L38 44L9 46Z"/>
+<path d="M51 8L58 7L59 30L73 28L74 34L52 37ZM65 18L79 17V3H86L85 43L78 44L79 23L65 24Z"/>
+<path d="M94 8L114 7L115 35L94 36ZM100 14L101 30L108 29V13ZM117 18L125 17L124 5L131 4L132 43L125 44V23L117 24Z"/>
+<path d="M151 1L164 2V6L150 5ZM144 9L169 8V13L143 14ZM157 15C170 14 171 30 157 30C143 31 143 15 157 15ZM157 19C151 19 151 26 157 26C163 26 163 19 157 19ZM173 4L180 3V13L186 12L187 18L180 19L179 31H172ZM150 33L157 32L158 40L181 39V45L151 46Z"/>
+<path d="M192 5L198 4L199 11L208 10L209 4H215L214 25L193 26ZM199 16L199 21L208 20V15ZM220 3L227 2L226 11L233 10V16L226 17V26H219ZM196 30L225 29L226 45L197 46ZM203 35V41L219 40V34Z"/>
+</g>
+</svg>
+</h1>
+<p id="summary"></p>
+</header>
+<div id="phases" role="group" aria-label="캠핑 일정">
+  <button data-phase="0" aria-pressed="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="5"/><path d="M12 1V3M12 21V23M1 12H3M21 12H23M4.5 4.5L6 6M18 18L19.5 19.5M4.5 19.5L6 18M18 6L19.5 4.5"/>
+    </svg>
+    <span class="dayofweek">금요일</span> <span>짐 싸기</span>
+  </button>
+  <button data-phase="1" aria-pressed="false">
+    <svg viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" stroke-width="1.9" fill="none" aria-hidden="true">
+      <path d="M11 3C1 4 0 18 10 21C15 22 20 20 21 14C14 17 7 10 11 3Z"/><path d="M18 2L19 5L22 6L19 7L18 10L17 7L14 6L17 5Z" fill="currentColor" stroke="none"/>
+    </svg>
+    <span class="dayofweek">일요일</span> <span>짐 확인</span>
+  </button>
+</div>
+<div id="bags" role="group" aria-label="가방 선택">
+<button data-bag="0" aria-pressed="true">
+<svg viewBox="0 0 90 59" aria-hidden="true">
+<g fill="none" stroke="#273e35" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+  <path d="M35 19C34 7 39 3 47 3C56 3 59 9 59 19" stroke-width="4.8"/>
+  <path fill="#d8753c" d="M17 17L72 15C87 15 90 47 77 52L17 54C4 54 4 17 17 17Z"/>
+  <path fill="#f69553" d="M17 13L71 12Q76 13 79 18L84 26Q85 33 78 33L19 36Z"/>
+  <path fill="#ef8145" d="M18 14C30 14 33 53 19 54C1 56 1 15 18 14Z"/>
+  <path d="M16 20C9 23 9 46 15 48" stroke="#ffd185" stroke-width="3"/>
+  <path d="M20 17L66 16" stroke-width="1.6"/>
+  <path d="M31 14L34 52L39 53L36 13ZM63 13L65 52H71L68 13Z" fill="#415343"/>
+  <path d="M4 25L10 23L11 34L4 36Z" fill="#f7cb73"/>
+  <path fill="#fff2cb" d="M42 20H58V30H42Z" stroke-width="1.6"/>
+  <path d="M46 27L49 23L53 27L55 25" stroke-width="1.5"/>
+  <path d="M30 32L40 31V37L30 38ZM62 31L72 30V36L62 37Z" stroke-width="1.8" fill="#ffd76f"/>
+  <path d="M45 40H59M46 45H56" stroke-width="1.6" opacity=".72"/>
+</g>
+</svg>
+<span>텐트 가방</span><small></small>
+</button>
+<button data-bag="1" aria-pressed="false">
+<svg viewBox="0 0 90 59" aria-hidden="true">
+<g stroke="#273e35" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4">
+  <path d="M25 18Q26 3 35 4L58 5Q65 4 66 18" fill="none" stroke-width="4"/>
+  <path d="M13 17L77 16L74 49Q73 55 68 55H22Q16 54 16 49Z" fill="#69afa9"/>
+  <path d="M14 22L28 22L30 54L20 54Q15 53 15 46Z" fill="#47827e"/>
+  <path d="M12 17Q12 12 17 12L73 11Q78 11 79 16V23L12 24Z" fill="#f4d69a"/>
+  <path d="M28 14V24M32 28L34 50M69 27L68 50" fill="none" stroke-width="1.5"/>
+  <path d="M11 24H21L22 34H12Z" fill="#ffc257"/>
+  <path d="M39 32H64L63 49L40 50Z" fill="#90cfc0" stroke-width="1.6"/>
+  <path d="M39 32L64 31L64 38L39 39Z" fill="#f8e1b7" stroke-width="1.8"/>
+  <path d="M48 34H54V40H48Z" fill="#f17c41" stroke-width="1.5"/>
+  <path d="M36 25H41V29H36ZM60 24H65V28H60Z" fill="#354e3d" stroke-width="1.5"/>
+  <path d="M31 16L70 16" stroke="white" opacity=".6" stroke-width="1.6"/>
+</g>
+</svg>
+<span>주방 가방</span><small></small>
+</button>
+<button data-bag="2" aria-pressed="false">
+<svg viewBox="0 0 90 59" aria-hidden="true">
+<g stroke="#273e35" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="none" stroke-width="4" d="M38 13Q36 2 45 3Q53 3 52 13M61 14Q76 34 66 50"/>
+  <path fill="#a77b37" d="M28 16L64 15L65 53L26 54Z"/>
+  <path fill="#f3b943" d="M25 22L60 21L63 50Q64 56 55 56H33Q24 56 25 49Z"/>
+  <path fill="#e68c42" d="M19 35L26 34V51H21Q17 50 18 45ZM61 32L70 33V49Q70 52 61 52Z"/>
+  <path fill="#ffcf5f" d="M22 13Q22 9 29 8L58 9Q66 9 66 14L65 23Q44 30 23 24Z"/>
+  <path d="M31 19H36V33H31ZM52 19H57V33H52Z" fill="#716548" stroke-width="2"/>
+  <path d="M29 26H38V30H29ZM50 26H59V30H50Z" fill="#fff2c5" stroke-width="1.5"/>
+  <path d="M34 36L53 36Q55 36 55 39L56 51L32 51L32 39Z" fill="#82a683" stroke-width="2"/>
+  <path d="M33 41L54 41M50 41V45" fill="none" stroke-width="1.8"/>
+  <path d="M39 16L44 11L49 16L44 22Z" fill="#ffedba" stroke-width="1.6"/>
+  <path d="M23 15L34 14" stroke="#fff0a1" stroke-width="2"/>
+</g>
+</svg>
+<span>가족 배낭</span><small></small>
+</button>
+</div>
+</div>
+<section id="checklist" aria-labelledby="bagTitle">
+<h2 id="bagTitle"></h2>
+<div id="items" role="group"></div>
+<div id="empty" hidden>
+  <svg viewBox="0 0 90 90" aria-hidden="true">
+    <g stroke="#233f34" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M35 28Q23 4 43 4Q64 4 54 28"/>
+      <path fill="#548f73" d="M30 28L36 21H53L60 28L67 39H21Z"/>
+      <path fill="#ffda7a" d="M29 40H60L62 72H27Z"/>
+      <path fill="#f99441" d="M38 70Q33 61 46 49Q44 55 50 57Q57 63 51 70Z"/>
+      <path d="M25 38Q16 49 24 71M63 38Q72 49 65 71M36 26H53"/>
+      <path fill="#568d72" d="M23 70H65L69 81H20Z"/>
+      <path stroke="#dc8541" d="M75 50L85 46M74 60L82 64M16 52L5 49M15 61L8 65"/>
+    </g>
+  </svg>
+  <h3></h3><p></p>
+</div>
+<div id="actions">
+<button id="batch" class="primary">
+<svg viewBox="0 0 28 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7">
+<path d="M2 12L8 18L19 6M15 17L17 19L26 9"/>
+</svg>
+<span></span>
+</button>
+<div id="sub">
+<button id="undo" hidden>
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.15">
+<path d="M3 10H14Q21 10 21 17V19M9 4L3 10L9 16"/>
+</svg>
+<span></span>
+</button>
+<button id="clear">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.15">
+<path d="M3 10A9 9 0 1 1 6 19M2.5 3V10H9"/>
+</svg>
+<span>이 가방 모두 해제</span>
+</button>
+</div>
+</div>
+<p role="alert" class="warning" hidden></p>
+<p id="live" role="status" class="sr"></p>
+</section>
+</main>
+<dialog id="confirm" aria-labelledby="question" aria-describedby="why removing">
+<h2 id="question"></h2>
+<p id="why"></p><ul id="removing"></ul>
+<div id="choices">
+<button id="cancel" autofocus>그대로 두기</button>
+<button id="yes">모두 해제</button>
+</div>
+</dialog>
+<script>
+'use strict';
+const bags = ['텐트 가방', '주방 가방', '가족 배낭'];
+const gear = [
+  [
+    ['텐트 본체','1동',`<path fill="#f7b56c" d="M3 36L21 10L35 13L45 34L28 39Z"/>
+      <path fill="#ffdd89" d="M3 36L21 10L28 39Z"/><path fill="#695341" d="M12 37L20 20L21 38Z"/>
+      <path d="M17 7L22 12L23 7M37 11L35 14M27 17L34 30M26 38L44 34"/>
+      <path d="M31 20L36 19L39 25L34 26Z" fill="#fff0b9" stroke-width="1.5"/>`],
+    ['텐트 폴대','2개',`<path d="M4 36L11 18L30 9L44 29M9 40L16 22L35 14L44 38" stroke-width="3"/>
+      <path d="M8 22L13 15L18 14L20 19L16 21L13 26ZM24 9L31 6L37 12L32 16L29 13L26 15Z" fill="#ea9051" stroke-width="1.8"/>
+      <path d="M14 30L17 25M40 27L42 31M30 16L34 14" stroke="#75a39b" stroke-width="3.4"/>`],
+    ['텐트 말뚝','8개',`<path d="M7 16Q5 10 10 9Q15 9 15 14L11 40L7 35L11 15M21 14Q20 8 25 7Q30 7 29 13L23 41L20 36L25 13M35 17Q34 11 39 10Q44 10 43 16L35 41L32 36L39 16" fill="#c5d1c4"/>
+      <path d="M8 24L13 25M22 22L27 23M36 24L40 25" stroke="#c07a35" stroke-width="3"/>`],
+    ['고무망치','1개',`<path fill="#f2b86a" d="M25 17L32 22L18 43L11 39Z"/>
+      <path fill="#597168" d="M17 4L42 19L35 31L10 16Z"/>
+      <path d="M21 7L14 18M38 17L31 28M14 35L20 39M23 24L28 27" stroke="#f8e2b6"/>
+      <path d="M17 4L21 7L14 19L10 16ZM38 16L42 19L35 31L31 28Z" fill="#354f46"/>`]
+  ],
+  [
+    ['가스버너','1대',`<path fill="#8ab2a3" d="M4 26L39 25L44 35L41 39H6L3 36Z"/>
+      <path fill="#d7decb" d="M4 26L10 16L38 16L44 26Z"/><ellipse cx="22" cy="21" rx="11" ry="4" fill="#567064"/>
+      <path d="M12 13L17 21M32 13L27 21M15 29L18 22M30 29L27 22M8 39V42M39 39V42"/>
+      <circle cx="36" cy="33" r="3" fill="#f2954b"/><path d="M9 33H20"/>`],
+    ['코펠','1세트',`<path fill="#abc7bf" d="M6 18H36V34Q36 40 21 40Q7 40 7 34Z"/>
+      <path d="M36 23H44V29H36M7 23H3V29H7M12 34Q18 37 26 35"/>
+      <ellipse cx="21" cy="18" rx="16" ry="4" fill="#d7e1d7"/><path fill="#ffb560" d="M5 17Q8 10 21 10Q34 10 37 17Z"/>
+      <path d="M18 9V6H24V9M30 26V32"/>`],
+    ['법랑 컵','3개',`<path d="M33 16Q46 14 44 25Q43 32 33 32" stroke-width="3"/>
+      <path fill="#f3d093" d="M6 12H34L33 34Q32 39 20 38Q8 39 7 34Z"/>
+      <ellipse cx="20" cy="12" rx="14" ry="4" fill="#fffcdf"/>
+      <path d="M12 30L18 22L23 28L26 24L30 30Z" fill="#56856d" stroke-width="1.5"/>`],
+    ['나무 수저','3벌',`<path fill="#e8bb81" d="M13 21C5 18 9 5 15 5Q23 6 21 14Q21 20 17 21L18 40Q16 44 13 41Z"/>
+      <path fill="#e8bb81" d="M28 6H31V41H29ZM37 7H40L39 41H37Z"/>
+      <path d="M29 13L30 13M38 14L39 14" stroke-width="5" stroke="#aa5733"/>`]
+  ],
+  [
+    ['손전등','2개',`<path fill="#5d9488" d="M11 16L29 7L37 20L31 24L17 41L9 36L18 22Z"/>
+      <path fill="#f4b85f" d="M21 10L26 4L42 19L37 25Z"/>
+      <path d="M16 29L23 34M12 33L20 38M22 22L26 26M35 4L33 8M43 8L39 12" />
+      <circle cx="24" cy="25" r="2" fill="#ffdb76"/>`],
+    ['우비','3벌',`<path fill="#f9c358" d="M15 16Q14 4 24 4Q34 4 33 15L44 21L41 35L34 33V42H14V33L7 35L4 21Z"/>
+      <path fill="#ffe3a1" d="M16 15Q23 6 32 15L24 21Z"/>
+      <path d="M24 21V41M14 23V33M34 23V33M15 29H20M29 29H34M6 29L13 27M35 27L42 29"/>`],
+    ['손수건','3장',`<path fill="#88b5ac" d="M5 16L33 10L43 34L14 41Z"/>
+      <path fill="#e18050" d="M8 9L38 5L43 31L13 35Z"/>
+      <path d="M14 9L18 35M22 8L26 34M31 6L35 32M10 15L38 11M12 23L41 19M13 30L42 26" stroke="#ffddaa"/>`],
+    ['구급함','1개',`<path d="M16 14V8Q16 6 19 6H29Q32 6 32 9V14" stroke-width="3"/>
+      <rect x="4" y="13" width="40" height="27" rx="5" fill="#f5e7ce"/>
+      <path d="M5 20H43M10 17V23M38 17V23"/><path fill="#e06e4e" stroke="none" d="M21 20H27V25H32V31H27V36H21V31H16V25H21Z"/>`]
+  ]
+];
+const select = query => document.querySelector(query);
+const all = query => [...document.querySelectorAll(query)];
+const phases = all('#phases button');
+const tabs = all('#bags button');
+const batch = select('#batch');
+const undo = select('#undo');
+const clear = select('#clear');
+const confirmBox = select('#confirm');
+const status = select('#live');
+const setPressed = (button,on) => button.setAttribute('aria-pressed',String(on));
+const setInactive = (button,off) => button.setAttribute('aria-disabled',String(off));
+const masks = gear.map(list => (1 << list.length) - 1);
+const count = mask => mask.toString(2).split('1').length - 1;
+const sum = values => values.reduce((n,mask) => n + count(mask),0);
+const label = (phase) => phase ? '일요일' : '금요일';
+const names = (bag,mask) => gear[bag].filter((item,i) => mask & (1<<i)).map(item=>item[0]);
+
+// Each bit is a named row in a particular bag. The undo mask contains only
+// rows that the latest batch checked and the camper has not touched since.
+const key = 'onecamp.kit.1';
+function fresh() {
+  return {revision:0,phase:0,bag:[0,0],checked:[[0,0,0],[0,0,0]],batch:[[0,0,0],[0,0,0]]};
+}
+function valid(data) {
+  if (!data || !Number.isSafeInteger(data.revision) || data.revision < 0 || ![0,1].includes(data.phase)) return false;
+  if (!Array.isArray(data.bag) || data.bag.length !== 2 || !data.bag.every(i=>Number.isInteger(i) && i>=0 && i<bags.length)) return false;
+  for (const matrix of [data.checked,data.batch]) {
+    if (!Array.isArray(matrix) || matrix.length !== 2 || !matrix.every(row =>
+      Array.isArray(row) && row.length === masks.length && row.every((v,b)=>Number.isInteger(v)&&v>=0&&v<=masks[b]))) return false;
+  }
+  return masks.every((mask,b) =>
+    !(data.checked[1][b] & ~data.checked[0][b]) &&
+    !(data.batch[0][b] & ~data.checked[0][b]) &&
+    !(data.batch[1][b] & ~data.checked[1][b]));
+}
+function load() {
+  let recent = fresh();
+  for (const read of [
+    ()=>localStorage.getItem(key),
+    ()=>sessionStorage.getItem(key),
+    ()=>history.state?.[key]
+  ]) {
+    try {
+      const saved = JSON.parse(read());
+      if (valid(saved) && saved.revision>recent.revision) recent = saved;
+    } catch {}
+  }
+  return recent;
+}
+function store() {
+  state.revision++;
+  const encoded = JSON.stringify(state);
+  let permanent = false, temporary = false;
+  try {
+    localStorage.setItem(key,encoded);
+    permanent = localStorage.getItem(key) === encoded;
+  } catch {}
+  try {
+    sessionStorage.setItem(key,encoded);
+    temporary = sessionStorage.getItem(key) === encoded;
+  } catch {}
+  try {
+    history.replaceState({[key]:encoded},'');
+    temporary ||= history.state?.[key] === encoded;
+  } catch {}
+  const warning = select('.warning');
+  warning.hidden = permanent;
+  if (!permanent) warning.textContent = temporary ?
+    '이 탭에만 저장했어요. 탭을 닫으면 기록을 잃을 수 있어요.' :
+    '저장하지 못했어요. 이 화면을 닫거나 새로 고치면 기록이 사라져요.';
+}
+let state = load();
+let pending = null;
+const activeBag = () => state.bag[state.phase];
+const scope = () => state.phase ? state.checked[0] : masks;
+const current = () => state.checked[state.phase][activeBag()];
+const remaining = () => scope()[activeBag()] & ~current();
+const changed = () => state.batch[state.phase][activeBag()];
+const rows = gear[0].map((_,i) => {
+  const row = document.createElement('button');
+  row.setAttribute('role','checkbox');
+  row.dataset.item=i;
+  row.innerHTML = '<svg class="picture" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="#2f463c" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"></svg>'+
+    '<span class="name"></span> <span class="qty"></span>'+
+    '<span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12L10 18L21 6"/></svg></span>';
+  select('#items').append(row);
+  row.addEventListener('click',()=>toggle(i));
+  return row;
+});
+function render() {
+  const p = state.phase, b = activeBag(), eligible = scope(), checked = state.checked[p];
+  const total = sum(eligible), done = sum(checked), size = count(eligible[b]), left = count(remaining());
+  document.body.dataset.phase = p;
+  select('meta[name=theme-color]').content = p ? '#192e47' : '#fff2cc';
+  select('#summary').innerHTML = '<span>'+(p?'챙긴 ':'전체 ')+total+'개 중</span> <strong>'+done+'개 '+(p?'확인':'챙김')+'</strong>';
+  phases.forEach((button,i)=>setPressed(button,p===i));
+  tabs.forEach((button,i)=>{
+    const n = count(checked[i]), limit = count(eligible[i]);
+    setPressed(button,b===i);
+    button.setAttribute('aria-label',bags[i]+', '+limit+'개 중 '+n+'개 '+(p?'확인':'챙김'));
+    const meter = button.querySelector('small');
+    meter.textContent = n+' / '+limit;
+    meter.dataset.complete = n>0 && n===limit;
+  });
+  select('#bagTitle').innerHTML = '<span>'+bags[b]+'</span> <small>'+(size ? left ? left+'개 남음' : (p?'모두 확인':'모두 챙김') : '챙긴 짐 없음')+'</small>';
+  select('#items').setAttribute('aria-label',label(p)+' '+bags[b]);
+  rows.forEach((row,i)=>{
+    const bit = 1 << i;
+    row.hidden = !(eligible[b] & bit);
+    row.setAttribute('aria-checked',String(Boolean(checked[b] & bit)));
+    const item = gear[b][i];
+    if (row.querySelector('.name').textContent !== item[0]) {
+      row.querySelector('.name').textContent = item[0];
+      row.querySelector('.qty').textContent = item[1];
+      row.querySelector('.picture').innerHTML = item[2];
+    }
+  });
+  select('#items').hidden = !size;
+  select('#actions').hidden = !size;
+  select('#empty').hidden = size > 0;
+  if (!size) {
+    select('#empty h3').textContent = total ? bags[b]+'에 챙긴 짐이 없어요' : '아직 챙긴 짐이 없어요';
+    select('#empty p').textContent = total ? '다른 가방을 골라 챙겨 온 물건을 확인하세요.' : '금요일 짐 싸기에서 체크한 물건만 일요일에 다시 확인할 수 있어요.';
+  }
+  select('#batch span').textContent = left ? '남은 '+left+'개 한 번에 체크' : (p?'이 가방 모두 확인했어요':'이 가방 모두 챙겼어요');
+  setInactive(batch,!left);
+  undo.hidden = !changed();
+  select('#undo span').textContent = '일괄 체크 '+count(changed())+'개 취소';
+  setInactive(clear,!current());
+}
+function commit(message) {
+  store();
+  render();
+  status.textContent = message+' · '+select('#summary').textContent;
+}
+function switchTo(p) {
+  if (p === state.phase) return;
+  state.phase = p;
+  if (p && !scope()[activeBag()]) {
+    const first = scope().findIndex(Boolean);
+    if (first !== -1) state.bag[p] = first;
+  }
+  commit(label(p)+' '+bags[activeBag()]);
+}
+function choose(b) {
+  if (b === activeBag()) return;
+  state.bag[state.phase] = b;
+  commit(bags[b]+' 선택');
+}
+function toggle(i) {
+  const p = state.phase, b = activeBag(), bit = 1 << i;
+  if (!(scope()[b] & bit)) return;
+  if (current() & bit) return remove('item',bit,rows[i]);
+  state.checked[p][b] |= bit;
+  state.batch[p][b] &= ~bit;
+  commit(gear[b][i][0]+' 체크');
+}
+function checkRest() {
+  const p = state.phase, b = activeBag(), added = remaining();
+  if (!added) return;
+  state.checked[p][b] |= added;
+  state.batch[p][b] = added;
+  commit(bags[b]+' '+names(b,added).join(', ')+' 일괄 체크');
+}
+function remove(kind,bits,from) {
+  const p = state.phase, b = activeBag();
+  if (!bits || pending) return;
+  const also = !p && (state.checked[1][b] & bits);
+  const apply = () => {
+    // Friday determines the eligible rows in both lists. Sunday only changes its own.
+    for (let leg=p;leg<=1;leg++) {
+      state.checked[leg][b] &= ~bits;
+      state.batch[leg][b] &= ~bits;
+    }
+    commit(bags[b]+' '+names(b,bits).join(', ')+' 체크 해제');
+    if (kind==='undo') batch.focus({preventScroll:true});
+    else from.focus({preventScroll:true});
+  };
+  if (kind!=='all' && !also) return apply();
+  pending = {from,apply};
+  select('#question').textContent = kind==='all' ? label(p)+' '+bags[b]+' 체크를 모두 풀까요?' :
+    kind==='undo' ? '일괄 체크한 '+count(bits)+'개를 취소할까요?' : '금요일 체크를 풀까요?';
+  select('#why').textContent = also ?
+    names(b,also).join(', ')+'의 일요일 확인 기록도 함께 풀려요.' :
+    p?'금요일에 챙긴 짐 기록은 그대로 남아요.':'직접 체크한 물건도 함께 풀려요. 다른 가방은 그대로예요.';
+  select('#removing').replaceChildren(...names(b,bits).map(name=>{
+    const li=document.createElement('li');
+    li.textContent=name;
+    return li;
+  }));
+  select('#yes').textContent = kind==='all' ? count(bits)+'개 모두 해제' : '체크 해제';
+  confirmBox.showModal();
+  select('#cancel').focus();
+}
+function resolveQuestion(proceed,event) {
+  if (!pending) return;
+  const request = pending;
+  pending = null;
+  confirmBox.close();
+  if (proceed) request.apply();
+  else request.from.focus({preventScroll:true});
+  // Do not pass a second physical tap through a newly uncovered dialog position.
+  if (event.detail>0) {
+    closedAt = {x:event.clientX,y:event.clientY,time:performance.now()};
+  }
+}
+let closedAt = null;
+document.addEventListener('click',event=>{
+  if (!closedAt || !event.detail) return;
+  const {x,y,time}=closedAt;
+  if (performance.now()-time<360 && Math.hypot(event.clientX-x,event.clientY-y)<20) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  } else closedAt=null;
+},true);
+document.addEventListener('keydown',event=>{
+  if (event.repeat && (event.key==='Enter'||event.key===' ')) event.preventDefault();
+});
+phases.forEach((button,i)=>button.addEventListener('click',()=>switchTo(i)));
+tabs.forEach((button,i)=>button.addEventListener('click',()=>choose(i)));
+batch.addEventListener('click',checkRest);
+undo.addEventListener('click',()=>remove('undo',changed(),undo));
+clear.addEventListener('click',()=>remove('all',current(),clear));
+select('#yes').addEventListener('click',event=>resolveQuestion(true,event));
+select('#cancel').addEventListener('click',event=>resolveQuestion(false,event));
+confirmBox.addEventListener('cancel',event=>{event.preventDefault();resolveQuestion(false,event)});
+render();
+</script>
+</body>
+</html>
