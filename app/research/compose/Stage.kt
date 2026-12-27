@@ -4,6 +4,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.asComposeCanvas
 import androidx.compose.ui.input.key.*
+import androidx.compose.ui.input.pointer.PointerButton
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.platform.PlatformContext
@@ -90,8 +91,16 @@ private fun json(value: Any?): String = when (value) {
 private val namedKeys = mapOf(
     "TAB" to Key.Tab, "ENTER" to Key.Enter, "SPACE" to Key.Spacebar, "ESCAPE" to Key.Escape,
     "UP" to Key.DirectionUp, "LEFT" to Key.DirectionLeft, "RIGHT" to Key.DirectionRight,
+    "A" to Key.A, "B" to Key.B, "C" to Key.C, "D" to Key.D, "E" to Key.E,
+    "F" to Key.F, "G" to Key.G, "H" to Key.H, "I" to Key.I, "J" to Key.J,
+    "K" to Key.K, "L" to Key.L, "M" to Key.M, "N" to Key.N, "O" to Key.O,
+    "P" to Key.P, "Q" to Key.Q, "R" to Key.R, "S" to Key.S, "T" to Key.T,
+    "U" to Key.U, "V" to Key.V, "W" to Key.W, "X" to Key.X, "Y" to Key.Y,
+    "Z" to Key.Z, "0" to Key.Zero, "1" to Key.One, "2" to Key.Two, "3" to Key.Three,
+    "4" to Key.Four, "5" to Key.Five, "6" to Key.Six, "7" to Key.Seven, "8" to Key.Eight,
+    "9" to Key.Nine,
     "DOWN" to Key.DirectionDown, "BACKSPACE" to Key.Backspace, "DELETE" to Key.Delete,
-    "A" to Key.A, "HOME" to Key.MoveHome, "END" to Key.MoveEnd,
+    "HOME" to Key.MoveHome, "END" to Key.MoveEnd,
     "PAGEUP" to Key.PageUp, "PAGEDOWN" to Key.PageDown
 )
 
@@ -110,7 +119,10 @@ fun main(args: Array<String>) {
         scene.render(surface.canvas.asComposeCanvas(), ++tick * 16_000_000L)
     }
     fun pointer(event: PointerEventType, point: Offset, kind: PointerType, delta: Offset = Offset.Zero) {
-        scene.sendPointerEvent(event, point, delta, ++tick * 16L, kind)
+        val changed = kind == PointerType.Mouse &&
+            (event == PointerEventType.Press || event == PointerEventType.Release)
+        scene.sendPointerEvent(event, point, delta, ++tick * 16L, kind,
+            button = if (changed) PointerButton.Primary else null)
     }
     fun capture(name: String) {
         draw()
@@ -142,14 +154,15 @@ fun main(args: Array<String>) {
                     surface = Surface.makeRasterN32Premul(host.containerSize.width, host.containerSize.height)
                 }
                 "fontScale" -> scene.density = Density(1f, row[1].toFloat())
-                "tap", "click", "drag" -> {
-                    val type = if (op == "click") PointerType.Mouse else PointerType.Touch
+                "tap", "click", "drag", "mouseDrag" -> {
+                    val dragging = op == "drag" || op == "mouseDrag"
+                    val type = if (op == "click" || op == "mouseDrag") PointerType.Mouse else PointerType.Touch
                     val start = point(1)
                     if (type == PointerType.Mouse) pointer(PointerEventType.Move, start, type)
                     pointer(PointerEventType.Press, start, type)
                     draw()
-                    val end = if (op == "drag") point(3) else start
-                    if (op == "drag") for (i in 1..12) {
+                    val end = if (dragging) point(3) else start
+                    if (dragging) for (i in 1..12) {
                         pointer(PointerEventType.Move, start + (end - start) * (i / 12f), type)
                         draw()
                     }

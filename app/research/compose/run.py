@@ -14,7 +14,7 @@ from research.compose.setup import HERE, INSTALL, JDK, artifacts, verified
 TOOLS = ("kotlin-compiler-", "kotlin-compose-compiler-", "kotlin-daemon-", "kotlin-script-",
          "kotlin-reflect-", "trove4j-")
 KEY = re.compile(r"(?:CTRL\+)?(?:SHIFT\+)?(?:TAB|ENTER|SPACE|ESCAPE|UP|DOWN|LEFT|RIGHT|"
-                 r"BACKSPACE|DELETE|A|HOME|END|PAGEUP|PAGEDOWN)")
+                 r"BACKSPACE|DELETE|[A-Z0-9]|HOME|END|PAGEUP|PAGEDOWN)")
 LOCAL = ROOT / ".local"
 
 
@@ -42,11 +42,12 @@ def plan(width, height, actions):
     for event in actions:
         check(isinstance(event, dict) and len(event) == 1, "Expected one action per row")
         op, arg = next(iter(event.items()))
-        if op in ("tap", "click", "move", "drag", "scroll"):
-            size = 4 if op in ("drag", "scroll") else 2
+        if op in ("tap", "click", "move", "drag", "mouseDrag", "scroll"):
+            dragging = op in ("drag", "mouseDrag")
+            size = 4 if dragging or op == "scroll" else 2
             check(type(arg) is list and len(arg) == size and all(type(x) is int for x in arg),
                   "Expected integer coordinates")
-            for x, y in [arg[:2], *([arg[2:]] if op == "drag" else [])]:
+            for x, y in [arg[:2], *([arg[2:]] if dragging else [])]:
                 check(0 <= x < width and 0 <= y < height, "Pointer outside viewport")
             if op == "scroll":
                 check(all(abs(n) <= 100 for n in arg[2:]) and any(arg[2:]), "Invalid wheel delta")
