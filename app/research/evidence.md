@@ -124,3 +124,28 @@
 기존 앱에서 작은 기능을 추가할 때 이전 높낮이와 현재 짚은 한 점을 계속 읽을 수 있는지 본다. 두 값을 대조한 새 구간과 기존 기준선을 넘는 모든 점, 저장할 범위가 섞이는지 먼저 읽고, 한 점과 여러 점 사이에서 입력을 바꿔 본다. 필요한 구별에 맞춰 짧은 표나 이름이 붙은 범위도 대안으로 살핀다.
 
 [정렬된 측정의 독립 대조](cases/series.py)와 [교정 자료](../tests/test_series.py)는 길이 8의 이진 배열 256개에서 경계와 바로 붙은 구간을 검사한다. 이전에 초과한 값이 더 커졌어도 새로 넘은 값과 구별한다. 예상 좌표 수가 같지만 이웃이 바뀌는 경우, 기존 한 점이 두 번 들어가는 경우를 거른다. 초가 같아도 장면이 다르면 다른 값이다. 표시가 실제로 그 초와 붙어 보이는지와 표시를 누른 뒤의 입력 대상은 별도로 판독한다.
+
+## 12. 시각을 읽을 수 있어도 간격이 다르게 보일 때
+
+[Google Calendar의 2020년 발표](https://workspaceupdates.googleblog.com/2020/07/better-visualize-shorter-meetings-in-calendar.html?m=1)는 25분 미만인 일정의 일별 보기와 인쇄 높이를 줄인 과정을 설명한다. 글자를 읽기 쉽게 하려고 한국어 등 네 언어 계정에는 기본으로 적용하지 않았다. [iPhone용 설정 설명](https://support.google.com/calendar/answer/6084644?co=GENIE.Platform%3DiOS&hl=ko)의 표에는 30분 미만 항목을 30분과 같은 크기로 표시하는 선택지가 있다. 발표의 수치와 설정의 이름은 적용 범위가 다르다. 현재 기종별 기본값은 확인하지 않았다.
+
+[Google Calendar 사용자 질문](https://support.google.com/calendar/thread/292060805/how-to-use-10-min-events-in-google-calendar?hl=en) 본문에서 작성자는 13시 50분부터 14시까지인 일정이 14시 5분까지 이어져 보인다며 10분 일정을 만드는 것 자체가 제한되는지 물었다. 실제 저장된 시각과 설정은 미확인이다. 반대로 [iPhone의 일자별·전체 목록](https://support.apple.com/ko-kr/guide/iphone/iphfd1054569/ios)을 쓰면 높이로 시간을 표현하지 않아도 된다. [월과 선택한 날의 목록을 함께 보던 사용자](https://www.reddit.com/r/iOS27/comments/1whb5zy/ios_27_calendar_why_did_apple_remove_these_two/)는 다른 화면으로 옮겨 다니지 않아 좋아했다고 썼다. 같은 글의 후속 답변에서 목록을 다시 찾았다고 했다. 하루의 빈 시간 자체를 살펴야 할 때에도 이 목록이 맞는지는 별개다.
+
+### 실제 라이브러리 대조
+
+독립적으로 공개된 FullCalendar 6.1.15의 [기본 최소 높이](https://github.com/fullcalendar/fullcalendar/blob/v6.1.15/packages/core/src/options.ts#L310)는 15다. [시간 열](https://github.com/fullcalendar/fullcalendar/blob/v6.1.15/packages/timegrid/src/TimeCol.tsx#L151-L155)에서 넘긴 값을 [배치 단계](https://github.com/fullcalendar/fullcalendar/blob/v6.1.15/packages/timegrid/src/event-placement.ts#L19-L38)가 사용한다. 실제 종료 위치와 시작에 최소 높이를 더한 위치 중 큰 값을 골라 반올림한다. 이 코드가 Apple 또는 Google 앱에 쓰였다는 근거는 없다.
+
+[실험 화면](cases/calendar.mjs)에서 도면 확인은 13시 50분에, 실측은 14시에 시작한다. **앞 일정의 끝만** 13시 59분, 14시, 14시 1분으로 바꿨다. 두 일정 배치 상자 사이의 세로 간격을 CSS px로 기록했다. 양수는 빈틈, 음수는 겹침이다. 실제로 누르는 안쪽 요소는 아래에 1px을 남긴다.
+
+| 표시 조건 | 1분 비움 | 맞닿음 | 1분 겹침 | 같은 엔진에서 서로 다른 캡처 수 |
+|---|---:|---:|---:|---:|
+| 분당 1px, 최소 15px, 종료 시각 포함 | −5 | −5 | −5 | 3 |
+| 위와 같고 종료 시각만 생략 | −5 | −5 | −5 | 1 |
+| 종료 생략, 가로로 겹치지 않게 나눔 | −5 | −5 | −5 | 1 |
+| 최소 높이 0, 종료 시각 포함 | +1 | 0 | −1 | 3 |
+| 분당 2px, 최소 15px, 종료 시각 포함 | +2 | 0 | −2 | 3 |
+| 위와 같고 첫 시작을 13시 55분으로 바꿈 | −5 | −5 | −5 | 3 |
+
+`app/`에서 `bash research/env.sh setup` 뒤 `bash research/env.sh node --test tests/calendar.test.mjs`로 재현한다. [검사](../tests/calendar.test.mjs)는 Chromium과 WebKit에서 각 18개 장면을 열고 약속을 각각 한 번씩 눌렀다. 72번 모두 선택한 일정과 콜백의 종료 시각은 실제 입력과 맞았다. 종료를 감춘 두 조건에서는 입력이 달라도 **PNG 전체가 같았다**. 최소 높이를 없애니 앞 일정의 조작부는 높이 8~10px였고 제목이 잘렸다. 두 배로 늘리면 처음 자료는 구별됐지만 시작을 5분 늦추자 다시 겹쳤다.
+
+숫자가 정확하고 탭이 성공해도 두 시간의 관계가 보장되지는 않는다. 간격이 결정을 바꾼다면 맞닿기 직전·직후를 바꿔 보고, 같은 시각축에서 달라진 경계와 글로 읽은 시간을 대조한다. 맞닿은 표식에 큰 터치 영역을 억지로 겹치지 않도록 별도 조작부도 시험한다. 다음 목적지 순서만 필요한 경우에는 목록부터 본다. 실제 사람의 인식과 스마트폰 손가락 정확도는 이 검사에서 알 수 없다.

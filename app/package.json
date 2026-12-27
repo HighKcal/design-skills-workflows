@@ -4,6 +4,9 @@
   "type": "module",
   "engines": {"node": ">=22"},
   "devDependencies": {
+    "@fullcalendar/core": "6.1.15",
+    "@fullcalendar/daygrid": "6.1.15",
+    "@fullcalendar/timegrid": "6.1.15",
     "axe-core": "4.14.1",
     "playwright": "1.66.1"
   }
