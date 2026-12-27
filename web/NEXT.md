@@ -1,17 +1,13 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-27 09:48 UTC. web/ 전담. 매번 루트에서 자기 폴더 Git 상태를 확인하고 web/에서 `python3 lab.py status`, `./with-env python3 -m research.history`를 먼저 실행한다. 현재 0001 closed · keep. 채택본과 seed가 없어 비교 기준은 스킬 미사용이다.
+2026-12-27 09:50 UTC. web/ 전담. 현재 0002 making. 채택본·seed가 없어 기준은 스킬 미사용, 후보는 기존 웹제품 변경용 web-craft를 명시 제공한다. 재개할 때마다 루트에서 자기 경로의 Git 상태를 확인하고 web/에서 `python3 lab.py status`, `./with-env python3 -m research.history`로 이전 결정을 확인한다.
 
-## 결정과 근거
+## 고정한 조건
 
-- [W1 판정](runs/0001/results.md)과 [검토 원문](runs/0001/review.md). 네 구현, 독립 시각 검토 3명·기술 검토 1명 모두 AI. 사람 평가는 없다. 후보는 두 과제에서 각기 다른 강점과 약점이 나와 미채택. 재생성하거나 판정을 바꾸지 않는다.
-- 세 엔진에서 두 과제 60개 경로 완료, 견적 3,312건 일치. 양쪽 극장의 Chromium 바로가기 후 Esc 초점 유실, 후보의 저장 실패 시 상충하는 안내, 기준의 보관 후 초점 유실을 재현했다. [포커스 연구](research/focus/README.md)와 [가림 반례](research/README.md)까지 원격 반영. 가림 테스트는 45ed0fc.
-- [입력 기록](research/REGISTRY.md)과 동결본 일치. W1의 준비 파일 원본은 로컬 work/staging-0001에 옮겼다. 공개 재현은 runs/0001/frozen을 사용한다. 로컬 비교는 runs/0001/compare.html. 촬영물·복제본·원시 로그·환경은 커밋하지 않는다.
+- [W1 결과](runs/0001/results.md) d691f3c keep. 세 브라우저에서 정상 과제를 마쳤지만 과제별 시각적 이점이 갈렸다. 후보의 저장 실패 안내와 양쪽의 특정 키보드 복귀를 추가 진단했다. 실제 사람 의견은 없다.
+- 반례 교정·실행 절차 7da8287, [원본 검증](research/README.md)과 [업무 맥락](research/operations.md) cbab049 원격 반영. 판정 조건과 식별값은 [사전 기록](research/REGISTRY.md)에 남겼다. 운영 서비스에서 가져온 자료는 가설에만 사용했다.
+- W2는 journal1·2, stock1·2의 독립 제작 4쌍. brief·bench·draft 및 runs/0002/frozen 아래 파일 변경 금지. 비교 중간에 제작자나 평가자에게 다른 쪽 기록을 전달하지 않는다. 최초 구현 뒤 최대 두 차례 자체 점검과 보정, 15분 상한. 실제 자동 호출, 실기기와 화면 낭독기, 사람 선호는 미확인이다.
 
-## 다음 실행
+## 진행 경로
 
-1. 새 과제 원본의 독립 검토와 교정 완료. [읽기 환경](research/reading-context.md)과 [업무 목록](research/operations.md)의 근거를 읽고 동등한 반복 제작과 판단 규칙을 확정한다.
-2. 과제당 제작을 반복하고 같은 가격의 다른 선택, 다른 진입 경로, 지정 항목과 미변경 항목을 구분하는 반례를 먼저 검증한다. 새 조건을 동결하기 전 이전 결과의 선호 축을 재정의하지 않는다. 실사용 스킬에는 연구용 명령이나 과제 이름을 넣지 않는다.
-3. 실제 자동 호출, 실물 기기와 화면 낭독기, 사람 평가가 남아 있다. 새 가설과 비교 근거가 없으면 같은 시험을 반복하지 않는다. 연구 방향과 재개 조건만 갱신한다.
-
-09:48 UTC. 첫 회차 d691f3c, 항목 동일성·촬영 상태와 워크플로우 교정 7da8287 원격 확인. 준비 파일 brief/journal, brief/stock의 기존 동작을 research/contracts 3개 검사로 확인하고 웹진의 동일 글 재선택·뒤로가기·폭 조절·강제 색상 문제를 수정했다. 검토자 2명의 W2 설명문 판별은 research/routing/existing.json 참조. 아직 lab.py begin 전이므로 새 판정 규칙의 반례를 먼저 확인한다.
+work/0002/ 전용 폴더에 각각 제작한다. journal1 기준 clay·후보 moss, stock1 후보 grain·기준 opal, journal2 후보 poppy·기준 violet, stock2 기준 bay·후보 mango. 슬롯에 맞춰 순차 시작한다. 먼저 진행 중인 작업을 확인하고 중복 실행하지 않는다. 완성한 원본 4파일씩을 해당 before·after 하위 out에 바이트 일치 복사 후 먼저 화면을 보고 같은 조건에서 다시 조작한다. 비교용 자료의 실제 상태와 크기를 확인한 뒤 한 번만 pair한다. 검토 원문을 잠그기 전에는 매핑을 열지 않는다.

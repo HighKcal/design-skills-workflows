@@ -8,3 +8,10 @@
 - brief `1fd921854abd4540e7a1e36037db37f2358c1423e3636025e74f3b33c30cfca5`
 - bench `6984daadb4189f64e376e59fb2d2eb0f047f6589348c1bc4b44f0ea31050eebb`
 - draft `b698bcb6e640daabc0e63773834c8f8d2ed467d87de2c47d10709009c8487e63`
+
+## 0002 · 2026-12-27 09:50 UTC
+
+- 스킬 미사용과 기존 웹제품 개선용 명시 제공의 비교. 사잇길과 Boltroom 각각 독립 제작 2쌍. 각 쌍은 별개 시각·사용 경험 검토 3명과 기술 검토. 기존 강점과 이어지는 작업을 보존하고 두 과제에서 각각 개선해야 채택한다. 사전 판정의 가상 사례 7건을 검증했다.
+- brief `cd9d50b586946a2d8c6fc1897885b5c523dd29fb21f8c6730e297c0b384ed244`
+- bench `3971358918aa10d94be61531a3b03886f88aae5ed4b379caa64e2f591fa4dc2d`
+- draft `8b2302e219994042597566faf6ee6baf2dbd225d9a6da56ab7558af0f4a055f5`
