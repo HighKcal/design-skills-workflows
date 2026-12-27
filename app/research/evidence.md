@@ -55,3 +55,16 @@
 - AndroidX [삭제 후 복원 대조 코드](https://android.googlesource.com/platform/frameworks/support/+/bc97baf5bf9f9cddbfaeeba5758104f90fb7a8ba/compose/ui/ui/src/androidInstrumentedTest/kotlin/androidx/compose/ui/focus/FocusRestorerTest.kt#396)는 자식 3에 초점을 둔 뒤 해제하고 삭제한다. 부모에 다시 요청했을 때 정한 대체 자식 2가 초점을 받는다. [그룹의 복원 지침](https://developer.android.com/develop/ui/compose/touch-input/focus/focus-restoration)대로 재진입과 삭제 직후를 별개로 시험한다. [상태 복원 시험](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/StateRestorationTester)은 로컬 상태에 한정돼 Activity 콜백의 근거로 쓸 수 없다.
 - React Native [FlatList의 selectedId 예제](https://reactnative.dev/docs/flatlist)에서는 목록 항목과 선택 상태 변경이 함께 반영되도록 extraData를 넘긴다. [Modal의 onRequestClose](https://reactnative.dev/docs/modal#onrequestclose)가 열려 있을 때 Android BackHandler 이벤트가 발생하지 않는다는 설명을 근거로 창이 열린 상태와 닫힌 뒤를 나눠 검증한다.
 - Flutter의 [접근성 초점](https://api.flutter.dev/flutter/semantics/SemanticsProperties/onDidGainAccessibilityFocus.html)은 입력 초점과 다른 노드에 있을 수 있다. [PopScope](https://api.flutter.dev/flutter/widgets/PopScope-class.html)로 팝을 막았을 때 Android와 Cupertino 경로의 iOS에서는 시도 콜백 여부마저 다르다. [restartAndRestore](https://api.flutter.dev/flutter/flutter_test/WidgetTester/restartAndRestore.html)는 직렬화한 자료로 위젯 트리를 다시 만든다. 선택, 입력, 접근성, 스크롤과 영속 상태를 각각 관찰한 만큼만 보고한다.
+
+## 7. 작성 중인 내용과 다른 화면에 이미 보이는 내용
+
+0003에서 ‘체크가 붙은 것’과 ‘두 판이 맞은 것’이 달랐다. 다음 편집 과제에서는 세 가지를 분리한다. 편집창에 되돌아온 값, 다른 사람이 보는 읽기 화면, 파일을 다시 열어 확인한 기록이다. 독립 조사와 아래 원문 재확인에 근거했다. Apple 예제와 실기기를 직접 실행한 결과는 없다.
+
+| 원문의 확인 위치 | 조건별 차이 | 옮긴 판단 |
+|---|---|---|
+| [SwiftData의 추가·편집 예제](https://developer.apple.com/documentation/swiftdata/adding-and-editing-persistent-data-in-your-app.md)에서 Design the data editor, Save와 Discard the data changes | 편집기의 상태에 입력한다. 저장할 때 새 객체를 추가하거나 기존 객체의 값을 바꾼다. 모델 자동 저장이 켜져 있어도 취소 시 원래 항목에 변경이 남지 않는 이유다. | 한 항목을 수정하다 다른 항목을 확정해 본다. 원본과 아직 다시 싣지 않은 초안이 뒤섞이는지 본다. 즉시 실행한 체크까지 일괄 보류하라는 규칙으로 쓰지 않는다. |
+| [WWDC21 10046](https://developer.apple.com/videos/play/wwdc2021/10046/) 사전 선택의 완료·취소와 [PHPickerConfiguration의 Discussion](https://developer.apple.com/documentation/photosui/phpickerconfiguration-swift.struct/preselectedassetidentifiers.md) | 취소하면 미리 선택했던 식별자가 반환된다. 이미 선택된 자료의 공급자가 새 결과에 모두 들어 있지는 않다. | 재편집의 기준과 식별자를 함께 추적한다. 결과가 빈 것처럼 보인다는 이유로 원본을 비우지 않는다. 이 API의 동작을 사진 앱 내부 구현으로 추론하지 않는다. |
+| [캘린더에서 미리 알림 완료·가리기·삭제](https://support.apple.com/ko-kr/guide/iphone/iph14f1d32a5/ios) | 캘린더에서 표시를 끄면 미리 알림 앱에는 남는다. 원을 누르면 완료를 바꾼다. 삭제하면 최근 삭제된 항목으로 간다. | 다른 화면에서 사라질 때 원본 변경 여부를 따로 본다. 모든 앱에 완료 기능이나 휴지통이 있다고 가정하지 않는다. |
+| [사진 편집 중 실행 취소·복귀와 저장 후 원본 복귀](https://support.apple.com/ko-kr/guide/iphone/iph2413db0ab/ios) | 편집 중 단계별 취소와 저장 후 원본 복귀는 도착할 시점이 다르다. | ‘취소’만 보고 목적지를 알 수 있는지 살핀다. 판 맞추기처럼 직전 확정값으로 돌아가는 경우에 원본 복귀를 강제하지 않는다. |
+
+[MDN localStorage의 Description](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#description)은 파일 URL에서의 저장 동작이 브라우저마다 달라질 수 있음을 밝힌다. 네트워크 없이 단일 파일을 쓰는 과제에서는 주소를 가로채는 모의 HTTPS 환경에 더해 실제 파일을 따로 연다. 저장 문제의 구현 원인과 환경 원인을 가르기 위해 두 엔진에서 각각 보관 가능한 대조군과 저장을 생략한 대조군을 실행한다. 재실행 범위 이상의 데이터 보존은 보장하지 않는다.
