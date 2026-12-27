@@ -210,17 +210,17 @@ def inspect(dest, style):
     print("Check depicted subjects, occlusion and legibility visually.")
 
 
-def execute(source, dest, style):
+def execute(source, dest, style, *, resources=None):
     phone, wide = LAYOUTS[style]
     for name, size, actions in [("workshop", SMALL, workshop(phone)),
                                 ("wide", WIDE, separate_wide(wide)),
                                 ("grid", SMALL, grid(phone)),
                                 ("grid-wide", WIDE, grid(wide))]:
-        run(source, dest / name, *size, actions)
+        run(source, dest / name, *size, actions, resources=resources)
     inspect(dest, style)
 
 
-def diagnose(source, dest, style):
+def diagnose(source, dest, style, *, resources=None):
     """Additional probes outside the original decision. Keep the observed direction."""
     phone, _ = LAYOUTS[style]
     start = "밤이 오면\n너에게 "
@@ -232,7 +232,7 @@ def diagnose(source, dest, style):
                {"resize": list(WIDE)}, shot("wide"), {"commit": "와 함께 "}, shot("changed"),
                {"resize": list(SMALL)}, shot("phone"), {"fontScale": 1.7}, shot("large"),
                {"swipe": [170, 564, 170, 100]}, shot("bottom")]
-    run(source, dest, *SMALL, actions)
+    run(source, dest, *SMALL, actions, resources=resources)
     for name in ["letter", "back", "say", "reverse", "reloaded", "wide", "changed",
                  "phone", "large", "bottom"]:
         if name in ("letter", "back"):
@@ -250,7 +250,8 @@ if __name__ == "__main__":
     cli.add_argument("source", type=Path)
     cli.add_argument("destination", type=Path)
     cli.add_argument("style", choices=LAYOUTS)
+    cli.add_argument("--resources", type=Path)
     cli.add_argument("--diagnose", action="store_true")
     args = cli.parse_args()
     action = diagnose if args.diagnose else execute
-    action(args.source, args.destination, args.style)
+    action(args.source, args.destination, args.style, resources=args.resources)

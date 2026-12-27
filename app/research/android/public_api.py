@@ -90,7 +90,8 @@ def android_classpath():
                      "-sourcepath", empty, "-cp", PUBLIC]
 
 
-def compile_activity(work, flags, source):
+@contextmanager
+def compiled_classes(work, flags, source):
     source = local(source)
     check(source.name == "MainActivity.java" and source.is_file(), "Expected MainActivity.java")
     with TemporaryDirectory(dir=work) as folder:
@@ -101,7 +102,12 @@ def compile_activity(work, flags, source):
         check(dest / "studio/app/MainActivity.class" in classes, "Missing studio.app.MainActivity")
         check(all(p.read_bytes()[:8] == bytes.fromhex("cafebabe0000003d") for p in classes),
               "Expected Java 17 class files")
-        return len(classes), result.stdout.strip()
+        yield dest, sorted(classes), result.stdout.strip()
+
+
+def compile_activity(work, flags, source):
+    with compiled_classes(work, flags, source) as (_, classes, notes):
+        return len(classes), notes
 
 
 def main():

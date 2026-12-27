@@ -23,7 +23,7 @@ def local(path):
     return path
 
 
-def run(source, output, width=360, height=720, actions=None):
+def run(source, output, width=360, height=720, actions=None, *, resources=None):
     source, output = local(source), local(output)
     check(Path.cwd() == ROOT, "Run in app/")
     check(source.is_file() and source.name == "MainActivity.java", "Expected MainActivity.java")
@@ -45,7 +45,13 @@ def run(source, output, width=360, height=720, actions=None):
         config = work / "com/android/tools/test_config.properties"
         config.parent.mkdir(parents=True)
         manifest = (HERE / "TestManifest.xml").as_uri()
-        config.write_text(f"android_merged_manifest={manifest}\nandroid_custom_package=studio.app\n")
+        settings = f"android_merged_manifest={manifest}\nandroid_custom_package=studio.app\n"
+        if resources is not None:
+            apk = local(resources)
+            check(apk.is_relative_to(ROOT / ".local") and apk.is_file() and apk.suffix == ".apk",
+                  "Expected a locally built resource APK")
+            settings += f"android_resource_apk={apk.as_uri()}\n"
+        config.write_text(settings)
         job = work / "job.json"
         job.write_text(json.dumps(dict(width=width, height=height, actions=actions or [],
                                        output=str(out)), ensure_ascii=False))
@@ -86,9 +92,10 @@ def main():
     cli.add_argument("destination", type=Path)
     cli.add_argument("--size", type=int, nargs=2, default=[360, 720])
     cli.add_argument("--actions", type=Path)
+    cli.add_argument("--resources", type=Path, help="Use the resources of a local test APK")
     args = cli.parse_args()
     actions = json.loads(local(args.actions).read_text()) if args.actions else None
-    run(args.source, args.destination, *args.size, actions)
+    run(args.source, args.destination, *args.size, actions, resources=args.resources)
 
 
 if __name__ == "__main__":

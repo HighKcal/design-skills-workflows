@@ -1,6 +1,6 @@
 # Android 15 View를 Linux JVM에서 확인하기
 
-이 도구는 `android.app.Activity` 하나에 표준 Android View로 만든 앱을 대상에 맞는 프레임워크에서 실행한다. 단일 파일이므로 앱 리소스와 외부 라이브러리를 쓰지 않는다. 문구, 보이는 결과, 합성 입력과 Activity 재생성의 차이를 확인하는 데 쓴다. 실제 단말, Android 에뮬레이터, APK 설치는 별도 과제다.
+이 도구는 `android.app.Activity` 하나에 표준 Android View로 만든 앱을 대상에 맞는 프레임워크에서 실행한다. 기본은 Java 한 파일이며 자체 리소스는 [직접 빌드한 시험 패키지](package.md)를 통해 제공할 수 있다. 문구, 보이는 결과, 합성 입력과 Activity 재생성의 차이를 확인하는 데 쓴다. 실제 단말, Android 에뮬레이터, APK 설치는 별도 과제다.
 
 ## 재현
 
@@ -14,7 +14,7 @@ bash research/env.sh android tests/fixtures/android/MainActivity.java .local/and
 
 설치가 끝나면 테스트용 런타임에서 원격 의존성을 조회하지 않는다. 앱은 검토한 로컬 소스만 실행한다. 호스트에서 일반 코드 실행 권한을 가지므로 신뢰할 수 없는 소스나 실제 사용자 데이터를 입력하지 않는다.
 
-- Java 17 소스로 작성한 `package studio.app`의 `public class MainActivity extends Activity`를 `MainActivity.java`에 둔다. [시험용 매니페스트](TestManifest.xml)에서는 minSdk 24, targetSdk 35, 시스템의 밝은 NoActionBar 테마를 쓴다. 루트는 한 개의 창 안에 둔다.
+- Java 17 소스로 작성한 `package studio.app`의 `public class MainActivity extends Activity`를 `MainActivity.java`에 둔다. [시험용 매니페스트](TestManifest.xml)에서는 minSdk 24, targetSdk 35, 시스템의 밝은 NoActionBar 테마를 선언한다. 텍스트만 주면 실제 테마와 minSdk가 기본값이 된다. [같은 XML의 컴파일 대조와 입력 방법](package.md#같은-테마-선언에서-제목이-56픽셀-움직인-이유)을 참고한다. 루트는 한 개의 창 안에 둔다.
 - `bash research/env.sh android 파일명 .local/전용폴더 --size 760 640`에서 처음 폭과 높이를 바꿀 수 있다. 기본은 360×720, 한글 로캘, mdpi다. 명령에 같은 출력 이름을 재사용하면 해당 파일이 갱신된다. 이전 경로와 혼동하지 않도록 전용 폴더를 나눈다.
 - 조작 파일은 [예시](../../tests/fixtures/android/actions.json)처럼 한 항목에 한 조작씩 순서대로 쓴 JSON 배열이다. `--actions` 없이 실행하면 최초 화면을 기록한다. 각 이름의 PNG는 내용 뷰를 그린 이미지, JSON은 노드의 글·위치·활성·선택·입력 초점이다. 저장은 실행이 성공한 뒤에 한다. 코드 컴파일·실행 오류가 나면 실패한 명령과 로그를 확인한다.
 

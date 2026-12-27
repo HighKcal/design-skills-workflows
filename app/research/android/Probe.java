@@ -11,6 +11,8 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowInsets;
 import android.view.inputmethod.BaseInputConnection;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
@@ -125,6 +127,8 @@ public class Probe {
             .put("class", v.getClass().getSimpleName())
             .put("rect", new JSONArray(new int[]{xy[0]-offset[0], xy[1]-offset[1],
                                                 v.getWidth(), v.getHeight()}))
+            .put("padding", new JSONArray(new int[]{v.getPaddingLeft(), v.getPaddingTop(),
+                                                   v.getPaddingRight(), v.getPaddingBottom()}))
             .put("intersects", intersects)
             .put("enabled", v.isEnabled()).put("focus", v.isFocused())
             .put("selected", v.isSelected()).put("clickable", v.isClickable());
@@ -184,7 +188,18 @@ public class Probe {
         int[] offset = new int[2];
         v.getLocationInWindow(offset);
         walk(v, nodes, offset);
+        var activity = controller.get();
+        var info = activity.getApplicationInfo();
+        var host = new JSONObject().put("package", activity.getPackageName())
+            .put("theme", info.theme).put("minSdk", info.minSdkVersion)
+            .put("actionBar", activity.getWindow().hasFeature(Window.FEATURE_ACTION_BAR));
+        var insets = v.getRootWindowInsets();
+        if (insets != null) {
+            var bars = insets.getInsets(WindowInsets.Type.systemBars());
+            host.put("rootSystemBars", new JSONArray(new int[]{bars.left, bars.top, bars.right, bars.bottom}));
+        }
         JSONObject data = new JSONObject().put("width", width).put("height", height)
+            .put("host", host)
             .put("generation", generation).put("sdk", Build.VERSION.SDK_INT)
             .put("target", controller.get().getApplicationInfo().targetSdkVersion)
             .put("fontScale", v.getResources().getConfiguration().fontScale)

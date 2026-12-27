@@ -17,7 +17,20 @@
 - **장면 고치기**는 지금 함께 본 장면에서 시작한다. 새로 고치던 글을 버리기 전에 **이전 장면**에서 돌아갈 그림과 대사를 확인한다. **계속 쓰기**나 Esc로 초안에 돌아가면 조합 중이던 글자와 선택 범위를 다시 쓸 수 있다. 이력은 직전 완성본과 현재 초안으로 한정한다. 초안과 완성본은 별도 파일에 쓰지 않는다.
 - Tab과 Shift+Tab은 그림, 입력란, 현재 사용 가능한 동작을 차례로 지난다. Enter로 선택한다. 입력란 안의 Enter는 줄바꿈이다. 가로가 넓어지면 삽화·대사 옆에 선택지를 놓는다.
 
-## 재현하기
+## Android 15 시험용 APK
+
+[공개 API와 패키지 빌드](../../research/android/package.md)에 필요한 런타임을 준비한 후 아래 명령을 쓴다. APK는 로컬에만 생성하고, 실행할 때마다 다른 시험 서명을 사용한다. 생성한 파일은 기존 설치의 업데이트에 쓸 수 없다. 아래 아이콘은 APK에서 불러와 144·46픽셀로 그린 기본색과 두 단색 예시다.
+
+![잠든 달과 모자](launcher.png)
+
+```bash
+bash research/env.sh android-setup
+bash research/env.sh python3 -B -m research.android.package --setup examples/moonbook .local/book.apk
+bash research/env.sh python3 -B -m research.cases.moon examples/moonbook/MainActivity.java .local/with-res book --resources .local/book.apk
+bash research/env.sh python3 -B -m research.cases.moonbook .local/with-res --resources .local/book.apk
+```
+
+## 기존 호스트 조건 재현하기
 
 저장소의 `app/`에서 [Android 실행 환경](../../research/android/README.md)을 먼저 준비한다. 호스트에서 신뢰한 로컬 코드만 실행한다.
 

@@ -29,7 +29,7 @@ def button(folder, name, label):
     return node
 
 
-def correction(folder):
+def correction(folder, *, resources=None):
     first = "달이 뜨면\n"
     composed = first + "나는 "
     spoken = composed + "말할게."
@@ -47,7 +47,7 @@ def correction(folder):
         tap(PHONE.read), shot("blocked"), {"commit": " \n "}, shot("spaces"),
         {"select": [0, 3]}, {"commit": last}, tap(PHONE.read), shot("ready"),
     ]
-    run(SOURCE, folder, *SMALL, actions)
+    run(SOURCE, folder, *SMALL, actions, resources=resources)
     for name in ("ask", "back", "repeat"):
         expect(folder, name, 0, 0, ORIGINAL, edit=False, confirming=True)
     same(folder, "ask", "back", "repeat")
@@ -68,7 +68,7 @@ def correction(folder):
     print("Recreate while asking, resume composition, reverse, Escape, replace, block blank")
 
 
-def keyboard(folder):
+def keyboard(folder, *, resources=None):
     tab, enter = {"key": "TAB"}, {"key": "ENTER"}
     words = "한 잔 마실래?"
     actions = [
@@ -78,7 +78,7 @@ def keyboard(folder):
         tab, shot("show"), enter, shot("read"), tap((120, 288)), tap((120, 288)),
         shot("point"), tab, enter, shot("again"),
     ]
-    run(SOURCE, folder, *SMALL, actions)
+    run(SOURCE, folder, *SMALL, actions, resources=resources)
     for name, label in [("first", "토끼"), ("second", "부엉이"), ("fifth", "찻잔"),
                         ("previous", "이전 장면"), ("show", "함께 보기")]:
         check(button(folder, name, label)["focus"], f"Tab missed {label}")
@@ -92,8 +92,8 @@ def keyboard(folder):
     print("Tab, Enter, real focus, completed art insensitive to pointing")
 
 
-def enlarged(folder):
-    diagnose(SOURCE, folder, "book")
+def enlarged(folder, *, resources=None):
+    diagnose(SOURCE, folder, "book", resources=resources)
     for name in ("reverse", "reloaded", "wide"):
         field(folder, name, "밤이 오면\n너에게 말할게.", [11, 7])
     for name in ("large", "bottom"):
@@ -105,7 +105,7 @@ def enlarged(folder):
     print("Reverse selection followed by recreation, rotation and larger type")
 
 
-def longer(folder):
+def longer(folder, *, resources=None):
     words = "\n".join(["같이 눈을 감고", "초록 별 하나", "노란 별 둘", "", "또 하나 세면",
                        "달이 숨을 쉬고", "나도 따라 숨 쉬고", "토끼도 따라서", "코오 잠들어."])
     actions = [
@@ -115,7 +115,7 @@ def longer(folder):
         {"resize": list(WIDE)}, shot("wide"), {"resize": [320, 568]}, shot("small"),
         {"swipe": [170, 435, 170, 96]}, shot("end"), tap((214, 514)), shot("edit"),
     ]
-    run(SOURCE, folder, *SMALL, actions)
+    run(SOURCE, folder, *SMALL, actions, resources=resources)
     for name in ("begin", "next", "top", "last", "resume", "wide", "small", "end"):
         data = scene(folder, name)
         check(page_mode(data) == "read", "Left story early")
@@ -133,7 +133,7 @@ def longer(folder):
     print("Long story, last line after scrolling and recreation, 320×568 return")
 
 
-def wrapping(folder):
+def wrapping(folder, *, resources=None):
     # The first ten sentences were provided independently, before choosing the fix.
     sayings = [
         "달아, 오늘은 내가 곁에 있을게.",
@@ -163,8 +163,8 @@ def wrapping(folder):
         option = "line.setLineBreakWordStyle(android.graphics.text.LineBreakConfig.LINE_BREAK_WORD_STYLE_PHRASE);"
         check(code.count(option) == 1, "Unexpected example source")
         reference.write_text(code.replace(option, ""))
-        run(reference, folder / "default", *SMALL, actions)
-    run(SOURCE, folder / "phrase", *SMALL, actions)
+        run(reference, folder / "default", *SMALL, actions, resources=resources)
+    run(SOURCE, folder / "phrase", *SMALL, actions, resources=resources)
     for mode in ("default", "phrase"):
         root = folder / mode
         cuts, wrapped = [], []
@@ -191,11 +191,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path)
     cases = {test.__name__: test for test in (correction, keyboard, enlarged, longer, wrapping)}
+    parser.add_argument("--resources", type=Path)
     parser.add_argument("--case", choices=cases)
     args = parser.parse_args()
     for name, test in cases.items():
         if args.case in (None, name):
-            test(args.destination / name)
+            test(args.destination / name, resources=args.resources)
 
 
 if __name__ == "__main__":
