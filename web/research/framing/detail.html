@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>확대경 · 사진에 남길 영역</title>
+  <link rel="stylesheet" href="scope.css">
+  <script defer src="detail.js"></script>
+  <script defer src="scope.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true">
+  <symbol id="open" viewBox="0 0 24 24"><path d="M3 12V4h9l3 3h6v3M3 20l3-9h16l-3 9H3V10"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 4v7h7"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+  <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</svg>
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" class="mark" viewBox="0 0 36 36">
+      <path d="M2 12V2h10M2 24v10h10m12 0h10V24M24 2h10v10" stroke-width="2.5"/>
+      <circle cx="18" cy="18" r="10.5" stroke-width="2.5"/><circle cx="21" cy="15" r="3" fill="currentColor" stroke="none"/>
+    </svg>
+    <h1>확대경</h1>
+  </div>
+  <span class="subtitle">사진에 남길 영역과 배율</span>
+  <button id="about" type="button" aria-haspopup="dialog">사용법<span>과 출처</span></button>
+  <label class="file"><svg aria-hidden="true"><use href="#open"/></svg>사진 열기
+    <input id="upload" aria-label="사진 열기" type="file" accept="image/jpeg,image/png,image/webp">
+  </label>
+</header>
+<noscript>사진을 확대하려면 자바스크립트가 필요합니다.</noscript>
+<p id="notice" role="alert"></p>
+<main>
+  <div class="chooser">
+    <label for="examples">사진</label>
+    <select id="examples">
+      <option value="guard">다섯 개의 구멍</option>
+      <option value="anna">벌새의 눈과 부리</option>
+      <option value="moth">두 나방의 자세</option>
+      <option value="swamp">벌의 날개와 다리</option>
+    </select>
+    <button id="reset"><svg aria-hidden="true"><use href="#home"/></svg>처음으로</button>
+  </div>
+  <section class="work" aria-label="확대한 사진">
+    <div class="tools">
+      <div class="step">
+        <button id="smaller" aria-label="한 단계 축소"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+        <span id="amount">4×</span>
+        <button id="bigger" aria-label="한 단계 확대"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+      </div>
+      <div class="ratios" role="radiogroup" aria-label="보기 창 비율">
+        <label><input type="radio" name="ratio" value="1:1" checked>1:1</label>
+        <label><input type="radio" name="ratio" value="4:3">4:3</label>
+        <label><input type="radio" name="ratio" value="3:4">3:4</label>
+      </div>
+    </div>
+    <figure id="desk">
+      <div id="crop"><img id="large" alt="" draggable="false"></div>
+    </figure>
+    <div class="verdict">
+      <div role="status" aria-atomic="true"><strong id="result"></strong><p id="advice"></p></div>
+      <button id="adjust"><svg aria-hidden="true"><use href="#target"/></svg><span></span></button>
+    </div>
+  </section>
+  <section class="controls" aria-label="원본과 중심 조정">
+    <div class="mark-tools">
+      <p id="prompt" aria-live="polite"></p>
+      <button type="button" id="pick" aria-pressed="false">두 모서리 찍기</button>
+    </div>
+    <div id="navigator">
+      <img id="source" alt="" draggable="false">
+      <div id="wanted" aria-hidden="true"></div>
+      <div id="visible" aria-hidden="true"></div>
+      <div id="cross" aria-hidden="true"></div>
+    </div>
+    <p class="legend"><span>남길 영역</span><span>현재 보이는 부분</span></p>
+    <div class="axes">
+      <label>가로 <input id="horizontal" type="range" min="0" step="0.5"><span id="col"></span></label>
+      <label>세로 <input id="vertical" type="range" min="0" step="0.5"><span id="row"></span></label>
+    </div>
+    <p class="hint" id="move-help">원본을 누르거나 막대로 확대 중심을 옮기세요.</p>
+    <div class="return">
+      <span id="nearby"></span>
+      <button id="back-to-view">확대 창 보기 <span aria-hidden="true">↑</span></button>
+    </div>
+    <details id="settings">
+      <summary>영역 좌표와 계산값</summary>
+      <form id="edit">
+        <p id="dimensions"></p>
+        <div class="fields">
+          <label>왼쪽<input name="l" type="number" min="0" required></label>
+          <label>위<input name="t" type="number" min="0" required></label>
+          <label>오른쪽<input name="r" type="number" min="1" required></label>
+          <label>아래<input name="b" type="number" min="1" required></label>
+        </div>
+        <div class="edit-actions">
+          <button type="button" id="undo-fields">입력 취소</button>
+          <button type="submit" class="apply">좌표 적용</button>
+        </div>
+        <p id="input-error" role="alert"></p>
+      </form>
+      <dl>
+        <div><dt>계산상 최대 배율</dt><dd id="limit"></dd></div>
+        <div><dt>선택 가능한 최대 배율</dt><dd id="available"></dd></div>
+        <div><dt>표시 구간</dt><dd id="bounds"></dd></div>
+        <div><dt>보기 창</dt><dd id="screen"></dd></div>
+      </dl>
+      <p class="hint">원본의 왼쪽 위가 (0, 0)입니다. 계산값과 화면 사이에 반올림 차이가 생길 수 있습니다.</p>
+    </details>
+    <p class="credit" id="credit"></p>
+  </section>
+</main>
+<dialog aria-labelledby="method-title">
+  <div class="top"><h2 id="method-title">확대경 사용법</h2>
+    <button id="dismiss" aria-label="닫기"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <ol>
+    <li>사진을 고르고 노란 영역에서 함께 보고 싶은 모양을 살펴봅니다. 흰 테두리는 지금 확대 창에 보이는 부분입니다.</li>
+    <li>확대하거나 축소하고, 원본을 눌러 중심을 옮겨 보세요. 가장자리에 닿으면 이동이 멈춥니다. 1배에서는 사진 전체가 보입니다.</li>
+    <li>영역을 직접 정하려면 ‘영역 좌표와 계산값’에서 네 값을 입력하세요. 원본 곁의 ‘두 모서리 찍기’를 누르고 대각선으로 마주 보는 두 점을 지정할 수도 있습니다. 다른 예시를 봐도 사진마다 지정한 영역이 남습니다. ‘처음으로’는 지금 사진만 초기화합니다.</li>
+  </ol>
+  <p>이 도구는 영역 안의 그림을 판별하지 않습니다. 필요한 부분이 모두 들어와도 무늬가 읽힐 만큼 큰지 직접 살펴보세요.</p>
+  <h3>내 사진</h3>
+  <p>JPEG, PNG, WebP 파일 한 장을 이 창에서만 엽니다. 서버로 보내거나 저장하지 않습니다. 새 파일을 열면 이전 파일의 설정은 사라집니다.</p>
+  <h3>예시 사진</h3>
+  <p>16세기 일본 칼코등이 46.122.14 · The Metropolitan Museum of Art, CC0. 나머지 세 장은 미국 어류·야생동물관리국(USFWS)의 퍼블릭 도메인 사진입니다. 현재 사진 아래에 원문 링크가 있습니다.</p>
+</dialog>
+</body>
+</html>

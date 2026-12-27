@@ -3,7 +3,7 @@ import {test} from 'node:test'
 import {pathToFileURL} from 'node:url'
 import {withBrowser,settle,visit} from '../research/browser.mjs'
 import {memoryClipboard,visitCopy} from '../research/clipboard.mjs'
-import {contrast,opaqueRGB} from '../research/contrast.mjs'
+import {visibleContrast} from '../research/solid-contrast.mjs'
 import {audit,layout} from '../research/signals.mjs'
 
 const root='research/framing'
@@ -340,28 +340,6 @@ for(const engine of ['chromium','firefox','webkit']){
       })
     })
   })
-}
-
-// Check only the opaque text and background pairs in this site's flat controls, after
-// scrolling them clear of the pinned photograph. Keep the original axe result in the log.
-async function visibleContrast(page,selector){
-  const target=page.locator(selector)
-  await target.evaluate(el=>el.scrollIntoView({block:'center'}))
-  await settle(page)
-  const sample=await target.evaluate(el=>{
-    const r=el.getBoundingClientRect()
-    const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)
-    const visible=(el.closest('label')||el).contains(hit)
-    let background
-    for(let node=el;node;node=node.parentElement){
-      const s=getComputedStyle(node)
-      if(s.opacity!=='1'||s.backgroundImage!=='none'||s.filter!=='none')return {visible,unexpected:node.id}
-      if(!background&&s.backgroundColor!=='rgba(0, 0, 0, 0)')background=s.backgroundColor
-    }
-    return {visible,foreground:getComputedStyle(el).color,background}
-  })
-  assert.ok(sample.visible&&sample.background,selector+' '+JSON.stringify(sample))
-  return contrast(opaqueRGB(sample.foreground),opaqueRGB(sample.background))
 }
 
 test('chromium automatic checks at rest, with advice and with credits',async t=>{

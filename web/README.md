@@ -18,6 +18,8 @@
 
 [사진 한 칸](research/framing/index.html)을 로컬에서 연다. 벌새의 날개를 모두 남기는 구도와 부리가 꽃에 닿는 순간을 강조하는 구도를 고르고 화면 비율을 바꿔 본다. 자동 맞춤, 잘라 보기, CSS 복사를 지원한다. [계산 방법과 검증 결과](research/framing/README.md), [원본 사진의 출처](research/framing/photos/CREDITS.md)를 함께 제공한다.
 
+[확대경](research/framing/detail.html)에서는 함께 셀 모양들이 한 화면에 들어오는지 시험한다. [영역과 배율](research/framing/detail.md)의 관계를 보고 내 사진에서도 두 모서리를 찍어 볼 수 있다. 선택한 파일은 브라우저 안에서만 연다.
+
 ## 제작 지침의 상태
 
 현재 채택된 제작용 스킬은 없다. [신규 사이트](runs/0001/frozen/draft/web-craft/SKILL.md), [기존 제품](runs/0002/frozen/draft/web-craft/SKILL.md), [상호작용이 있는 그림](runs/0003/frozen/draft/web-craft/SKILL.md)을 위한 지침은 연구용으로 남겼다. 새 초안이 좋아 보인다는 이유로 기준판을 바꾸지 않는다. 채택 시 해당 회차의 `exports/번호/web-craft/`가 배포용 폴더가 된다.
