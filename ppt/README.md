@@ -22,6 +22,14 @@
 
 세 자리를 고정하고 그림만 옮긴다. [세 가지 표지 비교](examples/birds/README.md#표지를-결정한-세-장면) · [짝과 이어 하는 게시판](examples/birds/p5.jpg). John James Audubon 원화, Robert Havell, Jr. 제작. National Gallery of Art, Washington.
 
+## 금 위에 핀 꽃 · 색을 보며 금속을 찾는 미술관 강연
+
+| [그림 안의 제목](examples/금-위에-핀-꽃.pptx) | [꽃잎과 파란 결정](examples/copper/README.md) | [한 표본에서 만난 두 색](examples/copper/p5.jpg) |
+| --- | --- | --- |
+| [![병풍의 금빛 틈에 놓은 한글 제목](examples/copper/p1.jpg)](examples/금-위에-핀-꽃.pptx) | [![붓꽃과 남동석](examples/copper/p3.jpg)](examples/copper/README.md) | [![공작석과 남동석이 맞닿은 표본과 구리의 원소 기호](examples/copper/p5.jpg)](examples/copper/p5.jpg) |
+
+[6장 내려받기](examples/금-위에-핀-꽃.pptx) · [제목이 돌아오는 순간과 덜어 낸 장면](examples/copper/README.md). 한국어 2분 25초. 오가타 고린의 병풍은 메트로폴리탄미술관 소장, 광물 표본 촬영은 Géry Parent.
+
 ## 바로 써 보기
 
 압축 파일을 풀면 `audience-pptx/SKILL.md`와 `scripts/inspect_deck.py`가 나온다. 스킬을 지원하는 작업 환경에 **폴더 전체**를 제공한다. 스킬을 직접 지정하고 원자료를 첨부한 뒤 다음처럼 요청할 수 있다.
