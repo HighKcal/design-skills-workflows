@@ -25,7 +25,7 @@ class AudienceViewTests(TestCase):
 
     def test_ambiguity_and_wrong_slide_do_not_produce_a_clean_reading(self):
         for prop in [dict(charts=[{}]), dict(merges=[{}]), dict(objects=[{"hiddenBy": ["4"]}]),
-                     dict(hidden=True)]:
+                     dict(connections=[{}]), dict(hidden=True)]:
             with self.assertRaises(ValueError):
                 channel([{**self.page, **prop}], 1, "reading")
         for n in [0, -1, 2]:

@@ -20,7 +20,8 @@ SCOPE = (
     "OOXML Transitional의 기본 발표 순서에 숨김 장도 포함합니다. hidden은 슬라이드, "
     "hiddenBy는 숨김을 지정한 그룹·개체 ID입니다. text는 도형의 저장 문자열입니다. "
     "objects는 인식한 그림·그룹과 그 안의 개체, 자리표시자, 숨김 관련 항목입니다. "
-    "제목은 명시된 title·ctrTitle만 구별합니다. "
+    "제목은 명시된 title·ctrTitle만 구별합니다. 연결선의 start와 end는 저장된 앵커이며 "
+    "mark는 각 끝에 직접 지정한 장식입니다. 테마와 화면의 방향은 따로 확인하세요. "
     "목록 번호와 병합 좌표는 1부터, 차트 점은 원래 idx를 씁니다. "
     "그림 속 글자, 마스터·레이아웃, 확장 개체는 누락되거나 중복될 수 있습니다. "
     "timing은 타이밍 요소 유무입니다. 차트는 저장된 값과 수식만 읽습니다. "
@@ -213,6 +214,42 @@ def _table(table, number, merges):
     return grid
 
 
+def _connections(items, text, warnings):
+    """Expose both anchors and explicit decorations. Start is not necessarily the arrow's origin."""
+    by_id, lines = {}, []
+    for node, info in items:
+        if info["id"]:
+            by_id.setdefault(info["id"], []).append(info)
+        if node.tag == P + "cxnSp":
+            lines.append((node, info))
+
+    result = []
+    for node, info in lines:
+        record = {k: info[k] for k in ("id", "name", "hiddenBy", "groups") if k in info}
+        for end, anchor, decoration in (("start", "stCxn", "headEnd"), ("end", "endCxn", "tailEnd")):
+            points = node.findall(f"p:nvCxnSpPr/p:cNvCxnSpPr/a:{anchor}", NS)
+            marks = node.findall(f"p:spPr/a:ln/a:{decoration}", NS)
+            point = points[0] if len(points) == 1 else None
+            item = {"id": point.get("id") if point is not None else None,
+                    "site": point.get("idx") if point is not None else None,
+                    "mark": marks[0].get("type") if len(marks) == 1 else None}
+            record[end] = item
+            if len(marks) > 1:
+                warnings.add("연결선 한쪽 끝에 장식 지정이 중복됐습니다.")
+            targets = by_id.get(item["id"], [])
+            if len(targets) != 1 or item["site"] is None:
+                warnings.add("연결점이 없거나 모호합니다. 고정되지 않은 선과 끊어진 연결을 구별하세요.")
+                continue
+            target = targets[0]
+            item["kind"] = target["kind"]
+            if "text" in target:
+                item["label"] = text[target["text"] - 1]
+            if "hiddenBy" in target:
+                item["hiddenBy"] = target["hiddenBy"]
+        result.append(record)
+    return result
+
+
 def _slide(deck, part, number):
     root = _xml(deck, part, P + "sld")
     links = _Links(deck, part)
@@ -221,7 +258,8 @@ def _slide(deck, part, number):
         raise ValueError(f"{part} 슬라이드 개체 트리 누락")
     text, tables, charts, pictures, objects, merges = [], [], [], [], [], []
     warnings = set()
-    for node, info in _objects(tree):
+    items = list(_objects(tree))
+    for node, info in items:
         if node.tag == P + "sp":
             value = _text(node.find("p:txBody", NS))
             if value.strip():
@@ -251,6 +289,7 @@ def _slide(deck, part, number):
             warnings.add("숨김 표시가 있는 개체도 집계합니다. 선택 창과 발표 화면에서 확인하세요.")
         if info["kind"] in ("group", "picture") or {"groups", "placeholder", "hiddenBy"}.intersection(info):
             objects.append(info)
+    connections = _connections(items, text, warnings)
     if merges:
         warnings.add("병합된 표에서 빈 문자열은 병합에 포함된 칸일 수 있습니다.")
     notes = []
@@ -264,7 +303,7 @@ def _slide(deck, part, number):
         "hidden": root.get("show", "1").lower() in {"0", "false", "off"},
         "timing": root.find("p:timing", NS) is not None,
         "text": text, "tables": tables, "charts": charts,
-        "objects": objects, "merges": merges, "warnings": sorted(warnings),
+        "objects": objects, "merges": merges, "connections": connections, "warnings": sorted(warnings),
         "pictures": pictures, "notes": [s for s in notes if s.strip()],
     }
 
@@ -314,7 +353,7 @@ def main():
         print(f"\n[{slide['number']}] {slide['part']}  hidden={slide['hidden']}  timing={slide['timing']}")
         for warning in slide["warnings"]:
             print(f"  확인  {warning}")
-        for key in ("text", "tables", "charts", "pictures", "notes", "merges"):
+        for key in ("text", "tables", "charts", "pictures", "notes", "merges", "connections"):
             if slide[key]:
                 print(f"  {key}  {json.dumps(slide[key], ensure_ascii=False)}")
         for obj in slide["objects"]:

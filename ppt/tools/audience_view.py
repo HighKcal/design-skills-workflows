@@ -37,8 +37,9 @@ def channel(slides, number, mode):
         return utterances(slide["notes"])
     if mode != "reading":
         raise ValueError(mode)
-    if slide["charts"] or slide["merges"] or any("hiddenBy" in obj for obj in slide["objects"]):
-        raise ValueError("차트, 병합 또는 숨김 개체가 있어 별도 검토가 필요합니다.")
+    if (slide["charts"] or slide["merges"] or slide.get("connections")
+            or any("hiddenBy" in obj for obj in slide["objects"])):
+        raise ValueError("차트, 병합, 연결선 또는 숨김 개체가 있어 별도 검토가 필요합니다.")
     return {"text": slide["text"], "descriptions": [x["descr"] for x in slide["pictures"]],
             "tables": slide["tables"]}
 
