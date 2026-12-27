@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fffdf6">
+<title>한집 한말 · 마을 기록관</title>
+<style>
+:root {
+  --page:#fffdf6; --ink:#132e61; --body:#152744; --muted:#505e74;
+  --blue:#2047ac; --light:#edf3fc; --line:#b3c2da; --red:#a13422; --peach:#ffede1;
+  --serif:"Noto Serif CJK KR","AppleMyungjo","Batang",serif;
+  --side:clamp(14px,4.8vw,40px); --top:70px;
+  color-scheme:light;
+  font:100%/1.55 "Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  background:var(--page); color:var(--body);
+  -webkit-text-size-adjust:100%; text-size-adjust:100%;
+  scroll-padding-block:calc(var(--top) + 12px) 18px;
+}
+* {box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,blockquote,figure,dl,dd,ol {margin:0}
+body{letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere}
+svg{display:block;flex:none}
+button,input,textarea {font:inherit;letter-spacing:inherit;color:inherit}
+button {
+  cursor:pointer;min-width:0;min-height:46px;padding:9px 15px;
+  border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);
+  font-weight:700;line-height:1.38;word-break:keep-all;overflow-wrap:anywhere;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+button:active{background:#dbe6fb}
+button:disabled{cursor:default}
+button:focus-visible,input:focus,textarea:focus,[tabindex="-1"][role="alert"]:focus{
+  outline:3px solid var(--blue);outline-offset:3px;
+}
+.inset{width:min(100%,1040px);margin:auto;padding-inline:var(--side)}
+header {position:sticky;top:0;z-index:3;background:var(--page);border-bottom:1px solid var(--line)}
+header .inset {display:flex;align-items:center;justify-content:space-between;padding-block:11px;gap:8px;flex-wrap:wrap}
+.brand,.activeHouse{display:flex;align-items:center;gap:9px}
+.activeHouse{display:none;color:var(--ink);border:none;padding:3px 1px}
+.activeHouse .ico{width:16px;height:16px;margin-left:-3px}
+header.context .brand{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+header.context .activeHouse{display:flex}
+h1 {font:900 1.375rem/1.2 var(--serif);color:var(--ink);letter-spacing:-.065em}
+#mode {color:var(--blue);font-size:.9375rem;border-color:var(--blue);padding-inline:13px}
+.ico {width:1.28em;height:1.28em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#homes {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.2em),1fr));gap:8px;margin:18px 0}
+.house {
+  justify-content:flex-start;gap:8px;background:var(--page);
+  text-align:left;padding:9px 8px;font-size:.9375rem;line-height:1.38;
+}
+.house .art{width:clamp(34px,9.5vw,50px);height:auto;aspect-ratio:1}
+.house b,.house .status {display:block}
+.house b {letter-spacing:-.045em}
+.number{white-space:nowrap;font-family:"Noto Sans Mono CJK KR",monospace;font-weight:700;font-variant-numeric:tabular-nums}
+.house .status{color:var(--muted);margin-top:3px;font-size:.8125rem;font-weight:500}
+.house .busy{color:var(--blue);font-weight:700}
+.house[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.house[aria-pressed=true] .status{color:#d8e7ff}
+.house[aria-pressed=true] .busy{color:#ffdfae}
+#spread{display:grid;gap:24px;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+#spread>*{min-width:0}
+#source{position:relative;background:var(--light);border-block:1px solid #9bb2db;padding:17px 16px 19px}
+#sourceHead,.editorHead,.bookHead,.entryName{display:flex;gap:7px 12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#sourceHead h2,.editorHead h2 {font-size:1.125rem;font-weight:800;letter-spacing:-.045em;color:var(--ink)}
+#sourceHead span{font-size:.875rem;color:var(--blue);display:flex;gap:6px;align-items:center;font-weight:600}
+blockquote {font:500 1.0625rem/1.8 var(--serif);letter-spacing:-.035em;margin-top:9px;color:#0d2649;white-space:pre-wrap}
+#request {color:var(--red);border-top:1px dashed #a2b6d8;display:flex;align-items:flex-start;gap:7px;padding-top:12px;margin-top:13px;font-size:.9375rem}
+#request b {font-weight:800}
+#request .ico {margin-top:.15em}
+#status,.note {color:var(--muted);font-size:.875rem}
+#status.error {color:var(--red);font-weight:700}
+label,dt{display:block;font-size:.9375rem;font-weight:700;margin-block:14px 6px}
+input,textarea {
+  display:block;width:100%;border:1px solid #7587a4;background:white;padding:11px 13px;
+  border-radius:7px;font-size:1.0625rem;line-height:1.6;min-height:48px;
+  scroll-margin-block:12px;appearance:none;
+}
+#word{font-weight:700}
+textarea{resize:vertical;min-height:5.6em;word-break:normal;overflow-wrap:anywhere}
+input::placeholder,textarea::placeholder{color:#64728a;opacity:1;font-weight:400}
+input[aria-invalid],textarea[aria-invalid]{border-color:var(--red)}
+.note{margin-top:11px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;align-items:stretch;margin-top:17px}
+.actions button{min-height:51px}
+.actions .quiet {flex:1 0 auto;max-width:100%;color:var(--ink);padding-inline:9px;font-size:.9375rem}
+.actions .primary {flex:10 1 auto;max-width:100%;background:var(--blue);color:white;border-color:transparent}
+.actions .primary:active{background:var(--ink)}
+.errorText {font-weight:600;color:var(--red);font-size:.9375rem;margin-top:6px}
+#problem{padding:12px 14px;margin:14px 0;background:var(--peach);border-left:4px solid var(--red);color:#751e12}
+#problem button {margin-top:9px;border-color:currentColor;color:inherit}
+#compare dd{white-space:pre-wrap;margin:0}
+#old {color:var(--muted);padding:0 0 13px;border-bottom:1px dashed var(--line)}
+#new{font-size:1.0625rem}
+#newTerm{font:800 1.625rem/1.5 var(--serif);letter-spacing:-.045em;margin-bottom:4px;color:var(--ink)}
+dialog{max-width:min(90vw,27rem);background:var(--page);padding:22px;color:var(--body);border:none;border-radius:14px}
+dialog::backdrop{background:#091a40a8}
+dialog h2{font-size:1.1875rem;margin-bottom:10px;color:var(--ink)}
+dialog .actions .primary{background:var(--red)}
+#choose {margin:22px 0 8px}
+#pick {font:800 1.35rem/1.6 var(--serif);color:var(--ink)}
+#choose:not([hidden])+#homes {grid-template-columns:1fr;margin-top:12px}
+#choose:not([hidden])+#homes button{flex-wrap:wrap;padding:10px 15px;gap:16px}
+#choose:not([hidden])+#homes button::after{content:"→";margin-left:auto;color:var(--blue)}
+#choose:not([hidden])+#homes button .art{width:42px}
+#choose:not([hidden])+#homes button b{font-size:1rem}
+@media(min-width:650px){#choose:not([hidden])+#homes{grid-template-columns:1fr 1fr}}
+.house[aria-pressed=true] .art {background:var(--page);border-radius:6px;padding:2px}
+#reader {max-width:864px;margin:auto;padding-top:18px;padding-bottom:64px}
+.bookHead{align-items:flex-end;color:var(--ink)}
+.bookHead h2{font:900 1.3125rem/1.45 var(--serif);letter-spacing:-.06em}
+#total{font-size:.875rem;font-weight:700;color:var(--blue)}
+#town {width:100%;height:auto;aspect-ratio:340/88;margin-top:10px}
+#entries {border-top:3px double var(--ink)}
+.entry {
+  display:grid;grid-template-columns:min(20%,70px) minmax(0,1fr);gap:clamp(14px,4vw,30px);
+  align-items:start;border-bottom:1px solid var(--line);padding-block:18px 22px;
+  break-inside:avoid;
+}
+.entry .art{width:100%;aspect-ratio:1;height:auto}
+.entryName {justify-content:flex-start;color:var(--blue);font-weight:700;font-size:.9375rem}
+.entryName .number{margin-right:.4em}
+.entry h3 {font:800 1.8125rem/1.48 var(--serif);letter-spacing:-.05em;color:var(--ink);margin:3px 0}
+.definition {white-space:pre-wrap;font-size:1.0625rem;line-height:1.65}
+[tabindex="-1"]:focus{outline:none}
+@media (hover:hover){
+  button:enabled:hover,.house[aria-pressed=false]:hover{background:#e8effb}
+  .house[aria-pressed=true]:hover,.actions .primary:enabled:hover{background:#122e61}
+}
+@media (max-width:365px){
+  #homes {gap:6px;margin:12px 0}
+  .house{gap:6px;padding-inline:6px;font-size:.875rem}
+  #source{padding:13px}
+  #spread{gap:18px}
+  .entry{padding-block:13px 15px}
+  .bookHead h2{font-size:1.18rem}
+  .entry h3{font-size:1.5625rem}
+  .definition{font-size:1rem}
+}
+@media (min-width:431px) and (max-width:719px){
+  #homes{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:720px){
+  #homes{grid-template-columns:repeat(auto-fit,minmax(min(100%,9.2em),1fr));gap:12px;margin-block:22px 24px}
+  .house{gap:11px;padding:10px;flex-wrap:wrap}
+  .house b{font-size:1rem}
+  #spread{grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:start}
+  #source{padding:22px}
+  blockquote{font-size:1.1875rem;margin-top:14px}
+  #reader{padding-top:28px}
+  #town{max-height:138px;max-width:100%;margin-inline:auto}
+  .bookHead h2{font-size:1.75rem}
+  .entry{padding-block:20px;align-items:center}
+  .entryText{display:grid;gap:2px 22px;grid-template-columns:minmax(7.1rem,1fr) 2fr;align-items:center}
+  .definition{grid-row:1/3;grid-column:2;font-size:1.125rem}
+}
+@media (max-height:500px){header .inset{padding-block:4px}}
+@media (max-height:349px){header{position:static}:root{scroll-padding-top:10px}}
+@media (max-width:28em){.actions button{min-width:5rem}}
+@media (forced-colors:active){.house[aria-pressed=true]{outline:3px double SelectedItem}.actions .primary{border:2px solid ButtonText}}
+@media print{header{display:none}.entry{break-inside:avoid}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/></symbol>
+    <symbol id="pencil" viewBox="0 0 24 24"><path d="M20 4a2.8 2.8 0 0 1 0 4L8 20l-5 1 1-5L16 4a2.8 2.8 0 0 1 4 0ZM14 6l4 4M4 16l4 4"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M2 11v2m4-6v10m4-14v18m4-12v6m4-10v14m4-9v4"/></symbol>
+    <symbol id="stamp" viewBox="0 0 40 40">
+      <path fill="#2047ac" d="M1 3h38v31H22l-8 6v-6H1z"/>
+      <path fill="#fffdf6" d="m7 19 13-11 13 11v10H7z"/>
+      <path fill="none" stroke="#2047ac" stroke-width="2.2" d="M9 21q6-1 11 2 4-3 11-2m-11 2v6"/>
+      <circle cx="20" cy="16" r="2.4" fill="#cc4526"/>
+    </symbol>
+<symbol id="house07" viewBox="0 0 64 64" fill="#132e61">
+  <path d="M9 30h46l.4 23.5 4 .6v3.4L5 58l.4-4 3.7-.4Z"/>
+  <path fill="#fffdf5" d="M12 35h11.8l-.2 17.9H12zm15 .8h10.4V53H27zm13.6-.4H52V53H40.5Z"/>
+  <path fill="#c8dcf2" d="m12 37 11 1-10.7 4.6zm15.2 1 10.2.3-10.2 4zm13.5-.2 11.2-1.1-11.1 5Z"/>
+  <path fill="#224ab4" d="M13.7 39.2H22v10h-8.6zm28.5 0h8.3v10h-8.3Z"/>
+  <path fill="#fffdf5" d="M17 40h1.4v8H17zm-2.3 3.5h6.2v1.3h-6.2zM45.6 40h1.3v8h-1.3zM43 43.5h6.5v1.3H43z"/>
+  <path fill="#cc4526" d="m28.2 40 7.9.1-.1 13h-7.8z"/>
+  <path fill="#fffdf5" d="M31.4 40h1.2v13h-1.2z"/>
+  <path d="m18 8 .5 3.9c-1.3 5.7-8.5 12.6-14.8 12.3l-2.6-1.6-.4 4.5 3.7 4.6.2 2.4 3.1.7 2.3 2.4c14.7 2.1 29.6 2.2 44.6-.5l1.5-2.1 3.1-1 3.8-6.8-.2-4.5-2.6 1.9c-5.9.7-13.1-6.5-14.9-12.3l.6-4-3.1.2-.7 2.1c-6.8.9-13.8.9-20.5.1l-.9-2.4Z"/>
+  <path fill="#224ab4" d="M20 13q12 2 24-.2c3.1 8.1 8.4 11.9 13 13.9-14.3 3.1-34 4.2-50.7-.1 5.9-2.2 11-6.6 13.7-13.6Z"/>
+  <path d="M19.8 13.2q-3.1 8-12.4 14l3.4 1.3 9.6-14zm24.2-.1q4.6 10 12.8 14.5l-3.4.6-10-14.4Z"/>
+  <path fill="#c8dcf2" d="m23.1 15.6-9.7 12.9 2.1.2zm3.4.5-6.7 13.2 2.1.2zm3.6.2-3.4 13.6 2.1-.1zm3.5-.4.8 13.9 2-.3zm3.5-.1 3.8 13.6 2.3-.5zm3.1-.6 7.2 13.6 2.2-.6z"/>
+  <path fill="#fffdf5" d="M3.6 26.3c15.9 5.3 42.1 4.6 56.9-.1l-1 1.8c-15.7 4.6-37.4 5.6-54.7.2Z"/>
+  <path fill="none" stroke="#fffdf5" stroke-width="1.3" stroke-linecap="round" stroke-dasharray=".6 3.4" d="M7 31q25.6 5.8 50.1-.5"/>
+  <path fill="#c8dcf2" d="m20 55.8 23.6-.3.9 1.3-25 .4Z"/>
+</symbol>
+<symbol id="house17" viewBox="0 0 64 64" fill="#132e61">
+  <path d="M10 28 29 5.6l18.3 2.1.2 2.2 12.3 22.3-3.5.2.8 24.5L37 60.7 8.5 58.2l.1-25.6-4.8.6Z"/>
+  <path d="m44 6.4 8.5.2-.1 3.2-1 .5.1 9.1-6.6-3.4.4-6.5-1.7-.3Z"/>
+  <path fill="#224ab4" d="m38.2 34.2 16.1-1.5.5 21.9-16.9 3.2z"/>
+  <path fill="#fffdf5" d="M11.7 31.8 24 12.5l11 21.8v23.3l-23.9-1.9z"/>
+  <path fill="#cc4526" d="M22.2 5.1 40 3.8l20.8 26.4-19.6 3.6-17.9-24-16.8 24.1-3.9-2.4Z"/>
+  <path d="M22.6 8.3 42 32.7l-4.3 3.9-14.3-21.5L8 36.4l-3-2.5Z"/>
+  <path fill="#fffdf5" d="m25.1 7.9 3.2-.2 15.2 22.9zm6.4-.5 2.1-.1 16 21.9zm5.7-.5 1.9-.1 16.7 21.9z"/>
+  <path d="M19.3 24.4h7.3l.7 6.8-8 .1zm-6.2 12.2 19 .8v2.4l-19-.5zm1 5.1h7.4l.2 7.6-7.8-.7z"/>
+  <path fill="#cc4526" d="M23.8 56.9v-10c.1-6.2 9.2-5.4 9.2.2l-.2 10.4z"/>
+  <path fill="#fffdf5" d="M41.6 37.2 52.1 36l-.1 9.6-10.6 1.6zm.4 12.4 5.4-.9.1 4.8-5.3.8zM22.5 25.3h1.2l.1 5.2h-1.3z"/>
+  <path d="m45.8 36.3 1.6-.3.1 10-1.6.2z"/>
+  <path fill="#c8dcf2" d="m13 51.1 4.6.4-.1 1.1-4.6-.5zm5.7.5 3.1.2-.1 1.1-3.2-.3Zm-4.3 1.7 4.3.4-.1 1.2-4.6-.5zm5.1.5 2.7.2-.2 1.1-2.4-.1ZM14.5 34l16.9.3-10.1.9Z"/>
+</symbol>
+<symbol id="house21" viewBox="0 0 64 64" fill="#132e61">
+  <path d="M4 22.5 16.5 19l43.5.9-.1 4.5-2.1 1.1.3 30.1 3 .3.6 3.1-45.8.4L2 56.7v-3.3l3.6.1v-27l-1.9-1Z"/>
+  <path d="M11 22V10l8.6-2.8 14.9.5v13z"/>
+  <path fill="#fffdf5" d="M20.2 10.2h11.5v8.9H20.2Z"/>
+  <path fill="#224ab4" d="m13 12.4 4.7-1.8v9l-4.8.9zM22 13h6.2v6H22z"/>
+  <path d="M36.9 20V11l20 .5v9.2h-2.2v-7l-15.8-.4v6.5zm5.9-7h1.5v7.7h-1.5zm6.6 0H51v7h-1.6z"/>
+  <path fill="#224ab4" d="m8 27.1 7.1.6-.4 28.6-6.8-1.4z"/>
+  <path fill="#fffdf5" d="m17.6 27.2 37.8-.4.1 29.4h-38Z"/>
+  <path fill="#c8dcf2" d="m17.5 27.3 37.8-.6-.2 2.9-37.6 2.7zm.1 15.1H55l.1 4.2-37.4 1.7z"/>
+  <path fill="#fffdf5" d="m6.7 23.6 9.6 1 41.4-.7v-1.5l-41.3.6z"/>
+  <path d="M25 29.6h9.3V40h-9.4zm-2.6 15.6h11v7.7H22.5zm17.3-14.1 11.9-.4v8L40 39Z"/>
+  <path fill="#fffdf5" d="M27.5 44.3h1.8v9.4h-1.8zM45 30h1.6v8.6H45z"/>
+  <path fill="#c8dcf2" d="M27.5 31.3H32v2.9h-4.5Z"/>
+  <path fill="#cc4526" d="M41 45h8l.2 11.3H41Z"/>
+  <path fill="#c8dcf2" d="M1.4 56.5V48l18.4-14.4 4.4-1.7V41Z"/>
+  <path fill="none" stroke="#132e61" stroke-width="1.9" d="m2.1 54 .2-6.7 21-15.9h1.1M9.5 41.8v7.1m6.9-12.6v8.2m6.6-13.6v8.5"/>
+  <path d="M.9 57v-3.6h3.6v-2.6H8v-2.6h3.6v-2.6h3.6V43h3.6v-2.6h3.6v-2.6h14.1v4.3H24L6.7 56.9Z"/>
+  <path fill="none" stroke="#fffdf5" stroke-width="1.4" d="M1 57.8 24.1 41h12.4"/>
+  <path fill="#cc4526" d="m39 41 14.5-.2 2.7 3.5-19.2-.1z"/>
+</symbol>
+<symbol id="house24" viewBox="0 0 64 64" fill="#132e61">
+  <path d="M6 34.7 55 33l.9 19.8 4.2.3.5 3.6c-14.7 1-37.5 1.9-57 .6l.3-3.9 3.3-.4Z"/>
+  <path fill="#fffdf5" d="M9.6 35.5h43.2l.1 17.6-42.9.6Z"/>
+  <path fill="#c8dcf2" d="m9.5 38 43 .6-.1 6.1c-9-2.2-28.4-3.3-42.6.1Z"/>
+  <path d="M24 40h14l.4 13.8-14.6.3zm-10.6 3.5 7.1-.3v6.1l-7.2.2zm28.2-.5h7.9v6.3h-8Z"/>
+  <path fill="#fffdf5" d="m30.4 41.8 1.6.1-.1 12.4h-1.6z"/>
+  <path d="M45.8 21.2V10l-2.5-.4.5-4 12 .2.1 4.1-2.4.4-.4 18.5Z"/>
+  <path fill="#c8dcf2" d="M47 10h4.9v1.3l-4.9.3Z"/>
+  <path d="M.9 35.9C1.7 21 11.1 12.4 27.3 12.1c20.7-1 31.1 5.9 35.8 23.3l-2.4 4.1C40 42 21.4 41.9 2.8 39.8Z"/>
+  <path fill="#cc4526" d="M.9 35.9C2.2 21.6 11.5 11.1 27.2 11c21.9-.4 31 5 35.8 24.6l-3.3-1.1-.7 1.8-3.6-.8-.2 1.8-7.6-.8-.5 1.3-4.5-.4-.5 1-5.9-.5-.5.9-7.6-.7-.2.8-4.9-1-.5.7-4.3-.8-.7.5-6.3-1.6-.6.8-5.1-1.4-.5.8Z"/>
+  <path fill="#fffdf5" d="M2.9 29.7q27.5 6.5 57.5-1.4l.6 1.5q-26.5 8-58.5 1.4Zm5.7-9.8q22.4 6.5 47.1-.7l.6 1.3q-24 7-48.7.6Z"/>
+  <path fill="none" stroke="#fffdf5" stroke-width="1.4" d="M12.8 36.5q1.4-14 9.5-23.8m2.5 24.5.9-24.9m8.6.5 3.8 24.6m2.6-24Q50.2 23 51.3 36.7"/>
+  <path fill="#132e61" d="m10 22-3.8 6.4 2.2.1zm10.3 3.2-1.9 5.9h1.7zm10.2.9-.3 5.4 1.5-.1zm11.4-1.4.7 5.6 2.3-.7zm10.2-2.8 2.3 5 1.8-.6Z"/>
+</symbol>
+<symbol id="village" viewBox="0 0 340 88" fill="#132e61">
+  <circle cx="158" cy="19.6" r="12.4" fill="#cc4526"/>
+  <path fill="#fffdf5" d="M127 13.1c6.2-.2 8.9-1.6 11.8-.8 4.6-4.6 9.5-.9 11.1.3l8.4.5.4 1-28.5.2Zm38 6.9 12-.4v1.3l-15 .2z"/>
+  <path fill="#c8dcf2" d="M0 52q11-14.3 27-18C45 30 50 14 70 16c18 1 36 18 54 16 22-3 31-12 46-13.2 10.8-.5 20.5-12 34-11.8 22-.8 28 18 51 20 16 1 20-10 40-7s36 18 45 26v26H0Z"/>
+  <path fill="#fffdf5" d="M44 31q12-10 21-11L48 32Zm12-2 11.4-8.5L60 29Zm6 4 9-12-5.5 12ZM158 27.2q9.2-5 18-5.4l-15 5Zm10 1.3 17-8.6-10.6 8.2ZM178 29l20-16-14.6 16Zm9-1.4 14-14.9-9.6 14.2Zm8.2-.7 10-14-6.4 13.4Zm12.5-14 10.1 8.3-3.7.8Z"/>
+  <path fill="#fffdf5" d="M18 23c5-.4 6-2.4 11-1.7 4-3 10-3.2 13 .3l11-.3-4.4 2.4-30.6.4Zm208.4-5.1 12-.8c4-3.5 6.4-3.5 11.6-.7l12.5.6-.8 1Z"/>
+  <path fill="#224ab4" d="M2 54C23 50 42 29 59 34c13 3.6 22-3.8 38-4.3 26.4-1.4 47.9 2.6 71.1 12.1 15.2-2.1 23.3-14 46.2-12.9 16.7.7 26.4 1.9 37.4-3.5 21.9-10.8 49.5 13.8 58.5 12.4 11-1.4 20 6.2 27.8 11.1L340 67H0Z"/>
+  <path fill="#c8dcf2" d="m46 43 12.7-7.6-8.1 7.3Zm18.4-2 14-5-9.3 5.5Zm6 3.3 16.3-10.6-12 10.6Zm58.4-8.9 22 5.4-4.5 1.3Zm49 6.5 21-9.3-16.2 9.5Zm7.4 2 21.8-10.4-16.9 11Zm60.4-13.4 15.4-5.4-8.9 5.4zm5.8 4.2 14-8.2-10.4 8.8zm11.3-.9 7.1-7.3-3 7.8Z"/>
+  <path d="M25 54q-6-11 5-12c-3-5 6-12 12-7q3-8 11-2 5-3 11 5l10 10Zm87-3c.5-7.5 8-9.9 12-7.9q1.8-5.1 8-3.7 6-8.2 13.1-1.1 8-1.7 11.5 3.7 5.4-3.2 9.5 1c7.8-5.8 11-5.4 16.3-1.7l6.6-2.1 30 12Zm123.4 3.3c-1.2-9.9.9-14 8.6-17.3.7-6.2 11.8-7.3 14.2-2 4-4 9.9-3 10.8-.1q6.4-4 9.3 2.1l8.7 11.6Z"/>
+  <path fill="#c8dcf2" d="m132 43.2 5-2.1-3.1 3.3zm10.1-4 2.8 4-3.3-1Zm6 2 3.2 3.1-3.3-.7ZM249 35.4l2.8 3.1-2.7-.9zm4.7-.2 2.6 2.1h-2.1z"/>
+  <path d="M42 10q4-2 7 1 2.8-4.1 7.7-3.4-5.7 2.2-7.1 6.2Q46.2 10 42 10Zm15-4q2.9-1.4 5.3.3 1.3-2.8 5.1-3.1-3.4 2.2-4.3 5.5Q60.1 6.3 57 6Zm194.3 1q3.3-1 5.8 1.7 2.8-2.8 7.2-1-5.9.1-7.6 3.8-2-3.3-5.4-4.5Z"/>
+  <path fill="#c8dcf2" d="M0 52.5q54-5.4 106-4 58-4 95 .8 50.7-6.9 84.2-.2L340 60v28H0Z"/>
+  <path fill="#fffdf5" d="M0 70c40-11 80 3 122 1.4 16.1-1 33.4-4.6 48-10 14-5.7-26-9.5-24.2-11.5 2.2-2.1 13.3-2.7 29-3.2l1.6.9c-11.9.8-18.1 1.5-14.9 2.5 1.2 1 31.7 4.1 40.9 9.3 9.4 5.5-19.1 11.6-26.1 14.9s15.6 3.9 68.7 8.1l95-2.9V88H0Z"/>
+  <path fill="#fffdf5" d="M99 52.2C132 62 160 55 181 58.9l4.2 2.1c-29-2-47.3 8.3-85.7-4.2ZM189 60.3l19-2.6c30.1 1.3 43.3-3 59.9-6.1l-1.1 4.5q-42.5 7.1-61 6.6l-11.3 2.7Z"/>
+  <path fill="#224ab4" d="M67 42c-1-15.4 5.2-30.7 8-32.1 2.4 1.4 5.2 27 4.1 33.1ZM171.4 45c-3.1-11.7 1.8-20.4 4-20.7 2 .8 6.3 10.3 4 21Zm102 3c-.3-17 5.5-25.7 7.1-25.4 2.1-.2 5.1 14.5 4.2 21.9Z"/>
+  <path d="M73.1 20q.9 13-3.8 38l4-.5q.1-17 .7-29.9l3.8-5.6-3.8 3.1zm3.4 25C73.4 28 82 6 84.8 5.9c3.9 5.5 6.2 27.6 1.1 39.2l-3 .3-.2 10.4h-3.1l.1-10.2ZM181 45c-4-7.7 2.4-29.9 4.9-31.3 4.2 3.3 7 24.7 2.1 30.7l-1.5.9v9.2h-3l.1-9Z"/>
+  <path fill="#c8dcf2" d="m84 14-2.1 17.1-2.8-5.2 2.9 10.9 2.2-2.6-1.2 9.3 3-14.1-2.8 3.6Zm101.8 6 .2 14.2 2.3-4-3.2 11.4-.3-11.1-2.4-4.5 2.9 2.3Z"/>
+  <path d="M12 62c5.1-12-4-12.7-6.9-17.7L7 43.2l5.9 5.5.1-12.1 2.2.3-.1 9.3c5.7-2.6 6.9-5.9 7.6-10l2 1c-1.8 8.1-3.1 8.4-8.7 12.4l.4 11Z"/>
+  <path fill="#224ab4" d="M9 47c-12.2-1.1-11.2-15.7-2.3-17.9Q7.8 22 14 22.6c5-7 15.9-1.9 15.2 3.6 13 .7 11.4 12.4 3.7 13.6-.5 4.2-5.6 5.2-9.2 3.5L25 37l-5 4-2.1-5.5-2.3 5.3-4.8-5.9 1.6 8.3-5.7-3.9Z"/>
+  <path fill="#c8dcf2" d="M3 35q3-4 5-3l-3 3.8zm8.5-6.2q2.1-4.2 6.3-3L15.4 29zm7.6 1 5.1-2.7-2.4 4.3zm6.8 3.2 5.4-3-1.1 3zm3 6 4.4-5.1-.3 4.9Z"/>
+  <path d="M301 54c10.3-6.7 13.4-12.7 11.2-16.3-2.7-3.9-11.5-6.5-17.5-5.8l-2.4-3c7.6 1.5 11.5-.7 20.2 4 4.2 2.3 8.1.5 14.5-6.8l2 1.7c-2.5 5.3-8.8 8.3-11.6 9.5 3 9.1-7.6 13.6-8.6 18.2-2.1 6.1 4.1 12.4 11.9 13.9l6 2.6-19.2.4Z"/>
+  <path d="M308 36.4c2.2-9.9-9.6-14.4-7.9-21.2l2.4-2.1c-1.1 7.8 7.5 10.8 8.2 16.4 2.1-7.4 9.3-10.5 7.4-16.8h2c2.1 4.9-5.1 10.6-5.9 15.9l7.9-4.5.5 2-9 5.4 1.1 4Z"/>
+  <path d="M280.5 27.5q-.2-5 5-5c.9-4.8 6.8-4.2 8.2-2.1 5.4-1.9 9.9 2.6 9 6.3-6.4 1.5-14 1-22.2.8ZM286 16.8c-3.9-2.1 1.7-6.1 5.3-6.2 1.8-3.3 4.1-3.8 6.7-3.3 3-6.8 14-5.3 14.8-.5 6-1.2 10.7-.1 10.4 4q7.4.5 6.9 5.3c-11.2 1.6-20.5 1.2-29.1-.2l-8.9 1.3Z"/>
+  <path fill="#224ab4" d="M311.3 25.8c-.1-4.1 4.9-6.2 7.9-5 5.6-5.6 13.6-3.5 14.8 1 3.9-.4 6.7 2.3 6 4-10.5 2-17.3 1.5-28.7 0ZM296 13q5.9-6.6 12.8-5.7c3.4-1.1 9 1.2 9.1 4.7l-10.6-1Z"/>
+  <path fill="#c8dcf2" d="m290 25 3.1-2.8-.3 2.1zm3.9-.1 2.4-1.8.5 1.3zm7-14 3.2-4.1.4 1.9zm4.2-1 2.7-3.1.3 1.9zm4.6-.1 2.2-2.4.3 2zm11.8 14.1 2.5-3.4.7 2.4zm4.7-.6 1.5-2.3.7 2.4z"/>
+  <path fill="#224ab4" d="M0 69Q3 54 22 54l50 2.1c10-6.5 13-8.8 31.4-6.7l8.8 5.9L94 54q-8 2.4-17.5 11.6Z"/>
+  <path fill="#132e61" d="M188 56.1c12-3.5 26.3-6 35.7-4.3Q247 46.3 271 46l-3.7 10.4c-18.4-1.9-28.2 3.6-60.7 2.5Z"/>
+  <use href="#house17" x="88" y="11" width="47" height="47"/>
+  <use href="#house21" x="193.5" y="8.4" width="51" height="51"/>
+  <path fill="#224ab4" d="M63 63q4.1-8 9.6-5 1.6-8 7.9-5.2 2.4-8.3 8.9-3.4c.4 2.8 4.1 3.9 5.3 4.7L81 65Zm169.5-1.8q6-7.3 12.9-6.1c-1-7.9 7.9-9.1 10.5-6 8.9-7.9 16.1 1.1 14.1 9.9Z"/>
+  <path d="M67 64.9Q92.1 54.3 117 59l14 2.4-1.9 10.3q-32.3 1.7-65.7 8L57 73.2zm133 6.5q6.1-2.9 11.8-4.1c18.3-5.1 37.3-10.6 63.3-9l7.3 15.9-54.2 4.7Z"/>
+  <path fill="#fffdf5" d="m66.7 67.4 14.8-4.3 2.2 1.9-13.3 3.6zM84.3 62l12.8-1.6 1.7 2L87 64Zm16.3-1.9 13.6.3 1.8 2-13.8-.2zm17.4.6 11 2-.8 1.6-8.9-1.1ZM69 71l8-2 3 1.9-8.7 2.4zm14.1-3.4 9.3-2.3 2.4 2.3-10.9 2.1Zm14.1-3.2 6.7-.5 1.7 2.8-7.8.4zm10.4-.5 10 .5-.8 2.5-10.1-.7zm12.8 1 6.3.7-1.2 2.5-6.1-.4zM211 70.4l9.9-3.3 1 1.7-9.1 3.2zm12.5-4.3 12.1-3 1.8 1.3-12.6 3.7Zm15-3.4 10.3-2.2 3.4 1.1-12.5 2.9Zm15.2-2 7.8-.7v1.6l-6.3.8ZM221 72l8-2.5 2 1.6-8 2.4zm11-3.5 8.9-2.2.7 2.2-7.9 2.6Zm12.8-3.1 11.2-2 2 1.6-12.4 2.5Z"/>
+  <path fill="#224ab4" d="M0 76q36 4.5 61-2c24.8-7.8 45-7 77-4.8l-14.7 5.2C84 71.8 66 86.4 0 82.4Z"/>
+  <path fill="#224ab4" d="M340 61q-8-12-17-7c-5-8-11.7-1.8-14.4 1.9L298 58l-19 7-39.9 5.9c-7.6 1.7-22.7 4-40.1 3.7L220 79q43 4.2 71 1l49-4Z"/>
+  <path fill="#fffdf5" d="M77.6 60.8q-.3-6.2 3.2-7.2c-2.1-2.3-.8-3.9 2.2-4.2 3-.6 5.6 1.2 5.1 2.5q3.4-.1 4.3 3.5l-.4 2-10.3 2.3zm163.9-4q-.6-3 2.1-4-3-3.6 2.6-4.4l2.8 1q3.2-.8 5.5 1.2l-.8 1.9q2.8 1.5.5 5.1l-10.5-.2z"/>
+  <path d="M79 59q-1.4-3 2.6-5.8h4.6q3.1 1.1 1.3 4.8l-7 1.5zm1.1-6.4q.3-3.1 6.9-2l.4 1.8zm7.6 1.3q2.6-2 4 .3l.4 2.7-3.1.5zm155.7 2.8q-1.4-2.3 1-4.5h3.8q1.4 1.6.2 4.4zm.1-5.3q-.1-2.1 2.5-2.1t2.9 2.2zm6.2.3q1-2.6 4.2-.4l-.7.8-3.2.2zm.5 1.5 3.8-.1q1.6 1.8-.1 3.9l-4.1-.3z"/>
+  <path fill="#fffdf5" d="m80.3 57.3.8-2.3 4.8-.8-3.9 1.9Zm163.7-2.9 3.1-1.1-2 1.6z"/>
+  <use href="#house07" x="12" y="20" width="63" height="63"/>
+  <use href="#house24" x="254" y="22" width="64" height="64"/>
+  <path d="M0 83V68c4-5 7-3 11-2 .4-3.4 4.8-4.3 6.2-1.4 4.3 1 6 3.6 5 7.4 6-1.2 10 .5 10 5l-11.4 4.6Zm307-3.4c3-8.6 4.6-9.7 10-10.5.4-8.1 8.4-7.4 10-4.7 5.5-2.5 10.6-.8 13 1.2v17zM147 72q2-3 10-4.4l-3.3 2.5Zm-16.7-8.5 13.1-.7-6.6 1.7ZM185 66l5.2-3.4 3.1.5Zm-61 14 14-2.8-6.3 3.1Zm70-1 13.2 1.5-4.2.7Z"/>
+  <path fill="#c8dcf2" d="M0 82c22.1-1.4 32.7-5.5 54.7-3.6L40 81.6c23.2.4 47-10.1 67-6.6-42 3.8-29 9.3-44 13H0ZM208 81c60 6.6 86-6.8 132-4.2V88h-94Z"/>
+  <path fill="#fffdf5" d="M35.5 78.5Q45 78 51 78.2l49.2-5.3-21.8 4.4-24.7 5.3-21.2.2L44 81Zm182.4 2.7 55.9-3.2 20 1.3-1.6.8-41 4.8Z"/>
+  <path fill="#c8dcf2" d="m171.5 69.8 5.3-.9 1.8 1.1-1.8.9-5.1.2-2-1.1zm-15.3 4 8.4-1.1 2.3 1.7-6.2 1.8-7.2-.6zm-17.1 9.3q6-4.1 17.2-3.9l3.7 2.1-7.7 2.9-13.8-.3ZM105.6 75l8.8-.8 1.7 1.1-6.3 1.1zm27.2-16.8 5.1-.9 1.8.6-4.5 1.3zm45.9 6.7 4.9-1 1.7.7-3 1.2z"/>
+  <path d="M60 86c15-8 31-8.5 42-8.8L89 80c4-3 0-8-4.7-8.9 5 3 3.8 7.8 3.8 7.8-3.3-3.8-5.2-4.1-8.8-4.8l5.9 5.8-8.7-1-.5-3.8-1.9 5.2ZM228 77q11-1 19-1c-4.6-3.1-6-6-6-6 4.8 1 6.6 2.1 8.8 6.2l3.9-9-1.1 8.8 7-6-3.3 7 6 .4-21.3 1.7Zm65 8.1q7-5.1 18-3l8 2ZM10 85l18-1.8-5 2.2Z"/>
+  <path fill="#cc4526" d="M8 69c-2-4 3-7 5-4 2 4-2.8 7-5 4Zm8 2.8c1-3 4-2 4.2 0-.2 2.4-5 3.4-4.2 0ZM71.4 50q-3-3 0-4.6t3.1 2.1q-.1 2.9-3.1 2.5Zm4.4 4.2c-4-.2-1.1-6.3 1.3-3.6q1.9 2.6-1.3 3.6ZM319 67c-3-3 .8-6 3-4.5 3.5 3-1 6.3-3 4.5Zm9 4c-2-1.3-1.1-5.5 2-5.1 3.6.5 2 6.8-2 5.1Zm4-10.5c-1.4-1.9.3-4.3 2.4-3.4 2 .9.8 5.5-2.4 3.4Z"/>
+</symbol>
+  </defs>
+</svg>
+<header>
+  <div class="inset">
+    <div class="brand"><svg aria-hidden="true" width="35" height="35"><use href="#stamp"/></svg><h1>한집 한말</h1></div>
+    <button class="activeHouse" id="jump" type="button" aria-controls="homes">
+      <svg width="35" height="35" viewBox="0 0 64 64"><use id="nowArt"/></svg><b id="now"></b>
+      <svg class="ico" aria-hidden="true" viewBox="0 0 16 16"><path d="m3 10 5-5 5 5"/></svg>
+    </button>
+    <button id="mode" type="button"><svg class="ico" aria-hidden="true"><use href="#book"/></svg><span>사전 보기</span></button>
+  </div>
+</header>
+<main class="inset">
+  <div id="problem" hidden>
+    <div id="notice" role="alert" tabindex="-1"></div>
+    <button id="retry" type="button">다시 읽기</button>
+  </div>
+  <div id="editor">
+    <section id="choose" hidden aria-labelledby="pick">
+      <h2 id="pick" tabindex="-1">어느 집으로 돌아갈까요?</h2>
+      <p class="note" id="recent"></p>
+    </section>
+    <nav id="homes" aria-label="녹취를 받은 집"></nav>
+    <div id="spread">
+      <section id="source" aria-labelledby="home">
+        <div id="sourceHead">
+          <h2 id="home" tabindex="-1"></h2>
+          <span><svg class="ico" aria-hidden="true"><use href="#sound"/></svg>녹취 원문</span>
+        </div>
+        <blockquote></blockquote>
+        <aside id="request" hidden>
+          <svg class="ico" aria-hidden="true"><use href="#pencil"/></svg>
+          <p><b>정정 요청</b>　나눠 준 사람 몫임을 적어 주세요.</p>
+        </aside>
+      </section>
+      <div id="work">
+        <div class="editorHead"><h2 id="stage" tabindex="-1"></h2><span role="status" id="status"></span></div>
+        <form id="edit" novalidate>
+          <label for="word">낱말</label>
+          <input id="word" autocomplete="off" placeholder="그 집에서 쓰는 말" required aria-describedby="wordError">
+          <p class="errorText" id="wordError" role="alert" hidden></p>
+          <label for="gloss">뜻풀이</label>
+          <textarea id="gloss" rows="2" required placeholder="어떤 때에 무슨 뜻으로 쓰나요?" aria-describedby="glossError"></textarea>
+          <p class="errorText" id="glossError" role="alert" hidden></p>
+          <p class="note" id="visibility"></p>
+          <div class="actions">
+            <button type="button" class="quiet" id="discard" hidden>초안 버리기</button>
+            <button class="primary" id="review" type="submit">녹취와 대조하기<svg aria-hidden="true" class="ico"><use href="#arrow"/></svg></button>
+          </div>
+        </form>
+        <section id="compare" aria-labelledby="stage" hidden>
+          <dl>
+            <dt id="previous">지금 사전에 실린 말</dt>
+            <dd id="old"></dd>
+            <dt>다시 읽어 볼 초안</dt>
+            <dd id="new"><h3 id="newTerm"></h3><p id="newText"></p></dd>
+          </dl>
+          <p class="note" id="effect"></p>
+          <div class="actions">
+            <button type="button" class="quiet" id="revise">더 고치기</button>
+            <button type="button" class="primary" id="publish"></button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <section id="reader" aria-labelledby="bookTitle" hidden>
+    <div class="bookHead"><h2 id="bookTitle" tabindex="-1">우리 집에서만 쓰는 말</h2><span id="total"></span></div>
+    <svg id="town" aria-hidden="true" viewBox="0 0 340 88"><use href="#village"/></svg>
+    <div id="entries"></div>
+  </section>
+  <dialog id="confirm" aria-labelledby="question" aria-describedby="consequence">
+    <h2 id="question"></h2>
+    <p id="consequence"></p>
+    <form class="actions" method="dialog">
+      <button class="quiet" value="keep" autofocus>계속 쓰기</button>
+      <button class="primary" id="forget" value="discard">초안 버리기</button>
+    </form>
+  </dialog>
+  <template id="houseTemplate">
+    <button type="button" class="house">
+      <svg class="art" aria-hidden="true" viewBox="0 0 64 64"><use/></svg>
+      <span><b><span class="number"></span> <span class="name"></span></b><span class="status"></span></span>
+    </button>
+  </template>
+  <template id="entryTemplate">
+    <article class="entry">
+      <svg class="art" aria-hidden="true" viewBox="0 0 64 64"><use/></svg>
+      <div class="entryText">
+        <div class="entryName"><b><span class="number"></span><span class="name"></span></b></div>
+        <h3></h3>
+        <p class="definition"></p>
+      </div>
+    </article>
+  </template>
+</main>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const homes = [
+  {"id": "07", "name": "다람쥐집", "quote": "우린 막콩은 간식 나눠 준 사람 거예요. 접시에 딱 하나 남겨 놓고 다들 손을 떼요."},
+  {"id": "17", "name": "다람쥐네", "quote": "출발할 때마다 누가 막콩이냐고 불러요. 우리 집에선 신발을 맨 마지막에 신는 사람이 막콩이거든요."},
+  {"id": "21", "name": "두부네", "quote": "누가 말하다가 옆에서 다른 얘기를 꺼내면 처음 하던 말이 뚝 끊기잖아요. 그러면 우리 할머니는 잠깐만, 말핀 하나 꽂아 두자, 그러세요. 한참 웃고 떠들다가도 할머니가 아까 말핀 어디 꽂았더라 하면 다들 끊긴 데를 찾아서 그 사람이 마저 말하게 해 줘요."},
+  {"id": "24", "name": "모과집", "quote": "우리 집에서 짝방은 양말 한 짝만 나왔을 때 나머지 한 짝 찾을 때까지 넣어 두는 작은 바구니예요."}
+];
+const initial = {
+  '07': {word:'막콩', sense:'여럿이 먹다가 하나 남은 간식'},
+  '17': {word:'막콩', sense:'신발을 맨 마지막에 신는 사람'}
+};
+const ids = homes.map(item => item.id);
+const identify = id => id+' '+homes.find(item => item.id === id).name;
+const storageKey = 'hanjip/v1/'+location.pathname;
+const sessionKey = storageKey+'/editor';
+const fields = [$('#word'),$('#gloss')];
+const prior = id => JSON.stringify(rows[id] ?? null);
+const empty = {word:'', sense:''};
+const hasText = row => row && typeof row.word === 'string' && typeof row.sense === 'string';
+const ready = row => Boolean(hasText(row) && row.word.trim() && row.sense.trim());
+
+function decode(raw) {
+  if (raw === null) return initial;
+  const result = JSON.parse(raw);
+  if (!result || !['07','17'].every(id => ready(result[id])) ||
+      !Object.keys(result).every(id => ids.includes(id) && ready(result[id]))) {
+    throw new Error('Invalid dictionary');
+  }
+  return result;
+}
+
+// Only the last verified public edition goes in this history entry.
+// A missing read must never trigger a write of the initial edition.
+let rows = {}, published = null, blocked = false;
+function rememberEdition() {
+  if (published === null) return;
+  try { history.replaceState({key:storageKey, edition:published}, ''); } catch {}
+}
+
+function report(message, {recover=false, focus=false}={}) {
+  $('#problem').hidden = !message;
+  $('#notice').textContent = message;
+  $('#retry').hidden = !recover;
+  if (focus) {
+    $('#notice').focus({preventScroll:true});
+    $('#problem').scrollIntoView({block:'start'});
+  }
+}
+
+function unavailable() {
+  blocked = true;
+  const known = Object.keys(rows).length;
+  report(known ? '저장된 사전을 읽지 못해 마지막으로 확인한 판을 보여 줍니다. 다시 읽을 때까지 새로 싣지 않습니다.'
+    : '저장된 사전을 읽지 못했습니다. 기록을 보존하려고 새로 싣기를 멈췄습니다.', {recover:true});
+}
+
+function readEdition() {
+  try {
+    const raw = localStorage.getItem(storageKey);
+    if (raw === null && published !== null) throw new Error('Missing stored edition');
+    rows = decode(raw);
+    published = raw;
+    blocked = false;
+    rememberEdition();
+    report('');
+    return true;
+  } catch {
+    unavailable();
+    return false;
+  }
+}
+
+try {
+  const backup = history.state;
+  if (backup?.key === storageKey && typeof backup.edition === 'string') {
+    rows = decode(backup.edition);
+    published = backup.edition;
+  }
+} catch {}
+readEdition();
+
+// Drafts are private to this editing session. Input also works when tab storage fails.
+let current = '07', reading = false, recent = [], drafts = {}, sessionOK = true;
+let cursors = {};
+try {
+  const saved = JSON.parse(sessionStorage.getItem(sessionKey) || 'null');
+  if (saved && ids.includes(saved.current) && Array.isArray(saved.recent)) {
+    current = saved.current;
+    reading = saved.reading === true;
+    for (const id of ids) {
+      const row = saved.drafts?.[id];
+      if (!hasText(row)) continue;
+      drafts[id] = {word:row.word, sense:row.sense,
+        compare:Boolean(row.compare && ready(row) && row.base === prior(id) && !blocked), base:row.base};
+      const cursor = saved.cursors?.[id];
+      if (cursor && ['word','gloss'].includes(cursor.field) && Number.isInteger(cursor.start) &&
+          Number.isInteger(cursor.end) && ['none','forward','backward'].includes(cursor.direction)) {
+        cursors[id] = cursor;
+      }
+    }
+    recent = [...new Set(saved.recent.filter(id => ids.includes(id) && drafts[id]))];
+  }
+} catch { sessionOK = false; }
+
+function storeWorkspace() {
+  try {
+    sessionStorage.setItem(sessionKey,JSON.stringify({current, reading:reading || choosing, recent, drafts, cursors}));
+    sessionOK = true;
+  } catch {
+    sessionOK = false;
+    // Do not bring back an older draft after a failed update.
+    try { sessionStorage.removeItem(sessionKey); } catch {}
+  }
+}
+
+function publish() {
+  const draft = drafts[current];
+  if (!draft?.compare || !ready(draft) || reading) return;
+  if (blocked) {
+    $('#retry').focus();
+    return;
+  }
+  const next = {...rows,[current]:{word:draft.word.trim(), sense:draft.sense.trim()}};
+  const raw = JSON.stringify(next);
+  try {
+    const now = localStorage.getItem(storageKey);
+    if (now !== published || draft.base !== prior(current)) {
+      blocked = true;
+      report('사전이 바뀌었습니다. 초안은 남아 있습니다. 다시 읽고 새 판과 대조해 주세요.',
+        {recover:true,focus:true});
+      return;
+    }
+    localStorage.setItem(storageKey,raw);
+    if (localStorage.getItem(storageKey) !== raw) {
+      unavailable();
+      $('#retry').focus();
+      return;
+    }
+  } catch {
+    report('사전에 저장하지 못했습니다. 초안은 남아 있습니다. 저장 공간과 권한을 확인한 뒤 다시 시도해 주세요.',
+      {focus:true});
+    return;
+  }
+  rows = next;
+  published = raw;
+  rememberEdition();
+  const updated = current;
+  clearDraft();
+  current = recent[0] || current;
+  openBook(updated);
+}
+
+function clearDraft() {
+  delete drafts[current];
+  delete cursors[current];
+  recent = recent.filter(id => id !== current);
+}
+
+function checkDrafts() {
+  for (const id of ids) {
+    if (drafts[id] && drafts[id].base !== prior(id)) drafts[id].compare = false;
+  }
+}
+
+function refresh() {
+  if (readEdition()) {
+    checkDrafts();
+    if (reading) drawBook();
+    else if (choosing) openEditor();
+    else drawEditor(false);
+    storeWorkspace();
+  } else $('#retry').focus();
+}
+
+window.addEventListener('storage',event => {
+  if (event.key !== storageKey && event.key !== null) return;
+  if (reading) refresh();
+  else {
+    blocked = true;
+    report('다른 창에서 사전이 바뀌었습니다. 다시 읽은 다음 초안과 대조해 주세요.',{recover:true});
+  }
+});
+let choosing = false;
+const buttons = new Map();
+function make(template, home) {
+  const node = $(template).content.firstElementChild.cloneNode(true);
+  node.querySelector('use').setAttribute('href','#house'+home.id);
+  node.querySelector('.number').textContent = home.id;
+  node.querySelector('.name').textContent = home.name;
+  return node;
+}
+
+for (const home of homes) {
+  const button = make('#houseTemplate',home);
+  button.addEventListener('click',() => {
+    if (!choosing && home.id === current) {
+      if (cursors[current] && !drafts[current]?.compare) restoreCursor();
+      return;
+    }
+    current = home.id;
+    if (!blocked) report('');
+    storeWorkspace();
+    drawEditor(true);
+  });
+  buttons.set(home.id,button);
+  $('#homes').append(button);
+}
+
+function changeMode() {
+  $('#mode use').setAttribute('href',reading ? '#pencil' : '#book');
+  $('#mode span').textContent = reading ? '편집 열기' : choosing ? '사전으로' : '사전 보기';
+  $('#editor').hidden = reading;
+  $('#reader').hidden = !reading;
+  $('header').classList.remove('context');
+  window.scrollTo(0,0);
+}
+
+function drawBook(focus=true, updated=null) {
+  changeMode();
+  $('#entries').replaceChildren();
+  for (const home of homes) {
+    const row = rows[home.id];
+    if (!row) continue;
+    const entry = make('#entryTemplate',home);
+    entry.id = 'entry-'+home.id;
+    entry.querySelector('h3').textContent = row.word;
+    entry.querySelector('.definition').textContent = row.sense;
+    $('#entries').append(entry);
+  }
+  $('#total').textContent = Object.keys(rows).length ? ['','한 집','두 집','세 집','네 집'][Object.keys(rows).length] : '';
+  if (!focus || blocked) return;
+  const target = updated && $('#entry-'+updated);
+  if (!target) {
+    $('#bookTitle').focus({preventScroll:true});
+    return;
+  }
+  target.tabIndex = -1;
+  target.setAttribute('aria-label',identify(updated)+' · '+rows[updated].word);
+  target.focus({preventScroll:true});
+  if (target.getBoundingClientRect().bottom > innerHeight - 18) {
+    target.scrollIntoView({block:'start'});
+  }
+}
+
+function openEditor() {
+  reading = false;
+  if (recent.length < 2) {
+    current = recent[0] || current;
+    storeWorkspace();
+    drawEditor(true);
+    return;
+  }
+  choosing = true;
+  changeMode();
+  $('#spread').hidden = true;
+  $('#choose').hidden = false;
+  $('#recent').textContent = '마지막 초안 · '+identify(recent[0])+' '+(drafts[recent[0]].compare ? '대조 중' : '쓰는 중');
+  labelHouses();
+  $('#pick').focus({preventScroll:true});
+}
+
+function openBook(updated=null) {
+  choosing = false;
+  if (readEdition()) checkDrafts();
+  reading = true;
+  storeWorkspace();
+  // Remove working values even from hidden form elements.
+  for (const field of fields) field.value = '';
+  $('#newTerm').textContent = $('#newText').textContent = '';
+  drawBook(true,updated);
+}
+
+function pending(id) {
+  return id === '07' && rows[id]?.sense === initial[id].sense;
+}
+
+function labelHouses() {
+  for (const [id,button] of buttons) {
+    const status = button.querySelector('.status');
+    const draft = drafts[id];
+    if (choosing) button.removeAttribute('aria-pressed');
+    else button.setAttribute('aria-pressed',String(current === id));
+    const label = draft ? draft.compare ? '대조 계속' : rows[id] ? '수정 계속' : '이어 쓰기'
+      : !Object.keys(rows).length ? '수록 미확인' : pending(id) ? '정정 요청' : rows[id] ? '사전 수록' : '새 녹취';
+    if (status.textContent !== label) status.textContent = label;
+    status.classList.toggle('busy',Boolean(draft || pending(id)));
+  }
+}
+
+function feedback() {
+  const draft = drafts[current], status = $('#status');
+  const temporary = Boolean(draft && !sessionOK);
+  status.classList.toggle('error',temporary);
+  const label = temporary ? '임시 저장 실패 · 창을 닫지 마세요' :
+    draft ? '이 탭에 초안 저장됨' : !Object.keys(rows).length ? '수록 미확인' : rows[current] ? '사전 수록본' : '아직 수록 전';
+  if (status.textContent !== label) status.textContent = label;
+  $('#discard').hidden = !draft;
+  $('#visibility').textContent = draft && draft.base !== prior(current)
+    ? '사전이 바뀌었습니다. 대조할 때 새로 실린 풀이를 확인하세요.'
+    : rows[current] ? '다시 싣기 전까지 사전에는 원래 풀이가 보입니다.'
+    : '사전에 싣기 전까지 손님에게 보이지 않습니다.';
+}
+
+function drawEditor(restore, focus=true) {
+  choosing = false;
+  $('#choose').hidden = true;
+  $('#spread').hidden = false;
+  changeMode();
+  labelHouses();
+  $('#home').textContent = identify(current);
+  $('#now').textContent = identify(current);
+  $('#jump').setAttribute('aria-label',identify(current)+' · 집 고르기');
+  $('#nowArt').setAttribute('href','#house'+current);
+  $('blockquote').textContent = '“'+homes.find(home => home.id === current).quote+'”';
+  $('#request').hidden = !pending(current);
+  const draft = drafts[current], printed = rows[current];
+  const comparing = Boolean(draft?.compare);
+  $('#edit').hidden = comparing;
+  $('#compare').hidden = !comparing;
+  $('#stage').textContent = comparing ? '녹취와 대조하기' : printed ? '풀이 고치기' : '새 말 쓰기';
+  feedback();
+  if (comparing) {
+    $('#old').hidden = $('#previous').hidden = !printed;
+    $('#old').textContent = printed ? printed.word+' · '+printed.sense : '';
+    $('#newTerm').textContent = draft.word.trim();
+    $('#newText').textContent = draft.sense.trim();
+    $('#effect').textContent = printed ? '사전에서 '+identify(current)+'의 풀이만 바뀝니다.'
+      : identify(current)+'의 말만 사전에 추가됩니다.';
+    $('#publish').textContent = current+(printed ? ' 다시 싣기' : ' 사전에 싣기');
+  } else {
+    const values = draft || printed || empty;
+    $('#word').value = values.word;
+    $('#gloss').value = values.sense;
+    for (const field of fields) clearError(field);
+  }
+  if (!focus || blocked) return;
+  if (restore && !comparing && cursors[current]) {
+    restoreCursor();
+  } else {
+    const target = comparing ? $('#stage') : $('#home');
+    target.focus({preventScroll:true});
+    const fits = el => el.getBoundingClientRect().bottom <= innerHeight - 12;
+    if (!fits(target) || (comparing && !fits($('#publish')))) {
+      $('#source').scrollIntoView({block:'start'});
+      // An enlarged transcript can occupy more than a screen on its own.
+      if (!fits(target)) target.scrollIntoView({block:'start'});
+    }
+  }
+}
+// Keep the active end of the selection. Range length alone cannot predict Shift+Arrow.
+function rememberCursor(field) {
+  if (reading || $('#edit').hidden) return;
+  cursors[current] = {field:field.id, start:field.selectionStart, end:field.selectionEnd,
+    direction:field.selectionDirection, scrollTop:field.scrollTop, scrollLeft:field.scrollLeft};
+}
+
+function restoreCursor() {
+  const position = cursors[current];
+  if (!position) return;
+  const field = $('#'+position.field);
+  field.focus({preventScroll:true});
+  field.setSelectionRange(position.start,position.end,position.direction);
+  field.scrollTop = position.scrollTop || 0;
+  field.scrollLeft = position.scrollLeft || 0;
+  ensureField(field);
+}
+
+function ensureField(field) {
+  if (!fields.includes(field) || field !== document.activeElement || reading) return;
+  const r = field.getBoundingClientRect();
+  const vp = window.visualViewport;
+  const start = (vp?.offsetTop || 0) + (getComputedStyle($('header')).position === 'sticky'
+    ? $('header').offsetHeight : 0);
+  const bottom = (vp?.offsetTop || 0) + (vp?.height || innerHeight);
+  if (r.top < start + 8 || r.bottom > bottom - 8) {
+    field.scrollIntoView({block: r.height > bottom-start-10 ? 'nearest' : 'center'});
+  }
+}
+
+function scheduleCheck() {
+  const field = document.activeElement;
+  requestAnimationFrame(() => requestAnimationFrame(() => ensureField(field)));
+}
+
+function clearError(field) {
+  field.removeAttribute('aria-invalid');
+  $('#'+field.id+'Error').hidden = true;
+}
+
+function capture() {
+  const old = drafts[current];
+  drafts[current] = {word:$('#word').value, sense:$('#gloss').value, compare:false,
+    base:old ? old.base : prior(current)};
+  recent = [current,...recent.filter(id => id !== current)];
+  storeWorkspace();
+  labelHouses();
+  feedback();
+}
+
+for (const field of fields) {
+  field.addEventListener('focus',scheduleCheck);
+  field.addEventListener('blur',() => {
+    rememberCursor(field);
+    storeWorkspace();
+    feedback();
+  });
+  field.addEventListener('select',() => {
+    if (document.activeElement === field) rememberCursor(field);
+  });
+  field.addEventListener('input',() => {
+    clearError(field);
+    rememberCursor(field);
+    capture();
+    scheduleCheck();
+  });
+}
+
+function review(event) {
+  event.preventDefault();
+  for (const field of fields) {
+    if (field.value.trim()) continue;
+    field.setAttribute('aria-invalid','true');
+    const message = $('#'+field.id+'Error');
+    message.textContent = field.id === 'word' ? '낱말을 먼저 써 주세요.' : '뜻풀이를 써 주세요.';
+    message.hidden = false;
+    field.focus();
+    return;
+  }
+  if (blocked) {
+    $('#retry').focus();
+    return;
+  }
+  capture();
+  const item = drafts[current];
+  item.compare = true;
+  item.base = prior(current);
+  storeWorkspace();
+  drawEditor(false);
+}
+
+$('#edit').addEventListener('submit',review);
+$('#revise').onclick = () => {
+  drafts[current].compare = false;
+  storeWorkspace();
+  drawEditor(true);
+};
+$('#publish').onclick = publish;
+$('#retry').onclick = refresh;
+$('#mode').onclick = () => {
+  if (reading) openEditor();
+  else openBook();
+};
+$('#jump').onclick = () => {
+  const active = buttons.get(current);
+  active.focus({preventScroll:true});
+  $('#homes').scrollIntoView({block:'start'});
+  if (active.getBoundingClientRect().bottom > innerHeight - 8) {
+    active.scrollIntoView({block:'nearest'});
+  }
+};
+$('#discard').onclick = () => {
+  $('#question').textContent = identify(current)+' 초안을 버릴까요?';
+  $('#consequence').textContent = rows[current] ? '이 집의 수정만 지우고 사전에 실린 풀이로 돌아갑니다.'
+    : '이 집에 적은 낱말과 뜻풀이만 지웁니다. 녹취 원문은 남습니다.';
+  $('#confirm').returnValue = '';
+  $('#confirm').showModal();
+};
+$('#confirm').addEventListener('close',() => {
+  if ($('#confirm').returnValue === 'discard') {
+    clearDraft();
+    storeWorkspace();
+    drawEditor(false);
+  } else if (cursors[current]) restoreCursor();
+});
+
+window.addEventListener('pagehide',() => {
+  if (fields.includes(document.activeElement)) rememberCursor(document.activeElement);
+  storeWorkspace();
+});
+function showContext() {
+  const header = $('header');
+  header.classList.toggle('context',!reading && !choosing &&
+    $('#home').getBoundingClientRect().bottom <= header.getBoundingClientRect().bottom);
+}
+window.addEventListener('scroll',showContext,{passive:true});
+window.addEventListener('resize',showContext);
+window.addEventListener('resize',scheduleCheck);
+window.visualViewport?.addEventListener('resize',scheduleCheck);
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty('--top',$('header').offsetHeight+'px');
+  scheduleCheck();
+}).observe($('header'));
+
+if (reading) drawBook(false);
+else drawEditor(false,false);
+</script>
+</body>
+</html>

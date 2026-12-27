@@ -56,7 +56,8 @@ async function choose(page,id) {
   const ui=controls(page);
   if (await ui.entry.count()) await tap(ui.toggle);
   const quote=page.locator('blockquote:visible');
-  if (!(await quote.innerText()).includes(quotes.get(id).text)) await tap(ui.tab(id));
+  // The follow-up app may show the editor's list of pending drafts first.
+  if (!await quote.count() || !(await quote.innerText()).includes(quotes.get(id).text)) await tap(ui.tab(id));
   assert.equal(tidy(await quote.innerText()).replace(/^“|”$/g,''), quotes.get(id).text);
   assert.equal(await ui.word.count(),1);
   assert.equal(await ui.sense.count(),1);
