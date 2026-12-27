@@ -1,0 +1,8 @@
+.assigned, .exercise-heading, .sheet-heading { flex-wrap: wrap; }
+.assigned .text-button { margin-inline-start: auto; }
+.identifier { overflow-wrap: anywhere; }
+#choices { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(5.6rem, 28%)), 1fr)); }
+.slot { container-type: inline-size; }
+@container (width < 11rem) {
+  .slot textarea { min-height: calc(3lh + 20px); }
+}

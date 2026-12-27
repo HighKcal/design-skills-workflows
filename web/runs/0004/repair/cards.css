@@ -1,0 +1,32 @@
+@media (max-width: 57rem) {
+  body { container: page-width / inline-size; }
+  @container page-width (width < 15rem) {
+    .view-identity { min-width: 0; overflow-wrap: anywhere; }
+    #viewer .viewer-head { padding-inline: .5rem; gap: .25rem; }
+    #viewer .viewer-head .close { margin-inline-end: 0; }
+    .small-dialog { overflow-wrap: anywhere; }
+    .exercise { scroll-margin-top: 4.25rem; }
+
+    @media (max-height: 50rem) {
+      .masthead .wrap, .masthead nav button { min-height: max(44px, 2rem); }
+      main.wrap { width: 94%; }
+      .lesson { --inset: .55rem; }
+      .exercise + .exercise { margin-top: .75rem; }
+      .exercise .fold { margin-bottom: .45rem; }
+      .download { margin-top: .85rem; }
+      .exercise { scroll-margin-top: 2.5rem; }
+      .lesson textarea { scroll-margin-block: min(11rem, 55dvh) .75rem; }
+      .choice { margin-block: .4rem; }
+      .review { gap: .3rem; }
+      .change, .remove { height: max(44px, 2rem); }
+    }
+  }
+}
+@container (width < 10rem) {
+  .exercise h3 {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: .2rem;
+    overflow-wrap: anywhere;
+  }
+}
