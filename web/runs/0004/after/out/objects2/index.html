@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ee">
+  <title>Tsuba gallery · Saturday Paper Cuts</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle fill='%23ae3923' cx='16' cy='16' r='16'/%3E%3Cpath fill='white' d='M14 22l1-13h2l1 13zM10 11Q3 11 5 6Q10 4 10 11M22 11Q29 11 27 6Q22 4 22 11M10 21Q3 21 5 26Q10 28 10 21M22 21Q29 21 27 26Q22 28 22 21'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/data.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="enlarge" viewBox="0 0 24 24">
+      <circle cx="10" cy="10" r="7.2"/><path d="m15.4 15.4 5.7 5.7M10 7v6m-3-3h6"/>
+    </symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m3.5 12.5 5.4 5.4L20.5 6"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></symbol>
+    <symbol id="scissors" viewBox="0 0 30 22">
+      <circle cx="5" cy="5" r="3.5"/><circle cx="5" cy="17" r="3.5"/>
+      <path d="m7 8 7 3 13 5m-20-2 7-3 13-5"/>
+    </symbol>
+  </svg>
+
+  <header class="masthead">
+    <div class="wrap">
+      <div class="brand">
+        <svg class="crest" viewBox="0 0 80 80" aria-hidden="true">
+          <defs>
+            <g id="petals" fill="var(--paper)">
+              <path d="M35 13Q19 14 28 28Q35 23 35 13M13 35Q14 19 28 28Q23 35 13 35"/>
+              <path d="M22 22C22 15 14 16 16.5 20.5C12 21 16 28 22 22"/>
+            </g>
+          </defs>
+          <circle cx="40" cy="40" r="39" fill="currentColor"/>
+          <circle cx="40" cy="40" r="33" fill="none" stroke="var(--paper)" stroke-width="1.7"/>
+          <use href="#petals"/><use href="#petals" transform="rotate(90 40 40)"/>
+          <use href="#petals" transform="rotate(180 40 40)"/><use href="#petals" transform="rotate(270 40 40)"/>
+          <path d="M36 51Q36 38 39 29H42Q45 40 44 51Z" fill="var(--paper)"/>
+        </svg>
+        Saturday Paper Cuts
+      </div>
+      <nav aria-label="Page tools">
+        <button class="jump" id="jump">Sheet ↓</button>
+        <button class="help-open" id="instructions" aria-label="How to use" aria-haspopup="dialog">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.8 2.4c-1 .7-1.8 1-1.8 2.6m0 2.8v.2"/>
+          </svg>
+          <span>How to use</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="gallery" aria-labelledby="gallery-title">
+      <h1 id="gallery-title" tabindex="-1">Tsuba gallery</h1>
+      <p class="lead">Open a photo to zoom in or add it to your sheet.</p>
+      <div class="photos" id="photos"></div>
+      <noscript>Enable JavaScript to view the photographs and prepare a lesson sheet.</noscript>
+      <p class="credit">Photos from <a href="https://www.metmuseum.org/policies/image-resources" target="_blank" rel="noopener noreferrer">The Metropolitan Museum of Art</a>
+        <span>·</span> <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>
+      </p>
+    </section>
+
+    <aside class="lesson" aria-labelledby="sheet-title">
+      <div class="sheet-head">
+        <h2 id="sheet-title" tabindex="-1">Lesson sheet</h2>
+        <span id="progress" role="status">0 of 2 ready</span>
+      </div>
+      <div id="exercises"></div>
+      <button class="primary download" id="download" disabled aria-describedby="requirement">
+        <svg class="icon" aria-hidden="true"><use href="#save"/></svg>Download sheet (.txt)
+      </button>
+      <p id="requirement">Choose two different photos and add a note to each.</p>
+    </aside>
+  </main>
+  <div role="status" class="sr" id="activity"></div>
+
+  <template id="card">
+    <button class="photo" aria-haspopup="dialog">
+      <span class="square"></span>
+      <span class="caption">
+        <span class="motif"></span>
+        <svg class="icon" aria-hidden="true"><use href="#enlarge"/></svg>
+      </span>
+      <span class="identity"><span class="number"></span><span class="assigned"></span></span>
+    </button>
+  </template>
+
+  <template id="exercise">
+    <section class="exercise">
+      <div class="fold" aria-hidden="true"><svg class="icon"><use href="#scissors"/></svg></div>
+      <h3>
+        <span class="ordinal" aria-hidden="true"></span><span class="name"></span>
+        <svg class="icon" aria-hidden="true"><use href="#tick"/></svg>
+      </h3>
+      <div class="choice">
+        <button class="choose" aria-haspopup="dialog">
+          <svg class="icon" aria-hidden="true"><use href="#plus"/></svg>Choose photo
+        </button>
+        <button class="review" aria-haspopup="dialog">
+          <span class="square"></span>
+          <span><strong class="motif"></strong><span class="number"></span></span>
+        </button>
+        <button class="change" aria-haspopup="dialog">Change</button>
+        <button class="remove" title="Remove photo">
+          <svg class="icon" aria-hidden="true"><use href="#cross"/></svg>
+        </button>
+      </div>
+      <label>Tracing note</label>
+      <textarea autocapitalize="sentences" autocomplete="off" rows="2" disabled required placeholder="What should students trace?"></textarea>
+    </section>
+  </template>
+
+  <dialog id="viewer" aria-labelledby="view-title" aria-describedby="object-number">
+    <div class="viewer-head">
+      <div class="view-identity" aria-live="polite">
+        <h2 id="view-title"></h2>
+        <span class="number" id="object-number"></span>
+      </div>
+      <button class="close" aria-label="Close photo viewer" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <div class="viewer-content">
+      <div class="viewer-left">
+        <div id="stage" class="stage" tabindex="0" role="region" aria-label="Magnifiable photo" aria-describedby="zoom-guide"></div>
+        <div class="tools">
+          <button id="previous" aria-label="Previous photo" title="Previous photo"><svg class="icon reverse" aria-hidden="true"><use href="#next"/></svg></button>
+          <div class="zoom">
+            <button id="zoom-out" aria-label="Zoom out"><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <output id="zoom-level" aria-label="Magnification">1×</output>
+            <button id="zoom-in" aria-label="Zoom in"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <button id="fit" title="Fit whole photo">Fit</button>
+          </div>
+          <button id="next-photo" aria-label="Next photo" title="Next photo"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+        </div>
+      </div>
+      <div class="viewer-right">
+        <div id="thumbnails" aria-label="Other photos" role="group"></div>
+        <p id="zoom-guide">Tap a detail to zoom in. Drag or use the arrow keys to move around.</p>
+        <button type="button" id="detail">
+          <span class="sample" aria-hidden="true"></span>
+          <span><span class="detail-verb">Zoom to detail</span><strong id="detail-name"></strong></span>
+          <svg class="icon" aria-hidden="true"><use href="#enlarge"/></svg>
+        </button>
+        <div class="metadata">
+          <h3 id="catalogue-title"></h3>
+          <p id="date"></p>
+          <p id="medium"></p>
+          <a target="_blank" rel="noopener noreferrer" id="record">Museum record <svg class="icon" aria-hidden="true"><use href="#link"/></svg></a>
+          <p class="number" id="filename"></p>
+        </div>
+        <div id="actions"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="small-dialog" id="help" aria-labelledby="help-title">
+    <div class="viewer-head">
+      <h2 id="help-title">How to use</h2>
+      <button class="close" aria-label="Close instructions" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <ol>
+      <li><b>Inspect a tsuba.</b> Open a Japanese sword guard photo and tap any detail to enlarge it. Use + or − to adjust the zoom, then drag to explore. Select Fit to see the whole guard.</li>
+      <li><b>Prepare both exercises.</b> Pick different photos for Warm-up and Study. Write a tracing note for each. Changing a photo clears only its own note.</li>
+      <li><b>Download the sheet.</b> Your text file lists Warm-up first, followed by Study. After any edits, download a fresh copy.</li>
+    </ol>
+    <p>Your draft stays on this device. Reloading or leaving the page clears it.</p>
+  </dialog>
+
+  <dialog class="small-dialog" id="confirm" aria-labelledby="confirm-title" aria-describedby="warning">
+    <h2 id="confirm-title"></h2>
+    <p id="warning"></p>
+    <div class="confirm-actions">
+      <button class="secondary close" autofocus>Cancel</button>
+      <button class="primary" id="proceed"></button>
+    </div>
+  </dialog>
+</body>
+</html>

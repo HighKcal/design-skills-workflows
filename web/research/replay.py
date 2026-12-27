@@ -28,10 +28,18 @@ QUESTIONS = {
         "fair1": ("Little Fold · 첫 비교", "지금 선택한 시각과 추천한 시각이 다를 때 어느 쪽에서 차이를 찾기 쉽나요?"),
         "fair2": ("Little Fold · 두 번째 비교", "지금 선택한 시각과 추천한 시각이 다를 때 어느 쪽에서 차이를 찾기 쉽나요?"),
     },
+    "0004": {
+        "story1": ("손가락으로 걷는 저녁 · 첫 비교", "끝 두 장에서 물에 비친 눈이 어떻게 다른지 어느 쪽에서 찾기 쉽나요?"),
+        "story2": ("손가락으로 걷는 저녁 · 두 번째 비교", "산책할 장면을 바꾸고 이전 선택으로 돌아왔을 때 어느 쪽에서 확인하기 쉽나요?"),
+        "objects1": ("Saturday paper cuts · 첫 비교", "사진에서 찾은 무늬와 수업지에 넣을 자료를 어느 쪽에서 맞춰 보기 쉽나요?"),
+        "objects2": ("Saturday paper cuts · 두 번째 비교", "사진 한 장을 바꾸고 남아 있는 메모를 대조할 때 어느 쪽이 덜 헷갈리나요?"),
+    },
 }
 
 
 def check_script(identifier: str, task: str) -> tuple[str, ...]:
+    if identifier == "0004":
+        return "capture.mjs", task
     if identifier in {"0002", "0003"}:
         return task[:-1] + ".mjs", task
     return (task + ".mjs",)
@@ -67,9 +75,12 @@ def render(identifier: str) -> Path:
     output = workspace(identifier)
     print("새 렌더링 •", output.relative_to(lab.ROOT), flush=True)
     tasks = QUESTIONS[identifier]
-    for side in ("before", "after"):
-        for task in tasks:
-            node("research/capture.mjs", run / side / "out" / task, output / side / "views" / task)
+    # The fourth experiment captures its first four screens and the
+    # corresponding masked still in one pass. Never rewrite a historical view.
+    if identifier != "0004":
+        for side in ("before", "after"):
+            for task in tasks:
+                node("research/capture.mjs", run / side / "out" / task, output / side / "views" / task)
     for task in tasks:
         script, *selection = check_script(identifier, task)
         node(run / "checks" / script, *selection, "--quick", "--capture", "--replay", output.relative_to(lab.ROOT))

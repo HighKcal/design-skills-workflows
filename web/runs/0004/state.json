@@ -1,0 +1,28 @@
+{
+  "stage": "closed",
+  "id": "0004",
+  "inputs": {
+    "brief": "3644298e641b41f27df8dace4f45e4630fe32f6e851a293b60dc4cec70e4fa05",
+    "bench": "7dc50d667085d333dfa0bd1777de58a439fdbcd9d16f144c221e3822b3477ab7",
+    "draft": "9ff82e36c04f732d6456f3cbcd17be205bd7425d2bf3ced144c03c8ae9534233"
+  },
+  "baseline": null,
+  "started": "2026-12-27T13:29:43.952737+00:00",
+  "preview": "8b63645d2401dd6f216a755f9fb48f257e8daec430a1c7373f4e8b3bba49ba9e",
+  "outputs": {
+    "after/out": "479dba38f3ee9f071113d51320b92e3cf42a9fb896ffaed57dfd961f8ef8f63d",
+    "after/views": "bb8b16d2db8468b3f2f215601e7eefa32d7af57fad7d39630be46a96eef9acd3",
+    "before/out": "9ebba70f1dba092d616d1908c1c64913e4ca7544363c3ff73bd48746eefbae80",
+    "before/views": "920d1630b80c56f320cc9b633485d2b7300c27a26ab24445b191bbbd1cd91fed",
+    "pair": "9d286a18f63b77bec3ee478c249d36276b8bdc62c44069b54743832f6fc085d4"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "ae407f8ab6577ecaf09e022ba6d0f79e79e63fcf45055910194785a973ff5ae1",
+  "decision": "keep",
+  "reason": "사진 기사 첫 쌍에서 명료성 기준 3표, 수업지 둘째 쌍에서 시각 완성도 기준 4표다. 다른 두 쌍의 명료성 개선에도 기존 조건을 유지한다. U+0085 공백 파일 사례를 제외해도 같다. runs/0004/review.md 및 checks/verdict.mjs 참고.",
+  "next": "두 장을 오가며 읽고, 고른 이유와 메모를 다시 대조하는 데 필요한 화면 관계를 우선한다. 같은 기능을 가진 다른 사용 목적에서 표제·순서·행동을 분리해 검증한다.",
+  "ended": "2026-12-27T15:12:59.528338+00:00"
+}

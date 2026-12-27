@@ -13,6 +13,7 @@
 | [0001](runs/0001/results.md) | 한국어 독립극장 기획전과 소량 명함 견적 | 기존 방식 유지. 주제마다 강점과 퇴행이 달랐다 |
 | [0002](runs/0002/results.md) | 건축 웹진의 미리보기, 의상실에서 가져올 원단 목록 | 기존 방식 유지. 사용 흐름은 나아졌지만 원제품과의 통일성과 큰 글자에서 문제가 있었다 |
 | [0003](runs/0003/results.md) | 그림자극을 읽는 가족과 공예 행사의 시연 시간 편성 | 기존 방식 유지. 선택과 추천을 구별하기 어려운 사례와 복귀 오류를 확인했다 |
+| [0004](runs/0004/results.md) | 산책 소식지의 포토 에세이와 사진을 보고 만드는 종이 오리기 수업지 | 기존 방식 유지. 사진을 확대하는 순간과 결과를 대조하는 순간에 필요한 정보가 달랐다 |
 
 ## 사진의 구도를 실험하려면
 
@@ -22,12 +23,12 @@
 
 ## 제작 지침의 상태
 
-현재 채택된 제작용 스킬은 없다. [신규 사이트](runs/0001/frozen/draft/web-craft/SKILL.md), [기존 제품](runs/0002/frozen/draft/web-craft/SKILL.md), [상호작용이 있는 그림](runs/0003/frozen/draft/web-craft/SKILL.md)을 위한 지침은 연구용으로 남겼다. 새 초안이 좋아 보인다는 이유로 기준판을 바꾸지 않는다. 채택 시 해당 회차의 `exports/번호/web-craft/`가 배포용 폴더가 된다.
+현재 채택된 제작용 스킬은 없다. [신규 사이트](runs/0001/frozen/draft/web-craft/SKILL.md), [기존 제품](runs/0002/frozen/draft/web-craft/SKILL.md), [상호작용이 있는 그림](runs/0003/frozen/draft/web-craft/SKILL.md), [사진의 구도와 조작](runs/0004/frozen/draft/web-craft/SKILL.md)을 위한 지침은 연구용으로 남겼다. 새 초안이 좋아 보인다는 이유로 기준판을 바꾸지 않는다. 채택 시 해당 회차의 `exports/번호/web-craft/`가 배포용 폴더가 된다.
 
 ## 연구를 확인하거나 이어가려면
 
 - [작업 규칙과 회차 관리](Web_Design_Workflow.txt), [최신 인수인계](NEXT.md), [실험 전 등록한 조건](research/REGISTRY.md)을 확인한다.
-- [조사와 결정](research/evidence.md)에는 대중 반응, iPhone 시스템과 기본 앱, Apple·Microsoft의 공개 과정, 다른 접근과 충돌하는 사례가 있다. 후속 근거는 [읽기 환경](research/reading-context.md), [업무 목록](research/operations.md), [그림을 조작하는 독자](research/interaction.md), [사진의 역할](research/photo-direction.md)에 있다.
+- [조사와 결정](research/evidence.md)에는 대중 반응, iPhone 시스템과 기본 앱, Apple·Microsoft의 공개 과정, 다른 접근과 충돌하는 사례가 있다. 후속 근거는 [읽기 환경](research/reading-context.md), [업무 목록](research/operations.md), [그림을 조작하는 독자](research/interaction.md), [사진의 역할](research/photo-direction.md), [사진의 순서와 간격](research/photo-sequence.md)에 있다.
 - [검증 환경과 재현 명령](research/README.md)을 따라 web/에서 실행한다. 자동 호출을 측정한 결과와 [설명문 분류](research/routing/README.md)는 구별한다. 이 저장소의 독립 제작자와 검토자는 별도 명시가 없는 한 AI다.
 
 ```sh
@@ -36,6 +37,7 @@ python3 lab.py status
 ./with-env python3 -m research.replay 0001
 ./with-env python3 -m research.replay 0002
 ./with-env python3 -m research.replay 0003
+./with-env python3 -m research.replay 0004
 ```
 
 처음 받은 환경에서 브라우저 명령을 쓰기 전에는 [로컬 의존성 설치](research/README.md)를 마친다. 실험에 실패한 원본도 보존한다. 재현 화면은 별도 폴더에 생성되며 결과를 외부로 전송하지 않는다.

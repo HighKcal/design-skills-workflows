@@ -1,0 +1,513 @@
+:root {
+  color-scheme: light;
+  --paper: #f9f6ee;
+  --ink: #28251f;
+  --accent: #ab3e20;
+  --faded: #645f55;
+  --rule: #d6d0c3;
+  --serif: "Noto Serif CJK KR", "Noto Serif KR", "AppleMyungjo", "Batang", serif;
+  --sans: "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --latin: "Times New Roman", Times, serif;
+  --gutter: clamp(1.25rem, 6.4vw, 8rem);
+  --space: clamp(5.5rem, 10vw, 10rem);
+  --gap: clamp(2.75rem, 7.1vw, 7rem);
+}
+
+* { box-sizing: border-box }
+html { scroll-padding-top: 1rem; -webkit-text-size-adjust: 100% }
+body, h1, h2, h3, h4, p, figure, fieldset, ol { margin: 0; padding: 0 }
+body {
+  background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.91' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.04' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+  color: var(--ink);
+  font: 400 1rem/1.6 var(--sans);
+  letter-spacing: -.025em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+::selection { color: var(--paper); background: var(--accent) }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px }
+[hidden] { display: none !important }
+a { color: inherit; text-decoration: none }
+button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .5em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+img { display: block; width: 100%; height: auto }
+h1, h2, p { text-wrap: pretty }
+h1, h2 { font-family: var(--serif); font-weight: 600 }
+.icon {
+  width: 1.2em;
+  height: 1.2em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.symbols, .sr, .skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip:focus { position: fixed; z-index: 2; background: var(--paper); padding: 1rem }
+.frame { width: min(78rem, 100% - 2 * var(--gutter)); margin-inline: auto }
+.under, .to-top {
+  min-height: 2.75rem;
+  font-size: .95rem;
+  font-weight: 500;
+  border-bottom: 1px solid;
+}
+a, button { transition: color .2s }
+@media (hover: hover) {
+  a:hover, button:hover { color: var(--accent) }
+  .source:hover { text-decoration: underline; text-underline-offset: .25em }
+}
+
+/* 제호와 머리글 */
+.mast, .mast a, .mast nav, .wordmark { display: flex; align-items: center }
+.mast {
+  min-height: clamp(4.5rem, 5.8vw, 5.45rem);
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid #6d685d;
+}
+.mast a { min-height: 2.75rem }
+.wordmark {
+  gap: .58em;
+  font: 700 1.15rem/1.35 var(--serif);
+  letter-spacing: -.055em;
+}
+.wordmark .icon { color: var(--accent); width: 2.1em; height: 2.1em }
+.mast nav { gap: clamp(1.25rem, 2.5vw, 2.5rem); font-weight: 500; font-size: .93rem }
+.mast nav a { gap: .38em }
+.prologue, #sand, #snow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.84fr) minmax(0, 1fr);
+  column-gap: var(--gap);
+  align-items: center;
+}
+.prologue { padding-block: clamp(2.65rem, 3.9vw, 4.25rem) clamp(3rem, 4.5vw, 4.75rem) }
+.cover { position: relative; isolation: isolate; container-type: inline-size }
+.kicker {
+  display: flex;
+  gap: .78em;
+  align-items: center;
+  color: var(--accent);
+  font: 600 .94rem/1.45 var(--sans);
+  letter-spacing: .02em;
+}
+.kicker::before { content: ""; width: 2.1em; height: 1.4px; background: currentColor }
+h1 {
+  margin: .22em 0 0 -.053em;
+  letter-spacing: -.074em;
+  font-size: clamp(3.45rem, 5.83vw, 5.45rem);
+  line-height: 1.22;
+}
+.short-trail { display: none }
+.trail {
+  position: absolute;
+  right: -3%;
+  bottom: 4%;
+  width: 47%;
+  color: #b73d1d;
+  transform: rotate(-3deg);
+  pointer-events: none;
+}
+.prose {
+  font: 400 clamp(1.15rem, 1.46vw, 1.35rem)/1.93 var(--serif);
+  letter-spacing: -.035em;
+}
+.lead { font-size: clamp(1.08rem, 1.32vw, 1.24rem); line-height: 1.94; margin-top: 1.2rem }
+.lead p { text-wrap: balance }
+.lead p + p { margin-top: 1em }
+@media (min-width: 53.01rem) and (max-height: 49rem) {
+  .mast { min-height: 4.25rem }
+  .prologue { padding-block: 2rem 2.6rem }
+  .lead { margin-top: .5rem; line-height: 1.8 }
+  .lead p + p { margin-top: .75em }
+}
+
+/* 사진의 네 가장자리를 모두 남기고, 읽기와 확대 동작은 사진 밖에 둔다. */
+.scene figure { position: relative; margin-bottom: -2.9rem; container-type: inline-size }
+.scene button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  text-align: left;
+  cursor: zoom-in;
+}
+.scene img { background-color: #e3ded4; font-size: 1rem; color: var(--ink); cursor: zoom-in }
+.zoom-label, .scene figcaption {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.9rem;
+  font-size: .88rem;
+}
+.zoom-label { position: absolute; top: 100%; left: 0; gap: .45em; font-weight: 500 }
+.scene button:focus-visible .zoom-label { text-decoration: underline; text-underline-offset: .25em }
+.zoom-label .icon { width: 1.32em; height: 1.32em }
+.scene figcaption { display: flex; width: fit-content; margin-left: auto }
+@container (width < 16rem) {
+  .zoom-label { position: static }
+  .scene figcaption { margin-left: 0; min-height: 2rem }
+}
+.source {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: .32em;
+  color: var(--faded);
+  font-size: .82rem;
+  letter-spacing: .005em;
+}
+.source .icon { width: 1em; height: 1em }
+.ordinal {
+  display: flex;
+  gap: .6em;
+  align-items: center;
+  color: var(--accent);
+  font: italic 1.65rem/1.25 var(--latin);
+  letter-spacing: -.04em;
+}
+.ordinal::after { content: ""; width: 1.75em; height: 1px; background: currentColor }
+.scene h2 {
+  font-size: clamp(2rem, 2.8vw, 2.65rem);
+  line-height: 1.35;
+  letter-spacing: -.065em;
+  margin: .35em 0 .68em -.04em;
+}
+#land > .scene + .scene { margin-top: calc(var(--space) + 2rem) }
+#gravel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.34fr);
+  column-gap: clamp(3rem, 10vw, 10rem);
+  align-items: center;
+  width: 87%;
+  margin-inline: auto;
+}
+#gravel figure { grid-column: 2; grid-row: 1 }
+#gravel .narration { grid-area: 1 / 1 }
+#snow { margin-bottom: calc(var(--space) + 2rem) }
+
+.water {
+  padding: clamp(4rem, 7.5vw, 7.5rem) 0;
+  background-color: rgba(206, 215, 208, .34);
+}
+#reflections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.45rem, 3.5vw, 3.5rem);
+  align-items: start;
+}
+/* 원본에서 수면 아래의 높이는 각각 290px와 294px다. */
+#mink figure { margin-top: calc(100% * 78 / 1300) }
+.water .scene figure { margin-bottom: 2.15rem }
+.water .narration { max-width: 31rem }
+.water .prose { font-size: clamp(1.08rem, 1.32vw, 1.24rem) }
+.water .chapter { display: flex; gap: 1.2em; align-items: baseline; margin-bottom: 1rem }
+.water .chapter h2 { margin: 0; font-size: clamp(1.9rem, 2.3vw, 2.35rem) }
+.water .ordinal::after { display: none }
+.pair-action { margin-top: 3rem; text-align: center }
+.pair-action button { font-size: 1.02rem }
+.ending {
+  max-width: 23em;
+  margin-top: clamp(5rem, 7.8vw, 7.5rem);
+  text-align: center;
+  text-wrap: balance;
+  font: 500 clamp(1.4rem, 2vw, 1.85rem)/1.95 var(--serif);
+  letter-spacing: -.045em;
+}
+.ending span { display: inline-block }
+.ending::before {
+  content: "";
+  display: block;
+  width: 3.75rem;
+  height: .95rem;
+  margin: 0 auto 1.1em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 16'%3E%3Cpath d='M1 4q15-4 29 0t29 0M10 11q9-3 20 0t20 0' stroke='%23ab3e20' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+/* 독자의 첫마디 */
+.invite {
+  max-width: 65rem;
+  text-align: center;
+  padding: clamp(5rem, 8.5vw, 9rem) 0;
+}
+.invite .kicker { justify-content: center; font-size: 1rem }
+.invite .kicker::after { content: ""; width: 2.1em; height: 1.4px; background: currentColor }
+.prompt {
+  font: 500 clamp(1.48rem, 2.2vw, 2.05rem)/1.72 var(--serif);
+  letter-spacing: -.05em;
+  max-width: 24em;
+  margin: .9em auto 1.55em;
+  text-wrap: balance;
+}
+fieldset { min-inline-size: 0; border: none }
+#choices {
+  --between: clamp(.8rem, 1.7vw, 1.5rem);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--between);
+}
+#choices label {
+  flex: 0 1 calc((100% - 4 * var(--between)) / 5);
+  min-width: 0;
+  position: relative;
+  cursor: pointer;
+}
+#choices input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; z-index: 1; cursor: pointer }
+.crop { position: relative; display: block; width: 100%; aspect-ratio: var(--aspect); overflow: hidden }
+.crop img { position: absolute; max-width: none }
+.crop.unavailable { display: grid; place-items: center; font-size: .85rem }
+.crop.unavailable span { max-width: 100%; padding-inline: .5em; text-align: center }
+#choices .crop { background: #e3ded4 }
+.choice-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: .94rem;
+  font-weight: 500;
+  letter-spacing: -.05em;
+  gap: .35em;
+  margin-top: .8rem;
+}
+.choice-title span { font: italic 1.09em/1.1 var(--latin) }
+.choice-title svg { display: none; width: 1.05em; height: 1.05em; align-self: center; stroke-width: 2.5 }
+#choices input:checked + .crop { outline: 3px solid var(--accent); outline-offset: 3px }
+#choices input:focus-visible ~ .choice-title { outline: 2px solid var(--ink); outline-offset: 2px }
+#choices input:checked ~ .choice-title { color: var(--accent); font-weight: 700 }
+#choices input:checked ~ .choice-title svg { display: block }
+@media (hover: hover) {
+  #choices input:hover ~ .choice-title { color: var(--accent) }
+  #choices input:hover:not(:checked) + .crop { outline: 1px solid var(--ink); outline-offset: 3px }
+}
+#invitation-result {
+  margin: 3rem auto 0;
+  padding: 2.5rem 1.25rem;
+  border-block: 1px solid var(--rule);
+  max-width: 43rem;
+}
+#message h3, #message h4 { font: 600 .92rem/1.6 var(--sans); color: var(--accent) }
+.words { font: 500 clamp(1.5rem, 2.05vw, 1.9rem)/1.6 var(--serif); margin: .4em auto 1em; letter-spacing: -.05em }
+.proposal { font: 400 1.16rem/1.88 var(--serif); margin: .5em auto 1.1em; max-width: 27em; text-wrap: balance }
+.copy-result { display: block; font-size: .94rem; color: var(--accent) }
+.copy-result:not(:empty) { margin-top: .5em }
+
+/* 출처 */
+footer {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  gap: 3rem;
+  padding-block: 2.3rem 3rem;
+  border-top: 1px solid #6d685d;
+}
+footer h2 { font-size: 1.3rem; letter-spacing: -.05em }
+footer p { color: var(--faded); font-size: .9rem; margin-top: .6em; line-height: 1.8; letter-spacing: 0 }
+.to-top { display: inline-flex; align-items: center; gap: .4em; margin-top: 2rem }
+footer ol { list-style: none }
+footer li {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr 1.5fr auto;
+  gap: 1em;
+  align-items: center;
+  font-size: .92rem;
+  min-height: 3.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+footer li span:first-child { font: italic 1rem/1 var(--latin); color: var(--accent) }
+footer li span:nth-child(3) { color: var(--faded); letter-spacing: 0 }
+
+/* 가까이, 그리고 한 걸음 뒤에서 */
+html.viewing { overflow: hidden }
+dialog {
+  --ink: #fbf8ef;
+  --accent: #ffb497;
+  --faded: #d3cec5;
+  color: var(--ink);
+  background: #211f1c;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: #211f1c }
+.viewer-shell {
+  --edge: clamp(.9rem, 3.8vw, 3.3rem);
+  margin: 0 auto;
+  max-width: 95rem;
+  height: 100%;
+  min-height: 16rem;
+  padding: 0 var(--edge);
+  display: grid;
+  grid-template-rows: auto minmax(8rem, 1fr) auto auto;
+}
+.viewer-shell > header, .tools, .plate figcaption { display: flex; align-items: center; justify-content: space-between }
+.viewer-shell > header { min-height: clamp(4.35rem, 9vh, 6rem); gap: 1em }
+#current { font-size: clamp(1.2rem, 1.9vw, 1.65rem); letter-spacing: -.05em }
+#current span {
+  font: 400 .82em/1.2 var(--latin);
+  color: var(--accent);
+  letter-spacing: .055em;
+  margin-right: .75em;
+  white-space: nowrap;
+}
+#dismiss { width: 3rem; min-height: 3rem; margin-right: -.6rem; font-size: 1.4rem; flex: none }
+#stage { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); gap: 1.4rem }
+.paired #stage { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.plate { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0 }
+.light-table { container-type: size; display: grid; place-items: center }
+.light-table button {
+  display: block;
+  width: min(100cqw, 100cqh * var(--ratio), var(--limit));
+  cursor: zoom-out;
+}
+.whole .light-table button { cursor: zoom-in }
+.light-table .crop { background-color: #35322d }
+@media (min-width: 43.01rem), (orientation: landscape) {
+  .paired.whole .light-table button { --ratio: 1.55875 !important }
+  .paired.whole .plate:first-child button { transform: translateY(5.16%) }
+}
+.plate figcaption { justify-content: center; gap: 1rem; font-size: .9rem }
+.tools { max-width: 46rem; width: 100%; justify-self: center; min-height: 4rem; border-top: 1px solid #625e55 }
+.tools button { min-height: 2.9rem; min-width: 2.9rem }
+.tools button:disabled { opacity: .36; cursor: default; color: inherit }
+.paired .tools { justify-content: center; min-height: 5rem }
+#passage {
+  align-self: start;
+  font: 400 clamp(1rem, 1.25vw, 1.16rem)/1.78 var(--serif);
+  max-width: 40em;
+  min-height: 6.6em;
+  text-align: center;
+  text-wrap: balance;
+  margin: .3em auto 0;
+  padding-bottom: 1rem;
+}
+#passage:empty { display: none }
+@media (max-height: 34rem) {
+  #passage { display: none }
+  .viewer-shell > header, .tools, .paired .tools { min-height: 3rem }
+}
+@media (max-width: 68rem) {
+  :root { --gutter: 5vw; --gap: 5.5vw }
+  .prologue, #sand, #snow { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) }
+  .trail { right: -3%; width: 44% }
+  #gravel { width: 95%; column-gap: var(--gap); grid-template-columns: 1fr 1.19fr }
+  .prose { line-height: 1.82 }
+}
+@media (max-width: 53rem) {
+  :root { --space: 5.5rem }
+  .prologue, #sand, #snow, #gravel { grid-template-columns: 1fr; width: auto }
+  .prologue { padding: 3rem 0 2.8rem; width: min(78rem, 100% - 2 * var(--gutter)) }
+  h1 { font-size: clamp(3.1rem, 9vw, 4.6rem) }
+  .trail { width: 42%; right: 2%; bottom: 3% }
+  .lead { max-width: 34em; margin-top: 1.9rem }
+  .lead p + p { margin-top: .8em }
+  .scene figure, .water .scene figure { margin-bottom: 1.6rem }
+  #gravel figure, #gravel .narration { grid-area: auto }
+  #gravel figure { width: min(100%, 30rem); margin-inline: auto }
+  .narration { width: min(100%, 33rem); margin: 0 auto }
+  .chapter { display: flex; gap: 1em; align-items: baseline; margin-bottom: 1rem }
+  .scene h2, .water .chapter h2 { margin: 0; font-size: 2rem }
+  .ordinal { font-size: 1.5rem }
+  .ordinal::after { display: none }
+  #land > .scene + .scene { margin-top: var(--space) }
+  #snow { margin-bottom: var(--space) }
+  .water .prose { font-size: 1.08rem }
+  #choices label { flex-basis: calc((100% - 2 * var(--between)) / 3) }
+  #choices { --between: 1.25rem; max-width: 34rem; margin-inline: auto; row-gap: 1.7rem }
+  footer { grid-template-columns: 1fr; position: relative; gap: 1.3rem }
+  .to-top { position: absolute; top: 1.6rem; right: 0; margin-top: 0 }
+}
+@media (max-width: 43rem) {
+  :root { --gutter: clamp(1rem, 5.4vw, 2rem); --space: 4.7rem }
+  .mast { min-height: 4.15rem; gap: .4rem }
+  .wordmark { font-size: .97rem; gap: .38em }
+  .wordmark .icon { width: 1.87em; height: 1.87em }
+  .mast nav { gap: .86rem; font-size: .81rem; letter-spacing: -.045em }
+  .mast nav a { gap: .17em }
+  .mast nav .icon { width: 1.05em; height: 1.05em }
+  .kicker { font-size: .82rem }
+  .prologue { padding: 2rem 0 2rem }
+  h1 { font-size: clamp(2.4rem, 11vw, 3.9rem); margin-top: .3em }
+  .trail { width: 42%; right: -1%; bottom: 6% }
+  .short-trail { display: inline }
+  .long-trail { display: none }
+  .prose, .water .prose { font-size: 1.095rem; line-height: 1.88 }
+  .lead { font-size: 1.05rem; line-height: 1.83; margin-top: 1.25rem }
+  #reflections { grid-template-columns: minmax(0, 1fr); gap: 4.5rem }
+  #mink figure { margin-top: 0 }
+  .water { padding-block: 3.65rem }
+  .scene figure, .water .scene figure { margin-bottom: 1.1rem }
+  .scene h2, .water .chapter h2 { font-size: 1.8rem }
+  .chapter, .water .chapter { gap: .9rem; margin-bottom: .72rem }
+  .ordinal { font-size: 1.35rem }
+  .source { font-size: .76rem }
+  .zoom-label { font-size: .84rem }
+  .ending { font-size: 1.28rem; line-height: 1.84; margin-top: 4rem; max-width: 17em }
+  .pair-action { margin-top: 2rem }
+  .invite { padding-block: 4.45rem }
+  .invite .kicker { font-size: .9rem }
+  .prompt { font-size: 1.35rem }
+  #choices { --between: .91rem; row-gap: 1.2rem }
+  .choice-title { font-size: .82rem; align-items: center; margin-top: .57rem; gap: .2em }
+  .choice-title span { display: none }
+  #invitation-result { padding: 2rem 0; margin-top: 2rem }
+  .proposal { font-size: 1.06rem }
+  .words { font-size: 1.35rem }
+  footer li { grid-template-columns: 1.2rem 1fr 1.6fr auto; gap: .4em; font-size: .83rem }
+  footer li span:nth-child(3) { font-size: .77rem }
+  footer p { font-size: .83rem }
+  .tools { min-height: 3.5rem }
+  #passage { font-size: 1rem; min-height: 10em; margin-top: .65em; text-align: left; text-wrap: pretty }
+}
+@media (max-width: 43rem) and (orientation: portrait) {
+  .paired #stage { grid-template-columns: minmax(0, 1fr); gap: .8rem }
+  .paired .tools { min-height: 3.8rem }
+  .plate figcaption { font-size: .82rem; gap: .6rem }
+}
+@media (max-width: 23rem) {
+  .wordmark { font-size: .87rem }
+  .mast nav { gap: .65rem; font-size: .77rem }
+  .mast nav .icon { display: none }
+  .trail { width: 39%; bottom: 9% }
+  .choice-title { font-size: .77rem }
+  #choices { --between: .75rem }
+  #choices input:checked ~ .choice-title svg { display: none }
+  .tools #next span, .tools #prev span { display: none }
+}
+@media (max-width: 43rem) and (max-height: 43rem) {
+  .mast { min-height: 3.6rem }
+  .prologue { padding: 1.45rem 0 }
+  .lead { margin-top: 1.15rem; font-size: 1rem; line-height: 1.72 }
+  .lead p + p { margin-top: .55em }
+}
+@container (max-width: 16rem) {
+  .trail { display: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  a, button { transition: none }
+}

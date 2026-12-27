@@ -23,7 +23,8 @@ test('closed runs can only render to fresh folders',async()=>{
 const replayCases={
   '0001':{cinema:/작품/,print:/견적/},
   '0002':{journal1:/그림/,journal2:/그림/,stock1:/담을/,stock2:/담을/},
-  '0003':{theatre1:/자란/,theatre2:/자란/,fair1:/선택한/,fair2:/선택한/}
+  '0003':{theatre1:/자란/,theatre2:/자란/,fair1:/선택한/,fair2:/선택한/},
+  '0004':{story1:/비친 눈/,story2:/산책할/,objects1:/수업지/,objects2:/메모/}
 }
 
 for(const [id,tasks] of Object.entries(replayCases))test('portable replay '+id+' has one neutral page per pair',async()=>{
@@ -44,15 +45,16 @@ for(const [id,tasks] of Object.entries(replayCases))test('portable replay '+id+'
           const question=await page.getByRole('heading',{level:2}).innerText()
           assert.match(question,pattern)
           assert.match(await page.title(),/새 렌더링/)
-          for(let i=1;i<=7;i++){
+          const count=id==='0004'&&task.startsWith('objects')?6:7
+          for(let i=1;i<=count;i++){
             await settle(page)
-            assert.equal(await page.locator('#page').innerText(),i+' / 7')
+            assert.equal(await page.locator('#page').innerText(),i+' / '+count)
             const shapes=await page.locator('#panels img').evaluateAll(images=>images.map(im=>[im.naturalWidth,im.naturalHeight]))
             assert.equal(shapes.length,2)
             assert.ok(shapes[0][0]>0)
             assert.deepEqual(shapes[0],shapes[1])
             assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0)
-            if(i<7) await page.keyboard.press('ArrowRight')
+            if(i<count) await page.keyboard.press('ArrowRight')
           }
           assert.ok(await btn('다음 페이지').isDisabled())
           for(const label of ['A','B']) {
