@@ -56,7 +56,7 @@ export async function checkViews(browser, left, right) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [run] = process.argv.slice(2)
-  if (!/^runs\/\d+$/.test(run)) throw new Error('Usage: check-views.mjs runs/NNNN')
+  if (!/^(?:runs\/\d+|work\/replays\/\d{4,}-[a-z0-9_-]{8})$/.test(run)) throw new Error('Usage: check-views.mjs runs/NNNN')
   await withBrowser('chromium', async browser => {
     const pairs = await checkViews(browser,join(run,'before/views'),join(run,'after/views'))
     for (const [name,w,h] of pairs) console.log(name,w+'×'+h)

@@ -1,0 +1,66 @@
+import assert from 'node:assert/strict'
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
+import { readFile,realpath,rm } from 'node:fs/promises'
+import { resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { test } from 'node:test'
+import { withBrowser,screens,settle } from '../research/browser.mjs'
+import { captureRoot } from '../research/outputs.mjs'
+
+const command=promisify(execFile)
+const first=new URL('../runs/0001/',import.meta.url)
+
+test('closed runs can only render to fresh folders',async()=>{
+  assert.equal(await captureRoot(first,[]),undefined)
+  await assert.rejects(command('./with-env',['node','research/capture.mjs',
+    'runs/0001/before/out/cinema','runs/0001/before/views/cinema']),/Historical views are locked/)
+  await assert.rejects(captureRoot(first,['--capture']),/Historical views are locked/)
+  await assert.rejects(captureRoot(first,['--capture','--replay','runs/0001']),/replay command/)
+  await assert.rejects(captureRoot(first,['--capture','--replay','work/replays/0002-abcdefgh']),/replay command/)
+})
+
+test('portable W1 replay has two neutral review pages with separate questions',async()=>{
+  const state=await readFile(new URL('state.json',first))
+  const {stdout}=await command('./with-env',['python3','-m','research.replay','0001'])
+  const launch=stdout.match(/^새 렌더링 • (work\/replays\/0001-[a-z0-9_-]{8})$/m)
+  assert.ok(launch)
+  const dir=resolve(launch[1])
+  assert.equal(dir,await realpath(dir))
+  try {
+    await withBrowser('chromium',async browser=>{
+      for(const viewport of [screens[0],screens[3]])for(const task of ['cinema','print']){
+        const page=await browser.newPage({viewport})
+        try {
+          await page.goto(pathToFileURL(resolve(dir,task+'.html')).href)
+          const btn=name=>page.getByRole('button',{name,exact:true})
+          const question=await page.getByRole('heading',{level:2}).innerText()
+          assert.match(question,task==='cinema'?/작품/:/견적/)
+          assert.match(await page.title(),/새 렌더링/)
+          for(let i=1;i<=7;i++){
+            await settle(page)
+            assert.equal(await page.locator('#page').innerText(),i+' / 7')
+            const shapes=await page.locator('#panels img').evaluateAll(images=>images.map(im=>[im.naturalWidth,im.naturalHeight]))
+            assert.equal(shapes.length,2)
+            assert.ok(shapes[0][0]>0)
+            assert.deepEqual(shapes[0],shapes[1])
+            assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0)
+            if(i<7) await page.keyboard.press('ArrowRight')
+          }
+          assert.ok(await btn('다음 페이지').isDisabled())
+          for(const label of ['A','B']) {
+            await btn(label+'만').click()
+            await btn(label+' 확대').click()
+            await btn('확대').click()
+            await page.keyboard.press('Escape')
+            assert.equal(await page.getByRole('dialog').isVisible(),false)
+          }
+          await btn('나란히').click()
+          await btn('판단 유보').click()
+          assert.equal(await btn('의견 복사').isDisabled(),false)
+        } finally { await page.close() }
+      }
+    })
+    assert.deepEqual(await readFile(new URL('state.json',first)),state)
+  } finally { await rm(dir,{recursive:true,force:true}) }
+})

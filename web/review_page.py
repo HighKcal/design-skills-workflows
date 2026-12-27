@@ -1,5 +1,6 @@
 """두 시안의 스크린샷을 한 장의 오프라인 비교 페이지로 묶는다."""
 import base64
+import html
 import tempfile
 from pathlib import Path
 
@@ -19,7 +20,8 @@ def _screens(folder: Path):
     return sorted(paths, key=lambda p: p.relative_to(folder).as_posix())
 
 
-def build_page(left: Path, right: Path, out: Path) -> None:
+def build_page(left: Path, right: Path, out: Path, *,
+               title: str | None = None, question: str | None = None) -> None:
     """폴더 내 경로 순으로 정렬한다. 결과에는 파일명과 버전 라벨을 넣지 않는다."""
     groups = [_screens(Path(left)), _screens(Path(right))]
     out = Path(out)
@@ -28,7 +30,10 @@ def build_page(left: Path, right: Path, out: Path) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     label = out.parent.name
     ident = " #" + label if label.isascii() and label.isdigit() and len(label) <= 9 else ""
-    prefix, suffix = _HTML.replace("디자인 비교", "디자인 비교" + ident).split("__DATA__")
+    prefix, suffix = _HTML.split("__DATA__")
+    prefix = prefix.replace("디자인 비교", html.escape(title) if title else "디자인 비교" + ident)
+    if question:
+        prefix = prefix.replace("전체적으로 어느 쪽이 더 마음에 드나요?", html.escape(question))
     budget = _LIMIT
     with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=out.parent, delete=False) as f:
         temp = Path(f.name)

@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
-import { mkdir, writeFile } from 'node:fs/promises'
-import { screens, settle, visit, withBrowser } from '../../../research/browser.mjs'
+import { writeFile } from 'node:fs/promises'
+import { outputFolder, screens, settle, visit, withBrowser } from '../../../research/browser.mjs'
+import { captureRoot } from '../../../research/outputs.mjs'
 import { audit, layout } from '../../../research/signals.mjs'
 
 export const button = (parent, name) => parent.getByRole('button',{name,exact:typeof name === 'string'})
 
 export async function compare(task, journey) {
+  const output=await captureRoot(new URL('../',import.meta.url))
   let failures = 0
   const engines = process.argv.includes('--quick') ? ['chromium'] : ['chromium','firefox','webkit']
   for (const engine of engines) await withBrowser(engine, async browser => {
@@ -21,9 +23,8 @@ export async function compare(task, journey) {
         const record = async (page, name, shot) => {
           await settle(page)
           evidence.layout[name] = await layout(page)
-          if (engine==='chromium' && !options.hasTouch && viewport.width===390 && shot && process.argv.includes('--capture')) {
-            const dir=folder+'views/'+task
-            await mkdir(dir, {recursive:true})
+          if (engine==='chromium' && !options.hasTouch && viewport.width===390 && shot && output) {
+            const dir=await outputFolder(output+'/'+side+'/views/'+task)
             await writeFile(dir+'/'+shot+'-'+name+'.png', await page.screenshot({animations:'disabled'}),{flag:'wx'})
           }
           if (engine==='chromium' && !options.hasTouch && [390,1440].includes(viewport.width) && process.argv.includes('--audit')) {
