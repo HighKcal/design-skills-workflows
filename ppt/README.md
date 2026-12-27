@@ -26,7 +26,8 @@ python3 exports/0002/scripts/inspect_deck.py runs/0003/after/out/deck.pptx --jso
 | 가족과 나누는 미술 이야기 | [후지산을 찾아서](examples/후지산을-찾아서.pptx) · [진행 안내](examples/gallery.md) · 5장. 물거품과 산의 앞뒤 관계를 배를 따라가며 찾는다. 청중 참여 시간과 그림 설명을 보완한 배포용 예제다. |
 | 행사 운영진 수정 의뢰 | [한밤의 인쇄소](runs/0003/after/out/deck.pptx) · [수정 검증](runs/0003/decision.md) · 4장. 체험 담당의 집결 장소만 바꿨다. 손님이 글자를 고르는 곳과 입장 기록·내장 시트는 그대로 남겼다. |
 | 위성사진을 이용한 과학 강연 | [섬의 위치를 유지하는 안](runs/0004/before/out/deck.pptx) · [빈틈을 확대하는 안](runs/0004/after/out/deck.pptx) · [비교 결과](runs/0004/decision.md) · 각각 4장. 사진에 남은 물길과 관측 기록에서 구한 수면 높이 차를 구별한다. |
-| 혼자 읽는 운영 제안 | [수선소 비교](runs/0001/decision.md) · 추천과 승인 조건을 먼저 찾기 쉬운 쪽과 회의에서 다시 보고 싶은 쪽이 달랐다. [편집용 시트의 표시 한계](research/chart_sheets.md)도 확인했다. |
+| 혼자 읽는 운영 제안 | [이동 수선소](examples/이동-수선소.pptx) · [데이터 수정 안내](examples/repair.md) · 4장. 표와 차트를 나란히 읽고 승인 조건을 확인한다. 한 건을 더 완료하면 추천 장소가 바뀌는 재집계 실험을 포함한다. |
+| 새 그림으로 배우는 순서 | [다음 그림을 짚는 수업](runs/0005/before/out/deck.pptx) · [그림 아래에 순서를 적은 수업](runs/0005/after/out/deck.pptx) · [게시판 한 장으로 푼 결과](runs/0005/decision.md) · 두 벌 각 5장. 방금 본 그림과 가장 오래전에 본 그림을 구별한다. |
 
 한글 예제는 Noto Sans CJK KR 또는 Noto Serif CJK KR로 제작했다. Ubuntu에서 저작 미리보기, 재개봉, LibreOffice Impress·Poppler의 실제 저장본 렌더 및 수정 사본을 확인했다. **실제 현장과 Microsoft PowerPoint에서의 실행, 화면 낭독기, 새 자료에 대한 사람의 선호는 확인하지 않았다.** 위 비교의 독립 검토자는 AI다. [실제 공연과 시청자 반응 조사](research/audience.md)는 별도 기록이다.
 
