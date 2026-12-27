@@ -55,3 +55,9 @@ bash research/env.sh node --test tests/gtk.test.mjs
 - 정상 대조는 버튼 위 호버 효과가 결과에 섞이지 않게 라벨 영역만 다시 캡처한다. 오류 대조에서는 앱이 열린 상태에서 의도적으로 중단한 후 전용 폴더 정리를 확인한다.
 
 [GNOME Adaptive Layouts의 작은 화면 처리](https://developer.gnome.org/hig/guidelines/adaptive.html)와 [Android 목록·상세 패턴](https://developer.android.com/develop/ui/compose/layouts/adaptive/list-detail)의 공통 질문은 가용 공간이 변할 때 읽던 대상과 행동을 어떻게 유지하는가다. [GNOME Boxed Lists의 행과 초점 지침](https://developer.gnome.org/hig/patterns/containers/boxed-lists.html)은 행 안의 포커스 중복을 찾는 데 사용한다. Android 구현과 GNOME의 치수·동작 규칙은 별도로 다룬다.
+
+### 변형 시험
+
+모바일의 `screens`는 각 폭과 글자·색 조건을 새 컨텍스트에서 열어 앞선 변형이 다음 결과에 남지 않게 한다. `tabOrder`의 중심 가림은 직접 점검할 후보이며 그 자체로 접근성 판정은 아니다.
+
+GTK에서 `resize(width, height)`는 [Gtk.Window.set_default_size](https://docs.gtk.org/gtk4/method.Window.set_default_size.html)로 크기를 요청하고 실제 할당된 폭과 높이를 반환한다. 최소 폭이 커서 요청이 무시되는 경우를 별도로 기록한다. `withGtk`의 `dataDir`에 미리 만든 `.local/` 하위 독립 폴더를 지정하면 두 번의 프로세스 실행으로 저장 여부를 확인할 수 있다. 실행 호출자가 그 폴더를 정리한다.

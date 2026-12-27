@@ -28,9 +28,13 @@ async function stop(proc) {
   });
 }
 
-export async function withGtk(file, callback, { width = 1120, height = 780, args = [] } = {}) {
+export async function withGtk(file, callback, { width = 1120, height = 780, args = [], dataDir } = {}) {
   assert.equal(process.env.PLAYWRIGHT_BROWSERS_PATH, resolve('.local/browsers'), 'Use bash research/env.sh');
   assert.ok(realpathSync(file) === resolve(file) && resolve(file).startsWith(process.cwd() + '/'));
+  if (dataDir) {
+    assert.ok(realpathSync(dataDir) === resolve(dataDir) && resolve(dataDir).startsWith(resolve('.local') + '/'),
+      'Use a dedicated data directory under .local');
+  }
   const home = mkdtempSync(resolve('.local/g-'));
   const display = randomInt(12000, 51000);
   const env = {
@@ -42,6 +46,7 @@ export async function withGtk(file, callback, { width = 1120, height = 780, args
     env[key] = join(home, key);
     mkdirSync(env[key], { mode: 0o700 });
   }
+  if (dataDir) env.XDG_DATA_HOME = resolve(dataDir);
   const children = [], errors = [], warnings = [], snapshots = [];
   let launch, browser, closing;
   function start(command, params, onLine) {
@@ -99,8 +104,8 @@ export async function withGtk(file, callback, { width = 1120, height = 780, args
     const app = start('/usr/bin/python3', ['-IB', 'research/gtk_observe.py', file, ...args],
       line => { if (line.startsWith('GTK_VIEW ')) snapshots.push(JSON.parse(line.slice(9))); });
     const surface = page.locator('body > div').first();
-    async function read() {
-      app.stdin.write('view\n');
+    async function read(request = 'view') {
+      app.stdin.write(request + '\n');
       await until(() => snapshots.length, 'GTK snapshot');
       const result = snapshots.shift();
       if (result.error) throw Error(result.error);
@@ -110,6 +115,20 @@ export async function withGtk(file, callback, { width = 1120, height = 780, args
       const windows = await read();
       assert.equal(windows.length, 1, 'tree() expects one mapped GTK window');
       return windows[0];
+    }
+    async function resize(width, height) {
+      assert.ok([width, height].every(n => Number.isInteger(n) && n > 0));
+      await read('size ' + width + ' ' + height);
+      // GTK may enforce a minimum size. Report the allocation that actually settled.
+      let previous, stable = 0;
+      await delay(90);
+      await until(async () => {
+        const rect = (await tree())[0].rect;
+        stable = String(rect) === String(previous) ? stable + 1 : 0;
+        previous = rect;
+        return stable >= 2;
+      }, 'GTK allocation');
+      return previous.slice(2);
     }
     async function click(widget) {
       const box = await surface.boundingBox();
@@ -127,7 +146,7 @@ export async function withGtk(file, callback, { width = 1120, height = 780, args
     }
     await until(async () => (await read()).length, 'GTK window');
     await surface.waitFor({ state: 'visible' });
-    const value = await callback({ page, tree, read, click, capture, until, warnings, runtime: home });
+    const value = await callback({ page, tree, read, click, capture, resize, until, warnings, runtime: home });
     if (errors.length) throw errors[0];
     return value;
   } finally {

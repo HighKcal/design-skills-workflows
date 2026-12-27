@@ -50,6 +50,11 @@ def observe(_source, condition):
         return GLib.SOURCE_REMOVE
     try:
         windows = [w for w in Gtk.Window.get_toplevels() if w.get_mapped()]
+        if request.startswith("size "):
+            width, height = (int(value) for value in request.split()[1:])
+            if len(windows) != 1:
+                raise ValueError("size expects one window")
+            windows[0].set_default_size(width, height)
         payload = [tree(w) for w in windows]
     except Exception as exc:
         payload = {"error": str(exc)}

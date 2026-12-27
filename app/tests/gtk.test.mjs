@@ -30,3 +30,19 @@ test('검사 중단 시 임시 실행 폴더 정리', async () => {
   }), /forced stop/);
   assert.equal(existsSync(runtime), false);
 });
+
+test('변경 후 창을 넓혔다 줄이고 같은 데이터로 다시 시작', async t => {
+  const { mkdtemp, rm } = await import('node:fs/promises');
+  const dataDir = await mkdtemp('.local/gtk-state-');
+  t.after(() => rm(dataDir, { recursive: true, force: true }));
+  await withGtk(fixture, async ({ tree, click, until, resize }) => {
+    await click((await tree()).find(w => w.label === '더하기'));
+    await until(async () => (await tree()).some(w => w.text === '1개'), '변경 반영');
+    assert.deepEqual(await resize(780, 560), [780, 560]);
+    assert.deepEqual(await resize(420, 300), [420, 300]);
+    assert.ok((await tree()).some(w => w.text === '1개'));
+  }, { dataDir });
+  await withGtk(fixture, async ({ tree }) => {
+    assert.ok((await tree()).some(w => w.text === '1개'));
+  }, { dataDir });
+});
