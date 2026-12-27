@@ -41,6 +41,12 @@ class StageTests(TestCase):
     def test_intact(self):
         self.assertEqual(staging.validate(self.root, self.src), (self.deck, self.src, [self.img]))
 
+    def test_nonblind_delivery_has_same_receipt_requirements(self):
+        self.assertEqual(staging.validate_delivery(self.root), (self.deck, [self.img]))
+        self.receipt.write_text(self.receipt.read_text().replace('"pass"', '"fail"'))
+        with self.assertRaisesRegex(ValueError, "파일 검사"):
+            staging.validate_delivery(self.root)
+
     def test_detects_stale_or_missing_files(self):
         for file in (self.img, self.deck, self.root / "preview/0001.png"):
             with self.subTest(file=file):

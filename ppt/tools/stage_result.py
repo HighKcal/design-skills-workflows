@@ -20,9 +20,9 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def validate(result, source, extra=()):
-    # Producer identity must also be checked by eye, including labels in artwork.
-    result, source = local(result), local(source)
+def validate_delivery(result):
+    """Check the final file and images, including for examples outside blind review."""
+    result = local(result)
     deck = local(result / "out/deck.pptx")
     check = json.loads(local(result / "private/checks.json").read_text())
     render = json.loads(local(result / "actual/render.json").read_text())
@@ -43,6 +43,13 @@ def validate(result, source, extra=()):
     lab.check({local(result / "preview" / p.name).name for p in images} ==
               {p.name for p in (result / "preview").glob("*.png") if not p.is_symlink()},
               "제작 미리보기 누락 또는 여분")
+    return deck, images
+
+
+def validate(result, source, extra=()):
+    # Producer identity must also be checked by eye, including labels in artwork.
+    deck, images = validate_delivery(result)
+    source = local(source)
     clues = list(extra) + ["/home/", ".work/", "frozen/draft", "frozen/baseline", "audience-pptx",
                            "after/out", "before/out", "SKILL.md"]
     def inspect_text(s, where):
