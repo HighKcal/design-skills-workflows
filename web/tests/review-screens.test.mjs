@@ -7,7 +7,10 @@ import {plainPng,manifest,checkRegistered} from '../research/review-screens.mjs'
 test('both galleries can be equally wrong',async()=>{
   assert.equal(manifest('0001').length,14)
   assert.equal(manifest('0002').length,28)
-  for(const id of ['0001','0002']){
+  assert.equal(manifest('0003').length,28)
+  assert.deepEqual(manifest('0003').filter(([path])=>path.includes('05-')).map(([path])=>path),
+    ['fair1/05-middle.png','fair2/05-middle.png','theatre1/05-lamp.png','theatre2/05-lamp.png'])
+  for(const id of ['0001','0002','0003']){
     const scenes=manifest(id)
     const short=scenes.slice(0,-1)
     const wrong=structuredClone(scenes)
