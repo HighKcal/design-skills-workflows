@@ -14,6 +14,14 @@
 
 [윌리엄 앤더스 촬영, 아폴로 8호](examples/earthrise/README.md#세-번의-촬영과-네-개의-파일). Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center.
 
+## 새 도감 · 눈을 따라가는 방과 후 수업
+
+| [3분 30초 수업 내려받기](examples/새-도감.pptx) | [줄에서 빠진 홍학은 어디에 있을까?](examples/birds/README.md) |
+| --- | --- |
+| [![눈을 마주치는 표지](examples/birds/p1.jpg)](examples/새-도감.pptx) | [![오른쪽 위로 고개를 내민 홍학과 세 자리의 줄](examples/birds/p4.jpg)](examples/birds/README.md) |
+
+세 자리를 고정하고 그림만 옮긴다. [세 가지 표지 비교](examples/birds/README.md#표지를-결정한-세-장면) · [짝과 이어 하는 게시판](examples/birds/p5.jpg). John James Audubon 원화, Robert Havell, Jr. 제작. National Gallery of Art, Washington.
+
 ## 바로 써 보기
 
 압축 파일을 풀면 `audience-pptx/SKILL.md`와 `scripts/inspect_deck.py`가 나온다. 스킬을 지원하는 작업 환경에 **폴더 전체**를 제공한다. 스킬을 직접 지정하고 원자료를 첨부한 뒤 다음처럼 요청할 수 있다.
