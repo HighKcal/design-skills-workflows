@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 집 말 모음</title><style>
+*{box-sizing:border-box} body{margin:auto;max-width:610px;color:#243a36;background:#fcfbf3;padding:18px;font:16px/1.55 sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,p{margin:0} h1{font-size:23px;letter-spacing:-.05em} h2{font-size:19px}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:8px 0 17px}
+button,input,textarea{font:inherit;color:inherit;border:1px solid #c2c7c4;background:white;border-radius:9px;min-height:44px;padding:9px 12px}
+input,textarea{display:block;width:100%;margin:5px 0 14px} button{cursor:pointer}
+.active{background:#0b6551;color:white;border-color:#0b6551}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:18px 0}nav button{font-size:15px}
+section{background:white;border-radius:14px;padding:15px;margin:14px 0}section p{white-space:pre-wrap;margin:6px 0}
+aside{background:#fce4be;border-radius:7px;padding:9px;margin:12px 0;font-size:14px} .full{width:100%}small{display:block;font-size:14px}
+</style><body><header></header><main></main>
+<script>
+const houses=[{"id": "07", "family": "다람쥐집", "source": "“우린 막콩은 간식 나눠 준 사람 거예요. 접시에 딱 하나 남겨 놓고 다들 손을 떼요.”", "word": "막콩", "gloss": "여럿이 먹다가 하나 남은 간식"}, {"id": "17", "family": "다람쥐네", "source": "“출발할 때마다 누가 막콩이냐고 불러요. 우리 집에선 신발을 맨 마지막에 신는 사람이 막콩이거든요.”", "word": "막콩", "gloss": "신발을 맨 마지막에 신는 사람"}, {"id": "21", "family": "두부네", "source": "“누가 말하다가 옆에서 다른 얘기를 꺼내면 처음 하던 말이 뚝 끊기잖아요. 그러면 우리 할머니는 잠깐만, 말핀 하나 꽂아 두자, 그러세요. 한참 웃고 떠들다가도 할머니가 아까 말핀 어디 꽂았더라 하면 다들 끊긴 데를 찾아서 그 사람이 마저 말하게 해 줘요.”", "word": "", "gloss": ""}, {"id": "24", "family": "모과집", "source": "“우리 집에서 짝방은 양말 한 짝만 나왔을 때 나머지 한 짝 찾을 때까지 넣어 두는 작은 바구니예요.”", "word": "", "gloss": ""}], edits=houses.map(o=>({...o})), topbar=document.querySelector('header'), view=document.querySelector('main');
+let current=0;
+const safe=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+function fields(d){
+  return '<label>낱말<input value="'+safe(d.word)+'" oninput="edits[current].word=this.value"></label><label>뜻풀이<textarea rows="3" oninput="edits[current].gloss=this.value">'+safe(d.gloss)+'</textarea></label>'
+}
+function note(){return current===0 && houses[0].gloss==='여럿이 먹다가 하나 남은 간식'?'<aside>정정 요청 · 나눠 준 사람 몫이라는 얘기도 넣어 주세요.</aside>':''}
+function showBooks(){
+  view.innerHTML=houses.map((h,i)=>h.word?'<section><small>'+h.id+' '+h.family+'</small><h2>'+safe(h.word)+'</h2><p>'+safe(h.gloss)+'</p><button onclick="writeEntry('+i+')">고쳐 쓰기</button></section>':'').join('');
+}
+function commit(){
+  const d=edits[current]; if(!d.word.trim()||!d.gloss.trim())return;
+  houses[current]={...d};books()
+}
+
+function inbox(){
+  topbar.innerHTML='<h1>우리 집 말</h1><button onclick="books()">사전 보기</button>';
+  view.innerHTML='<h2>녹취 네 건</h2>'+edits.map((d,i)=>'<section><header><b>'+d.id+' '+d.family+'</b><small>'+(d.gloss!==houses[i].gloss||d.word!==houses[i].word?'이어서 쓰기':i===0&&houses[0].gloss==='여럿이 먹다가 하나 남은 간식'?'정정 요청':d.word?'실림':'새 녹취')+'</small></header><button class="full" onclick="writeEntry('+i+')">'+(d.word?safe(d.word):d.source.slice(0,15)+'…')+'</button></section>').join('');
+}
+function writeEntry(i,review=false){
+  current=i;const d=edits[i];
+  topbar.innerHTML='<button onclick="inbox()">목록</button><h2>'+d.id+' '+d.family+'</h2><button onclick="books()">사전 보기</button>';
+  view.innerHTML='<h2>'+(review?'싣기 전 확인':'우리 집 말 쓰기')+'</h2><section><small>처음 녹취</small><p>'+d.source+'</p></section>'+note()+(review?'<section><h2>'+safe(d.word)+'</h2><p>'+safe(d.gloss)+'</p></section><footer><button onclick="writeEntry(current)">더 고치기</button><button class="active" onclick="commit()">사전에 싣기</button></footer>':fields(d)+'<button class="active full" onclick="writeEntry(current,true)">대조하기</button>');
+}
+function books(){
+  topbar.innerHTML='<h1>우리 집 말 사전</h1><button onclick="inbox()">녹취 목록</button>';
+  showBooks()
+}
+inbox()
+</script></body></html>

@@ -1,0 +1,28 @@
+{
+  "stage": "closed",
+  "id": "0004",
+  "inputs": {
+    "brief": "82c3470a55e6739d2573509f559700b911e7b7f6dfe2c55655593855d04418d2",
+    "bench": "16b47d7ed22cd4ffc6590cf7acbd673119b5061743d7cb6ed4e37ccbf0dba1a0",
+    "draft": "afa4f23b7e1f5e176f04c5727550e5a225d6665e9aff4ed3730fb5fb96a33cb0"
+  },
+  "baseline": null,
+  "started": "2026-12-27T10:06:18.107385+00:00",
+  "preview": "5cb46b6212780add535f3479a973d7fce7473dd7b23e960afa133b1c4e379278",
+  "outputs": {
+    "before/out": "79bed59f29bf810ef290893eea4bf9b52b89682f8df86adc3fbe07b2998567fa",
+    "before/views": "3c972c69b39fea3d638156616739b552084384d5d5993c07313abaec0683684f",
+    "after/out": "1c7eb802a8170a3391044872abe5534f3f83d7b19665e37a2e9020c779f00ea4",
+    "after/views": "bc0b24be14892c22e4fa3f06ae1a4506229aca753bbc6fac09b3cb404e4f43b7",
+    "pair": "5bd4ff7b74f6257e42e35ff6deddbdefcda05f431d12d15071be42d67d9a131e"
+  },
+  "order": [
+    "before",
+    "after"
+  ],
+  "review": "0f541d0dbeb8dfc72ec41cfcc7984dff329bb59e3e87729c4a227af766ff3095",
+  "decision": "hold",
+  "reason": "runs/0004/review.md에서 집 식별과 손님용 사전은 A, 재개 안내와 선택 방향 보존은 B가 유리했다. 핵심 정정은 동률이다. 파일 주소에서의 간헐 현상은 별도 기록했다.",
+  "next": "손님과 기록자의 정보 범위, 입력 수단 전환과 실제 편집 위치를 후속 예제에 적용하고 독립 Android 과제에서 다음 후보를 확인한다.",
+  "ended": "2026-12-27T10:25:24.005457+00:00"
+}

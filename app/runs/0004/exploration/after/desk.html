@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 집 말사전</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.55 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;background:#f7f4eb;color:#292e3f;margin:0}
+main,aside{max-width:900px;margin:auto;padding:16px}
+header,nav{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:20px}h2{font-size:23px}
+button{font:inherit;font-weight:650;color:white;background:#333f6c;border:0;border-radius:9px;min-height:44px;padding:9px 14px;cursor:pointer}
+nav{margin:18px 0 24px;display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{padding:8px 0;color:#333f6c;background:#e5e7ed;font-size:14px}
+nav b{display:block;font-size:17px}
+nav [aria-pressed=true]{color:white;background:#333f6c}
+.changed:after{content:" ✎"}
+blockquote{font-size:17px;line-height:1.65;margin:14px 0}
+#request{font-weight:650;color:#a34418;margin:12px 0}
+section{border-top:2px solid #333f6c;padding-top:14px}
+label{display:block;font-size:15px;font-weight:600}
+input,textarea{display:block;font:400 16px/1.5 system-ui,sans-serif;color:inherit;padding:11px;border-radius:6px;width:100%;border:1px solid #98a3b1;margin:4px 0 13px}
+textarea{min-height:105px}
+#publish{width:100%}
+article{padding:16px 0;border-top:1px solid #999}
+article p{margin:8px 0}
+aside header{margin-bottom:20px}
+@media(min-width:700px){.columns{display:grid;grid-template-columns:1fr 1fr;gap:30px}}
+</style>
+<main>
+<header><h1>우리 집 말사전</h1><button id="openBook">사전 보기</button></header>
+<nav aria-label="집별 녹취"></nav>
+<div class="columns">
+<div><h2></h2><blockquote></blockquote><p id="request"></p></div>
+<section>
+<label>낱말<input></label>
+<label>뜻풀이<textarea></textarea></label>
+<button id="publish">사전에 싣기</button>
+</section>
+</div>
+</main>
+<aside hidden><header><h2>사전에 실린 말</h2><button id="closeBook">녹취로 돌아가기</button></header><div></div></aside>
+<script>
+const homes=[
+ ['07','다람쥐집','우린 막콩은 간식 나눠 준 사람 거예요. 접시에 딱 하나 남겨 놓고 다들 손을 떼요.','막콩','여럿이 먹다가 하나 남은 간식'],
+ ['17','다람쥐네','출발할 때마다 누가 막콩이냐고 불러요. 우리 집에선 신발을 맨 마지막에 신는 사람이 막콩이거든요.','막콩','신발을 맨 마지막에 신는 사람'],
+ ['21','두부네','누가 말하다가 옆에서 다른 얘기를 꺼내면 처음 하던 말이 뚝 끊기잖아요. 그러면 우리 할머니는 잠깐만, 말핀 하나 꽂아 두자, 그러세요. 한참 웃고 떠들다가도 할머니가 아까 말핀 어디 꽂았더라 하면 다들 끊긴 데를 찾아서 그 사람이 마저 말하게 해 줘요.'],
+ ['24','모과집','우리 집에서 짝방은 양말 한 짝만 나왔을 때 나머지 한 짝 찾을 때까지 넣어 두는 작은 바구니예요.']
+];
+const $=q=>document.querySelector(q), drafts={}, fields=[$('input'),$('textarea')];
+let active=0;
+const buttons=homes.map(([id,n],i)=>{
+ const b=document.createElement('button');b.innerHTML='<b>'+id+'</b>'+n;b.onclick=()=>edit(i);$('nav').append(b);return b;
+});
+function edit(i){
+ active=i;
+ const [id,n,quote,term='',def='']=homes[i];
+ $('aside').hidden=true;$('main').hidden=false;
+ buttons.forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);b.classList.toggle('changed',!!drafts[j])});
+ $('h2').textContent=id+' '+n+' 녹취';
+ $('blockquote').textContent='“'+quote+'”';
+ $('#request').textContent=!i&&def==='여럿이 먹다가 하나 남은 간식'?'나눠 준 사람 몫이라고 넣어 주세요.':'';
+ fields.forEach((el,j)=>{el.value=(drafts[i]??[term,def])[j];el.oninput=()=>{drafts[i]=fields.map(el=>el.value);buttons[i].classList.add('changed')}});
+ window.scrollTo(0,0);
+}
+function book(){
+ $('aside').hidden=false;$('main').hidden=true;
+ const page=$('aside div');page.replaceChildren();
+ homes.forEach(([id,n,quote,term,def],i)=>{
+   if(!term)return;
+   const row=document.createElement('article');row.innerHTML='<strong></strong><p></p><button>풀이 고치기</button>';
+   row.querySelector('strong').textContent=term+' · '+id+' '+n;
+   row.querySelector('p').textContent=def;
+   row.querySelector('button').onclick=()=>edit(i);
+   page.append(row);
+ });
+ window.scrollTo(0,0);
+}
+$('#publish').onclick=()=>{if(drafts[active]?.every(x=>x.trim())){homes[active].splice(3,2,...drafts[active]);delete drafts[active];book()}};
+$('#openBook').onclick=book;$('#closeBook').onclick=()=>edit(active);edit(0);
+</script>
+</html>

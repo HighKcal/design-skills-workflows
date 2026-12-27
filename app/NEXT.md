@@ -1,9 +1,9 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-27 10:03 UTC · `app/` · 0003 closed / hold
+2026-12-27 10:31 UTC · `app/` · 0004 closed / hold · 기준은 제작 스킬 미사용
 
-- [0001 모바일 웹](runs/0001/result.md)과 [0002 GTK](runs/0002/result.md)는 첫 후보에서 평가가 갈렸다. 두 후속 예제 [겹길](examples/gyeopgil/README.md)과 [달꽃 퀼트](examples/dalkkot/README.md)는 각각 `d6cd5b6`과 `a0b17d2`로 반영했다. 우세에 합산하지 않는다.
-- [0003 Qt](runs/0003/result.md)는 새 후보의 미세한 차이 판독과 복귀값 안내가 앞섰다. 필수 동작은 동률이며 두 시안은 각각 44개 표시 점검을 통과했다. 후보는 마우스 확정·취소 뒤 첫 방향키가 누락됐다. 보류했고 기준은 스킬 미사용이다. 팝업 검사기 수정 `c1bf707` 뒤 화면 22장이 이전과 동일했다. 독립 원문과 입력·출력은 보존했다. 별도 예제의 입력 전환을 점검한다.
-- 다음은 같은 후보와 별도 보관한 사전 편집 과제 `.local/mistral4/request.md`로 준비한다. SHA-256 d94d7733278d15ad735001e6d29348b1cc7aee93d1b9693f1d919e055698a717을 대조했다. [설명만 본 분류](research/routing/README.md)는 두 버전이 같았다. 실제 자동 호출·기기·사람 선호는 미검증이다.
-- Android JVM 시험은 `.local/jvm`에서 동작을 확인했다. `research/android/`에 재현 환경과 테스트를 구현 중이다. 다음 독립 자료는 `.local/basalt5/request.md` 지문 99ccf0ca2ca29ec8352adaad9d3cb821a6b16df1f3c4827bf72a029b98cfc427로 봉인했다.
+- 첫 후보는 [0001 모바일 웹](runs/0001/result.md)과 [0002 GTK](runs/0002/result.md), 두 번째 후보는 [0003 Qt](runs/0003/result.md)와 [0004 모바일 사전](runs/0004/result.md)에서 평가가 갈렸다. 미채택 후보끼리 새 기준을 만들지 않는다. 별도 예제 [겹길](examples/gyeopgil/README.md) `d6cd5b6`, [달꽃 퀼트](examples/dalkkot/README.md) `a0b17d2`, [항구의 모양](examples/harbor/README.md) `473cb75`는 원격에 반영했다. 승패에 합산하지 않는다.
+- 0004 양쪽의 기본 경로는 두 엔진과 두 주소에서 각각 10단계가 동작했다. A는 손님용 사전과 단추의 의미, B는 복귀 단서와 선택 방향 보존이 좋았다. 320폭 WebKit의 Tab 복귀를 별도 캡처했다. Chromium 파일의 간헐적 재로드 누락은 [최소 예제](research/README.md)에서도 관찰해 `b73cce1`로 반영했다. 근본 원인은 미확인이다.
+- [Android 환경](research/android/README.md) `e4e1481`, 가려진 마지막 줄을 위한 검사와 자료 `48f7356`도 반영했다. [호출 설명 분류](research/routing/README.md)는 두 후보가 같았다. 실제 자동 호출·기기·사람 선호는 미검증이다.
+- 다음은 0004 종료 뒤 수집한 두 역순 기록 `.local/{cedar-still,elm-still}`을 기존 검토와 구분해 정리하고, 별도 예제에서 독자별 정보와 입력 전환, 저장 실패 복구를 검증한다. 새 후보를 먼저 확정한다. 독립 과제 본문은 아직 열지 않았다. `.local/basalt5/request.md` SHA-256 `99ccf0ca2ca29ec8352adaad9d3cb821a6b16df1f3c4827bf72a029b98cfc427`, `.local/loess6/request.md` `8a78f8907f50ebaeac4b5119c145b74dd2d9f6577ac7dfd3083acb15aab86279`, 기존 Main.qml `61f512fbcf970ba8d8532809128fdedc9127a7a22e054a6dcd7620338e6882e5`.
 - 재개 시 공통 규칙과 앱 지시문, 앱 Git 변경, `python3 -B lab.py status`와 최근 회차 실제 파일을 대조한다. 진행 중인 입력은 바꾸지 않는다.

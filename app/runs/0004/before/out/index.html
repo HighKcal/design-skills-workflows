@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#faf7ee">
+<title>우리 집 말사전 · 마을 기록관</title>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#1d3531;--muted:#586b63;--green:#12594c;--deep:#0c473d;
+  --page:#fffef9;--linen:#f6f2e7;--line:#d9d9cc;--mint:#e4f1e9;
+  --rust:#9e3d1c;--orange:#ec7952;--edge:clamp(16px,5vw,26px);
+  --serif:"Iowan Old Style","Nanum Myeongjo","Noto Serif CJK KR","AppleMyungjo",Batang,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--linen);color:var(--ink)}
+body{
+  height:100vh;height:var(--window,100dvh);
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
+  display:flex;flex-direction:column;word-break:keep-all;overflow-wrap:anywhere;
+  letter-spacing:-.025em;-webkit-text-size-adjust:100%;text-size-adjust:100%;
+}
+button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit;min-width:0}
+button{
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  border:0;background:none;min-height:44px;gap:7px;padding:8px 13px;
+  border-radius:12px;font-size:.9375rem;font-weight:700;line-height:1.4;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+button:active{transform:translateY(1px)}
+button:focus-visible,a:focus-visible{outline:3px solid #2f64b5;outline-offset:3px}
+button:disabled{cursor:default;opacity:.6}
+h1,h2,h3,p,blockquote,figure{margin:0}
+svg{display:block;flex:none;pointer-events:none}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+.off{position:fixed;top:0;left:0;max-width:100%;pointer-events:none;clip-path:inset(50%)}
+.header{background:var(--page);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top);flex:none}
+.header-in,.layout,.book{width:100%;max-width:1010px;margin:0 auto}
+.header-in,.between{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.header-in{padding:11px var(--edge);gap:6px 8px}
+h1{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-weight:800;font-size:1.375rem;letter-spacing:-.065em;line-height:1.25;min-width:0}
+.brand{width:36px;height:38px}
+.org{display:none}
+.primary{background:var(--green);color:#fff}
+.ghost{background:var(--page);color:var(--green);border:1px solid #afc2b6}
+#mode{margin-left:auto}
+#jump{display:none;gap:6px;padding:0;text-align:left;color:var(--green);font-size:.93rem}
+#jump .home{width:32px}
+#jump .icon{width:17px}
+.context h1{display:none}
+.context #jump{display:flex}
+.count{background:#fff3d6;color:#224337;min-width:1.55em;line-height:1.55;padding-inline:4px;border-radius:99px;font-family:system-ui,sans-serif;font-size:.82rem}
+main{min-height:0;flex:1;overflow:auto;scroll-padding:12px;overscroll-behavior-y:contain}
+.layout{min-height:100%;background:var(--page)}
+aside{background:var(--linen);padding:13px var(--edge) 15px;border-bottom:1px solid var(--line)}
+aside h2,.village{display:none}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(8.5em,42%)),1fr));gap:7px}
+.house{
+  display:flex;gap:8px;justify-content:flex-start;text-align:left;padding:8px 9px;
+  background:#fffef9;border:1px solid var(--line);border-radius:13px;
+}
+.house[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--green);border-color:var(--green);background:var(--mint)}
+.home{width:clamp(35px,10vw,45px);height:auto;aspect-ratio:1.08}
+.identity{display:block;min-width:0}
+.name{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .34em;line-height:1.42;letter-spacing:-.035em}
+.id{font:700 .9em/1.25 ui-monospace,"SFMono-Regular",Consolas,monospace;letter-spacing:-.045em;color:var(--green)}
+.state{display:block;font-size:.78rem;line-height:1.5;font-weight:500;color:var(--muted);margin-top:1px}
+.house .request,.request{color:var(--rust);font-weight:700}
+.draft{color:var(--green);font-weight:700}
+.sheet{padding:19px var(--edge) calc(25px + env(safe-area-inset-bottom));min-width:0;align-self:start}
+.source h2{display:flex;align-items:center;gap:.35em;font-size:1.23rem;line-height:1.35;letter-spacing:-.04em}
+.source-label,.inline{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.83rem;line-height:1.5;font-weight:600}
+.source-label .icon{color:var(--green);width:22px}
+blockquote{font-size:1.025rem;line-height:1.68;margin-top:9px;letter-spacing:-.022em}
+.note{margin-top:13px;border-radius:8px;background:#fdf0dd;color:#68371f;line-height:1.55;font-size:.9rem;padding:10px 12px}
+.note b{display:inline-flex;align-items:center;gap:4px;margin-right:6px;vertical-align:bottom}
+.note svg{width:17px;height:20px}
+.section{border-top:1px dashed #c9cdbf;margin-top:18px;padding-top:17px}
+label,.label{display:block;font-size:.94rem;font-weight:700;color:var(--ink)}
+label[for=gloss]{margin-top:13px}
+input,textarea{display:block;width:100%;padding:11px 13px;border-radius:10px;border:1px solid #aab9b1;background:#fff;font-size:1.05rem;line-height:1.55;margin-top:6px;box-shadow:0 1px 2px #25352108;appearance:none}
+input{font-weight:650}
+textarea{resize:vertical;min-height:93px}
+input::placeholder,textarea::placeholder{color:#68776e;font-size:.97rem;font-weight:400;opacity:1}
+input:focus,textarea:focus{outline:3px solid #29847233;border-color:var(--green)}
+[aria-invalid=true]{border-color:#ab2e14}
+.help,.message{font-size:.845rem;color:var(--muted);line-height:1.55;margin-top:10px}
+.message{color:#9e3316;font-weight:650}
+.message:empty{display:none}
+.action{margin-top:16px;width:100%;min-height:51px;gap:9px;font-size:1rem}
+#save{font-size:.805rem;color:var(--green);font-weight:550}
+#save .icon{height:16px;width:16px}
+.review-head{font-size:1.125rem;line-height:1.4}
+.review{margin-top:12px;display:grid;gap:12px}
+.before,.after{padding:13px 15px;border-radius:12px}
+.before{background:#f4f3ec}
+.after{background:var(--mint);border:1px solid #98bca9}
+.kicker{font-size:.82rem;font-weight:700;color:var(--muted)}
+.after .kicker{color:var(--green)}
+.entry-word{font-family:var(--serif);font-size:1.42rem;letter-spacing:-.04em;line-height:1.45;margin:.2em 0 .15em;white-space:pre-wrap}
+.definition{white-space:pre-wrap;line-height:1.63}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.actions .action{margin-top:0;min-width:min(100%,5.9em)}
+.actions .ghost{flex:0 1 auto;width:auto}
+.actions .primary{flex:1 1 55%;min-width:min(100%,9em)}
+.book{background:var(--page);min-height:100%;padding:0 var(--edge) calc(24px + env(safe-area-inset-bottom))}
+.book-heading{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:2px solid var(--ink);padding:24px 0 18px;flex-wrap:wrap}
+.book-heading .scene{margin-left:auto}
+.book-heading h2{font-size:1.14rem;line-height:1.35;margin-top:4px;letter-spacing:-.045em}
+.book-heading .kicker{font-weight:600;letter-spacing:.045em;color:var(--green)}
+.scene{width:42%;height:auto;aspect-ratio:262/97;max-width:250px}
+.entries{display:grid;gap:0;align-items:start}
+.entry{padding:18px 0 23px;min-width:0;border-bottom:1px dashed #b9c1b2}
+.entry .name{font-size:1rem;font-weight:700;align-items:center}
+.entry .home{width:40px;margin-right:3px}
+.entry button{padding:8px 11px;font-size:.86rem}
+.entry button .icon{width:17px;height:17px}
+.entry-word.large{font-size:1.72rem;margin:11px 0 5px}
+.large+.definition{font-size:1.07rem}
+.notice{font-size:.86rem;color:var(--green);background:var(--mint);padding:9px 12px;border-radius:8px;margin-bottom:12px}
+@media(hover:hover){
+  .primary:hover:not(:disabled){background:var(--deep)}
+  .ghost:hover,.house:hover{background:#e9f3eb;border-color:var(--green)}
+}
+@media(max-width:365px){
+  :root{--edge:14px}
+  .header-in{padding-block:9px}
+  h1{gap:6px;font-size:1.18rem}
+  .brand{width:30px;height:32px}
+  #jump{font-size:.87rem;gap:4px}
+  #jump .home{width:28px}
+  #mode{padding-inline:10px;gap:5px;font-size:.88rem}
+  nav{gap:6px}
+  .house{gap:5px;padding:8px 6px;font-size:.875rem}
+  .house .home{width:32px}
+  .sheet{padding-top:16px}
+  .entry button{padding-inline:8px}
+  .actions{gap:7px}
+  .actions button{padding-inline:10px;font-size:.94rem}
+}
+@media(min-width:720px){
+  :root{--edge:30px}
+  .header-in{padding-block:14px}
+  h1{font-size:1.55rem}
+  .brand{width:44px;height:44px}
+  .org{display:block;margin-left:8px;border-left:1px solid #bccdc1;padding-left:16px;font:550 .89rem/1.2 system-ui,sans-serif;letter-spacing:-.025em;color:var(--muted)}
+  #mode{padding-inline:18px}
+  .layout{display:grid;grid-template-columns:clamp(225px,28vw,270px) minmax(0,1fr)}
+  aside{padding:24px clamp(16px,2.5vw,26px);border:0;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+  aside h2{display:block;font-size:1rem;letter-spacing:-.04em;margin:0 0 14px 4px}
+  nav{grid-template-columns:1fr;gap:10px}
+  .house{padding:12px 10px;gap:10px;font-size:1rem}
+  .house .home{width:49px}
+  .state{font-size:.84rem;margin-top:2px}
+  .village{display:block;margin:0 2px 4px}
+  .village .scene{width:100%}
+  .sheet{padding:24px clamp(26px,4vw,46px) 26px}
+  .source h2{font-size:1.37rem}
+  blockquote{font-size:1.07rem;margin-top:11px}
+  .section{margin-top:20px;padding-top:18px}
+  .review{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .after:only-child{grid-column:1/-1}
+  .actions .ghost{min-width:150px}
+  .book{padding-inline:4vw}
+  .book-heading{padding:24px 0 20px}
+  .book-heading h2{font-size:1.8rem;margin-top:7px}
+  .entries{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 42px}
+  .entry{align-self:stretch;padding:25px 0 30px}
+  .entry-word.large{font-size:2rem}
+  .entry .home{width:45px}
+}
+@media(min-width:1010px){
+  .book,.layout{box-shadow:0 0 0 1px var(--line)}
+  .book{padding-inline:48px}
+}
+@media(max-height:420px){
+  .header-in{padding-block:4px}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+  <symbol id="logo" viewBox="0 0 46 46">
+    <circle cx="31" cy="11" r="7" fill="#f5a265"/>
+    <g fill="none" stroke="#12594c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 22v-7L19 5l11 10v6M5 17 19 5l14 12"/>
+      <path fill="#12594c" d="M16 22v-6h5v6"/>
+      <path fill="#fffef9" d="M3 20q11-1 20 6 8-7 20-6v17q-11-1-20 6-9-7-20-6Z"/>
+      <path d="M23 26v16M9 27q6 0 9 3m10 0q3-3 9-3M9 32q6 0 9 3m10 0q3-3 9-3"/>
+    </g>
+  </symbol>
+  <symbol id="tree" viewBox="0 0 18 32">
+    <path d="M9 2C5 2 1 13 2 18c0 5 4 6 7 6 5 0 8-4 7-8C15 9 13 2 9 2Z" fill="#92b68b" stroke="#284c43" stroke-width="1.6"/>
+    <path d="M9 30V13m0 6-4-4m4 7 4-4" stroke="#284c43" stroke-linecap="round" stroke-width="1.6" fill="none"/>
+  </symbol>
+  <symbol id="h07" viewBox="0 0 56 52">
+    <use href="#tree" x="38" y="10" width="18" height="36"/>
+    <g stroke="#254640" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#f3cda2" d="M29 17V6h6v15"/>
+      <path fill="#fff4d6" d="M7 22v23h34V22L24 10Z"/>
+      <path fill="#ed8058" d="M3 23 24 5l21 18-3 4-18-14L6 27Z"/>
+      <path fill="#8ebbb7" d="M13 29h8v8h-8Z"/>
+      <path fill="#c67648" d="M27 45V32a4 4 0 0 1 8 0v13Z"/>
+      <path d="M3 45h49M21 21h5"/>
+    </g>
+    <path fill="#c75832" d="M1 42c-2-5 5-5 6-2 2-5 9-1 7 3H2Z"/>
+  </symbol>
+  <symbol id="h17" viewBox="0 0 56 52">
+    <g stroke="#254640" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#fce9c8" d="M20 17V8h-6v11M8 20v25h40V20Z"/>
+      <path fill="#729db8" d="M3 22 14 10h27l12 12-2 3H5Z"/>
+      <path fill="#fff4d6" d="M23 13V9l6-6 6 6v4Z"/>
+      <path d="M21 11 29 3l8 8" fill="none"/>
+      <path d="M29 9v2M19 14l-5 6m10-5-2 5m10-5 2 5m3-6 6 6" stroke-width="1.4"/>
+      <path fill="#f0a14d" d="M13 30h8v15h-8Z"/>
+      <path fill="#b7d9e3" d="M27 30h15v8H27Z"/>
+      <path d="M34.5 30v8M3 45h49"/>
+      <path fill="#83af81" d="M39 45c-2-5 4-8 7-6 3-5 9-2 8 6Z"/>
+    </g>
+  </symbol>
+  <symbol id="h21" viewBox="0 0 56 52">
+    <g stroke="#254640" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#fff7e1" d="M9 12h35v33H9Z"/>
+      <path fill="#9cb58b" d="M6 8h41v6H6ZM7 25h39v5H7Z"/>
+      <path fill="#a9c7c6" d="M15 18h7v7h-7Zm15 0h7v7h-7Zm0 16h7v6h-7Z"/>
+      <path fill="#d8975a" d="M15 45V34h8v11Z"/>
+      <path d="M4 45h48"/>
+      <path fill="#e8a771" d="M2 39h10l-2 6H4Z"/>
+      <path fill="#8bb684" d="M7 39q-2-5-6-5c0 3 1 5 6 5q0-7 6-7 0 6-6 7Z"/>
+    </g>
+    <use href="#tree" x="40" y="18" width="16" height="30"/>
+  </symbol>
+  <symbol id="h24" viewBox="0 0 56 52">
+    <g stroke="#254640" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#fff0ce" d="M16 23h32v22H16Z"/>
+      <path fill="#f3bf5b" d="M11 24Q18 6 31 6t22 18q-2 6-7 1-5 5-9 0-6 5-10 0-5 5-10 0-4 4-6-1Z"/>
+      <path fill="#75a58a" d="M22 45V34q4-6 9 0v11Z"/>
+      <path fill="#c4dfd7" d="M36 31h7v7h-7Z"/>
+      <path d="M3 45h50M11 44V20"/>
+      <path fill="#9ec482" d="M9 35Q0 34 2 25q-1-8 8-8 8-1 9 7 3 11-10 11Z"/>
+    </g>
+    <g fill="#e88641"><circle cx="7" cy="23" r="2.5"/><circle cx="14" cy="25" r="2.3"/><circle cx="9" cy="30" r="2.1"/></g>
+  </symbol>
+  <symbol id="landscape" viewBox="0 0 262 97">
+    <circle cx="182" cy="24" r="18" fill="#f6a365"/>
+    <path fill="#d9e6d7" d="M0 79Q56 10 91 39T166 48Q214 6 262 79Z"/>
+    <path fill="#c9d9c2" d="M42 78Q105 1 147 37T228 78Z"/>
+    <path fill="none" stroke="#437164" stroke-linecap="round" stroke-width="1.7" d="M45 22q6-1 9 5 1-6 8-7m35-7q6 0 8 5 1-5 7-6"/>
+    <use href="#h07" x="12" y="34" width="54" height="52"/>
+    <use href="#h17" x="72" y="29" width="59" height="56"/>
+    <use href="#h21" x="137" y="31" width="54" height="54"/>
+    <use href="#h24" x="196" y="32" width="54" height="54"/>
+    <path stroke="#325649" stroke-linecap="round" stroke-width="1.8" d="M2 79h258M19 86h33m34 2h43m32-3h23m26 4h26"/>
+  </symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M2 5q5-1 10 2 5-3 10-2v14q-5-1-10 2-5-3-10-2ZM12 7v14"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M2 10v4m4-7v10m4-14v18m4-13v8m4-11v14m4-9v4"/></symbol>
+  <symbol id="pen" viewBox="0 0 24 24"><path d="m4 15 12-12q1-1 2 0l3 3q1 1 0 2L9 20l-6 1Z M14 5l5 5M4 15l5 5"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol>
+  <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4q3-2 7 0 3 2 7 0v10q-4 2-7 0-4-2-7 0"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</defs>
+</svg>
+<header class="header">
+  <div class="header-in">
+    <h1><svg class="brand" aria-hidden="true"><use href="#logo"/></svg>우리 집 말사전<span class="org">마을 기록관</span></h1>
+    <button id="jump" type="button"></button>
+    <button id="mode" type="button" aria-controls="screen"></button>
+  </div>
+</header>
+<main id="screen"></main>
+<div class="off" role="status" id="status" aria-live="polite"></div>
+<script>
+'use strict';
+(() => {
+  const sources = Object.freeze({
+    '07': Object.freeze({house:'다람쥐집',quote:'“우린 막콩은 간식 나눠 준 사람 거예요. 접시에 딱 하나 남겨 놓고 다들 손을 떼요.”'}),
+    '17': Object.freeze({house:'다람쥐네',quote:'“출발할 때마다 누가 막콩이냐고 불러요. 우리 집에선 신발을 맨 마지막에 신는 사람이 막콩이거든요.”'}),
+    '21': Object.freeze({house:'두부네',quote:'“누가 말하다가 옆에서 다른 얘기를 꺼내면 처음 하던 말이 뚝 끊기잖아요. 그러면 우리 할머니는 잠깐만, 말핀 하나 꽂아 두자, 그러세요. 한참 웃고 떠들다가도 할머니가 아까 말핀 어디 꽂았더라 하면 다들 끊긴 데를 찾아서 그 사람이 마저 말하게 해 줘요.”'}),
+    '24': Object.freeze({house:'모과집',quote:'“우리 집에서 짝방은 양말 한 짝만 나왔을 때 나머지 한 짝 찾을 때까지 넣어 두는 작은 바구니예요.”'}),
+  });
+  const ids = ['07','17','21','24'];
+  const key = 'maeul.malsajeon:' + location.pathname;
+  const $ = selector => document.querySelector(selector);
+  const screen = $('#screen'), mode = $('#mode'), status = $('#status');
+  const own = id => ids.includes(id);
+  const clean = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+  const icon = (id,style='icon') => `<svg class="${style}" aria-hidden="true"><use href="#${id}"/></svg>`;
+  const houseName = id => `<span class="id">${id}</span> ${sources[id].house}`;
+  const present = entry => entry && typeof entry.word === 'string' && typeof entry.gloss === 'string';
+  const complete = entry => present(entry) && entry.word.trim() && entry.gloss.trim();
+  const empty = Object.freeze({word:'',gloss:''});
+  function initial(){
+    return {
+      live:{
+        '07':{word:'막콩',gloss:'여럿이 먹다가 하나 남은 간식'},
+        '17':{word:'막콩',gloss:'신발을 맨 마지막에 신는 사람'}
+      },
+      pending:true, drafts:{}, positions:{}, order:['07'], book:false
+    };
+  }
+  let readFailed=false, saved=true, conflict=false, snapshot=null;
+  function load(){
+    const data=initial();
+    try{
+      const raw=localStorage.getItem(key);
+      snapshot=raw;
+      if(raw===null) return data;
+      const stored=JSON.parse(raw);
+      if(!complete(stored.live?.['07']) || !complete(stored.live?.['17'])) throw Error();
+      for(const id of ids){
+        const live=stored.live[id], d=stored.drafts?.[id], pos=stored.positions?.[id];
+        if(live && !complete(live)) throw Error();
+        if(live) data.live[id]={word:live.word,gloss:live.gloss};
+        if(present(d)) data.drafts[id]={word:d.word,gloss:d.gloss,review:!!(d.review && complete(d))};
+        if(pos && ['word','gloss'].includes(pos.field)){
+          data.positions[id]={field:pos.field,start:+pos.start||0,end:+pos.end||0,inner:+pos.inner||0,top:+pos.top||0};
+        }
+      }
+      data.pending=stored.pending!==false;
+      const order=Array.isArray(stored.order)?stored.order.filter(own):[];
+      if(order.length) data.order=[...new Set(order)];
+      data.book=stored.book===true;
+      return data;
+    }catch{
+      readFailed=true;
+      return initial();
+    }
+  }
+  let data=load();
+  function store(value=data){
+    try{
+      if(readFailed) return false;
+      if(localStorage.getItem(key)!==snapshot){
+        conflict=true;
+        saved=false;
+        return false;
+      }
+      const encoded=JSON.stringify(value);
+      if(encoded!==snapshot) localStorage.setItem(key,encoded);
+      snapshot=encoded;
+      conflict=false;
+      saved=true;
+    }catch{saved=false}
+    return saved;
+  }
+  const active=()=>data.order[0];
+  const current=id=>data.drafts[id] || data.live[id] || empty;
+  const compare=(a,b)=>a.word===b.word && a.gloss===b.gloss;
+  function stateText(id){
+    const request=id==='07' && data.pending;
+    const work=data.drafts[id];
+    if(work) return [work.review?'대조 중':'작성 중','draft'];
+    if(request) return ['정정 요청','request'];
+    return data.live[id]?['사전에 실림','']:['새 녹취',''];
+  }
+  function picker(){
+    return `<aside><div><h2>녹취 고르기</h2>
+      <nav aria-label="집별 녹취">${ids.map(id=>{
+        const [label,style]=stateText(id);
+        return `<button type="button" class="house" data-house="${id}" aria-pressed="${active()===id}">
+          ${icon('h'+id,'home')}<span class="identity">
+          <span class="name">${houseName(id)}</span><span class="state ${style}">${label}</span></span>
+        </button>`;
+      }).join('')}</nav></div>
+      <div class="village">${icon('landscape','scene')}</div></aside>`;
+  }
+  function source(id){
+    return `<section class="source" aria-labelledby="family">
+      <div class="between">
+        <h2 id="family" tabindex="-1">${houseName(id)}</h2>
+        <span class="source-label">${icon('sound')}녹취 원문</span>
+      </div>
+      <blockquote>${sources[id].quote}</blockquote>
+      ${id==='07' && data.pending?`<p class="note"><b class="request">${icon('flag')}정정 요청</b>나눠 준 사람 몫이라는 말도 넣어 주세요.</p>`:''}
+    </section>`;
+  }
+  function write(id){
+    return `<section class="section" aria-label="낱말과 뜻풀이 쓰기">
+      <div class="between"><label for="word">낱말</label><span class="inline" id="save"></span></div>
+      <input id="word" placeholder="이 집에서 쓰는 말" autocomplete="off" enterkeyhint="next" aria-describedby="error">
+      <label for="gloss">뜻풀이</label>
+      <textarea id="gloss" rows="3" placeholder="이 집에서는 어떤 뜻으로 쓰나요?" aria-describedby="hint error"></textarea>
+      <p class="help" id="hint">${data.live[id]?'다시 싣기 전까지 사전에는 원래 풀이가 보여요.':'사전에 싣기 전까지는 초안으로 남아요.'}</p>
+      <p class="message" id="error" role="alert"></p>
+      <button class="primary action" id="review" type="button">녹취와 대조하기 ${icon('arrow')}</button>
+    </section>`;
+  }
+  function definition(entry,large=false){
+    return `<h3 class="entry-word${large?' large':''}">${clean(entry.word)}</h3><p class="definition">${clean(entry.gloss)}</p>`;
+  }
+  function proof(id){
+    const previous=data.live[id], draft=current(id);
+    return `<section class="section" aria-labelledby="proof">
+      <h2 class="review-head" id="proof">싣기 전 대조</h2>
+      <div class="review">
+        ${previous?`<article class="before"><p class="kicker">지금 사전에 실린 말</p>${definition(previous)}</article>`:''}
+        <article class="after"><p class="kicker">새로 실을 초안</p>${definition(draft)}</article>
+      </div>
+      <p class="help">${id} ${sources[id].house}의 ${previous?'낱말과 풀이만 이 초안으로 바꿔요.':'낱말과 풀이를 처음으로 사전에 실어요.'}</p>
+      <p class="message" role="alert" id="error"></p>
+      <div class="actions">
+        <button type="button" class="action ghost" id="edit">더 고치기</button>
+        <button type="button" class="action primary" id="publish">${previous?'사전에 다시 싣기':'사전에 싣기'}</button>
+      </div>
+    </section>`;
+  }
+  function book(posted){
+    const list=ids.filter(id=>data.live[id]);
+    return `<div class="book">
+      <div class="book-heading">
+        <div><p class="kicker">마을 기록관 · ${list.length}집</p><h2 tabindex="-1">우리 집에서만 쓰는 말</h2></div>
+        ${icon('landscape','scene')}
+      </div>
+      <div class="entries">${list.map(id=>`<article class="entry" id="entry${id}" aria-label="${id} ${sources[id].house}">
+        ${posted===id?`<p class="notice">${id} ${sources[id].house}의 말을 사전에 실었어요.</p>`:''}
+        <div class="between"><span class="name">${icon('h'+id,'home')}${houseName(id)}</span>
+        <button type="button" class="ghost" data-house="${id}" aria-label="${id} ${sources[id].house} 고쳐 쓰기">${icon('pen')}고쳐 쓰기</button></div>
+        ${definition(data.live[id],true)}
+      </article>`).join('')}</div>
+    </div>`;
+  }
+  function updateText(){
+    if(!$('#save')) return;
+    const id=active(), [label,style]=stateText(id);
+    const tag=$('button[aria-pressed=true] .state');
+    tag.className='state '+style;
+    tag.textContent=label;
+    $('#save').innerHTML=!readFailed && saved && data.drafts[id]?icon('tick')+'초안 저장됨':'';
+    if(readFailed || !saved) $('#error').textContent=conflict?conflictText:'기기에 저장할 수 없어요. 새로고침하면 초안이 사라져요.';
+  }
+  const conflictText='다른 탭에서 글이 바뀌어 저장하지 않았어요. 초안을 따로 복사한 뒤 새로고침해 주세요.';
+  const jump=$('#jump'), header=$('.header-in');
+  function showContext(){
+    const family=$('#family');
+    const hidden=family && family.getBoundingClientRect().top<screen.getBoundingClientRect().top;
+    header.classList.toggle('context',!!hidden);
+  }
+  screen.addEventListener('scroll',showContext,{passive:true});
+  jump.addEventListener('click',()=>{
+    const selected=$('button[aria-pressed=true]');
+    if(!selected) return;
+    selected.focus({preventScroll:true});
+    screen.scrollTop=0;
+    selected.scrollIntoView({block:'nearest'});
+    showContext();
+  });
+  let drawing=false;
+  function render({resume=false,posted='',announce=true}={}){
+    drawing=true;
+    const id=active(), item=current(id);
+    header.classList.remove('context');
+    jump.innerHTML=data.book?'':icon('h'+id,'home')+houseName(id)+icon('up');
+    if(data.book) jump.removeAttribute('aria-label');
+    else jump.setAttribute('aria-label',id+' '+sources[id].house+' · 녹취 고르기로 이동');
+    mode.className=data.book?'ghost':'primary';
+    mode.innerHTML=data.book?icon('back')+'편집으로':icon('book')+`사전 보기 <span class="count">${Object.keys(data.live).length}</span>`;
+    screen.innerHTML=data.book?book(posted):
+      `<div class="layout">${picker()}<div class="sheet">${source(id)}${item.review?proof(id):write(id)}</div></div>`;
+    screen.scrollTop=0;
+    if(!data.book && !item.review){
+      $('#word').value=item.word;
+      $('#gloss').value=item.gloss;
+      updateText();
+    }
+    const pos=data.positions[id];
+    if(resume && !data.book && !item.review && pos){
+      const field=$('#'+pos.field);
+      field.focus({preventScroll:true});
+      field.setSelectionRange(pos.start,pos.end);
+      field.scrollTop=pos.inner;
+      screen.scrollTop=pos.top;
+      const rect=field.getBoundingClientRect();
+      if(rect.bottom>innerHeight || rect.top<screen.getBoundingClientRect().top) field.scrollIntoView({block:'nearest'});
+    }else if(announce){
+      const heading=data.book?$('.book-heading h2'):$('#family');
+      heading.focus({preventScroll:true});
+    }
+    if(posted){
+      const entry=$('#entry'+posted);
+      if(entry.getBoundingClientRect().bottom>screen.getBoundingClientRect().bottom) entry.scrollIntoView({block:'start'});
+    }
+    if(announce){
+      status.textContent=posted?$('.notice').textContent:(data.book?'사전 보기':id+' '+sources[id].house+(item.review?' 싣기 전 대조':' 편집'));
+    }
+    showContext();
+    drawing=false;
+  }
+  function recordPosition(field){
+    if(drawing || !field || !['word','gloss'].includes(field.id) || !screen.contains(field)) return;
+    data.positions[active()]={field:field.id,start:field.selectionStart,end:field.selectionEnd,inner:field.scrollTop,top:screen.scrollTop};
+  }
+  function readFields(){
+    if(!$('#word')) return;
+    const id=active();
+    const fields={word:$('#word').value,gloss:$('#gloss').value};
+    if(compare(fields,data.live[id] || empty)) delete data.drafts[id];
+    else data.drafts[id]=fields;
+    recordPosition(document.activeElement);
+    const pos=data.positions[id];
+    if(pos) pos.top=screen.scrollTop;
+    return fields;
+  }
+  function go(id){
+    readFields();
+    data.order=[id,...data.order.filter(other=>other!==id)];
+    data.book=false;
+    store();
+    render({resume:true});
+  }
+  function message(text,field){
+    $('#error').textContent=text;
+    if(field){
+      field.setAttribute('aria-invalid','true');
+      field.focus();
+      field.scrollIntoView({block:'nearest'});
+    }
+  }
+  function review(){
+    const id=active(), fields=readFields();
+    const normalized={word:fields.word.trim(),gloss:fields.gloss.trim()};
+    if(!normalized.word) return message('낱말을 적어 주세요.',$('#word'));
+    if(!normalized.gloss) return message('뜻풀이를 적어 주세요.',$('#gloss'));
+    if(data.live[id] && compare(normalized,data.live[id])){
+      return message('현재 사전과 같아요. 고칠 부분을 먼저 적어 주세요.');
+    }
+    data.drafts[id]={...normalized,review:true};
+    store();
+    render();
+  }
+  function publish(){
+    const id=active(), draft=data.drafts[id];
+    if(!draft?.review || !complete(draft)) return;
+    const next={
+      ...data,live:{...data.live,[id]:{word:draft.word,gloss:draft.gloss}},
+      positions:{...data.positions},drafts:{...data.drafts},pending:id==='07'?false:data.pending,book:true
+    };
+    delete next.drafts[id];
+    delete next.positions[id];
+    const resume=data.order.find(other=>next.drafts[other]) || id;
+    next.order=[resume,...data.order.filter(other=>other!==resume)];
+    if(!store(next)) return message(conflict?conflictText:'기기에 저장할 수 없어 싣지 못했어요. 브라우저의 저장 설정과 여유 공간을 확인해 주세요.');
+    data=next;
+    render({posted:id});
+  }
+  mode.addEventListener('click',()=>{
+    if(data.book) return go(active());
+    readFields();
+    data.book=true;
+    store();
+    render();
+  });
+  screen.addEventListener('click',event=>{
+    const button=event.target.closest('button');
+    if(!button) return;
+    if(own(button.dataset.house)){
+      const id=button.dataset.house;
+      if(data.book && data.drafts[id]) data.drafts[id].review=false;
+      return go(id);
+    }
+    if(button.id==='review') return review();
+    if(button.id==='edit'){
+      data.drafts[active()].review=false;
+      store();
+      render({resume:true});
+    }
+    if(button.id==='publish') publish();
+  });
+  screen.addEventListener('input',event=>{
+    event.target.removeAttribute('aria-invalid');
+    $('#error').textContent='';
+    readFields();
+    store();
+    updateText();
+  });
+  for(const name of ['focusin','focusout','select','keyup','pointerup']){
+    screen.addEventListener(name,event=>recordPosition(event.target));
+  }
+  screen.addEventListener('keydown',event=>{
+    if(event.target.id==='word' && event.key==='Enter' && !event.isComposing && event.keyCode!==229){
+      event.preventDefault();
+      $('#gloss').focus();
+    }
+  });
+  window.addEventListener('storage',event=>{
+    if(event.key!==key || readFailed || !saved || event.newValue===snapshot) return;
+    const id=active(), old=current(id), top=screen.scrollTop, oldBook=data.book;
+    const fresh=load();
+    if(readFailed) return;
+    fresh.book=oldBook;
+    fresh.order=[id,...fresh.order.filter(other=>other!==id)];
+    const same=compare(old,fresh.drafts[id] || fresh.live[id] || empty) &&
+      !!old.review===!!fresh.drafts[id]?.review && data.pending===fresh.pending &&
+      compare(data.live[id] || empty,fresh.live[id] || empty);
+    const sameBook=ids.every(k=>compare(data.live[k] || empty,fresh.live[k] || empty));
+    if(same && data.positions[id]) fresh.positions[id]=data.positions[id];
+    data=fresh;
+    if(oldBook && sameBook) return;
+    if(!oldBook && same){
+      for(const k of ids){
+        const label=$('[data-house="'+k+'"] .state');
+        const [text,style]=stateText(k);
+        label.className='state '+style;
+        label.textContent=text;
+      }
+      $('.count').textContent=Object.keys(data.live).length;
+      return;
+    }
+    render({announce:false});
+    if(oldBook) screen.scrollTop=top;
+    else $('#error').textContent='다른 탭에서 바뀐 내용을 불러왔어요.';
+  });
+  function remember(){
+    if(!$('#word') || !['word','gloss'].includes(document.activeElement?.id)) return;
+    readFields();
+    store();
+  }
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='hidden') remember();
+  });
+  window.addEventListener('pagehide',remember);
+  function adjustViewport(){
+    const viewport=window.visualViewport;
+    if(!viewport || viewport.scale!==1) return;
+    document.documentElement.style.setProperty('--window',viewport.height+'px');
+    const field=document.activeElement;
+    if(['word','gloss'].includes(field?.id)) field.scrollIntoView({block:'nearest'});
+  }
+  window.visualViewport?.addEventListener('resize',adjustViewport);
+  window.addEventListener('resize',()=>requestAnimationFrame(()=>{
+    adjustViewport();
+    showContext();
+  }));
+  adjustViewport();
+  render({announce:false});
+})();
+</script>
+</body>
+</html>

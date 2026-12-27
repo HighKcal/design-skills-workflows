@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 집 말사전</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4ed;color:#17322e;font:16px/1.55 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:640px;margin:auto;padding:16px}
+header,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:2px solid #17322e;padding-bottom:12px}
+h1,h2,h3,p{margin:0}h1{font-size:20px}h2{font-size:24px;margin-top:22px}h3{font-size:19px}
+article{padding:18px 0;border-bottom:1px solid #cecfc3}
+article p{margin:6px 0}
+button{font:inherit;border:0;border-radius:8px;background:#185447;color:white;min-height:44px;padding:8px 12px;font-weight:650;cursor:pointer}
+.quiet{background:none;color:#185447;border:1px solid #a6b5aa}
+.number{font:700 16px ui-monospace,monospace;color:#185447;margin-right:9px}
+small{display:block;color:#47635e;font-size:14px}
+.request{color:#a54523;font-weight:bold}
+blockquote{margin:12px 0;padding:14px 16px;background:#e6e8de;border-left:3px solid #185447}
+input,textarea{display:block;font:inherit;color:inherit;width:100%;border:1px solid #a6b5aa;border-radius:6px;padding:11px;margin:6px 0 17px}
+textarea{min-height:100px}
+footer{padding:14px 0;display:flex;gap:10px;flex-wrap:wrap}
+</style>
+<main>
+<header><h1>우리 집 말사전</h1><button class="quiet" id="nav"></button></header>
+<section></section>
+<footer></footer>
+</main>
+<script>
+const homes=[
+ ['07','다람쥐집','우린 막콩은 간식 나눠 준 사람 거예요. 접시에 딱 하나 남겨 놓고 다들 손을 떼요.','막콩','여럿이 먹다가 하나 남은 간식'],
+ ['17','다람쥐네','출발할 때마다 누가 막콩이냐고 불러요. 우리 집에선 신발을 맨 마지막에 신는 사람이 막콩이거든요.','막콩','신발을 맨 마지막에 신는 사람'],
+ ['21','두부네','누가 말하다가 옆에서 다른 얘기를 꺼내면 처음 하던 말이 뚝 끊기잖아요. 그러면 우리 할머니는 잠깐만, 말핀 하나 꽂아 두자, 그러세요. 한참 웃고 떠들다가도 할머니가 아까 말핀 어디 꽂았더라 하면 다들 끊긴 데를 찾아서 그 사람이 마저 말하게 해 줘요.'],
+ ['24','모과집','우리 집에서 짝방은 양말 한 짝만 나왔을 때 나머지 한 짝 찾을 때까지 넣어 두는 작은 바구니예요.']
+];
+const section=document.querySelector('section'), footer=document.querySelector('footer'), nav=document.querySelector('#nav');
+const drafts={};
+function add(tag,text,parent=section,cls=''){
+ let el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el;
+}
+function button(text,click,parent=section,cls=''){let b=add('button',text,parent,cls);b.onclick=click;return b}
+function start(name,action){nav.textContent=name;nav.onclick=action;section.replaceChildren();footer.replaceChildren();window.scrollTo(0,0)}
+function name(i,box){const h=add('h3','',box);add('span',homes[i][0],h,'number');h.append(homes[i][1])}
+function pending(){Object.keys(drafts).forEach(i=>button(homes[i][0]+' '+homes[i][1]+' 이어 쓰기',()=>edit(+i),footer,'quiet'))}
+function list(book=false){
+ start(book?'녹취 목록':'사전 보기',()=>list(!book));
+ add('h2',book?'사전에 실린 말':'집별 녹취');
+ homes.forEach(([id,n,quote,term,def],i)=>{
+   if(book&&!term)return;
+   const row=add('article',''),line=add('div','',row,'line'),label=add('div','',line);
+   name(i,label);
+   if(!book) add('small',drafts[i]?'쓰는 중':term?'사전 수록 · '+term:'새 녹취',label);
+   button(book?'고치기':drafts[i]?'이어 쓰기':'녹취 열기',()=>edit(i),line,book?'quiet':'');
+   if(book){add('strong',term,row);add('p',def,row)}
+   else{if(!i&&def==='여럿이 먹다가 하나 남은 간식') add('small','정정 요청 · 나눠 준 사람 몫',row,'request');add('p','“'+quote.split('.')[0]+'.…”',row)}
+ });
+ if(book)pending();
+}
+function edit(i){
+ start('사전 보기',()=>list(true));
+ const [id,n,quote,term='',def='']=homes[i],d=drafts[i]??[term,def];
+ add('h2',id+' '+n);
+ add('blockquote','“'+quote+'”');
+ if(!i&&def==='여럿이 먹다가 하나 남은 간식')add('p','정정 요청 · 나눠 준 사람 몫을 넣어 주세요.',section,'request');
+ ['낱말','뜻풀이'].forEach((name,j)=>{
+   let label=add('label',name),el=add(j?'textarea':'input','',label);
+   el.value=d[j];el.oninput=()=>{d[j]=el.value;drafts[i]=d};
+ });
+ button('녹취 목록',()=>list(),footer,'quiet');
+ button('사전에 싣기',()=>{if(d.every(x=>x.trim())){homes[i].splice(3,2,...d);delete drafts[i];list(true)}},footer);
+}
+list();
+</script>
+</html>
