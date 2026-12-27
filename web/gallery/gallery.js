@@ -15,6 +15,42 @@ const cases=[
     outcome:'기존 방식 유지',
     comparison:'후보의 맞춤표와 종이 단면은 인쇄소의 성격을 잘 보여 줍니다. 기준은 휴대폰에서 보관과 불러오기, 차액이 같은 곳에 남아 가격을 반복해서 비교하기 쉽습니다.',
     evidence:'종이 두 종류, 잉크 세 종류, 인쇄면 두 종류와 수량 46개를 조합했습니다. 두 구현 모두 세 브라우저 엔진에서 552개 가격이 맞았습니다.'
+  },
+  {
+    key:'journal',name:'사잇길',scope:'건축 기록 미리보기',run:'0002',
+    purpose:'목록에서 다른 건물의 도면과 소개를 살펴보고, 원래 읽던 글로 돌아옵니다.',
+    original:'목록의 제목을 누르면 곧바로 본문으로 이동',
+    outcome:'기존 방식 유지',
+    rounds:[
+      {
+        versions:['한 편씩 도면을 보고 목록에서 다시 고르기','미리보기에서 이전·다음 기록으로 이동'],
+        comparison:'후보에서는 창을 닫지 않고 이웃한 두 건물의 차이를 살필 수 있습니다. 기준은 좁은 화면에서 긴 제목이 덜 꺾이고, 소개와 건물 정보가 분리돼 읽힙니다.',
+        evidence:'320 × 640에서 큰 글자를 켜고 037번을 미리 보면 후보의 소개가 동네·용도·준공 연도와 겹칩니다. 기본 글자와 나머지 다섯 기록에서는 재현되지 않았습니다.'
+      },
+      {
+        versions:['그림을 먼저 보고 건물 정보를 나란히 비교','본문과 같은 순서로 제목과 소개를 먼저 읽기'],
+        comparison:'두 구현 모두 미리보기에서 다른 글로 넘어갈 수 있습니다. 후보는 본문의 제목과 그림 배치를 이어갑니다. 그림을 먼저 크게 보는 방식은 기준이 더 좋다는 의견도 있었습니다.',
+        evidence:'390px 큰 글자에서 기준의 이전·다음 버튼은 글 길이에 따라 움직였습니다. 두 엔진에서 같은 자리를 다시 누르면 창이 닫혔습니다. 이 비교에서 나아진 점만으로 두 차례의 제작을 통과하지는 못했습니다.'
+      }
+    ]
+  },
+  {
+    key:'stock',name:'Boltroom',scope:'의상실 원단 목록',run:'0002',
+    purpose:'검색한 원단 중 쓸 수 있는 롤을 담고, 선반을 찾아다니며 한 롤씩 뺍니다.',
+    original:'수량과 선반을 확인하고 잔량으로 정렬',
+    outcome:'기존 방식 유지',
+    rounds:[
+      {
+        versions:['선반 제목 아래 원단 모으기','남은 추가 수량과 각 롤의 위치 확인'],
+        comparison:'후보는 여러 번 검색해도 현재 결과에서 몇 롤을 더 담을 수 있는지 알려 줍니다. 기준은 원래 표 색을 활용한 선반 제목이 잘 보이고 좁은 화면에 더 많은 행이 들어옵니다.',
+        evidence:'두 구현 모두 서로 다른 2롤을 담아 합계가 44.1m로 같은 경우에도 번호와 위치를 정확히 표시했습니다. 기준에서는 하단 도구가 일부 롤 번호를 가리기도 했습니다.'
+      },
+      {
+        versions:['작은 화면에서도 글자로 추가와 삭제 표시','현재 검색 범위를 알리고 선반 위치를 잔량과 정렬'],
+        comparison:'후보는 일괄 추가할 범위와 수량을 함께 보여 주고 행 높이를 유지합니다. 기준은 같은 선반을 묶어 보여 줘서 여러 색의 원단을 한곳에서 고르기 좋았습니다.',
+        evidence:'전체 17롤을 담은 뒤 후보는 이미 담긴 버튼 17개가 키보드 순서에 남습니다. 기준은 비우고 돌아와도 접근성 안내에 이전 합계가 남았습니다. 화면 낭독기의 실제 발화는 확인하지 않았습니다.'
+      }
+    ]
   }
 ]
 const $=id=>document.getElementById(id)
@@ -23,7 +59,24 @@ const narrow=matchMedia('(max-width:760px)')
 let selection
 let device=narrow.matches?'mobile':'desktop'
 let edition=1
-const names=['기준','후보']
+const names=['기준','후보','원제품']
+let round=1
+let start=''
+const repeated=item=>Boolean(item.rounds)
+function updateCase(item){
+  selection=item
+  if(!repeated(item)&&edition===2)edition=1
+  $('options').hidden=!repeated(item)
+  $('start').hidden=item.key!=='journal'
+  $('editions').querySelector('[value="2"]').hidden=!repeated(item)
+  $('release').replaceChildren()
+  const label=document.createElement('strong')
+  label.textContent='제작 스킬'
+  const status=document.createElement('p')
+  status.textContent='이번 비교에서 채택하지 않은 연구용 지침입니다.'
+  $('release').append(label,status,makeLink('실험 지침 읽기','../runs/'+item.run+'/frozen/draft/web-craft/SKILL.md'))
+  show()
+}
 function makeLink(text,path){
   const a=document.createElement('a')
   a.textContent=text
@@ -49,34 +102,72 @@ function sizeFrame(){
   $('size').textContent=w+' × '+h
   $('device-note').textContent=narrow.matches?w+' × '+h:'원본을 이 창의 크기에 맞춰 표시합니다.'
 }
+// A fragment can focus an inert file iframe and move the parent on load.
+// Keep the latest gallery control, including a Tab made while the preview was loading.
+let previewEvents
+function preserveControls(frame){
+  const events=new AbortController()
+  previewEvents=events
+  let control=document.activeElement
+  let top=scrollY
+  let keepTop=true
+  const remember=event=>{
+    if(event.target===frame)return
+    if(event.type==='focusin'){
+      control=event.target
+      top=scrollY
+    }else keepTop=false
+  }
+  for(const type of ['focusin','pointerdown','keydown','wheel','touchmove']){
+    document.addEventListener(type,remember,{capture:true,passive:true,signal:events.signal})
+  }
+  frame.style.visibility='hidden'
+  frame.addEventListener('load',()=>requestAnimationFrame(()=>{
+    if(events.signal.aborted||!frame.isConnected)return
+    events.abort()
+    if(document.activeElement===frame||document.activeElement===document.body){
+      if(control!==document.body&&control.isConnected)control.focus({preventScroll:true})
+      if(keepTop)window.scrollTo(0,top)
+    }
+    frame.style.visibility='visible'
+  }),{once:true})
+}
 function show(){
   const item=selection
   const folder='../runs/'+item.run+'/'
-  const file=folder+(edition?'after':'before')+'/out/'+item.key+'/index.html'
+  const trial=repeated(item)?item.rounds[round-1]:item
+  const key=item.key+(repeated(item)?round:'')
+  const path=edition===2?'frozen/brief/'+item.key:(edition?'after':'before')+'/out/'+key
+  const file=folder+path+'/index.html'+(item.key==='journal'?start:'')
+  const subject=item.name+(repeated(item)&&edition!==2?' '+round+'차':'')+' '+names[edition]
   document.title=item.name+' · 웹 디자인 연구실'
   $('series').innerHTML='<span>'+item.run+'</span>'+item.scope
   $('name').textContent=item.name
   $('purpose').textContent=item.purpose
   $('open').href=file
-  $('open').setAttribute('aria-label','직접 사용하기 · '+item.name+' '+names[edition]+' · 새 창')
+  $('open').setAttribute('aria-label','직접 사용하기 · '+subject+' · 새 창')
   $('stage').dataset.mode=device
   for(const b of $('cases').children) b.setAttribute('aria-pressed',b.dataset.id===item.key)
   for(const b of $('editions').children) b.setAttribute('aria-pressed',Number(b.value)===edition)
   for(const b of $('devices').children) b.setAttribute('aria-pressed',b.id===device)
   const box=$('viewport')
-  if(box.firstChild?.getAttribute('src')!==file) {
+  const anchor=file.includes('#')
+  if(box.firstChild?.getAttribute('src')!==file || (anchor && box.firstChild.dataset.device!==device)) {
+    previewEvents?.abort()
     const frame=document.createElement('iframe')
     frame.tabIndex=-1
-    frame.title=item.name+' '+names[edition]+' 미리보기'
+    frame.title=subject+' 미리보기'
     frame.setAttribute('scrolling','no')
+    frame.dataset.device=device
+    if(anchor)preserveControls(frame)
     frame.src=file
     box.replaceChildren(frame)
   }
   sizeFrame()
-  $('caption').textContent=names[edition]+' · '+item.versions[edition]
+  $('caption').textContent=names[edition]+' · '+(edition===2?item.original:trial.versions[edition])
   $('decision').textContent=item.outcome
-  $('comparison').textContent=item.comparison
-  $('evidence').textContent=item.evidence
+  $('comparison').textContent=trial.comparison
+  $('evidence').textContent=trial.evidence
   $('sources').replaceChildren(
     makeLink('원래 요청',folder+'frozen/brief/'+(item.brief||item.key)+'.md'),
     makeLink('검토 원문',folder+'review.md'),
@@ -88,22 +179,22 @@ for (const [i,item] of cases.entries()){
   b.dataset.id=item.key
   b.innerHTML='<span class="number" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span>'+
     '<span class="text"><strong>'+item.name+'</strong><small>'+item.scope+'</small></span>'+icon('forward')
-  b.onclick=()=>{selection=item;show()}
+  b.onclick=()=>updateCase(item)
   $('cases').append(b)
 }
 for(const [i,name] of names.entries()){
   const b=document.createElement('button')
   b.value=i
-  b.textContent=name+' 구현'
+  b.textContent=i===2?name:name+' 구현'
   b.onclick=()=>{edition=i;show()}
-  $('editions').append(b)
+  if(i===2)$('editions').prepend(b)
+  else $('editions').append(b)
 }
 for(const b of $('devices').children) b.onclick=()=>{device=b.id;show()}
-$('release').innerHTML='<strong>제작 스킬</strong><p>첫 비교에서는 스킬을 채택하지 않았습니다. 실험에 사용한 지침은 판정과 함께 보세요.</p>'
-$('release').append(makeLink('실험 지침 읽기','../runs/0001/frozen/draft/web-craft/SKILL.md'))
+$('round').onchange=e=>{round=Number(e.target.value);show()}
+$('start').onchange=e=>{start=e.target.value;show()}
 const method=document.querySelector('dialog')
 $('about').onclick=()=>{method.showModal();method.scrollTop=0;$('method-title').focus({preventScroll:true})}
 $('dismiss').onclick=()=>method.close()
-selection=cases[0]
-show()
+updateCase(cases[0])
 new ResizeObserver(sizeFrame).observe($('stage'))

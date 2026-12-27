@@ -67,6 +67,7 @@ h1{font-size:clamp(38px,3.75vw,62px);font-weight:750;line-height:1.25;letter-spa
 #viewport{position:relative;background:white}
 #stage[data-mode=mobile] #viewport{box-shadow:0 0 0 1px #c5cbd4,0 8px 16px #162d4b0b}
 iframe{position:absolute;inset:0;display:block;border:none;transform-origin:top left;pointer-events:none}
+#device-note{flex:none}
 .caption{gap:14px;font-size:13px;color:var(--sub);padding-top:11px}
 #findings{border-top:1.5px solid var(--ink);margin-top:44px;padding-top:24px;scroll-margin:24px}
 #findings:focus{outline:none}
@@ -101,19 +102,23 @@ dialog a{font-weight:700;font-size:15px;color:var(--blue);margin-top:20px;min-he
   main{display:flex;flex-direction:column;gap:24px;margin-top:0}
   .catalogue{display:contents}
   .catalogue h2{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-  #cases{display:flex;gap:22px;overflow:auto;border-bottom:1px solid var(--line);margin-top:0;border-top:0}
-  #cases button{width:auto;flex:none;padding:13px 2px;gap:7px;border-bottom:3px solid transparent}
+  #cases{display:grid;grid-template-columns:repeat(4,1fr);gap:0 10px;border-bottom:1px solid var(--line);margin-top:0;border-top:0}
+  #cases button{width:auto;justify-content:center;padding:13px 2px;gap:7px;border-bottom:3px solid transparent}
   #cases button[aria-pressed=true]{border-color:currentColor}
   #cases button:focus-visible{outline-offset:-3px}
   #cases .number{font-size:12px;line-height:24px}
   #cases strong{font-size:15px}
   #cases small,#cases svg{display:none}
   .release{order:3;max-width:none;margin-top:0;padding-top:19px;border-top:1px solid var(--line)}
-  #intro{align-items:flex-start;position:relative;gap:0}
-  h1{font-size:33px;padding-right:110px;line-height:1.34;margin-top:7px}
+  #intro{align-items:center;flex-wrap:wrap;column-gap:12px;row-gap:8px}
+  #intro>div{display:contents}
+  #intro .series,#purpose{flex-basis:100%}
+  #purpose{order:4}
+  #cases .number{flex:none}
+  h1{font-size:33px;line-height:1.34;margin:0;max-width:100%}
   .series,.series span{font-size:13px}
-  #purpose{font-size:15px}
-  .launch{position:absolute;right:0;top:28px;min-height:42px;font-size:13px}
+  #purpose{font-size:15px;margin-top:4px}
+  .launch{min-height:42px;font-size:13px;max-width:100%}
   #compare{margin-top:18px}
   #editions button{font-size:14px}
   #size{display:none}
@@ -129,12 +134,26 @@ dialog a{font-weight:700;font-size:15px;color:var(--blue);margin-top:20px;min-he
 @media(max-width:430px){
   header nav a{display:none}
   .identity{font-size:17px}
-  #cases{gap:17px}
+  header{flex-wrap:wrap;padding-block:6px}
   #editions{gap:12px}
   #editions button{font-size:13px}
   #devices button{width:34px}
-  .tools{gap:4px}
+  #devices button:focus-visible{outline-offset:-2px}
+  .tools{gap:4px;flex-wrap:wrap}
+  #editions{flex-wrap:wrap;row-gap:0}
+  .view-controls{margin-left:auto}
 }
 @media(forced-colors:active){
   button[aria-pressed=true]{border:2px solid SelectedItem!important;text-decoration:underline}
+}
+#options:not([hidden]){display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+#options select{font:inherit;font-size:14px;font-weight:600;letter-spacing:inherit;color:var(--ink);background:transparent;border:1px solid #9da3ab;border-radius:4px;min-height:40px;padding:7px 10px;cursor:pointer}
+#options select:hover{border-color:var(--blue);color:var(--blue)}
+@media(max-width:520px){
+  #cases{grid-template-columns:1fr 1fr;gap:0 18px}
+  #cases button{justify-content:start;padding-block:8px}
+  #options select{font-size:13px}
+}
+@media(max-width:360px){
+  #cases .number{display:none}
 }
