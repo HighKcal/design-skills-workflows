@@ -4,6 +4,14 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## 열차를 기다리는 두 가지 방법
+
+| [기다림의 넓이 · 13장](examples/wait/기다림의-넓이.pptx) | [여울역 · 12장](examples/wait/여울역.pptx) |
+| --- | --- |
+| [![세 번째 승객을 뜻하는 나가 계단 꼭대기로 올라갔다](examples/wait/area-7.jpg)](examples/wait/기다림의-넓이.pptx) | [![같은 차를 타는 28명이 고른 번호에 불이 들어왔다](examples/wait/clock-7.jpg)](examples/wait/여울역.pptx) |
+
+[두 과학 강연의 전 장과 진행법](examples/wait/README.md) · [모두 더 기다렸을까 · 질의응답 4장](examples/wait/모두-더-기다렸을까.pptx). 한쪽은 손가락을 세 번째 막대 위에 둔 채 다음 장을 넘긴다. 다른 쪽은 손뼉 한 번에 전광판 끝자리가 바뀐다. 두 편 모두 한국어 대사와 시간을 노트에 넣었다.
+
 ## Night Ferry · 음반사 발주 회의
 
 | [반사광 · 앨범 이름을 가르는 빛](examples/runout/Night-Ferry-Glint.pptx) | [달빛 · 숫자 속의 레코드](examples/runout/Night-Ferry-Moon.pptx) |

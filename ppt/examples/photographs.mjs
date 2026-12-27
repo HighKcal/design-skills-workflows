@@ -24,7 +24,9 @@ export async function photographicDeck(family, directory) {
     const crop = {left:x / w, top:y / h, right:1 - (x + width) / w, bottom:1 - (y + height) / h};
     assert(width > 0 && Object.values(crop).every(n => n >= -0.000001 && n < 1), name);
     for (const side of Object.keys(crop)) crop[side] = Math.max(0, crop[side]);
-    const item = slide.images.add({blob, contentType:'image/jpeg', position:frame, crop, alt, geometry});
+    const contentType = original.contentType ?? 'image/jpeg';
+    assert(['image/jpeg','image/png'].includes(contentType));
+    const item = slide.images.add({blob, contentType, position:frame, crop, alt, geometry});
     item.name = name;
     item.lockAspectRatio = true;
     // Where an image fills the page, editable text is intentionally in its quiet area.
