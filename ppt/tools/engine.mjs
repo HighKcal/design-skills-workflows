@@ -55,7 +55,7 @@ export function createDeck(family) {
   return { presentation, fontPolicy, layout, text, style, chart, notes };
 }
 
-async function preview(presentation, dir) {
+export async function preview(presentation, dir) {
   await fs.mkdir(dir);
   for (const [i, slide] of presentation.slides.items.entries()) {
     const png = await presentation.export({ slide, format: 'png', scale: 1 });

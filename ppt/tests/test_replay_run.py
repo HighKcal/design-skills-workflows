@@ -71,3 +71,18 @@ class ReplayTests(TestCase):
     def test_denies_an_output_in_the_tracked_tree(self):
         with self.assertRaisesRegex(ValueError, ".work"):
             replay_run.replay("0001", Path("runs/0001"))
+
+    def test_producer_gets_only_its_own_skill(self):
+        with patch.dict(replay_run.os.environ, RUNTIME_NODE="node"):
+            def invocation(side):
+                args = replay_run.build_argv(self.run, side, self.out)
+                self.assertEqual(args[:4], ["node", self.run / side / "out/build.mjs",
+                                             self.out, self.run / "frozen/brief"])
+                return args[4:]
+            self.assertEqual(invocation("before"), [])
+            self.assertEqual(invocation("after"), [self.run / "frozen/draft"])
+            baseline = self.run / "frozen/baseline"
+            baseline.mkdir()
+            self.assertEqual(invocation("before"), [baseline])
+            with self.assertRaises(ValueError):
+                replay_run.build_argv(self.run, "unknown", self.out)

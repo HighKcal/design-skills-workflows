@@ -20,6 +20,16 @@ from tools.render import local, render
 from tools.stage_result import validate
 
 
+def build_argv(run, side, build):
+    """Give reviewed code only the resources originally available to that producer."""
+    lab.check(side in ("before", "after"), "제작 경로 확인 필요")
+    package = run / "frozen" / ("baseline" if side == "before" else "draft")
+    args = [os.environ["RUNTIME_NODE"], run / side / "out/build.mjs", build, run / "frozen/brief"]
+    if package.is_dir():
+        args.append(package)
+    return args
+
+
 def replay(run_id, dest, rebuild=False):
     """Return checks made in this environment. Save the evidence on mismatch too."""
     checked, skipped = audit(run_id, lab.ROOT)
@@ -44,8 +54,7 @@ def replay(run_id, dest, rebuild=False):
         if rebuild:
             source = root / "build.mjs"
             build = folder / (side + "-build")
-            subprocess.run([os.environ["RUNTIME_NODE"], source, build, run / "frozen/brief"],
-                           check=True, timeout=240)
+            subprocess.run(build_argv(run, side, build), check=True, timeout=240)
             render(build / "out/deck.pptx", build / "actual", include_hidden=True)
             validate(build, source)
             matches[side + "/rebuilt-views"] = lab.signature(build / "actual/views") == expected

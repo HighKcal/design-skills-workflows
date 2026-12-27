@@ -4,7 +4,9 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const [dir, source, family, size, slideCount, tableList, chartList] = process.argv.slice(2);
+const [dir, source, family, size, slideCount, tableList, chartList, mode, ...extra] = process.argv.slice(2);
+assert((!mode || mode === '--review') && !extra.length, 'Optional last argument is --review');
+assert(/^[1-9]\d*$/.test(slideCount) && family.trim());
 const owners = value => {
   if (!value || value === '-') return [];
   const result = value.split(',').map(Number);
@@ -23,6 +25,16 @@ assert(sourcePresentationPath.startsWith(process.cwd() + path.sep));
 assert(/^[1-9]\d*,[1-9]\d*$/.test(size));
 const helper = name => path.join(process.env.SKILL_DIR, 'container_tools', name);
 const { finalizePresentation } = await import(pathToFileURL(helper('artifact_tool_utils.mjs')).href);
+let receiptDir = workspaceDir;
+if (mode === '--review') {
+  // Preview the actual edit before finalization, without re-exporting the imported deck.
+  const { FileBlob, PresentationFile, preview } = await import('./engine.mjs');
+  const deck = await PresentationFile.importPptx(await FileBlob.load(candidatePath));
+  assert.equal(deck.slides.items.length, Number(slideCount));
+  await preview(deck, path.join(workspaceDir, 'preview'));
+  receiptDir = path.join(workspaceDir, 'private');
+  await fs.mkdir(receiptDir);
+}
 const out = path.join(workspaceDir, 'out');
 await fs.mkdir(out);
 await finalizePresentation({
@@ -37,6 +49,6 @@ await finalizePresentation({
   pythonExecutable: process.env.RUNTIME_PYTHON,
   integrityValidatorPath: helper('inspect_presentation_package_integrity.py'),
   layoutValidatorPath: helper('inspect_presentation_layout_geometry.py'),
-  receiptPath: path.join(workspaceDir,'checks.json'),
+  receiptPath: path.join(receiptDir,'checks.json'),
   verifyArtifactToolImport: true,
 });

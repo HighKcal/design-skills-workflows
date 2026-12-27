@@ -17,12 +17,20 @@
 
 ```bash
 source tools/runtime.sh
-"$RUNTIME_NODE" .work/번호/가명/build.mjs .work/번호/가명/완성본
+"$RUNTIME_NODE" .work/번호/가명/build.mjs .work/번호/가명/완성본 runs/번호/frozen/brief runs/번호/frozen/지정판
 python3 tools/render.py .work/번호/가명/완성본/out/deck.pptx .work/번호/가명/완성본/actual
 python3 tools/stage_result.py 번호 before .work/번호/가명/완성본 .work/번호/가명/build.mjs --exclude 가명
 ```
 
 보존용 렌더에는 숨김 장이 있으면 `--include-hidden`을 사용한다. 실제 상영 목록은 기본 모드로 별도 확인한다. `stage_result.py`는 파일명, 해시·장수·정렬, 일부 메타데이터 단서를 살핀다. 그림에 들어간 문구와 화면·노트에서 조건을 추측할 단서는 직접 살핀다. 공용 도구와 동결 자료만으로 다시 만들 수 있는지도 확인한다. 가명, 역할, 로컬 경로가 포함된 제작 기록은 비교용 out에 넣지 않는다.
+
+마지막 인수의 지정판은 해당 제작자에게 주어진 `baseline` 또는 `draft`다. 첫 비교에서 기준판이 없으면 마지막 인수를 생략한다. 제작물이 실제로 그 폴더의 도구를 사용한다면 코드에 폴더 이름을 넣지 않고 전달된 경로로 실행한다. 똑같은 인수로 보존 소스를 재실행할 수 있다. 검토자는 pair 안에서도 해당 PNG와 deck.pptx만 읽는다. 재현 소스는 판정에서 제외한다.
+
+기존 파일을 수정하면 새 출력 폴더의 `candidate.pptx`에 먼저 저장한다. 아래처럼 마지막에 `--review`를 주면 그 사본을 가져와 `preview/`를 만들고 소스 보존 검사와 최종 재열기 결과를 `private/checks.json`에 남긴다. 예시에서 크기는 EMU, 뒤의 세 인수는 총 장수·표가 있는 장·차트가 있는 장이다. 여러 장은 쉼표로 구분하며 해당 개체가 없으면 `-`를 쓴다. 새로 작성하는 경우의 저작 미리보기와 저장된 편집 사본의 미리보기를 구분한다.
+
+```bash
+"$RUNTIME_NODE" tools/refinalize.mjs .work/번호/가명/완성본 원본.pptx 'Noto Sans CJK KR' 12192000,6858000 4 4 3 --review
+```
 
 ## 검토와 판정
 
