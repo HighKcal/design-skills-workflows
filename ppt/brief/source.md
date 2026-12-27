@@ -1,0 +1,8 @@
+# Reporting notes
+
+The Olympic men's 100 m final was run on 4 August 2024 at the Stade de France. The tables give official results in seconds, plus the more precise photo readings available for the first two finishers. A blank reading means no extra digit is supplied. Checkpoints are cumulative times from the gun. Places are taken from the race analysis, even where published times coincide. Neither table identifies the precise metre at which one runner passed another.
+
+- [Paris 2024 Athletics Results Book, PDF p. 3, Results](https://iaafmedia.s3.amazonaws.com/misc/olympics/OG2024_ATHLETICS.pdf#page=3) and [p. 5, Race Analysis](https://iaafmedia.s3.amazonaws.com/misc/olympics/OG2024_ATHLETICS.pdf#page=5). The team codes and names in final.csv follow these sheets. No biographical data are needed.
+- [World Athletics, Paris report](https://www.worldathletics.org/en/news/paris-2024-olympics-evening-day-4-lyles-mahuchikh-katzberg) gives the two photo readings in full.
+- [World Athletics Technical Rules, 2024 edition, 18.2 and 19.2](https://worldathletics.org/download/download?filename=3e00c833-d628-4ec7-a2b6-090748942573.pdf&urlslug=Competition+and+Technical+Rules+%E2%80%93+2024+Edition#page=123). The order is set by the torso reaching the vertical plane at the nearer edge of the finish line. Head, neck, arms, legs, hands and feet do not count.
+- [Rules 19.21, 19.23.1](https://worldathletics.org/download/download?filename=3e00c833-d628-4ec7-a2b6-090748942573.pdf&urlslug=Competition+and+Technical+Rules+%E2%80%93+2024+Edition#page=129). The photo finish judge determines places and official times. For this race a time exactly on a hundredth stays there. Other readings are taken up to the next hundredth of a second.

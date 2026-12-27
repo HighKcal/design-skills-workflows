@@ -1,9 +1,9 @@
-# 백화점 식품관의 여름 시음회 제안
+# The club magazine, one race
 
-우리는 가상의 음료 스튜디오 **여린**입니다. 백화점 식품관 바이어 앞에서 제가 2분간 직접 발표할 한국어 PowerPoint를 만들어 주세요. 표지를 포함해 5장, 16:9입니다.
+Please make a five-slide PowerPoint feature in English for **Split**, our fictional running club magazine. A reader will flip through the 16:9 slides independently on a laptop. There will be no presenter.
 
-제안하는 메뉴 이름은 **두 번의 자몽**입니다. 자몽 한 종류로 순서가 있는 시음 경험을 만들었어요. 첫 잔은 껍질의 향을 우린 차가운 탄산수 40mL, 두 번째는 과육을 짠 자몽 주스 60mL입니다. 고르는 메뉴가 아니고 한 사람이 이 순서대로 두 잔을 마십니다. 신상품처럼 기대되고, 귤 코너 옆에 진짜 펼쳐 보고 싶어질 만큼 개성 있는 장면이 남았으면 합니다.
+Our question is how the men's 100 m at Paris 2024 produced two official times of 9.79 seconds and one champion. Give the piece a visual personality strong enough to run as our season opener. I want to feel the race change and be able to explain the finish to a friend.
 
-이번 회의에서 받고 싶은 건 **토요일 하루 시음 행사 승인**입니다. 한 회 12명씩 네 번 운영할 계획이고 시음은 무료예요. 식품관에는 2m 카운터 한 곳과 냉장 공간을 부탁합니다. 재료와 잔, 진행자 두 명은 여린이 준비합니다. 날짜와 비용 분담은 승인 후 논의합니다.
+Take us through the eventual winner’s position at 40 m, 90 m and the finish. Explain what separated gold and silver and why the official results look the same. Let me look up every finalist’s name, place and official time, and tell me how much separated first and eighth on those published times.
 
-실제 실적과 손님 반응은 아직 없습니다. 우리 이름과 메뉴명은 지켜 주세요. 제공한 사진 두 장을 자유롭게 골라 쓰고, 그 밖의 사진이나 로고는 가져오지 마세요. 메뉴 설명과 운영 조건, 사진을 따로 수정할 수 있어야 합니다. 진행할 말과 사진 출처는 해당 장 발표자 노트에, 사진 설명은 그림에 남겨 주세요.
+We have no photography rights for this piece. Use type and the supplied data. Include an editable PowerPoint chart for a meaningful comparison and a real table for the results. Keep text editable. Make the sources traceable on the relevant slides or in their notes. Don't make the reader look in the notes for the story.
