@@ -2,6 +2,8 @@
 
 import json
 from pathlib import Path
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -32,6 +34,25 @@ class AndroidTest(unittest.TestCase):
             target.symlink_to(Path(directory).resolve(), target_is_directory=True)
             with self.assertRaisesRegex(ValueError, "app/"):
                 run(FIXTURE / "MainActivity.java", target)
+
+    def test_invalid_selection_fails_even_if_the_input_connection_would_accept_it(self):
+        with TemporaryDirectory(dir=".local") as directory:
+            dest = Path(directory)
+            actions = dest / "changes.json"
+            for invalid in ([0, 20], [-1, 0]):
+                with self.subTest(selection=invalid):
+                    actions.write_text(json.dumps([
+                        {"tap": [56, 112]}, {"commit": "한 글"}, {"select": [1, 2]},
+                        {"shot": "legal"}, {"select": invalid},
+                    ]))
+                    trial = subprocess.run([
+                        sys.executable, "-B", "-m", "research.android.run",
+                        FIXTURE / "MainActivity.java", dest, "--actions", actions,
+                    ], capture_output=True, text=True)
+                    self.assertNotEqual(trial.returncode, 0)
+                    self.assertIn("legal 360x720", trial.stdout)
+                    self.assertIn("Selection outside the current text", trial.stdout)
+                    self.assertFalse((dest / "legal.png").exists())
 
     def test_tap_composition_and_recreation(self):
         actions = json.loads((FIXTURE / "actions.json").read_text())

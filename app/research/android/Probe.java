@@ -202,7 +202,14 @@ public class Probe {
             case "commit" -> assertTrue(connection().commitText(step.getString(key), 1));
             case "select" -> {
                 JSONArray range = step.getJSONArray(key);
-                assertTrue(connection().setSelection(range.getInt(0), range.getInt(1)));
+                assertEquals("Expected two selection endpoints", 2, range.length());
+                InputConnection field = connection();
+                for (int i=0; i<2; ++i) {
+                    Object item = range.get(i);
+                    assertTrue("Selection outside the current text", item instanceof Integer offset
+                            && offset >= 0 && offset <= editor.length());
+                }
+                assertTrue(field.setSelection(range.getInt(0), range.getInt(1)));
             }
             case "resize", "recreate", "fontScale" -> {
                 if (key.equals("resize")) {

@@ -32,6 +32,12 @@ bash research/env.sh android tests/fixtures/android/MainActivity.java .local/and
 
 [ShadowActivity.getCurrentFocus](https://github.com/robolectric/robolectric/blob/robolectric-4.18.1/shadows/framework/src/main/java/org/robolectric/shadows/ShadowActivity.java#L560-L567)는 저장한 별도 값을 반환한다. 실제 EditText가 입력 초점을 갖고 있어도 그 값이 비어 있었다. 내용 뷰에서 [findFocus](https://developer.android.com/reference/android/view/View#findFocus())로 찾도록 바꾸고 한글을 조합했다. ‘ㅂ’, ‘바’를 거쳐 ‘밤’을 확정하고 ‘의 산책’을 이어 썼다. 재생성 1회, 760×640, 360×720 순으로 전환한 뒤에도 1장, ‘밤의 산책’, 커서 위치 5를 확인했다.
 
+### 선택 성공과 실제 범위
+
+‘한 글’을 쓴 뒤 [1, 2]를 선택했다. 같은 입력란에 [0, 20]과 [-1, 0]을 차례로 보냈을 때 이 환경의 `InputConnection.setSelection`은 두 번 다 참을 반환했으나, 두 화면의 실제 선택은 [1, 2] 그대로였다. `select`는 현재 입력란의 UTF-16 길이를 기준으로 두 끝이 각각 0 이상이고 길이 이하인 정수인지 먼저 확인한다. 범위가 잘못되면 그 실행의 캡처를 내보내지 않는다. [회귀 검사](../../tests/android_test.py)에서 두 경우를 따로 실행한다.
+
+[3, 1]처럼 첫 값이 큰 선택은 유효하다. 운영체제나 앱이 나중에 이를 [1, 3]으로 바꿀 수 있다. 명령의 성공, 선택이 바로 보인 상태, 다음 문자의 삽입 위치, 재생성 직후 상태를 분리해 검토한다. UTF-16 위치가 유효해도 결합문자나 이모지 중간일 수 있다.
+
 ## 재현 범위와 의존성
 
 - [Amazon Corretto 21 Linux x64](https://docs.aws.amazon.com/corretto/latest/corretto-21-ug/downloads-list.html)의 지정 아카이브와 Maven Central·Google Maven의 36개 의존성은 `.local/android`에만 받는다. [setup.py](setup.py)와 [artifacts.txt](artifacts.txt)에 SHA-256을 고정했다. [pom.xml](pom.xml)은 최초에 Maven 3.10.3과 maven-dependency-plugin 3.9.0으로 해석한 의존성의 출발점이다. 재현 시 Maven을 실행하지 않는다. 두 AndroidX 시험 AAR에서 [classes.jar](https://developer.android.com/studio/projects/android-library#aar-contents)만 꺼낸다. 앱 리소스 병합은 수행하지 않는다.
