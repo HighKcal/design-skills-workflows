@@ -44,10 +44,13 @@ export async function paintContribution(page, locator) {
 
 // Visible viewport only. Do not use getBoundingClientRect as the crop region:
 // references to an SVG symbol may occupy different pixels from the reported box.
-export async function paintExtent(page, locator) {
+export async function paintExtent(page, locator, levels=[]) {
+  // Always return the raw extent. Extra levels describe sensitivity, not a new pass mark.
+  if(!Array.isArray(levels) || ![...levels].every((n,i)=>Number.isInteger(n) &&
+      n>(i?levels[i-1]:1) && n<=255)) throw Error('Use ascending byte levels in 2..255')
   const {status,normal,hidden}=await sample(page,locator,false)
   if(status!=='pixels-changed')return {status}
-  const data=await page.evaluate(async images=>{
+  const data=await page.evaluate(async ({images,levels})=>{
     const loaded=await Promise.all(images.map(async source=>{
       const image=new Image()
       image.src='data:image/png;base64,'+source
@@ -65,21 +68,29 @@ export async function paintExtent(page, locator) {
       context.drawImage(image,0,0)
       return context.getImageData(0,0,width,height).data
     })
-    let left=width,right=-1,top=height,bottom=-1,count=0
+    const ranges=[1,...levels].map(min=>({min,left:width,right:-1,top:height,bottom:-1,count:0}))
     for(let index=0;index<a.length;index+=4){
-      if(a[index]===b[index]&&a[index+1]===b[index+1]&&
-        a[index+2]===b[index+2]&&a[index+3]===b[index+3])continue
+      const d=Math.max(Math.abs(a[index]-b[index]),Math.abs(a[index+1]-b[index+1]),
+        Math.abs(a[index+2]-b[index+2]),Math.abs(a[index+3]-b[index+3]))
+      if(!d)continue
       const p=index/4,x=p%width,y=Math.floor(p/width)
-      if(x<left)left=x
-      if(x>right)right=x
-      if(y<top)top=y
-      if(y>bottom)bottom=y
-      count++
+      for(const r of ranges){
+        if(d<r.min)break
+        if(x<r.left)r.left=x
+        if(x>r.right)r.right=x
+        if(y<r.top)r.top=y
+        if(y>r.bottom)r.bottom=y
+        r.count++
+      }
     }
-    if(!count)return null
+    if(!ranges[0].count)return null
     const scaleX=width/innerWidth,scaleY=height/innerHeight
-    return {left:left/scaleX,top:top/scaleY,width:(right-left+1)/scaleX,height:(bottom-top+1)/scaleY,
-      bottom:(bottom+1)/scaleY,count,scaleX,scaleY}
-  },[normal.toString('base64'),hidden.toString('base64')])
+    const extent=({left,right,top,bottom,count})=>count?{
+      left:left/scaleX,top:top/scaleY,width:(right-left+1)/scaleX,
+      height:(bottom-top+1)/scaleY,bottom:(bottom+1)/scaleY,count}:null
+    const data={...extent(ranges[0]),scaleX,scaleY}
+    if(levels.length)data.levels=ranges.slice(1).map(r=>({min:r.min,extent:extent(r)}))
+    return data
+  },{images:[normal.toString('base64'),hidden.toString('base64')],levels})
   return data?{status,...data}:{status:'inconclusive'}
 }

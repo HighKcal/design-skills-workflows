@@ -31,3 +31,30 @@ for(const engine of ['chromium','firefox','webkit'])test(engine+' visible paint 
     }
   })
 })
+
+test('invalid levels cannot silently remove weak contributions',async()=>{
+  for(const levels of [[1],[0],[2,2],[255,2],[256],[2.1],new Array(3),null,'2']){
+    await assert.rejects(paintExtent(null,null,levels),/ascending byte levels/)
+  }
+})
+
+for(const engine of ['chromium','firefox','webkit'])test(engine+' keeps faint paint and strong paint separate',async()=>{
+  await withBrowser(engine,async browser=>{
+    const page=await browser.newPage({viewport:{width:120,height:120}})
+    await page.setContent(`<!doctype html><style>
+      html{background:white}body{margin:0}
+      main{width:40px;height:40px;background:rgb(239 239 239)}
+      b{display:block;width:20px;height:15px;margin-left:10px;background:rgb(55 55 55)}
+    </style><main><b></b></main>`)
+    const loc=page.locator('main')
+    const raw=await paintExtent(page,loc)
+    const {levels,...again}=await paintExtent(page,loc,[16,17,200,201])
+    assert.deepEqual(raw,again)
+    const all={left:0,top:0,bottom:40,width:40,height:40,count:1600}
+    const dark={left:10,top:0,bottom:15,width:20,height:15,count:300}
+    assert.deepEqual(levels,[{min:16,extent:all},{min:17,extent:dark},
+      {min:200,extent:dark},{min:201,extent:null}])
+    assert.equal(await loc.getAttribute('style'),null)
+    await page.close()
+  })
+})
