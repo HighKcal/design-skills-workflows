@@ -87,3 +87,14 @@ bash research/env.sh qt -m research.quick tests/fixtures/Counter.qml --size 360 
 - `with session(source, width, height) as q`에서 [QTest의 QWindow 입력](https://doc.qt.io/qt-6/qtest.html#mouseClick-1)으로 클릭과 키 입력을 보낸다. `q.resize`의 실제 할당, `q.grab()`의 창 이미지, `q.tree()`의 텍스트·위치, [activeFocusItem](https://doc.qt.io/qt-6/qquickwindow.html#activeFocusItem-prop)을 함께 본다. 기본 대기는 100ms라 더 긴 전환에는 완료 조건을 별도로 기다린다. 클릭을 가로채는 층이 있어도 버튼의 enabled는 참일 수 있다. 버튼을 덮은 교정 시험에서 마우스와 Space의 결과가 갈리는지 확인한다.
 - Qt [ListView의 delegate 생명주기와 forceLayout](https://doc.qt.io/qt-6/qml-qtquick-listview.html#avoid-storing-state-in-delegates)을 참고한다. 스크롤 뒤 사라질 수 있는 자식 표시는 재진입할 때 다시 읽는다. 모델 변경과 화면 갱신 사이에 프레임 차이가 날 수 있다.
 - Qt 전용 시험은 기본 Python 탐색 시험과 분리한다. 실제 Linux 그래픽 세션이 있다면 `bash research/env.sh qt-window 경로/Main.qml`로 실행할 수 있다. 여기서 검증한 범위는 offscreen 창의 합성 입력과 소프트웨어 픽셀이다. 실제 터치·모바일 OS·입력기·보조기기·화면 밀도와 물리적 길이는 별도 검증이 필요하다.
+
+## 익명 비교 페이지 실사용 검사
+
+```bash
+python3 -B -m research.archive 0001 --rebuild
+bash research/env.sh node research/preview.mjs 0001
+```
+
+회차 번호 여러 개도 받을 수 있다. `pair` 직후에는 이미 만들어진 페이지를 검사하고, 종료된 회차의 페이지가 없는 경우에만 앞의 복원 명령을 실행한다. 실행 중인 실험에서 검토 전에 결과가 부족함을 발견하면 원본과 절차를 보존하고 재비교 필요 여부를 판단한다.
+
+페이지 생성기는 한쪽의 이미지가 적어도 페이지를 만들 수 있다. 두 시안을 같은 상태로 대조하는 연구에서는 어느 쪽이든 짝이 없는 경우를 별도로 검출한다. 이 검사는 두 브라우저의 320×568 가상 창에서 각 시안의 원본 픽셀 크기, 확대·맞춤·닫기, 앞뒤 탐색, 한쪽만 보기, 가로 넘침과 메모 입력을 확인한다. 클립보드가 없는 상황을 만들어 직접 복사할 수 있게 표시되는지만 확인한다. 시험 의견을 전송하지 않고 새로 열 때 사라지는지 확인한다. 페이지 수와 크기가 일치해도 두 장면의 의미와 실험 조건, 노출된 단서는 검토자가 직접 대조해야 한다.
