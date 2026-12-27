@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f8f2">
+<title>소리섬 · 9월 18일 공연</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper:#f8f8f2;
+  --ink:#1a2224;
+  --sea:#1548da;
+  --rock:#146345;
+  --pad:clamp(12px,4.6vw,24px);
+  --gutter:clamp(42px,12.3vw,54px);
+  --step:clamp(4.125em,calc((100svh - 238px) / 8),6.375em);
+  font-family: Arial, "Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+  font-variant-numeric: tabular-nums;
+  color:var(--ink);
+  background:var(--paper);
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+* {box-sizing:border-box}
+body,h1,p {margin:0}
+body {container:page / inline-size; max-width:540px; margin:auto; height:100vh;height:100dvh; display:flex; flex-direction:column}
+button,a {font:inherit; color:inherit; background:none; padding:0; border:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible {outline:3px solid #a32f04; outline-offset:3px}
+button:disabled {cursor:default}
+svg {display:block; flex:none}
+header {flex-shrink:0; margin:0 var(--pad); padding:18px 0 15px; border-bottom:2px solid; display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+h1 {white-space:nowrap; display:flex; align-items:center; gap:5px; font-size:1.5rem; letter-spacing:-1.25px; font-weight:900}
+.brand {width:40px; height:35px}
+time {white-space:nowrap; font-size:0.875rem; font-weight:600; letter-spacing:-.4px}
+nav {margin-left:auto; display:flex; border:1px solid; border-radius:40px}
+nav a {width:44px; height:44px; border-radius:50%; display:grid; place-items:center}
+nav a[aria-current] {color:var(--paper); background:var(--ink)}
+nav svg {width:21px; height:21px}
+main {container:program / inline-size; flex:auto; min-height:160px; overflow:auto; scroll-padding:7px 0; padding:0 var(--pad)}
+[hidden] {display:none!important}
+.key {display:flex; align-items:center; justify-content:center; font-size:1rem; font-weight:800; letter-spacing:-.55px; gap:6px}
+.stage0 {--tone:var(--sea); --tint:#e1e8ff}
+.stage1 {--tone:var(--rock); --tint:#dceee3}
+.key,.tag {color:var(--tone)}
+.schedule-head {display:grid; grid-template-columns:1fr 1fr; padding-left:var(--gutter); gap:8px; height:50px}
+.schedule {position:relative; height:calc(8 * var(--step)); margin:0 0 29px var(--gutter)}
+.tick {display:flex; align-items:center; gap:7px; position:absolute; left:calc(-1 * var(--gutter)); right:0; transform:translateY(-50%); font-size:0.8125rem; font-weight:700}
+.tick::after {content:""; flex:1; border-top:1px solid #aeb5ad}
+.tick.half {color:#586260; font-size:0.75rem; font-weight:400}
+.tick.half::after {border-top:1px dashed #bfc4bd}
+.event {scroll-margin-block:4px; text-align:left; position:relative; word-break:keep-all}
+.name {font-size:1.0625rem; font-weight:800; line-height:1.35; letter-spacing:-.65px}
+.hours {display:block; font-size:0.875rem; line-height:1.3; font-weight:500; letter-spacing:.1px}
+.art {display:block; width:100%;height:auto;aspect-ratio:240/198}
+.select {display:grid; place-items:center; width:22px; height:22px; border-radius:50%; border:1.4px solid currentColor}
+.select svg {opacity:0}
+[aria-pressed="true"] .select {background:var(--ink); color:white; border-color:var(--ink)}
+[aria-pressed="true"] .select svg {opacity:1}
+.schedule .event {
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between;
+  position:absolute; top:calc(var(--start) * var(--step)); height:calc(var(--duration) * var(--step));
+  width:calc(50% - 4px); padding:11px 12px; background:var(--tint); border-top:3px solid var(--tone);
+}
+.schedule .stage1 {right:0}
+.schedule .stage0 {left:0}
+.schedule .tag {display:none}
+.schedule .meta {display:flex;flex-direction:column;gap:2px}
+.schedule .hours {font-weight:600}
+.schedule .art {width:47px}
+.schedule .select {position:absolute; right:11px; bottom:11px; color:var(--tone)}
+.schedule .event[aria-pressed="true"] {background:var(--tone); color:#fff}
+.schedule .event[aria-pressed="true"] .select {background:white; color:var(--tone); border-color:white}
+.gallery {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:25px 14px; padding:23px 0}
+.gallery .event {display:grid; grid-template-columns:1fr auto; align-items:center; gap:5px 4px}
+.gallery .meta {display:contents}
+.gallery .art {grid-area:1 / 1 / 2 / 3; margin-bottom:3px}
+.gallery .name {grid-area:2 / 1; position:relative}
+.gallery .select {grid-area:2 / 2; justify-self:end}
+.gallery .tag {display:flex; grid-area:3 / 2; gap:3px; align-items:center; font-size:0.75rem; font-weight:700}
+.gallery .hours {grid-area:3 / 1; color:#424948}
+.gallery .event[aria-pressed="true"] .art {outline:3px solid var(--ink);outline-offset:3px}
+footer {flex-shrink:0; margin-top:auto; padding:16px var(--pad) calc(16px + env(safe-area-inset-bottom)); color:#fff; background:var(--ink); display:flex; align-items:center; gap:12px}
+footer .picks {flex:1; min-width:0;display:flex; align-items:center; flex-wrap:wrap; gap:3px 13px}
+footer strong {font-size:1rem;letter-spacing:-.5px}
+footer .count {font-size:1.125rem; font-weight:600; white-space:nowrap}
+footer .limit {color:#c7ceca; font-weight:400}
+footer button {white-space:nowrap; display:flex; align-items:center; justify-content:center; gap:5px; font-weight:600; font-size:0.875rem; min-height:44px; min-width:76px}
+footer button:disabled {color:#b3bbb8}
+footer #notice {flex-basis:100%;font-size:0.8125rem; color:#e4eee8; line-height:1.3; word-break:keep-all}
+footer #notice:empty {display:none}
+footer .picks:has(#notice:not(:empty)) strong {display:none}
+footer .picks:has(#notice:not(:empty)) #notice {flex-basis:auto}
+.schedule .event,.gallery .event,.schedule .meta {min-width:0}
+.schedule-head {min-height:3.125em}
+.tag,.key,.hours {white-space:nowrap}
+.gallery .event:focus-visible {outline-offset:5px}
+footer button:focus-visible {outline-color:#ffe095}
+#list-label {display:none}
+@container page (width < 18.5em) {
+  footer .picks:not(.relation) strong {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+  footer .picks.relation strong {font-size:.8rem; word-break:keep-all}
+  footer .picks.relation .count {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+  footer .picks:has(#notice:not(:empty)) .count {display:none}
+  footer .picks:has(#notice:not(:empty)) {order:2; flex:1 1 100%}
+  footer:has(#notice:not(:empty)) {flex-wrap:wrap; gap:4px}
+  footer:has(#notice:not(:empty)) button {margin-left:auto}
+  header {gap:10px 14px}
+}
+@container program (width < 18em) {
+  .gallery {grid-template-columns:minmax(0,1fr)}
+  .gallery .event {grid-template-columns:minmax(0,1fr) auto}
+  .gallery .name {grid-column:1}
+  .gallery .hours {grid-area:3 / 1 / 4 / -1}
+  .gallery .select {grid-area:2 / 2; align-self:start; margin-top:.22em}
+  .gallery .tag {grid-area:4 / 1 / 5 / -1}
+  .schedule-head,.tick {display:none}
+  #list-label {display:block; margin:.8em 0 .55em; font-size:0.875rem; color:#465654}
+  .schedule {height:auto; display:grid; grid-template-columns:minmax(0,1fr); margin:0 0 20px; gap:.6em}
+  .schedule .event {position:relative; top:auto; width:100%; height:auto; padding:12px; gap:10px}
+  .schedule .tag {display:flex; align-items:center; gap:4px; font-size:0.8125rem; font-weight:600}
+  .schedule [aria-pressed=true] .tag {color:inherit}
+  .schedule .art {width:72px}
+  .schedule .select {width:25px; height:25px; right:13px; bottom:12px}
+  .event .name {overflow-wrap:anywhere}
+}
+@media (max-height:370px) {
+  footer {padding-block:6px}
+}
+@media (max-width:370px) {
+ header {gap:8px}
+ h1 {font-size:1.3125rem}
+ .schedule .event {padding:8px}
+ .schedule .select {right:8px; bottom:8px}
+ .hours {font-size:0.8125rem}
+ .name {font-size:1rem}
+ .gallery {column-gap:11px}
+}
+@media (max-width:335px) {
+ .gallery .tag svg {display:none}
+ .brand {width:30px}
+ .key {font-size:0.9375rem}
+ .gallery .select {height:19px;width:19px}
+}
+@media (prefers-reduced-motion:no-preference) {
+ .event,.select {transition:background-color .15s,color .15s}
+}
+@media (forced-colors:active) {
+ .event[aria-pressed=true],a[aria-current] {outline:3px solid Highlight}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>
+    <svg class="brand" aria-hidden="true" viewBox="0 0 42 36" fill="none" stroke="currentColor" stroke-width="2.6">
+      <g transform="translate(21 18) skewX(-16)">
+        <ellipse cx="-14" rx="4.8" ry="8"/>
+        <ellipse cx="-7" rx="4.8" ry="13"/>
+        <ellipse rx="4.8" ry="16"/>
+        <ellipse cx="7" rx="4.8" ry="13"/>
+        <ellipse cx="14" rx="4.8" ry="8"/>
+      </g>
+    </svg>소리섬
+  </h1>
+  <time datetime="2027-09-18">9월 18일 (토)</time>
+  <nav aria-label="보기 방식">
+    <a href="#one" aria-label="시간표">
+      <svg aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="11" cy="11" r="9"/><path d="M11 5v6l4 2.5"/>
+      </svg>
+    </a>
+    <a href="#two" aria-label="포스터">
+      <svg aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M3 3h6v6H3zM13 3h6v6h-6zM3 13h6v6H3zM13 13h6v6h-6z"/>
+      </svg>
+    </a>
+  </nav>
+</header>
+<main id="lineup" aria-label="공연 목록"></main>
+<footer>
+  <div class="picks" role="status" aria-atomic="true">
+    <strong>선택한 공연</strong>
+    <span class="count"><span id="count">0</span><span class="limit"> / 2</span></span>
+    <span id="notice"></span>
+  </div>
+  <button id="clear" disabled>
+    <svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M2 3v5h5M2.4 7.5a6.7 6.7 0 1 1 1.1 6"/>
+    </svg><span>선택 해제</span>
+  </button>
+</footer>
+<script>
+'use strict';
+const series = (n, draw) => Array.from({ length: n }, (_, i) => draw(i)).join('');
+const entries = [
+  {
+    title:'파도 수집가', artLabel:'파란 바탕에 연한 물결이 겹치고 오른쪽 위에 주황 해가 떠 있다.', stage:0, start:'16:00', end:'17:00',
+    print:`
+      <rect width="240" height="198" fill="#133ad5"/>
+      <circle cx="170" cy="60" r="37" fill="#ff682d"/>
+      <g fill="none" stroke="#f9f3cd" stroke-width="3.1">
+        ${series(22, i => `<path d="M-12 ${66+i*7} C90 ${-48+i*11} 92 ${227+i*4} 253 ${58+i*8}"/>`)}
+      </g>`
+  },
+  {
+    title:'초록의 밤', artLabel:'연둣빛 바탕에 짙은 초록 꽃잎 열두 장이 분홍 고리를 둘러싼다.', stage:1, start:'16:30', end:'17:20',
+    print:`
+      <rect width="240" height="198" fill="#cfec46"/>
+      <g transform="translate(119 98)" fill="#004832">
+        ${series(12,i => `<path transform="rotate(${i*30})" d="M0 0 Q-37 -74 0 -96 Q37 -74 0 0"/>`)}
+      </g>
+      <circle cx="119" cy="98" r="24" fill="#ffa4cc"/>
+      <circle cx="119" cy="98" r="10" fill="#182523"/>`
+  },
+  {
+    title:'소금 정원', artLabel:'분홍 격자에 오목한 별들이 반복된다. 가운데 붉은 점의 오른쪽 아래에 밝은 점이 있다.', stage:0, start:'17:20', end:'18:20',
+    print:`
+      <rect width="240" height="198" fill="#f99eac"/>
+      ${series(12, i => `<g transform="translate(${(i%4)*60} ${Math.floor(i/4)*66})" fill="${i%3===0?'#fff5df':'#be2441'}">
+        <path d="M30 0 Q30 33 60 33 Q30 33 30 66 Q30 33 0 33 Q30 33 30 0"/>
+        <circle cx="30" cy="33" r="5" fill="#f99eac"/>
+      </g>`)}
+      <circle cx="120" cy="66" r="14" fill="#be2441"/>
+      <circle cx="180" cy="132" r="14" fill="#fff5df"/>`
+  },
+  {
+    title:'붉은 공전', artLabel:'주홍 바탕에 검은 원과 비스듬한 고리들. 오른쪽 위의 밝은 원이 왼쪽 아래의 원보다 크다.', stage:1, start:'17:50', end:'18:50',
+    print:`
+      <rect width="240" height="198" fill="#f64723"/>
+      <circle cx="120" cy="99" r="71" fill="#20201e"/>
+      <circle cx="158" cy="74" r="36" fill="#fcf4cf"/>
+      <g transform="translate(120 99) rotate(-32)" fill="none" stroke="#fcf4cf" stroke-width="1.8">
+        ${series(10,i => `<ellipse rx="${118-i*2.5}" ry="${13+i*4}"/>`)}
+      </g>
+      <circle cx="45" cy="132" r="10" fill="#fcf4cf"/>`
+  },
+  {
+    title:'긴 메아리', artLabel:'어두운 초록 바탕에 가느다란 연둣빛 곡선이 얽히며 이어진다.', stage:0, start:'18:40', end:'19:40',
+    print:`
+      <rect width="240" height="198" fill="#082d2b"/>
+      <g fill="none" stroke="#d2f13e" stroke-width="3.5">
+        ${series(19, i => `<ellipse cx="${28+i*10.3}" cy="${102+35*Math.sin(i*0.34)}" rx="43" ry="60"/>`)}
+      </g>`
+  },
+  {
+    title:'달의 안쪽', artLabel:'연보라 바탕에 푸른 초승달이 붉은 별을 감싼다.', stage:1, start:'19:00', end:'20:00',
+    print:`
+      <rect width="240" height="198" fill="#c6b9fc"/>
+      <circle cx="104" cy="98" r="84" fill="#2926a3"/>
+      <circle cx="142" cy="74" r="68" fill="#c6b9fc"/>
+      <g transform="translate(161 91)" fill="#ed4a15">
+        ${series(8,i => `<path transform="rotate(${i*45})" d="M0 -59 Q2 -7 13 -6 L0 6 L-13 -6 Q-2 -7 0 -59"/>`)}
+        <circle r="15"/>
+      </g>`
+  },
+];
+const stages = ['여울', '돌담'];
+const chosen = new Set();
+const main = document.querySelector('main');
+const clear = document.querySelector('#clear');
+const notice = document.querySelector('#notice');
+const symbol = (stage, width) => `<svg width="${width}" height="${width}" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor">${stage
+  ? '<path d="M1 3h8v8H1zm10 0h8v8h-8zM1 13h18v4H1z"/>'
+  : '<path d="M0 6q5-5 10-1t10-1v4q-5 5-10 1T0 10zm0 7q5-5 10-1t10-1v4q-5 5-10 1T0 17z"/>'}</svg>`;
+const minutes = time => {
+  const [h,m] = time.split(':').map(Number);
+  return (h - 16) * 60 + m;
+};
+function card(show, i, chart) {
+  const {title, stage, start, end, print} = show;
+  const meta = `<span class="meta">
+    <span class="name">${title}</span>
+    <span class="hours">${start}–${end}</span>
+    <span class="tag stage${stage}">${symbol(stage,14)}${stages[stage]}</span>
+  </span>`;
+  const art = `<svg viewBox="0 0 240 198" aria-hidden="true" class="art">
+    <defs>
+      <filter id="grain-${i}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence baseFrequency=".72" numOctaves="3" seed="18" type="fractalNoise"/>
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+    </defs>
+    ${print}
+    <rect width="240" height="198" filter="url(#grain-${i})" opacity=".22"/>
+  </svg>`;
+  const style = `--start:${minutes(start)/30}; --duration:${(minutes(end)-minutes(start))/30}`;
+  return `<button class="event stage${stage}" data-index="${i}" style="${style}"
+      aria-description="포스터 그림 • ${show.artLabel}"
+      aria-pressed="${chosen.has(i)}" aria-label="${title}, ${start}–${end}, ${stages[stage]} 무대">
+    ${chart ? meta+art : art+meta}
+    <span class="select" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7l3 3 7-7"/></svg>
+    </span>
+  </button>`;
+}
+function render() {
+  const chart = location.hash !== '#two';
+  for (const a of document.querySelectorAll('nav a')) {
+    if (a.hash === (chart ? '#one' : '#two')) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  }
+  const cards = entries.map((show,i) => card(show,i,chart)).join('');
+  main.innerHTML = chart ? `
+    <p id="list-label">시작 시각순</p>
+    <div class="schedule-head">${stages.map((name,i) =>
+      `<div class="key stage${i}">${symbol(i,18)}${name} 무대</div>`
+    ).join('')}</div>
+    <div class="schedule">
+      ${series(9,i => `<span class="tick ${i%2 ? 'half' : ''}" aria-hidden="true" style="top:${i*12.5}%">${16+Math.floor(i/2)}:${i%2 ? '30' : '00'}</span>`)}
+      ${cards}
+    </div>` : `<div class="gallery">${cards}</div>`;
+  const recent = [...chosen].pop();
+  if (recent === undefined) main.scrollTop = 0;
+  else main.querySelector('[data-index="' + recent + '"]').scrollIntoView({block:'nearest'});
+  update();
+}
+function update() {
+  for (const el of main.querySelectorAll('.event')) {
+    el.setAttribute('aria-pressed', String(chosen.has(Number(el.dataset.index))));
+  }
+  document.querySelector('#count').textContent = chosen.size;
+  const relation = chosen.size === 2 && location.hash !== '#two';
+  let title = '선택한 공연';
+  if (relation) {
+    const [first,next] = [...chosen].map(i => entries[i]).sort((a,b) => minutes(a.start)-minutes(b.start));
+    const gap = minutes(next.start)-minutes(first.end);
+    title = gap < 0 ? -gap + '분 겹침' : gap === 0 ? '바로 이어짐' : gap + '분 여유';
+  }
+  document.querySelector('.picks strong').textContent = title;
+  document.querySelector('.picks').classList.toggle('relation',relation);
+  clear.disabled = !chosen.size;
+  clear.querySelector('span').textContent = chosen.size === 2 ? '모두 해제' : '선택 해제';
+  notice.textContent = '';
+}
+main.addEventListener('click', e => {
+  const el = e.target.closest('.event');
+  if (!el) return;
+  const id = Number(el.dataset.index);
+  if (chosen.has(id)) chosen.delete(id);
+  else if (chosen.size === 2) {
+    notice.textContent = '하나를 다시 눌러 빼세요';
+    return;
+  } else chosen.add(id);
+  update();
+});
+clear.addEventListener('click', () => {
+  const last = [...chosen].pop();
+  chosen.clear();
+  update();
+  const back = main.querySelector('[data-index="' + last + '"]');
+  if (back) {
+    back.focus({preventScroll:true});
+    back.scrollIntoView({block:'nearest'});
+  }
+});
+window.addEventListener('hashchange', render);
+render();
+</script>
+</body>
+</html>
