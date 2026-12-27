@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-27 15:39 UTC. **web/ 전담, 0004 closed · keep, 기준은 제작 스킬 미사용.** 사용자 요청으로 현재 검증·기록까지만 마친 뒤 중지한다. 새 요청 전에는 다음 회차를 시작하지 않는다.
+2026-12-27 15:43 UTC. **web/ 작업 종료. 0004 closed · keep.** 사용자 요청으로 진행하던 검증과 기록을 마치고 중지했다. 채택된 제작 스킬은 없다. 진행 중인 회차·검증·위임은 없다. 새 요청을 받으면 아래에서 재개한다.
 
 ## 결정과 근거
 
@@ -16,8 +16,9 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - [갤러리](gallery/index.html) 386af8f 원격 확인. 여덟 과제의 구현을 직접 열 수 있다. 작은 화면에서 목록을 접고 펼칠 수 있다. WebKit에서 빠른 전환 중 방문 기록 한도에 도달해 중복을 줄이고 마지막 선택을 보존했다. 갤러리 조작·복귀 28건 통과.
 - [사진 한 칸](research/framing/index.html)과 [확대경](research/framing/detail.html) a8854c6 원격 확인. [위치와 배율](research/framing/detail.md)을 따로 바꿔 볼 수 있다. 사진 영역을 직접 바꾼 뒤 돌아왔을 때의 안내도 함께 보존한다.
 - [W4 재현](runs/0004/checks/README.md)에서 28건과 판정·순서 검산 통과. `./with-env python3 -m research.replay 0004`로 별도 폴더에 52장과 익명 페이지 네 개를 다시 만든다. 로컬 work/0004/main/seen-final.log에 실사용 검토 16건의 두 안·두 폭 확인, 694개 화면과 16개 파일 수신 대조가 있다. 원시 로그와 과거 검토 화면은 Git에서 제외했다.
-- [글자를 키운 조건의 CSS 대조](runs/0004/repair/README.md)는 원본을 유지하고 별도 방문에서만 수정했다. 주 실험 144건과 보조 80건을 반복해 측정 파일 147개가 바이트까지 같았다. 로컬 work/0004/type-repair와 work/0004/repair-WfYb2BRM에 두 실행을 보존했다.
-- work/0004/repeat-RpbywFzs에서 504경로와 공백 메모 두 방법을 확인하고 있다. 일부 중단 후 WebKit 수업지 72건을 다시 시작했다. work/0004/main/verify-resumed.sh로 앞의 312건과 합쳐 대조한다. 전체 검사는 work/0004/main/core4-final.log, python4-final.log에 있다.
+- [글자를 키운 조건의 CSS 대조](runs/0004/repair/README.md) 39b5ffd 원격 확인. 원본을 유지하고 별도 방문에서만 수정했다. 주 실험 144건과 보조 80건을 반복해 측정 파일 147개가 바이트까지 같았다. 로컬 work/0004/type-repair와 work/0004/repair-WfYb2BRM에 두 실행을 보존했다.
+- 최종 Node 공통 192건, Python 2건 통과. 로컬 work/0004/main/core4-final.log와 python4-final.log에 있다. 원본 504경로에서 실행 오류 0건, 정상 파일 444개 일치. WebKit 방향키 초점 경고 4건과 별도 공백 메모 입력·붙여넣기 두 집계도 첫 검사와 같았다. [남은 한계](runs/0004/checks/README.md)를 확인한다.
+- 재실행 중 종료 코드 143으로 중단된 뒤 WebKit 수업지 72건을 다시 실행했다. 앞선 315건 중 이들과 겹친 3건은 결과가 일치했다. 312건과 72건에 추가 순서 120건을 합산했다. 로컬 work/0004/main/verify-resumed.sh와 work/0004/repeat-RpbywFzs에 보존했다. 새 체크아웃에서는 [공개 명령](runs/0004/checks/README.md)만으로 처음부터 실행할 수 있다.
 
 ## 재개 요청이 오면
 
@@ -34,7 +35,7 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 | --- | --- |
 | users | [Canada.ca의 신뢰 단서](https://design.canada.ca/research-summaries/trust.html)와 [길찾기](https://design.canada.ca/research-summaries/wayfinding-on-canada-ca.html), [공연의 회차와 예매 과정](https://ixd.prattsi.org/wp-content/uploads/2025/12/NYU-Skirball-Usability-Testing-Report-1-1.pdf) |
 | implementation | [Wikipedia의 Paris](https://en.wikipedia.org/wiki/Paris#History)와 [Wikivoyage의 Paris](https://en.wikivoyage.org/wiki/Paris#History)의 목차에서 History를 찾는 경로 |
-| praise | [생강빵 글의 LeeAnn 댓글](https://sugarspunrun.com/gingerbread/comment-page-11/)과 쿠키 글의 Nikki·Holly·Alaina 댓글에서 단계에 분량을 반복한 이유 |
+| praise | [생강빵 글의 LeeAnn 댓글](https://sugarspunrun.com/gingerbread/comment-page-11/)과 [쿠키 글의 Nikki·Holly·Alaina 댓글](https://beyondthebutter.com/classic-peanut-butter-blossoms/comment-page-2/)에서 단계에 분량을 반복한 이유 |
 | kitchen | [쿠키의 배수·단위 변경](https://beyondthebutter.com/classic-peanut-butter-blossoms/comment-page-2/#wprm-recipe-container-190)과 [버터 레시피](https://www.recipetineats.com/cowboy-butter/#recipe)의 인원 범위. 독립 Chromium 관찰에서 두 폭 모두 슬라이더를 두 칸 올리자 2–3명이 4–3명으로 바뀌었다. 좁은 데스크톱 창에서의 관찰이다 |
 | foil | [Squoosh](https://squoosh.app/)의 압축 전후 비교와 [Chronophoto](https://www.chronophoto.app/)의 정답 공개 전후. 정보를 옆에 붙이지 않고도 대조할 수 있는 경우와 먼저 보이면 과제가 성립하지 않는 경우 |
 | method | [iPhone 전화의 두 보기](https://support.apple.com/en-us/126076)와 [Apple 검색 시연](https://developer.apple.com/videos/play/wwdc2026/292/?time=348), [Microsoft Teams 회고](https://microsoft.design/articles/designing-the-new-era-of-teams/)와 [메일의 구분선 변경](https://microsoft.design/articles/digital-design-is-never-done-evolving-windows-10-mail-and-calendar/). 문서와 발표에 근거하며 실기기·계정에서 직접 조작하지 않았다 |
