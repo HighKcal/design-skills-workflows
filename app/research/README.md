@@ -106,6 +106,22 @@ bash research/env.sh node research/preview.mjs 0001
 
 `research/cases/editions.mjs`에서 읽기 화면의 행은 식별자와 낱말·집·뜻풀이를 한 묶음으로 비교한다. 같은 낱말의 뜻만 바꾸거나 건수만 맞추는 오류도 검출한다. 본문에 나오지 않는 입력값이 화면에는 남아 있을 수 있어 별도로 확인한다. 해당 검사는 창작된 시험 자료에만 쓴다. 화면 밖·투명·다른 층 아래의 글자가 검출될 수도 있고, 가상 스크롤·캔버스에서 빠진 내용은 별도로 펼쳐 검토해야 한다. 로그인·권한 격리나 사람의 시지각을 증명하지 않는다.
 
+### 파일을 다시 열 때 저장값이 사라질 경우
+
+0004 사전 비교에서 발견한 간헐 현상을 앱과 분리한다. [파일 URL의 저장 동작](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#description)은 환경에 따라 다를 수 있다.
+
+```bash
+bash research/env.sh node research/storage-probe.mjs 96 --local-only chromium
+bash research/env.sh node research/storage-probe.mjs 16 --local-only webkit
+bash research/env.sh node research/storage-probe.mjs 8
+```
+
+매번 빈 Playwright 컨텍스트에서 합성 문자열을 저장하고 즉시 대조한다. 120ms 뒤 390×844에서 320×568로 바꿔 다시 읽는다. 한 주소에서 다음 실험으로 정보를 옮기지 않는다. 첫 두 명령은 localStorage만 쓰고 화면에 읽은 문자열과 API 반환값을 각각 비교한다. 세 번째는 sessionStorage도 함께 쓰고 첫 읽기의 결과를 화면에서 대조한다. 두 실험은 문서와 접근 순서가 달라 별개로 해석한다.
+
+- `missing.write`는 쓰기 직후 대조 실패, `arrival`은 쓰기 확인 뒤 재로드 직후 누락이다. `allMissing`은 그중 모든 저장소가 누락된 횟수다. 처음 누락된 경우에만 520ms 뒤 API로 다시 읽고(`later`) 한 번 더 재로드한 표시를 읽는다(`second`). `perKey`는 저장 방식별 분해다.
+- 2026-12-27 Ubuntu의 Chromium 161.0.8219.4에서 첫 명령의 실제 파일은 96회 중 4회 읽지 못했고, 520ms 뒤에도 네 번, 다시 새로고침한 뒤에는 두 번 남았다. 가상 HTTPS에서는 96회 중 누락이 없었다. WebKit 27.2의 두 경로 각각 16회, 두 저장소를 함께 쓴 검사에서는 각 엔진·경로별 8회 중 누락이 없었다.
+- 재현을 시도하는 진단 도구다. 실패 횟수가 달라질 수 있고 숫자를 앱 신뢰도나 보조 저장소의 효과로 환산할 수 없다. 첫 읽기 실패 뒤 초기 자료를 자동으로 덮어쓰는지 별도로 시험한다. 실제 브라우저의 일반 프로필이나 사용자의 기존 파일은 읽지 않는다.
+
 ## Android View 로컬 실행
 
 [Android 전용 안내서](android/README.md)에서 설치와 입력 명령, 화면·초점·크기 전환 검사, 적용 범위를 확인한다. Linux JVM에서 `bash research/env.sh android-setup`으로 준비한 뒤 `bash research/env.sh python3 -B -m unittest tests.android_test -v`를 실행한다. 실제 기기, Android 에뮬레이터와 APK 설치는 검증 대상에 포함되지 않는다.
