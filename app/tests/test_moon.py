@@ -2,7 +2,7 @@
 from itertools import product
 import unittest
 
-from research.cases.moon import LAYOUTS, PATH, TEA, grid, page_mode
+from research.cases.moon import LAYOUTS, PATH, TEA, grid, page_mode, rewrite
 from research.cases.panels import find_phrase
 
 
@@ -34,6 +34,14 @@ class Moon(unittest.TestCase):
         ]:
             with self.subTest(scene=data):
                 self.assertIsNone(page_mode(data))
+
+    def test_resume_and_late_edit(self):
+        back = button("버리고 돌아가기")
+        self.assertEqual(page_mode(caption(button("계속 쓰기"), back)), "confirm")
+        self.assertIsNone(page_mode(caption(button("계속 쓰기"), button("계속 고치기"), back)))
+        self.assertIsNone(page_mode(caption(button("계속 쓰기"), button("장면 고치기"))))
+        steps = rewrite(LAYOUTS["book"][0], "꽃🌙", "찻잔")
+        self.assertEqual(steps[1], {"select": [0, 3]})
 
     def test_each_gesture_changes_only_one_object(self):
         self.assertEqual(set(PATH), set(product(range(3), repeat=2)))

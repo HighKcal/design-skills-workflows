@@ -1,0 +1,38 @@
+# 달아, 아직 안 자?
+
+토끼·부엉이·고슴도치 중 누가 달을 찾아갈까. 친구와 선물을 하나씩 가리키면 두 손 사이의 물건이 바뀐다. 진행자는 아이가 불러 준 말을 적고 **함께 보기**로 마지막 한 장을 펼친다.
+
+![고슴도치와 달이 꽃 한 송이를 함께 든 장면](flower.png)
+
+| 친구와 선물을 고르기 | 완성한 두 줄을 읽기 | 직전 장면 확인하기 |
+|---|---|---|
+| ![토끼와 베개가 선택된 편집 화면](edit.png) | ![부엉이가 달에게 찻잔을 건네는 장면](owl.png) | ![직전 그림을 보면서 수정을 버릴지 고르는 화면](return.png) |
+
+[Java 원본](MainActivity.java)은 Android 15, Java 17, 표준 View로 그린 앱이다. 그림은 캔버스에 직접 그린다. 외부 이미지나 폰트, 네트워크가 필요 없다. [0005 익명 비교](../../runs/0005/result.md)의 두 안을 본 뒤 별도로 다듬었다. 비교 당시에 없던 보정 기회와 추가 검사가 들어갔다.
+
+## 그림을 함께 읽는 동안
+
+- 두 줄의 그림 중 하나씩 고른다. 본문의 손은 베개 모서리, 찻잔 받침, 꽃줄기의 위치에 맞췄다. 베개를 받는 달은 눈을 감고, 찻잔과 꽃을 받을 때는 눈을 뜬다. 작은 그림과 큰 그림의 모양과 색을 맞췄다.
+- 말풍선이나 연필을 눌러 말을 고친다. 빈 대사와 공백뿐인 대사는 완성할 수 없다. **함께 보기**에서 그림을 손가락으로 짚어도 편집 화면으로 돌아가지 않는다. [긴 대사](more.png)가 남아 있으면 **더 읽기**가 나타난다. 스크롤하거나 누르면 이어 읽을 수 있다.
+- **장면 고치기**는 지금 함께 본 장면에서 시작한다. 새로 고치던 글을 버리기 전에 **이전 장면**에서 돌아갈 그림과 대사를 확인한다. **계속 쓰기**나 Esc로 초안에 돌아가면 조합 중이던 글자와 선택 범위를 다시 쓸 수 있다. 이력은 직전 완성본과 현재 초안으로 한정한다. 초안과 완성본은 별도 파일에 쓰지 않는다.
+- Tab과 Shift+Tab은 그림, 입력란, 현재 사용 가능한 동작을 차례로 지난다. Enter로 선택한다. 입력란 안의 Enter는 줄바꿈이다. 가로가 넓어지면 삽화·대사 옆에 선택지를 놓는다.
+
+## 재현하기
+
+저장소의 `app/`에서 [Android 실행 환경](../../research/android/README.md)을 먼저 준비한다. 호스트에서 신뢰한 로컬 코드만 실행한다.
+
+```bash
+bash research/env.sh android-setup
+bash research/env.sh android examples/moonbook/MainActivity.java .local/book-start
+bash research/env.sh python3 -B -m research.cases.moon examples/moonbook/MainActivity.java .local/book book
+bash research/env.sh python3 -B -m research.cases.moonbook .local/book
+```
+
+- [공통 경로](../../research/cases/moon.py)에서 360×720과 760×640 각각 아홉 조합의 실제 선택·설명·삽화를 대조했다. 찻잔과 꽃을 차례로 확정한 뒤 매번 다음 수정을 버렸다. 두 번 모두 직전 완성본과 복귀한 PNG가 같았다. 큰 화면을 직접 열거나 좁은 창에서 넓힌 결과도 일치했다.
+- [추가 검사](../../research/cases/moonbook.py)는 `--case correction`, `keyboard`, `enlarged`, `longer`, `wrapping`으로 나눠 실행할 수 있다. 순서대로 확인 중 화면 재생성과 조합 복귀, 키보드로 고른 뒤 그림 짚기, 역방향 선택과 글자 1.7배, 320×568과 마지막 줄 복귀, 한국어 어절과 직접 넣은 개행을 확인한다. 두 명령을 모두 실행하면 기본 네 번과 추가 여섯 번의 독립 실행에서 157개 상태를 기록한다.
+- **한국어 인쇄**. 360×720에서 독립 검토자가 쓴 문장 열 개 중 자동으로 두 줄이 된 일곱 개가 ‘내 / 가’, ‘잠 / 깐’처럼 끊겼다. [TextView의 어절 우선 줄바꿈](https://developer.android.com/reference/android/widget/TextView#setLineBreakWordStyle(int))과 [한국어 설정의 동작](https://developer.android.com/reference/android/graphics/text/LineBreakConfig#LINE_BREAK_WORD_STYLE_AUTO)을 확인했다. 같은 한국어 로캘과 글꼴에서 완성·확인 화면에 PHRASE만 적용한 경우 일곱 문장과 추가 두 문장 모두 공백에서 나뉘었다. 이모지, 빈 줄이 든 대사와 다시 연 편집 원문도 보존했다. 다른 언어와 폰트, 한 어절이 화면보다 긴 경우는 별도 확인한다.
+- **복원과 초점**. 재생성과 크기 변경 뒤 [11, 7] 선택이 [7, 11]로 바뀌던 현상은 [별도 입력란 실험](../../research/android/README.md#선택-방향과-다음-교정)을 거쳐 복원 중 두 끝이 바뀐 시점에만 처리했다. 화면 전체가 키 입력 뒤 미세하게 어두워지는 현상은 [기본 초점 강조](https://developer.android.com/reference/android/view/View#setDefaultFocusHighlightEnabled(boolean))를 조작할 수 없는 바깥 프레임에서만 꺼서 고쳤다. 활성 버튼은 초점 테두리를 유지한다.
+
+## 확인 범위
+
+테스트한 곳은 Linux의 Robolectric Android 15 프레임워크와 소프트웨어 그래픽이다. 그림을 읽은 검토는 AI의 관찰이다. 아이나 진행자의 선호, 실제 손가락, 단말의 시스템 뒤로 가기와 화면 낭독, IME가 가리는 영역, 프로세스 종료 뒤 복원은 확인하지 않았다. 화면 배치와 플랫폼 입력의 근거는 구별한다.

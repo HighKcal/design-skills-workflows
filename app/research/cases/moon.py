@@ -1,6 +1,6 @@
-"""Replay the five-year-old picture-book workshop with two specific Android layouts."""
+"""Replay the five-year-old picture-book workshop with specific Android layouts."""
 import argparse
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import json
 from pathlib import Path
 
@@ -42,6 +42,10 @@ LAYOUTS = {
         Layout((440, 565, 681), 178, 350, (479, 497), (662, 590), (378, 593), (465, 590), (566, 590)),
     ),
 }
+LAYOUTS["book"] = (
+    replace(LAYOUTS["bubble"][0], discard=(260, 680)),
+    replace(LAYOUTS["bubble"][1], discard=(560, 590)),
+)
 
 
 def tap(point):
@@ -52,8 +56,12 @@ def shot(name):
     return {"shot": name}
 
 
-def replace(layout, old, new):
-    return [tap(layout.field), {"select": [0, len(old)]}, {"commit": new}]
+def utf16(text):
+    return len(text.encode("utf-16-le")) // 2
+
+
+def rewrite(layout, old, new):
+    return [tap(layout.field), {"select": [0, utf16(old)]}, {"commit": new}]
 
 
 def undo(layout, name):
@@ -73,22 +81,22 @@ def workshop(layout):
     i = FIRST.index("바다")
     return [
         shot("start"), friend(1), shot("owl"), gift(1), shot("cup"),
-        *replace(layout, ORIGINAL, FIRST), shot("before-fix"), {"select": [i, i+2]},
+        *rewrite(layout, ORIGINAL, FIRST), shot("before-fix"), {"select": [i, i+2]},
         {"compose": "구"}, {"commit": "구름"}, shot("corrected"), tap(layout.read),
-        shot("tea"), tap(layout.edit), friend(2), gift(2), *replace(layout, TEA, DRAFT),
+        shot("tea"), tap(layout.edit), friend(2), gift(2), *rewrite(layout, TEA, DRAFT),
         shot("writing"), {"recreate": True}, shot("returned"), {"commit": " 웃어 줘."},
         shot("continued"), *undo(layout, "discarded"),
-        tap(layout.edit), friend(2), gift(2), *replace(layout, TEA, FLOWERS),
+        tap(layout.edit), friend(2), gift(2), *rewrite(layout, TEA, FLOWERS),
         tap(layout.read), shot("flowers"), {"resize": list(WIDE)}, shot("wider"),
         {"resize": list(SMALL)}, shot("smaller"), tap(layout.edit), friend(0), gift(0),
-        *replace(layout, FLOWERS, "아직 쓰는 중"), *undo(layout, "latest"),
+        *rewrite(layout, FLOWERS, "아직 쓰는 중"), *undo(layout, "latest"),
     ]
 
 
 def separate_wide(layout):
     return [
         shot("start"), tap((layout.columns[2], layout.friend)), tap((layout.columns[2], layout.gift)),
-        *replace(layout, ORIGINAL, FLOWERS), shot("writing"), tap(layout.read), shot("flowers"),
+        *rewrite(layout, ORIGINAL, FLOWERS), shot("writing"), tap(layout.read), shot("flowers"),
         {"recreate": True}, shot("again"),
     ]
 
@@ -113,7 +121,7 @@ def scene(folder, stem):
 
 
 def page_mode(data):
-    """Distinguish audience, discard preview and editor in these two layouts."""
+    """Distinguish audience, discard preview and editor in these layouts."""
     nodes = data["views"]
     actions = {n.get("label") or n.get("text") for n in nodes
                if "selection" not in n and n.get("enabled") and n.get("clickable")
@@ -121,8 +129,9 @@ def page_mode(data):
     fields = sum("selection" in n for n in nodes)
     edit = "함께 보기" in actions
     read = bool({"다른 장면 만들기", "장면 고치기"} & actions)
-    confirm = {"계속 고치기", "버리고 돌아가기"}
-    asking = bool(confirm & actions)
+    resumes = {"계속 쓰기", "계속 고치기"} & actions
+    discard = "버리고 돌아가기" in actions
+    asking = bool(resumes or discard)
     if sum((edit, read, asking)) != 1:
         return None
     if edit and fields == 1:
@@ -130,7 +139,7 @@ def page_mode(data):
     if not fields:
         if read:
             return "read"
-        if confirm <= actions:
+        if discard and len(resumes) == 1:
             return "confirm"
     return None
 
@@ -217,7 +226,7 @@ def diagnose(source, dest, style):
     start = "밤이 오면\n너에게 "
     end = "말할게."
     changed = "너와 함께 할게."
-    actions = [*replace(phone, ORIGINAL, start), {"compose": "마"}, shot("letter"),
+    actions = [*rewrite(phone, ORIGINAL, start), {"compose": "마"}, shot("letter"),
                {"recreate": True}, shot("back"), {"commit": end}, shot("say"),
                {"select": [11, 7]}, shot("reverse"), {"recreate": True}, shot("reloaded"),
                {"resize": list(WIDE)}, shot("wide"), {"commit": "와 함께 "}, shot("changed"),
