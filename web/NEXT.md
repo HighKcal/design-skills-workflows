@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-27 14:27 UTC. **web/ 전담, 0004 reviewing, 기준은 제작 스킬 미사용.** 채택본·seed·배포본 없음. 루트에서 web/만 Git 상태와 두 diff를 확인한 다음, web/에서 `python3 lab.py status`와 `./with-env python3 -m research.history`를 대조한다. 같은 회차를 다시 시작하지 않는다.
+2026-12-27 14:33 UTC. **web/ 전담, 0004 reviewing, 기준은 제작 스킬 미사용.** 채택본·seed·배포본 없음. 루트에서 web/만 Git 상태와 두 diff를 확인한 다음, web/에서 `python3 lab.py status`와 `./with-env python3 -m research.history`를 대조한다. 같은 회차를 다시 시작하지 않는다.
 
 ## 결정과 근거
 
@@ -41,3 +41,4 @@
 - 14:24 UTC. r01~r32 단일 노출을 모두 새 대화에 배정하고 답을 work/0004/main/answers에 수집했다. 같은 질문의 새 응답을 다시 선택하지 않는다. 세 엔진 각각 128개 핵심 경로 실행 완료. WebKit 4개 초점 경고에서 실제로 선택선과 체크를 확인했다. work/0004/main/key2-watch.log와 key2-after-1.png에 추가 관찰이 있다.
 - 장면 검사에 기사 7장씩·편성 도구 6장씩 별도로 등록했다. 공통 테스트의 장면 검사 3건과 work/0004/main/approved-views.log의 26쌍 일치. v01~v03 실사용 검토를 배정했다. work/0004/live/vNN/assignment.txt만 새 대화에 주고, 각각 first.md·second.md·verdict.md와 visit-*/events.jsonl로 실제 진행을 확인한다. v04~v16도 순서대로 배정 후 기술 검토를 따로 진행한다.
 - 384경로·120조합에서 격리 브라우저가 받은 444개 파일을 해시와 내용으로 재확인. work/0004/main/summary.json은 runs/0004/checks/report.mjs에 matrix-{chromium,firefox,webkit,orders}.jsonl을 넘겨 재생성한다. 기사 복귀 72번 중 선택 유지 30, 초기화 42였다. 수업지 복귀 24번은 모두 빈칸이었다. 실제 판정과 보조 진단은 진행 중이다.
+- 4cd1ff2 원격 확인. 14:33 UTC v01~v04 완료, v05~v07 배정. 다음은 v08부터다. work/0004/main/stroke-four.jsonl에서 64경로 중 드래그 직후 20회 클릭 미전달, 재시도 20회 전달. 모의 환경의 진단이다. states-base, states-others, states-large의 세 상태와 보조 확대 조건을 확인 중이다. 글자 경고를 [분리한 실험](research/focus/labels.md)에서 9단추와 이름 없는 단추·숨은 상태·참조·중복 및 초점 5개 검사 통과.
