@@ -7,7 +7,7 @@ python3 lab.py status
 ./with-env npm --prefix "$PWD" ci --ignore-scripts --no-audit --no-fund --workspaces=false
 ./with-env node node_modules/playwright/cli.js install chromium --only-shell
 ./with-env node node_modules/playwright/cli.js install firefox webkit
-./with-env node --test tests/calibration.test.mjs tests/views.test.mjs
+./with-env node --test tests/calibration.test.mjs tests/views.test.mjs tests/paint.test.mjs
 ```
 
 `with-env`는 브라우저·임시 프로필·패키지 캐시를 이 폴더의 `.local/`에 둔다. 시스템 설치나 사용자 브라우저에 연결할 필요가 없다. 같은 브라우저를 공유하지 않는다. Chromium 161.0.8219.4, Firefox 162.0.1, WebKit 27.2에서 한글 버튼의 역할·이름 선택과 클릭을 확인했다. Linux에서 폭을 줄인 결과를 실제 iPhone이나 보조기기 결과로 간주하지 않는다.
@@ -39,3 +39,17 @@ python3 lab.py status
 `./with-env python3 -m research.history`는 닫힌 회차의 공개 가능한 부분만 검사한다. 입력, 이전에 채택한 기준, 양쪽 웹 원본, 공개 전 검토 원문과 채택한 내보내기를 `state.json`의 기록과 대조한다. 진행 중인 회차는 `python3 lab.py status`에서 확인한다. 무효 회차는 결정을 기록하되 입력·결과가 남지 않을 수 있어 내용 일치를 보장하지 않는다. 렌더링, 복제한 pair와 임시 로그는 이 검사에 포함하지 않는다.
 
 `./with-env python3 -m unittest discover -s tests -p 'test_history.py' -v`로 별도 임시 회차에서 검증할 수 있다. 원본·검토·내보내기를 바꿔 검출 여부를 확인하며, 채택 뒤에 무효·보류·유지가 와도 같은 기준이 선택되는지 확인한다.
+
+## 클릭이 되지만 보이지 않는 요소
+
+독립 반론 검토에서 나온 반례를 [가림 실험](../tests/paint.test.mjs)에 담았다. 320×640에서 Tab으로 버튼에 도달한 뒤 포인터가 맞는 위치, Enter, 클릭, 화면 변화를 따로 확인했다. 아래 관찰은 세 엔진에서 같았다.
+
+| 덮개 | 9곳 중 버튼에 닿음 | Enter | 클릭 | 버튼을 투명하게 만들 때 화면 변화 |
+| --- | ---: | --- | --- | --- |
+| 없음 | 9 | 실행 | 실행 | 있음 |
+| 불투명 | 0 | 실행 | 막힘 | 없음 |
+| 불투명하고 포인터 통과 | 9 | 실행 | 실행 | 없음 |
+
+마지막 조건에서도 `:focus-visible`이 참이었다. 따라서 `focusSample().visiblePoints`는 포인터 검사로만 읽는다. 대상과 초점 테두리가 보이는지는 이동한 직후 실제 화면에서 확인한다. 이 검사는 첫 비교를 진행하면서 얻은 반례로, 첫 판정에는 새 점수를 추가하지 않았다.
+
+[paintContribution](paint.mjs)은 독립적인 정적 실험 화면의 원래 상태·대상 투명화·원상 복구를 비교한다. 복구 후 화면이 다르면 미결이고, 화면 밖은 따로 표시한다. 이 실험에는 화면이 실제로 같은지 판별할 수 있는 고정 데이터와 정적인 배경을 사용한다. 동영상이나 시계, 전환 중인 화면 또는 입력을 받는 운영 페이지에는 쓰지 않는다. 차이가 있어도 글자의 일부나 배경 한 점만 드러났을 수 있으므로 읽기와 대비 등급은 판정하지 못한다. 기존 확인을 마친 별도 컨텍스트에서만 이 진단을 사용한다.
