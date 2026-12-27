@@ -11,3 +11,4 @@
 - 세 번째 후보는 `5873ac0`으로 반영했고 독립 Android 과제 지문을 확인한 뒤 0005를 시작했다. `runs/0005/frozen/` 동결본을 변경하지 않는다. `.local/quince5`와 `.local/tamarind5`에서 독립 제작 중이다. 제출 보관본과 두 흐름을 확인한 뒤 공통 경로를 실행하고 익명화한다. 공개 저장소에 비공개 계획과 임시 자료를 넣지 않는다.
 - 다음 Qt 기존 앱 자료는 아직 열지 않았다. `.local/loess6/request.md` `8a78f8907f50ebaeac4b5119c145b74dd2d9f6577ac7dfd3083acb15aab86279`, 기존 Main.qml `61f512fbcf970ba8d8532809128fdedc9127a7a22e054a6dcd7620338e6882e5`.
 - 재개 시 공통 규칙과 앱 지시문, 앱 Git 변경, `python3 -B lab.py status`와 최근 회차 실제 파일을 대조한다. 진행 중인 입력은 바꾸지 않는다.
+- 11:10 UTC. Android 판독 도구는 `f97e665`로 반영했다. 두 제작자가 두 작동 흐름과 최초 제출을 보존했다. 별도 [Compose JVM](research/compose/README.md)은 독립 설치와 4개 검사, 두 JVM 각 13장 일치. 너비 초과와 말줄임 표시의 오판 두 가지도 보존했다. 0005는 아직 making이며 둘의 delivery를 대조한 뒤 전용 실행과 익명 검토를 진행한다.

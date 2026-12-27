@@ -1,0 +1,43 @@
+# Kotlin Compose 데스크톱 화면을 직접 조작하기
+
+Linux x86_64의 별도 JVM에서 Kotlin 파일의 `@Composable fun App()`을 실행한다. 창 크기와 글자 크기를 바꾸면서 같은 편집 상태를 따라간다. 입력과 렌더링은 Compose 데스크톱과 CPU Skia에서 일어난다. Android 앱, OS 창, 실제 자판, 접근성 서비스까지 검증할 수는 없다.
+
+## 실행
+
+`app/`에서 Python 3.12 이상, 테스트용 Pillow와 시스템 글꼴 Noto Sans CJK KR을 사용한다. 인터넷이 필요한 설치는 한 번이다. 자체 작성한 실행용 자료만 사용한다. 앱이 임의로 접근하는 파일, 네트워크를 차단하는 도구는 아니다.
+
+```bash
+bash research/env.sh python3 -B -m research.compose.setup
+bash research/env.sh python3 -B -m unittest tests.compose_test -v
+bash research/env.sh python3 -B -m research.compose.run tests/fixtures/compose/App.kt \
+  .local/album-demo --size 360 480 --actions tests/fixtures/compose/actions.json --repeat
+```
+
+패키지 선언 없이 `App.kt`로 작성한다. Foundation, Layout, Animation, Runtime, UI를 쓸 수 있다. Material, 리소스 플러그인은 포함하지 않는다. 기본 캡처는 360×720, `initial.png`와 같은 이름의 JSON이다. `--actions` 사용 시 [배열 예시](../../tests/fixtures/compose/actions.json)처럼 캡처를 지정한다. 출력은 실험별로 새 `.local/` 하위 경로를 선택한다. 같은 이름은 대체되며 이전의 다른 파일은 남는다. `--repeat`는 한 번 빌드해 별도 작업공간의 JVM 두 개에서 PNG와 JSON의 바이트 일치까지 확인한다. 시각, 애니메이션, 지연된 작업, 노드 생성 순서에 따라 결과가 달라질 수 있다.
+
+| 한 단계의 예 | 실제로 보내는 입력 |
+| --- | --- |
+| `{"tap":[180,44]}`, `{"click":[180,44]}` | 터치와 마우스 누름·해제. 마우스는 해당 위치로 먼저 이동 |
+| `{"drag":[280,345,280,242]}`, `{"move":[22,30]}` | 터치 드래그 12구간과 마우스 이동 |
+| `{"scroll":[280,270,0,-12]}` | 마우스 위치 x, y와 가로·세로 휠 델타. 픽셀 이동량은 앱에 따라 달라짐 |
+| `{"key":"SHIFT+TAB"}`, `{"key":"CTRL+A"}` | 누름·해제. Enter, Space, 방향키, Backspace, Delete, Home, End, PageUp, PageDown, Escape도 대문자로 사용 |
+| `{"text":"겨울"}` | 초점이 있는 곳에 인쇄 가능한 기본 다국어 평면 문자를 완성형으로 순차 입력. 줄바꿈은 Enter로 별도 전송 |
+| `{"resize":[600,400]}`, `{"fontScale":1.5}` | 같은 컴포지션의 레이아웃 크기·창 정보, 글자 배율 갱신. 기본 밀도는 1 |
+| `{"wait":600}`, `{"shot":"wide"}` | 렌더 시각을 16ms 단위로 진행하거나 한 프레임과 그 시점의 트리를 보관. OS 시계나 코루틴 지연은 별도 |
+
+## 어디까지 확인할 수 있나
+
+`layers`에는 창 안 각 계층의 `merged`와 `unmerged`가 있다. 버튼 안의 문구처럼 묶음으로 읽는 값과 개별 노드를 구분한다. `bounds`는 창 안에서 잘린 뒤의 왼쪽·위·오른쪽·아래 좌표다. 아래 계층의 노드가 다른 계층에 가려져도 남을 수 있다. 선택 영역·초점·역할·문구·설명·줄 정보는 제공될 때만 기록한다. 입력이 소비됐다는 로그와 화면 속 변화, 최종 값은 각각 검토한다. 사용자 지정 드로잉, 접근성 읽기 순서와 실제 초점 표시는 직접 확인한다.
+
+같은 13단계를 두 JVM에서 실행했다. 빈 곳을 누르면 그림이 같았다. 버튼을 터치하고 Tab으로 입력칸에 갔다가 Shift+Tab으로 돌아와 Enter, 이어 마우스 클릭을 하면 0·1·2·3장으로 바뀌었다. 한글 입력, 한 글자 삭제, 전체 교체 후 `겨울`과 커서가 창 크기·배율 변경 뒤에도 남았다. 손가락으로 위로 민 다음 휠로 목록의 첫 줄이 다시 보였다.
+
+**문구 잘림을 표시 한 개로 판정할 수 없다.** 이 버전의 360폭에서 다음 두 오류를 [회귀 검사](../../tests/compose_test.py)에 고정했다.
+
+- `폭 360`은 끝까지 그려졌지만 `widthOverflow`는 참이었다. 문단 너비 328과 배치 너비 48이 달랐다.
+- 긴 앨범 이름의 끝 숫자는 바뀌어도 폭 96의 표시 영역이 픽셀까지 같았다. 실제 화면에는 `말줄임 확…`으로 보였다. `reportsEllipsis`는 거짓이고 `exceededLines`는 참이었다. `end`는 5로 전체 길이보다 짧았다. 원문, 실제 끝 위치, 부호와 두 화면의 변화를 함께 본다.
+
+## 환경의 근거와 한계
+
+- Corretto 21.0.13.1.2는 [Android 호스트 설치기](../android/setup.py)에서 JDK 부분만 재사용한다. [의존성 목록](artifacts.txt)은 Maven Central과 Google Maven의 32개 JAR을 고정한다. [Kotlin과 컴파일러 플러그인 버전](https://kotlinlang.org/docs/compose-compiler-migration-guide.html)을 2.1.21로 맞췄다. Compose Multiplatform 1.8.2와 Skiko 0.9.4.2, JVM 17 타깃으로 검증했다.
+- 독립 탐색에서는 [ImageComposeScene](https://github.com/JetBrains/compose-multiplatform-core/blob/v1.8.2/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/ImageComposeScene.skiko.kt#L127-L172)으로 터치·글자 입력을 재현했다. 이 클래스는 처음의 표면 크기로 창 정보를 만든다. 재사용 도구는 같은 [CanvasLayersComposeScene](https://github.com/JetBrains/compose-multiplatform-core/blob/v1.8.2/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/scene/CanvasLayersComposeScene.skiko.kt#L83-L100)에서 창 크기와 래스터 표면도 함께 바꾼다.
+- [PlatformContext의 관찰자](https://github.com/JetBrains/compose-multiplatform-core/blob/v1.8.2/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/platform/PlatformContext.skiko.kt#L145-L176)와 [KeyEvent 생성자](https://github.com/JetBrains/compose-multiplatform-core/blob/v1.8.2/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/input/key/KeyEvent.skiko.kt#L68-L89)는 버전에 종속된다. [배포 소스](https://repo.maven.apache.org/maven2/org/jetbrains/compose/ui/ui-desktop/1.8.2/ui-desktop-1.8.2-sources.jar)를 대조했다. 버전 교체 시 입력과 측정 오류 두 경우를 다시 확인한다.

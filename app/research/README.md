@@ -127,3 +127,7 @@ bash research/env.sh node research/storage-probe.mjs 8
 ## Android View 로컬 실행
 
 [Android 전용 안내서](android/README.md)에서 설치와 입력 명령, 화면·초점·크기 전환 검사, 적용 범위를 확인한다. Linux JVM에서 `bash research/env.sh android-setup`으로 준비한 뒤 `bash research/env.sh python3 -B -m unittest tests.android_test -v`를 실행한다. 실제 기기, Android 에뮬레이터와 APK 설치는 검증 대상에 포함되지 않는다.
+
+## Kotlin Compose 데스크톱
+
+[Compose 실행과 측정 한계](compose/README.md)에서 CPU 렌더링과 터치·키보드·글자·가변 창 검사를 재현한다. 같은 JVM에서 여러 창 크기를 오가고 두 번째 독립 JVM으로 픽셀과 접근성용 의미 정보의 일치까지 점검할 수 있다. 실제 한글 입력기나 Android 기기와 구분한다.
