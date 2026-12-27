@@ -1,0 +1,28 @@
+{
+  "stage": "closed",
+  "id": "0005",
+  "inputs": {
+    "brief": "e5405ba1670f1fc2a4cde57d3f9295817e3d275aabd712156ac4d15b35dd6c5b",
+    "bench": "5182673e368590611f0280d2d96a3975c462d8ae3a101b645d27880f4039dd3e",
+    "draft": "f862667f2d32774efcc61d3c6ca8faeb0aae852d9deaf502b48c9098d373445d"
+  },
+  "baseline": null,
+  "started": "2026-12-27T10:59:20.383460+00:00",
+  "preview": "daadd3d1341437cd6fdf35245927e7127123f5d8fc5c86af194b0c5d4d32de93",
+  "outputs": {
+    "after/out": "324f2458f07fe851752dce0cf77ae4b3ed1867d478cd3e273775ec408a9dfdc4",
+    "after/views": "eeeb8e656beff6e21e69dac6110afb6788c6956dc87efa59e5aa2d3a4321c3d6",
+    "before/out": "1467335e0e498d2a17e7d42ef11ecd3de58ef1a14f8871b7290a841aa8ee9a7f",
+    "before/views": "019e74c83dd1a1bc2a32628c201b35720634fb990e4b65468612315657ab5427",
+    "pair": "cd70fb1a86ccf1f8df088eba7025aba575d596f589d12027444f38fdacc85fc1"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "89683fd23508434fdef1cda9db8747fc3a6dbab33b47702918e1cf084096da20",
+  "decision": "hold",
+  "reason": "두 안에서 아홉 조합과 한글 교정·이어 쓰기·직전 확정 복귀가 동작했다. A는 버리기 전 확인, B는 선물을 건네는 묘사와 낭독 장면에서 앞섰다. 네 독립 검토와 실행은 runs/0005/review.md와 result.md에 기록했다.",
+  "next": "미사용 기준과 세 번째 후보를 유지해 따로 준비한 Qt 기존 앱에서 비교한다. 완성본과 편집·복귀 미리 보기를 구별하는 검사를 보강한다.",
+  "ended": "2026-12-27T11:18:19.270499+00:00"
+}
