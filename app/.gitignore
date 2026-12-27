@@ -1,0 +1,9 @@
+# 실행 잠금, 앱 전용 환경과 캐시
+/.lab.lock
+/.local/
+**/__pycache__/
+*.py[cod]
+/node_modules/
+# 원본 + 순서에서 복원하는 복제본과 오프라인 비교 페이지
+/runs/*/pair/
+/runs/*/compare.html

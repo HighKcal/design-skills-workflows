@@ -1,0 +1,20 @@
+# 앱 연구 환경
+
+이 문서의 모든 명령은 저장소의 `app/`에서 실행한다. 다른 프로젝트와 패키지 설치 경로나 브라우저를 공유하지 않는다. Python 3.10+와 Node 22+가 필요하다. Ubuntu 26.04의 Node 26.15.1, Python 3.14.4, Noto Sans CJK KR에서 시험했다.
+
+```bash
+python3 -B lab.py status
+bash research/env.sh setup
+bash research/env.sh node --test tests/mobile.test.mjs
+```
+
+`setup`은 잠금 파일에 고정된 npm 패키지를 `node_modules/`에 새로 설치한다. 전용 브라우저 2종과 캐시는 `.local/`에 둔다. Linux 시스템 라이브러리가 부족하면 해당 엔진을 미검증으로 남기고 사용 가능한 환경을 명시한다. 실행 로그, 임시 캡처와 제작 중 탐색은 `.local/`에 두고 비교에 사용한 최소한의 최종 화면만 각 회차의 views에 보존한다.
+
+## 무엇을 재현하는가
+
+- `research/mobile.mjs`는 HTML 한 파일을 새 브라우저 컨텍스트의 가상 주소로 제공한다. 각 시안에 따로 생성한다. 외부 리소스 요청과 실행 오류를 기록한다. 같은 탭의 새로고침과 새 세션의 데이터 분리를 실제로 검사한다.
+- `inspectLayout`은 가로 넘침, overflow로 잘릴 가능성이 있는 텍스트, 보이는 조작부의 중심 가림과 축이 24 CSS px보다 작은 후보를 찾는다. 겹친 모달 뒤의 배경, 아이콘의 대체 히트 영역, 의도한 말줄임 등은 직접 확인한다. 스크롤 밖 항목, 글자 사이 겹침과 키보드 초점은 별도 조작으로 살핀다.
+- `stressText`는 그 시점의 HTML 글자 크기를 계산해 2배로 덮어쓰는 변형 시험이다. 가로 320 CSS px 재배치와 분리한다. 재렌더링 뒤에는 새 화면에서 다시 적용한다. `inspectAxe`의 incomplete는 미확인으로 기록한다. 검사 결과를 접근성 인증으로 해석하지 않는다.
+- [Playwright 에뮬레이션 문서의 Introduction과 Devices](https://playwright.dev/docs/emulation)는 뷰포트, 터치 등 흉내 낼 수 있는 속성을 설명한다. headless Chromium과 Linux WebKit에서 탭 이벤트가 동작해도 모바일 웹 프로토타입 근거에 한정한다. iOS Safari, 기기 키보드, VoiceOver, 실제 손가락의 오조작을 확인하려면 별도 환경과 사용자가 필요하다.
+
+실험 변수는 W3C의 [1.4.10 재배치](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html), [1.4.4 텍스트 확대](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html), [2.4.11 초점 가림](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html), [2.5.8 표적 크기와 예외](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)에서 가져왔다. 24 CSS px 아래에도 간격 등 예외가 있고 중심이 가려졌다는 사실만으로 완전히 가려진 키보드 초점이라고 할 수 없다. 이 기준을 pt나 dp로 그대로 옮기지 않는다.
