@@ -1,0 +1,28 @@
+{
+  "stage": "closed",
+  "id": "0008",
+  "inputs": {
+    "brief": "75bd4c0d16624bb991f81c3eb78a5937f75751f4d57740942ce14cfe83645e9e",
+    "bench": "7a22737e6a3f312fd6a5bb2ccb5e8cd712843f648e424649757d27deec3a841c",
+    "draft": "7c7d41d72669213dca37920a16c17da9ca4bef3ba4bac52a882a495f7e5c322b"
+  },
+  "baseline": null,
+  "started": "2026-12-27T14:07:20.825527+00:00",
+  "preview": "d733f858313cf56866a6946a8ce17675d345573f234be68ddfdb175a3c192d07",
+  "outputs": {
+    "before/out": "b9840b515f50440e87d2a8e7b22784274955ea5ae595b15ee277fde0e18c592e",
+    "before/views": "213631dce71e444e9da4e8593f9359cfab5907a562281d9af066176a7b2b9408",
+    "after/out": "9fedce6db9175f5c394dfb081bf7e715030b950b861fcda8c299c9839d29a04a",
+    "after/views": "7e8af5b0554608398f5481f2085d4f6c22f53c6d3030657ede5e2274c2379fe2",
+    "pair": "3b003b0e776ccbb23fbf5a6a56ef15e1b626850bd58fcabf948f108aa296574f"
+  },
+  "order": [
+    "before",
+    "after"
+  ],
+  "review": "af9f24f64cbbfb2974310fb633cb4efb29742ca2310a7291983b73ea6b6dba2b",
+  "decision": "hold",
+  "reason": "0008은 점수와 승부 정정이 양쪽 모두 맞았다. 정지 선호는 갈렸고 직접 사용과 구현은 A(미사용)를 택했다. B는 5대5에서 5대4로 취소할 때 과거 자리 교대 표시를 되살렸다. runs/0008/review.md. 같은 후보의 새 두 과제에서 일관된 우세가 없어 보류한다.",
+  "next": "기록을 복원할 때 그대로 되돌릴 값과 다시 알리지 않을 사건을 분리해 시험한다. 주된 일과 인접한 일을 각각 평가하는 절차를 새 검토자로 교정하고 다음 의뢰는 새 후보를 고정한 뒤 연다.",
+  "ended": "2026-12-27T14:24:01.064995+00:00"
+}

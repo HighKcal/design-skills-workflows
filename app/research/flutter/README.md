@@ -8,7 +8,7 @@ Linux x86_64의 Flutter 테스트 셸에서 실제 위젯을 컴파일하고 [Wi
 
 ```bash
 bash research/env.sh python3 -B -m research.flutter.setup
-bash research/env.sh python3 -B -m unittest tests.flutter_test -v
+bash research/env.sh python3 -B -m unittest tests.flutter_test tests.crossing_test tests.batch_test -v
 bash research/env.sh python3 -B -m research.flutter.run tests/fixtures/flutter/main.dart .local/places --dpr 1.5 --actions tests/fixtures/flutter/actions.json --repeat
 ```
 
@@ -82,3 +82,21 @@ bash research/env.sh python3 -B -m unittest tests.crossing_test -v
 마지막 세 경우에서 **500ms의 PNG와 JSON은 모두 같았다**. 352ms에 누르고 368ms에 떼는 16ms 차이로도 갈렸다. x=110에서 300ms에 누른 채 400ms에 빈 배경을 지나고 500ms에 떼면 A가 수락했다. 같은 위치에 400ms에 새로 누르면 아무 일도 없었다. x=180에서 400ms에 새로 누르면 A와 B의 의미 노드가 같은 사각형에 `tap`, `hidden=false`를 가져도 B가 수락했다.
 
 [Flutter의 포인터 전달](https://api.flutter.dev/flutter/gestures/GestureBinding/handlePointerEvent.html)은 누름에서 새로 대상을 찾고, 이동과 뗌에는 앞서 찾은 결과를 사용한다. 이후 [제스처 간 경쟁](https://docs.flutter.dev/ui/interactivity/gestures#gesture-disambiguation)에 따라 최종 동작이 달라질 수 있다. 새 터치와 이미 시작한 터치를 나누고 실제 실행된 변화를 확인한다. 위젯의 교체, 손가락을 움직이는 드래그, 실기 지연은 이 대조에서 다루지 않았다.
+
+## 같은 파일로 서로 영향을 주지 않는 여러 조작을 시험하기
+
+[batch](batch.py)는 `main.dart`를 한 번 컴파일한 뒤 조작 목록마다 새 테스트 셸을 연다. 런타임·준비된 앱은 같아도 홈·임시 디렉터리와 프로세스는 별도다. 기본값으로 각 목록을 한 번 더 재생하고 프레임과 입력 기록을 모두 대조한다. 각 장면의 위젯 트리와 PNG가 완성돼야 결과 디렉터리를 만든다. 이 방법으로 [점수판](../../runs/0008/result.md)에서 여러 경기를 새로 시작했다.
+
+```bash
+bash research/env.sh python3 -B - <<'PY'
+from research.flutter.batch import batch
+press = {"tap": [90, 175]}
+batch("tests/fixtures/flutter/main.dart", ".local/independent", 360, 720, {
+    "twice": [press, press, {"shot": "end"}],
+    "once": [press, {"shot": "end"}],
+    "start": [{"shot": "end"}],
+})
+PY
+```
+
+[회귀 검사](../../tests/batch_test.py)는 두 번 눌러 1, 다음 프로세스에서 한 번 눌러 0, 새로 시작해 0을 확인한다. 마지막 두 경우 화면은 같고 입력 기록은 다르다. 두 번째 목록에서 연결되지 않은 입력기로 편집을 시도하면 첫 목록까지 결과를 내보내지 않는다. 같은 세션을 이어 가야 하는 화면 크기 변경은 한 목록에 함께 넣는다.
