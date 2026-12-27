@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { selectCase } from './gallery-controls.mjs'
 import { fileURLToPath } from 'node:url'
 import { realpath,stat } from 'node:fs/promises'
 import { screens,settle,withBrowser } from '../research/browser.mjs'
@@ -9,13 +10,16 @@ import { distanceControl } from '../runs/0003/checks/distance.mjs'
 import { readers } from '../runs/0003/checks/theatre.mjs'
 import { expectedStage,stageValues } from '../runs/0003/checks/reading.mjs'
 import { views } from '../runs/0003/checks/fair.mjs'
+import { storyUI,choose } from '../runs/0004/checks/story.mjs'
+import { objectUI } from '../runs/0004/checks/objects.mjs'
+import { prepareSheet } from '../runs/0004/checks/object-scenes.mjs'
 
 const web=fileURLToPath(new URL('../',import.meta.url))
 const gallery=new URL('../gallery/index.html',import.meta.url)
 const devices=[['desktop',1440,900],['mobile',390,844]]
 const tasks=[
   ['cinema','0001',1],['print','0001',1],['journal','0002',2],['stock','0002',2],
-  ['theatre','0003',2],['fair','0003',2]
+  ['theatre','0003',2],['fair','0003',2],['story','0004',2],['objects','0004',2]
 ]
 
 async function checkLinks(page) {
@@ -68,8 +72,7 @@ for(const engine of ['chromium','firefox','webkit']){
           assert.ok(await method.evaluate(node=>node===document.activeElement))
           assert.deepEqual(await page.locator('#cases button').evaluateAll(rows=>rows.map(b=>b.dataset.id)),tasks.map(t=>t[0]))
           for (const [key,id,repeats] of tasks) {
-            const row=page.locator('[data-id="'+key+'"]')
-            await row.click()
+            const row=await selectCase(page,key)
             assert.equal(await row.getAttribute('aria-pressed'),'true')
             assert.equal(await page.locator('#round').isVisible(),repeats>1)
             assert.equal(await page.locator('#start').isVisible(),key==='journal')
@@ -136,6 +139,15 @@ for(const engine of ['chromium','firefox','webkit']){
                     assert.equal(state.selected,'11:00')
                     assert.equal(state.rows.find(r=>r.start===state.selected).total,45)
                   }
+                  if(key==='story'){
+                    const ui=await storyUI(real)
+                    for(const i of [1,3])await choose(ui,i)
+                  }
+                  if(key==='objects'){
+                    const ui=await objectUI(real)
+                    await prepareSheet(ui)
+                    assert.ok(await ui.save.isEnabled())
+                  }
                   await real.close()
                 }
               }
@@ -152,7 +164,7 @@ for(const engine of ['chromium','firefox','webkit']){
       const page=await browser.newPage({viewport:screens[1],reducedMotion:'reduce'})
       await page.goto(gallery.href+'?case=stock&round=2&edition=original')
       assert.ok((await loaded(page)).url().endsWith('/frozen/brief/stock/index.html'))
-      await page.locator('[data-id=theatre]').click()
+      await selectCase(page,'theatre')
       assert.equal(await page.locator('#editions [value="2"]').isVisible(),false)
       assert.equal(await page.locator('#editions [aria-pressed=true]').getAttribute('value'),'1')
       assert.ok((await loaded(page)).url().endsWith('/after/out/theatre2/index.html'))
@@ -180,7 +192,7 @@ for(const engine of ['chromium','firefox','webkit']){
       })
       await page.goto(gallery.href)
       for(const id of ['cinema','journal','stock']){
-        await page.locator('[data-id="'+id+'"]').click()
+        await selectCase(page,id)
         await loaded(page)
         for(const width of [320,1440,390,768,1024,380,760,761,390,521,519,964,1280,980,982,850,411]){
           await page.setViewportSize({width,height:740})
@@ -207,7 +219,7 @@ for(const engine of ['chromium','firefox','webkit']){
       const page=await browser.newPage({viewport:screens[3],reducedMotion:'reduce',locale:'ko-KR'})
       await page.goto(gallery.href)
       for(const [key] of tasks){
-        await page.locator('[data-id="'+key+'"]').click()
+        await selectCase(page,key)
         for(const factor of [1.25,1.5,2]){
           // Stress explicit font sizes. This does not emulate a device's text settings.
           const targets=page.locator('#name,#open,#purpose,#editions button:visible,#decision-title,#decision,#caption,#device-note')
@@ -238,7 +250,7 @@ for(const engine of ['chromium','firefox','webkit']){
       const page=await browser.newPage({viewport:screens[1],reducedMotion:'reduce'})
       page.setDefaultTimeout(5000)
       await page.goto(gallery.href)
-      await page.locator('[data-id="journal"]').click()
+      await selectCase(page,'journal')
       const scene=page.locator('#start')
       await scene.focus()
       const y=await page.evaluate(()=>scrollY)
@@ -277,7 +289,7 @@ for(const engine of ['chromium','firefox','webkit']){
       const real=await launch(page)
       assert.ok(real.url().endsWith('journal2/index.html#index-037'))
       await real.close()
-      await page.locator('[data-id="cinema"]').click()
+      await selectCase(page,'cinema')
       assert.ok((await loaded(page)).url().endsWith('cinema/index.html'))
       await page.close()
     })

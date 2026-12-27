@@ -85,6 +85,40 @@ const cases=[
         evidence:'40분과 11시를 고르면 두 행사에 25분과 20분씩 겹칩니다. 두 안 모두 Chromium에서 뒤로 돌아온 다음에는 복사 전에 다른 조건을 한 번 거쳐 다시 선택해야 할 수 있습니다.'
       }
     ]
+  },
+  {
+    key:'story',name:'손가락으로 걷는 저녁',scope:'산책 소식지',run:'0004',brief:'story/brief',
+    purpose:'마지막 두 장의 물에 비친 얼굴을 보고, 단짝에게 건넬 산책 제안을 골라 봅니다.',
+    outcome:'기존 방식 유지',
+    rounds:[
+      {
+        versions:['마지막 두 장을 한 창에 펼쳐 보기','고른 사진을 초대장에 담아 확인'],
+        comparison:'기준은 마지막 두 장을 나란히 확대하고 선택지에서 장면 이름을 먼저 읽을 수 있습니다. 후보는 초대장에 사진을 한 번 더 실어 무엇을 골랐는지 확인하기 좋았습니다.',
+        evidence:'휴대폰 크기에서 시작한 두 검토자 모두 기준을 더 명료하게 봤습니다. 사진을 바꾸기 전과 바꾼 뒤 각각 어디에서 02의 제목을 찾을 수 있는지 확인해 보세요.'
+      },
+      {
+        versions:['사진 속 한 곳을 눌러 크게 보기','수면 높이를 맞춘 두 사진과 글 함께 읽기'],
+        comparison:'후보는 확대할 때도 사진 곁에 글이 남습니다. 네 검토자 모두 명료성과 시각 완성도에서 후보를 골랐습니다. 그중 세 명은 반사된 눈을 직접 크게 키워 보는 기준을 다시 읽고 싶어 했습니다.',
+        evidence:'후보의 창을 320px로 줄이고 글자 크기를 두 배로 키우면 전체 보기와 사진 설명이 겹쳤습니다. 본문의 끝과 출처 영역에서도 겹침이 있었습니다.'
+      }
+    ]
+  },
+  {
+    key:'objects',name:'Saturday paper cuts',scope:'종이 오리기 수업지',run:'0004',brief:'objects/brief',
+    purpose:'칼코등이의 무늬를 살피고, 두 사진의 번호와 따라 그릴 부분을 메모해 수업지로 받습니다.',
+    outcome:'기존 방식 유지',
+    rounds:[
+      {
+        versions:['큰 사진 옆에서 두 과제의 메모 대조','무늬를 두 배로 보고 교체할 사진 확인'],
+        comparison:'후보에서 Detail을 누르면 잎 주변의 구멍 다섯 개가 한눈에 들어옵니다. 기준은 넓은 화면에서 사진을 원하는 곳까지 끌어 놓고 곁에서 글을 쓰기 좋았습니다.',
+        evidence:'사진 하나를 바꾸면 두 안 모두 그 사진의 메모만 비웁니다. 드문 줄바꿈 문자 하나만 붙여넣어 다시 받으려 하자 후보는 막았고 기준은 파일을 만들었습니다.'
+      },
+      {
+        versions:['축소판과 큰 사진에서 수업지 번호까지 대조','무늬의 세부로 이동하고 교체 전 이름 확인'],
+        comparison:'기준은 큰 사진과 수업지의 번호를 함께 보고 메모를 고칠 수 있습니다. 후보는 바꿀 사진 두 장을 확인하고 나서 새 메모를 적기 쉬웠습니다.',
+        evidence:'후보에서 46.122.14의 추천 확대를 열면 구멍 하나가 거의 잘렸습니다. 4배에서 한 단계씩 줄이면서 다섯 윤곽이 모두 보이는 시점을 찾아보세요.'
+      }
+    ]
   }
 ]
 const $=id=>document.getElementById(id)
@@ -99,6 +133,16 @@ let start=''
 const repeated=item=>Boolean(item.rounds)
 function updateCase(item){
   selection=item
+  const position=cases.indexOf(item)+1
+  const count=position+' / '+cases.length
+  $('case-count').textContent=count
+  $('case-notice').textContent=item.name+' · '+item.scope+' · '+count
+  for(const [id,d] of [['case-prev',-1],['case-next',1]]){
+    const next=cases[(position-1+d+cases.length)%cases.length]
+    const hint=(d<0?'이전':'다음')+' 실험 · '+next.name
+    $(id).setAttribute('aria-label',hint)
+    $(id).title=hint
+  }
   if(!item.original&&edition===2)edition=1
   $('options').hidden=!repeated(item)
   $('start').hidden=item.key!=='journal'
@@ -215,9 +259,43 @@ for (const [i,item] of cases.entries()){
   b.dataset.id=item.key
   b.innerHTML='<span class="number" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span>'+
     '<span class="text"><strong>'+item.name+'</strong><small>'+item.scope+'</small></span>'+icon('forward')
-  b.onclick=()=>updateCase(item)
+  b.onclick=()=>{foldList();updateCase(item)}
   $('cases').append(b)
 }
+function listVisible(open){
+  $('case-menu').setAttribute('aria-expanded',String(open))
+  $('cases').hidden=!open
+}
+function alignCatalogue(){
+  const active=document.activeElement
+  const inList=$('cases').contains(active)
+  listVisible(!narrow.matches||inList)
+  if(!narrow.matches&&$('case-bar').contains(active)){
+    $('cases').querySelector('[aria-pressed="true"]')?.focus()
+  }
+}
+function foldList(){
+  if(!narrow.matches)return
+  listVisible(false)
+  $('case-menu').focus()
+}
+function stepCase(delta){
+  const index=cases.indexOf(selection)
+  const item=cases[(index+cases.length+delta)%cases.length]
+  if(!$('cases').hidden)listVisible(false)
+  updateCase(item)
+  rememberEntry()
+}
+$('case-menu').onclick=()=>listVisible($('cases').hidden)
+$('case-prev').onclick=()=>stepCase(-1)
+$('case-next').onclick=()=>stepCase(1)
+document.querySelector('.case-picker').addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!$('cases').hidden&&narrow.matches){
+    event.preventDefault()
+    foldList()
+  }
+})
+narrow.addEventListener('change',alignCatalogue)
 for(const [i,name] of names.entries()){
   const b=document.createElement('button')
   b.value=i
@@ -235,7 +313,7 @@ $('dismiss').onclick=()=>method.close()
 // Only known cases and options affect the preview, including links opened from disk.
 function restoreEntry(){
   const params=new URLSearchParams(location.search)
-  const saved=history.state?.gallery
+  const saved=pending.get(location.href)??history.state?.gallery
   const item=cases.find(c=>c.key===(saved?.key??params.get('case')))??cases[0]
   const initialRound=repeated(item)&&params.get('round')==='2'?2:1
   round=(saved?.round??initialRound)===2?2:1
@@ -250,24 +328,54 @@ function alignOptions(){
   $('round').value=String(round)
   $('start').value=start
 }
-function rememberEntry(){
-  // Keep this tab's selection together without writing storage or adding a Back step.
-  const gallery={key:selection.key,round,edition,start,device}
-  try{history.replaceState({gallery},'')}
-  catch(error){if(error.name!=='SecurityError')throw error}
+// Preserve ordinary changes immediately. Fast switches can hit the browser's
+// history limit. Keep the latest choice for each of this page's two positions.
+const pending=new Map()
+let writes=[]
+let saveLater
+function saveChoice(immediate=false){
+  clearTimeout(saveLater)
+  const address=location.href
+  const gallery=pending.get(address)
+  if(!gallery)return
+  const now=performance.now()
+  writes=writes.filter(t=>now-t<1000)
+  const previous=history.state?.gallery
+  if(previous&&Object.keys(gallery).every(key=>gallery[key]===previous[key])){
+    pending.delete(address)
+    return
+  }
+  if(!immediate&&writes.length>=6){
+    saveLater=setTimeout(()=>saveChoice(),Math.ceil(1000-now+writes[0]))
+    return
+  }
+  pending.delete(address)
+  try{
+    history.replaceState({gallery},'')
+    writes.push(now)
+  }catch(error){if(error.name!=='SecurityError')throw error}
 }
+function rememberEntry(){
+  pending.set(location.href,{key:selection.key,round,edition,start,device})
+  saveChoice()
+}
+document.querySelector('a[href="#findings"]').addEventListener('click',()=>saveChoice(true))
+window.addEventListener('pagehide',()=>saveChoice(true))
 for(const id of ['cases','editions','devices'])$(id).addEventListener('click',event=>{
   if(event.target.closest('button'))rememberEntry()
 })
 $('options').addEventListener('change',rememberEntry)
 restoreEntry()
+alignCatalogue()
 // Browsers can restore a select separately after the page's scripts have run.
 window.addEventListener('pageshow',()=>requestAnimationFrame(alignOptions))
 // A new #findings entry has no state yet. Back and Forward can also revisit
 // an entry with a different comparison without reloading the outer document.
 window.addEventListener('hashchange',()=>{
-  if(history.state?.gallery)restoreEntry()
-  else rememberEntry()
+  if(pending.has(location.href)||history.state?.gallery){
+    restoreEntry()
+    saveChoice()
+  }else rememberEntry()
   requestAnimationFrame(alignOptions)
 })
 // The frame sets the stage height. Never resize it from inside the same delivery.

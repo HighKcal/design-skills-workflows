@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { selectCase } from './gallery-controls.mjs'
 import { screens, settle, withBrowser } from '../research/browser.mjs'
 
 const home=new URL('../gallery/index.html',import.meta.url)
@@ -7,7 +8,9 @@ const cases=[
   {key:'journal',run:'0002',round:2,start:'#index-037',version:0},
   {key:'fair',run:'0003',round:2,start:'',version:0},
   {key:'stock',run:'0002',round:1,start:'',version:2},
-  {key:'theatre',run:'0003',round:1,start:'',version:1}
+  {key:'theatre',run:'0003',round:1,start:'',version:1},
+  {key:'story',run:'0004',round:2,start:'',version:1},
+  {key:'objects',run:'0004',round:1,start:'',version:0}
 ]
 for(const engine of ['chromium','firefox','webkit']){
   test(engine+' gallery controls and loaded page agree on return',async()=>{
@@ -20,7 +23,7 @@ for(const engine of ['chromium','firefox','webkit']){
       for(const {key,run,round,start,version} of cases){
         const path=version===2?'frozen/brief/'+key:(version?'after':'before')+'/out/'+key+round
         const expected=new URL('../runs/'+run+'/'+path+'/index.html'+start,home).href
-        await page.locator('[data-id="'+key+'"]').click()
+        await selectCase(page,key)
         await page.locator('#round').selectOption(String(round))
         if(key==='journal')await page.locator('#start').selectOption(start)
         await page.locator('#editions [value="'+version+'"]').click()
@@ -75,7 +78,7 @@ for(const engine of ['chromium','firefox','webkit']){
         await frame.waitForURL(expected)
       }
       await page.goto(home.href)
-      await page.locator('[data-id=fair]').click()
+      await selectCase(page,'fair')
       await page.locator('#round').selectOption('2')
       await page.locator('a[href="#findings"]').click()
       await page.waitForURL(home.href+'#findings')
@@ -83,7 +86,7 @@ for(const engine of ['chromium','firefox','webkit']){
       await page.goto('about:blank')
       await page.goBack()
       await expectTrial('fair','0003/after/out/fair2')
-      await page.locator('[data-id=theatre]').click()
+      await selectCase(page,'theatre')
       await page.locator('#editions [value="0"]').click()
       await expectTrial('theatre','0003/before/out/theatre2')
       await page.goBack()
