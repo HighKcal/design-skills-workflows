@@ -1,0 +1,112 @@
+{
+  "name": "web-craft",
+  "description": "사진으로 이야기하거나 대상을 고르는 웹사이트에서 사진의 구도, 순서, 글·조작부와의 배치를 설계하고 구현할 때 사용한다. 사진 기사, 사진 중심 소개 페이지, 상품·작품을 눈으로 비교하는 웹 화면이 해당한다. 단순 파일 교체, 사진 생성·보정만 하는 작업, 조사·진단만 하는 요청, 웹 구현 없는 시안·네이티브 앱에는 쓰지 않는다.",
+  "requests": {
+    "s01": "After our spring exhibition, publish a photo essay on our site using the reporter’s field notes and images. Build the whole page in Astro.",
+    "s02": "스튜디오 웹에 올릴 네거티브 스캔 사진들의 먼지 자국만 지워 줘. 파일은 TIFF로.",
+    "s03": "상품 썸네일 경로의 오타로 깨져. products.json의 파일 확장자 1곳만 바꿔줘.",
+    "s04": "Place our new photo of a shipyard strike on the homepage. On a phone the banner cuts out the picket signs. Fix the template.",
+    "s05": "매장 세 곳의 사진이 있는 우리 앱에서 어느 지점에 야외 좌석이 있는지 보고 예약하게 만들어 줘.",
+    "s06": "카페 예약 웹의 잔여 좌석 계산이 새벽에 틀려. 사진과 예약 화면은 그대로 두고 API를 고쳐 줘.",
+    "s07": "Create a responsive portfolio in HTML where a visitor can compare the final photographs with a contact sheet before sending an enquiry.",
+    "s08": "Compare the web design of five sports brands. Which homepages have the best sports photography? Just give me a short report.",
+    "s09": "우리 웹 쇼핑몰에 두 직조 방식의 차이를 가까이서 보며 고를 수 있는 원단 비교 화면을 만들어줘. 촬영한 확대컷은 준비돼 있어.",
+    "s10": "Build an iPhone photo browser in SwiftUI. Reuse the site’s colors.",
+    "s11": "이번 주 메일은 여행 사진을 크게 쓰자. Outlook용 HTML 이메일이 필요해.",
+    "s12": "We have the words and some portraits. Put together a new speaker page in our web project. Let organizers find each presenter by face and add them to the shortlist.",
+    "s13": "식당 웹사이트에서 사진이 바뀌면 흰 글자도 잘 보이게 레이아웃과 CSS를 손봐 줘.",
+    "s14": "Update the JavaScript photo carousel so the right arrow works again. Keep the design and picture sequence exactly as they are.",
+    "s15": "사진 대신 SVG 아이콘으로 된 행사 달력 웹페이지를 만들어줘.",
+    "s16": "새 브랜드의 첫 화면을 만들어줘. 이번에는 긴 복도 사진 한 장이 주인공이야. 어떤 플랫폼으로 만들지는 곧 정할게.",
+    "s17": "Create a printable PDF photographer’s lookbook and a matching live web gallery. The client must be able to open each shot in the browser.",
+    "s18": "웹용 이미지 파일만 만들어 줘. 열차가 지나가는 순간을 보여주는 가로형 사진이 필요해.",
+    "s19": "Turn these annotated before-and-after street photographs into an interactive feature for the city newspaper website.",
+    "s20": "기존 화면 설계는 유지해. 직원 상세 웹페이지의 프로필 사진에 적절한 대체 텍스트만 추가해 줘."
+  },
+  "expected": {
+    "apply": [
+      "s01",
+      "s04",
+      "s07",
+      "s09",
+      "s12",
+      "s13",
+      "s17",
+      "s19"
+    ],
+    "skip": [
+      "s02",
+      "s03",
+      "s06",
+      "s08",
+      "s10",
+      "s11",
+      "s14",
+      "s15",
+      "s18",
+      "s20"
+    ],
+    "unclear": [
+      "s05",
+      "s16"
+    ]
+  },
+  "classifications": [
+    {
+      "apply": [
+        "s01",
+        "s04",
+        "s07",
+        "s09",
+        "s12",
+        "s13",
+        "s17",
+        "s19"
+      ],
+      "skip": [
+        "s02",
+        "s03",
+        "s06",
+        "s08",
+        "s10",
+        "s11",
+        "s14",
+        "s15",
+        "s18",
+        "s20"
+      ],
+      "unclear": [
+        "s05",
+        "s16"
+      ]
+    },
+    {
+      "apply": [
+        "s01",
+        "s04",
+        "s07",
+        "s09",
+        "s12",
+        "s13",
+        "s17",
+        "s19"
+      ],
+      "skip": [
+        "s02",
+        "s03",
+        "s06",
+        "s08",
+        "s10",
+        "s11",
+        "s14",
+        "s15",
+        "s18",
+        "s20"
+      ],
+      "unclear": [
+        "s05",
+        "s16"
+      ]
+    }
+  ]
+}
