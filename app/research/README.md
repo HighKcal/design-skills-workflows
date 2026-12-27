@@ -73,3 +73,17 @@ python3 -B -m research.submit .local/maker/main.py delivery
 ```
 
 각 제작자는 자기 작업 폴더와 입력 파일명을 쓴다. `first`는 초기 구현을, `delivery`는 보정한 결과 또는 변경이 필요 없었던 같은 파일을 복사한다. 도구가 출력한 두 지문을 보관하고 실제 비교 전 `submissions/delivery/` 사본을 다시 대조한다. 저장 단계는 덮어쓰지 않으며, 원본 파일을 계속 편집해도 제출본에는 반영되지 않는다. 이는 우발적 오염을 줄이는 절차다. 실제 수정 횟수를 추론하거나 사용자 개입을 차단하지는 않는다.
+
+## Linux Qt Quick 앱 조작
+
+```bash
+bash research/env.sh qt-setup
+bash research/env.sh qt -m unittest tests.quick_test -v
+bash research/env.sh qt -m research.quick tests/fixtures/Counter.qml --size 360 720 --click 180 360 --save .local/counter.png
+```
+
+- Ubuntu x86_64에 설치된 uv 0.14.0과 /usr/bin/python3로 검증했다. [PySide6-Essentials](https://pypi.org/project/PySide6-Essentials/)와 shiboken6의 Linux x86_64 휠만 지문을 고정해 `.local/qt`에 복사한다. glibc 2.34+, CPython 3.10~3.15 범위의 해당 휠을 쓸 수 있는 환경용이다. 영구 프로젝트나 가상환경을 상위에서 찾지 않는다.
+- `bash research/env.sh qt` 뒤에 Python 인자를 준다. 단일 최상위 Qt Quick 창, Qt 플랫폼 offscreen, Basic 컨트롤 스타일, [소프트웨어 렌더러](https://doc.qt.io/qt-6/qtquick-visualcanvas-adaptations-software.html)를 쓴다. Qt 6.12.1에서 실제로 해당 렌더러인지 확인한다. 셰이더 효과와 하드웨어 가속 글자 변환은 이 환경에서 판단할 수 없다. 설정 경로는 프로세스마다 분리한다. 프로젝트에서 검토한 로컬 자료만 실행한다. 코드를 격리하는 보안 도구는 아니다.
+- `with session(source, width, height) as q`에서 [QTest의 QWindow 입력](https://doc.qt.io/qt-6/qtest.html#mouseClick-1)으로 클릭과 키 입력을 보낸다. `q.resize`의 실제 할당, `q.grab()`의 창 이미지, `q.tree()`의 텍스트·위치, [activeFocusItem](https://doc.qt.io/qt-6/qquickwindow.html#activeFocusItem-prop)을 함께 본다. 기본 대기는 100ms라 더 긴 전환에는 완료 조건을 별도로 기다린다. 클릭을 가로채는 층이 있어도 버튼의 enabled는 참일 수 있다. 버튼을 덮은 교정 시험에서 마우스와 Space의 결과가 갈리는지 확인한다.
+- Qt [ListView의 delegate 생명주기와 forceLayout](https://doc.qt.io/qt-6/qml-qtquick-listview.html#avoid-storing-state-in-delegates)을 참고한다. 스크롤 뒤 사라질 수 있는 자식 표시는 재진입할 때 다시 읽는다. 모델 변경과 화면 갱신 사이에 프레임 차이가 날 수 있다.
+- Qt 전용 시험은 기본 Python 탐색 시험과 분리한다. 실제 Linux 그래픽 세션이 있다면 `bash research/env.sh qt-window 경로/Main.qml`로 실행할 수 있다. 여기서 검증한 범위는 offscreen 창의 합성 입력과 소프트웨어 픽셀이다. 실제 터치·모바일 OS·입력기·보조기기·화면 밀도와 물리적 길이는 별도 검증이 필요하다.

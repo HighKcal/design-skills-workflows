@@ -35,3 +35,23 @@
 [OpenAI의 평가 절차](https://developers.openai.com/blog/eval-skills)에서 호출 신호와 작업 중 회귀를 나누고, [Anthropic의 기준 비교](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md) 중 ‘Spawn all runs’에서 같은 요청과 이전 버전 보존을 참고했다. [Stitch의 다음 프롬프트 인수인계](https://github.com/google-labs-code/stitch-skills/blob/main/plugins/stitch-utilities/skills/stitch-loop/SKILL.md)는 이 저장소의 NEXT.md와 회차 상태 대조로 옮겼다. [피드백의 회귀 테스트화](https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop)는 확인한 실패를 다음 신규 과제와 분리해 재검사하는 데만 쓴다. 외부 실행기나 자동 일정은 사용하지 않는다.
 
 다음 질문은 같은 대상의 상태를 읽는 단서가 조작을 방해하지 않으면서도 오래 남는가다. 일반 이용자의 호평을 특정 스타일의 정답으로 쓰지 않는다. 새 과제는 공개 사례의 UI·콘텐츠를 복제하지 않으며 연구자 외에는 판정 기준을 제공하지 않는다.
+
+## 5. 작업물을 판독하는 순간과 조작하는 순간
+
+첫 두 실험의 독립 검토가 갈린 뒤 사용자가 도구를 **찾고**, 값을 **조절하고**, 작업을 **다시 판독하는** 순간을 구분했다. 다음 과제에서는 같은 작업물의 움직임과 수치가 각각 맞는지, 판독할 곳을 조작 표시가 가리는지 확인한다.
+
+| 원문과 위치 | 무엇을 확인했나 | 무엇을 바꾸나 |
+|---|---|---|
+| [Snapseed 사용자의 원글](https://www.reddit.com/r/snapseed/comments/1ndr9x7/hey_snapseed_team_thank_you_for_undoing_the/), [제작진 계정의 설명](https://www.reddit.com/r/snapseed/comments/1ndr9x7/comment/nemgbca/), [사용자 d-a-v-e-의 재시험](https://www.reddit.com/r/snapseed/comments/1ndr9x7/comment/nes65nj/) | 사용자는 예시 사진의 색 때문에 작업에 집중하기 어렵다고 했다. 제작진은 Selective 조절 중에 표시점을 숨기도록 바꿨다고 설명했다. 사용자는 한쪽이 어두운 사진에서 흰 원이 사라지니 이전처럼 미리보기를 반복하지 않아도 균형을 보기 쉬웠다고 했다. | 선택해야 할 때와 미세하게 비교할 때 같은 표시가 유익한지 다시 본다. 이 한 사례로 모든 보조선을 없애지 않는다. |
+| [Obsidian의 모바일 1.16 소개](https://obsidian.md/changelog/2026-12-22-mobile-v1.16.2/), [iiz의 요청](https://forum.obsidian.md/t/allow-multiple-rows-and-adjustable-button-density-in-the-native-mobile-editor-toolbar/123375), [외부 키보드 사용자의 반례](https://forum.obsidian.md/t/mobile-option-to-hide-mobile-toolbar-if-an-external-keyboard-is-attached/27114) | iiz는 명령 목록과 새 편집 도구를 반기면서도 본인의 이전 플러그인 구성에서 20개였던 즉시 보이는 명령이 7개로 줄었다고 했다. 다른 시기의 외부 키보드 사용자는 가용 공간을 되찾으려 툴바를 숨기고 싶어 했다. | 한 번 보이는 수를 높일수록 좋다는 규칙을 쓰지 않는다. 실제 연속 작업 중 도구를 다시 찾는 횟수와 작업물의 가용 면적을 같이 본다. 기기·버전이 달라 수치는 직접 비교할 수 없다. |
+| [Figma UI3 사용자 게시물](https://forum.figma.com/share-your-feedback-26/ui3-feedback-3058/index6.html), [제작진의 Docked panels와 Blend modes 회고](https://www.figma.com/blog/our-approach-to-designing-ui3/) | 창 가장자리의 틈이 거슬린다는 사용자가 있었다. 제작진은 공개 베타 피드백 후 양옆 패널을 고정하고 일부 다른 맥락에서는 띄운 채로 뒀다. 혼합 모드를 아이콘만으로 바꾸면 현재 값을 보려고 툴팁을 기다려야 해 기본값과 달라질 때 메뉴를 노출했다. | 작은 폭에서도 바뀐 값을 확인하기 위해 다시 열어야 하는지 검사한다. 데스크톱 편집기에서의 패널 위치를 앱 공통 지침으로 고정하지 않는다. |
+| [Flighty 호주 App Store, Mateuss.siedi의 후기](https://apps.apple.com/au/app/flighty-live-flight-tracker/id1358823008?platform=iphone&see-all=reviews) | 한눈에 파악하기 좋은 실시간 현황과 Dynamic Island 표현을 호평한 사람이 탑승구 정보가 나타나지 않았던 일도 적었다. 원인에 대한 본인 추정은 확인하지 못했다. | 눈에 잘 들어오는 표면과 필요한 값이 온전한지는 따로 본다. 아직 없는 값과 확인된 0을 구분한다. |
+| [Brehmer 등, 그림 5와 8 및 4.4절](https://arxiv.org/pdf/1907.03919#page=6) | 휴대폰으로 추세를 비교한 96명의 실험에서 움직이는 그래프 쪽 자신감과 주관적 용이성이 높았다. 작은 정적 그래프를 나란히 본 쪽이 9개 중 7개 과제에서 빨랐다. 정확도가 더 높은 쪽은 과제별로 달랐다. 움직이는 쪽은 첫 12.5초 재생을 기다려야 했다. | 흥미, 자신감, 정확한 결과와 시간은 별개다. 출처의 참가자 수와 시간은 이번 AI 검토에 합산하지 않는다. |
+
+## 6. 초점이 사라진 뒤의 플랫폼 차이
+
+0001에서 필터로 행이 사라졌을 때, 0002에서 마지막 천이 소진됐을 때 초점이 어디에 갔는지 다시 봤다. 다음 표는 공식 설명과 소스 수준에서 확인한 **추가 시험의 근거**다. 이번 Linux 실행으로 검증한 플랫폼 범위는 [환경 기록](README.md)에 따로 적었다.
+
+- AndroidX [삭제 후 복원 대조 코드](https://android.googlesource.com/platform/frameworks/support/+/bc97baf5bf9f9cddbfaeeba5758104f90fb7a8ba/compose/ui/ui/src/androidInstrumentedTest/kotlin/androidx/compose/ui/focus/FocusRestorerTest.kt#396)는 자식 3에 초점을 둔 뒤 해제하고 삭제한다. 부모에 다시 요청했을 때 정한 대체 자식 2가 초점을 받는다. [그룹의 복원 지침](https://developer.android.com/develop/ui/compose/touch-input/focus/focus-restoration)대로 재진입과 삭제 직후를 별개로 시험한다. [상태 복원 시험](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/StateRestorationTester)은 로컬 상태에 한정돼 Activity 콜백의 근거로 쓸 수 없다.
+- React Native [FlatList의 selectedId 예제](https://reactnative.dev/docs/flatlist)에서는 목록 항목과 선택 상태 변경이 함께 반영되도록 extraData를 넘긴다. [Modal의 onRequestClose](https://reactnative.dev/docs/modal#onrequestclose)가 열려 있을 때 Android BackHandler 이벤트가 발생하지 않는다는 설명을 근거로 창이 열린 상태와 닫힌 뒤를 나눠 검증한다.
+- Flutter의 [접근성 초점](https://api.flutter.dev/flutter/semantics/SemanticsProperties/onDidGainAccessibilityFocus.html)은 입력 초점과 다른 노드에 있을 수 있다. [PopScope](https://api.flutter.dev/flutter/widgets/PopScope-class.html)로 팝을 막았을 때 Android와 Cupertino 경로의 iOS에서는 시도 콜백 여부마저 다르다. [restartAndRestore](https://api.flutter.dev/flutter/flutter_test/WidgetTester/restartAndRestore.html)는 직렬화한 자료로 위젯 트리를 다시 만든다. 선택, 입력, 접근성, 스크롤과 영속 상태를 각각 관찰한 만큼만 보고한다.
