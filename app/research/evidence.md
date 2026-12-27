@@ -173,3 +173,21 @@
 - [Swipe Scoreboard의 App Store 후기](https://apps.apple.com/us/app/swipe-scoreboard/id570334395?platform=ipad&see-all=reviews)에서 ScottC--는 기기를 자신과 선수들에게 번갈아 돌려 보여 줄 때의 좌우 전환을, delittlenuggett은 자리 교대 뒤 색의 대응과 잘못된 기록의 정정을 호평했다. [Scoreboard Volleyball의 Google Play 후기](https://play.google.com/store/apps/details?id=com.o_taiji.digitimer11)에서 2018년 10월 20일 이용자는 좌우를 바꿀 때 과거 점수까지 옮겨져 보였다고 지적했다. 실제 기록의 손상 여부는 확인하지 못했다. 서로 다른 제품의 개인 경험이다. 누가 기기를 들고 있는지, 선수의 자리와 화면의 방향 중 무엇이 달라졌는지 나눠 시험한다. 이름·색·과거 점수·다음 서브의 소속이 각각 경기 약속에 맞는지 검산한다.
 - [Microsoft Fluent 2의 Motion](https://fluent2.microsoft.design/motion)에서 Duration and easing과 접근성 부분은 변화를 알아차릴 시간과 초점 밖의 주의 분산을 다룬다. 화면을 다시 볼 때 이미 끝나 버린 전환은 내용 이해를 보장하지 못한다. 중간에 새로 누르는 경우와 이미 누른 손을 떼는 경우, 전환을 보지 못하고 다시 보는 경우를 나눈다. 정해진 길이나 애니메이션 유무 자체를 채점하지 않는다.
 - [PongHub 원본의 실행 대조](ponghub/README.md)에서 기존 정정 동작은 승리 뒤에도 키보드로 작동했지만 그 버튼 중심의 터치는 다른 동작으로 이어지거나 막혔다. 반복 입력에서는 앞서 터치하던 곳을 확인하고, 정정은 마지막 공을 기록한 같은 입력 방식으로 직접 시도한다. 웹에서 발견한 반례는 다른 환경에서 다시 시험할 질문으로만 사용한다.
+
+## 15. 지금 읽는 결과와 새로 해야 할 일
+
+### 이전 결과는 남기고 사건은 한 번만 알릴 때
+
+[WWDC23의 타이머 예시](https://developer.apple.com/videos/play/wwdc2023/10194/)는 실행 중에 이름과 남은 시간, 일시 정지와 취소를 함께 보여 준다. 1분 18초부터 시작하는 잠금 화면 부분에서 버튼이 차지하는 자리를 고려해 동작을 고른다. 반대로 [ActivityKit 예제](https://developer.apple.com/videos/play/wwdc2023/10184/)의 10분 03초에서는 모험이 끝나도 나중에 결말을 볼 사람이 있어 최종 내용을 잠금 화면에 남겨 둔다. 발표자가 제시한 선택이다. 모든 앱의 종료 안내를 즉시 없애는 규칙으로 만들 수 없다.
+
+iPhone에서 [미리 알림 목록](https://support.apple.com/ko-kr/guide/iphone/iph3fb74d597/26/ios/26)은 완료된 항목을 가리며 다시 표시할 수 있다. [캘린더의 미리 알림](https://support.apple.com/ko-kr/guide/iphone/iph14f1d32a5/26/ios/26)은 완료된 항목이 어둡게 남는다. 반복 항목의 미래 회차도 흐리지만 현재 회차를 완료해야 다음 회차를 처리할 수 있다. **보이는 상태, 다시 열 수 있는 대상, 새로 시작할 회차**는 구별해야 한다. 같은 제목이나 옅은 색만 보고 처리 여부를 판정하지 않는다. 앱 동작은 해당 사용 설명서에서 확인했다. 이런 표현을 고른 내부 논의는 알 수 없다.
+
+[WinUI InfoBar의 제보](https://github.com/microsoft/microsoft-ui-xaml/issues/10733)에는 메뉴 이동으로 열린 안내가 로그에 있어도 들리지 않은 재현이 있다. [공식 지침](https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/infobar#updating-the-infobar)은 열린 뒤 메시지만 바꾸면 새 알림 이벤트가 생기지 않는다고 설명한다. [구현 수정](https://github.com/microsoft/microsoft-ui-xaml/blob/bfb1ed6c4835fd76abc1bf667641f0ff4a18347d/controls/dev/InfoBar/InfoBarAutomationPeer.cpp#L34-L68)은 클릭에 따른 초점 변경 뒤로 알림을 한 차례 미루고, [순서 시험](https://github.com/microsoft/microsoft-ui-xaml/blob/bfb1ed6c4835fd76abc1bf667641f0ff4a18347d/controls/dev/InfoBar/InteractionTests/InfoBarTests.cs#L179-L251)은 알림과 초점의 상대적 순서를 확인했다. [수정자 기록](https://github.com/microsoft/microsoft-ui-xaml/pull/13634)의 네 조건은 수정 전 모두 실패하고 수정 뒤 각각 다섯 번 통과했다. Windows 11 내레이터도 별도로 확인했다. 정보 안내를 한 핸들러에서 오류로 교체할 때는 수정 전후 모두 오류를 먼저 읽었다. 이 기록은 작성자의 환경에 해당한다.
+
+[이곳의 Linux 실험](flutter/desktop.md#이름이-바뀐-것과-공지가-도착한-것)에서도 상태명, 공지 수신, 발화는 각각 확인해야 했다. [금요 탁구](../examples/rallyday/README.md)에서는 점수와 서브는 되돌리되 과거의 교대 지시를 다시 내리지 않는다. 같은 점수에 두 경로로 도달하고 크기만 바꾼 경우도 포함한다. 원래 안내가 한 번은 나오는지 확인한다. 안내를 전부 지워서 중복 문제만 피하는 경우를 검출하기 위해서다.
+
+### 실수의 정정과 다음 사용의 준비
+
+- [Todoist를 쓰는 Android 이용자](https://www.reddit.com/r/todoist/comments/1bwiol2/comment/ky7hq53/)는 잠시 남는 실행 취소를 반겼다. [같은 대화의 다른 이용자](https://www.reddit.com/r/todoist/comments/1bwiol2/comment/ky7ju2s/)는 다음 작업을 가리는 팝업을 치우기 어려웠다고 했다. [iPad에서의 별도 경험](https://www.reddit.com/r/todoist/comments/131sxlb/comment/p6thmx7/)에서는 같은 곳을 다시 누르는 사이 다음 항목까지 완료되어 첫 항목을 기록에서 찾아야 했다. [도움말의 반복 날짜 항목](https://www.todoist.com/ko/help/todoist/features/introduction-to-tasks-080OAXric)은 취소할 수 있는 시간이 짧다고 명시한다. 그 iPad의 항목이 반복 작업인지는 불명이다. 완료 직후 같은 자리를 연달아 누를 때와 나중에 정정할 때를 따로 시험한다.
+- [Tasks.org 15.15를 실행한 대조](checklist/README.md)에서 현재 체크와 완료 문구가 같아도 돌아갈 두 목록은 달랐다. 목록을 비우는 목적이라면 실수 직전으로 되돌리는 것이 도움이 되지 않는다. 복원해야 하는 상태는 화면이나 값 하나로 대신하지 않고 대상별로 확인한다.
+- 예고 자체가 응답을 바꿀 수도 있다. [Anki의 답변 버튼 설정](https://docs.ankiweb.net/manual/preferences)에는 다음 복습 간격을 보여 주는 선택지가 있다. [한 사용자의 경험](https://www.reddit.com/r/Anki/comments/18gkvpm/comment/kd1ectn/)에서 긴 간격을 보고 더 낮은 기억 평가를 고르기도 했고, 예고를 숨기면 내일 다시 볼 카드를 가늠하기 어려웠다. **어떤 결과가 날지를 알고 선택하는 일**과 **자기 상태를 먼저 답하는 일**에서 예고의 효용이 다르다. 답을 유도할 때는 선택 뒤에 결과를 알려 주는 안도 대조한다. 개인 경험을 오답률이나 학습 성과로 환산하지 않는다.

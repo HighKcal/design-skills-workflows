@@ -141,3 +141,7 @@ bash research/env.sh node research/storage-probe.mjs 8
 ## 경기 점수판의 입력 검증
 
 [실제 웹 앱의 마지막 공](ponghub/README.md)에서 터치와 키보드의 차이를, [독립 계산 두 가지](rally.md)로 마지막 점과 자리 교대를 확인했다. [Flutter](flutter/README.md#물체가-움직이는-중에-터치할-때)에서는 이동하는 도중에 누르고 떼는 순간을 구별했다.
+
+## 체크와 취소가 다른 목록
+
+[Tasks.org의 고정 버전과 별도 시험](checklist/README.md)에서 부모를 직접 해제하는 경로, 직전 일괄 완료의 실행 취소, 편집 중 임시 체크를 대조한다. 공개 Kotlin 소스와 직접 준비한 대역을 나눴다. [근거와 반례](evidence.md#15-지금-읽는-결과와-새로-해야-할-일)에는 iPhone의 완료 회차, Windows의 알림·초점 순서, 실제 사용자의 재탭 경험을 기록했다.

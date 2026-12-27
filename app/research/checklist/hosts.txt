@@ -1,0 +1,190 @@
+@@ AppCompatImageView.java
+package androidx.appcompat.widget;
+public class AppCompatImageView {
+ public AppCompatImageView(android.content.Context c, android.util.AttributeSet attrs){}
+ private Runnable click;
+ public void setOnClickListener(Runnable listener){ click=listener; }
+ public boolean performClick(){ if(click==null) return false; click.run(); return true; }
+ protected void refreshDrawableState() {}
+ public int[] onCreateDrawableState(int extraSpace){return new int[extraSpace];}
+ protected void mergeDrawableStates(int[] a, int[] b){}
+ protected void drawableStateChanged(){}
+ public static class Drawable { public void setState(int[] state){} }
+ protected Drawable getDrawable(){ return null; }
+ protected int[] getDrawableState(){ throw new IllegalStateException(); }
+ public void invalidate(){}
+}
+
+@@ AttributeSet.java
+package android.util;
+public interface AttributeSet {}
+
+@@ Checkable.java
+package android.widget;
+public interface Checkable { boolean isChecked(); void setChecked(boolean value); void toggle(); }
+
+@@ Context.java
+package android.content;
+public class Context {}
+
+@@ R.java
+package android;
+public class R { public static class attr { public static final int state_checked=1; } }
+
+@@ ViewDebug.java
+package android.view;
+public class ViewDebug { public @interface ExportedProperty {} }
+
+@@ Dao.kt
+package org.tasks.data.dao
+import org.tasks.data.entity.Task
+
+
+class CaldavDao { class Account(val isSuppressRepeatingTasks: Boolean)
+ fun getAccountForTask(id:Long):Account? = error("Repeating not covered")
+}
+class Alarms { val removed = mutableSetOf<Long>()
+ fun deleteSnoozed(ids:List<Long>) {removed.addAll(ids)}
+}
+class Dirty { fun setDirty(ids:List<Long>) {} }
+
+class TaskDao {
+ private val rows = linkedMapOf<Long,Task>()
+ fun all() = rows.values.map { it.copy() }
+ fun createNew(task:Task){ task.id = rows.size + 1L; rows[task.id]=task.copy() }
+ fun fetch(id:Long) = rows[id]?.copy()
+ fun fetch(ids:List<Long>) = all().filter { it.id in ids }
+ fun updateInternal(tasks:List<Task>) { tasks.forEach { rows[it.id]=it.copy() } }
+ private fun hits(id:Long, col:Int):List<Long> {
+   val shape=rows.values.joinToString(",") { "${it.id}:${it.parent}:${if (it.isDeleted) 1 else 0}" }
+   val graph = cache.getOrPut(shape) {
+     val script = System.getProperty("query")
+     val p = ProcessBuilder("/usr/bin/python3", "-B", script, shape).redirectError(ProcessBuilder.Redirect.INHERIT).start()
+     val lines=p.inputStream.bufferedReader().readLines()
+     check(p.waitFor()==0)
+     lines.associate { val record=it.split("|"); record.first().toLong() to record.drop(1).map { column -> column.split(",").filter(String::isNotEmpty).map(String::toLong) } }
+   }
+   return graph.getValue(id)[col]
+ }
+ fun getChildren(id:Long) = hits(id,0)
+ fun getParents(id:Long) = hits(id,1)
+ companion object { private val cache=mutableMapOf<String,Map<Long,List<List<Long>>>>() }
+}
+
+@@ Data.kt
+package org.tasks.data
+import org.tasks.data.dao.*
+import org.tasks.data.entity.Task
+import org.tasks.broadcast.RefreshBroadcaster
+import org.tasks.notifications.Notifier
+annotation class Redacted
+object UUIDHelper { var k=0; fun newUUID() = "synthetic-" + (++k) }
+data class TaskContainer(val task: Task, val indent:Int=0) {
+ val id get()=task.id
+ val isReadOnly get()=task.readOnly
+ val isCompleted get()=task.isCompleted
+}
+class TaskSaver(
+    taskDao: TaskDao,
+    refreshBroadcaster: RefreshBroadcaster,
+    notifier: Notifier,
+    locationService: Any,
+    timerPlugin: Any,
+    backgroundWork: Any,
+    caldavDao: CaldavDao,
+) {
+    suspend fun afterSave(saved:Task, original:Task?) {}
+}
+
+@@ Database.kt
+package org.tasks.data.db
+import org.tasks.data.dao.*
+class Database {
+ private val dao=TaskDao()
+ private val alarm=Alarms()
+ fun alarmDao()=alarm
+ fun taskDao()=dao
+ fun dirtyDao()=Dirty()
+ fun caldavDao()=CaldavDao()
+ fun completionDao()=object: CompletionDao(this){}
+}
+class Table(name:String){ fun column(x:String) = x }
+
+@@ Mock.kt
+package org.mockito.kotlin
+import org.tasks.broadcast.RefreshBroadcaster
+inline fun <reified T> mock():T = when(T::class){
+ RefreshBroadcaster::class -> org.tasks.probe.Recorder() as T
+ else -> T::class.java.getDeclaredConstructor().newInstance()
+}
+
+@@ Repeat.kt
+package com.todoroo.astrid.repeats
+import org.tasks.data.entity.Task
+class RepeatTaskHelper {
+ fun handleRepeat(task:Task):Boolean=error("Repeating not covered")
+ fun undoRepeat(task:Task,oldDueDate:Long,oldStatus:Int):Unit=error("Repeating not covered")
+ companion object { fun computePreviousDueDate(task:Task):Long=error("Repeating not covered") }
+}
+
+@@ Room.kt
+package androidx.room3
+annotation class Dao
+annotation class Transaction
+annotation class Entity(val tableName:String,val indices:Array<Index>)
+annotation class Index(val value:Array<String>,val name:String="",val unique:Boolean=false)
+annotation class ColumnInfo(val name:String,val defaultValue:String="")
+annotation class Ignore
+annotation class PrimaryKey(val autoGenerate:Boolean)
+
+@@ S0.kt
+package org.tasks
+interface CommonParcelable; annotation class CommonParcelize; @Target(AnnotationTarget.TYPE) annotation class CommonRawValue; open class DatabaseTest { val db=org.tasks.data.db.Database() }
+
+@@ S1.kt
+package org.tasks.data.entity
+class Alarm; class TagData; object Tag { const val KEY="tags" }
+
+@@ S10.kt
+package kotlinx.serialization
+@RequiresOptIn annotation class ExperimentalSerializationApi; annotation class SerialName(val value:String); annotation class Serializable; annotation class Transient
+
+@@ S11.kt
+package kotlinx.serialization.json
+annotation class JsonNames(val name:String)
+
+@@ S2.kt
+package org.tasks.data.sql
+object Field { fun field(x:String) = x }
+
+@@ S3.kt
+package org.tasks.compose.pickers
+const val NO_DAY = -1L; const val NO_TIME = -1
+
+@@ S4.kt
+package org.tasks.filters
+class CaldavFilter
+
+@@ S5.kt
+package org.tasks.audio
+class SoundPlayer { fun playCompletionSound() {} }
+
+@@ S6.kt
+package org.tasks.calendars
+class CalendarHelper { fun updateEvent(task:org.tasks.data.entity.Task):Unit = error("Recurring task") }
+
+@@ S7.kt
+package org.tasks.notifications
+enum class CancelReason { COMPLETE }; class Notifier { fun cancel(ids:List<Long>,reason:CancelReason) {} }
+
+@@ S8.kt
+package org.tasks.time
+object DateTimeUtils2 { var clock = 1_800_000_000_000L; fun currentTimeMillis() = clock++ }
+
+@@ S9.kt
+package co.touchlab.kermit
+object Logger {
+ fun d(tag:String, message:()->String) {}
+ fun e(tag:String, message:()->String): Unit = error(message())
+ fun e(text:String,e:Throwable,tag:String): Unit = throw e
+}

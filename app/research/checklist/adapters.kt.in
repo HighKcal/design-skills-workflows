@@ -1,0 +1,99 @@
+// Harness only. @@ lines are filled with the pinned listener code and labels during compilation.
+package org.tasks.probe
+import org.tasks.data.*
+import com.todoroo.astrid.ui.CheckableImageView
+import org.tasks.data.entity.Task
+import org.tasks.data.db.Database
+import org.tasks.broadcast.RefreshBroadcaster
+import org.tasks.notifications.Notifier
+import org.tasks.audio.SoundPlayer
+import org.tasks.calendars.CalendarHelper
+import org.tasks.service.TaskCompleter
+import com.todoroo.astrid.repeats.RepeatTaskHelper
+import org.tasks.probe.AstridApiConstants.EXTRAS_TASK_ID
+import org.tasks.probe.AstridApiConstants.EXTRAS_OLD_DUE_DATE
+import org.tasks.probe.AstridApiConstants.EXTRAS_OLD_STATUS
+
+object AstridApiConstants {
+ const val EXTRAS_TASK_ID=1
+ const val EXTRAS_OLD_DUE_DATE=2
+ const val EXTRAS_OLD_STATUS=3
+}
+class Intent(code:Int) {
+ val data=mutableMapOf<Int,Any>()
+ fun putExtra(key:Int,value:Any){ data[key]=value }
+ fun getSerializableExtra(key:Int) = data[key]
+ fun getLongExtra(key:Int, default:Long) = data[key] as? Long ?: default
+}
+class Bus {
+ lateinit var last:Intent
+ fun sendBroadcast(intent:Intent) { last=intent }
+}
+object View {fun interface OnClickListener {suspend fun fire()}}
+object Timber {fun d(text:String){}}
+object lifecycleScope {suspend fun launch(block:suspend ()->Unit){ block() }}
+class Recorder: RefreshBroadcaster {
+ private val TASK_COMPLETED = 1
+ val localBroadcastManager=Bus()
+ override fun broadcastRefresh(){}
+@@ refresh 74 80
+ val intent get()=localBroadcastManager.last
+ val ids get()=(intent.getSerializableExtra(EXTRAS_TASK_ID) as List<*>).map { it as Long }
+}
+
+object R {
+ object string {
+@@ string DLG_undo
+@@ string snackbar_task_completed
+@@ string snackbar_tasks_completed
+ }
+}
+class TestContext { fun getString(pattern:String,vararg args:Any) = pattern.format(java.util.Locale.KOREA, *args) }
+class Bar(val text:String) {
+ lateinit var label:String
+ lateinit var callback:View.OnClickListener
+ fun setAction(label:String, action:View.OnClickListener): Bar {
+  this.label=label
+  callback=action
+  return this
+ }
+ fun show(){}
+}
+class ListBinding { val completeBox=CheckableImageView(android.content.Context(),null) }
+class Holder(val task:TaskContainer, val callback:ListFixture) {
+ private val binding = ListBinding()
+@@ row 82 84
+ private fun setupTitleAndCheckbox(){
+@@ row 217 217
+ }
+ fun press() { setupTitleAndCheckbox(); check(completeBox.performClick()) }
+@@ row 352 360
+}
+
+class ListFixture {
+ val context=TestContext()
+ lateinit var bar:Bar
+ fun makeSnackbar(text:String):Bar? = Bar(text).also { bar=it }
+ fun onCompletedTask(task:TaskContainer,newState:Boolean)=kotlinx.coroutines.runBlocking {click(task,newState)}
+
+ val db=Database()
+ val taskDao=db.taskDao()
+ val rec=Recorder()
+ val repeatTaskHelper=RepeatTaskHelper()
+ val taskSaver=TaskSaver(taskDao, rec, Notifier(), Any(), Any(), Any(), db.caldavDao())
+ val taskCompleter=TaskCompleter(taskDao, taskSaver, Notifier(), rec,repeatTaskHelper, db.caldavDao(),
+     CalendarHelper(), db.completionDao(), SoundPlayer())
+ suspend fun click(task:TaskContainer,newState:Boolean) {
+@@ list 1297 1301
+     }
+ }
+ suspend fun makeUndo(intent:Intent=rec.intent):View.OnClickListener {
+    var result:View.OnClickListener?=null
+@@ list 1355 1390
+                check(!isRecurringCompletion)
+@@ list 1408 1413
+                result=bar.callback
+      }
+      return checkNotNull(result)
+ }
+}
