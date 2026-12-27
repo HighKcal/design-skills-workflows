@@ -1,6 +1,6 @@
 # Kotlin Compose 데스크톱 화면을 직접 조작하기
 
-Linux x86_64의 별도 JVM에서 Kotlin 파일의 `@Composable fun App()`을 실행한다. 창 크기와 글자 크기를 바꾸면서 같은 편집 상태를 따라간다. 입력과 렌더링은 Compose 데스크톱과 CPU Skia에서 일어난다. Android 앱, OS 창, 실제 자판, 접근성 서비스까지 검증할 수는 없다.
+Linux x86_64의 별도 JVM에서 Kotlin 파일의 `@Composable fun App()`을 실행한다. 창 크기와 글자 크기를 바꾸면서 같은 편집 상태를 따라간다. 입력과 렌더링은 Compose 데스크톱과 CPU Skia에서 일어난다. 오프스크린 실행과 별도의 Linux 창 대조를 구분한다. Android 앱, 실제 자판, 접근성 서비스는 확인하지 않는다.
 
 ## 실행
 
@@ -19,6 +19,7 @@ bash research/env.sh python3 -B -m research.compose.run tests/fixtures/compose/A
 | --- | --- |
 | `{"tap":[180,44]}`, `{"click":[180,44]}` | 터치와 기본 마우스 버튼 누름·해제. 마우스는 해당 위치로 먼저 이동 |
 | `{"drag":[280,345,280,242]}`, `{"mouseDrag":[20,60,260,60]}` | 각각 터치 드래그와 마우스 기본 버튼 드래그. 12구간으로 이동하고 마지막 위치에서 놓음 |
+| `{"mouseDragBeforeFrame":[25,104,112,104]}` | 마우스를 누른 뒤 다음 화면을 그리기 전에 첫 이동을 전달한다. 뒤의 11회 이동과 해제는 일반 드래그와 같다. |
 | `{"move":[22,30]}` | 누르지 않고 마우스만 이동 |
 | `{"scroll":[280,270,0,-12]}` | 마우스 위치 x, y와 가로·세로 휠 델타. 픽셀 이동량은 앱에 따라 달라짐 |
 | `{"key":"SHIFT+TAB"}`, `{"key":"CTRL+A"}` | 키 누름·해제. A~Z와 0~9 단축키, Enter, Space, 방향키, Backspace, Delete, Home, End, PageUp, PageDown, Escape도 대문자로 사용 |
@@ -48,3 +49,36 @@ bash research/env.sh python3 -B -m research.compose.run tests/fixtures/compose/A
 - Corretto 21.0.13.1.2는 [Android 호스트 설치기](../android/setup.py)에서 JDK 부분만 재사용한다. [의존성 목록](artifacts.txt)은 Maven Central과 Google Maven의 32개 JAR을 고정한다. [Kotlin과 컴파일러 플러그인 버전](https://kotlinlang.org/docs/compose-compiler-migration-guide.html)을 2.1.21로 맞췄다. Compose Multiplatform 1.8.2와 Skiko 0.9.4.2, JVM 17 타깃으로 검증했다.
 - 독립 탐색에서는 [ImageComposeScene](https://github.com/JetBrains/compose-multiplatform-core/blob/v1.8.2/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/ImageComposeScene.skiko.kt#L127-L172)으로 터치·글자 입력을 재현했다. 이 클래스는 처음의 표면 크기로 창 정보를 만든다. 재사용 도구는 같은 [CanvasLayersComposeScene](https://github.com/JetBrains/compose-multiplatform-core/blob/v1.8.2/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/scene/CanvasLayersComposeScene.skiko.kt#L83-L100)에서 창 크기와 래스터 표면도 함께 바꾼다.
 - [PlatformContext의 관찰자](https://github.com/JetBrains/compose-multiplatform-core/blob/v1.8.2/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/platform/PlatformContext.skiko.kt#L145-L176)와 [KeyEvent 생성자](https://github.com/JetBrains/compose-multiplatform-core/blob/v1.8.2/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/input/key/KeyEvent.skiko.kt#L68-L89)는 버전에 종속된다. [배포 소스](https://repo.maven.apache.org/maven2/org/jetbrains/compose/ui/ui-desktop/1.8.2/ui-desktop-1.8.2-sources.jar)를 대조했다. 버전 교체 시 입력과 측정 오류 두 경우를 다시 확인한다.
+
+## 직접 조작하는 Linux 창
+
+일반 그래픽 세션에서 아래 명령은 [Compose Window](https://www.jetbrains.com/help/kotlin-multiplatform-dev/compose-desktop-top-level-windows-management.html) 한 개를 연다. 사용자가 창을 닫으면 실행도 끝난다. 사용자 화면에는 자동 입력을 보내지 않는다. 검토한 자신의 코드만 연다.
+
+```bash
+bash research/env.sh python3 -B -m research.compose.window tests/fixtures/compose/App.kt --size 360 480 --title 앨범
+```
+
+### 테스트 전용 창
+
+[창 실행기](window.py)의 `--exercise`는 별도의 [Xvfb](https://manpages.debian.org/trixie/xvfb/xvfb-run.1.en.html)를 [bubblewrap](https://manpages.debian.org/trixie/bubblewrap/bwrap.1.en.html) 안에서 시작한다. 이 환경의 `/usr/bin`에 bwrap, Xvfb, xvfb-run, xauth, xdotool이 있고 Python Pillow가 XCB를 지원한다. 네트워크·프로세스·IPC와 X 소켓·인증 파일을 분리한다. 테스트용 창 서버는 GLX를 끄고, Compose는 CPU 소프트웨어 렌더러를 쓴다. [입력 담당 코드](virtual.py)는 전용 실행 경로와 새 창의 PID·제목·경계를 확인하고 [xdotool](https://manpages.debian.org/trixie/xdotool/xdotool.1.en.html)로 해당 세션에서만 입력한다. 준비에 실패하면 검사를 중단한다. 기존 사용자 디스플레이로 전환하지 않는다.
+
+```bash
+bash research/env.sh python3 -B -m research.compose.window tests/fixtures/compose/App.kt \
+  --size 360 480 --exercise .local/album-window
+bash research/env.sh python3 -B -m unittest tests.compose_test tests.compose_window_test -v
+```
+
+새 출력 디렉터리가 필요하다. `--actions`가 없으면 첫 PNG 한 장만 남긴다. 창에서 지원하는 입력은 `click`, `move`, `mouseDrag`, `key`, `wait`, `resize`, `shot`이다. 키는 가상 자판으로 보내므로 이 조건의 A는 소문자 a를 입력한다. 오프스크린의 `key`는 단축키 이벤트로, 실제 글자는 `text`로 따로 보낸다. `--press-ms`는 마우스를 누르고 첫 이동을 보내기까지 추가로 기다리는 시간이다. 0~2000ms, 기본 60ms다. 창 관리자가 없는 단일 창의 경계를 캡처하며, 이 실행에서는 의미 트리를 만들지 않는다.
+
+### 마우스를 누른 뒤 첫 이동
+
+[검사](../../tests/compose_window_test.py)는 360×480에서 클릭과 Tab·Shift+Tab·Enter로 수를 늘린 뒤 600×400으로 바꾼다. 오프스크린과 가상 창의 네 장은 픽셀이 일치했다. 360×480으로 돌아와 합성 문자열 `abcdefghijklm`의 끝에서 마우스를 (25,104)에서 (112,104)까지 끌었다.
+
+| 첫 이동 | 선택 범위 | z 한 글자로 교체한 결과 |
+|---|---|---|
+| 누른 뒤 한 프레임을 그림 | 0부터 11 | `zlm` |
+| 누른 뒤 그리기 전에 이동 | 13부터 11, 역방향 | `abcdefghijkz` |
+
+- 오프스크린에서는 두 조건의 순서를 바꿔 [같은 컴포지션](../../tests/compose_test.py)에서 확인했다. 터치 드래그는 두 경우와 또 달리 커서만 11에 놓였다. 가상 시간은 이벤트마다 16ms씩 증가한다. 프레임을 건너뛰는 조건도 실제 소요 시간을 지정하는 기능은 아니다.
+- 가상 창에서 한 관찰의 첫 이동 간격은 각각 약 64ms와 2ms였다. 추가 대기 60ms일 때 첫 결과, 0ms일 때 두 번째 결과를 재현했다. 대기가 없어도 프레임이 먼저 그려질 수 있으므로 0ms는 두 선택 중 무엇과 일치했는지 기록한다. 선택 강조와 다음 글자를 넣고 초점을 옮긴 결과를 함께 비교한다. 초점이 있을 때는 이 글꼴에서 확인한 깜박이는 커서 한 열만 차이를 허용한다.
+- 이 환경의 JVM, 글꼴, 정해진 좌표에서 관찰했다. 창 관리자, 한글 입력기, GPU, 실제 사용자가 드래그하는 시간은 따로 확인해야 한다.

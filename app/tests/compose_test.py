@@ -27,7 +27,7 @@ class ComposeTest(unittest.TestCase):
             [], {}, [{"shot": "../item"}], [{"shot": "name"}] * 2, [{"shot": "x", "tap": [1, 2]}],
             [{"tap": [360, 110]}], [{"resize": [240, 200]}, {"drag": [100, 10, 260, 12]}],
             [{"mouseDrag": [12, 0]}], [{"mouseDrag": [0, 1, 150, 400]}], [{"mouseDrag": [-1, 0, 1, 2]}],
-            [{"key": "SHIFT+QZ"}], [{"wait": -1}], [{"scroll": [0, 0, 0, 0]}], [{"fontScale": True}],
+            [{"mouseDragBeforeFrame": [12, 34, 8, 400]}], [{"key": "SHIFT+QZ"}], [{"wait": -1}], [{"scroll": [0, 0, 0, 0]}], [{"fontScale": True}],
             [{"text": "one\ntwo"}], [{"text": "🌒"}], [{"fontScale": float("nan")}],
         ]:
             with self.subTest(actions=actions), self.assertRaises(ValueError):
@@ -82,7 +82,8 @@ class ComposeTest(unittest.TestCase):
         actions = [{"click": [36, 116]}]
         word = "abcdefghijklm"
         expect = {}
-        for i, motion in enumerate(("drag", "mouseDrag", "mouseDrag", "drag")):
+        for i, motion in enumerate(("drag", "mouseDrag", "mouseDragBeforeFrame",
+                                    "mouseDragBeforeFrame", "mouseDrag", "drag")):
             key = str(i)
             if i:
                 actions.append({"key": "CTRL+A"})
@@ -90,8 +91,14 @@ class ComposeTest(unittest.TestCase):
                         {motion: [25, 104, 112, 104]}, {"shot": key},
                         {"text": "Z"}, {"shot": key + "end"}]
             expect[key + "start"] = (word, [13, 13])
-            expect[key] = (word, [11, 11] if motion == "drag" else [0, 11])
-            expect[key + "end"] = ("abcdefghijkZlm", [12, 12]) if motion == "drag" else ("Zlm", [1, 1])
+            selection, result = {
+                "drag": ([11, 11], "abcdefghijkZlm"),
+                "mouseDrag": ([0, 11], "Zlm"),
+                "mouseDragBeforeFrame": ([13, 11], "abcdefghijkZ"),
+            }[motion]
+            expect[key] = (word, selection)
+            caret = result.index("Z") + 1
+            expect[key + "end"] = (result, [caret, caret])
         with TemporaryDirectory(dir=".local") as work:
             run(FIXTURE / "App.kt", work, 360, 480, actions, repeat=True)
             for name, expected in expect.items():

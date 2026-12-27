@@ -154,13 +154,13 @@ fun main(args: Array<String>) {
                     surface = Surface.makeRasterN32Premul(host.containerSize.width, host.containerSize.height)
                 }
                 "fontScale" -> scene.density = Density(1f, row[1].toFloat())
-                "tap", "click", "drag", "mouseDrag" -> {
-                    val dragging = op == "drag" || op == "mouseDrag"
-                    val type = if (op == "click" || op == "mouseDrag") PointerType.Mouse else PointerType.Touch
+                "tap", "click", "drag", "mouseDrag", "mouseDragBeforeFrame" -> {
+                    val dragging = op != "tap" && op != "click"
+                    val type = if (op == "tap" || op == "drag") PointerType.Touch else PointerType.Mouse
                     val start = point(1)
                     if (type == PointerType.Mouse) pointer(PointerEventType.Move, start, type)
                     pointer(PointerEventType.Press, start, type)
-                    draw()
+                    if (op != "mouseDragBeforeFrame") draw()
                     val end = if (dragging) point(3) else start
                     if (dragging) for (i in 1..12) {
                         pointer(PointerEventType.Move, start + (end - start) * (i / 12f), type)

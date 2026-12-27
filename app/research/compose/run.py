@@ -42,8 +42,8 @@ def plan(width, height, actions):
     for event in actions:
         check(isinstance(event, dict) and len(event) == 1, "Expected one action per row")
         op, arg = next(iter(event.items()))
-        if op in ("tap", "click", "move", "drag", "mouseDrag", "scroll"):
-            dragging = op in ("drag", "mouseDrag")
+        if op in ("tap", "click", "move", "drag", "mouseDrag", "mouseDragBeforeFrame", "scroll"):
+            dragging = op in ("drag", "mouseDrag", "mouseDragBeforeFrame")
             size = 4 if dragging or op == "scroll" else 2
             check(type(arg) is list and len(arg) == size and all(type(x) is int for x in arg),
                   "Expected integer coordinates")
@@ -89,14 +89,14 @@ def invoke(folder, *args):
                    cwd=ROOT, env=env, check=True, timeout=120)
 
 
-def compile_app(source, folder):
+def compile_app(source, folder, *, launcher=HERE / "Stage.kt"):
     jars = [str(verified(INSTALL / "deps" / name, sha)) for name, (_, sha) in artifacts().items()]
     plugin, = [x for x in jars if Path(x).name.startswith("kotlin-compose-compiler-plugin-")]
     runtime = os.pathsep.join(x for x in jars if not Path(x).name.startswith(TOOLS))
     jar = folder / "app.jar"
     invoke(folder / "compiler", "-cp", os.pathsep.join(jars), "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
            "-no-stdlib", "-no-reflect", "-jvm-target", "17", "-classpath", runtime,
-           "-Xplugin=" + plugin, "-d", jar, HERE / "Stage.kt", source)
+           "-Xplugin=" + plugin, "-d", jar, local(launcher), source)
     return str(jar) + os.pathsep + runtime
 
 
