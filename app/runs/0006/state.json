@@ -1,0 +1,28 @@
+{
+  "stage": "closed",
+  "id": "0006",
+  "inputs": {
+    "brief": "be7aac02b6bf66b02bc3464df8e70a97c7fd6fd40ee08352b95ec3232e41408f",
+    "bench": "89ac9d4415fa751748439369b60ef98861eb39468e4a9e699fb01b7687237c6d",
+    "draft": "f862667f2d32774efcc61d3c6ca8faeb0aae852d9deaf502b48c9098d373445d"
+  },
+  "baseline": null,
+  "started": "2026-12-27T11:24:41.299070+00:00",
+  "preview": "f44be13fd300499a0816b19f3ad028b72bc12533f70f65760e498f9a1c67c708",
+  "outputs": {
+    "before/out": "bfb6a7afd93415fb575c365f2d170eb3ed786c2bb8d02f26016ba0910d841ab2",
+    "before/views": "172981fd64deb09c7b2fcfc30da3bc072b77646f08ecb888f5615c197abbdbe3",
+    "after/out": "43b5d118c29a0694a8ca75ee890750ae1452c9bc1ac1b15c3a91a990e9e0dbd6",
+    "after/views": "25fad129330f239d46b479478a5b197fde2f040e5891e8e7d4762a7f22ac4365",
+    "pair": "a332988259782eb5fb31f99d776a95735b3cdfa6e8d57efd439db9576bb308c3"
+  },
+  "order": [
+    "before",
+    "after"
+  ],
+  "review": "4a27707d8a96643990b8e123816eed28c53f3e1f1585f3f20964e925b87efffa",
+  "decision": "hold",
+  "reason": "runs/0006/review.md에서 양 순서의 정지 검토는 축과 저장 증가량을 읽기 쉬운 A, 직접 사용과 구현 검토는 구간을 유지하고 화살표 초점이 따라오는 B를 골랐다. 0005와 이번 모두 세 번째 후보의 일관된 우세를 확인하지 못했다.",
+  "next": "저장 예고와 선택 유지가 양립하는지 별도 예제에서 확인한다. 작업물의 관계와 조작의 효과를 함께 점검하는 후보를 만들고 미열람 새 의뢰로 재평가한다.",
+  "ended": "2026-12-27T11:43:30.129012+00:00"
+}
