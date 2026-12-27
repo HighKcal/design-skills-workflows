@@ -7,7 +7,7 @@ python3 lab.py status
 ./with-env npm --prefix "$PWD" ci --ignore-scripts --no-audit --no-fund --workspaces=false
 ./with-env node node_modules/playwright/cli.js install chromium --only-shell
 ./with-env node node_modules/playwright/cli.js install firefox webkit
-./with-env node --test tests/calibration.test.mjs
+./with-env node --test tests/calibration.test.mjs tests/views.test.mjs
 ```
 
 `with-env`는 브라우저·임시 프로필·패키지 캐시를 이 폴더의 `.local/`에 둔다. 시스템 설치나 사용자 브라우저에 연결할 필요가 없다. 같은 브라우저를 공유하지 않는다. Chromium 161.0.8219.4, Firefox 162.0.1, WebKit 27.2에서 한글 버튼의 역할·이름 선택과 클릭을 확인했다. Linux에서 폭을 줄인 결과를 실제 iPhone이나 보조기기 결과로 간주하지 않는다.
@@ -27,3 +27,9 @@ python3 lab.py status
 - 탭으로 포커스가 가고 Playwright가 보인다고 판정해도 덮개가 클릭을 막는다. `focusSample`은 9개 지점의 히트 테스트다. 레이블 위임·pointer-events·투명도 때문에 오판할 수 있다. 실제 탭과 클릭, 표시를 함께 본다.
 - 완료 문구가 같아도 저장된 값이 다르다. 독립적으로 정한 기대값과 재진입 결과를 대조한다.
 - 이름 없는 버튼을 axe-core에서 탐지했다. 적용 규칙은 `signals.mjs`에 명시한다. [접근성 테스트 안내](https://playwright.dev/docs/accessibility-testing)처럼 각 상태에서 실행하고 미실행, 수동 확인 필요, 위반을 분리한다. 통과 규칙 개수로 품질·전체 적합성을 판단하지 않는다.
+
+## 같은 장면을 비교하기 위한 사전 확인
+
+범용 비교 페이지는 장수가 달라도 열리도록 설계돼 있다. Chromium에서 한쪽은 1440×900 한 장, 다른 쪽은 390×844 두 장을 공급하자 첫 쪽에 서로 다른 크기가 나란히 표시됐고 둘째 쪽에는 한쪽이 비었어도 선호 선택과 의견 복사가 활성화됐다. 같은 조건을 전제로 하는 실험에는 잘못된 짝이다.
+
+`./with-env node research/check-views.mjs runs/0001`처럼 양쪽 촬영 후 해당 회차로 실행한다. 상대 이름과 개수, 브라우저 디코딩, 대응 이미지의 가로·세로 픽셀을 확인한다. 대응 파일의 이름은 버전 정보 없이 과제와 장면에 따라 고정한다. 짝이 다르면 원인을 찾고 같은 조건으로 양쪽을 다시 촬영한다. 입력과 제작물은 변경하지 않는다. 크기가 같은 잘못된 장면이나 서로 다른 폰트는 이 도구로 판별할 수 없다. 화면을 직접 대조한다.
