@@ -18,7 +18,7 @@ def xdo(*args):
     return check_output(["/usr/bin/xdotool", *map(str, args)], timeout=4, text=True).strip()
 
 
-def reader(pid, title):
+def reader(pid, title, events):
     """Run only on the private D-Bus session after validating the X window."""
     require(os.getenv("XDG_RUNTIME_DIR") == "/tmp/user" and os.getenv("DBUS_SESSION_BUS_ADDRESS"),
             "Expected the isolated GTK session")
@@ -30,17 +30,52 @@ def reader(pid, title):
     Atspi.set_timeout(2500, 3500)
     ctx = GLib.MainContext.default()
 
-    def snapshot():
-        for _ in range(512):
+    def flush():
+        for _ in range(4096):
             if not ctx.pending():
-                break
+                return
             ctx.iteration(False)
+        raise RuntimeError("AT-SPI event loop did not settle")
+
+    def owner():
+        flush()
         desktop = Atspi.get_desktop(0)
         apps = [desktop.get_child_at_index(i) for i in range(desktop.get_child_count())]
         owners = [a for a in apps if a.get_process_id() == pid]
         require(len(owners) == 1 and owners[0].get_child_count() == 1, "Expected one app and frame")
         frame = owners[0].get_child_at_index(0)
         require(frame.get_name() == title, "Unexpected AT-SPI frame")
+        return owners[0], frame
+
+    listener = None
+    app = None
+    pending = []
+    failures = []
+    kinds = ("object:announcement", "object:state-changed:focused",
+             "object:property-change:accessible-name")
+
+    def receive(event, *_):
+        # Do not block inside a signal callback. GI callbacks can swallow exceptions.
+        try:
+            require(event.sender == app and event.type in kinds, "Unexpected AT-SPI event sender or kind")
+            require(len(pending) < 4096, "Too many AT-SPI events between captures")
+            data = event.any_data
+            pending.append(dict(kind=event.type, detail=event.detail1, extra=event.detail2,
+                                text=data if isinstance(data, str) else None))
+        except Exception as exc:
+            if not failures:
+                failures.append(exc)
+
+    if events:
+        app, _ = owner()
+        listener = Atspi.EventListener.new(receive)
+        for kind in kinds:
+            require(listener.register_with_app(kind, [], app), "Cannot register " + kind)
+        flush()
+
+    def snapshot():
+        current, frame = owner()
+        require(app is None or current == app, "The AT-SPI app changed")
         rows = []
 
         def visit(node, parent, depth):
@@ -62,7 +97,13 @@ def reader(pid, title):
                 visit(node.get_child_at_index(k), index, depth + 1)
 
         visit(frame, None, 0)
-        return rows
+        if listener is not None:
+            flush()
+            if failures:
+                raise failures[0]
+        records = pending.copy()
+        pending.clear()
+        return rows, records
 
     return snapshot
 
@@ -124,7 +165,7 @@ def replay(work, process):
     xdo("windowfocus", "--sync", window)
     # Start clear of the client. Preserve the pointer between subsequent actions.
     xdo("mousemove", 2290, 2290)
-    snapshot = reader(process.pid, job["title"]) if job["atspi"] else None
+    snapshot = reader(process.pid, job["title"], job["events"]) if job["atspi"] else None
 
     def move(x, y):
         xdo("mousemove", "--window", window, x, y)
@@ -161,7 +202,10 @@ def replay(work, process):
             require(image.size == (w, h), "Window capture size mismatch")
             image.save(work / "shots" / (value + ".png"))
             if snapshot:
-                nodes = snapshot()
+                nodes, received = snapshot()
+                if job["events"]:
+                    record = work / "shots" / (value + ".events.json")
+                    record.write_text(json.dumps(received, ensure_ascii=False))
                 (work / "shots" / (value + ".json")).write_text(json.dumps(nodes, ensure_ascii=False))
         else:
             raise ValueError(op)

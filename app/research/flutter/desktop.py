@@ -93,17 +93,18 @@ def compile_bundle(source, work):
 
 
 def preview(source, width=360, height=720, *, title="Flutter", exercise=None,
-            actions=None, press_ms=60, build=None, atspi=False):
+            actions=None, press_ms=60, build=None, atspi=False, events=False):
     source = local(source)
     check(Path.cwd() == ROOT and source.name == "main.dart" and source.is_file(), "Run in app/ with main.dart")
     check(local(LOCAL).is_dir(), "Run Flutter setup")
     check(build is None or exercise is None, "Choose one output mode")
-    check((actions is None and not atspi) or exercise is not None, "Actions require --exercise on a private display")
+    check((actions is None and not atspi and not events) or exercise is not None,
+          "Actions require --exercise on a private display")
     viewport([width, height])
     with TemporaryDirectory(dir=LOCAL, prefix="flutter-window-") as directory:
         work = Path(directory)
         if exercise is not None:
-            display = prepare(work, exercise, width, height, actions, press_ms, gtk=True, atspi=atspi)
+            display = prepare(work, exercise, width, height, actions, press_ms, gtk=True, atspi=atspi, events=events)
             bundle = compile_bundle(source, work)
             display.exercise([bundle / "preview", str(width), str(height), display.title], [bundle])
         elif build is not None:
@@ -129,9 +130,10 @@ def main():
     cli.add_argument("--title")
     cli.add_argument("--actions", type=Path)
     cli.add_argument("--atspi", action="store_true")
+    cli.add_argument("--events", action="store_true", help="Include AT-SPI snapshots and event batches")
     cli.add_argument("--press-ms", type=int)
     args = cli.parse_args()
-    check(args.exercise or (not args.atspi and args.actions is None and args.press_ms is None),
+    check(args.exercise or (not args.atspi and not args.events and args.actions is None and args.press_ms is None),
           "Use --exercise for automated input")
     if args.setup:
         check(not (args.source or args.size or args.title), "Use --setup alone")
@@ -142,7 +144,7 @@ def main():
     check(not args.exercise or not args.title, "Use --title only on interactive runs")
     actions = json.loads(local(args.actions).read_text()) if args.actions else None
     preview(args.source, *(args.size or [360, 720]), title=args.title or "Flutter",
-            exercise=args.exercise, actions=actions, build=args.build, atspi=args.atspi,
+            exercise=args.exercise, actions=actions, build=args.build, atspi=args.atspi, events=args.events,
             press_ms=60 if args.press_ms is None else args.press_ms)
 
 

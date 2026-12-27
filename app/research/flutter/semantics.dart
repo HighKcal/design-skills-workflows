@@ -36,6 +36,7 @@ List<NodeJson> semanticsSnapshot(WidgetTester t) {
       'expanded': f.isExpanded.toBoolOrNull(),
       'required': f.isRequired.toBoolOrNull(),
       'readOnly': f.isReadOnly,
+      'liveRegion': f.isLiveRegion,
       'enabled': f.isEnabled.toBoolOrNull(),
       'focused': f.isFocused.toBoolOrNull(),
       'hidden': f.isHidden, 'invisible': node.isInvisible,

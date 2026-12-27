@@ -26,7 +26,7 @@ def new_destination(destination):
     return target
 
 
-def prepare(work, destination, width, height, actions, press_ms, *, gtk=False, atspi=False):
+def prepare(work, destination, width, height, actions, press_ms, *, gtk=False, atspi=False, events=False):
     """Check the complete input and output paths before compilation."""
     target = new_destination(destination)
     if actions is None:
@@ -36,6 +36,7 @@ def prepare(work, destination, width, height, actions, press_ms, *, gtk=False, a
     check(all(set(a) <= SUPPORTED for a in actions), "Use only desktop window actions")
     for exe in ["bwrap", "Xvfb", "xvfb-run", "xauth", "xdotool", *(["dbus-run-session"] if gtk else [])]:
         check(os.access("/usr/bin/" + exe, os.X_OK), f"Missing {exe} for a private display")
+    atspi = atspi or events
     check(not atspi or gtk, "AT-SPI requires an isolated GTK session")
     if gtk:
         check(MESA.is_file() and A11Y.is_file(), "Expected Mesa EGL and AT-SPI")
@@ -52,10 +53,11 @@ def prepare(work, destination, width, height, actions, press_ms, *, gtk=False, a
     (profile / "socket/.X11-unix").chmod(0o1777)
     title = "Studio" + secrets.token_hex(8)
     api = ["Flutter"] if gtk else ["SOFTWARE", "SOFTWARE_FAST"]
-    job = dict(actions=actions, press_ms=press_ms, size=[width, height], title=title, backends=api, atspi=atspi)
+    job = dict(actions=actions, press_ms=press_ms, size=[width, height], title=title,
+               backends=api, atspi=atspi, events=events)
     (profile / "actions.json").write_text(json.dumps(job))
     shutil.copyfile(local(Path(__file__).with_name("window_worker.py")), profile / "virtual.py")
-    return Display(profile, title, api, shots, target, gtk, atspi)
+    return Display(profile, title, api, shots, target, gtk, atspi, events)
 
 
 def accessibility(profile):
@@ -77,8 +79,9 @@ def accessibility(profile):
 
 
 class Display:
-    def __init__(self, profile, title, backends, shots, target, gtk, atspi):
+    def __init__(self, profile, title, backends, shots, target, gtk, atspi, events):
         self.profile, self.title, self.backends = profile, title, backends
+        self.events = events
         self.shots, self.target, self.gtk, self.atspi = shots, target, gtk, atspi
 
     def command(self, app, assets):
@@ -124,6 +127,8 @@ class Display:
                   "Expected Impeller and the private accessibility bus")
         frames = self.profile / "shots"
         types = [".png", ".json"] if self.atspi else [".png"]
+        if self.events:
+            types.append(".events.json")
         check({p.name for p in frames.iterdir()} == {k + e for k in self.shots for e in types},
               "Missing or unexpected window captures")
         for key, (w, h, _) in self.shots.items():
@@ -131,6 +136,13 @@ class Display:
                 nodes = json.loads(local(frames / (key + ".json")).read_text())
                 check(nodes and nodes[0]["role"] == "frame" and nodes[0]["parent"] is None,
                       "Missing AT-SPI window")
+            if self.events:
+                records = json.loads(local(frames / (key + ".events.json")).read_text())
+                check(isinstance(records, list) and all(isinstance(r, dict)
+                      and set(r) == {"kind", "detail", "extra", "text"}
+                      and isinstance(r["kind"], str) and type(r["detail"]) is int
+                      and type(r["extra"]) is int and (r["text"] is None or isinstance(r["text"], str))
+                      for r in records), "Invalid AT-SPI event record")
             with Image.open(local(frames / (key + ".png"))) as image:
                 check(image.size == (w, h) and image.format == "PNG", "Wrong window geometry")
                 image.verify()

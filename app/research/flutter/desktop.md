@@ -53,3 +53,28 @@ bash research/env.sh python3 -B -m unittest tests.flutter_window_test tests.comp
 
 - [Linux 디버그 커널](https://github.com/flutter/flutter/blob/fd84ba6db81a704a5cc59ea539c3ecc244c930b3/packages/flutter_tools/lib/src/build_system/targets/common.dart#L228-L253)에는 플랫폼을 포함한다. 테스트 런처와 달리 `--no-link-platform`을 빼고 `data/flutter_assets/kernel_blob.bin`에 쓴다. [FlApplication](https://github.com/flutter/flutter/blob/fd84ba6db81a704a5cc59ea539c3ecc244c930b3/engine/src/flutter/shell/platform/linux/fl_application.cc#L79-L114)의 새 창에서 첫 프레임을 기다린다. [엔진 인수](https://github.com/flutter/flutter/blob/fd84ba6db81a704a5cc59ea539c3ecc244c930b3/engine/src/flutter/shell/platform/common/engine_switches.cc#L15-L43)로 VM 서비스와 공개를 끈다.
 - [셰이더 빌드 대상](https://github.com/flutter/flutter/blob/fd84ba6db81a704a5cc59ea539c3ecc244c930b3/packages/flutter_tools/lib/src/build_system/tools/shader_compiler.dart#L164-L181)과 [프레임워크 파일](https://github.com/flutter/flutter/blob/fd84ba6db81a704a5cc59ea539c3ecc244c930b3/packages/flutter_tools/lib/src/asset.dart#L803-L848)을 확인했다. 물결과 늘어남 효과 세 파일을 Linux용으로 컴파일하고 결과 지문을 검사한다. Noto Sans KR과 MaterialIcons는 글꼴 목록에 등록한다.
+
+## 이름이 바뀐 것과 공지가 도착한 것
+
+[Flutter의 liveRegion](https://api.flutter.dev/flutter/semantics/SemanticsProperties/liveRegion.html)은 플랫폼이 변경을 알릴 수 있는 표시다. [Linux의 3.44.8 보고](https://github.com/flutter/flutter/issues/194045)에서 상태 텍스트가 바뀌어도 AT-SPI 공지가 없었다. [고정 엔진의 명시적 공지 경로](https://raw.githubusercontent.com/flutter/flutter/fd84ba6db81a704a5cc59ea539c3ecc244c930b3/engine/src/flutter/shell/platform/linux/fl_view_accessible.cc#L195)와 직접 대조했다.
+
+```bash
+bash research/env.sh python3 -B -m research.flutter.desktop tests/fixtures/flutter/notice/main.dart --exercise .local/bag --actions tests/fixtures/flutter/notice/actions.json --events
+bash research/env.sh python3 -B -m unittest tests.notice_test -v
+```
+
+`--events`는 `--atspi`를 포함한다. 독립 세션에서 새 창의 제목과 PID를 확인하고 [해당 앱에만 등록](https://gnome.pages.gitlab.gnome.org/at-spi2-core/libatspi/method.EventListener.register_with_app.html)한다. `이름.events.json`에는 등록 이후 첫 조회까지, 이어서는 직전 조회에서 이번 조회를 마칠 때까지 처리한 [이벤트](https://gnome.pages.gitlab.gnome.org/at-spi2-core/libatspi/struct.Event.html)가 담긴다. `object:announcement`, `object:state-changed:focused`, `object:property-change:accessible-name` 세 종류만 받는다. `detail`, `extra`는 두 정수 필드다. `text`에는 문자열인 페이로드만 기록한다. 민감한 자료를 쓰지 않는다.
+
+[가방 시험](../../tests/fixtures/flutter/notice/main.dart)에서 두 버튼은 같은 내용을 바꾼다. 두 번째만 수신기를 확인하기 위해 명시적으로 공지도 보낸다. Flutter 3.50.4, Ubuntu X11, ATK 2.60.4에서 다음 결과를 확인했다.
+
+| 바꾼 방법 | 화면과 트리의 새 이름 | 전용 버스에서 받은 공지 |
+|---|---|---|
+| 화면 갱신 | 짐 한 개 → 빈 가방 | 없음 |
+| 화면 갱신과 직접 공지 | 짐 한 개 → 빈 가방 | 해당 문장 한 번씩 |
+| 다시 화면 갱신 | 짐 한 개 | 없음 |
+| Tab | 짐 한 개 | 공지 없이 초점 진입 신호 |
+
+- 두 쌍의 순서를 바꿔 창을 다시 열어도 같았다. 동일 상태의 PNG와 트리 JSON은 같은 실행 안에서 바이트까지 일치했다. 별도 위젯 테스트 두 번의 일곱 상태 모두 `liveRegion`이 참인 노드가 하나씩 있었고 텍스트와 이름이 맞았다. [회귀 검사](../../tests/notice_test.py)가 두 결과를 분리해 검사한다.
+- Linux 창의 [supportsAnnounceOf](https://api.flutter.dev/flutter/widgets/MediaQuery/supportsAnnounceOf.html)는 참이었다. [엔진의 비트 검사](https://raw.githubusercontent.com/flutter/flutter/fd84ba6db81a704a5cc59ea539c3ecc244c930b3/engine/src/flutter/lib/ui/window.dart)는 공지가 금지된 플랫폼을 가려낸다. 이 값만으로 자동 전송이나 사용자에게 도달했는지 판단할 수 없다.
+- 신호는 비동기다. 장면마다 충분히 기다려 조회했고 각 공지 앞뒤에 같은 경로의 대조군이 있다. 창에 늦게 도착한 이벤트나 수신기 자체가 실패한 상황에서 빈 배열만 보고 결론을 내리지 않는다. 실제 스크린리더의 발화·순서·방해 정도는 확인하지 않았다.
+- [명시적 공지 API](https://api.flutter.dev/flutter/semantics/SemanticsService/sendAnnouncement.html)는 다른 방법으로 알리지 못한 내용에 한정한다. Android에서는 이미 읽던 내용을 끊을 수 있어 이 시험의 직접 호출을 옮기지 않는다. [기본 플랫폼](https://api.flutter.dev/flutter/foundation/defaultTargetPlatform.html)이 테스트 셸과 실행 앱에서 다를 수 있다.
