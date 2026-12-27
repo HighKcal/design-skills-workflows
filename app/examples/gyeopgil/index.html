@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf7ef">
+<title>겹길 · 서울 인쇄 골목 산책</title>
+<style>
+:root {
+  --paper:#faf7ef; --ink:#1d2627; --soft:#525950; --rule:#c7c3b5;
+  --rust:#b73321; --forest:#185239; --gap:clamp(15px,5vw,28px);
+  font:100%/1.45 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR",sans-serif;
+  font-variant-numeric:tabular-nums; color:var(--ink); background:var(--paper);
+  -webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-padding-block:12px;
+}
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body,h1,h2,p,ol { margin:0; padding:0 }
+body {
+  max-width:35rem; margin:auto; word-break:keep-all; overflow-wrap:anywhere; letter-spacing:-.028em;
+  padding:max(10px,env(safe-area-inset-top)) max(var(--gap),env(safe-area-inset-right))
+          max(24px,env(safe-area-inset-bottom)) max(var(--gap),env(safe-area-inset-left));
+}
+button {
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.38em;
+  min-height:46px; max-width:100%; font:inherit; color:inherit; cursor:pointer; letter-spacing:inherit;
+  word-break:inherit; overflow-wrap:inherit; touch-action:manipulation;
+  padding:0; border:0; background:transparent; -webkit-tap-highlight-color:#38332224;
+}
+button:active { background-color:#e9e6de }
+:focus-visible { outline:3px solid #215db4; outline-offset:3px }
+svg { flex:none; display:block }
+.ico {
+  width:1.15em; height:1.15em; color:inherit; stroke:currentColor; stroke-width:1.85;
+  fill:none; stroke-linejoin:round; stroke-linecap:round;
+}
+header { display:flex; align-items:end; justify-content:space-between; gap:.5rem; border-bottom:2px solid }
+.brand { padding:4px 0 10px; max-width:58% }
+.wordmark { fill:var(--ink); width:clamp(89px,25vw,124px); max-width:100%; height:auto }
+.brand p { font-size:.8125rem; margin-top:5px; font-weight:650 }
+.street { width:50%; max-height:98px; min-width:0; flex:1; height:auto }
+nav {
+  display:flex; align-items:stretch; justify-content:space-between; flex-wrap:wrap;
+  gap:0 10px; border-bottom:1px solid var(--rule); background:var(--paper); z-index:1;
+}
+nav button { min-height:50px; font-weight:600; color:var(--soft); padding:6px 2px; gap:.3em; position:relative }
+nav button[aria-pressed=true] { color:var(--ink); font-weight:800 }
+nav button[aria-pressed=true]::after {
+  content:""; position:absolute; bottom:-1px; left:0; right:0; height:3px; background:currentColor;
+}
+nav b { font-size:.9em; font-weight:inherit }
+nav .ico { width:1.05em; height:1.05em }
+#courses { display:grid; grid-template-columns:minmax(0,1fr) }
+article { padding:17px 0; border-bottom:1px solid var(--rule); min-width:0 }
+.summary {
+  width:100%; display:grid; text-align:left; align-items:center;
+  grid-template-columns:28% minmax(0,1fr); gap:0 clamp(12px,4vw,18px);
+}
+.print { width:100%; height:auto }
+.copy { display:grid; gap:6px; min-width:0 }
+.line,.metrics,.path,.code,.expand,.metrics span,.path span { display:flex; align-items:center; flex-wrap:wrap }
+.line { justify-content:space-between; gap:5px }
+.code { gap:.36em; color:var(--tone); font-weight:800; font-size:.9375rem }
+.code b {
+  background:var(--tone); color:#fff; font:700 .9rem/1 Georgia,serif; padding:.2em .24em;
+  min-width:1.45em; text-align:center; letter-spacing:.015em;
+}
+.expand { color:var(--soft); font-size:.8125rem; font-weight:600; gap:.25rem }
+.summary[aria-expanded=true] .chevron { transform:rotate(180deg) }
+.name { font-size:clamp(1.12rem,5.2vw,1.4rem); font-weight:800; letter-spacing:-.048em; line-height:1.35 }
+.metrics { gap:.2em .8em; font-size:.96875rem; font-weight:650 }
+.metrics span { gap:.32em }
+.metrics .ico { width:1em; height:1em }
+.path {
+  grid-column:1/-1; margin:11px 0 1px; gap:.18em .44em;
+  font-size:clamp(.875rem,3.95vw,1rem); font-weight:500;
+}
+.path span { gap:.38em }
+.path span:first-child { font-weight:750 }
+.path .ico { color:var(--soft); width:1em; height:1em }
+.path .pin { color:var(--tone); stroke-width:2 }
+.actions { display:flex; align-items:stretch; flex-wrap:wrap; gap:9px; margin-top:11px }
+.actions button { font-weight:650; border:1px solid; border-radius:7px; padding:6px .4em; min-width:0 }
+.actions .mark { flex:1 1 6.6em; border-color:#b2aea0 }
+.mark[aria-pressed=true] { color:#a32f20; background:#fbeee6; border-color:#d6a597 }
+.mark[aria-pressed=true] .ico { fill:var(--rust); stroke:var(--rust) }
+.actions .store { flex:1.5 1 10.6em; border-color:#878b80; gap:.34em; position:relative }
+.store small { font-size:.825em; font-weight:550 }
+.store .trash { width:1em; height:1em; margin-left:.22em }
+.store[data-phase=saved] { color:var(--forest); border-color:#98b29e; background:#e7efe6 }
+.store[data-phase=failed] { color:var(--rust); border-color:var(--rust) }
+.store[aria-disabled=true] { cursor:progress }
+.store[aria-disabled=true]::after {
+  content:""; position:absolute; left:5px; right:5px; bottom:0; height:3px;
+  transform-origin:left; background:var(--forest); animation:grow 1s linear both;
+}
+@keyframes grow { from{transform:scaleX(.05)} to{transform:scaleX(.96)} }
+#deviceHint { margin-top:.75rem; font-size:.94rem; font-weight:600; color:var(--soft) }
+.error,#warning { text-wrap:balance; margin-top:.56rem; font-size:.92rem; font-weight:650; color:#a02c1e }
+.notes { margin:1.2rem 0 .5rem; padding-left:.25rem; list-style:none }
+.notes li { position:relative; padding:0 0 1rem 2.7rem }
+.notes li:last-child { padding-bottom:0 }
+.notes li:not(:last-child)::before {
+  content:""; position:absolute; top:.9rem; bottom:-.5rem; left:.92rem; border-left:1px dashed var(--tone);
+}
+.step {
+  position:absolute; left:0; top:0; display:grid; place-items:center; width:1.86rem; height:1.86rem;
+  background:var(--tone); color:white; font:700 1.05rem/1 Georgia,serif; border-radius:100%;
+}
+.notes strong { line-height:1.78 }
+.notes small { color:var(--tone); font-size:.85rem; margin-right:.65em }
+.notes p { color:var(--soft); font-size:.97rem; margin-top:.21rem; line-height:1.6 }
+#empty { text-align:center; padding-block:12vh 2rem }
+#empty .ico { color:var(--rust); width:2.9rem; height:2.9rem; margin:auto; stroke-width:1.25 }
+#empty h2 { margin-top:.9rem; font-size:1.29rem }
+#empty p { margin:.65rem auto 1.35rem; max-width:17em; color:var(--soft) }
+#browse,dialog button { border-radius:8px; padding:10px 17px; font-weight:700 }
+#browse { background:var(--ink); color:var(--paper); margin-inline:auto }
+dialog {
+  border:0; background:var(--paper); color:var(--ink); border-radius:13px; padding:20px;
+  width:min(92vw,24rem); max-height:88vh; max-height:88dvh;
+}
+dialog::backdrop { background:#1422268a }
+body:has(dialog[open]) { overflow:hidden }
+dialog h2 { font-size:1.25rem; line-height:1.4; margin:.5rem 0 }
+dialog strong { color:var(--tone); display:block }
+dialog p { color:var(--soft) }
+.dialog-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:19px }
+.dialog-actions button { border:1px solid #908c7e; flex:1 1 6em }
+#remove { background:var(--rust); color:white; border-color:var(--rust) }
+#announcement { position:fixed; top:0; left:0; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+@media(max-width:355px) {
+  .brand { padding-bottom:8px }
+  .street { max-height:75px }
+  nav button { font-size:.925rem; min-height:46px }
+  article { padding-block:14px }
+  .actions { gap:7px; margin-top:10px }
+  .actions button { font-size:.917rem }
+  .copy { gap:5px }
+  .summary { grid-template-columns:29% minmax(0,1fr) }
+}
+@media(min-width:52rem) {
+  body { max-width:68rem; padding-top:24px }
+  #courses { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 36px; align-items:start }
+  header { gap:2rem }
+  .street { flex:none; width:auto; height:108px; max-height:none }
+  nav { justify-content:start; gap:3rem }
+  article { padding-block:24px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .store[aria-disabled=true]::after { animation:none }
+}
+@media(forced-colors:active) {
+  .code b,.step { border:1px solid CanvasText }
+  nav button[aria-pressed=true] { text-decoration:underline }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1 aria-label="겹길"><svg class="wordmark" viewBox="0 0 121 55" aria-hidden="true"><use href="#logo"/></svg></h1>
+    <p>서울 인쇄·제본 골목 산책</p>
+  </div>
+  <svg class="street" viewBox="0 0 211 117" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#street"/></svg>
+</header>
+<nav aria-label="코스 필터"></nav>
+<p id="warning" role="alert" hidden>저장 공간을 쓸 수 없어 변경한 내용은 이 화면에서만 유지돼요.</p>
+<main>
+  <p id="deviceHint" hidden></p>
+  <div id="courses"></div>
+  <section id="empty" hidden>
+    <div aria-hidden="true"></div>
+    <h2></h2><p></p>
+    <button id="browse">전체 코스 보기</button>
+  </section>
+</main>
+<dialog aria-labelledby="question" aria-describedby="target scope">
+  <strong id="target" tabindex="-1"></strong>
+  <h2 id="question">기기에서 안내를 지울까요?</h2>
+  <p id="scope"></p>
+  <div class="dialog-actions"><button id="cancel" autofocus>취소</button><button id="remove">안내 지우기</button></div>
+</dialog>
+<div role="status" aria-atomic="true" id="announcement"></div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="dots" patternUnits="userSpaceOnUse" width="3" height="3"><circle cx="1" cy="1" r=".7" fill="#172328"/></pattern>
+<pattern id="slant" patternUnits="userSpaceOnUse" width="4" height="5"><path d="M-1 1L1-1M-1 6L5-1M3 6L5 4" stroke="#172328" stroke-width=".75"/></pattern>
+<symbol id="logo" viewBox="0 0 121 55">
+<path fill-rule="evenodd" d="M1 2H33V10L9 30L1 24L21 9H1ZM35 8H43V1H54V30H43V26H31V20H43V15H35ZM7 32H18V37H43V32H54V54H7ZM18 43V48H43V43ZM63 2H96V10L70 27L62 20L82 9H63ZM104 1H115V26H104ZM69 28H115V44H80V47H116V54H69V38H104V35H69Z"/>
+</symbol>
+<symbol id="street" viewBox="0 0 211 117">
+<circle cx="110" cy="35" r="25" fill="#e74827"/>
+<path d="M7 94L34 76L54 68L73 55L88 49L102 38L131 56L145 50L193 80V117H7Z" fill="#b1bcb5"/>
+<path d="M7 94L34 76L54 68L73 55L88 49L102 38L131 56L145 50L193 80V117H7Z" fill="url(#dots)"/>
+<g fill="#1c2427">
+<path d="M96 45L99 22H97V18H98V15H100L101 1H102L103 15H105V18H106V22H104L106 45Z"/>
+<path d="M80 52L102 38L131 58L122 56L103 43Z"/>
+<path d="M1 117V93L13 89V85H20V89L29 85V77H36V82L47 78V117ZM63 83V70H67V66H76V72H86V80H97V75H105V82H110V117H63Z"/>
+</g>
+<g stroke="#1c2427" fill="#fcfaf2" stroke-width="1.5" stroke-linejoin="round">
+<path d="M20 117V87L51 77L75 86V117ZM13 89L50 74L79 86L75 88L52 79L17 92Z"/>
+<path d="M38 77V59L68 52L90 62V116H75V83L51 75Z"/>
+<path d="M37 61L69 54L91 65V60L69 49L36 57Z"/>
+<path d="M53 74V62L64 60V75ZM25 117V93L48 87V117"/>
+<path d="M106 117V75L135 66L156 78V117Z"/>
+<path d="M104 78L135 69L159 80V76L135 64L104 73Z"/>
+<path d="M142 117V49L198 31L211 35V117Z"/>
+<path d="M137 54L201 35L210 38V31L201 27L137 47Z"/>
+<path d="M151 60L179 52V77L151 82ZM184 51L201 46V71L184 76Z"/>
+<path d="M151 72L179 65M184 62L201 58M160 58V80M170 54V78M192 49V73"/>
+<path d="M150 117V86L202 77V117ZM111 96V82L129 78V95Z"/>
+<path d="M120 80V95M111 90L129 87M58 62V74M26 99L48 94M32 91V117M41 89V117"/>
+</g>
+<path fill="#1c2427" d="M70 55L91 64V116H75V85L70 81ZM51 79L75 88V117H61V94L53 92ZM135 70L142 75V117H135ZM205 38L211 35V117H205ZM151 91L201 83V117H151Z"/>
+<path d="M145 61L201 44V46L145 64ZM148 86L200 76V84L148 95Z" fill="#e74827"/>
+<path d="M15 97L32 94V117H15ZM51 81L73 89V117H51ZM70 60L88 66V117H70Z" fill="url(#slant)"/>
+<path d="M142 90L209 79V83L142 94ZM154 94L166 92V117H154ZM177 90L194 87V117H177Z" fill="#fcfaf2"/>
+<path d="M157 95V117M161 95V117M185 90V117M177 97L194 94M154 104L165 102" stroke="#1c2427" stroke-width="1.7"/>
+<path fill="#e74827" d="M32 67L49 62V95L32 98Z"/>
+<g fill="none" stroke="#fcfaf2" stroke-width="1.6">
+<path d="M39 73A2.4 2.7 0 1 1 34.2 73A2.4 2.7 0 1 1 39 73ZM43 68V76M36 77V80L44 78M34 91L37 84L40 89M41 86H43M41 82V93M45 81V92"/>
+</g>
+<g stroke="#1c2427" fill="none" stroke-width="1.15">
+<path d="M11 41Q73 66 126 25Q174 43 210 11M6 28Q78 59 126 29Q163 47 211 18M125 35Q151 48 193 43M127 32Q107 64 64 71M114 28L136 25M116 34L134 31"/>
+<path d="M125 19L127 117" stroke-width="3.4"/>
+<path d="M117 28V23M133 26V21M132 32V29M120 33V30" stroke-width="2"/>
+<path d="M57 25L61 28L67 24M70 17L73 19L77 16"/>
+</g>
+<path d="M123 40H131V52H124ZM107 104H136V117H107ZM0 114L57 111L113 117H0Z" fill="#1c2427"/>
+<path d="M81 65L89 68V84L81 81ZM57 100H61V112H57ZM92 91H100V96H92ZM2 105L13 102V108L2 110Z" fill="#fcfaf2"/>
+</symbol>
+</defs></svg>
+<script>
+'use strict';
+const courses = [
+ {id:'W', name:'활자 사이로 난 골목길',side:'서쪽', tone:'#b4311d',time:35,km:'1.6',size:12,stops:['종이집 앞','마른잉크사','서문 책방'],
+  notes:['종이집 간판의 글자 모양을 눈에 담고 출발해요.','간판에서 굵은 획과 가는 획의 차이를 찾아보세요.','책등에 찍힌 글자와 골목의 간판을 비교해 보세요.']},
+ {id:'E',name:'활자 사이로 난 골목길',side:'동쪽',tone:'#215493',time:50,km:'2.3',size:18,stops:['청색 대문','유리활판소','동문 다방'],
+  notes:['대문의 푸른색을 기억하며 동쪽 골목을 걸어요.','유리에 비친 글자와 바로 보이는 글자를 겹쳐 보세요.','다방 간판에서 가장 마음에 드는 글자를 골라 보세요.']},
+ {id:'F',name:'접힌 종이의 정원',side:'',tone:'#246244',time:25,km:'1.1',size:9,stops:['제본소 앞','마당 종점','온실 서가'],
+  notes:['종이를 반으로 접듯 골목을 가르는 선을 찾아봐요.','마당에 드리운 빛과 그림자의 경계를 따라 걸어요.','책장과 잎사귀의 결을 번갈아 보며 잠시 쉬어 가요.']},
+ {id:'R',name:'해가 기울면 문을 여는 작은 인쇄소와 옥상 서점들',side:'',tone:'#793355',time:75,km:'3.5',size:24,stops:['노을 계단','영업 중 인쇄','지붕 책방'],
+  notes:['계단에 걸친 저녁 빛을 보며 산책을 시작해요.','인쇄소 간판과 저무는 하늘의 색을 비교해 보세요.','가장 기억에 남는 골목의 풍경을 책 제목처럼 적어 보세요.']}
+];
+const byId = id => courses.find(c=>c.id===id);
+const title = c => c.name + (c.side ? ' · '+c.side : '');
+const symbols={
+ heart:'M12 21S2 15 2 8.7C2 2.6 9.5 1.5 12 6 14.5 1.5 22 2.6 22 8.7 22 15 12 21 12 21Z',
+ clock:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M12 6v6l4 2',
+ route:'M7.5 6.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM21.5 17.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM8 6.5h9a2.75 2.75 0 1 1 0 5.5H7a2.75 2.75 0 1 0 0 5.5h9',
+ pin:'M12 22S4.5 13.5 4.5 9A7.5 7.5 0 0 1 19.5 9C19.5 13.5 12 22 12 22ZM14.6 9a2.6 2.6 0 1 1-5.2 0 2.6 2.6 0 1 1 5.2 0',
+ arrow:'M2 12h19m-6-5 6 5-6 5',
+ chevron:'m5 9 7 7 7-7',
+ download:'M12 3v12M7 10l5 5 5-5M3 15v5h18v-5',
+ check:'m6 10 4 4L18 6M3 15v5h18v-5',
+ trash:'M3 6h18m-13 0V3h8v3M5 6l1 15h12l1-15M10 10v7m4-7v7',
+ retry:'M5 5v6h6M5 11a8 8 0 1 1 .6 5'
+};
+function icon(key){return `<svg class="ico ${key}" viewBox="0 0 24 24" aria-hidden="true"><path d="${symbols[key]}"/></svg>`;}
+const repeat=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join('');
+function illustration(id){
+ const palette={
+  W:['#ead8ac','#d76539','#482a1d','#fff4d8'],
+  E:['#c7d6df','#427db0','#1c3655','#fff5d7'],
+  F:['#dee1b5','#66925c','#1d4939','#fff6d7'],
+  R:['#eb9b77','#ae5661','#422942','#ffdc8b']
+ };
+ const [paper,ink,dark,white]=palette[id], hatch='url(#lines'+id+')',dots='url(#tone'+id+')';
+ const box=(x,y,w,h,c)=>`<path fill="${c}" d="M${x} ${y}h${w}v${h}h-${w}Z"/>`;
+ const shape=(c,d)=>`<path fill="${c}" d="${d}"/>`;
+ const line=(c,s,d)=>`<path fill="none" stroke="${c}" stroke-width="${s}" d="${d}"/>`;
+ const round=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+ const label=(x,y,s,c,word)=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="900" font-family="sans-serif" fill="${c}" letter-spacing="1">${word}</text>`;
+ const sky=box(0,0,120,120,paper)+box(0,0,120,120,dots);
+ let scene='';
+ if(id==='W'){
+  scene=round(85,29,24,ink)+
+   shape(white,'M0 45h14V27h9v-5h12v19h17v-6h10v17h21V40h17v-8h20v72H0Z')+
+   shape(ink,'M0 36h8v4h4v34H0ZM93 80V51h16V42h11v49Z')+
+   shape(dark,'M0 44 64 28l44 18v4L98 49v48l-40 14L0 114Z')+
+   shape(white,'M0 49 60 34v65l-60 8Z')+
+   shape(ink,'M62 34 98 48v49l-36 4Z')+
+   shape(hatch,'M62 34 98 48v49l-36 4Z')+
+   shape(dark,'M72 46 93 53v16l-21-5Z')+
+   line(white,1.3,'M72 54l21 7M79 49v17m7-15v16')+
+   shape(ink,'M0 50 60 36v26L0 72Z')+
+   `<g transform="skewY(-12)">${label(8,69,20,white,'종이')}</g>`+
+   shape(dark,'M0 72 62 61l14 10-8 3-2 36-66 6Z')+
+   shape(white,'M0 71 62 61l9 7-71 12Z')+
+   repeat(7,i=>shape(ink,`M${i*10-5} ${70-1.62*i}l6-1 9 8-6 1Z`))+
+   shape(ink,'M0 82 31 77v25l-31 5Z')+
+   line(white,1.3,'M6 81v24m8-25v24m8-26v25M0 92l30-5')+
+   box(37,81,14,27,ink)+box(39,82,10,14,white)+
+   line(dark,1,'M44 82v14m-5-8h10')+
+   shape(white,'M0 110 72 104 120 86v34H0Z')+
+   shape(ink,'m0 114 51-4-24 8H0ZM68 107 120 90v10l-14-2Z')+
+   repeat(4,i=>box(16+i%2*2,95+i*4,21,4,dark)+box(17+i%2*2,95+i*4,18,2.7,i===1?ink:white))+
+   line(dark,1,'M-1 12Q55 37 121 15M-2 15Q39 32 120 23M109 17l12 2M42 18V8h10M47 8v24M35 14h20')+
+   line(dark,2.6,'M112 15v77M105 25h14')+
+   shape(dark,'M90 96l13-12 5 5 7-5 5 1v11Z');
+ }else if(id==='E'){
+  scene=shape(white,'M0 16h14Q18 7 27 11Q33 2 44 15h8l13 5H0ZM68 32h9q3-9 14-4 6-7 14 0l15 4Z')+
+   shape(ink,'M0 47h11V36h10v26h75V43h13V32h11v62H0Z')+
+   shape(dark,'M0 49 70 23l50 22v56L0 120Z')+
+   shape(white,'M4 53 69 29v70L4 113Z')+
+   shape(ink,'M72 30 120 51v49l-48-1Z')+
+   shape(hatch,'M72 30 120 51v49l-48-1Z')+
+   shape(ink,'M11 68V53l49-18v19Z')+
+   line(dark,1.5,'M11 68V53l49-18v19ZM12 61l47-17m-37 5v15m12-19v15m12-20v17')+
+   shape(dark,'M13 112V84Q13 64 36 60T63 76v26Z')+
+   shape(ink,'M17 110V84Q17 68 36 64T59 78v25Z')+
+   line(dark,1.8,'M38 64v44M18 86l40-10M19 99l39-8M28 68v41M48 65v39M34 89v5m7-6v5')+
+   line(white,1,'M20 87l37-9M22 79l6-8M31 79l8-11')+
+   shape(dark,'M66 55 73 53v48l-7 1ZM89 60l23 8v29l-23-1Z')+
+   line(white,1.2,'M90 70l22 6M90 83l21 3M98 64v32m6-29v29')+
+   box(69,39,20,39,dark)+box(68,37,18,38,white)+
+   label(69,53,15,dark,'활')+label(69,70,15,dark,'판')+
+   shape(white,'M0 115 71 100h49v20H0Z')+
+   shape(ink,'M40 120 88 102h32v4L79 110 66 120Z')+
+   line(dark,1,'M0 7q40 23 120 1M0 16q72 16 121-5M96 15V4m-6 4h16M38 86v22')+
+   line(dark,2.5,'M101 3v37m-7-21h19')+
+   round(85,97,9,dark)+round(85,97,7,white)+round(109,97,9,dark)+round(109,97,7,white)+
+   line(ink,2.4,'M85 97l11-12 4 12h-15l18-9m6 9-9-17 6-1M93 85h6');
+ }else if(id==='F'){
+  scene=round(36,27,19,white)+
+   shape(ink,'M0 54 16 36l19 18 22-21 32 29 18-25 13 6v61H0Z')+
+   shape(dark,'M8 69 53 22l47 41h20v41H8Z')+
+   shape(white,'M15 67 53 29l41 37v34H15Z')+
+   shape(ink,'M17 65 53 32l37 33ZM18 68h71v29H18Z')+
+   line(white,2,'M53 32v33M31 66l22-34 24 33M16 67h79M30 67v34m13-34v34m21-34v32m14-32v30M16 80h76')+
+   box(40,65,28,37,dark)+box(43,68,21,32,white)+box(45,70,17,29,ink)+
+   line(dark,1,'M54 70v28m-9-15h17')+
+   shape(white,'M0 104 53 98l67 4v18H0Z')+
+   shape(ink,'M28 119 49 99h21L53 110l15 2 12 8Z')+
+   line(dark,1.4,'M4 17q61 32 126-12M0 13q63 28 124 2')+
+   repeat(3,j=>{
+    const x=[7,103,116][j],y=[33,45,24][j];
+    return line(dark,3,`M${x} ${y}v69`)+repeat(13,i=>{
+     const cx=x+Math.sin(i*2.4)*16,cy=y+Math.cos(i*2.4)*19;
+     return round(cx,cy,9+i%4,i%3===0?ink:dark)+round(cx-4,cy-4,3.5,ink);
+    })
+   })+
+   repeat(7,j=>{
+    let x=[1,16,29,78,92,105,114][j], y=[112,105,115,108,110,98,117][j];
+    return `<g transform="translate(${x} ${y}) scale(${j%2?0.68:1})">`+
+      shape(dark,'M-10-12H9L6 2H-8Z')+line(paper,1,'M-10-10H9')+
+      repeat(5,i=>`<g transform="translate(0 -13) rotate(${i*36-72})">${shape(i%2?ink:dark,'M0 0Q-13-11 0-25 9-16 0 0')}${line(white,.7,'M0 0V-20')}</g>`)+
+      '</g>';
+   });
+ }else{
+  scene=round(77,32,23,white)+
+   shape(ink,'M0 50h8V34h21v23h7V42h4v-9h9v14h11v14h13V43h9v-4h13v15h8V30h17v79H0Z')+
+   shape(hatch,'M0 50h8V34h21v23h7V42h4v-9h9v14h11v14h13V43h9v-4h13v15h8V30h17v79H0Z')+
+   shape(dark,'M0 65 47 49l64 17v54H0Z')+
+   shape(ink,'M0 71 48 54v57L0 117Z')+
+   shape(dark,'M13 50 48 35l28 10v15l-63 9Z')+
+   shape(white,'M18 51 46 40v9L18 60ZM52 40l17 6v8l-17-4Z')+
+   line(dark,1.8,'M25 48v10m8-14v10m6-12v10M61 43v9')+
+   shape(dark,'M0 77 41 63v31L0 104Z')+
+   shape(white,'M5 81 36 71v20L5 98Z')+
+   line(dark,2,'M13 78v19m8-22v20m8-23v21M5 88l31-8')+
+   box(52,61,29,17,paper)+label(53,74,12,dark,'책방')+
+   shape(dark,'M44 120 120 58v62Z')+
+   repeat(8,i=>box(36+10*i,115-i*7,11,3,white))+
+   line(white,2,'M51 92l71-50M54 90v13m17-24v14m18-27v13m18-25v12')+
+   line(dark,1.2,'M0 8q35 32 120 6M0 12q49 31 120 7M36 41V9m-9 6h20M28 11h16M0 109l43-9')+
+   shape(dark,'M65 20q4-1 7 1 4-4 8-3l-8 6ZM80 28q3-1 5 1 2-3 7-3l-7 5Z');
+ }
+ const grit=[dark,white].map((color,j)=>shape(color,repeat(210,i=>{
+  const k=i*2+j,x=(k*127.67%117.82).toFixed(2),y=((k*393.84+k*k*.73)%119).toFixed(2);
+  return 'M'+x+' '+y+'h'+(k%4===1?1.25:.65)+'v'+(k%5===0?1.1:.55)+'h-1Z';
+ }))).join('');
+ return `<svg viewBox="0 0 120 120" class="print" aria-hidden="true"><defs>
+ <pattern id="tone${id}" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".64" fill="${dark}" opacity=".23"/></pattern>
+ <pattern id="lines${id}" width="3" height="3" patternUnits="userSpaceOnUse"><path stroke="${dark}" stroke-width=".8" d="M0 3 3 0"/></pattern>
+ </defs>${sky}${scene}<g opacity=".38">${grit}</g></svg>`;
+}
+
+const $ = selector => document.querySelector(selector);
+const storageKey = 'gyeopgil.edition.1';
+const phases = ['available','working','failed','saved'];
+const filters = { all:'전체', liked:'관심', device:'기기 저장' };
+const starts = Object.fromEntries(courses.map(({ id }) => [
+  id, { liked: id === 'W' || id === 'E', phase: id === 'W' ? 'saved' : 'available', tried: false, due: 0 },
+]));
+const state = structuredClone(starts);
+const cards = new Map();
+const jobs = new Map();
+const dialog = $('dialog');
+let filter = 'all';
+let removal = null;
+
+function read() {
+  try {
+    const value = JSON.parse(localStorage.getItem(storageKey));
+    if (!value) return;
+    for (const { id } of courses) {
+      const item = value[id];
+      if (!item || !phases.includes(item.phase) || typeof item.liked !== 'boolean') continue;
+      if (item.phase === 'working' && (!Number.isFinite(item.due) || item.due > Date.now() + 2000)) continue;
+      state[id] = { liked:item.liked, phase:item.phase, tried:item.tried === true, due:item.due };
+    }
+  } catch {
+    $('#warning').hidden = false;
+  }
+}
+function persist() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+    $('#warning').hidden = true;
+  } catch {
+    $('#warning').hidden = false;
+  }
+}
+function tell(message) { $('#announcement').textContent = message; }
+function include(id) {
+  return filter === 'all' || (filter === 'liked' ? state[id].liked : state[id].phase !== 'available');
+}
+function shown() { return courses.filter(c => !cards.get(c.id).hidden); }
+function bringBack(target) {
+  if (!target) return;
+  target.focus({ preventScroll:true });
+  const { top, bottom } = target.getBoundingClientRect();
+  if (top < 8 || bottom > innerHeight - 8) target.scrollIntoView({ block:'nearest' });
+}
+function drawFilters() {
+  const counts = { all:courses.length, liked:0, device:0 };
+  let working = 0, failed = 0;
+  for (const item of Object.values(state)) {
+    if (item.liked) counts.liked++;
+    if (item.phase === 'saved') counts.device++;
+    if (item.phase === 'working') working++;
+    if (item.phase === 'failed') failed++;
+  }
+  const hint = $('#deviceHint');
+  hint.hidden = filter !== 'device' || !(working || failed);
+  hint.textContent = ['저장 완료 ' + counts.device + '개', working && '저장 중 ' + working + '개',
+    failed && '저장 실패 ' + failed + '개'].filter(Boolean).join(' · ');
+  for (const name of Object.keys(filters)) {
+    const button = $('#' + name);
+    button.setAttribute('aria-pressed', filter === name);
+    button.querySelector('b').textContent = counts[name];
+  }
+}
+function drawList() {
+  drawFilters();
+  for (const [id, article] of cards) article.hidden = !include(id);
+  const empty = $('#empty');
+  empty.hidden = shown().length > 0;
+  if (empty.hidden) return;
+  const liked = filter === 'liked';
+  empty.querySelector('div').innerHTML = icon(liked ? 'heart' : 'download');
+  empty.querySelector('h2').textContent = liked ? '아직 관심 코스가 없어요' : '저장한 안내가 없어요';
+  empty.querySelector('p').textContent = liked ? '걷고 싶은 코스의 하트를 눌러 여기에 모아 보세요.' :
+    '안내를 미리 저장해 두면 연결이 끊겨도 산책 순서를 볼 수 있어요.';
+}
+function switchTo(name) {
+  filter = name;
+  drawList();
+  bringBack($('#' + name));
+  tell($('#deviceHint').hidden ? filters[name] + ' 코스 ' + shown().length + '개' : $('#deviceHint').textContent);
+}
+function update(id) {
+  const c = byId(id);
+  const { liked, phase } = state[id];
+  const article = cards.get(id);
+  const mark = article.querySelector('.mark');
+  mark.setAttribute('aria-pressed', liked);
+  const status = liked ? '관심 중' : '관심 담기';
+  mark.setAttribute('aria-label', title(c) + ' ' + status + (liked ? ', 관심에서 빼기' : ''));
+  mark.innerHTML = icon('heart') + '<span>' + status + '</span>';
+
+  const store = article.querySelector('.store');
+  const error = article.querySelector('.error');
+  const [glyph, message, action] = {
+    available:['download','안내 저장','기기에 안내 저장'],
+    working:['clock','저장 중','기기에 저장 중'],
+    failed:['retry','다시 시도','안내 저장 다시 시도'],
+    saved:['check','저장됨','이 기기에 저장됨, 안내 지우기'],
+  }[phase];
+  store.dataset.phase = phase;
+  store.setAttribute('aria-label', title(c) + ' ' + action + ' ' + c.size + 'MB');
+  store.setAttribute('aria-disabled', phase === 'working');
+  store.setAttribute('aria-busy', phase === 'working');
+  error.hidden = phase !== 'failed';
+  if (error.hidden) store.removeAttribute('aria-describedby');
+  else store.setAttribute('aria-describedby', error.id);
+  const saved = phase === 'saved';
+  store.innerHTML = icon(glyph) + '<span>' + message + '</span><small>' + c.size + 'MB</small>' +
+    (saved ? icon('trash') : '');
+}
+
+function commit(id, patch, action, announcement) {
+  // Preserve the same control on a neighbouring row when this one leaves the filter.
+  const index = shown().findIndex(c => c.id === id);
+  Object.assign(state[id], patch);
+  persist();
+  update(id);
+  drawList();
+  if (index >= 0 && !include(id) && action) {
+    const remaining = shown();
+    const next = remaining[Math.min(index, remaining.length - 1)];
+    bringBack(next ? cards.get(next.id).querySelector(action) : $('#browse'));
+  }
+  tell(title(byId(id)) + ' ' + announcement);
+}
+
+function finishWhenDue(id) {
+  clearTimeout(jobs.get(id));
+  const item = state[id];
+  if (item.phase !== 'working') return;
+  const delay = item.due - Date.now();
+  if (delay > 0) {
+    jobs.set(id, setTimeout(() => finishWhenDue(id), delay));
+    return;
+  }
+  jobs.delete(id);
+  const failure = id === 'E' && !item.tried;
+  commit(id, { phase: failure ? 'failed' : 'saved', tried:true, due:0 }, null,
+    failure ? '연결 문제로 저장하지 못했어요. 다시 시도해 주세요.' : '안내를 기기에 저장했어요.');
+}
+
+function askRemoval(id) {
+  const c = byId(id);
+  removal = id;
+  dialog.style.setProperty('--tone', c.tone);
+  $('#target').textContent = title(c);
+  $('#scope').textContent = '기기에서 ' + c.size + 'MB를 지워요. 관심 상태는 그대로 남고 안내는 다시 저장할 수 있어요.';
+  try { history.pushState({ sheet:id }, ''); } catch { /* Some local file viewers disallow history writes. */ }
+  dialog.showModal();
+  if (dialog.scrollHeight > dialog.clientHeight) {
+    // At enlarged text, start on the scope of the choice. Tab proceeds to Cancel.
+    $('#target').focus({ preventScroll:true });
+    dialog.scrollTop = 0;
+  }
+}
+function dismiss(confirmed, fromHistory = false) {
+  if (!removal) return;
+  const id = removal;
+  removal = null;
+  dialog.close();
+  if (confirmed) {
+    commit(id, { phase:'available', due:0 }, '.store', '안내를 기기에서 지웠어요.');
+  }
+  if (include(id)) bringBack(cards.get(id).querySelector('.store'));
+  if (!fromHistory && history.state?.sheet === id) history.back();
+}
+dialog.addEventListener('cancel', e => { e.preventDefault(); dismiss(false); });
+$('#cancel').onclick = () => dismiss(false);
+$('#remove').onclick = () => dismiss(true);
+window.addEventListener('popstate', () => {
+  if (removal) dismiss(false, true);
+  if (history.state?.sheet) history.replaceState(null, '');
+});
+
+function drawCourse(c) {
+  const { id, name, side, tone, notes, stops, time, km } = c;
+  const article = document.createElement('article');
+  article.style.setProperty('--tone', tone);
+  article.setAttribute('aria-label', title(c));
+  article.innerHTML = `
+    <button class="summary" aria-expanded="false" aria-label="${title(c)} 상세 안내"
+      aria-describedby="metrics-${id} path-${id}" aria-controls="notes-${id}">
+      ${illustration(id)}
+      <span class="copy">
+        <span class="line">
+          <span class="code"><b>${id}</b>${side}</span>
+          <span class="expand"><span>상세</span>${icon('chevron')}</span>
+        </span>
+        <span class="name">${name}</span>
+        <span class="metrics" id="metrics-${id}">
+          <span>${icon('clock')}${time}분</span><span>${icon('route')}${km}km</span>
+        </span>
+      </span>
+      <span class="path" id="path-${id}">
+        ${stops.map((place, i) => '<span>' + icon(i ? 'arrow' : 'pin') + place + '</span>').join('')}
+      </span>
+    </button>
+    <ol class="notes" id="notes-${id}" hidden>
+      ${notes.map((note, i) => `<li><span class="step" aria-hidden="true">${i+1}</span>
+        <strong><small>${['출발','경유','도착'][i]}</small>${stops[i]}</strong><p>${note}</p></li>`).join('')}
+    </ol>
+    <div class="actions"><button class="mark"></button><button class="store"></button></div>
+    <p class="error" id="error-${id}" hidden>연결이 끊겨 안내를 저장하지 못했어요.</p>`;
+  cards.set(id, article);
+  $('#courses').append(article);
+  const summary = article.querySelector('.summary');
+  const body = article.querySelector('.notes');
+  summary.onclick = () => {
+    const open = body.hidden;
+    body.hidden = !open;
+    summary.setAttribute('aria-expanded', open);
+    summary.setAttribute('aria-label', title(c) + (open ? ' 상세 안내 접기' : ' 상세 안내'));
+    summary.querySelector('.expand span').textContent = open ? '접기' : '상세';
+    const rect = article.getBoundingClientRect();
+    if (rect.top < 0 || (open && rect.bottom > innerHeight)) article.scrollIntoView({ block:'start' });
+  };
+  article.querySelector('.mark').onclick = () => {
+    const liked = !state[id].liked;
+    commit(id, { liked }, '.mark', liked ? '관심에 담았어요.' : '관심에서 뺐어요.');
+  };
+  article.querySelector('.store').onclick = () => {
+    if (state[id].phase === 'working') return;
+    if (state[id].phase === 'saved') return askRemoval(id);
+    commit(id, { phase:'working', due:Date.now() + 1050 }, '.store', '안내를 저장하고 있어요.');
+    finishWhenDue(id);
+  };
+  update(id);
+}
+
+read();
+for (const [key, label] of Object.entries(filters)) {
+  const button = document.createElement('button');
+  button.id = key;
+  button.innerHTML = (key === 'all' ? '' : icon(key === 'liked' ? 'heart' : 'check')) + label + ' <b></b>';
+  button.onclick = () => switchTo(key);
+  $('nav').append(button);
+}
+$('#browse').onclick = () => switchTo('all');
+courses.forEach(drawCourse);
+drawList();
+function resume() { courses.forEach(c => finishWhenDue(c.id)); }
+window.addEventListener('pageshow', resume);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) resume(); });
+resume();
+</script>
+</body>
+</html>
