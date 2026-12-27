@@ -61,3 +61,15 @@ bash research/env.sh node --test tests/gtk.test.mjs
 모바일의 `screens`는 각 폭과 글자·색 조건을 새 컨텍스트에서 열어 앞선 변형이 다음 결과에 남지 않게 한다. `tabOrder`의 중심 가림은 직접 점검할 후보이며 그 자체로 접근성 판정은 아니다.
 
 GTK에서 `resize(width, height)`는 [Gtk.Window.set_default_size](https://docs.gtk.org/gtk4/method.Window.set_default_size.html)로 크기를 요청하고 실제 할당된 폭과 높이를 반환한다. 최소 폭이 커서 요청이 무시되는 경우를 별도로 기록한다. `withGtk`의 `dataDir`에 미리 만든 `.local/` 하위 독립 폴더를 지정하면 두 번의 프로세스 실행으로 저장 여부를 확인할 수 있다. 실행 호출자가 그 폴더를 정리한다.
+
+## 제작 기회 맞추기
+
+0001에서는 한쪽이 한 번 더 CSS를 고쳤다. 앞서 기록한 SHA-256과 세 폭의 제작자 캡처가 모두 동일한 첫 보정본을 복원해 비교할 수 있었다. 다음부터는 이 수작업을 피하고자 단일 파일 실험의 두 제출 시점을 분리한다.
+
+```bash
+python3 -B -m research.submit .local/maker/main.py first
+# 미리 정한 동일한 검토·보정 기회를 사용한 뒤
+python3 -B -m research.submit .local/maker/main.py delivery
+```
+
+각 제작자는 자기 작업 폴더와 입력 파일명을 쓴다. `first`는 초기 구현을, `delivery`는 보정한 결과 또는 변경이 필요 없었던 같은 파일을 복사한다. 도구가 출력한 두 지문을 보관하고 실제 비교 전 `submissions/delivery/` 사본을 다시 대조한다. 저장 단계는 덮어쓰지 않으며, 원본 파일을 계속 편집해도 제출본에는 반영되지 않는다. 이는 우발적 오염을 줄이는 절차다. 실제 수정 횟수를 추론하거나 사용자 개입을 차단하지는 않는다.
