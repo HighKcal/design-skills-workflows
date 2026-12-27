@@ -1,0 +1,10 @@
+/.local/
+/node_modules/
+/.lab.lock
+__pycache__/
+*.py[cod]
+/work/
+/runs/*/before/views/
+/runs/*/after/views/
+/runs/*/pair/
+/runs/*/compare.html

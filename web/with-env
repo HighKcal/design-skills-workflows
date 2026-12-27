@@ -1,0 +1,17 @@
+#!/bin/bash
+# Keep this project's dependencies, browser profiles and test scratch files in web/.
+set -euo pipefail
+[[ "$(pwd -P)" == "$(dirname "$(realpath -- "$0")")" && "$PWD" == "$(pwd -P)" ]] || {
+  echo 'web/에서 ./with-env 명령을 실행하세요.' >&2
+  exit 2
+}
+export PYTHONDONTWRITEBYTECODE=1
+export TMPDIR="$PWD/.local/tmp" HOME="$PWD/.local/home"
+export XDG_CACHE_HOME="$PWD/.local/cache" XDG_CONFIG_HOME="$PWD/.local/config" XDG_DATA_HOME="$PWD/.local/data"
+export PLAYWRIGHT_BROWSERS_PATH="$PWD/.local/browsers"
+export npm_config_cache="$PWD/.local/npm" npm_config_workspaces=false npm_config_update_notifier=false
+for dir in .local .local/{tmp,home,cache,config,data,browsers,npm}; do
+  [[ ! -L "$dir" ]]
+  mkdir -p -- "$dir"
+done
+exec "$@"
