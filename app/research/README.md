@@ -18,3 +18,13 @@ bash research/env.sh node --test tests/mobile.test.mjs
 - [Playwright 에뮬레이션 문서의 Introduction과 Devices](https://playwright.dev/docs/emulation)는 뷰포트, 터치 등 흉내 낼 수 있는 속성을 설명한다. headless Chromium과 Linux WebKit에서 탭 이벤트가 동작해도 모바일 웹 프로토타입 근거에 한정한다. iOS Safari, 기기 키보드, VoiceOver, 실제 손가락의 오조작을 확인하려면 별도 환경과 사용자가 필요하다.
 
 실험 변수는 W3C의 [1.4.10 재배치](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html), [1.4.4 텍스트 확대](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html), [2.4.11 초점 가림](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html), [2.5.8 표적 크기와 예외](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)에서 가져왔다. 24 CSS px 아래에도 간격 등 예외가 있고 중심이 가려졌다는 사실만으로 완전히 가려진 키보드 초점이라고 할 수 없다. 이 기준을 pt나 dp로 그대로 옮기지 않는다.
+
+## 교정과 근거
+
+[출처와 의사결정](evidence.md)을 읽고 새 과제에 어떤 가설을 옮길지 기록한다. 비교를 동결하기 전에 아래 검사를 실행한다.
+
+```bash
+bash research/env.sh node --test tests/*.test.mjs
+```
+
+`tests/calibration.test.mjs`에서는 표시 개수가 같아도 대상이 다른 경우, DOM에는 남아 있으나 화면에서는 이름이 잘린 경우, 첫 탭이 먹히지 않거나 거짓 성공을 보여주는 경우와 새로 열었을 때 상태를 잃는 경우를 대조한다. `research/records.mjs`에 넘기는 행은 관찰한 값과 별도로 정한 기대값을 각각 쓴다. 표시 순서는 무시하므로 순서 자체가 요구사항이면 따로 비교한다.

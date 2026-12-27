@@ -7,3 +7,6 @@
 # 원본 + 순서에서 복원하는 복제본과 오프라인 비교 페이지
 /runs/*/pair/
 /runs/*/compare.html
+# 검토용 계획은 제작자에게 공개하지 않는다. 회차 종료 뒤 별도 결과 문서를 남긴다.
+/bench/
+/runs/*/frozen/bench/
