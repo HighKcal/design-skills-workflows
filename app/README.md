@@ -28,6 +28,12 @@
 | [![먹판과 주홍판의 교정쇄](examples/harbor/preview.png)](examples/harbor/README.md) | [![지금 짚은 막대와 먼저 고른 구간](examples/scatter/pinned.png)](examples/scatter/README.md) |
 | 맞춤표를 겹쳐 확정하고 0.1mm 더 옮긴다. 다른 쪽을 거쳐 돌아와 Esc로 직전 확정값을 확인한다. | 12~15초를 고르고 왼쪽 키로 11초를 본다. 위쪽 저장을 누르면 어느 초가 추가되는지 살핀다. |
 
+### [풀숲의 토끼](examples/playhouse/README.md) · Compose Desktop
+
+[![무대에서 풀잎과 귀가 맞닿는 지점을 찾는다](examples/playhouse/preview.png)](examples/playhouse/README.md)
+
+줄자를 당겨 귀가 보일 때 `M`을 누른다. `Home`으로 돌아갔다가 민트색 깃발을 짚어 1mm까지 같은 위치가 되는지 본다.
+
 후속 앱은 비교가 끝난 뒤 다시 다듬었다. 추가 제작 기회가 있었으므로 스킬의 효과를 판정할 때는 아래의 동결 원본만 쓴다.
 
 ## 제작할 때 꺼내 쓰기
