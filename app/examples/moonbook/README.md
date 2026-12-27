@@ -23,6 +23,7 @@
 
 ```bash
 bash research/env.sh android-setup
+bash research/env.sh python3 -B -m research.android.public_api --setup examples/moonbook/MainActivity.java
 bash research/env.sh android examples/moonbook/MainActivity.java .local/book-start
 bash research/env.sh python3 -B -m research.cases.moon examples/moonbook/MainActivity.java .local/book book
 bash research/env.sh python3 -B -m research.cases.moonbook .local/book
@@ -35,4 +36,4 @@ bash research/env.sh python3 -B -m research.cases.moonbook .local/book
 
 ## 확인 범위
 
-테스트한 곳은 Linux의 Robolectric Android 15 프레임워크와 소프트웨어 그래픽이다. 그림을 읽은 검토는 AI의 관찰이다. 아이나 진행자의 선호, 실제 손가락, 단말의 시스템 뒤로 가기와 화면 낭독, IME가 가리는 영역, 프로세스 종료 뒤 복원은 확인하지 않았다. 화면 배치와 플랫폼 입력의 근거는 구별한다.
+[공개 API 검사](../../research/android/README.md#공개-api와-호스트-전용-참조)로 API 35에서 15개의 Java 17 클래스가 만들어지는지 확인한다. 호스트용 매니페스트의 minSdk 24를 이 앱의 지원 범위로 해석하지 않는다. 테스트한 곳은 Linux의 Robolectric Android 15 프레임워크와 소프트웨어 그래픽이다. 그림을 읽은 검토는 AI의 관찰이다. 아이나 진행자의 선호, 실제 손가락, 단말의 시스템 뒤로 가기와 화면 낭독, IME가 가리는 영역, 프로세스 종료 뒤 복원은 확인하지 않았다. 화면 배치와 플랫폼 입력의 근거는 구별한다.

@@ -42,7 +42,7 @@ bash research/env.sh android tests/fixtures/android/MainActivity.java .local/and
 
 - [Amazon Corretto 21 Linux x64](https://docs.aws.amazon.com/corretto/latest/corretto-21-ug/downloads-list.html)의 지정 아카이브와 Maven Central·Google Maven의 36개 의존성은 `.local/android`에만 받는다. [setup.py](setup.py)와 [artifacts.txt](artifacts.txt)에 SHA-256을 고정했다. [pom.xml](pom.xml)은 최초에 Maven 3.10.3과 maven-dependency-plugin 3.9.0으로 해석한 의존성의 출발점이다. 재현 시 Maven을 실행하지 않는다. 두 AndroidX 시험 AAR에서 [classes.jar](https://developer.android.com/studio/projects/android-library#aar-contents)만 꺼낸다. 앱 리소스 병합은 수행하지 않는다.
 - [Robolectric 시작 환경](https://robolectric.org/getting-started/), [오프라인 설정](https://robolectric.org/configuring/), [4.18.1의 SDK 매핑](https://github.com/robolectric/robolectric/blob/robolectric-4.18.1/robolectric/src/main/java/org/robolectric/plugins/DefaultSdkProvider.java#L45-L75)을 따랐다. [테스트 설정 파일](https://github.com/robolectric/robolectric/blob/robolectric-4.18.1/robolectric/src/main/java/org/robolectric/RobolectricTestRunner.java#L371-L391)의 [매니페스트 경로](https://github.com/robolectric/robolectric/blob/robolectric-4.18.1/robolectric/src/main/java/org/robolectric/internal/DefaultManifestFactory.java#L18-L32)를 지정한다. 생략 시 실행 SDK는 35여도 target이 24로 나왔다. 두 값을 실행마다 단언한다.
-- [Google의 로컬 테스트 설명](https://developer.android.com/training/testing/local-tests/robolectric)과 [Robolectric 구조](https://robolectric.org/architecture/)를 함께 본다. NATIVE 그래픽과 Android 프레임워크의 로컬 실행을 사용한다. 시스템 표시줄·IME·분리된 대화상자·화면 읽기·물리 터치·GPU·기종별 동작에 대한 증거는 없다. Android SDK의 공개 API와 다른 프레임워크 내부 API도 컴파일될 수 있어 별도 소스 검토가 필요하다.
+- [Google의 로컬 테스트 설명](https://developer.android.com/training/testing/local-tests/robolectric)과 [Robolectric 구조](https://robolectric.org/architecture/)를 함께 본다. NATIVE 그래픽과 Android 프레임워크의 로컬 실행을 사용한다. 시스템 표시줄·IME·분리된 대화상자·화면 읽기·물리 터치·GPU·기종별 동작에 대한 증거는 없다. 호스트에서는 프레임워크 내부 API도 컴파일될 수 있다. 아래 공개 API 검사를 함께 실행한다.
 
 ## 마지막 줄이 보이는가
 
@@ -76,3 +76,28 @@ Android 15에서 [TextView가 첫 그리기 직전 선택을 처리하는 부분
 
 - `composing`은 [BaseInputConnection의 조합 시작과 끝](https://developer.android.com/reference/android/view/inputmethod/BaseInputConnection#getComposingSpanStart(android.text.Spannable))이다. 조합 중 ‘바’에서 [0, 1], ‘밤’을 확정한 뒤 [-1, -1]을 확인했다. 글과 커서가 같아도 다음에 확정한 글자가 교체될지 덧붙을지 따로 본다.
 - `locale`과 [Layout.getLineEnd](https://developer.android.com/reference/android/text/Layout#getLineEnd(int))로 얻은 `lineEnds`를 함께 기록한다. `line_parts`는 [UTF-16 단위 경계](../cases/panels.py)를 보존해 줄별 문자열을 복원한다. 줄 끝의 공백·직접 쓴 개행을 유지한다. 빈 줄, 보조 평면 문자, 말줄임과 끝이 잘린 자료는 [판독 검사](../../tests/test_panels.py)에서 구별한다. 그림 위 겹침이나 읽기 순서는 이 배열만으로 확인할 수 없다.
+
+## 공개 API와 호스트 전용 참조
+
+```bash
+bash research/env.sh android-setup
+bash research/env.sh python3 -B -m research.android.public_api --setup
+bash research/env.sh python3 -B -m research.android.public_api examples/moonbook/MainActivity.java
+bash research/env.sh python3 -B -m unittest tests.public_api_test -v
+```
+
+[Android 15 설정](https://developer.android.com/about/versions/15/setup-sdk)에서 참조 SDK는 35다. [JDK의 라이브러리 중 Android가 제공하는 부분](https://developer.android.com/build/jdks#compileSdk)은 Java 언어 버전과 별개의 선택이다. [검사 도구](public_api.py)는 AOSP의 [35/public](https://android.googlesource.com/platform/prebuilts/sdk/+/refs/tags/android-15.0.0_r1/35/public/)에서 두 파일만 `.local/android-api/`로 받아 저장한다. 처음 직접 계산한 크기와 SHA-256을 고정했다. [릴리스 브랜치의 같은 트리](https://android.googlesource.com/platform/prebuilts/sdk/+/refs/heads/android15-release/35/public/)도 대조했다. 준비 후에는 네트워크 없이 실행한다. 앱 소스만 따로 컴파일하며 결과 파일은 실행하지 않는다.
+
+- 공개 `android.jar`만 클래스 경로에 남긴다. `--system none`으로 호스트 모듈을 빼고 `core-for-system-modules.jar`에 포함된 85개 패키지로 `java.base`를 구성한다. 문자열 덧셈에 호스트의 StringConcatFactory를 요구하지 않도록 javac 내부 옵션 `-XDstringConcat=inline`을 쓴다. Corretto 21.0.13.1에서 시험했다. JDK 변경 시 재확인이 필요하다.
+- [대조 검사](../../tests/public_api_test.py)는 각 참조 한 개만 담은 소스를 따로 컴파일한다. 성공한 경로에서는 클래스 생성, 거절한 경로에서는 지정한 진단 하나와 출력 클래스 부재를 확인한다. [Android 15의 View.java](https://github.com/aosp-mirror/platform_frameworks_base/blob/android-15.0.0_r1/core/java/android/view/View.java#L16875-L16882)에서 `isAggregatedVisible`은 구현에 있는 숨김 메서드다. 아래 대조는 선언의 가용성만 본다.
+
+| 참조 | Robolectric·JDK 17 API | 공개 android.jar·JDK 17 API | 공개 android.jar·Android의 Java 패키지 |
+|---|---|---|---|
+| View.isShown | 성공 | 성공 | 성공 |
+| View.isAggregatedVisible | 성공 | 거절 | 거절 |
+| java.awt.Point | 성공 | 성공 | 거절 |
+| org.junit.Test | 성공 | 거절 | 거절 |
+
+[그림책 예제](../../examples/moonbook/README.md) 15개, [0005 비교 원본](../../runs/0005/result.md) 10·12개, 선택·기본 시험 앱 2·1개의 Java 17 클래스가 생성됐다. 0005의 `after` 588행에서 `Drawable.getOpacity()`의 사용 중단 경고가 있었다. 비교를 닫은 뒤 확인한 결과다.
+
+직접 참조 가능성을 확인하는 검사다. 리플렉션·하위 버전·리소스·매니페스트·DEX 변환·기기 실행은 별도다. 시험용 매니페스트가 minSdk 24여도 라이브러리 호출별 사용 가능 시점은 확인해 주지 않는다. 예컨대 그림책에서 뒤로 가기를 등록하는 [getOnBackInvokedDispatcher](https://developer.android.com/reference/android/app/Activity#getOnBackInvokedDispatcher())는 API 33부터다. 이 예제의 검증 대상은 API 35에 한정한다.
