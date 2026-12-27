@@ -3,7 +3,7 @@
 set -euo pipefail
 [[ "$PWD" == "$(pwd -P)" && "$PWD" == */app && "$PWD/research/env.sh" == "$(realpath "$0")" ]] ||
   { echo "Run bash research/env.sh from app/" >&2; exit 2; }
-for dir in .local .local/{home,config,data,runtime,cache,tmp,browsers,npm,qt} node_modules; do
+for dir in .local .local/{home,config,data,runtime,cache,tmp,browsers,npm,qt,android} node_modules; do
   [[ ! -L "$dir" ]] || { echo "Refusing link at $dir" >&2; exit 2; }
 done
 mkdir -p .local/{home,config,data,runtime,cache,tmp,browsers,npm}
@@ -18,6 +18,13 @@ export PYTHONDONTWRITEBYTECODE=1
 if [[ ${1:-} == setup ]]; then
   npm --prefix "$PWD" ci --workspaces=false --ignore-scripts
   exec node node_modules/playwright/cli.js install chromium webkit
+fi
+if [[ ${1:-} == android-setup ]]; then
+  exec /usr/bin/python3 -B -m research.android.setup
+fi
+if [[ ${1:-} == android ]]; then
+  shift
+  exec /usr/bin/python3 -B -m research.android.run "$@"
 fi
 if [[ ${1:-} == qt-setup ]]; then
   exec uv pip install --no-config --only-binary :all: --no-python-downloads --python /usr/bin/python3 \

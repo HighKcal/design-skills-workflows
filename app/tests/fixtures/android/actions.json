@@ -1,0 +1,20 @@
+[
+  {"shot":"start"},
+  {"tap":[266,360]},
+  {"shot":"blocked"},
+  {"tap":[110,360]},
+  {"shot":"changed"},
+  {"tap":[56,112]},
+  {"compose":"ㅂ"},
+  {"compose":"바"},
+  {"shot":"partial"},
+  {"commit":"밤"},
+  {"commit":"의 산책"},
+  {"shot":"typed"},
+  {"recreate":true},
+  {"shot":"restored"},
+  {"resize":[760,640]},
+  {"shot":"wide"},
+  {"resize":[360,720]},
+  {"shot":"again"}
+]

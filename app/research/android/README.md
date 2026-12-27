@@ -1,0 +1,39 @@
+# Android 15 View를 Linux JVM에서 확인하기
+
+이 도구는 `android.app.Activity` 하나에 표준 Android View로 만든 앱을 대상에 맞는 프레임워크에서 실행한다. 단일 파일이므로 앱 리소스와 외부 라이브러리를 쓰지 않는다. 문구, 보이는 결과, 합성 입력과 Activity 재생성의 차이를 확인하는 데 쓴다. 실제 단말, Android 에뮬레이터, APK 설치는 별도 과제다.
+
+## 재현
+
+저장소의 `app/`에서 실행한다. Linux x86_64, /usr/bin/python3 3.14.4와 Pillow가 설치된 환경에서 확인했다. 내려받기와 압축 해제에는 Python 3.12 이상을 권한다. 처음에는 연결과 1 GB 안팎의 여유 공간이 필요하다. 실행 중 임시 공간을 더 쓴다.
+
+```bash
+bash research/env.sh android-setup
+bash research/env.sh python3 -B -m unittest tests.android_test -v
+bash research/env.sh android tests/fixtures/android/MainActivity.java .local/android-demo --actions tests/fixtures/android/actions.json
+```
+
+설치가 끝나면 테스트용 런타임에서 원격 의존성을 조회하지 않는다. 앱은 검토한 로컬 소스만 실행한다. 호스트에서 일반 코드 실행 권한을 가지므로 신뢰할 수 없는 소스나 실제 사용자 데이터를 입력하지 않는다.
+
+- Java 17 소스로 작성한 `package studio.app`의 `public class MainActivity extends Activity`를 `MainActivity.java`에 둔다. [시험용 매니페스트](TestManifest.xml)에서는 minSdk 24, targetSdk 35, 시스템의 밝은 NoActionBar 테마를 쓴다. 루트는 한 개의 창 안에 둔다.
+- `bash research/env.sh android 파일명 .local/전용폴더 --size 760 640`에서 처음 폭과 높이를 바꿀 수 있다. 기본은 360×720, 한글 로캘, mdpi다. 명령에 같은 출력 이름을 재사용하면 해당 파일이 갱신된다. 이전 경로와 혼동하지 않도록 전용 폴더를 나눈다.
+- 조작 파일은 [예시](../../tests/fixtures/android/actions.json)처럼 한 항목에 한 조작씩 순서대로 쓴 JSON 배열이다. `--actions` 없이 실행하면 최초 화면을 기록한다. 각 이름의 PNG는 내용 뷰를 그린 이미지, JSON은 노드의 글·위치·활성·선택·입력 초점이다. 저장은 실행이 성공한 뒤에 한다. 코드 컴파일·실행 오류가 나면 실패한 명령과 로그를 확인한다.
+
+| 예 | 읽는 법 |
+|---|---|
+| `{"tap":[110,360]}` · `{"swipe":[180,570,180,140]}` | 내용 뷰 안 좌표에 DOWN, 필요한 MOVE, UP을 보낸다. 좌표를 건드린 뒤 앱의 실제 변화까지 본다. |
+| `{"compose":"바"}` · `{"commit":"밤"}` · `{"select":[0,1]}` | 실제 눌러서 초점을 얻은 EditText에만 [InputConnection](https://developer.android.com/reference/android/view/inputmethod/InputConnection#setComposingText(java.lang.CharSequence,int))을 사용한다. 조합 중인 글자와 확정한 글을 나눠 읽는다. 운영체제 키보드의 후보창, 가림, 자동 교정은 포함되지 않는다. |
+| `{"key":"TAB"}` · `{"wait":420}` | 키 이벤트를 전달하거나 메인 루퍼의 시간을 진행한다. 일반 동작 직후 기본 대기는 200 ms다. 긴 지연·전환이 있으면 결과를 별도로 확인한다. |
+| `{"recreate":true}` · `{"resize":[760,640]}` | [ActivityController.recreate](https://github.com/robolectric/robolectric/blob/robolectric-4.18.1/shadows/framework/src/main/java/org/robolectric/android/controller/ActivityController.java#L527-L592)를 사용한다. 크기 변경은 먼저 화면 설정을 바꾸고 재생성한다. 기존 객체와 다른지 확인하고 generation을 올린다. 살아 있는 프로세스 안의 재생성이다. |
+| `{"shot":"after"}` | 유일한 이름으로 기록한다. 실제 크기와 요청 크기가 다르면 멈춘다. 노드가 화면 영역과 교차해도 다른 요소가 그 위를 가릴 수 있다. |
+
+## 초기 교정에서 확인한 차이
+
+[작은 대조 앱](../../tests/fixtures/android/MainActivity.java)을 새로 열었다. 같은 버튼의 오른쪽을 다른 뷰로 덮었다. 기본 버튼이 위에 렌더링되던 첫 시도에서는 두 번 다 숫자가 올랐다. 덮개를 실제로 위에 두고 픽셀을 대조한 다음부터는 오른쪽을 누르면 0장, 노출된 왼쪽을 누르면 1장이었다. 활성 속성은 두 경우 모두 참이었다.
+
+[ShadowActivity.getCurrentFocus](https://github.com/robolectric/robolectric/blob/robolectric-4.18.1/shadows/framework/src/main/java/org/robolectric/shadows/ShadowActivity.java#L560-L567)는 저장한 별도 값을 반환한다. 실제 EditText가 입력 초점을 갖고 있어도 그 값이 비어 있었다. 내용 뷰에서 [findFocus](https://developer.android.com/reference/android/view/View#findFocus())로 찾도록 바꾸고 한글을 조합했다. ‘ㅂ’, ‘바’를 거쳐 ‘밤’을 확정하고 ‘의 산책’을 이어 썼다. 재생성 1회, 760×640, 360×720 순으로 전환한 뒤에도 1장, ‘밤의 산책’, 커서 위치 5를 확인했다.
+
+## 재현 범위와 의존성
+
+- [Amazon Corretto 21 Linux x64](https://docs.aws.amazon.com/corretto/latest/corretto-21-ug/downloads-list.html)의 지정 아카이브와 Maven Central·Google Maven의 36개 의존성은 `.local/android`에만 받는다. [setup.py](setup.py)와 [artifacts.txt](artifacts.txt)에 SHA-256을 고정했다. [pom.xml](pom.xml)은 최초에 Maven 3.10.3과 maven-dependency-plugin 3.9.0으로 해석한 의존성의 출발점이다. 재현 시 Maven을 실행하지 않는다. 두 AndroidX 시험 AAR에서 [classes.jar](https://developer.android.com/studio/projects/android-library#aar-contents)만 꺼낸다. 앱 리소스 병합은 수행하지 않는다.
+- [Robolectric 시작 환경](https://robolectric.org/getting-started/), [오프라인 설정](https://robolectric.org/configuring/), [4.18.1의 SDK 매핑](https://github.com/robolectric/robolectric/blob/robolectric-4.18.1/robolectric/src/main/java/org/robolectric/plugins/DefaultSdkProvider.java#L45-L75)을 따랐다. [테스트 설정 파일](https://github.com/robolectric/robolectric/blob/robolectric-4.18.1/robolectric/src/main/java/org/robolectric/RobolectricTestRunner.java#L371-L391)의 [매니페스트 경로](https://github.com/robolectric/robolectric/blob/robolectric-4.18.1/robolectric/src/main/java/org/robolectric/internal/DefaultManifestFactory.java#L18-L32)를 지정한다. 생략 시 실행 SDK는 35여도 target이 24로 나왔다. 두 값을 실행마다 단언한다.
+- [Google의 로컬 테스트 설명](https://developer.android.com/training/testing/local-tests/robolectric)과 [Robolectric 구조](https://robolectric.org/architecture/)를 함께 본다. NATIVE 그래픽과 Android 프레임워크의 로컬 실행을 사용한다. 시스템 표시줄·IME·분리된 대화상자·화면 읽기·물리 터치·GPU·기종별 동작에 대한 증거는 없다. Android SDK의 공개 API와 다른 프레임워크 내부 API도 컴파일될 수 있어 별도 소스 검토가 필요하다.

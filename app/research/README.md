@@ -105,3 +105,7 @@ bash research/env.sh node research/preview.mjs 0001
 `bash research/env.sh node --test tests/editions.test.mjs`는 Chromium과 WebKit에서 새 컨텍스트로 로컬 HTML을 직접 열어 재로드하고 입력을 재검사한다. `research/file-app.mjs`의 `fileApp`은 검토한 프로젝트 내부의 자체 완결 파일용이다. 브라우저 컨텍스트의 오프라인 설정과 요청 검사를 쓰며 외부 코드 실행을 막는 격리 도구는 아니다.
 
 `research/cases/editions.mjs`에서 읽기 화면의 행은 식별자와 낱말·집·뜻풀이를 한 묶음으로 비교한다. 같은 낱말의 뜻만 바꾸거나 건수만 맞추는 오류도 검출한다. 본문에 나오지 않는 입력값이 화면에는 남아 있을 수 있어 별도로 확인한다. 해당 검사는 창작된 시험 자료에만 쓴다. 화면 밖·투명·다른 층 아래의 글자가 검출될 수도 있고, 가상 스크롤·캔버스에서 빠진 내용은 별도로 펼쳐 검토해야 한다. 로그인·권한 격리나 사람의 시지각을 증명하지 않는다.
+
+## Android View 로컬 실행
+
+[Android 전용 안내서](android/README.md)에서 설치와 입력 명령, 화면·초점·크기 전환 검사, 적용 범위를 확인한다. Linux JVM에서 `bash research/env.sh android-setup`으로 준비한 뒤 `bash research/env.sh python3 -B -m unittest tests.android_test -v`를 실행한다. 실제 기기, Android 에뮬레이터와 APK 설치는 검증 대상에 포함되지 않는다.
