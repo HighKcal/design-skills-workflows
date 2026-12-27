@@ -182,3 +182,5 @@ await visitCopy(browser, site, viewport, async (page, issues, lines) => {
 [사진 한 칸](framing/README.md)에서 위치만 옮겨도 되는 경우와 틀의 비율을 바꿔야 하는 경우를 비교한다. 계산 코드는 [cover.js](framing/cover.js)에 있다. 위의 브라우저 설치 후 `./with-env node --test tests/cover.test.mjs tests/framing*.test.mjs`로 사진과 조작 경로를 재현한다. [두 보관함의 대조](framing/keys.md)는 영역이 들어와도 연결선이 가려지거나 예상과 다른 그림이 선택되는 경우를 다룬다.
 
 [첫 판독 대조](framing/pilot-results.md)는 화면 1장에 한 번만 답한 결과를 기록한다. [원문과 실운영 화면 관찰](photo-sequence.md)에서 확인한 사진의 순서와 설명, 첫 판독에서 가릴 부분을 구별한다.
+
+[원 화면과 사진 가림](framing/exposures.md)은 같은 사진이 여러 군데 있거나 글이 사진 위에 올라간 경우를 다룬다. `./with-env node --test tests/exposures.test.mjs`로 별도의 빈 사진틀과 대조한다.
