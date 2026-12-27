@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-27 11:16 UTC. web/ 전담. **0002 closed, keep.** 두 번 모두 채택하지 않아 seed와 배포본이 없다. 재개 시 루트에서 web/의 Git 상태와 인덱스를 따로 확인하고 web/에서 `python3 lab.py status`와 `./with-env python3 -m research.history`를 실행한다. 이미 실행 중인 작업을 중복 시작하지 않는다.
+2026-12-27 11:18 UTC. web/ 전담. **0003 making.** 두 번 모두 채택하지 않아 seed와 배포본이 없다. 재개 시 루트에서 web/의 Git 상태와 인덱스를 따로 확인하고 web/에서 `python3 lab.py status`와 `./with-env python3 -m research.history`를 실행한다. 이미 실행 중인 작업을 중복 시작하지 않는다.
 
 ## 확정한 결정과 근거
 
@@ -14,9 +14,10 @@
 2. [독자의 이해](research/education.md)와 [직접 확인한 인터랙션](research/interaction.md), [잘못된 그림 대조](research/diagrams/README.md)를 바탕으로 화면에서 근거를 찾는 판단을 시험한다. 새 과제는 별도 편집자가 work/0003/reader와 operator에 준비했다. 자료를 열기 전 draft/web-craft/SKILL.md에 W3의 본문을 작성했다. 라벨 도구와 방법까지 확정했다. work/creative/rebuttal/note.md의 반례도 검토한다. 새 요청에 대한 호출 여부와 적용 효과는 별도로 기록한다.
 3. 다음 장기 주제인 아트 디렉션은 work/art/readers와 practice에서 독립 조사 원문 note.md를 작성했다. 증거의 원문과 실제 화면을 대조한 후 가설을 구체화한다. 다른 실험의 참고자료와 정답을 제작자·검토자에게 섞어 주지 않는다.
 
-## W3 준비 중
+## W3 제작 중
 
 - [설명문 판별](research/routing/README.md)에서 일반 사진 목록까지 적용한 오판을 확인했다. 첫 문장에 수치나 관계를 그림으로 읽는 작업이라는 조건을 명시하고 새 요청 16개를 별도 두 명에게 맡겼다. 각각 기대 분류와 일치했다. 실제 호출 미확인.
 - [독립 그림 판독](research/diagrams/reading.md)에서 새 AI 두 명이 18개씩 읽었다. 온전한 표현 8개의 해석과 심어 둔 결함 10개의 단서가 모두 맞았다. 실제 검토에서는 요약을 가리지 않고 그림 자체를 어떻게 읽었는지 별도로 적게 한다.
 - [그림 판독과 설명문 변경](research/diagrams/reading.md) 4abb32e 원격 확인. work/0003/labels-probe와 labels-retake의 독립 반례를 bench/label-bounds.mjs와 label-paint.mjs로 정리했다. 세 브라우저 63조건에서 수정 뒤 오판이 없었다. bench/labels.test.mjs도 3건 통과했다.
-- [사전 등록](research/REGISTRY.md)한 W3 지침과 도구를 유지했다. 선확정 커밋 7fc9b77 이후 편집자 과제를 열고 제작용 입력과 검토용 질문을 분리했다. bench의 사전 대조 13건 통과. lab.py begin과 등록 후 독립 제작을 시작한다.
+- [사전 등록](research/REGISTRY.md)한 W3 지침과 도구를 유지했다. 선확정 커밋 7fc9b77 이후 편집자 과제를 열고 제작용 입력과 검토용 질문을 분리했다. bench의 사전 대조 13건 통과. 11:18 UTC에 lab.py begin으로 입력을 동결했다. 복사 검사 45abab7과 갤러리 수정 803ccbf 원격 확인. Node 72건과 Python 이력 검사 2건이 통과했다.
+- work/0003/main의 개별 지시서와 배정표로 여덟 개 독립 구현을 시작한다. 제출 파일은 대조 후 runs/0003/{before,after}/out으로 복사한다. 실물을 본 기록을 먼저 남기고, 세 브라우저의 조작 검사와 4개 크기 첫 장면·변경 3장면씩을 검증한다. 아직 pair를 실행하지 않는다.
