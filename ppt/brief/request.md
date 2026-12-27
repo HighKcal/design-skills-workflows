@@ -1,7 +1,9 @@
-# 건축 잡지 《도시의 속》 창간 특집
+# Runout · second pressing
 
-건축에 관심이 많은 일반 독자가 혼자 넘겨 보는 한국어 파워포인트 기사를 만들어 주세요. 노트북에서 읽는 가로 16:9, 표지 포함 5장입니다. 지인에게 한 장을 골라 보내고 싶을 만큼 강한 인상이 있었으면 좋겠어요.
+Make a five-slide, 16:9 PowerPoint for our independent record label. The partners at Runout will read it on a laptop before we meet. No presenter. English throughout.
 
-창간호는 ‘에펠탑은 지금도 유압 잭 위에 서 있을까?’라는 독자 편지를 받았습니다. 이미 다 아는 관광 명소에서 뜻밖의 공사 장면을 발견하는 재미를 주세요. 두 시점 이상의 사진을 보고 어디가 달라졌는지 직접 찾을 수 있어야 해요. 어떤 까다로운 문제를 풀려고 모래와 유압 잭을 썼는지, 각각의 역할과 독자 질문의 답까지 알고 싶습니다.
+We have one manufacturing slot. Should we press another 400 copies of *Night Ferry*, press 600, or let the slot go? I want something our art director would put on the studio wall and our production lead could use to sign off. I need to see the call and what it depends on in the first minute.
 
-첨부한 옛 사진과 도면 안에서 자유롭게 고르세요. 기사에 실은 사진은 언제 찍은 것인지 알 수 있게 해 주세요. 사용 자료의 출처는 각 장의 노트에 넣어도 됩니다. 글과 이미지는 편집부에서 따로 수정할 수 있게 해 주세요. 진행자나 별도 설명서는 없습니다.
+Show how demand has developed. Give me a useful comparison of the two quotes, including the cash left after paying the plant from the orders we have. How does the shop inquiry change things? Tell us what to do if only 60 of those copies turn into orders, or if all of them do. Make the deadline and owner clear.
+
+Use the internal memo, the daily log and at least one of the two supplied photographs. We need to be able to edit the text, look up the options in a real PowerPoint table and update a meaningful chart in the file. Include sources on the relevant slides or in notes. Keep the decisions and their evidence on screen.

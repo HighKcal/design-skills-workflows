@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0010",
+  "inputs": {
+    "brief": "1eba995b546a17e0a9dc1f398572da1c24075d6601fe9d97ae3b0c05cfdce266",
+    "bench": "6802b81456584f0a5fc14a2bff18126687042fba508260e854e63f48ae8d5ab1",
+    "draft": "c8304f957c3a6e78d72e9ec360b952582a701f9373ea0c593eb7639eddb53515",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-27T13:16:59.790647+00:00",
+  "preview": "19e4636de6d7d421be5983dcdc87e0903bd16962256d68ad8afc43d9a0b0671f",
+  "outputs": {
+    "after/out": "eaefdb897912e15b60a55f9274c70f2c664ee1ae77c02fd4d6594e6d3db6905e",
+    "after/views": "0c11154d5206a82aa2399dab24bd2b41d9370202de86973ae8fdd8f7ccfa073f",
+    "before/out": "bab429420529175f5bb360a4e72384dd3a96c864649a7e476f2fc496ca8364e8",
+    "before/views": "4cd8ef3f54a47313adcd383470c689f63933a8cf1fbea634e0687b85a934f6f1",
+    "pair": "285ffb43cce9e1c51c9c3f36e16349b7822c691be52569a47c5f41c3f04e2444"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "0f23d35654009be7ec094fed50c2019e1166b8da778f1ebc9e889205e27d73a5",
+  "decision": "hold",
+  "reason": "runs/0010/review.md에서 두 비교자가 모두 후보 A의 반사광이 가른 두 합계와 행동을 독창적이라 봤지만 발송은 각자 두 번째 판을 골랐다. 두 단독 독자 모두 발주 조건을 설명했다. 0009와 달리 실제 선택이 갈려 새 후보를 채택하지 않는다.",
+  "next": "가상 잔액 오독을 고친 별도 발주안을 만들고 한 판만 읽어도 중요한 예외를 찾는지 재검토한다. 친숙한 배치와 새 결정의 적합성을 분리한다.",
+  "ended": "2026-12-27T13:31:11.291414+00:00"
+}
