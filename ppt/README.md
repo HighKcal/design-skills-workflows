@@ -4,6 +4,14 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## 읽지 마세요 · 과학의 밤에 관객과 함께하는 3분
+
+| [이미 읽은 제목](examples/읽지-마세요.pptx) | [색은 그대로 두고](examples/ink/p11.jpg) | [글자만 빼면](examples/ink/README.md) |
+| --- | --- | --- |
+| [![지와 마의 세로획이 이어진 파란 제목](examples/ink/p1.jpg)](examples/읽지-마세요.pptx) | [![파랑과 노랑을 여섯 자리에 배치했다](examples/ink/p11.jpg)](examples/ink/p11.jpg) | [![같은 순서로 남은 여섯 색](examples/ink/p13.jpg)](examples/ink/README.md) |
+
+[한 낱말씩 넘기는 15장](examples/읽지-마세요.pptx) · [스스로 읽는 시간을 주는 9장](examples/ink/한눈에.pptx) · [전 장과 진행법](examples/ink/README.md). 한국어 대사와 관찰 시간은 발표자 노트에 있다. 글자와 차트는 모두 편집할 수 있다.
+
 ## 육상 특집 Split · 같은 기록에 금메달은 하나
 
 | [Ten Metres to Go · 잡지판](examples/split/Ten-Metres-to-Go.pptx) | [Five Milliseconds · 전광판](examples/split/Five-Milliseconds.pptx) |
