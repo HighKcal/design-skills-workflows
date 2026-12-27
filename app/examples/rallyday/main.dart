@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
+import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(buildApp());
@@ -65,6 +67,12 @@ class _Game {
   }
 }
 
+// The tested Linux bridge exposes label changes without announcing live
+// regions. Keep platform announcements on mobile, including Android.
+bool _notifyLinux(BuildContext context) =>
+    !kIsWeb && defaultTargetPlatform == TargetPlatform.linux &&
+    MediaQuery.supportsAnnounceOf(context);
+
 // Two snapshots describe one real action, including an undo. Rendering an
 // earlier score again must never replay its original change of ends.
 class _Change {
@@ -79,6 +87,20 @@ class _Change {
       ? null
       : after.switched ? '지금 자리를 바꿔 주세요' : '처음 자리로 돌아가 주세요';
   String get action => cancelled ? '1점 취소됨' : '득점';
+  String get call {
+    final left = after.left;
+    final right = left.other;
+    final winner = after.winner;
+    return [
+      '${player.name} $action',
+      if (swap != null) swap!,
+      if (before.winner != null) '경기 재개',
+      '왼쪽 ${left.name} ${after.score(left)}점, 오른쪽 ${right.name} ${after.score(right)}점',
+      if (winner == null) '${after.server.name} 서브'
+      else '${winner.name} 승리, ${winner.other.name} 공 줍기',
+    ].join('. ');
+  }
+
   String get spoken => '${player.name} $action, $from점에서 $to점으로'
       '${swap == null ? '' : ', $swap'}';
 }
@@ -108,10 +130,14 @@ class _ScoreboardState extends State<_Scoreboard> {
 
   void apply(_Game next, _Player player) {
     if (next.winner != null) resultFocus.requestFocus();
+    final edit = _Change(game, next, player);
     setState(() {
-      change = _Change(game, next, player);
+      change = edit;
       game = next;
     });
+    if (_notifyLinux(context) && SemanticsBinding.instance.semanticsEnabled) {
+      SemanticsService.sendAnnouncement(View.of(context), edit.call, Directionality.of(context));
+    }
   }
 
   void point(bool left) {
@@ -230,7 +256,7 @@ class _Callout extends StatelessWidget {
     final graphic = (wide ? 58.0 : 46.0) * math.pow(scale, .74);
     return Semantics(
       container: true,
-      liveRegion: true,
+      liveRegion: !_notifyLinux(context),
       label: winner == null
           ? '다음 서브 ${hero.name}, $caption, $rule'
           : '$call, $caption',
@@ -288,7 +314,7 @@ class _Record extends StatelessWidget {
     if (edit == null) {
       const start = '먼저 5점을 따면 자리 교대';
       return Semantics(
-        container: true, liveRegion: true, label: start,
+        container: true, liveRegion: !_notifyLinux(context), label: start,
         child: ExcludeSemantics(child: _fit(swap(start, _muted), align: align)),
       );
     }
@@ -330,7 +356,7 @@ class _Record extends StatelessWidget {
             ]);
     }
     return Semantics(
-      container: true, liveRegion: true, label: edit.spoken,
+      container: true, liveRegion: !_notifyLinux(context), label: edit.spoken,
       child: ExcludeSemantics(child: Padding(
         padding: EdgeInsets.symmetric(vertical: wide || move != null ? 4 : 8),
         child: _fit(row, align: align),

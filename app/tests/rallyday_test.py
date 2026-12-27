@@ -11,6 +11,7 @@ from research.cases.umpire import GAMES, POINTS, SIZES, game, pause
 from research.cases.umpire_window import SCRIPT, clicks
 from research.flutter.batch import batch
 from research.flutter.desktop import preview
+from research.xdisplay import prepare
 
 
 APP = Path("examples/rallyday/main.dart")
@@ -248,21 +249,57 @@ class RallyDayTest(unittest.TestCase):
         live("deuce", "reopen", 101, 100, "유자")
         match("deuce", "other", "밤톨, 103", "유자, 101", "밤톨 승리")
 
-    def compare(self, base, desktop):
-        for i in range(len(list(trace(SCRIPT)))):
-            key = f"J{i:02}"
-            labels = [n["label"] for n in visible(read(base / "J", key))]
+    def compare(self, base, desktop, tag):
+        before, prev_winner = None, "-"
+        for i, row in enumerate(trace(MATCHES[tag])):
+            _, _, left, a, right, b, server, winner = row.split()
+            key, source = f"J{i:02}", f"{tag}{i:02}"
+            semantics = visible(read(base / tag, source))
+            self.assertEqual([n["liveRegion"] for n in semantics], [True, False, False, True, False])
+            labels = [n["label"] for n in semantics]
             native = [n for n in read(desktop, key) if n["name"]]
-            self.assertEqual(labels, [n["name"] for n in native], key)
+            self.assertEqual(labels, [n["name"] for n in native], source)
             self.assertEqual([k for k, n in enumerate(native) if "Tap" in n["actions"]],
-                             [1, 2, 4] if i else [1, 2])
-        box = changed(desktop, "J09", "J11")
-        self.assertTrue(box and 608 <= box[1] < box[3] <= 680)
+                             [4] if winner != "-" else [1, 2, 4] if i else [1, 2])
+            calls = [e["text"] for e in read(desktop, key + ".events")
+                     if e["kind"] == "object:announcement"]
+            scores = {left: int(a), right: int(b)}
+            expected = []
+            if before and scores != before:
+                who, = [p for p in scores if scores[p] != before[p]]
+                action = "득점" if scores[who] > before[who] else "1점 취소됨"
+                line = [who + " " + action]
+                if max(before.values()) < 5 <= max(scores.values()):
+                    line.append("지금 자리를 바꿔 주세요")
+                if max(scores.values()) < 5 <= max(before.values()):
+                    line.append("처음 자리로 돌아가 주세요")
+                if prev_winner != "-":
+                    line.append("경기 재개")
+                line.append(f"왼쪽 {left} {a}점, 오른쪽 {right} {b}점")
+                if winner != "-":
+                    other = left if right == winner else right
+                    line.append(f"{winner} 승리, {other} 공 줍기")
+                else:
+                    line.append(f"{server} 서브")
+                expected.append(". ".join(line))
+            self.assertEqual(calls, expected, source)
+            before, prev_winner = scores, winner
+        if tag == "J":
+            box = changed(desktop, "J09", "J11")
+            self.assertTrue(box and 608 <= box[1] < box[3] <= 680)
 
     def test_game_and_window(self):
         with TemporaryDirectory(dir=".local") as work:
-            base, desktop = Path(work) / "widgets", Path(work) / "window"
+            root = Path(work).resolve()
+            base, bundle = root / "widgets", root / "bundle"
             batch(APP, base, *SIZES["P"], jobs())
             self.inspect(base)
-            preview(APP, *SIZES["P"], exercise=desktop, actions=clicks(), atspi=True)
-            self.compare(base, desktop)
+            preview(APP, build=bundle)
+            for tag in ("J", "A"):
+                case = root / tag
+                case.mkdir()
+                desktop = case / "window"
+                # The window runner numbers all its shots with J, even for game A.
+                display = prepare(case, desktop, *SIZES["P"], clicks(MATCHES[tag]), 60, gtk=True, events=True)
+                display.exercise([bundle / "preview", "360", "760", display.title], [bundle])
+                self.compare(base, desktop, tag)
