@@ -4,6 +4,14 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## Night Ferry · 음반사 발주 회의
+
+| [반사광 · 앨범 이름을 가르는 빛](examples/runout/Night-Ferry-Glint.pptx) | [달빛 · 숫자 속의 레코드](examples/runout/Night-Ferry-Moon.pptx) |
+| --- | --- |
+| [![민트색과 주황색 라벨 아래로 두 단어 사이에 비친 빛](examples/runout/glint-1.jpg)](examples/runout/Night-Ferry-Glint.pptx) | [![두 개의 영 안에 각각 푸른 라벨이 들어간 숫자 400](examples/runout/moon-2.jpg)](examples/runout/Night-Ferry-Moon.pptx) |
+
+[두 벌 10장과 시안 비교](examples/runout/README.md) · 400장을 찍을까, 600장을 찍을까. 가상 음반사의 파트너들이 회의 전에 읽는 영어 결재 자료다. 레코드 사진과 글, 표와 차트를 따로 편집할 수 있다.
+
 ## 탑 속의 탑 · 에펠탑에서 사라진 것
 
 | [사진의 빈 곳에 들어간 제목](examples/탑-속의-탑.pptx) | [사진과 정면도를 잇는 본문](examples/eiffel/README.md) |

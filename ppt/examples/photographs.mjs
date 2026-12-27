@@ -30,12 +30,14 @@ export async function photographicDeck(family, directory) {
     // Where an image fills the page, editable text is intentionally in its quiet area.
     for (const shape of slide.shapes.items) shape.bringToFront();
     descriptions.set(name, alt);
+    return item;
   }
 
-  async function save(count) {
+  async function save(count, { tables = [], charts = [], chartSources } = {}) {
     const author = path.join(work, 'author');
     await finish(deck, author, {explicitTotalSlideCount:count, layoutArgs:['--cover-role', 'cover'],
-      requiredNativeTableOwnerSlides:[], requiredNativeChartOwnerSlides:[]});
+      requiredNativeTableOwnerSlides:tables, requiredNativeChartOwnerSlides:charts,
+      ...(charts.length ? {materializeLiteralChartWorkbooks:true, chartSources} : {})});
     const source = path.join(author, 'out/deck.pptx');
     const reduced = path.join(work, 'plates.pptx');
     const script = 'runs/0006/frozen/draft/scripts/picture_text.py';
@@ -55,7 +57,8 @@ export async function photographicDeck(family, directory) {
       py(script, reduced, '--descriptions', proposal, '--save-as', dest);
     }
     execFileSync(process.execPath, ['tools/refinalize.mjs', work, source, family,
-      '12192000,6858000', String(count), '-', '-', '--review'], {stdio:'inherit'});
+      '12192000,6858000', String(count), tables.join(',') || '-', charts.join(',') || '-',
+      '--review'], {stdio:'inherit'});
     const output = path.join(work, 'out/deck.pptx');
     assert.deepEqual(JSON.parse(py(script, output)).pictures, form.pictures);
     execFileSync('python3', ['-B', 'tools/render.py', output, path.join(work, 'actual')], {stdio:'inherit'});
