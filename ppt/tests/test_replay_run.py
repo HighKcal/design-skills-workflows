@@ -72,6 +72,28 @@ class ReplayTests(TestCase):
         with self.assertRaisesRegex(ValueError, ".work"):
             replay_run.replay("0001", Path("runs/0001"))
 
+    def test_builder_render_stays_separate_from_independent_render(self):
+        def builder(args, **kwargs):
+            _, _, build, *_ = args
+            deck = build / "out/deck.pptx"
+            deck.parent.mkdir(parents=True)
+            side = build.name.split("-")[0]
+            deck.write_bytes(side.encode())
+            if side == "before":
+                self.frame(deck, build / "actual")
+                (build / "actual/views/0001.png").write_bytes(b"producer-only difference")
+
+        with patch.dict(replay_run.os.environ, RUNTIME_NODE="node"), \
+                patch.object(replay_run.subprocess, "run", builder), \
+                patch.object(replay_run, "render", self.frame), \
+                patch.object(replay_run, "validate") as validate:
+            result = replay_run.replay("0001", self.out, rebuild=True)
+        self.assertEqual(validate.call_count, 2)
+        self.assertFalse(result["before/producer-views"])
+        self.assertTrue(result["before/rebuilt-views"])
+        self.assertTrue(result["after/rebuilt-views"])
+        self.assertNotIn("after/producer-views", result)
+
     def test_producer_gets_only_its_own_skill(self):
         with patch.dict(replay_run.os.environ, RUNTIME_NODE="node"):
             def invocation(side):

@@ -55,9 +55,15 @@ def replay(run_id, dest, rebuild=False):
             source = root / "build.mjs"
             build = folder / (side + "-build")
             subprocess.run(build_argv(run, side, build), check=True, timeout=240)
-            render(build / "out/deck.pptx", build / "actual", include_hidden=True)
+            # Some reviewed builders already render the final. Keep that evidence and
+            # always do our own render, including any hidden slides, in a fresh folder.
+            supplied = build / "actual"
+            fresh = folder / (side + "-render") if supplied.exists() else supplied
+            render(build / "out/deck.pptx", fresh, include_hidden=True)
             validate(build, source)
-            matches[side + "/rebuilt-views"] = lab.signature(build / "actual/views") == expected
+            if fresh != supplied:
+                matches[side + "/producer-views"] = lab.signature(supplied / "views") == expected
+            matches[side + "/rebuilt-views"] = lab.signature(fresh / "views") == expected
 
     if "preview" in s:
         # The original page includes its run number in the title. Keep that name for an exact check.

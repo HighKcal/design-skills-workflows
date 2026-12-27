@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0007",
+  "inputs": {
+    "brief": "95dd0f6ac74286f1bad7f0e027bb672e1f4d81dc368914684b0e3619ac1332cd",
+    "bench": "6b02f54e9093b6c93646139affd4d91e5c3e4b119551e2fea25877b71d9bf9c4",
+    "draft": "29e891cbf6a70d800e484884892a17b4131e4af1697c0f6078732e0d78b28fc5",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-27T11:55:31.409197+00:00",
+  "preview": "a3ffa30e51dab5e97f60c259aca3f89ea08ee440425582c77e73be2d0c548544",
+  "outputs": {
+    "after/out": "0a78f08074c8e2969bdd0b32b658d4ff70f2046e4f2a7dd6b78e13768bed9c3c",
+    "after/views": "a88f36102c1f2d782eff67352bc679a4ac8a7939e35790cd28ba30317495fea6",
+    "before/out": "8507e0e486b4a3178aca539db00c959900dee9b9cf21bf740c37567f33612106",
+    "before/views": "c1a854aa98a76cdc2e106c5f01698739397269eb6387e2ad2aa8604fce4bbfaa",
+    "pair": "2da1506dc89ad23fb6672d6a36649fffee6e489c3845e933a9f0465009a80032"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "c0a2612614624e621fb55c1fd52836fb401d13bbcc031f9c4a68be099dbfa8eb",
+  "decision": "hold",
+  "reason": "runs/0007/review.md의 두 비교자는 보는 순서가 달라도 A의 표지 양끝에서 2·3장의 확대를 거쳐 4장에서 하나로 만나는 겉과 속을 지목했다. A만 처음 본 독자도 그 장면과 한 사람 몫 두 잔을 연결했다. 두 비교자 모두 화면만 보고는 순서와 질문이 일찍 읽히는 B를, 진행 대사와 의뢰를 읽은 뒤에는 현장 발표에 A를 골랐다. 양쪽 모두 필수 내용을 전달했고 사본 편집도 됐다. A 3장의 반사광과 알아보기 힘든 과육, 4장의 떨어진 숫자가 남은 약점이다. A가 후보로 밝혀져 현장 발표에서의 이점을 기록한다. 대사의 효과와 의뢰를 읽은 효과는 분리할 수 없다. 두 과제 중 첫 비교여서 동결 계획에 따라 보류한다.",
+  "next": "현재 0002를 유지하고 사전에 정한 0008 잡지 과제를 같은 두 스킬로 비교한다. 별도 예제에서만 4장의 좌우에 두 음료의 양을 넣고 회차와 인원을 한 줄로 읽히게 시험한다.",
+  "ended": "2026-12-27T12:09:59.388453+00:00"
+}
