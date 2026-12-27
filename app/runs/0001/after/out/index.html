@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fcfaf2">
+<title>겹길 · 서울 인쇄 골목 산책</title>
+<style>
+:root{--paper:#fcfaf2;--ink:#1c2427;--soft:#52595a;--rule:#c3c4ba;--red:#bb351e;--edge:clamp(16px,5vw,26px);--art:clamp(79px,23vw,108px);color:var(--ink);background:var(--paper);font:normal 100%/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ol{margin:0;padding:0}
+body{margin-inline:auto;max-width:548px;letter-spacing:-.022em;word-break:keep-all;overflow-wrap:anywhere;padding:env(safe-area-inset-top) max(var(--edge),env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(var(--edge),env(safe-area-inset-left))}
+button{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;min-width:0;min-height:46px;padding:0;border:0;cursor:pointer;font:inherit;letter-spacing:inherit;color:inherit;word-break:inherit;overflow-wrap:inherit;background:transparent;touch-action:manipulation;-webkit-tap-highlight-color:#27415d17}
+button:active{opacity:.66}
+:focus-visible{outline:3px solid #2056b1;outline-offset:2px}
+button svg{flex-shrink:0}
+svg{display:block}
+.icon{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.vh{position:fixed;inset:0 0 auto;clip-path:inset(50%);pointer-events:none}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding-top:16px;min-height:116px;border-bottom:2px solid}
+.brand{flex-shrink:0;max-width:48%;padding:12px 0 14px}
+.logo{width:clamp(101px,29vw,135px);max-width:100%;height:auto;fill:var(--ink)}
+.tagline{font-size:.8125rem;font-weight:600;letter-spacing:-.045em;margin-top:9px}
+.street{flex:1;min-width:0;width:57%;height:auto;max-height:138px}
+nav{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:space-between;border-bottom:1px solid var(--rule);gap:0 .875rem}
+nav button{font-weight:600;font-size:1rem;color:var(--soft);gap:.35em;position:relative;min-height:55px;padding-block:6px}
+nav b{font-size:.9em;font-weight:inherit;font-variant-numeric:tabular-nums}
+nav [aria-pressed=true]{font-weight:800;color:var(--ink)}
+nav [aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 -1px;border-bottom:3px solid}
+nav button{padding-inline:2px}
+nav .icon{width:1.1em;height:1.1em}
+article{padding:21px 0 15px;border-bottom:1px solid var(--rule)}
+.cover{display:grid;grid-template-columns:var(--art) minmax(0,1fr);align-content:center;align-items:center;column-gap:clamp(11px,3.8vw,18px);text-align:left;width:100%}
+.plate{width:100%;height:auto;align-self:start}
+.meta{display:flex;flex-direction:column;min-width:0;align-items:stretch;gap:5px}
+.kicker,.spec,.view,.code{display:flex;align-items:center;flex-wrap:wrap}
+.kicker{justify-content:space-between;gap:4px}
+.code{gap:.38em;font-weight:800;font-size:.95rem;color:var(--tone);line-height:1.32}
+.type{font-family:Georgia,serif;color:var(--paper);background:var(--tone);font-weight:bold;font-size:.92em;display:grid;place-items:center;width:1.47em;min-height:1.47em;letter-spacing:0}
+.view{font-size:.8125rem;font-weight:600;gap:2px;color:var(--soft)}
+.view svg{width:1em;height:1em}
+.name{font-weight:800;font-size:clamp(1.1rem,5.22vw,1.4rem);line-height:1.34;letter-spacing:-.047em}
+.spec{font-size:.95rem;font-variant-numeric:tabular-nums;font-weight:550;gap:3px .8em;letter-spacing:-.025em}
+.spec span{display:flex;align-items:center;gap:.28em}
+.spec .icon{width:1.08em;height:1.08em}
+.path{display:flex;align-items:center;flex-wrap:wrap;gap:4px .35em;grid-column:1/-1;margin:14px 0 4px;font-size:clamp(.875rem,3.85vw,1rem);font-weight:500;letter-spacing:-.035em}
+.path span{display:flex;align-items:center;gap:.35em}
+.path .icon{color:var(--soft);width:1em;height:1em}
+.path>span:first-child{font-weight:750}
+.path>span:first-child .icon{color:var(--ink);width:1.1em;height:1.1em}
+article .actions{margin-top:8px}.actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px 10px;font-size:.9375rem;font-weight:700}
+.actions button{gap:.42em;padding:8px 0;min-width:0;max-width:100%}
+.actions .heart{min-width:min(100%,6.55em);justify-content:flex-start;padding-left:.35em}
+.heart .icon{width:1.45em;height:1.45em}
+.heart[aria-pressed=true] .icon{fill:var(--red);stroke:var(--red)}
+.actions .guide{border:1px solid #7b817d;border-radius:7px;padding-inline:.85em;min-width:min(100%,10.8em);margin-left:auto}
+.guide small{font-size:.875em;font-weight:500;letter-spacing:0}
+.guide.saved{background:#e2eee5;border-color:#e2eee5;color:#22513c}
+.actions .guide.saved{gap:.31em;padding-inline:.44em}.guide.saved .trash{width:1.13em;height:1.13em;margin-left:.13em}
+.guide.pending{background:#efeee6;border-color:transparent;cursor:wait}
+.guide.retry{color:var(--red);border-color:currentColor}
+.problem{color:var(--red);font-size:.92rem;line-height:1.58;margin:9px 0 4px;font-weight:600}
+@media(prefers-reduced-motion:no-preference){.pending .icon{animation:turn 1s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid;min-height:68px;gap:12px;padding:8px 0}
+.top button{font-weight:650;justify-content:start;gap:5px}
+.top .logo{width:63px}
+.detail{padding-top:25px}
+.detail .actions{margin:20px 0 0}
+.detail .name{font-size:clamp(1.33rem,6.2vw,1.7rem)}
+.hint{font-size:.875rem;color:var(--soft);margin:12px 0 20px;line-height:1.6}
+.walk{border-top:1px solid var(--rule);padding-top:22px}
+.walk h2{font-size:1.125rem;letter-spacing:-.04em;margin-bottom:18px}
+.walk ol{list-style:none}
+.walk li{position:relative;display:grid;grid-template-columns:2.15rem 1fr;gap:1px .72em;padding-bottom:24px}
+.walk li:not(:last-child)::before{content:"";position:absolute;left:1.07rem;top:1rem;bottom:-12px;border-left:1px dashed var(--tone)}
+.num{display:grid;place-items:center;border:1.5px solid var(--tone);border-radius:50%;height:2.15rem;background:var(--paper);color:var(--tone);font-weight:bold;z-index:1;line-height:1}
+.walk li:first-child .num{color:var(--paper);background:var(--tone)}
+.place{font-weight:800;font-size:1.11rem;line-height:1.85;letter-spacing:-.035em}
+.place small{font-weight:700;font-size:.8em;color:var(--tone);padding-right:.6em}
+.walk li p{grid-column:2;font-size:.96rem;color:var(--soft);line-height:1.62;margin-top:3px}
+.transfer{width:100%;display:grid;grid-template-columns:1fr auto;text-align:left;column-gap:10px;padding:15px 0;border-bottom:1px solid var(--rule)}.transfer span{font-size:.9rem;margin:3px 0 0}.transfer svg{grid-column:2;grid-row:1/3}.empty{text-align:center;padding:clamp(32px,9vh,90px) 0}
+.empty h2{font-size:1.25rem;margin:20px 0 6px}
+.empty p{margin:0 auto 24px;max-width:19em;color:var(--soft)}
+.empty>.icon{margin:auto;width:48px;height:48px;stroke-width:1.3}
+.solid,.cancel{font-weight:bold;padding:10px 16px;border-radius:7px;border:1px solid var(--ink)}
+.solid{background:var(--ink);color:var(--paper)}
+dialog{background:var(--paper);color:inherit;padding:23px;border:0;border-radius:12px;width:min(92vw,380px);margin:auto}
+dialog[open]{display:flex;flex-direction:column;max-height:90vh;max-height:90dvh;padding:20px}dialog .body{overflow-y:auto;overscroll-behavior:contain}dialog .buttons{flex:none;padding-top:16px}dialog::backdrop{background:#13232480}
+body:has(dialog[open]){overflow:hidden}
+dialog h2{font-size:1.3rem;letter-spacing:-.045em;margin-bottom:15px}
+dialog strong{display:block;font-weight:800}
+dialog p{margin:7px 0 0;color:var(--soft)}
+.buttons{display:grid;grid-template-columns:1fr 1.3fr;gap:10px}
+.buttons button{padding-inline:8px}
+.buttons .solid{background:#aa2c18;border-color:#aa2c18}
+@media(max-width:355px){.actions{font-size:.89rem}.path{gap:4px .24em}.path span{gap:.23em}.meta{gap:4px}.spec{font-size:.875rem}.tagline{font-size:.8rem}.code{font-size:.9rem}nav{gap:0 .75rem}.view{font-size:.75rem}}
+@media(forced-colors:active){.heart[aria-pressed=true] .icon,.type{forced-color-adjust:none}.guide.saved{border-color:ButtonText}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="dots" patternUnits="userSpaceOnUse" width="3" height="3"><circle cx="1" cy="1" r=".7" fill="#172328"/></pattern>
+<pattern id="slant" patternUnits="userSpaceOnUse" width="4" height="5"><path d="M-1 1L1-1M-1 6L5-1M3 6L5 4" stroke="#172328" stroke-width=".75"/></pattern>
+<pattern id="bars" width="4" height="6" patternUnits="userSpaceOnUse"><path d="M0 0H4M0 3H4" stroke="#172328" stroke-width=".9"/></pattern>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".57" numOctaves="3" stitchTiles="stitch" result="n"/><feColorMatrix type="saturate" values="0"/></filter>
+<symbol id="logo" viewBox="0 0 121 55">
+<path fill-rule="evenodd" d="M1 2H33V10L9 30L1 24L21 9H1ZM35 8H43V1H54V30H43V26H31V20H43V15H35ZM7 32H18V37H43V32H54V54H7ZM18 43V48H43V43ZM63 2H96V10L70 27L62 20L82 9H63ZM104 1H115V26H104ZM69 28H115V44H80V47H116V54H69V38H104V35H69Z"/>
+</symbol>
+<symbol id="street" viewBox="0 0 211 117">
+<circle cx="110" cy="35" r="25" fill="#e74827"/>
+<path d="M7 94L34 76L54 68L73 55L88 49L102 38L131 56L145 50L193 80V117H7Z" fill="#b1bcb5"/>
+<path d="M7 94L34 76L54 68L73 55L88 49L102 38L131 56L145 50L193 80V117H7Z" fill="url(#dots)"/>
+<g fill="#1c2427">
+<path d="M96 45L99 22H97V18H98V15H100L101 1H102L103 15H105V18H106V22H104L106 45Z"/>
+<path d="M80 52L102 38L131 58L122 56L103 43Z"/>
+<path d="M1 117V93L13 89V85H20V89L29 85V77H36V82L47 78V117ZM63 83V70H67V66H76V72H86V80H97V75H105V82H110V117H63Z"/>
+</g>
+<g stroke="#1c2427" fill="#fcfaf2" stroke-width="1.5" stroke-linejoin="round">
+<path d="M20 117V87L51 77L75 86V117ZM13 89L50 74L79 86L75 88L52 79L17 92Z"/>
+<path d="M38 77V59L68 52L90 62V116H75V83L51 75Z"/>
+<path d="M37 61L69 54L91 65V60L69 49L36 57Z"/>
+<path d="M53 74V62L64 60V75ZM25 117V93L48 87V117"/>
+<path d="M106 117V75L135 66L156 78V117Z"/>
+<path d="M104 78L135 69L159 80V76L135 64L104 73Z"/>
+<path d="M142 117V49L198 31L211 35V117Z"/>
+<path d="M137 54L201 35L210 38V31L201 27L137 47Z"/>
+<path d="M151 60L179 52V77L151 82ZM184 51L201 46V71L184 76Z"/>
+<path d="M151 72L179 65M184 62L201 58M160 58V80M170 54V78M192 49V73"/>
+<path d="M150 117V86L202 77V117ZM111 96V82L129 78V95Z"/>
+<path d="M120 80V95M111 90L129 87M58 62V74M26 99L48 94M32 91V117M41 89V117"/>
+</g>
+<path fill="#1c2427" d="M70 55L91 64V116H75V85L70 81ZM51 79L75 88V117H61V94L53 92ZM135 70L142 75V117H135ZM205 38L211 35V117H205ZM151 91L201 83V117H151Z"/>
+<path d="M145 61L201 44V46L145 64ZM148 86L200 76V84L148 95Z" fill="#e74827"/>
+<path d="M15 97L32 94V117H15ZM51 81L73 89V117H51ZM70 60L88 66V117H70Z" fill="url(#slant)"/>
+<path d="M142 90L209 79V83L142 94ZM154 94L166 92V117H154ZM177 90L194 87V117H177Z" fill="#fcfaf2"/>
+<path d="M157 95V117M161 95V117M185 90V117M177 97L194 94M154 104L165 102" stroke="#1c2427" stroke-width="1.7"/>
+<path fill="#e74827" d="M32 67L49 62V95L32 98Z"/>
+<g fill="none" stroke="#fcfaf2" stroke-width="1.6">
+<path d="M39 73A2.4 2.7 0 1 1 34.2 73A2.4 2.7 0 1 1 39 73ZM43 68V76M36 77V80L44 78M34 91L37 84L40 89M41 86H43M41 82V93M45 81V92"/>
+</g>
+<g stroke="#1c2427" fill="none" stroke-width="1.15">
+<path d="M11 41Q73 66 126 25Q174 43 210 11M6 28Q78 59 126 29Q163 47 211 18M125 35Q151 48 193 43M127 32Q107 64 64 71M114 28L136 25M116 34L134 31"/>
+<path d="M125 19L127 117" stroke-width="3.4"/>
+<path d="M117 28V23M133 26V21M132 32V29M120 33V30" stroke-width="2"/>
+<path d="M57 25L61 28L67 24M70 17L73 19L77 16"/>
+</g>
+<path d="M123 40H131V52H124ZM107 104H136V117H107ZM0 114L57 111L113 117H0Z" fill="#1c2427"/>
+<path d="M81 65L89 68V84L81 81ZM57 100H61V112H57ZM92 91H100V96H92ZM2 105L13 102V108L2 110Z" fill="#fcfaf2"/>
+</symbol>
+<symbol id="W" viewBox="0 0 100 100">
+<path fill="#f4a084" d="M0 0H100V100H0Z"/>
+<path fill="#e54b24" d="M0 12L33 1H100V45L0 95Z"/>
+<path fill="url(#dots)" d="M0 0H60L0 26ZM0 81L100 46V100H0Z"/>
+<g transform="rotate(-14 48 50)">
+<path fill="#32201c" d="M-2 21L10 8H62L79 23V79H16L-2 65Z"/>
+<path fill="#ffe7c3" d="M5 12H61V65H5Z"/>
+<path fill="#392520" d="M8 15H58V62H8Z"/>
+<path fill="#ffe7c3" d="M12 23H35V29L17 52L11 47L26 30H12ZM40 19H48V33H55V41H48V57H40Z"/>
+<path d="M63 14L74 25M63 20L74 31M63 26L74 37M63 32L74 43M63 38L74 49M63 44L74 55M63 50L74 61M63 56L74 67M63 62L74 73M8 68H57M13 72H62" stroke="#f49f79" stroke-width="1.5"/>
+</g>
+<g transform="rotate(12 72 65)">
+<path d="M44 48L52 40H91V78L78 92H40Z" fill="#362321"/>
+<path d="M50 39H92V80H50Z" fill="#ffe7c3"/>
+<path d="M53 42H89V77H53Z" fill="#b32213"/>
+<path d="M59 47H82V62H66V66H82V72H59V56H75V53H59Z" fill="#ffe7c3"/>
+<path d="M42 55L48 48M42 61L48 54M42 67L48 60M42 73L48 66M42 79L48 72M42 85L48 78M51 83H85M47 87H82" stroke="#f7ac85"/>
+</g>
+</symbol>
+<symbol id="E" viewBox="0 0 100 100">
+<path d="M0 0H100V100H0Z" fill="#87bbd7"/>
+<path d="M0 10L100 56V100H0Z" fill="#3e84bd"/>
+<path d="M0 0H100V15L0 51ZM86 41L100 49V100H86ZM0 80H85V100H0Z" fill="url(#dots)"/>
+<path d="M10 88V26L78 9L89 16V88Z" fill="#143a6e"/>
+<path d="M6 27L81 6L93 15L91 20L79 14L6 33Z" fill="#fcf2d6"/>
+<path d="M20 89V34L76 21V89Z" fill="#f9df9e"/>
+<path d="M23 90V38L73 26V36L23 47Z" fill="#e9ad4c"/>
+<path d="M17 89V32L54 23V89Z" fill="#1c5196"/>
+<path d="M57 89V29L82 35V91Z" fill="#396da7"/>
+<path d="M55 23V89M15 32V90M77 23V33M82 35V90M55 32L82 35" fill="none" stroke="#123567" stroke-width="3"/>
+<path d="M21 60V36L49 29V55ZM62 55V36L77 39V56Z" fill="#add3e1"/>
+<path d="M22 59L35 33L41 32L28 58ZM62 53L70 37L74 38L66 54Z" fill="#faf1d7"/>
+<path d="M20 48L50 42M31 33V58M41 31V56M62 46L77 47M70 38V56" fill="none" stroke="#123567" stroke-width="2.1"/>
+<path d="M22 85V65L48 61V84ZM62 59L77 61V86L62 85Z" fill="none" stroke="#103060" stroke-width="2.2"/>
+<path d="M24 83V67L46 63M64 83V61L76 63" stroke="#87bbd7" stroke-width="1.5" fill="none"/>
+<circle cx="49" cy="62" r="2.6" fill="#ffdb85"/>
+<path d="M39 89H57L67 100H0ZM25 23L37 20V26L25 29Z" fill="#ffecbe"/>
+<path d="M0 14L46 1M0 17L65 0M78 0L100 9M11 90H87M6 95H96" fill="none" stroke="#153968" stroke-width="1.4"/>
+</symbol>
+<symbol id="F" viewBox="0 0 100 100">
+<path d="M0 0H100V100H0Z" fill="#bed49c"/>
+<circle cx="61" cy="38" r="33" fill="#ffedb0"/>
+<path d="M0 54Q44 77 100 28V100H0Z" fill="#71a477"/>
+<path d="M0 50Q44 73 100 25V100H0Z" fill="url(#dots)"/>
+<g stroke="#103f32" stroke-width="1.7">
+<path d="M48 71Q16 38 24 9M53 65Q58 20 84 14M51 68Q38 47 50 21" fill="none"/>
+<path d="M41 62Q21 57 7 34Q28 31 41 62ZM49 70Q28 43 35 19Q46 23 49 70ZM49 40Q37 21 56 5Q69 23 49 40ZM56 47Q67 20 93 26Q77 48 56 47ZM63 30Q62 14 80 11Q78 21 63 30Z" fill="#17563d"/>
+<path d="M8 57Q29 54 50 68Q69 54 92 55L93 85Q72 83 51 94Q30 84 7 86Z" fill="#143f30"/>
+<path d="M12 53Q31 54 50 67Q68 55 88 51L88 81Q66 82 51 91Q32 81 12 82Z" fill="#fff6d9"/>
+<path d="M17 48Q36 51 50 67Q66 48 83 46V75Q64 78 51 89Q34 76 17 76Z" fill="#fff6d9"/>
+<path d="M50 67L51 89M22 56L39 63M22 61L41 69M22 66L37 72M60 66L78 56M60 71L78 61M60 76L76 67"/>
+</g>
+<path d="M49 38L54 13M60 44L85 29M36 56L14 39" stroke="#b7d797" stroke-width="1.6"/>
+<path d="M24 21Q9 19 15 9Q21 4 24 11Q28 2 33 10Q36 19 24 21Z" fill="#d43920"/>
+</symbol>
+<symbol id="R" viewBox="0 0 100 100">
+<path d="M0 0H100V100H0Z" fill="#ffac78"/>
+<path d="M0 0H100V33L0 19Z" fill="#cf7069"/>
+<circle cx="33" cy="33" r="21" fill="#ffe2a2"/>
+<path d="M0 56V46H10V42H17V55H31V50H48V37H65V46H75V33H100V100H0Z" fill="#90516a"/>
+<path d="M0 56V46H10V42H17V55H31V50H48V37H65V46H75V33H100V100H0Z" fill="url(#dots)"/>
+<path d="M0 76H10V68H19V60H31V49L57 36L95 44V93H100V100H0Z" fill="#3c253e"/>
+<path d="M28 50L56 33L98 41L99 47L58 40L28 55Z" fill="#6a354e"/>
+<path d="M38 56L55 46V72L38 74ZM63 46L88 50V71H63Z" fill="#ffda87"/>
+<path d="M44 50V74M50 48V74M36 63L56 55M70 48V71M79 48V71M61 57L88 59M5 11Q57 37 100 12M81 5V45M73 13H90M74 17H90" stroke="#3c253e" stroke-width="2.2" fill="none"/>
+<path d="M4 96H14V89H24V82H34V75H44M52 90L88 88M54 95L88 93" stroke="#ffab78" stroke-width="2.4" fill="none"/>
+</symbol>
+</defs>
+</svg>
+<div id="app"></div>
+<p id="notice" role="status" aria-atomic="true" class="vh"></p>
+<p id="local" role="alert" class="problem" hidden>브라우저 저장 공간을 쓸 수 없어 변경 사항이 이 화면에서만 유지돼요.</p>
+<dialog id="confirm" aria-labelledby="question" aria-describedby="target scope">
+<div class="body"><h2 id="question">이 기기에서 안내를 지울까요?</h2>
+<strong id="target"></strong><p id="scope"></p></div>
+<div class="buttons"><button class="cancel" autofocus>취소</button><button class="solid">안내 지우기</button></div>
+</dialog>
+<script>
+'use strict';
+const courses = [
+ {id:'W', name:'활자 사이로 난 골목길',side:'서쪽', tone:'#b4311d',time:35,km:'1.6',size:12,stops:['종이집 앞','마른잉크사','서문 책방'],
+  notes:['종이집 간판의 글자 모양을 눈에 담고 출발해요.','간판에서 굵은 획과 가는 획의 차이를 찾아보세요.','책등에 찍힌 글자와 골목의 간판을 비교해 보세요.']},
+ {id:'E',name:'활자 사이로 난 골목길',side:'동쪽',tone:'#215493',time:50,km:'2.3',size:18,stops:['청색 대문','유리활판소','동문 다방'],
+  notes:['대문의 푸른색을 기억하며 동쪽 골목을 걸어요.','유리에 비친 글자와 바로 보이는 글자를 겹쳐 보세요.','다방 간판에서 가장 마음에 드는 글자를 골라 보세요.']},
+ {id:'F',name:'접힌 종이의 정원',side:'',tone:'#246244',time:25,km:'1.1',size:9,stops:['제본소 앞','마당 종점','온실 서가'],
+  notes:['종이를 반으로 접듯 골목을 가르는 선을 찾아봐요.','마당에 드리운 빛과 그림자의 경계를 따라 걸어요.','책장과 잎사귀의 결을 번갈아 보며 잠시 쉬어 가요.']},
+ {id:'R',name:'해가 기울면 문을 여는 작은 인쇄소와 옥상 서점들',side:'',tone:'#793355',time:75,km:'3.5',size:24,stops:['노을 계단','영업 중 인쇄','지붕 책방'],
+  notes:['계단에 걸친 저녁 빛을 보며 산책을 시작해요.','인쇄소 간판과 저무는 하늘의 색을 비교해 보세요.','가장 기억에 남는 골목의 풍경을 책 제목처럼 적어 보세요.']}
+];
+const byId = id => courses.find(c=>c.id===id);
+const title = c => c.name + (c.side ? ' · '+c.side : '');
+const icons = {
+ heart:'<path d="M20.2 5.3a5.2 5.2 0 0 0-7.4 0l-.8.9-.8-.9a5.2 5.2 0 0 0-7.4 7.4l8.2 8 8.2-8a5.2 5.2 0 0 0 0-7.4Z"/>',
+ clock:'<circle cx="12" cy="12" r="9.3"/><path d="M12 6.5v5.8l3.9 2.2"/>',
+ road:'<circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="6" r="2.4"/><path d="M7.4 18H17a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h9.6"/>',
+ pin:'<path d="M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+ right:'<path d="m8.5 5 7 7-7 7"/>',
+ left:'<path d="m15.5 5-7 7 7 7"/>',
+ arrow:'<path d="M3 12h18m-7-6 7 6-7 6"/>',
+ download:'<path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/>',
+ ready:'<circle cx="12" cy="12" r="9.5"/><path d="m7.5 12 3 3.2 6-6"/>',
+ pending:'<path d="M12 3a9 9 0 1 1-9 9" stroke-width="2.7"/>',
+ retry:'<path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/>',
+ trash:'<path d="M3 6h18M9 6V3h6v3M5 6l1.3 15h11.4L19 6M10 10v7m4-7v7"/>'
+};
+const icon = id => '<svg aria-hidden="true" class="icon '+id+'" viewBox="0 0 24 24">'+icons[id]+'</svg>';
+const print = (id,cls,x,y) => '<svg class="'+cls+'" aria-hidden="true" viewBox="0 0 '+x+' '+y+'"><use href="#'+id+'"/>'+(cls==='plate'?'<rect width="100" height="100" filter="url(#grain)" opacity=".15"/>':'')+'</svg>';
+const logo = print('logo','logo',121,55);
+const app = document.getElementById('app');
+const dialog = document.getElementById('confirm');
+const readout = document.getElementById('notice');
+const storeKey = 'gyeopgil.routes';
+const state = Object.fromEntries(courses.map(({id})=>[id,{heart:id==='E'||id==='W',guide:id==='W'?'saved':'none',tried:false}]));
+const storageWarning = () => document.getElementById('local').hidden=false;
+try{
+ const snapshot=JSON.parse(localStorage.getItem(storeKey));
+ for (const id of Object.keys(state)) {
+  const saved = snapshot?.[id];
+  if(!saved||!['saved','none','pending','failed'].includes(saved.guide)) continue;
+  state[id]={heart:!!saved.heart,guide:saved.guide,tried:!!saved.tried,until:Number(saved.until)||0};
+ }
+}catch{storageWarning()}
+function persist(){
+ try{localStorage.setItem(storeKey,JSON.stringify(state))}
+ catch{storageWarning()}
+}
+const filters = {all:'전체',heart:'관심',saved:'저장됨'};
+const filtered = mode => courses.filter(({id})=>mode==='all'||(mode==='heart'?state[id].heart:state[id].guide==='saved'));
+const announce = t => {readout.textContent=t};
+const heading = (c,detail) =>
+ print(c.id,'plate',100,100)+'<span class="meta"><span class="kicker"><span class="code"><span class="type">'+c.id+'</span>'+c.side+'</span>'+
+ (detail?'':'<span class="view">코스 보기'+icon('right')+'</span>')+'</span><span class="name">'+c.name+'</span>'+
+ '<span class="spec" id="spec-'+c.id+'"><span>'+icon('clock')+c.time+'분</span><span>'+icon('road')+c.km+'km</span></span></span>';
+function actions(c){
+ const id=c.id;
+ return '<div class="actions"><button class="heart" data-task="heart" data-id="'+id+'" id="heart-'+id+'"></button>'+
+ '<button class="guide" id="guide-'+id+'" data-task="guide" data-id="'+id+'"></button></div>'+
+ '<p id="error-'+id+'" class="problem" hidden>연결이 끊겨 안내를 저장하지 못했어요. 연결을 확인하고 다시 시도해 주세요.</p>';
+}
+function card(c){
+ return '<article style="--tone:'+c.tone+'" aria-label="'+title(c)+'">'+
+ '<button class="cover" data-task="open" id="open-'+c.id+'" data-id="'+c.id+'" aria-label="'+title(c)+' 코스 보기" aria-describedby="spec-'+c.id+' path-'+c.id+'">'+heading(c,false)+
+ '<span class="path" id="path-'+c.id+'">'+c.stops.map((place,i)=>'<span>'+icon(i?'arrow':'pin')+place+'</span>').join('')+
+ '</span></button>'+actions(c)+'</article>';
+}
+function empty(mode){
+ const fav=mode==='heart';
+ return '<section class="empty">'+icon(fav?'heart':'download')+'<h2>'+(fav?'관심 코스가 없어요':'저장한 안내가 없어요')+'</h2><p>'+
+ (fav?'전체에서 하트를 눌러 걷고 싶은 코스를 모아 보세요.':'코스 안내를 저장하면 데이터 연결 없이도 볼 수 있어요.')+
+ '</p><button class="solid" id="browse" data-task="filter" data-id="all">전체 코스 보기</button></section>';
+}
+function transfers(){
+ return courses.filter(c=>['pending','failed'].includes(state[c.id].guide)).map(c=>{
+  const problem=state[c.id].guide==='failed';
+  return '<button class="transfer" id="open-'+c.id+'" data-task="open" data-id="'+c.id+'"><strong>'+title(c)+'</strong><span'+(problem?' class="problem"':'')+'>'+(problem?'연결 문제로 저장 실패 · 다시 시도하기':'안내 저장 중…')+'</span>'+icon('right')+'</button>';
+ }).join('');
+}
+function list(mode){
+ const items=filtered(mode),activity=mode==='saved'?transfers():'';
+ return '<header class="mast"><div class="brand"><h1 aria-label="겹길">'+logo+'</h1><p class="tagline">서울 인쇄·제본 골목 산책</p></div>'+print('street','street',211,117)+'</header>'+
+ '<nav aria-label="코스 모아 보기">'+Object.entries(filters).map(([id,label])=>
+ '<button id="filter-'+id+'" data-task="filter" data-id="'+id+'" aria-pressed="'+(mode===id)+'">'+(id==='all'?'':icon(id==='heart'?'heart':'download'))+label+' <b id="count-'+id+'">'+filtered(id).length+'</b></button>').join('')+'</nav>'+
+ '<main aria-label="'+filters[mode]+' 코스">'+activity+(items.length?items.map(card).join(''):activity?'':empty(mode))+'</main>';
+}
+function detail(c,mode){
+ const roles=['출발','경유','도착'];
+ return '<header class="top"><button data-task="back">'+icon('left')+(mode==='saved'?'저장한':filters[mode])+' 코스로</button>'+logo+'</header>'+
+ '<main class="detail" style="--tone:'+c.tone+'"><h1 class="cover" id="current" tabindex="-1" aria-label="'+title(c)+'" aria-describedby="spec-'+c.id+'">'+heading(c,true)+'</h1>'+actions(c)+
+ '<p class="hint" id="hint"></p><section class="walk"><h2>산책 순서</h2><ol>'+
+ c.stops.map((p,i)=>'<li><span class="num" aria-hidden="true">'+(i+1)+'</span><h3 class="place"><small>'+roles[i]+'</small>'+p+'</h3><p>'+c.notes[i]+'</p></li>').join('')+'</ol></section></main>';
+}
+function refresh(id){
+ const c=byId(id),s=state[id];
+ const heart=document.getElementById('heart-'+id);
+ if(!heart)return;
+ heart.setAttribute('aria-pressed',s.heart);
+ heart.setAttribute('aria-label',title(c)+(s.heart?' 관심 중, 관심에서 빼기':' 관심 담기'));
+ heart.innerHTML=icon('heart')+(s.heart?'관심 중':'관심 담기');
+ const button=document.getElementById('guide-'+id);
+ const error=document.getElementById('error-'+id);
+ error.hidden=s.guide!=='failed';
+ if(!error.hidden)button.setAttribute('aria-describedby',error.id);
+ else button.removeAttribute('aria-describedby');
+ const [glyph,label,verb]={
+   none:['download','안내 저장','기기에 안내 저장'],
+   saved:['ready','저장됨','기기에 저장됨, 안내 지우기'],
+   pending:['pending','저장 중…','안내 저장 중'],
+   failed:['retry','다시 시도','안내 저장 다시 시도']
+ }[s.guide];
+ button.className='guide '+(s.guide==='failed'?'retry':s.guide);
+ button.setAttribute('aria-label',title(c)+' '+verb+' '+c.size+'MB');
+ button.setAttribute('aria-disabled',s.guide==='pending');
+ button.innerHTML=icon(glyph)+label+'<small>'+c.size+'MB</small>'+(s.guide==='saved'?icon('trash'):'');
+ const hint=document.getElementById('hint');
+ if(hint) hint.textContent=s.guide==='saved'?'이 기기에 저장한 안내는 연결 없이도 볼 수 있어요.':
+ '안내를 기기에 저장하면 연결 없이도 산책 순서를 볼 수 있어요.';
+}
+let view=history.state?.gyeopgil||{mode:'all',id:'',from:0};
+if(!(view.mode in filters)) view={mode:'all',id:'',from:0};
+history.scrollRestoration='manual';
+function remember(push=false){
+ history[push?'pushState':'replaceState']({gyeopgil:view},'');
+}
+function focusAt(id,scrollY){
+ const node=document.getElementById(id);
+ if(scrollY!==undefined) window.scrollTo(0,scrollY);
+ if(!node)return;
+ node.focus({preventScroll:true});
+ const r=node.getBoundingClientRect();
+ if(r.bottom<30||r.top>innerHeight-30)node.scrollIntoView({block:'nearest'});
+}
+function draw(){
+ const active=byId(view.id);
+ document.title=active?title(active)+' · 겹길':'겹길 · 서울 인쇄 골목 산책';
+ app.innerHTML=active?detail(active,view.mode):list(view.mode);
+ courses.forEach(c=>refresh(c.id));
+}
+function change(id,task){
+ persist();
+ if(view.id){refresh(id);return}
+ const visible=document.getElementById(task+'-'+id);
+ for(const mode in filters)document.getElementById('count-'+mode).textContent=filtered(mode).length;
+ if(!visible){
+  if(view.mode==='saved'){
+   const focused=document.activeElement?.id;
+   draw();
+   if(focused&&!dialog.open)focusAt(focused);
+  }
+  return;
+ }
+ const items=filtered(view.mode);
+ if(!items.some(c=>c.id===id)){
+  const prev=[...app.querySelectorAll('.cover')].findIndex(el=>el.dataset.id===id);
+  const next=items[Math.min(prev,items.length-1)];
+  draw();
+  focusAt(next?task+'-'+next.id:'browse');
+ }else{
+  refresh(id);
+ }
+}
+function resume(id){
+ const s=state[id],c=byId(id);
+ setTimeout(()=>{
+  const fails=id==='E'&&!s.tried;
+  s.guide=fails?'failed':'saved';s.tried=true;s.until=0;
+  change(id,'guide');
+  announce(title(c)+(fails?' 연결이 끊겨 안내를 저장하지 못했어요. 다시 시도할 수 있어요.':' 안내를 기기에 저장했어요.'));
+ },Math.max(0,s.until-Date.now()));
+}
+function guide(id){
+ const s=state[id],c=byId(id);
+ if(s.guide==='pending')return;
+ if(s.guide==='saved'){
+  history.pushState({gyeopgil:view,remove:id},'');
+  showRemoval(id);
+  return;
+ }
+ s.guide='pending';s.until=Date.now()+1050;
+ change(id,'guide');announce(title(c)+' 안내 저장 중이에요.');resume(id);
+}
+let approved=false;
+function showRemoval(id){
+  const c=byId(id);
+  dialog.dataset.id=id;
+  document.getElementById('target').textContent=title(c)+' · '+c.size+'MB';
+  document.getElementById('scope').textContent='이 코스는 다시 저장할 때까지 연결 없이 볼 수 없어요. 관심 목록은 그대로 유지돼요.';
+  dialog.showModal();
+  dialog.querySelector('.body').scrollTop=0;
+  app.inert=true;
+}
+function closeRemoval(){
+ const id=dialog.dataset.id;
+ app.inert=false;
+ dialog.close();
+ if(approved){
+  state[id].guide='none';change(id,'guide');
+  announce(title(byId(id))+' 안내를 기기에서 지웠어요. 관심 상태는 그대로예요.');
+ }
+ approved=false;
+ if(document.getElementById('guide-'+id))focusAt('guide-'+id);
+}
+dialog.addEventListener('cancel',event=>{event.preventDefault();history.back()});
+dialog.querySelector('.cancel').onclick=()=>history.back();
+dialog.querySelector('.solid').onclick=()=>{approved=true;history.back()};
+app.onclick=e=>{
+ const b=e.target.closest('button');
+ if(!b)return;
+ const {task,id}=b.dataset;
+ if(task==='filter'){
+  view={mode:id,id:'',from:0};remember();draw();focusAt('filter-'+id,0);
+ }else if(task==='open'){
+  const items=filtered(view.mode);
+  view={mode:view.mode,id:'',from:window.scrollY,returnTo:id,index:items.findIndex(c=>c.id===id)};
+  remember();view={...view,id};remember(true);draw();focusAt('current',0);
+ }else if(task==='back'){
+  history.back();
+ }else if(task==='heart'){
+  state[id].heart=!state[id].heart;change(id,'heart');
+  announce(title(byId(id))+(state[id].heart?' 코스를 관심에 담았어요.':' 코스를 관심에서 뺐어요.'));
+ }else if(task==='guide')guide(id);
+};
+window.onpopstate=e=>{
+ if(dialog.open){closeRemoval();return}
+ if(e.state?.remove){
+  if(state[e.state.remove]?.guide==='saved')showRemoval(e.state.remove);
+  return;
+ }
+ view=e.state?.gyeopgil||{mode:'all',id:'',from:0};draw();
+ const items=filtered(view.mode);
+ const next=document.getElementById('open-'+view.returnTo)?byId(view.returnTo):items[Math.min(Math.max(view.index||0,0),items.length-1)];
+ focusAt(view.id?'current':next?'open-'+next.id:'browse',view.id?0:view.from);
+};
+if(state[history.state?.remove]?.guide==='saved'){
+ draw();showRemoval(history.state.remove);
+}else{remember();draw()}
+for(const c of courses)if(state[c.id].guide==='pending')resume(c.id);
+</script>
+</body>
+</html>

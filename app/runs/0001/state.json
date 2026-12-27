@@ -1,0 +1,28 @@
+{
+  "stage": "closed",
+  "id": "0001",
+  "inputs": {
+    "brief": "0f53b2c82b318c2f7f102c9082f4b44c5a850bdc7121bffab72eb9f79c96d821",
+    "bench": "c59be8ef76f19640ca3dab0e1209dccc00429a1ab18175c47b5ee49b96b85aa5",
+    "draft": "c929a8b5f53f39dd92276a6373520391c1e465dc535e7773d7ac2cec26c397e8"
+  },
+  "baseline": null,
+  "started": "2026-12-27T09:02:21.262169+00:00",
+  "preview": "248c07a7061e3d9ec4b548e6d5383fa70ab1c5c8b3c3ee0e17e12089b8b66b64",
+  "outputs": {
+    "before/out": "579b68526a7bb3dcba9b99cc43e320b16c7736fe5e35f54bbc33fc9d930b38ea",
+    "before/views": "fb6762c0ee1864e8b7014f2cec80e247be1f7e4801f574a21ba7ffffdf152dcf",
+    "after/out": "8a5d74bf6e3b141f987cd91fb868370328a65348cfbc5b12c7da0e03733b6ebf",
+    "after/views": "82d03b627cb2d370269c41d3ce645679546da091fc7896848dcbf70d79eacef7",
+    "pair": "2255fd2ce3570c869e653fe324356b0f1a12d1872324ea8f8ce77449b707ccb5"
+  },
+  "order": [
+    "before",
+    "after"
+  ],
+  "review": "a2050b8f3bc36dd408476f37ced3957ee60bbf1d583f84f95eb0b84dc9e07306",
+  "decision": "hold",
+  "reason": "0001/result.md 및 review.md에서 양쪽 8개 상태는 일치했다. A의 좁은 화면 비교와 B의 복귀·구분 단서가 엇갈려 후보의 일관된 우세가 없다.",
+  "next": "판정 전 준비한 GTK 퀼트 과제로 같은 후보의 전이를 확인한다. 최초 구현과 보정본은 따로 보존한다.",
+  "ended": "2026-12-27T09:18:42.214202+00:00"
+}

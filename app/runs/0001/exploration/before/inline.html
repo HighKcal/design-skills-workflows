@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>겹길</title><style>
+*{box-sizing:border-box}body{background:#f7f3e9;color:#23231f;font:15px/1.45 sans-serif;margin:0;padding:14px}
+h1{margin:4px 0 12px;font-size:28px}main{margin-top:12px}
+article{border-block-start:2px solid #23231f;padding-block:8px}
+button{font:inherit;color:inherit;border:1px solid;border-radius:10px;min-height:44px;background:none;padding:7px 10px}
+button[aria-pressed=true]{color:#f7f3e9;background:#23231f}
+.name{font-size:18px;line-height:1.4;letter-spacing:-.5px;text-align:left;word-break:keep-all;padding:5px 0;font-weight:bold;display:block;width:100%;border:none}
+.name span{display:block;color:#9b3320;font-size:14px}b{background:#ead9c1;padding:4px}
+p{margin:8px 0}footer{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+h2{word-break:keep-all}li{margin-block:12px}.cover{padding:16px 10px 38px;border:1px solid;background:#f1d7b3}
+</style><header><h1>겹길</h1><nav><button id="all">전체</button> <button id="likes">관심만</button></nav></header>
+<main></main>
+<script>
+const courses=[["W","활자 사이로 난 골목길 · 서쪽",35,1.6,12,"종이집 앞","마른잉크사","서문 책방"],["E","활자 사이로 난 골목길 · 동쪽",50,2.3,18,"청색 대문","유리활판소","동문 다방"],["F","접힌 종이의 정원",25,1.1,9,"제본소 앞","마당 종점","온실 서가"],["R","해가 기울면 문을 여는 작은 인쇄소와 옥상 서점들",75,3.5,24,"노을 계단","영업 중 인쇄","지붕 책방"]],inline=true;
+let likes=['W','E'],stored=['W'],view='',only=false,failed=false;
+let panel=document.querySelector('main');
+document.querySelector('#all').onclick=()=>{view='';only=false;render()}
+document.querySelector('#likes').onclick=()=>{view='';only=true;render()}
+function render(){
+ document.querySelector('#all').setAttribute('aria-pressed',String(!only))
+ document.querySelector('#likes').setAttribute('aria-pressed',String(only))
+ panel.innerHTML=courses.filter(c=>(inline||!view)?(!only||likes.includes(c[0])):view===c[0]).map(([id,title,min,km,mb,start,via,end])=>{
+ const opened=view===id;
+ const info=min+'분 · '+km+'km · '+start+' 출발';
+ const places=[start,via,end].map(x=>'<li>'+x+'</li>').join('');
+ const actions='<footer><button id="like'+id+'" aria-pressed="'+likes.includes(id)+'">관심</button><button id="save'+id+'">'+(stored.includes(id)?'기기에서 삭제':failed&&id==='E'?'다시 시도':'안내 저장 '+mb+'MB')+'</button></footer>';
+ if (inline) return '<article><button id="open'+id+'" class="name" aria-expanded="'+opened+'">'+title+' '+(opened?'−':'+')+'<span>'+info+'</span></button><p>'+start+' → '+via+' → '+end+'</p>'+(opened?'<ol>'+places+'</ol>':'')+actions+'</article>';
+ return opened?'<button id="back">목록으로</button><h2>'+title+'</h2><p>'+info+'</p><ol>'+places+'</ol>'+actions:'<article><button class="cover name" id="open'+id+'"><span>'+info+'</span>'+title+'</button></article>';
+ }).join('')||'관심 코스가 없어요.';
+}
+panel.onclick=e=>{
+ const action=e.target.closest('button')?.id;if(!action)return;
+ const id=action.slice(-1);
+ if(action.startsWith('open'))view=view===id?'':id;
+ if(action==='back')view='';
+ if(action.startsWith('like'))likes=likes.includes(id)?likes.filter(c=>c!==id):[...likes,id];
+ if(action.startsWith('save')){
+ if(stored.includes(id))stored=stored.filter(c=>c!==id);
+ else if(id==='E'&&!failed)failed=true;
+ else stored.push(id)
+ }
+ render()
+}
+render()
+</script></html>
