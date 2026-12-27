@@ -32,8 +32,8 @@
 
 커밋 `96a6227`에 [내장 원본 대조](research/chart_consistency.md)와 [발화 분리](tools/audience_view.py), [독자 반응](research/readers.md)과 [표시 순서 실험](research/reveal_evidence.md)이 있다. 각 Python 환경에서 63건씩 통과했다.
 
-## 세 번째 가설 준비 · 2026-12-27 10:27 UTC
+## 세 번째 후보
 
-[라디오 편성 실험](research/paths.md)은 2장씩 4종, 마지막 그림만 본 세 AI의 독립 응답이다. 화살촉을 뒤집어도 도착지는 짐작할 수 있었다. 단순 문구 대조로는 잡히지 않아 저장된 연결점과 양끝 장식을 분리했다. 그림 8장 렌더와 편집 사본, 공통 화면·비교 검증을 두 번 진행했고 단위 검사는 각 Python 69건 통과다. [서울·파리 노선도](research/wayfinding.md)에서도 출발점 찾기와 올바른 분기 판단을 구별했다.
+[도식의 연결점과 화살촉을 검증한 실험](research/paths.md)과 [길찾기](research/wayfinding.md)는 `b2497c2`다. [기술 발표](research/local_stage.md), [새 상황 적용 연구](research/transfer.md)와 [공원 통계](research/park_visits.md)를 반영했다. [두 과제의 사전 해시](research/series3.md)는 결과를 보기 전에 작성했다. 현재 기준 0002와 비교한다. 후보에는 다른 조건으로 다시 판단하는 절차, 연결선과 차트 원본 점검이 들어갔다. 양쪽 Python 단위 검사 69건, 시스템 Python에서 두 스킬 형식 검증 통과.
 
-0004는 종료했다. 연구용 `draft/`는 후보 준비 중이다. `.work/birds`에 미 국립미술관 판화 네 점, `.work/parks`에 NPS 72개 월별 방문 값과 연보 대조 기록을 모았다. 다음은 다른 사례에서 판단을 다시 내려야 하는 수업과 독립 열람 자료로 새 과제와 판정 계획을 확정하는 일이다.
+2026-12-27 10:34 UTC. 0004 closed. `.work/confirm5`와 `.work/confirm6`에 요청·평가 준비 완료. 확인한 해시와 이전 회차 입력을 대조하고 0005부터 진행한다. 각 안의 마지막 장은 새 독자가 하나씩만 먼저 보고 전체 자료 비교와 파일 검사는 서로 다른 사람이 한다.
