@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0003",
+  "inputs": {
+    "brief": "f11d527f710ff66b9af636b0a1ae90d3793d117aeaeef0977fac6d074878bce1",
+    "bench": "f21f1c03394bb121fe7499973e9c45eea84a54de22d1c8b72beff8820f8bec11",
+    "draft": "a678e9d51d76422fb0324e609191e0a459ab256f765414fa7fffb75a52c93051",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-27T09:54:44.074128+00:00",
+  "preview": "c649e89b370d2752f4954205ad50582aa4b3aea4c2fd3edc38583289e4e5387b",
+  "outputs": {
+    "before/out": "2fe40bd2813ac910194b9d4cae05544d41fffc1b3f99c94031578e9348da70d7",
+    "before/views": "0e331d3115cd23584b3d7694bad85656ff474689352bb5a0d681b3c296621e4e",
+    "after/out": "b0da7398c6f265f0d0b74d787a07a2ff865af9cc1d67d7add8163dcbaa38b1ba",
+    "after/views": "0e331d3115cd23584b3d7694bad85656ff474689352bb5a0d681b3c296621e4e",
+    "pair": "4fa542d4026d73928e976d157b72876d8915652f63e11b38c0914b6501ce05b1"
+  },
+  "order": [
+    "before",
+    "after"
+  ],
+  "review": "bd0abc14b32bbee93763099c3f3889103c6ddac670411133cb301be4a78ac42d",
+  "decision": "hold",
+  "reason": "두 사본은 바이트까지 같고 두 청중 검토와 파일 재편집 결과가 같다. 단일 문구 도구 재사용은 확인했지만 결과물의 우세는 없어 보류한다. 근거는 review.md와 decision.md에 있다.",
+  "next": "채택본 0002와 같은 후보를 유지하고 사전 확정한 과학 강연에서 화면·말·저장된 그림 설명을 분리해 검토한다.",
+  "ended": "2026-12-27T10:03:06.766283+00:00"
+}
