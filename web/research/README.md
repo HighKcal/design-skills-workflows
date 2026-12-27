@@ -184,3 +184,27 @@ await visitCopy(browser, site, viewport, async (page, issues, lines) => {
 [첫 판독 대조](framing/pilot-results.md)는 화면 1장에 한 번만 답한 결과를 기록한다. [원문과 실운영 화면 관찰](photo-sequence.md)에서 확인한 사진의 순서와 설명, 첫 판독에서 가릴 부분을 구별한다.
 
 [원 화면과 사진 가림](framing/exposures.md)은 같은 사진이 여러 군데 있거나 글이 사진 위에 올라간 경우를 다룬다. `./with-env node --test tests/exposures.test.mjs`로 별도의 빈 사진틀과 대조한다.
+
+## 실제 내려받은 파일
+
+[내려받기 관찰](downloads.mjs)은 격리한 페이지에서 사용자가 누른 순간부터 브라우저가 받은 바이트를 읽는다. 화면에 나타난 성공 문구나 페이지가 파일로 만들기 전의 문자열을 결과로 대신하지 않는다. 같은 파일명을 다시 받아도 각 전달을 따로 확인한다.
+
+```js
+import { watchDownloads } from './research/downloads.mjs'
+
+const files = watchDownloads(page)
+try {
+  const output = await files.during(() => page.getByRole('button', {name: '받기'}).click())
+  if (output.length !== 1) throw Error('한 파일을 예상함')
+  const text = new TextDecoder('utf-8', { fatal: true }).decode(output[0].bytes)
+  // 실제 입력한 순서, 이름과 값의 연결, 변경 뒤 사라져야 할 내용도 대조한다.
+} finally {
+  files.close()
+}
+```
+
+[직접 열기](local-file.mjs)의 다섯째 인수에 `{acceptDownloads:true}`를 넘기면 오프라인에서도 같은 결과를 확인할 수 있다. 생략하면 브라우저가 수신을 막는다. 격리된 브라우저가 임시 파일을 관리하고 페이지가 제안한 이름을 저장 경로로 쓰지 않는다.
+
+- `during`은 동작이 끝난 뒤 첫 이벤트를 기본 4초까지 기다리고 200ms 더 관찰한다. 완료된 파일을 모두 돌려준다. 다운로드를 기대하지 않는 동작은 둘째 인수에 `{timeout:0,quiet:500}`과 같이 관찰 구간을 적는다. 기간 안에 없었다는 사실과 이후에도 불가능하다는 판단은 구분한다. 버튼이 비활성 상태이면 이유와 입력·행동을 확인한다.
+- 한 페이지에서 소량의 파일을 다루는 용도다. 기본 1MiB를 넘는 파일, 실패한 읽기, 두 작업 사이에 온 이벤트는 오류가 된다. 이때 제품에서 실패했는지 관찰자가 놓쳤는지 따로 재현한다. 새 창의 다운로드와 일반 네트워크 응답은 포함하지 않는다.
+- `./with-env node --test tests/local-file.test.mjs tests/downloads.test.mjs`로 세 브라우저에서 직접 열기와 HTTP, 공백·개정·재다운로드와 문자 인코딩을 확인한다. 지연·중복·수신 실패와 겹친 관찰은 Chromium에서 따로 재현한다.

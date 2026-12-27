@@ -7,14 +7,15 @@ import {memoryClipboard} from './clipboard.mjs'
 
 const root=fileURLToPath(new URL('../',import.meta.url))
 
-export async function visitFile(browser,dir,viewport,use) {
+export async function visitFile(browser,dir,viewport,use,{acceptDownloads=false}={}) {
+  if(typeof acceptDownloads!=='boolean') throw TypeError('Specify a boolean for acceptDownloads')
   const folder=resolve(dir)
   const file=join(folder,'index.html')
   if(!folder.startsWith(root) || await realpath(file)!==file || !(await stat(file)).isFile())
     throw Error('Expected a dedicated static lab submission')
   const context=await browser.newContext({
     viewport,deviceScaleFactor:1,locale:'ko-KR',timezoneId:'Asia/Seoul',colorScheme:'light',
-    reducedMotion:'reduce',serviceWorkers:'block',offline:true,acceptDownloads:false
+    reducedMotion:'reduce',serviceWorkers:'block',offline:true,acceptDownloads
   })
   try{
     const issues=[]
