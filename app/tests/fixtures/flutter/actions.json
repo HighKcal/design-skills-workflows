@@ -1,0 +1,22 @@
+[
+  {"shot":"start"},
+  {"tap":[180,178]}, {"pump":700}, {"shot":"blocked"},
+  {"down":[180,178]}, {"pump":120}, {"shot":"press"},
+  {"move":[16,4]}, {"cancel":true}, {"pump":800}, {"shot":"cancelled"},
+  {"tap":[180,178]}, {"pump":800}, {"shot":"added"},
+  {"tap":[180,347]}, {"shot":"edge"},
+  {"tap":[180,334.5]}, {"pump":800}, {"shot":"partial"},
+  {"drag":[160,328,160,28,2000]}, {"settle":2500}, {"shot":"scrolled"},
+  {"tap":[180,315]}, {"pump":800}, {"shot":"later"},
+  {"tap":[165,109]}, {"pump":300}, {"keyboard":224},
+  {"edit":{"text":"밤 공워","composing":[3,4]}}, {"shot":"draft"},
+  {"edit":{"text":"밤 공원","selection":[4,2]}}, {"shot":"reverse"},
+  {"edit":{"text":"밤 산책"}}, {"key":"LEFT"}, {"shot":"left"},
+  {"key":"RIGHT"}, {"shot":"right"},
+  {"imeAction":"done"}, {"keyboard":0}, {"pump":320},
+  {"down":[180,178]}, {"up":true}, {"pump":800}, {"shot":"saved"},
+  {"resize":[800,600]}, {"safe":[0,24,0,16]}, {"pump":320}, {"shot":"wide"},
+  {"fontScale":1.4}, {"brightness":"dark"}, {"reducedMotion":true}, {"shot":"large"},
+  {"resize":[360,720]}, {"fontScale":1}, {"safe":[0,0,0,0]},
+  {"brightness":"light"}, {"reducedMotion":false}, {"pump":400}, {"shot":"back"}
+]

@@ -1,0 +1,10 @@
+[
+  {"pump":700}, {"shot":"start"},
+  {"tap":[180,36]}, {"settle":1400}, {"shot":"alarm"},
+  {"tap":[180,108]}, {"settle":1400}, {"shot":"share"},
+  {"tap":[180,108]}, {"settle":1400}, {"shot":"mixed"},
+  {"tap":[180,250]}, {"pump":500}, {"edit":{"text":"달"}}, {"shot":"focused"},
+  {"tap":[180,180]}, {"settle":1800}, {"shot":"folded"},
+  {"edit":{"text":"별"}}, {"pump":200}, {"shot":"changed"},
+  {"tap":[180,180]}, {"settle":1800}, {"shot":"open"}
+]

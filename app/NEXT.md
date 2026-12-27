@@ -1,6 +1,6 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-27 12:10 UTC · `app/` · 0006 closed · hold · 비교 기준은 제작 스킬 미사용
+2026-12-27 12:22 UTC · `app/` · 0006 closed · hold · 비교 기준은 제작 스킬 미사용
 
 재개 시 루트 공통 규칙, [실행 지시문](App_Design_Workflow.txt), 앱 Git 변경, `python3 -B lab.py status`와 최근 회차를 대조한다. 모든 실행은 `app/`에서 한다. 앞 회차의 동결본과 공개한 검토를 변경하지 않는다. 설치와 검증은 [연구 환경](research/README.md)을 따른다.
 
@@ -14,8 +14,8 @@
 
 ## 다음 작업
 
-1. [Android 15 로컬 호스트](research/android/README.md) `e4e1481`에서 유효하지 않은 선택을 성공으로 세던 검사를 `8391908`로 고쳤다. 별도 그림책 예제와 검사에서 역방향 선택, 한글 조합 중 확인, 긴 글의 마지막 줄 복귀를 확인했다. 세 입력란의 24개 상태와 줄 끝·조합 범위 검사는 `2f5c7cc`로 반영했다. [그림책](examples/moonbook/README.md)에서 10회 실행과 157개 상태로 대조했다. 0005를 재실행해 대표 화면 8장이 그대로인 것도 확인했다. 산란 예제에서 12–15초를 고정하고 11초로 나가도 세 개만 추가했다. 독립 검토에서 보이지 않던 막대 초점·가려진 저장 행을 고쳐 `bash research/env.sh qt -m unittest tests.scatter_test`로 5개 확인. Android 공개 API만 참조해 5개 앱을 컴파일했다. 일반 JDK와 호스트 전용 참조를 가르는 4종×3조건을 확인했다. 단말 지원 범위는 별도다.
-2. [Compose JVM](research/compose/README.md) `d484018`은 두 JVM 각 13장 일치. Flutter 시험 환경을 별도 구성한다. 독립 실행 실험은 `.local/flutter-probe/`와 `.local/flutter-widget/`에 있다. 실기 키보드·OS 전달·실제 터치는 확인하지 않았다.
+1. [Android 15 로컬 호스트](research/android/README.md) `e4e1481`에서 유효하지 않은 선택을 성공으로 세던 검사를 `8391908`로 고쳤다. 별도 그림책 예제와 검사에서 역방향 선택, 한글 조합 중 확인, 긴 글의 마지막 줄 복귀를 확인했다. 세 입력란의 24개 상태와 줄 끝·조합 범위 검사는 `2f5c7cc`로 반영했다. [그림책](examples/moonbook/README.md)에서 10회 실행과 157개 상태로 대조했다. 0005를 재실행해 대표 화면 8장이 그대로인 것도 확인했다. 산란 예제에서 12–15초를 고정하고 11초로 나가도 세 개만 추가했다. 독립 검토에서 보이지 않던 막대 초점·가려진 저장 행을 고쳐 `bash research/env.sh qt -m unittest tests.scatter_test`로 5개 확인. Android 공개 API 검사 `78e0df7`로 5개 앱을 컴파일했다. 일반 JDK와 호스트 전용 참조를 가르는 4종×3조건을 확인했다. 단말 지원 범위는 별도다.
+2. [Compose JVM](research/compose/README.md) `d484018`은 두 JVM 각 13장 일치. [Flutter 3.50.4 위젯](research/flutter/README.md)에서는 투명한 터치 가림과 잘린 행, 스위치와 부분 선택, 접힌 편집기를 시험한다. 17장과 8장의 두 시나리오를 각각 두 셸에서 재생한다. 실기 키보드·OS 전달·실제 터치는 확인하지 않았다.
 3. 시각적 관계와 다음 조작을 모두 확인하도록 다음 후보를 고정한다. 아래 새 자료는 내용 미열람이다. 후보 고정 후 해당 과제 준비 시점에만 지문부터 대조한다. 검토용 메모는 공개하지 않는다.
 
 | 앱 내부 폴더 | request.md SHA-256 | note.md SHA-256 |
