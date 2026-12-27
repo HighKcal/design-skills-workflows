@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>웹 디자인 연구실</title>
+  <link rel="stylesheet" href="gallery.css">
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="wide" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="1"/><path d="M9 21h6m-3-4v4"/></symbol>
+  <symbol id="small" viewBox="0 0 24 24"><rect x="5.5" y="1.8" width="13" height="20.4" rx="2"/><path d="M11 19.4h2"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="forward" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+</svg>
+<header>
+  <div class="identity">
+    <svg class="mark" width="50" height="34" viewBox="0 0 50 34" aria-hidden="true">
+      <path fill="currentColor" d="M0 3h9l6 17 6-17h8l6 17 6-17h9L39 31h-8l-6-16-6 16h-8Z"/>
+    </svg>
+    웹 디자인 연구실
+  </div>
+  <nav aria-label="연구 자료">
+    <a href="#findings">검증 기록</a>
+    <button id="about" aria-haspopup="dialog">연구 방법</button>
+  </nav>
+</header>
+<main>
+  <div class="catalogue">
+    <h2 id="case-label">실험 목록</h2>
+    <div id="cases" role="group" aria-labelledby="case-label"></div>
+    <div class="release" id="release"></div>
+  </div>
+  <article>
+    <div id="intro">
+      <div>
+        <p class="series" id="series"></p>
+        <h1 id="name"></h1>
+        <p id="purpose"></p>
+      </div>
+      <a class="launch" id="open" target="_blank" rel="noopener">직접 사용하기 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <section id="compare" aria-label="동일 요청의 구현 비교">
+      <div class="tools">
+        <div id="editions" role="group" aria-label="제작 조건"></div>
+        <div class="view-controls">
+          <span id="size" aria-hidden="true"></span>
+          <div id="devices" role="group" aria-label="미리보기 크기">
+            <button id="desktop" aria-label="데스크톱" title="데스크톱"><svg aria-hidden="true"><use href="#wide"/></svg></button>
+            <button id="mobile" aria-label="휴대폰" title="휴대폰"><svg aria-hidden="true"><use href="#small"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div id="stage" inert>
+        <div id="viewport"></div>
+      </div>
+      <p class="caption"><span id="caption" role="status"></span><span id="device-note"></span></p>
+    </section>
+    <section id="findings" aria-labelledby="decision-title" tabindex="-1">
+      <div class="section-title">
+        <h2 id="decision-title">검증 기록</h2><span id="decision"></span>
+      </div>
+      <p id="comparison"></p>
+      <div id="evidence"></div>
+      <nav id="sources" aria-label="실험 근거"></nav>
+    </section>
+  </article>
+</main>
+<dialog aria-labelledby="method-title">
+  <div class="heading"><h2 id="method-title" tabindex="-1">연구 방법</h2>
+    <button id="dismiss" aria-label="닫기"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <p>같은 의뢰를 서로 다른 제작자가 구현했습니다. 첫 기준은 개발 중인 스킬을 쓰지 않는 방식입니다. 새 버전을 채택하면 그다음 비교부터 채택본이 기준이 됩니다.</p>
+  <h3>제작과 검토를 분리합니다</h3>
+  <p>과제와 판단 조건을 미리 고정합니다. 검토자는 제작 조건을 가린 화면을 보고 직접 조작합니다. 별도의 기술 검토자가 코드와 브라우저 검사를 확인합니다. 이곳에는 판정을 마친 비교만 실었습니다.</p>
+  <h3>같은 동작을 다시 해 봅니다</h3>
+  <p>세 브라우저 엔진에서 작은 화면과 큰 화면, 키보드 이동과 복구 경로를 확인합니다. 수치가 맞더라도 고른 대상이 달라질 수 있어 결과를 다시 열어 봅니다.</p>
+  <h3>해석의 한계</h3>
+  <p>검토 의견은 AI의 판단입니다. 실제 사용자 선호와 보조기기 사용 경험은 확인하지 않았습니다. 미리보기는 이 브라우저에서 원본을 다시 그립니다. 당시 검토자의 환경과 글꼴이나 색이 다를 수 있습니다.</p>
+  <a href="../research/README.md" target="_blank" rel="noopener">검증 환경과 재현 절차 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</dialog>
+<noscript>구현 목록과 미리보기를 열려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+</body>
+</html>

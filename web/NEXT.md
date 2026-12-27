@@ -15,3 +15,7 @@ work/0002/ 전용 폴더에 각각 제작한다. journal1 기준 clay·후보 mo
 09:53 UTC. 사전 기록 d7384fe 원격 확인. clay 09:50:43, moss 09:50:53, grain 09:51:03 UTC에 제작 시작. 다음 빈 슬롯은 opal. 원본 두 제품을 같은 조건에서 두 번 렌더링한 대조군에서 `runs/0002/checks/original.mjs --self`의 120개 화면 영역·내용이 세 엔진에서 모두 일치했다. 픽셀 변화는 수동 확인 신호로만 사용한다.
 
 09:57 UTC. W1 재현 명령 `./with-env python3 -m research.replay 0001` 검증. 새 출력 두 페이지는 각 7쌍이고 로컬 work/replays/0001-luymqrzy 안에 있다. 26장은 원본과 일치, 두 장에서 각각 종이 선택 영역 26픽셀만 달랐다. 원본 60경로 재검사 기록 일치, 보관한 원본과 검토 페이지의 무변경을 확인했다.
+
+10:00 UTC. 81e2c2b 원격 확인, 재검사 60경로 기록 동일. 첫 웹진 기준 clay 4파일 복사 및 촬영 완료. 재고 기준 opal 10:00:12 시작. 작업 기록은 runs/0002/making.md와 work/0002/main. 종료 회차 원본을 탐색할 로컬 gallery/는 제작 중으로 잠긴 실험에는 영향을 주지 않는다.
+
+10:06 UTC. W2 journal1 완성, stock1 후보도 4파일 보존. journal2 poppy 10:02:00, violet 10:02:13 시작. opal 제작 중. 다음 슬롯은 stock2 bay·mango. journal1 양쪽 원래 글 168영역 동일, 기능 30경로와 키보드 72경로 완료. Firefox 320 바로가기에서 기준의 다음 Tab이 033 링크의 테두리만 보여 다음 제목을 읽을 수 없음. work/0002/main/edge.mjs에서 600ms 뒤까지 재현. 집계 전에 양쪽 모든 반복을 실제 화면과 대조한다. gallery와 tests/gallery.test.mjs는 첫 회차로 세 엔진 네 폭 확인 완료.
