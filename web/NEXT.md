@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-27 13:13 UTC. **web/ 전담, 0003 closed, 기존 방식 유지.** 채택본·seed·배포본 없음. 루트에서 web/만 Git 상태와 두 diff를 확인한 다음, web/에서 `python3 lab.py status`와 `./with-env python3 -m research.history`를 대조한다. 같은 회차를 다시 시작하지 않는다.
+2026-12-27 13:29 UTC. **web/ 전담, 0004 making, 기준은 제작 스킬 미사용.** 채택본·seed·배포본 없음. 루트에서 web/만 Git 상태와 두 diff를 확인한 다음, web/에서 `python3 lab.py status`와 `./with-env python3 -m research.history`를 대조한다. 같은 회차를 다시 시작하지 않는다.
 
 ## 결정과 근거
 
@@ -23,4 +23,5 @@
 - 3개 독립 조사와 총괄의 [실운영 사례 대조](research/photo-sequence.md)에서 사진의 순서와 중간 여백 변화, 장소의 분위기, 작은 화면의 잘린 날짜를 확인했다. work/art/main의 facts.log, prose.log, gaps.log는 로컬 진단이다. [설명문 판별](research/routing/photos.json)은 두 AI가 20건씩 기대와 일치했다. 자동 호출은 미확인이다.
 - [단일 화면 대조](research/framing/pilot.md)를 afb24eb에서 먼저 공개했다. work/framing-readers/pilot-9Qlt5D와 work/art/main/tickets의 6장을 각각 다른 대화에서 한 번씩 읽은 [결과](research/framing/pilot-results.md)다. 세 단서 중 하나만 잘려도 나방을 고를 수 있었고, 사진이 없어도 글에서 세 답을 알 수 있었다.
 - 6ad4d9f 원격 확인. 두 독립 검토의 [축척·해상도·전환 반례](research/framing/counterexamples.md)를 검산하고 지침과 연구 절차를 보완했다. 원문·실행은 work/art/applic와 work/art/main의 draft-v1, density·delay 기록을 참고한다.
-- 33cbc7d 원격 확인. [제작 지침 선확정](research/REGISTRY.md)의 0004 draft 서명을 확인한다. 해당 서명 공개 후 work/art/objects와 story의 새 과제를 열고 원문과 권리를 재확인한다. 초안은 건드리지 않는다. 평가 방법과 조건을 먼저 검산하고 회차를 연다. 아직 0004를 시작하지 않았다.
+- 33cbc7d, [제작 지침 선확정](research/REGISTRY.md) 69735bd 원격 확인. 0004 지침을 선확정한 뒤 work/art/story와 objects의 새 의뢰를 열었다. [기관 사진](runs/0004/frozen/brief/story/assets/CREDITS.md) 5장과 [미술관 자료](runs/0004/frozen/brief/objects/assets/CREDITS.md) 6장의 권리와 원문, 바이트를 대조했다. 미술관 자료는 같은 공식 주소에서 다시 받은 파일 6장을 쓴다. 5장은 부속 정보에 차이가 있으나 세 엔진 18회 대조에서 화면 픽셀은 같았다. 원문은 work/art에, 대조 기록은 work/0004/main에 남았다.
+- 새 의뢰의 글에서 알 수 있는 단서와 사진에서 확인할 단서를 구분했다. 원본과 350px 화면을 각기 처음 본 4명의 응답을 비교했다. [평가 계획](runs/0004/frozen/bench/plan.md), [단일 노출](runs/0004/frozen/bench/first.md), [실제 사용](runs/0004/frozen/bench/tasks.md)을 동결했다. 판정·자료와 파일 검사 15단위 통과. 0004는 making이다. work/0004/main/makers.json의 순서로 격리된 8명에게 같은 조건을 준다. 배정 전 원격 등록과 서명을 확인한다. 작업 중인 제작자와 같은 폴더에 새 제작을 시작하지 않는다.
