@@ -57,3 +57,22 @@ bash research/env.sh android tests/fixtures/android/MainActivity.java .local/and
 - `artwork`는 모든 조합이 한 번씩 준비된 뒤 공통 좌표에서 완전히 동일한 RGB 영역을 찾는다. (왼쪽, 위, 오른쪽, 아래) 픽셀 좌표에서 오른쪽과 아래는 포함하지 않는다. 텍스트나 선택 표시가 달라지는 부분은 그림과 독립적으로 확인한다.
 - 첫 교정에서는 대상 두 종류에 세 가지 선택지를 주었다. 두 번째 대상이 움직이지 않아도 화면의 글자 자리가 바뀌면 아홉 장이 모두 다르다. 해당 부분을 빼자 그림만 같은 쌍 아홉 개가 나왔다. 반대로 두 물체의 매핑이 틀려도 모든 그림이 다르면 중복은 없다. 해당 그림의 정체와 관계는 원자료·화면으로 확인한다. 픽셀 차이를 미감 점수로 쓰지 않는다.
 - `find_phrase`는 줄바꿈까지 같은 입력과 읽기 노드를 구분한다. `lines_in_view`는 수집한 마지막 글자·기준선·줄 경계·말줄임을 대조하며 정보가 없으면 미확인이다. 직접 그린 텍스트, 입력란을 잠가서 보여 주는 구현, 노드를 여러 개로 나눈 구현에서는 실제 화면과 조작을 별도로 확인한다.
+
+## 선택 방향과 다음 교정
+
+`bash research/env.sh python3 -B -m unittest tests.android_test.AndroidTest.test_restore_then_change_selection_before_timer`로 [세 입력란](../../tests/fixtures/selection/MainActivity.java)을 비교한다. 같은 글 ‘가나다라마바↵사아자차카타’의 둘째 줄 앞 네 글자를 뒤에서 앞으로 선택한 뒤 Activity를 다시 만든다. 한 번은 커서를 옮기고 한 번은 ‘별’로 교체한다. 각각 재생성 전, 직후, 다음 입력 직후, 1초 뒤를 기록해 24개 화면의 본문·초점·선택 범위를 확인한다.
+
+| 세 입력란의 처리 | 재생성 직후 | 커서 이동 직후 → 1초 뒤 | 교체 직후 → 1초 뒤 |
+|---|---|---|---|
+| EditText의 기본 복원 | [7, 11] | [2, 2] → [2, 2] | [8, 8] → [8, 8] |
+| 500ms 뒤에 원래 범위를 다시 적용하는 실패 대조 | [7, 11] | [2, 2] → [11, 7] | [8, 8] → [10, 7] |
+| 복원할 때 정확한 두 끝의 교환만 즉시 되돌리기 | [11, 7] | [2, 2] → [2, 2] | [8, 8] → [8, 8] |
+
+Android 15에서 [TextView가 첫 그리기 직전 선택을 처리하는 부분](https://github.com/aosp-mirror/platform_frameworks_base/blob/android-15.0.0_r1/core/java/android/widget/TextView.java#L8179-L8187)과 [Editor가 역순인 두 끝을 교환하는 부분](https://github.com/aosp-mirror/platform_frameworks_base/blob/android-15.0.0_r1/core/java/android/widget/Editor.java#L6585-L6601)을 대조했다. 별도 실행의 콜백 추적에서는 `onResume`이 끝날 때도 원래 두 끝이 남아 있었다. 자동 저장 또는 직접 복원에 따라 첫 그리기나 창 초점 처리 중 바뀌었다. 세 번째 입력란에서는 해당 상위 메서드 실행 전후를 비교한다.
+
+이 보정은 호스트에서 복원 중 방향이 바뀌는 경우로 한정한다. 단일 커서를 복원한 뒤 새로 지시한 첫 역선택이 정방향이 되는 경우도 보였다. 이 입력은 복원 시점과 다르다. 실제 기기의 IME와 핸들 조작에서 같은 동작을 가정하지 않는다. 지연 보정은 다음 입력을 덮어써서 예제에 사용하지 않는다.
+
+## 입력이 끝나기 전과 줄이 끝나는 위치
+
+- `composing`은 [BaseInputConnection의 조합 시작과 끝](https://developer.android.com/reference/android/view/inputmethod/BaseInputConnection#getComposingSpanStart(android.text.Spannable))이다. 조합 중 ‘바’에서 [0, 1], ‘밤’을 확정한 뒤 [-1, -1]을 확인했다. 글과 커서가 같아도 다음에 확정한 글자가 교체될지 덧붙을지 따로 본다.
+- `locale`과 [Layout.getLineEnd](https://developer.android.com/reference/android/text/Layout#getLineEnd(int))로 얻은 `lineEnds`를 함께 기록한다. `line_parts`는 [UTF-16 단위 경계](../cases/panels.py)를 보존해 줄별 문자열을 복원한다. 줄 끝의 공백·직접 쓴 개행을 유지한다. 빈 줄, 보조 평면 문자, 말줄임과 끝이 잘린 자료는 [판독 검사](../../tests/test_panels.py)에서 구별한다. 그림 위 겹침이나 읽기 순서는 이 배열만으로 확인할 수 없다.

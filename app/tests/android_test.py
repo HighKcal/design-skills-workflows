@@ -54,6 +54,43 @@ class AndroidTest(unittest.TestCase):
                     self.assertIn("Selection outside the current text", trial.stdout)
                     self.assertFalse((dest / "legal.png").exists())
 
+    def test_restore_then_change_selection_before_timer(self):
+        text = "가나다라마바\n사아자차카타"
+        short = "가나다라마바\n별카타"
+        actions = []
+        expected = {}
+        for i, name in enumerate(("기본", "지연", "교환 확인")):
+            actions.extend([{"tap": [70, 80 + i*240]}, {"commit": text}])
+            for j, (command, value, pos) in enumerate([
+                ({"select": [2, 2]}, text, [2, 2]),
+                ({"commit": "별"}, short, [8, 8]),
+            ]):
+                key = f"field{i}-edit{j}"
+                actions.extend([
+                    {"select": [11, 7]}, {"shot": key+"-before"},
+                    {"recreate": True}, {"shot": key+"-reload"},
+                    command, {"shot": key+"-first"},
+                    {"wait": 1000}, {"shot": key+"-late"},
+                ])
+                expected[key+"-before"] = (name, text, [11, 7])
+                expected[key+"-reload"] = (name, text, [11, 7] if i == 2 else [7, 11])
+                expected[key+"-first"] = (name, value, pos)
+                # The middle field is deliberately broken. It steals the new position.
+                stale = [min(len(value), 11), 7]
+                expected[key+"-late"] = (name, value, stale if i == 1 else pos)
+        with TemporaryDirectory(dir=".local") as directory:
+            dest = Path(directory)
+            run(FIXTURE.parent / "selection/MainActivity.java", dest, actions=actions)
+            self.assertEqual(len(list(dest.glob("*.png"))), 24)
+            for step, (name, words, bounds) in expected.items():
+                with self.subTest(step=step):
+                    data = json.loads((dest / (step + ".json")).read_text())
+                    focused, = [node for node in data["views"] if node["focus"]]
+                    self.assertEqual(focused["label"], name)
+                    self.assertEqual(focused["text"], words)
+                    self.assertEqual(focused["selection"], bounds)
+                    self.assertEqual(focused["composing"], [-1, -1])
+
     def test_tap_composition_and_recreation(self):
         actions = json.loads((FIXTURE / "actions.json").read_text())
         with TemporaryDirectory(dir=".local") as directory:
@@ -75,6 +112,7 @@ class AndroidTest(unittest.TestCase):
                     self.assertTrue(button["enabled"] and button["clickable"])
                     field, = [n for n in nodes if n["class"] == "EditText"]
                     self.assertEqual(field["text"], "" if i < 3 else "바" if i == 3 else "밤의 산책")
+                    self.assertEqual(field["composing"], [0, 1] if i == 3 else [-1, -1])
                     if i >= 3:
                         self.assertTrue(field["focus"])
                         self.assertEqual(field["selection"], [len(field["text"])] * 2)
@@ -83,6 +121,8 @@ class AndroidTest(unittest.TestCase):
                     left, right = [n for n in nodes if n.get("text") == poem]
                     for view in (left, right):
                         self.assertEqual(view["lines"], 4)
+                        self.assertEqual(view["lineEnds"], [4, 5, 9, 13])
+                        self.assertEqual(view["locale"], "ko-KR")
                         self.assertEqual(view["layoutEnd"], len(poem))
                         self.assertTrue(view["intersects"])
                         self.assertEqual(view["ellipsis"], 0)

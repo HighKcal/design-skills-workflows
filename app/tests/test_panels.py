@@ -3,7 +3,7 @@ from itertools import product
 
 from PIL import Image
 
-from research.cases.panels import artwork, find_phrase, lines_in_view
+from research.cases.panels import artwork, find_phrase, line_parts, lines_in_view
 
 
 OPTIONS = {"first": range(3), "second": range(3)}
@@ -44,6 +44,15 @@ class Panels(unittest.TestCase):
         del frames[0, 1]
         with self.assertRaises(ValueError):
             artwork(frames, REGION, **OPTIONS)
+
+    def test_read_line_ends_in_utf16_with_trailing_spaces_and_blank_lines(self):
+        label = dict(text="별🌙 하나\n\n끝\n", lines=5, lineEnds=[4, 7, 8, 10, 10], ellipsis=0)
+        self.assertEqual(line_parts(label), ["별🌙 ", "하나\n", "\n", "끝\n", ""])
+        self.assertEqual(line_parts(dict(text="", lines=1, lineEnds=[0], ellipsis=0)), [""])
+        for change in [dict(ellipsis=1), dict(lines=3), dict(lineEnds=[2, 7, 8, 10, 10]),
+                       dict(lineEnds=[4, 3, 8, 10, 10]), dict(lineEnds=[4, 7, 8, 9, 11]),
+                       dict(lines=1, lineEnds=[9]), dict(lineEnds=None)]:
+            self.assertIsNone(line_parts({**label, **change}))
 
     def test_editable_text_is_not_reading_output_and_layout_may_be_unknown(self):
         phrase = '별 하나🌙\n\n마지막 줄.'

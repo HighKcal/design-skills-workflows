@@ -49,3 +49,28 @@ def lines_in_view(node):
     length = len(node["text"].encode("utf-16-le")) // 2
     return (node["intersects"] and node["lastLineInView"] and node["lastBaselineInView"]
             and node["layoutEnd"] == length and node["ellipsis"] == 0)
+
+
+def line_parts(node):
+    """Recover English or Korean layout slices, including spaces and explicit breaks.
+
+    Return None if this layout does not describe the entire string without ellipses.
+    Pixel occlusion, transformations and reading order require separate checks.
+    """
+    ends, text = node.get("lineEnds"), node.get("text")
+    if (not isinstance(text, str) or not isinstance(ends, list) or not ends
+            or node.get("lines") != len(ends) or node.get("ellipsis") != 0):
+        return None
+    data = text.encode("utf-16-le")
+    rows = []
+    start = 0
+    for i, end in enumerate(ends):
+        if (type(end) is not int or not start <= end <= len(data)//2
+                or (start == end and (i+1 != len(ends) or (text and not text.endswith("\n"))))):
+            return None
+        try:
+            rows.append(data[2*start:2*end].decode("utf-16-le"))
+        except UnicodeDecodeError:
+            return None
+        start = end
+    return rows if 2*start == len(data) else None

@@ -11,6 +11,7 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.BaseInputConnection;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import android.widget.EditText;
@@ -131,13 +132,21 @@ public class Probe {
         if (v instanceof TextView t) {
             n.put("text", t.getText().toString());
             if (t.getHint() != null) n.put("hint", t.getHint().toString());
-            if (t instanceof EditText) {
+            if (t instanceof EditText field) {
                 n.put("selection", new JSONArray(new int[]{t.getSelectionStart(), t.getSelectionEnd()}));
+                n.put("composing", new JSONArray(new int[]{
+                        BaseInputConnection.getComposingSpanStart(field.getText()),
+                        BaseInputConnection.getComposingSpanEnd(field.getText())}));
             }
             Layout layout = t.getLayout();
             if (layout != null) {
                 int ellipsis = 0;
-                for (int i=0; i<layout.getLineCount(); i++) ellipsis += layout.getEllipsisCount(i);
+                JSONArray ends = new JSONArray();
+                for (int i=0; i<layout.getLineCount(); i++) {
+                    ellipsis += layout.getEllipsisCount(i);
+                    ends.put(layout.getLineEnd(i));
+                }
+                n.put("lineEnds", ends).put("locale", t.getTextLocale().toLanguageTag());
                 n.put("lines", layout.getLineCount()).put("ellipsis", ellipsis)
                         .put("textSizePx", t.getTextSize());
                 int last = layout.getLineCount() - 1;
