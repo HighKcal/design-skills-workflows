@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>명함 견적 · 두겹인쇄소</title>
+<style>
+:root{
+  --paper:#f9f8f4;--ink:#21211f;--quiet:#65645f;--rule:#d5d3cc;--accent:#bb391d;
+  --stock:#fcfbf4;--pigment:#22221f;--side:clamp(24px,5vw,80px);
+  font-family:Arial,"Noto Sans CJK KR",sans-serif;color:var(--ink);background:var(--paper);
+  font-synthesis:none;letter-spacing:-.035em;font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,p,figure,fieldset,legend,dl,dt,dd{margin:0;padding:0}
+button,input{font:inherit;color:inherit;letter-spacing:inherit}
+button{appearance:none;background:transparent;border:none;padding:0;cursor:pointer}
+button:disabled{cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #164ad5;outline-offset:4px}
+button:active:not(:disabled){transform:translateY(1px)}
+svg{display:block;flex-shrink:0}
+.symbols,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrapper{max-width:1184px;width:calc(100% - 2 * var(--side));margin:auto}
+header{border-bottom:1px solid var(--rule)}
+header .wrapper,.logo,.price-list,.heading,.tag,.group-title,.stepper,.total,.primary,.subhead,.comparison,.summary-button,.saved-note,.front-control{
+ display:flex;align-items:center
+}
+header .wrapper{height:82px;justify-content:space-between}
+.logo{font-size:21px;letter-spacing:-.065em;font-weight:900;gap:9px}
+.logo svg{width:39px;height:35px}
+.price-list{font-size:14px;font-weight:600;gap:8px;padding:12px 0 12px 16px}
+.price-list:hover span{text-decoration:underline;text-underline-offset:4px}
+.ico{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+main.wrapper{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(460px,1fr);align-items:start;gap:clamp(40px,5.2vw,78px);padding:clamp(34px,5.8vh,68px) 0 48px}
+.showcase{position:sticky;top:26px}
+.heading{gap:17px;justify-content:space-between;margin-bottom:25px}
+h1{font-size:42px;line-height:1.2;letter-spacing:-.075em;font-weight:900}
+.tag{font-size:15px;gap:7px;letter-spacing:-.01em;color:#53534e;font-weight:500;padding-top:11px}
+.tag svg{width:23px;height:20px}
+.stage{isolation:isolate;position:relative;overflow:hidden;border-radius:10px;background-color:#de4926;background-image:radial-gradient(ellipse at 12% 0%,#ff9c582e,transparent 58%),linear-gradient(140deg,#ff643a 0%,#f5562c 29%,#d93d1b 100%);aspect-ratio:1.09;display:grid;place-items:center}
+.stage:before,.stage:after,.face:after,.face:before,.sample:after{content:"";position:absolute;inset:0;pointer-events:none}
+.stage:before{background:var(--grain) repeat;background-size:410px;mix-blend-mode:overlay;opacity:.33}
+.stage:after{background:linear-gradient(137deg,#59230816 0%,transparent 32%,transparent 66%,#631a0618 97%);z-index:-1}
+.register{position:absolute;color:#fff8dfd9;width:18px;height:18px;stroke-width:1.35}
+.tl,.tr{top:23px}.bl,.br{bottom:23px}.tl,.bl{left:23px}.tr,.br{right:23px}
+.stock{position:relative;width:76%;aspect-ratio:9 / 5;transform:translate(-1%, -4%) rotate(-10deg);color:var(--pigment);isolation:isolate;container-type:inline-size}
+.stock:before,.stock:after{content:"";position:absolute;inset:0;z-index:-1}
+.stock:before{background:#481300a1;transform:translate(2.7%,11%);box-shadow:1cqw 2cqw 2.5cqw #5a170394,2.8cqw 5cqw 6cqw #64190777;filter:blur(.9cqw)}
+.stock:after{
+ background:linear-gradient(120deg,#f5f0e4,#c8bfb0);
+ box-shadow:0 .5cqw #b1aa98,0 .6cqw #dfd9c9,0 1cqw #b9b19e,0 1.3cqw #e8e2d2,0 1.6cqw #b8b09f,0 1.8cqw #e2ddce,0 2.2cqw #b5ac9b,0 2.4cqw #e5dece,0 2.7cqw #afa894,0 2.9cqw #ded7c7,0 3.3cqw #b3aa99,0 3.5cqw #d3cbba,0 3.8cqw #a49b88,0 4cqw #ddd5c1,0 4.2cqw #a59a85,0 4.4cqw #ccc3ae,0 4.6cqw #9d9483,0 4.8cqw #b7ac98,.2cqw 5.5cqw .8cqw #4d110cb3}
+.oat .stock:after{filter:sepia(.45) brightness(.87)}
+.face{position:absolute;inset:0;background:var(--stock);box-shadow:0 .16cqw .25cqw #55483499,inset 0 .14cqw #fff9;overflow:hidden}
+.face:before,.sample:after{background:var(--texture) repeat;background-size:235px;mix-blend-mode:multiply}
+.face:after{background:linear-gradient(125deg,#fffef200,transparent 27%,#77531f16);mix-blend-mode:multiply;opacity:.61}
+.print{position:absolute;inset:0;width:100%;height:100%;fill:currentColor;filter:url(#press)}
+.front-control{position:absolute;bottom:5%;gap:0;background:#64190052;border:1px solid #fffcf64f;border-radius:24px;padding:3px;color:white}
+.front-control button{min-height:36px;font-size:13px;font-weight:700;padding:0 17px;border-radius:21px}
+.front-control button[aria-pressed=true]{color:#292722;background:var(--paper)}
+fieldset{border:0;min-width:0}
+.group + .group,.second-row{margin-top:27px}
+legend,.group-title{font-size:18px;font-weight:700;line-height:25px;letter-spacing:-.05em;margin-bottom:12px}
+.num{font:600 13px/1.1 monospace;color:var(--accent);letter-spacing:0;vertical-align:2px;margin-right:9px}
+.choices,.second-row{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.inks{grid-template-columns:repeat(3,minmax(0,1fr))}
+.option{display:block;position:relative;cursor:pointer}
+.option input{position:absolute;opacity:0;top:3px;left:3px;height:12px;width:12px;margin:0;cursor:pointer;z-index:1}
+.tile,.stepper{display:flex;gap:14px;align-items:center;min-height:82px;border-radius:8px;padding:12px 16px;background:#fffefa99;box-shadow:inset 0 0 0 1px var(--rule)}
+.option input:checked + .tile{background:#fffefa;box-shadow:inset 0 0 0 2px var(--ink)}
+.option input:focus-visible + .tile{outline:3px solid #164ad5;outline-offset:3px}
+.option:hover input:not(:checked) + .tile{box-shadow:inset 0 0 0 1px #86857e}
+.tile b{font-size:15px;display:block;line-height:1.45;white-space:nowrap}
+.tile small{color:var(--quiet);font-size:13px;display:block;letter-spacing:-.015em;margin-top:3px;white-space:nowrap}
+.check{position:absolute;right:11px;top:10px;opacity:0;width:16px;height:16px;border-radius:50%;background:var(--ink);color:white;stroke-width:2.5;padding:2px}
+input:checked + .tile .check{opacity:1}
+.sample{position:relative;width:43px;height:46px;flex-shrink:0;background-color:#f9f8f2;box-shadow:inset 0 0 0 1px #0001,0 1px #d8d4c7,0 2px 4px #40341c36;transform:rotate(-6deg)}
+.sample:after{background-size:185px;opacity:.84}
+.oat-paper{background:#dfcfac;--texture:var(--oat)}
+.cotton-paper{--texture:var(--cotton)}
+.inks .tile{min-height:76px;gap:11px;padding:11px 14px}
+.dot{width:31px;height:31px;background:var(--color);border-radius:100%;flex-shrink:0}
+.inks .check{right:8px;top:8px;width:14px;height:14px}
+.second-row{grid-template-columns:1.04fr 1fr;gap:24px}
+.sides{gap:7px}
+.sides .tile,.stepper{min-height:50px;padding:0;gap:8px;justify-content:center}
+.sides svg{width:22px;height:22px;stroke-width:1.5}
+.sides .tile b{font-size:14px}
+.sides input:checked+.tile{background:var(--ink);color:white}
+.stepper{justify-content:space-between;gap:0}
+.stepper button{height:48px;display:grid;width:46px;place-items:center;border-radius:7px}
+.stepper button:hover:not(:disabled){background:#ebeae4}
+.stepper button:disabled{color:#bdbbb2}
+.stepper input{background:transparent;text-align:center;padding:0;border:0;outline:none;width:100%;min-width:0;font-size:18px;font-weight:700;letter-spacing:0}
+.stepper:focus-within{outline:2px solid #164ad5;outline-offset:2px}
+.stepper:has([aria-invalid=true]){box-shadow:inset 0 0 0 2px #b12411}
+.unit-input{display:flex;align-items:baseline;justify-content:center;width:78px;white-space:nowrap;font-size:15px}
+.unit-input input{width:3.8ch}
+.hint,.error{font-size:13px;line-height:1.5;color:var(--quiet);margin:8px 0 0;word-break:keep-all}
+.error{color:#b12411;font-weight:600}
+.invoice{margin-top:27px;border-top:1.5px solid var(--ink);padding-top:19px;scroll-margin-top:18px}
+.invoice:focus{outline:none}
+.subhead,.total,.comparison,.saved-note{justify-content:space-between;gap:10px}
+h2{font-size:18px;letter-spacing:-.05em;line-height:1.45}
+.subhead .discount{color:var(--accent);font-size:13px;font-weight:600;display:flex;align-items:center;gap:5px}
+.subhead .discount svg{width:16px;height:16px}
+.bill{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;row-gap:10px;column-gap:9px;font-size:14px;line-height:1.42;margin-top:17px}
+.bill .formula{font-size:13px;color:var(--quiet);letter-spacing:-.01em}
+.money{text-align:right;white-space:nowrap;letter-spacing:-.01em;font-weight:500}
+.bill .prev,.bill .rowhead{display:none}
+.bill.comparing{grid-template-columns:minmax(0,1fr) auto auto;column-gap:12px}
+.comparing .prev,.comparing .rowhead{display:block;text-align:right}
+.prev,.rowhead{font-size:13px;color:var(--quiet)}
+.bill .rowhead:nth-child(3){color:var(--ink);font-weight:600}
+.item-label{display:flex;align-items:baseline;gap:14px}
+.desc{min-width:90px}
+.bill .discount{color:var(--accent)}
+.bill.comparing .prev{min-width:70px}
+.bill.comparing .now{min-width:70px}
+.total{border-top:1px dashed #c3c1b9;margin-top:17px;padding-top:19px}
+.total h2{font-size:14px;font-weight:600}
+.vat{font-weight:400;font-size:12px;color:var(--quiet);margin-left:6px}
+.amount{display:block;font-size:34px;letter-spacing:-.045em;line-height:1.25;margin-top:3px;white-space:nowrap}
+.amount small{font-size:.68em;margin-left:3px;vertical-align:2px}
+.primary{justify-content:center;background:var(--ink);color:white;gap:9px;min-height:54px;border-radius:8px;font-size:16px;font-weight:600;padding:0 26px}
+.primary:hover:not(:disabled){background:#3c3c38}
+.primary:disabled{background:#e4e2da;color:#716f69}
+.comparison{border-top:1px solid var(--rule);padding:15px 0 0;margin-top:18px;word-break:keep-all}
+.saved-note{font-size:14px;justify-content:start;gap:8px}
+.saved-note b{font-weight:700}
+.saved-options{font-size:13px;margin-top:5px;color:var(--quiet)}
+#recall{font-size:14px;font-weight:600;border:1px solid #bcbab3;background:#fffefa;min-height:44px;padding:0 15px;border-radius:7px;white-space:nowrap}
+#recall:hover{border-color:var(--ink)}
+.difference{color:var(--accent);font-weight:600;font-size:13px;margin-top:4px}
+.mobile-summary{display:none}
+dialog{margin:auto;max-width:min(430px,calc(100% - 32px));width:100%;padding:26px;background:var(--paper);border:none;border-radius:12px;color:inherit}
+dialog::backdrop{background:#22190370}
+dialog h2{font-size:23px}
+#close{width:44px;height:44px;display:grid;place-items:center;margin:-7px -7px -7px 0}
+dl{margin-top:19px;display:grid;grid-template-columns:auto 1fr;column-gap:20px;font-size:14px;line-height:1.6}
+dt,dd{border-top:1px solid var(--rule);padding:11px 0}
+dt{font-weight:bold}dd{text-align:right}
+dialog p{font-size:13px;color:#5a5851;line-height:1.7;word-break:keep-all}
+@media(min-width:901px){
+ .showcase{container-type:inline-size}
+ .stage{aspect-ratio:auto;height:min(121cqw,clamp(485px,100vh - 222px,614px))}
+}
+@media(max-width:1120px){
+ :root{--side:3.7vw}
+ main.wrapper{gap:35px;grid-template-columns:minmax(0,1fr) minmax(435px,1.04fr)}
+
+ .tile{gap:12px;padding:12px}
+ .inks .tile{gap:9px;padding:11px 10px}
+ .dot{width:25px;height:25px}
+ .inks .check{top:6px;right:6px}
+ .tile b{font-size:14px}
+ .group + .group,.second-row{margin-top:23px}
+ .stock{width:78%}
+}
+@media(min-width:901px) and (max-height:870px){
+ header .wrapper{height:72px}
+ main.wrapper{padding:36px 0}
+ .stage{height:min(121cqw,clamp(480px,100vh - 208px,606px))}
+ .group + .group,.second-row{margin-top:22px}
+ .invoice{margin-top:22px;padding-top:17px}
+ .bill{row-gap:8px;margin-top:14px}
+ .total{margin-top:15px;padding-top:16px}
+}
+@media(min-width:901px) and (max-height:810px){
+ header .wrapper{height:66px}
+ main.wrapper{padding:clamp(20px,calc(25vh - 160px),34px) 0 24px}
+ .stage{height:min(121cqw,clamp(464px,100vh - 184px,576px))}
+ .heading{margin-bottom:20px}
+ h1{font-size:38px}
+ .group + .group,.second-row{margin-top:18px}
+ .tile{min-height:72px}
+ .inks .tile{min-height:68px}
+ .sides .tile,.stepper{min-height:46px}
+ .stepper button{height:44px}
+ .hint{margin-top:6px}
+ legend,.group-title{margin-bottom:9px}
+ .invoice{margin-top:19px;padding-top:14px}
+ .bill{margin-top:12px;row-gap:7px}
+ .total{margin-top:13px;padding-top:13px}
+ .amount{font-size:31px}
+}
+@media(min-width:901px) and (max-height:750px){
+ .group + .group,.second-row{margin-top:16px}
+ .invoice{margin-top:16px;padding-top:12px}
+ .bill{row-gap:5px}
+ .total{margin-top:11px;padding-top:11px}
+ .heading{margin-bottom:16px}
+}
+@media(max-width:900px){
+ :root{--side:clamp(18px,5.2vw,42px)}
+ .wrapper{max-width:650px}
+ main.wrapper{grid-template-columns:100%;padding:30px 0 38px;gap:29px}
+ .showcase{position:static}
+ .heading{margin-bottom:18px} h1{font-size:35px}
+ .stage{aspect-ratio:1.61}
+ .stock{width:68%}
+ .stage.double .stock{width:63%;transform:translate(-1%,-11%) rotate(-10deg)}
+ .front-control{bottom:3%}
+ header .wrapper{height:68px}
+ .mobile-summary{display:block;position:fixed;bottom:0;left:0;width:100%;background:var(--paper);z-index:2;border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom)}
+ .summary-button{width:100%;min-height:72px;justify-content:space-between;text-align:left}
+ .summary-button b{font-size:23px;letter-spacing:-.04em}
+ .summary-button span{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+ .summary-button .quick-totals{display:block}.summary-button .difference{display:block;font-size:12px}
+ html{scroll-padding-bottom:82px}
+ .second-row{gap:20px}
+}
+@media(min-width:541px) and (max-width:900px) and (max-height:940px){
+ header .wrapper{height:62px}
+ main.wrapper{padding-top:23px;gap:22px}
+ .heading{margin-bottom:13px}
+ .group + .group,.second-row{margin-top:18px}
+ .tile{min-height:76px}
+ .inks .tile{min-height:72px}
+ .sides .tile{min-height:50px}
+}
+@media(max-width:540px){
+ header .wrapper{height:60px}
+ .logo{font-size:17px;gap:7px}.logo svg{width:31px;height:30px}
+ .price-list{font-size:13px;gap:6px}
+ main.wrapper{padding:23px 0 30px;gap:22px}
+ .heading{margin-bottom:15px}
+ h1{font-size:30px}
+ .tag{font-size:13px;padding-top:5px;gap:5px}.tag svg{width:20px}
+ .stage{aspect-ratio:1.39;border-radius:8px}
+ .stock{width:73%}
+ .register{width:13px;height:13px}
+ .tl,.tr{top:13px}.bl,.br{bottom:13px}.tl,.bl{left:13px}.tr,.br{right:13px}
+ .stage.double .stock{width:67%;transform:translate(-1%,-14%) rotate(-10deg)}
+ .front-control{padding:2px;bottom:3%}.front-control button{min-height:34px;padding:0 16px}
+ legend,.group-title{font-size:16px;margin-bottom:9px;line-height:22px}.num{font-size:12px;vertical-align:1px;margin-right:7px}
+ .choices{gap:8px}.tile{min-height:68px;padding:9px 12px;gap:10px}
+ .sample{width:30px;height:34px}
+ .tile small{font-size:12px;margin-top:2px}
+ .check,.inks .check{right:7px;top:7px;width:13px;height:13px}
+ .group + .group,.second-row{margin-top:19px}
+ .inks .tile{flex-direction:column;align-items:flex-start;min-height:92px;padding:10px 12px;gap:6px}
+ .inks .dot{width:24px;height:24px}
+ .second-row{gap:14px;grid-template-columns:1fr 1fr}
+ .sides{gap:5px}
+ .sides .tile,.stepper{min-height:46px;gap:4px;padding:0}
+ .sides svg{width:17px;height:17px}
+ .stepper button{height:44px;width:44px;min-width:37px}
+ .unit-input{min-width:48px;width:58px;font-size:14px}.unit-input input{font-size:16px;width:3.5ch}
+ .hint,.error{font-size:12px}
+ .invoice{margin-top:22px}
+ .subhead .discount{font-size:12px;gap:4px}
+ .item-label{gap:5px}
+ .desc{min-width:88px}
+ .bill.comparing .item-label{display:block}
+ .bill.comparing .formula{display:block;font-size:12px;margin-top:1px}
+ .bill.comparing .money{align-self:center}
+ .bill.comparing{column-gap:10px}
+ .bill.comparing .prev,.bill.comparing .now{min-width:62px}
+ .amount{font-size:29px}.primary{padding:0 16px;font-size:14px;min-height:50px;gap:5px}
+ .saved-options{font-size:12px}
+ .summary-button{min-height:67px}
+ .summary-button b{font-size:21px}
+}
+@media(max-width:374px){
+ :root{--side:15px}
+ .tile{padding:9px;gap:7px}.tile b{font-size:13px}
+ .sample{width:25px;height:31px}
+ .check{width:11px;height:11px;top:6px;right:6px}
+ .sides svg{display:none}
+ .inks .tile{padding:10px}
+ .primary{font-size:13px;padding:0 12px}
+ .amount{font-size:25px}.hint{letter-spacing:-.075em}
+ .comparison{gap:8px}#recall{padding:0 9px;font-size:13px}
+ .subhead .discount svg{display:none}
+ .bill.comparing{column-gap:7px}
+ .item-label{gap:2px}.bill .formula{font-size:12px}.desc{min-width:84px}
+ .stage.double .stock{width:64%}
+}
+@media(max-width:540px) and (max-height:730px){
+ header .wrapper{height:53px}
+ main.wrapper{padding-top:16px;gap:16px}
+ h1{font-size:27px}
+ .heading{margin-bottom:11px}
+ .stage{aspect-ratio:1.5}
+ .stage.double .stock{width:62%}
+ .tile{min-height:64px}
+ .inks .tile{min-height:82px;padding:8px 10px;gap:3px}
+ .sides .tile{min-height:46px}
+ .group + .group,.second-row{margin-top:15px}
+ .summary-button{min-height:62px}
+}
+</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+  <symbol id="list" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.7h18M14 9v11.5"/></symbol>
+  <symbol id="check" viewBox="0 0 18 18"><path d="m3 9 4 4 8-8"/></symbol>
+  <symbol id="crop" viewBox="0 0 28 24"><path d="M5 1v22M23 1v22M1 6h26M1 18h26"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+  <symbol id="double" viewBox="0 0 24 24"><rect x="6" y="8" width="16" height="12" rx="1"/><path d="M18 5H2v12"/></symbol>
+  <symbol id="single" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/></symbol>
+  <symbol id="icon-save" viewBox="0 0 24 24"><path d="M5 4a1.5 1.5 0 0 1 1.5-1.5h11A1.5 1.5 0 0 1 19 4v17l-7-4.6L5 21Z"/></symbol>
+  <symbol id="icon-discount" viewBox="0 0 24 24"><path d="M3 3h10l8.5 8.5a2 2 0 0 1 0 2.9l-7.1 7.1a2 2 0 0 1-2.9 0L3 13Z"/><circle cx="8" cy="8" r="1.5"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M5 8.5 12 16l7-7.5"/></symbol>
+  <symbol id="close-icon" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <filter id="press" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
+   <feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="2" result="rough" seed="8"/>
+   <feDisplacementMap in="SourceGraphic" in2="rough" scale="1.15" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <path id="spark" d="M0-24C2-7 4-4 18 0 4 2 3 7 0 24-3 8-4 3-18 0-5-4-2-8 0-24Z"/>
+  <g id="kitten">
+   <path d="M159 235C98 250 33 190 55 120c9-29 37-51 71-45 36 7 56 43 39 72-17 31-61 21-54 3 3-8 12-4 18-8 22-14 3-40-17-34-44 11-34 91 39 86Z"/>
+   <path d="M330 169C280 180 254 185 211 183c-57-4-89 14-100 55-5 20-13 34-31 44-29 16-62 15-60 34 2 22 67 9 108-9l41-20c38 26 103 19 157-11 40-21 64-59 46-85Z"/>
+   <path d="M212 263c-8 42-20 72-64 99-17 10-37 16-37 30 1 24 38 10 58 0 44-20 76-57 91-105Z"/>
+   <path d="M294 267c15 51 59 89 96 103 16 6 25-3 23-14-1-9-18-16-28-28-22-23-24-57-20-80Z"/>
+   <path d="M345 243c46 24 108 5 131 13 16 6 15 24 0 30-41 16-101 30-149-4Z"/>
+   <path d="M306 203c-5-26 5-47 13-62l-7-64c-1-7 2-12 11-5l47 34c15-3 36-2 49 3l39-36c5-4 10-3 9 4l-3 64c31 48 11 102-44 112-74 14-110-20-114-50Z"/>
+   <g fill="var(--stock)">
+    <path d="M345 166q16-39 46-4-19 34-46 4Z"/>
+    <path d="M414 160q21-35 40-4-12 29-40 4Z"/>
+    <path d="M394 185q10-5 23-2l-9 10Z"/>
+    <path d="M330 94l6 28 12-11Zm123-1-17 22 12 9Z"/>
+   </g>
+   <ellipse cx="374" cy="163" rx="6.6" ry="14" transform="rotate(8 374 163)"/>
+   <ellipse cx="437" cy="158" rx="5.8" ry="12.3" transform="rotate(9 437 158)"/>
+   <g stroke="var(--stock)" fill="none" stroke-width="3.7" stroke-linecap="round">
+    <path d="M407 189q-2 24-22 15m22-13q0 20 19 9m-74-8-29-2m34 12-33 5m40 4-27 10m116-38 20-6m-22 15 23 3m-25 6 17 9"/>
+    <path d="M122 236q9-36 57-43m-37 38q6-18 26-23m40-17 11 19m5-17 5 11m13-12 4 6m41-12-1 10m-123 89q35-21 33-43m9 49q14-6 22-23m-5 24 10-8m131-13q6 17 28 26m-251-5 13-8m-38-94q-8-13-8-36m6-10q-3 14 2 24"/>
+    <path d="M35 308q-6 6-4 13m15-15q-6 8-4 17m80 69 9-10m1 14 10-11m246-34 7 10m-17-7 7 8m88-97-10 1m12 8-10 2"/>
+   </g>
+   <g stroke="currentColor" stroke-linecap="round" stroke-width="3.8" fill="none">
+    <path d="M318 189l-39-5m45 23-46 3m52 11-38 16m181-59 35-10m-34 27 35 5m-43 10 33 17"/>
+   </g>
+   <use href="#spark" transform="translate(222 88) scale(1.15)"/>
+   <use href="#spark" transform="translate(277 49) scale(.48)"/>
+   <use href="#spark" transform="translate(58 384) scale(.67)"/>
+   <use href="#spark" transform="translate(278 385) scale(.9)"/>
+   <use href="#spark" transform="translate(481 351) scale(.8)"/>
+   <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5">
+    <path d="M72 243 28 252m51 8-26 8m56 70-52 28m99-33-47 30"/>
+   </g>
+  </g>
+ </defs>
+</svg>
+<header>
+ <div class="wrapper">
+  <div class="logo">
+   <svg viewBox="0 0 46 40" aria-hidden="true"><path fill="#f34c25" d="M7 3h14a14 14 0 0 1 0 28H1Z"/><path fill="#f34c25" d="M18 9h13a14 14 0 0 1 0 28H12Z"/><path fill="#a72211" d="M18 9h13.6A14 14 0 0 1 21 31h-7.7Z"/></svg>
+   두겹인쇄소
+  </div>
+  <button type="button" class="price-list" id="price-list" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#list"/></svg><span>단가표 보기</span></button>
+ </div>
+</header>
+<main class="wrapper">
+ <section class="showcase" aria-labelledby="title">
+  <div class="heading">
+   <h1 id="title">명함 견적</h1>
+   <span class="tag"><svg class="ico" aria-hidden="true"><use href="#crop"/></svg>90 × 50 mm</span>
+  </div>
+  <figure class="stage" id="stage" aria-label="선택한 명함 미리보기">
+    <svg class="ico register tl" aria-hidden="true"><use href="#plus"/></svg>
+    <svg class="ico register tr" aria-hidden="true"><use href="#plus"/></svg>
+    <svg class="ico register bl" aria-hidden="true"><use href="#plus"/></svg>
+    <svg class="ico register br" aria-hidden="true"><use href="#plus"/></svg>
+    <div class="stock" id="preview" role="img" aria-label="백색 면지에 먹으로 인쇄한 독립서점 산책 명함 앞면">
+     <div class="face" aria-hidden="true">
+      <svg class="print" id="front" viewBox="0 0 900 500">
+       <use href="#kitten" transform="translate(49 45) scale(.91)"/>
+       <g text-anchor="middle">
+        <text x="674" y="158" font-family="Noto Serif CJK KR,serif" font-size="28" font-weight="600" letter-spacing="9">독립서점</text>
+        <text x="675" y="287" font-family="Noto Serif CJK KR,serif" font-size="117" font-weight="900" letter-spacing="6">산책</text>
+        <text x="675" y="354" font-family="Georgia,serif" font-size="26" font-weight="bold" letter-spacing="6">SANCHAEK</text>
+       </g>
+      </svg>
+      <svg class="print" id="back" viewBox="0 0 900 500" hidden>
+       <use href="#kitten" transform="translate(390 58) scale(.23)"/>
+       <g text-anchor="middle">
+        <text x="450" y="234" font-family="Noto Serif CJK KR,serif" font-size="46" font-weight="900" letter-spacing="4">이봄</text>
+        <text x="450" y="289" font-family="Noto Serif CJK KR,serif" font-size="23" letter-spacing="5">산책 책방지기</text>
+        <path stroke="currentColor" stroke-width="2" d="M425 333h50"/>
+        <text x="450" y="397" font-family="serif" font-size="34" letter-spacing="1.5">hello@sanchaek.example</text>
+       </g>
+      </svg>
+     </div>
+    </div>
+    <div class="front-control" role="group" aria-label="미리 볼 면" id="turn" hidden>
+     <button type="button" aria-pressed="true" id="show-front">앞면</button>
+     <button type="button" aria-pressed="false" id="show-back">뒷면</button>
+    </div>
+  </figure>
+ </section>
+ <div class="config">
+  <form id="options" aria-label="명함 인쇄 조건" novalidate>
+   <fieldset class="group">
+    <legend><span class="num" aria-hidden="true">01</span>종이</legend>
+    <div class="choices">
+     <label class="option"><input type="radio" name="paper" value="cotton" checked><span class="tile">
+      <span class="sample cotton-paper"></span><span><b>백색 면지</b><small>120원/장</small></span>
+      <svg class="ico check" aria-hidden="true"><use href="#check"/></svg>
+     </span></label>
+     <label class="option"><input type="radio" name="paper" value="oat"><span class="tile">
+      <span class="sample oat-paper"></span><span><b>귀리 재생지</b><small>160원/장</small></span>
+      <svg class="ico check" aria-hidden="true"><use href="#check"/></svg>
+     </span></label>
+    </div>
+   </fieldset>
+   <fieldset class="group">
+    <legend><span class="num" aria-hidden="true">02</span>잉크</legend>
+    <div class="choices inks">
+     <label class="option"><input type="radio" name="ink" value="black" checked><span class="tile">
+      <span class="dot" style="--color:#22221f"></span><span><b>먹</b><small>추가금 없음</small></span>
+      <svg class="ico check" aria-hidden="true"><use href="#check"/></svg>
+     </span></label>
+     <label class="option"><input type="radio" name="ink" value="blue"><span class="tile">
+      <span class="dot" style="--color:#243fba"></span><span><b>군청</b><small>+30원/장</small></span>
+      <svg class="ico check" aria-hidden="true"><use href="#check"/></svg>
+     </span></label>
+     <label class="option"><input type="radio" name="ink" value="red"><span class="tile">
+      <span class="dot" style="--color:#ff481e"></span><span><b>형광 주홍</b><small>+30원/장</small></span>
+      <svg class="ico check" aria-hidden="true"><use href="#check"/></svg>
+     </span></label>
+    </div>
+   </fieldset>
+   <div class="second-row">
+    <fieldset aria-describedby="side-hint">
+     <legend><span class="num" aria-hidden="true">03</span>인쇄 면</legend>
+     <div class="choices sides">
+      <label class="option"><input type="radio" name="side" value="one" checked><span class="tile">
+       <svg class="ico" aria-hidden="true"><use href="#single"/></svg><b>단면</b>
+      </span></label>
+      <label class="option"><input type="radio" name="side" value="two"><span class="tile">
+       <svg class="ico" aria-hidden="true"><use href="#double"/></svg><b>양면</b>
+      </span></label>
+     </div>
+     <p class="hint" id="side-hint">양면 +50원/장</p>
+    </fieldset>
+    <div>
+     <label class="group-title" for="qty"><span class="num" aria-hidden="true">04</span>수량</label>
+     <div class="stepper">
+      <button type="button" id="decrease" aria-label="10장 줄이기"><svg class="ico" aria-hidden="true"><use href="#minus"/></svg></button>
+      <span class="unit-input"><input type="text" inputmode="numeric" id="qty" name="quantity" autocomplete="off" spellcheck="false" value="100" aria-describedby="qty-hint invalid" required><span>장</span></span>
+      <button type="button" id="increase" aria-label="10장 늘리기"><svg class="ico" aria-hidden="true"><use href="#plus"/></svg></button>
+     </div>
+     <p class="hint" id="qty-hint">50~500장, 10장 단위</p>
+     <p class="error" id="invalid" role="alert" hidden></p>
+    </div>
+   </div>
+  </form>
+  <section class="invoice" id="invoice" aria-labelledby="details" tabindex="-1">
+   <div class="subhead">
+    <h2 id="details">견적 내역</h2>
+    <span class="discount"><svg class="ico" aria-hidden="true"><use href="#icon-discount"/></svg><span id="discount">200장부터 종이값 20% 할인</span></span>
+   </div>
+   <div class="bill" id="bill"></div>
+   <div class="total">
+    <div aria-live="polite" aria-atomic="true">
+     <h2>총 견적<span class="vat">부가세 포함</span></h2>
+     <strong class="amount" id="amount">20,000<small>원</small></strong>
+     <p class="difference" id="difference" hidden></p>
+    </div>
+    <button type="button" class="primary" id="save"><svg class="ico" aria-hidden="true"><use href="#icon-save"/></svg><span id="save-label">견적 보관</span></button>
+   </div>
+   <div class="comparison" id="stored" hidden>
+    <div>
+     <div class="saved-note"><svg class="ico" aria-hidden="true"><use href="#icon-save"/></svg>보관 견적 <b id="saved-total"></b></div>
+     <p class="saved-options" id="saved-options"></p>
+    </div>
+    <button type="button" id="recall">불러오기</button>
+   </div>
+   <span id="message" class="sr" role="status"></span>
+  </section>
+ </div>
+</main>
+<div class="mobile-summary" id="mobile" hidden>
+ <div class="wrapper">
+  <button class="summary-button" type="button" id="jump">
+   <span class="quick-totals"><b id="quick">20,000원</b><span class="difference" id="quick-diff" hidden></span></span>
+   <span id="quick-action">견적 내역<svg class="ico" aria-hidden="true"><use href="#expand"/></svg></span>
+  </button>
+ </div>
+</div>
+<dialog id="prices" aria-labelledby="table-title">
+ <div class="subhead">
+  <h2 id="table-title">명함 인쇄 단가표</h2>
+  <button id="close" type="button" aria-label="단가표 닫기" autofocus><svg class="ico" aria-hidden="true"><use href="#close-icon"/></svg></button>
+ </div>
+ <dl>
+  <dt>작업 준비비</dt><dd>건당 8,000원</dd>
+  <dt>종이</dt><dd>백색 면지 120원/장<br>귀리 재생지 160원/장</dd>
+  <dt>잉크 추가금</dt><dd>먹 0원<br>군청·형광 주홍 30원/장</dd>
+  <dt>인쇄 면 추가금</dt><dd>단면 0원<br>양면 50원/장</dd>
+ </dl>
+ <p>200장부터 모든 장의 종이값을 20% 할인합니다. 양면으로 인쇄해도 잉크 추가금은 장당 한 번만 더합니다. 모든 금액은 부가세를 포함합니다.</p>
+</dialog>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const options = byId('options');
+const qty = byId('qty');
+const costs = {
+  cotton: { name:'백색 면지', price:120, color:'#fffef8' },
+  oat: { name:'귀리 재생지', price:160, color:'#e2d1ac' },
+  black: { name:'먹', price:0, color:'#1c1d1b' },
+  blue: { name:'군청', price:30, color:'#193dbb' },
+  red: { name:'형광 주홍', price:30, color:'#ff3910' },
+  one: { name:'단면', price:0 },
+  two: { name:'양면', price:50 }
+};
+const korean = new Intl.NumberFormat('ko-KR');
+const won = n => korean.format(n)+'원';
+let previous = null;
+let backVisible = false;
+
+function textures() {
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  let seed = 9837;
+  const random = () => {
+    seed = ((seed * 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  for (const name of ['grain','cotton','oat']) {
+    const grain = name === 'grain';
+    const oat = name === 'oat';
+    const size = canvas.width = canvas.height = grain ? 512 : 340;
+    const pixels = ctx.createImageData(size,size);
+    for (let i=0; i<pixels.data.length; i+=4) {
+      const value = grain ? 126 + (random()+random()-1)*88 : 254 - random()**3*(oat?46:26);
+      pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=value;
+      pixels.data[i+3]=255;
+    }
+    ctx.putImageData(pixels,0,0);
+    if (!grain) {
+      for(let i=0;i<2000;i++){
+        const x=random()*size, y=random()*size, angle=random()*Math.PI;
+        const length=random()**3*7+.7;
+        const speck = oat && random()<.33;
+        ctx.save();
+        ctx.translate(x,y); ctx.rotate(angle);
+        ctx.fillStyle=speck ? '#73491a' : random()<.5 ? '#988572' : '#ffffff';
+        ctx.globalAlpha=speck ? random()*.42+.12 : random()*.12+.04;
+        ctx.beginPath();
+        ctx.moveTo(0,0);
+        ctx.lineTo(length*.7,-random()*(speck?2.1:.9));
+        ctx.lineTo(length,.4);
+        ctx.lineTo(.6,random()*(speck?1.8:.8));
+        ctx.closePath(); ctx.fill(); ctx.restore();
+      }
+    }
+    document.documentElement.style.setProperty('--'+name,'url("'+canvas.toDataURL()+'")');
+  }
+}
+
+function getQuantity() {
+  const text=qty.value.trim();
+  if (!/^[0-9]+$/.test(text)) return {error:'수량을 숫자로 입력해 주세요.'};
+  const count=Number(text);
+  if (count<50 || count>500) return {error:'50장부터 500장까지 입력해 주세요.'};
+  if (count%10!==0) return {error:'10장 단위로 입력해 주세요.'};
+  return {count};
+}
+function estimate() {
+  const {count,error}=getQuantity();
+  const paper=options.elements.paper.value, ink=options.elements.ink.value, side=options.elements.side.value;
+  const result={paper,ink,side,count,error};
+  if (error) return result;
+  const paperCost=costs[paper].price*count;
+  const discount=count>=200 ? -paperCost/5 : 0;
+  const items={preparation:8000,paperCost,discount,inkCost:costs[ink].price*count,sideCost:costs[side].price*count};
+  return {...result,items,total:Object.values(items).reduce((a,b)=>a+b,0)};
+}
+function description(quote) {
+  return [costs[quote.paper].name, costs[quote.ink].name, costs[quote.side].name, quote.count+'장'].join(' · ');
+}
+function preview(quote) {
+  const double = quote.side==='two';
+  if(!double) backVisible=false;
+  const stage=byId('stage');
+  stage.classList.toggle('oat',quote.paper==='oat');
+  stage.classList.toggle('double',double);
+  stage.style.setProperty('--stock',costs[quote.paper].color);
+  stage.style.setProperty('--texture','var(--'+quote.paper+')');
+  stage.style.setProperty('--pigment',costs[quote.ink].color);
+  byId('turn').hidden=!double;
+  byId('show-front').setAttribute('aria-pressed',String(!backVisible));
+  byId('show-back').setAttribute('aria-pressed',String(backVisible));
+  byId('front').toggleAttribute('hidden',backVisible);
+  byId('back').toggleAttribute('hidden',!backVisible);
+  byId('preview').setAttribute('aria-label',costs[quote.paper].name+'에 '+costs[quote.ink].name+'으로 인쇄한 독립서점 산책 명함 '+(backVisible?'뒷면, 책방지기 연락처':'앞면, 달리는 고양이 그림'));
+}
+
+function renderBill(quote) {
+  const bill=byId('bill');
+  const formula=key=>{
+    if(quote.error) return '—';
+    const item=costs[quote[key]];
+    return item.price ? item.price+'원 × '+quote.count+'장' : item.name;
+  };
+  const lines=[
+    ['preparation','작업 준비비','1회'],
+    ['paperCost','종이값',formula('paper')],
+    ['inkCost','잉크 추가금',formula('ink')],
+    ['sideCost','인쇄 면 추가금',formula('side')]
+  ];
+  if (quote.items?.discount || previous?.items.discount) lines.splice(2,0,['discount','종이 할인','종이값의 20%']);
+  bill.classList.toggle('comparing',!!previous);
+  let html=previous ? '<span class="rowhead"></span><span class="rowhead">보관 견적</span><span class="rowhead">현재 견적</span>' : '';
+  for (const [key,label,detail] of lines) {
+    html+='<span class="item-label '+key+'"><span class="desc">'+label+'</span><span class="formula">'+detail+'</span></span>';
+    if(previous) html+='<span class="money prev '+key+'"><span class="sr">보관 견적 </span>'+won(previous.items[key])+'</span>';
+    html+='<span class="money now '+key+'">'+(previous?'<span class="sr">현재 견적 </span>':'')+(quote.error?'—':won(quote.items[key]))+'</span>';
+  }
+  bill.innerHTML=html;
+  byId('discount').textContent=quote.items?.discount?'종이값 20% 할인 적용':'200장부터 종이값 20% 할인';
+}
+
+function updateMobile(){
+  byId('mobile').hidden=byId('amount').getBoundingClientRect().bottom<=window.innerHeight;
+}
+function update() {
+  const quote=estimate();
+  preview(quote);
+  qty.setAttribute('aria-invalid',String(!!quote.error));
+  byId('invalid').textContent=quote.error||'';
+  byId('invalid').hidden=!quote.error;
+  byId('decrease').disabled=quote.count===50;
+  byId('increase').disabled=quote.count===500;
+  renderBill(quote);
+  byId('amount').innerHTML=quote.error?'—':korean.format(quote.total)+'<small>원</small>';
+  byId('quick').textContent=quote.error?'수량 확인':won(quote.total);
+  byId('quick-action').firstChild.textContent=quote.error?'수량 고치기':'견적 내역';
+  const same=previous && description(previous)===description(quote);
+  byId('save').disabled=!!(quote.error||same);
+  byId('save-label').textContent=same?'보관 중':previous?'보관본 교체':'견적 보관';
+  byId('stored').hidden=!previous;
+  let difference='';
+  if(previous) {
+    byId('saved-options').textContent=description(previous);
+    byId('saved-total').textContent=won(previous.total);
+    if(!quote.error){
+      const delta=quote.total-previous.total;
+      difference=delta?'보관 대비 '+(delta>0?'+':'')+won(delta):'보관 견적과 같은 금액';
+    }
+  }
+  for(const id of ['difference','quick-diff']){
+    byId(id).hidden=!difference;
+    byId(id).textContent=difference;
+  }
+  updateMobile();
+}
+function step(amount) {
+  const value=Number(qty.value);
+  const next=!qty.value.trim() || !Number.isFinite(value) ? 100 : (amount>0?Math.floor(value/10)+1:Math.ceil(value/10)-1)*10;
+  qty.value=String(Math.min(500,Math.max(50,next)));
+  update();
+}
+
+byId('show-front').onclick=()=>{backVisible=false;preview(estimate())};
+byId('show-back').onclick=()=>{backVisible=true;preview(estimate())};
+byId('increase').onclick=()=>step(1);
+byId('decrease').onclick=()=>step(-1);
+qty.onkeydown=event=>{
+  if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+    event.preventDefault();
+    step(event.key==='ArrowDown'?-1:1);
+  }
+};
+qty.onblur=()=>{
+  const {count}=getQuantity();
+  if(count) qty.value=String(count);
+};
+options.oninput=update;
+options.onsubmit=event=>{
+  event.preventDefault();
+  if(getQuantity().error) qty.focus();
+  else byId('invoice').focus();
+};
+byId('save').onclick=()=>{
+  const quote=estimate();
+  if(quote.error) return;
+  previous=quote;
+  update();
+  byId('message').textContent=description(previous)+', '+won(previous.total)+' 견적을 보관했습니다.';
+  byId('recall').focus({preventScroll:true});
+  byId('stored').scrollIntoView({block:'nearest'});
+};
+byId('recall').onclick=()=>{
+  if(!previous) return;
+  for(const key of ['paper','ink','side']) options.elements[key].value=previous[key];
+  qty.value=String(previous.count);
+  backVisible=false;
+  update();
+  byId('message').textContent='보관한 '+won(previous.total)+' 견적을 불러왔습니다.';
+};
+byId('price-list').onclick=()=>byId('prices').showModal();
+byId('close').onclick=()=>byId('prices').close();
+byId('prices').onclick=event=>{
+  const rect=byId('prices').getBoundingClientRect();
+  if(event.clientX<rect.left || event.clientX>rect.right || event.clientY<rect.top || event.clientY>rect.bottom) byId('prices').close();
+};
+byId('jump').onclick=()=>{
+  if (getQuantity().error) {
+    qty.focus({preventScroll:true});
+    qty.scrollIntoView({block:'center'});
+  } else {
+    byId('invoice').focus({preventScroll:true});
+    byId('invoice').scrollIntoView({block:'start'});
+  }
+};
+window.addEventListener('resize',updateMobile);
+window.addEventListener('scroll',updateMobile,{passive:true});
+textures();
+update();
+</script>
+</body>
+</html>

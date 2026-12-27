@@ -1,0 +1,28 @@
+{
+  "stage": "closed",
+  "id": "0001",
+  "inputs": {
+    "brief": "1fd921854abd4540e7a1e36037db37f2358c1423e3636025e74f3b33c30cfca5",
+    "bench": "6984daadb4189f64e376e59fb2d2eb0f047f6589348c1bc4b44f0ea31050eebb",
+    "draft": "b698bcb6e640daabc0e63773834c8f8d2ed467d87de2c47d10709009c8487e63"
+  },
+  "baseline": null,
+  "started": "2026-12-27T09:01:51.902666+00:00",
+  "preview": "90f04dbbc3e5d81776d8404bfa33a94d41d7018be82e1f9db4b9230e531a7bdb",
+  "outputs": {
+    "before/out": "c07034164018ece7a8f421f94e528701c08291a9dfef65a7f513271bb0385e03",
+    "before/views": "7a76b6fce151b2552423714ec138f0b7a5a36d0a09de7fe31d67d0a58fffa8a4",
+    "after/out": "419f06d6f0cf9778059bb636ce6e528715d07ea6d027221fcc4812aeee53780f",
+    "after/views": "e2421160de797033152dad8a396818c8339836a2778a0db27672cc17db405724",
+    "pair": "e0b46bea31281f80662bd1ab9a6e07d454911d3138888c6c67c7c274b1c497c7"
+  },
+  "order": [
+    "before",
+    "after"
+  ],
+  "review": "6fa4534a2561a00a27ecda10cde1ee303df388e0eabab37b7853b8698752c6eb",
+  "decision": "keep",
+  "reason": "극장 고유성 및 인쇄 위계·완성도에서 기준 우세. 반대 축의 후보 우세로 상쇄하지 않는다. runs/0001/review.md와 results.md 참조.",
+  "next": "기존 웹진과 업무 도구의 동작을 보존하면서 기능을 추가하는 별도 비교를 준비한다.",
+  "ended": "2026-12-27T09:40:45.755507+00:00"
+}
