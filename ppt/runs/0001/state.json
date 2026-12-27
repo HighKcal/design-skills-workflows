@@ -1,0 +1,28 @@
+{
+  "stage": "closed",
+  "id": "0001",
+  "inputs": {
+    "brief": "2355a2ca074479873a485e0fcac5c0d483fffc6beb7d45f846fc69f1d234d992",
+    "bench": "8bbfd04adcc92352b9a3b92e640b84e4a5c83a3ed2511c0f2efbac1d7e6424d5",
+    "draft": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": null,
+  "started": "2026-12-27T09:09:15.478607+00:00",
+  "preview": "33ac6948f2bd9b4205ae45f426c10b04fd970f0791fb02aa3de64f4462a10e2e",
+  "outputs": {
+    "before/out": "cfb74be78336cc10802220b773b11c306d086b4f0929b84da4ddcabb978c4b90",
+    "before/views": "39e23d144f0fd059bd81aee89e5a657eb168905f69465c7def29ef2ed12ed746",
+    "after/out": "bd7a814a7efa91e369bdcb937336de622b879e7af23e336d3f666466b21e50fb",
+    "after/views": "94b229e41863f73c358200c66a553b4d4e39e288779c9fce8e9bb5e1a6847a5e",
+    "pair": "78b514b447ae4d63591587ddf09df1e78b523e0efcb3d49c3ecd4833a2de1541"
+  },
+  "order": [
+    "before",
+    "after"
+  ],
+  "review": "07d87d84a9985f27ccb0b6b6b0a4b6b89ea3e5e3f0a9ed67337196ea9d729252",
+  "decision": "hold",
+  "reason": "review.md에서 두 검토자 모두 후보의 첫 본문에서 승인 조건과 대안을 더 일찍 확인했다. 완독 정답은 같고 선호와 재참조에 이견이 있다. decision.md 참조.",
+  "next": "사전 확정한 가족 미술 강연에서 같은 후보를 확인하고 시트 폭과 재저장 손실은 별도로 시험한다.",
+  "ended": "2026-12-27T09:22:30.085892+00:00"
+}
