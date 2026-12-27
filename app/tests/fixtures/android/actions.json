@@ -16,5 +16,7 @@
   {"resize":[760,640]},
   {"shot":"wide"},
   {"resize":[360,720]},
-  {"shot":"again"}
+  {"shot":"again"},
+  {"fontScale":1.7},
+  {"shot":"large"}
 ]

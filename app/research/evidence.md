@@ -68,3 +68,13 @@
 | [사진 편집 중 실행 취소·복귀와 저장 후 원본 복귀](https://support.apple.com/ko-kr/guide/iphone/iph2413db0ab/ios) | 편집 중 단계별 취소와 저장 후 원본 복귀는 도착할 시점이 다르다. | ‘취소’만 보고 목적지를 알 수 있는지 살핀다. 판 맞추기처럼 직전 확정값으로 돌아가는 경우에 원본 복귀를 강제하지 않는다. |
 
 [MDN localStorage의 Description](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#description)은 파일 URL에서의 저장 동작이 브라우저마다 달라질 수 있음을 밝힌다. 네트워크 없이 단일 파일을 쓰는 과제에서는 주소를 가로채는 모의 HTTPS 환경에 더해 실제 파일을 따로 연다. 저장 문제의 구현 원인과 환경 원인을 가르기 위해 두 엔진에서 각각 보관 가능한 대조군과 저장을 생략한 대조군을 실행한다. 재실행 범위 이상의 데이터 보존은 보장하지 않는다.
+
+## 8. 작성자가 쓴 줄과 독자가 보는 줄
+
+다음 비교를 고르기 전에 일반 이용자의 호평과 불편, 별개 프로젝트의 구현을 대조했다. 모바일 앱에서 잘 쓴 글을 다시 읽을 때도 그 표현과 맥락이 남는지 볼 근거다. 후기는 각자의 경험이다. 현재 버전의 결함이나 전체 사용자의 선호 빈도로 해석하지 않는다.
+
+| 직접 확인한 위치 | 관찰 | 바뀐 시험과 해석의 한계 |
+|---|---|---|
+| [씀의 Google Play 한국어 후기](https://play.google.com/store/apps/details?hl=ko&id=com.projectm.ezbrother.ssm)에서 조다솜과 은지, 은지에게 보낸 개발자 답변 | 한 이용자는 생각을 자기 언어로 옮기기 좋다고 했다. 다른 이용자는 네 줄을 쓴 뒤 읽을 때 끝이 사라지거나 한 줄이 나뉜다고 했다. 제작사는 저장한 글과 보이는 결과가 다르다고 답했다. | 글자를 다시 열어 확인하고, 그와 별도로 읽기 화면의 마지막 줄과 의도한 빈 줄을 본다. [AOSP StaticLayout의 마지막 줄·아래 여백 처리](https://github.com/aosp-mirror/platform_frameworks_base/blob/1cdfff555f4a21f71ccc978290e2e212e2f8b168/core/java/android/text/StaticLayout.java#L1088-L1168)를 참고해 마지막 개행 유무도 나눈다. 씀이 어떤 구현을 썼는지는 확인하지 않았다. |
+| [Moon+ Reader 눈금자 사용자의 본문과 답변](https://www.reddit.com/r/ereader/comments/1hn3ocv/trying_moonreader_no_infinite_scroll/)에서 Ahsiuqal, Black_Sarbath 및 kelticdog | 고정된 눈금자가 집중에 도움이 됐다. 장 안에서는 계속 스크롤할 수 있어도 장 끝에서 마지막 몇 줄을 눈금자까지 올리기 어려웠다. 화면 위쪽으로만 읽던 사람은 앞장으로 다시 돌아가기도 했다. | 마지막 줄을 어느 영역까지 올릴 수 있는지 따로 본다. [Readest의 여백 계산](https://github.com/readest/readest/blob/1af55e24daad045275600be50361682d65656077/apps/readest-app/src/app/reader/components/FoliateViewer.tsx#L520-L550)과 [패딩 적용](https://github.com/readest/readest/blob/1af55e24daad045275600be50361682d65656077/apps/readest-app/src/app/reader/components/FoliateViewer.tsx#L650-L660)처럼 본문과 하단 도구가 각각 사용한 공간을 확인한다. 두 앱의 장 넘김 원인이 같다고 가정하지 않는다. |
+| [Obsidian 모바일의 맞춤 도구 모음 후기](https://news.ycombinator.com/item?id=39029595) 두 번째 항목과 [Android의 들여쓰기 질문](https://www.reddit.com/r/ObsidianMD/comments/121izxt/how_do_i_indent_on_android/) | 체크박스와 들여쓰기를 앞으로 옮겨 호평한 이용자가 있다. 다른 이용자는 들여쓰기를 어디에서 찾는지 물었다. 첫 글의 기종은 알 수 없다. | 자주 하는 일을 다시 찾는 경로와 첫 발견 경로를 나눈다. [Markor의 가로 스크롤 복원](https://github.com/gsantner/markor/blob/04e8b92ab51ef950df5dc6efb4e21d2f1d43280c/app/src/main/java/net/gsantner/opoc/frontend/GsHorizontalScrollView.java#L29-L41)은 픽셀 위치를 기억한다. 폭이나 순서가 달라지면 같은 명령을 가리키는지는 별도 문제다. |

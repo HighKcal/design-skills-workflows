@@ -47,6 +47,7 @@ public class Probe {
     private final Set<String> snapshots = new HashSet<>();
     private int width, height;
     private int generation;
+    private float fontScale = 1f;
     private EditText editor;
     private InputConnection input;
 
@@ -137,7 +138,18 @@ public class Probe {
             if (layout != null) {
                 int ellipsis = 0;
                 for (int i=0; i<layout.getLineCount(); i++) ellipsis += layout.getEllipsisCount(i);
-                n.put("lines", layout.getLineCount()).put("ellipsis", ellipsis);
+                n.put("lines", layout.getLineCount()).put("ellipsis", ellipsis)
+                        .put("textSizePx", t.getTextSize());
+                int last = layout.getLineCount() - 1;
+                if (last >= 0) {
+                    Rect local = new Rect(), row = new Rect();
+                    boolean any = t.getLocalVisibleRect(local);
+                    int baseline = t.getLineBounds(last, row);
+                    n.put("layoutEnd", layout.getLineEnd(last))
+                        .put("lastBaseline", baseline)
+                        .put("lastBaselineInView", any && local.top <= baseline && baseline < local.bottom)
+                        .put("lastLineInView", any && local.top <= row.top && row.bottom <= local.bottom);
+                }
             }
         }
         nodes.put(n);
@@ -166,6 +178,7 @@ public class Probe {
         JSONObject data = new JSONObject().put("width", width).put("height", height)
             .put("generation", generation).put("sdk", Build.VERSION.SDK_INT)
             .put("target", controller.get().getApplicationInfo().targetSdkVersion)
+            .put("fontScale", v.getResources().getConfiguration().fontScale)
             .put("views", nodes);
         Files.writeString(output.resolve(name + ".json"), data.toString(2));
         System.out.println(name + " " + width + "x" + height + " · " + nodes.length() + " views");
@@ -191,13 +204,17 @@ public class Probe {
                 JSONArray range = step.getJSONArray(key);
                 assertTrue(connection().setSelection(range.getInt(0), range.getInt(1)));
             }
-            case "resize", "recreate" -> {
+            case "resize", "recreate", "fontScale" -> {
                 if (key.equals("resize")) {
                     JSONArray size = step.getJSONArray(key);
                     dimensions(size.getInt(0), size.getInt(1));
+                } else if (key.equals("fontScale")) {
+                    fontScale = (float) step.getDouble(key);
+                    assertTrue("Invalid font scale", fontScale >= .5f && fontScale <= 3f);
                 } else {
                     assertTrue(step.getBoolean(key));
                 }
+                if (RuntimeEnvironment.getFontScale() != fontScale) RuntimeEnvironment.setFontScale(fontScale);
                 MainActivity prior = controller.get();
                 controller.recreate();
                 assertNotSame(prior, controller.get());

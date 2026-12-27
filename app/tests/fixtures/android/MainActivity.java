@@ -51,6 +51,16 @@ public class MainActivity extends Activity {
         FrameLayout.LayoutParams cover = new FrameLayout.LayoutParams(90, 60, Gravity.CENTER);
         cover.leftMargin = 86;
         frame.addView(shield, cover);
+        // Both text values are complete. The second view clips the final lines.
+        for (int i = 0; i < 2; i++) {
+            TextView poem = new TextView(this);
+            poem.setText("새벽에\n\n파도는\n조용히.");
+            poem.setTextSize(15);
+            poem.setGravity(Gravity.TOP);
+            FrameLayout.LayoutParams verse = new FrameLayout.LayoutParams(148, i == 0 ? 200 : 42);
+            verse.setMargins(22 + i * 168, 408, 0, 0);
+            frame.addView(poem, verse);
+        }
         setContentView(frame);
     }
 

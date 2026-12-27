@@ -39,7 +39,7 @@ class AndroidTest(unittest.TestCase):
             dest = Path(directory)
             run(FIXTURE / "MainActivity.java", dest, actions=actions)
             sequence = ["start", "blocked", "changed", "partial", "typed",
-                        "restored", "wide", "again"]
+                        "restored", "wide", "again", "large"]
             for i, name in enumerate(sequence):
                 with self.subTest(name=name):
                     data = json.loads((dest / (name + ".json")).read_text())
@@ -57,11 +57,27 @@ class AndroidTest(unittest.TestCase):
                     if i >= 3:
                         self.assertTrue(field["focus"])
                         self.assertEqual(field["selection"], [len(field["text"])] * 2)
+                    self.assertAlmostEqual(data["fontScale"], 1.7 if name == "large" else 1, places=3)
+                    poem = "새벽에\n\n파도는\n조용히."
+                    left, right = [n for n in nodes if n.get("text") == poem]
+                    for view in (left, right):
+                        self.assertEqual(view["lines"], 4)
+                        self.assertEqual(view["layoutEnd"], len(poem))
+                        self.assertTrue(view["intersects"])
+                        self.assertEqual(view["ellipsis"], 0)
+                        self.assertEqual(view["textSizePx"] > 20, name == "large")
+                        self.assertEqual(view["lastLineInView"], view is left)
+                        self.assertEqual(view["lastBaselineInView"], view is left)
                     with Image.open(dest / (name + ".png")) as image:
                         self.assertEqual(image.size, (width, height))
                         self.assertEqual(image.getpixel((11, 20))[:3],
                                          (36, 88, 171) if i < 2 else (176, 55, 36))
                         self.assertEqual(image.getpixel((width//2+52, height//2))[:3], (34, 34, 34))
+                        for view, expected in [(left, True), (right, False)]:
+                            x, y, w, _ = view["rect"]
+                            bottom = y + view["lastBaseline"]
+                            band = image.crop((x, bottom-9, x+w, bottom+2)).convert("L")
+                            self.assertEqual(band.getextrema()[0] < 200, expected)
 
 
 if __name__ == "__main__":
