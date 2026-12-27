@@ -4,6 +4,14 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## 블로커의 벤치
+
+| [벤치의 용도 · 95초](examples/blokker/벤치의-용도.pptx) | [Head to Toe · 60초](examples/blokker/Head-to-Toe.pptx) |
+| --- | --- |
+| [![두 관객이 벤치에 올라가자 중앙의 세 글자도 일어선다](examples/blokker/seat-6.jpg)](examples/blokker/벤치의-용도.pptx) | [![객석으로 뻗은 손 옆에 제목이 세 줄로 서 있다](examples/blokker/toe-1.jpg)](examples/blokker/Head-to-Toe.pptx) |
+
+공연이 시작되자 쓸모가 바뀐 벤치들. [한국어 사진 강연 두 편과 영어 무성 오프닝 세 편](examples/blokker/README.md)을 같은 사진에서 만들었다. 개막 직전에는 [Please Take Your Seats](examples/blokker/Please-Take-Your-Seats.pptx), 사진전에서는 [How Big Is a Dance Floor?](examples/blokker/How-Big-Is-a-Dance-Floor.pptx)로 시작할 수 있다.
+
 ## 열차를 기다리는 두 가지 방법
 
 | [기다림의 넓이 · 13장](examples/wait/기다림의-넓이.pptx) | [여울역 · 12장](examples/wait/여울역.pptx) |
