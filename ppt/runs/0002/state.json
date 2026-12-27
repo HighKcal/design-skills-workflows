@@ -1,0 +1,28 @@
+{
+  "stage": "closed",
+  "id": "0002",
+  "inputs": {
+    "brief": "ca2c925168d6104b74709438b6d90bc825eaec55e83fe7ca6037d7c7f2c197fc",
+    "bench": "4f775ddb7c2ee566c238d09fab735eaf4e092434d6a72865988046aa9be08d7c",
+    "draft": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": null,
+  "started": "2026-12-27T09:23:13.279794+00:00",
+  "preview": "57ba7826b0d9609f83207b1957a3f6bb0c193c74b43ef2d2b6ccb26f838339f7",
+  "outputs": {
+    "after/out": "97338be8ea2bbfce7a084afcdfc3d454c3c4ba59397ffad12c88abe7cdb1c2fc",
+    "after/views": "32df9d72e7213d7dc21b6028b19d63038c70b96b798b1cdcb2b820fb1b5da912",
+    "before/out": "f00c19b8002d4f0231b10211295e4569178d966af778dbdd7c842a6217b5d9ad",
+    "before/views": "2ac898d1b4152ec351fa40ebb053e1b1e75ba1d13c778583c620a6fb879f7332",
+    "pair": "788343badfb9e846afd322d214e1b432164ef1de6316c2e8c82f82f5a0bb6c5e"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "422bd37befff2665574dff47a8f4af97663c7981cfd3e44e94d919ab9a112e2a",
+  "decision": "adopt",
+  "reason": "0001에서 첫 본문에 추천과 승인 조건을 함께 제시한 이점, 0002에서 두 삼각형을 한 화면에서 다시 판단할 기회를 두 AI 검토자가 각각 확인했다. review.md와 decision.md의 적용 범위로 채택한다.",
+  "next": "채택본을 기준으로 그림 설명 보존과 편집 후 다른 개체의 보존을 새로운 의뢰에서 시험한다.",
+  "ended": "2026-12-27T09:37:23.042464+00:00"
+}
