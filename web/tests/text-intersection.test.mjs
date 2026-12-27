@@ -29,3 +29,29 @@ for(const engine of ['chromium','firefox','webkit'])test(engine+' local collisio
     await assert.rejects(()=>textIntersections(page.locator('main p')),/distinct/)
   })
 })
+
+for(const engine of ['chromium','firefox','webkit'])test(engine+' separate a clipped fragment from its unmasked neighbor',async()=>{
+  await withBrowser(engine,async browser=>{
+    const page=await browser.newPage({viewport:screens[3]})
+    await page.setContent(`<!doctype html><style>
+      section{position:relative;font:18px/20px monospace}
+      b,em,strong{position:absolute;left:12px;top:20px}
+      b{width:1px;height:1px;white-space:nowrap;clip-path:inset(50%);overflow:hidden}
+      em{top:80px}strong+strong{top:80px}
+    </style><section>
+      <div><b><span>clipped text</span></b><em class="sr">real words</em></div>
+      <div><strong>first line</strong><strong>last line</strong></div>
+    </section>`)
+    await settle(page)
+    const read=()=>textIntersections(page.locator('section>div'))
+    const {pairs}=await read()
+    assert.equal(pairs.length,2)
+    assert.deepEqual(pairs.find(r=>r.y<60).insetClip,[true,false])
+    assert.equal(pairs.find(r=>r.y>60).insetClip,undefined)
+    await page.locator('b').evaluate(el=>el.style.clipPath='inset(40%)')
+    const second=(await read()).pairs
+    assert.equal(second.length,2)
+    assert.equal(second.some(r=>r.insetClip),false)
+    await page.close()
+  })
+})
