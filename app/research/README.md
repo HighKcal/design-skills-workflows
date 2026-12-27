@@ -91,6 +91,8 @@ bash research/env.sh qt -m research.quick tests/fixtures/Counter.qml --size 360 
 
 ## 익명 비교 페이지 실사용 검사
 
+선호를 묻는 정지 검토에는 [제시 순서와 개별 기록](order.md)을 함께 쓴다.
+
 ```bash
 python3 -B -m research.archive 0001 --rebuild
 bash research/env.sh node research/preview.mjs 0001
