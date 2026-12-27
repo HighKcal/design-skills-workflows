@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>줄바꿈 실험실 · 한글 조판</title>
+<style>
+:root{color-scheme:light;--ink:#171c28;--ink2:#495468;--line:#c5cbd6;--accent:#163bca;--paper:#f3f5f9;--pass:#096247;--fail:#a83119}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header,main,footer{width:min(1140px,92%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:42px 0 30px}
+h1,h2,p,ol,figure{margin:0}
+h1{letter-spacing:-.065em;font-size:clamp(36px,4vw,56px);line-height:1.22;font-weight:900}
+header p{margin-top:10px;color:var(--ink2);font-size:16px}
+header svg{width:156px;flex:none;color:var(--accent)}
+button,select,input,textarea{font:inherit;color:inherit;max-width:100%}
+button,select,input[type=range]{cursor:pointer}
+button,select,textarea{background:white;border:1px solid #8892a4;border-radius:5px;padding:8px 12px}
+button:hover,select:hover,textarea:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}
+button{font-size:14px;font-weight:600;min-height:42px}
+.controls{border-block:2px solid var(--ink);padding:22px 0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,1fr);gap:44px}
+fieldset{padding:0;border:0;min-width:0;margin:0}
+legend,label{padding:0;font-size:15px;font-weight:700}
+.samples{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+textarea{width:100%;display:block;min-height:68px;resize:vertical;line-height:1.45;word-break:normal}
+.adjust{display:grid;gap:14px;align-content:center}
+.adjust label{display:grid;align-items:baseline;grid-template-columns:1fr auto;gap:0 6px}.adjust input{grid-column:1/-1}
+output,.number,code{font:600 15px/1.5 "JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+output{color:var(--accent)}
+input[type=range]{accent-color:var(--accent);width:100%;height:28px;margin:3px 0 0}
+.comparisons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-block:26px 18px}
+figure{min-width:0}
+figcaption{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap}
+figcaption label{display:flex;align-items:center;gap:10px}
+figcaption label b{color:var(--accent);font:700 23px/1.15 "JetBrains Mono",monospace}
+select{font-size:15px;font-weight:600;min-height:42px}
+.result{font-size:14px;font-weight:700;color:var(--pass)}
+.result[data-spill]{color:var(--fail)}
+.viewport{display:grid;grid-template-columns:minmax(min-content,1fr);overflow:auto;background-color:#e4e8f0;background-image:radial-gradient(#aab4c8 .85px,transparent .85px);background-size:10px 10px;border:1px solid var(--line);padding-block:26px}
+.paper{width:var(--width,320px);justify-self:center;background:white;align-self:center;min-height:158px;box-shadow:0 3px 6px #1823450e;word-break:normal;overflow-wrap:normal}
+.measure{color:var(--ink2);font:500 12px/1.5 "JetBrains Mono",monospace;display:flex;align-items:center;gap:8px;padding:10px 16px 8px}
+.measure::before,.measure::after{content:'';flex:1;border-top:1px solid var(--line)}
+.clip{overflow-x:auto;padding:0 16px 18px}
+article{display:grid;grid-template-columns:1fr 72px;gap:12px;padding:14px 0;align-items:start;border-block:1px solid var(--ink)}
+h2{font:700 var(--size,24px)/1.5 "Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif}
+article span{color:var(--accent);font-size:16px;white-space:nowrap;text-align:right;line-height:1.5}
+code{white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;display:block;margin-top:13px;color:var(--ink2);font-size:13px;font-weight:500}
+.note{color:var(--ink2);font-size:14px;padding-bottom:20px}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:start;gap:20px;padding:18px 0 30px;font-size:14px;color:var(--ink2)}
+footer button{flex:none}
+.sr{position:absolute;padding:0;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+@media(max-width:840px){.comparisons{grid-template-columns:1fr;gap:24px}.controls{gap:24px}header svg{width:112px}.viewport{padding-block:20px}}
+@media(max-width:680px){
+ header{padding:24px 0 18px}header svg{display:none}header p{font-size:14px}
+ .controls{grid-template-columns:1fr;gap:18px;padding:16px 0}
+ .adjust{grid-template-columns:1fr 1fr;gap:20px}.adjust label{font-size:14px}output{font-size:13px}
+ .samples{gap:5px}.samples button{padding-inline:10px}
+ .comparisons{margin-top:20px}figcaption{gap:8px}figcaption label{gap:7px}
+ .viewport{padding-block:14px}.paper{min-height:0}footer{flex-wrap:wrap}
+ select{font-size:14px;padding-inline:8px}code{margin-top:8px}
+}
+
+.clip:focus-visible,.viewport:focus-visible{outline-offset:-3px}
+@media(max-width:360px){
+ .viewport{margin-inline:-4vw;border-inline:none}
+ .adjust{gap:14px}.adjust label{min-width:0;font-size:13px}
+ .result{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>줄바꿈 실험실</h1>
+    <p>같은 문구를 두 가지 방식으로 조판해 보세요. 긴 제목 옆에 공개 상태가 남아 있나요?</p>
+  </div>
+  <svg viewBox="0 0 156 84" aria-hidden="true" fill="none" stroke="currentColor">
+    <path d="M2 3H153 M2 42H153 M2 81H153 M3 2V82 M42 2V82 M81 2V82 M120 2V82" stroke-dasharray="2 3" stroke-width=".9"/>
+    <path d="M9 12H25Q25 29 10 34 M31 9V36 M31 21H37 M51 12V33H67 M71 9V36 M71 21H76 M89 12H105 M89 12V33H105 M110 9V36 M110 21H115 M9 51H23V60H9V71H25 M31 48V75 M31 60H37" stroke-width="4"/>
+    <path d="M135 15V52Q135 62 124 62H58 M71 50L57 62L71 74" stroke-width="5"/>
+  </svg>
+</header>
+<main>
+<form id="lab">
+  <div class="controls">
+    <fieldset>
+      <legend>비교할 문구</legend>
+      <div class="samples" id="samples"></div>
+      <textarea aria-label="직접 입력" id="copy" rows="2" maxlength="120" spellcheck="false"></textarea>
+    </fieldset>
+    <div class="adjust">
+      <label for="width"><span>모의 화면 폭</span> <output for="width" id="widthOut">320 px</output>
+        <input type="range" id="width" min="240" max="480" step="8" value="320">
+      </label>
+      <label for="size"><span>제목 크기</span> <output for="size" id="sizeOut">24 px</output>
+        <input type="range" id="size" min="14" max="32" value="24">
+      </label>
+    </div>
+  </div>
+  <div class="comparisons" id="examples"></div>
+  <p id="summary" class="sr" role="status"></p>
+  <p class="note">넘침은 제목과 상태가 배정된 행 너비를 초과한 길이입니다. 표본 안을 좌우로 스크롤해 가려진 부분을 볼 수 있습니다.</p>
+</form>
+</main>
+<footer>
+  <p>행 양옆 여백은 16px씩, 상태 칸은 72px, 열 간격은 12px입니다.<br>글꼴과 브라우저에 따라 줄이 달라집니다.</p>
+  <button type="reset" form="lab">처음으로</button>
+</footer>
+<template id="panel">
+  <figure>
+    <figcaption><label><b></b><select></select></label><span class="result"></span></figcaption>
+    <div class="viewport">
+      <div class="paper">
+        <div class="measure"></div>
+        <div class="clip">
+          <article><h2></h2><span>공개 자료</span></article>
+        </div>
+      </div>
+    </div>
+    <code></code>
+  </figure>
+</template>
+<script>
+const modes = {
+  normal: ['기본 줄바꿈', 'word-break: normal;'],
+  keep: ['어절 유지', 'word-break: keep-all;'],
+  legacy: ['어절 + break-word', 'word-break: keep-all;\noverflow-wrap: break-word;'],
+  flexible: ['어절 + anywhere', 'word-break: keep-all;\noverflow-wrap: anywhere;'],
+  bounded: ['최소 폭 해제', 'word-break: keep-all;\noverflow-wrap: break-word;\nmin-inline-size: 0;']
+}
+const samples = [
+  ['일반 제목', '돌담 너머 오래된 작업실을 찾아서'],
+  ['긴 기관명', '해양환경공동체기록보존관리위원회'],
+  ['영문 코드', 'TIDALOBSERVATORY2031LETTERPRESS08']
+]
+const id = name => document.getElementById(name)
+const buttons = samples.map(([label,text]) => {
+  const b = document.createElement('button')
+  b.type='button'
+  b.textContent=label
+  b.onclick=()=>{ id('copy').value=text; draw() }
+  id('samples').append(b)
+  return b
+})
+const panels = ['A','B'].map((name,index) => {
+  const figure = id('panel').content.querySelector('figure').cloneNode(true)
+  const select = figure.querySelector('select')
+  figure.querySelector('b').textContent=name
+  select.setAttribute('aria-label',name+' 줄바꿈 방식')
+  for (const [key, [label]] of Object.entries(modes)) {
+    const initial=key===(index ? 'flexible':'keep')
+    select.add(new Option(label,key,initial,initial))
+  }
+  id('examples').append(figure)
+  return {name,figure,select}
+})
+let frame, announcement
+function draw(){
+  const width=id('width').value
+  const size=id('size').value
+  const text=id('copy').value
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',samples[i][1]===text))
+  id('widthOut').textContent=width+' px'
+  id('sizeOut').textContent=size+' px'
+  id('lab').style.setProperty('--width',width+'px')
+  id('lab').style.setProperty('--size',size+'px')
+  for(const {figure,select} of panels) {
+    const css=modes[select.value][1]
+    const title=figure.querySelector('h2')
+    title.style.cssText=css
+    title.textContent=text
+    figure.querySelector('code').textContent=css
+    figure.querySelector('.measure').textContent=width+' px'
+    figure.querySelector('.clip').scrollLeft=0
+    figure.querySelector('.viewport').scrollLeft=0
+  }
+  cancelAnimationFrame(frame)
+  frame=requestAnimationFrame(measure)
+}
+function measure(){
+  const details=[]
+  for (const {name,figure} of panels) {
+    const row=figure.querySelector('article')
+    const result=figure.querySelector('.result')
+    for (const [selector,part] of [['.viewport','화면 전체'],['.clip','제목과 공개 상태']]){
+      const area=figure.querySelector(selector)
+      if(area.scrollWidth>area.clientWidth+1){
+        area.tabIndex=0
+        area.setAttribute('role','region')
+        area.setAttribute('aria-label',name+' '+part+' 좌우로 스크롤')
+      }else{
+        for(const attr of ['tabindex','role','aria-label'])area.removeAttribute(attr)
+      }
+    }
+    const spill=Math.max(0,row.scrollWidth-row.clientWidth)
+    result.toggleAttribute('data-spill',spill>0)
+    result.textContent=spill ? spill+'px 넘침' : '폭 안에 맞음'
+    details.push(name+' '+result.textContent)
+  }
+  clearTimeout(announcement)
+  announcement=setTimeout(()=>{id('summary').textContent=details.join(', ')},200)
+}
+id('copy').defaultValue=samples[1][1]
+id('lab').oninput=draw
+id('lab').onreset=()=>requestAnimationFrame(draw)
+window.addEventListener('resize',measure)
+draw()
+document.fonts.ready.then(measure)
+</script>
+</body>
+</html>
