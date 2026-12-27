@@ -4,6 +4,16 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## 지구돋이 사진전 · 같은 주제로 다른 개막 만들기
+
+| [어두운 극장](examples/earthrise/지구가-뜨는-쪽.pptx) | [종이 사진집](examples/earthrise/지구가-뜨던-날.pptx) | [주홍색 포스터](examples/earthrise/90도.pptx) |
+| --- | --- | --- |
+| [![제목 가운데서 떠오른 지구](examples/earthrise/gallery/cinema-1.jpg)](examples/earthrise/지구가-뜨는-쪽.pptx) | [![흑백 사진을 크게 인화한 표지](examples/earthrise/gallery/book-1.jpg)](examples/earthrise/지구가-뜨던-날.pptx) | [![지구로 만든 도 기호](examples/earthrise/gallery/poster-1.jpg)](examples/earthrise/90도.pptx) |
+
+[3장과 4장이 이어지는 방식 비교](examples/earthrise/README.md) · 각 5장, 한국어 90초 진행안. 제목과 사진을 따로 고칠 수 있다. 가장 독창적인 장면과 야간 상영에 어울리는 장면이 갈린 [독립 AI 비평](examples/earthrise/observations.md)을 반영했다. 실제 관객 조사는 미실시다.
+
+[윌리엄 앤더스 촬영, 아폴로 8호](examples/earthrise/README.md#세-번의-촬영과-네-개의-파일). Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center.
+
 ## 바로 써 보기
 
 압축 파일을 풀면 `audience-pptx/SKILL.md`와 `scripts/inspect_deck.py`가 나온다. 스킬을 지원하는 작업 환경에 **폴더 전체**를 제공한다. 스킬을 직접 지정하고 원자료를 첨부한 뒤 다음처럼 요청할 수 있다.
@@ -28,6 +38,7 @@ python3 exports/0002/scripts/inspect_deck.py runs/0003/after/out/deck.pptx --jso
 | 위성사진을 이용한 과학 강연 | [섬의 위치를 유지하는 안](runs/0004/before/out/deck.pptx) · [빈틈을 확대하는 안](runs/0004/after/out/deck.pptx) · [비교 결과](runs/0004/decision.md) · 각각 4장. 사진에 남은 물길과 관측 기록에서 구한 수면 높이 차를 구별한다. |
 | 혼자 읽는 운영 제안 | [이동 수선소](examples/이동-수선소.pptx) · [데이터 수정 안내](examples/repair.md) · 4장. 표와 차트를 나란히 읽고 승인 조건을 확인한다. 한 건을 더 완료하면 추천 장소가 바뀌는 재집계 실험을 포함한다. |
 | 새 그림으로 배우는 순서 | [다음 그림을 짚는 수업](runs/0005/before/out/deck.pptx) · [그림 아래에 순서를 적은 수업](runs/0005/after/out/deck.pptx) · [게시판 한 장으로 푼 결과](runs/0005/decision.md) · 두 벌 각 5장. 방금 본 그림과 가장 오래전에 본 그림을 구별한다. |
+| 영어 이사회 자료 | [연간·계절 순위 비교](runs/0006/before/out/deck.pptx) · [일정 변경 예시](runs/0006/after/out/deck.pptx) · [검토와 집계](runs/0006/decision.md) · 두 벌 각 5장. 공원 방문 기록 2년치를 차트에서 편집하고 마지막 장으로만 다른 공원과 날짜를 고를 수 있다. |
 
 한글 예제는 Noto Sans CJK KR 또는 Noto Serif CJK KR로 제작했다. Ubuntu에서 저작 미리보기, 재개봉, LibreOffice Impress·Poppler의 실제 저장본 렌더 및 수정 사본을 확인했다. **실제 현장과 Microsoft PowerPoint에서의 실행, 화면 낭독기, 새 자료에 대한 사람의 선호는 확인하지 않았다.** 위 비교의 독립 검토자는 AI다. [실제 공연과 시청자 반응 조사](research/audience.md)는 별도 기록이다.
 
