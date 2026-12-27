@@ -1,0 +1,28 @@
+{
+  "stage": "closed",
+  "id": "0003",
+  "inputs": {
+    "brief": "88878305fac9ea6ae18a3b7dd7ffbf3c0437a81f2f63f3d8f491ef7ad3f016da",
+    "bench": "c13511993d4590320c54ed1fa8afe03aa76621a131ce8dcc31c55f37a4e669a2",
+    "draft": "afa4f23b7e1f5e176f04c5727550e5a225d6665e9aff4ed3730fb5fb96a33cb0"
+  },
+  "baseline": null,
+  "started": "2026-12-27T09:43:14.162580+00:00",
+  "preview": "9c643599c708fbc5abf60e5c2c494a35b927c5749eab12060762c034bc244ee2",
+  "outputs": {
+    "before/out": "13addc4f74ad9ad3755ae12d3b5e36c828637693ccb26f6ce5363af7e532ac6b",
+    "before/views": "d8da1b07056deb17adc36b6ec40dff27d7b68311cfa4d78d659db611f1e638fd",
+    "after/out": "40ccefbf7b764475918ce01958c859cad000a2a622fbae526b94fd91686b1a0b",
+    "after/views": "5a224abf1580a660dc0d4b583084a0288b29392ea5ebe0100a25bc0656d4dabd",
+    "pair": "b2ee0f64068d4f896cb8efb22018d6ed684ea542975935104ee511267d238a54"
+  },
+  "order": [
+    "before",
+    "after"
+  ],
+  "review": "bfa84d74ee9d3882dc89483c7aedc1fb7f05d7fae3ac705430bd2f74e106058c",
+  "decision": "hold",
+  "reason": "runs/0003/review.md에서 B의 마지막 한 칸 판독과 취소 예측이 앞섰다. 필수 동작은 동률이고 마우스 뒤 방향키가 누락되는 손실을 확인했다. 반복 우세가 부족하다.",
+  "next": "같은 후보를 다른 독립 과제에 적용한다. 입력 수단을 바꾸는 순간과 초점 복귀를 후속 예제에서 점검한다.",
+  "ended": "2026-12-27T10:01:52.734238+00:00"
+}
