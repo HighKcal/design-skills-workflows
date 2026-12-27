@@ -23,4 +23,4 @@
 - 3개 독립 조사와 총괄의 [실운영 사례 대조](research/photo-sequence.md)에서 사진의 순서와 중간 여백 변화, 장소의 분위기, 작은 화면의 잘린 날짜를 확인했다. work/art/main의 facts.log, prose.log, gaps.log는 로컬 진단이다. [설명문 판별](research/routing/photos.json)은 두 AI가 20건씩 기대와 일치했다. 자동 호출은 미확인이다.
 - [단일 화면 대조](research/framing/pilot.md)를 afb24eb에서 먼저 공개했다. work/framing-readers/pilot-9Qlt5D와 work/art/main/tickets의 6장을 각각 다른 대화에서 한 번씩 읽은 [결과](research/framing/pilot-results.md)다. 세 단서 중 하나만 잘려도 나방을 고를 수 있었고, 사진이 없어도 글에서 세 답을 알 수 있었다.
 - 6ad4d9f 원격 확인. 두 독립 검토의 [축척·해상도·전환 반례](research/framing/counterexamples.md)를 검산하고 지침과 연구 절차를 보완했다. 원문·실행은 work/art/applic와 work/art/main의 draft-v1, density·delay 기록을 참고한다.
-- **새 비교 과제 work/art/objects, story는 제작 지침 선확정 전 열지 않는다.** W4 지침을 작성해 독립 점검하고 서명을 먼저 공개한다. 이후 새 입력과 출처를 확인한다. 벤치마크 반례를 시험하고 판정 조건을 확정한 뒤에만 회차를 연다.
+- 33cbc7d 원격 확인. [제작 지침 선확정](research/REGISTRY.md)의 0004 draft 서명을 확인한다. 해당 서명 공개 후 work/art/objects와 story의 새 과제를 열고 원문과 권리를 재확인한다. 초안은 건드리지 않는다. 평가 방법과 조건을 먼저 검산하고 회차를 연다. 아직 0004를 시작하지 않았다.
