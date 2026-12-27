@@ -1,0 +1,28 @@
+{
+  "stage": "closed",
+  "id": "0007",
+  "inputs": {
+    "brief": "8b5831fc4e55c42b455bcb8b3c33e64c504618d15de69d31419496438886ae5b",
+    "bench": "c7108847a5198f7bfe868eac232b2d5f6d984e675753939f1cb93d0826cb70f2",
+    "draft": "7c7d41d72669213dca37920a16c17da9ca4bef3ba4bac52a882a495f7e5c322b"
+  },
+  "baseline": null,
+  "started": "2026-12-27T13:33:45.845308+00:00",
+  "preview": "f7d6c5d087825e440814bb7920fe73c4c58d3fff303e032a33a4c38c594c199e",
+  "outputs": {
+    "after/out": "d525537f4bd9231f7a6444abfaf018d45ea6dca962430d76058855ec5eb5d33a",
+    "after/views": "c270333c4249575652f75beccc1f3c309c01e57165151ca4ce67386d62571cc7",
+    "before/out": "e053ab16d408179a8fa85145477feea72920dff7a5807bf2a32f633a778f19bf",
+    "before/views": "63762e591b6ba0889864f1b4015a2a523952c87ddd92b82c59053445dfedc2e4",
+    "pair": "693250bf928d9b6cb449dbbf9e72ce6c6e396aaaf8042b900c92c9ad46dcd7f7"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "b8cbd193488351368459d7b4f374f16712fc7d38a5effbc47bdd933b13d1d374",
+  "decision": "hold",
+  "reason": "0007의 두 순서 정지 검토와 직접 사용·구현 모두 A(네 번째 후보)를 선호했다. 복귀 단서를 명확히 읽었고 두 안의 표시 복귀는 성공했다. runs/0007/review.md. 아직 이 지문으로 새 과제 한 건에서만 우세해 보류한다.",
+  "next": "같은 후보로 미열람 Flutter 의뢰를 한 차례 더 비교한다. 표식의 위치가 픽셀로 정확히 닿지 않는 경우와 천 위 잘림 안내는 별도 후속 앱에서 검증한다.",
+  "ended": "2026-12-27T13:53:05.856343+00:00"
+}
