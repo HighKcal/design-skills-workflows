@@ -2,6 +2,8 @@
 
 Linux x86_64의 Flutter 테스트 셸에서 실제 위젯을 컴파일하고 [WidgetTester](https://api.flutter.dev/flutter/flutter_test/WidgetTester-class.html)로 조작한다. 한 실행 안에서 창 크기·글꼴·입력 상태를 바꾼다. 한국어 화면, 터치가 닿은 위치와 결과, 애니메이션 중간 장면, 키보드 초점과 접근성용 의미 정보를 나눠 본다.
 
+기존 앱의 `main()`을 일반 창에서 직접 조작하려면 [Flutter Linux 창](desktop.md)을 사용한다. 같은 실행 파일을 독립 가상 화면에서 열어 마우스·키·창 크기와 AT-SPI 정보도 검사할 수 있다.
+
 ## 시작하기
 
 모든 명령은 저장소의 `app/`에서 실행한다. 이 환경은 Ubuntu x86_64, Python 3.14.4, Pillow, curl이다. 첫 준비 때 359,638,935바이트를 내려받는다. 실행용 파일과 임시 결과까지 1 GB 이상 여유 공간을 권한다.

@@ -134,9 +134,9 @@ bash research/env.sh node research/storage-probe.mjs 8
 
 [Compose 실행과 측정 한계](compose/README.md)에서 CPU 렌더링과 터치·키보드·글자·가변 창 검사를 재현한다. 같은 JVM에서 여러 창 크기를 오가고 두 번째 독립 JVM으로 픽셀과 접근성용 의미 정보의 일치까지 점검할 수 있다. 실제 한글 입력기나 Android 기기와 구분한다.
 
-## Flutter 위젯
+## Flutter 위젯과 Linux 창
 
-[Flutter 3.50.4의 테스트 셸](flutter/README.md)에서 실제 위젯을 띄우고 논리 좌표의 터치·키·편집·크기 전환을 재생한다. `bash research/env.sh python3 -B -m research.flutter.setup`으로 설치한 뒤 `bash research/env.sh python3 -B -m unittest tests.flutter_test tests.crossing_test -v`로 검증한다. 스위치와 부분 선택, 접힌 입력란, 투명한 터치 가림, 화면 일부만 보이는 목록을 대조한다. Android·iOS 실제 기기 실행은 별도다.
+[Flutter 3.50.4의 테스트 셸](flutter/README.md)에서 실제 위젯을 띄우고 논리 좌표의 터치·키·편집·크기 전환을 재생한다. `bash research/env.sh python3 -B -m research.flutter.setup`으로 설치한 뒤 `bash research/env.sh python3 -B -m unittest tests.flutter_test tests.crossing_test -v`로 검증한다. 스위치와 부분 선택, 접힌 입력란, 투명한 터치 가림, 화면 일부만 보이는 목록을 대조한다. [일반 GTK 3 창](flutter/desktop.md)으로 실행하고 전용 X 서버와 AT-SPI 버스로 보이는 결과와 접근성 정보를 대조한다. Android·iOS 실제 기기 실행은 별도다.
 
 ## 경기 점수판의 입력 검증
 

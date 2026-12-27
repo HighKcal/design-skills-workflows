@@ -60,14 +60,15 @@ def runtime_hash(root):
     return result.hexdigest()
 
 
-def fetch(name):
-    spec = SOURCES[name]
+def fetch(name, *, spec=None, downloads=DOWNLOADS):
+    if spec is None:
+        spec = SOURCES[name]
     check(re.fullmatch(r"[A-Za-z0-9._%+-]+", name) and name not in (".", ".."), name)
     check(spec["url"].startswith(("https://storage.googleapis.com/flutter_infra_release/",
           "https://raw.githubusercontent.com/google/fonts/", "https://pub.dev/api/archives/",
           "https://codeload.github.com/flutter/flutter/tar.gz/")), "Unknown artifact source")
-    path = local(DOWNLOADS / name)
-    with TemporaryDirectory(dir=DOWNLOADS) as folder:
+    path = local(downloads / name)
+    with TemporaryDirectory(dir=downloads) as folder:
         temp = path if path.exists() else Path(folder) / name
         if temp != path:
             subprocess.run(["curl", "-q", "-fsSL", "--proto", "=https", "--proto-redir", "=https",

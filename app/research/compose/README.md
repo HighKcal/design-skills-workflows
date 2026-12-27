@@ -60,7 +60,7 @@ bash research/env.sh python3 -B -m research.compose.window tests/fixtures/compos
 
 ### 테스트 전용 창
 
-[창 실행기](window.py)의 `--exercise`는 별도의 [Xvfb](https://manpages.debian.org/trixie/xvfb/xvfb-run.1.en.html)를 [bubblewrap](https://manpages.debian.org/trixie/bubblewrap/bwrap.1.en.html) 안에서 시작한다. 이 환경의 `/usr/bin`에 bwrap, Xvfb, xvfb-run, xauth, xdotool이 있고 Python Pillow가 XCB를 지원한다. 네트워크·프로세스·IPC와 X 소켓·인증 파일을 분리한다. 테스트용 창 서버는 GLX를 끄고, Compose는 CPU 소프트웨어 렌더러를 쓴다. [입력 담당 코드](virtual.py)는 전용 실행 경로와 새 창의 PID·제목·경계를 확인하고 [xdotool](https://manpages.debian.org/trixie/xdotool/xdotool.1.en.html)로 해당 세션에서만 입력한다. 준비에 실패하면 검사를 중단한다. 기존 사용자 디스플레이로 전환하지 않는다.
+[창 실행기](window.py)의 `--exercise`는 [공통 실행기](../xdisplay.py)를 통해 별도의 [Xvfb](https://manpages.debian.org/trixie/xvfb/xvfb-run.1.en.html)를 [bubblewrap](https://manpages.debian.org/trixie/bubblewrap/bwrap.1.en.html) 안에서 시작한다. 이 환경의 `/usr/bin`에 bwrap, Xvfb, xvfb-run, xauth, xdotool이 있고 Python Pillow가 XCB를 지원한다. 네트워크·프로세스·IPC와 X 소켓·인증 파일을 분리한다. 테스트용 창 서버는 GLX를 끄고, Compose는 CPU 소프트웨어 렌더러를 쓴다. [입력 담당 코드](../window_worker.py)는 전용 실행 경로와 새 창의 PID·제목·경계를 확인하고 [xdotool](https://manpages.debian.org/trixie/xdotool/xdotool.1.en.html)로 해당 세션에서만 입력한다. 준비에 실패하면 검사를 중단한다. 기존 사용자 디스플레이로 전환하지 않는다.
 
 ```bash
 bash research/env.sh python3 -B -m research.compose.window tests/fixtures/compose/App.kt \

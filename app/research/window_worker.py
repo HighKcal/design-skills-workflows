@@ -1,4 +1,4 @@
-"""Xvfb-only worker for window.py, copied into a fresh, private mount namespace."""
+"""Xvfb-only worker for xdisplay.py, copied into a fresh, private mount namespace."""
 import json
 import os
 from pathlib import Path
@@ -18,9 +18,58 @@ def xdo(*args):
     return check_output(["/usr/bin/xdotool", *map(str, args)], timeout=4, text=True).strip()
 
 
+def reader(pid, title):
+    """Run only on the private D-Bus session after validating the X window."""
+    require(os.getenv("XDG_RUNTIME_DIR") == "/tmp/user" and os.getenv("DBUS_SESSION_BUS_ADDRESS"),
+            "Expected the isolated GTK session")
+    import gi
+    gi.require_version("Atspi", "2.0")
+    from gi.repository import Atspi, GLib
+
+    require(Atspi.init() == 0, "Cannot initialize AT-SPI")
+    Atspi.set_timeout(2500, 3500)
+    ctx = GLib.MainContext.default()
+
+    def snapshot():
+        for _ in range(512):
+            if not ctx.pending():
+                break
+            ctx.iteration(False)
+        desktop = Atspi.get_desktop(0)
+        apps = [desktop.get_child_at_index(i) for i in range(desktop.get_child_count())]
+        owners = [a for a in apps if a.get_process_id() == pid]
+        require(len(owners) == 1 and owners[0].get_child_count() == 1, "Expected one app and frame")
+        frame = owners[0].get_child_at_index(0)
+        require(frame.get_name() == title, "Unexpected AT-SPI frame")
+        rows = []
+
+        def visit(node, parent, depth):
+            index = len(rows)
+            require(index < 4096 and depth < 128, "AT-SPI tree too large")
+            node.clear_cache()
+            states = sorted(s.value_nick for s in node.get_state_set().get_states())
+            # This GI binding only exposes the older name API. Localized names can be empty.
+            actions = ([Atspi.Action.get_action_name(node, k)
+                        for k in range(Atspi.Action.get_n_actions(node))]
+                       if node.get_action_iface() else [])
+            label = node.get_name() if parent is not None else ""
+            value = Atspi.Text.get_text(node, 0, -1) if node.get_text_iface() else None
+            rows.append(dict(parent=parent, role=node.get_role_name(), name=label,
+                             states=states, actions=actions, text=value))
+            count = node.get_child_count()
+            require(count >= 0, "Invalid AT-SPI child count")
+            for k in range(count):
+                visit(node.get_child_at_index(k), index, depth + 1)
+
+        visit(frame, None, 0)
+        return rows
+
+    return snapshot
+
+
 def replay(work, process):
     def alive():
-        require(process.poll() is None, "The Compose process exited early")
+        require(process.poll() is None, "The app process exited early")
 
     def until(probe, message, seconds=4):
         deadline = time.monotonic() + seconds
@@ -36,7 +85,7 @@ def replay(work, process):
     ready = work / "ready"
     api = until(lambda: ready.read_text().strip() if ready.is_file() else "",
                 "Window did not render", 15)
-    require(api in ("SOFTWARE", "SOFTWARE_FAST"), "Unexpected rendering backend " + api)
+    require(api in job["backends"], "Unexpected rendering backend " + api)
 
     def find():
         try:
@@ -46,7 +95,7 @@ def replay(work, process):
 
     window = until(find, "Window not visible")
     require(window.isnumeric() and xdo("getwindowpid", window) == str(process.pid),
-            "Expected exactly one window owned by the new Compose process")
+            "Expected exactly one window owned by the new app process")
 
     def geometry():
         record = xdo("getwindowgeometry", "--shell", window)
@@ -75,6 +124,7 @@ def replay(work, process):
     xdo("windowfocus", "--sync", window)
     # Start clear of the client. Preserve the pointer between subsequent actions.
     xdo("mousemove", 2290, 2290)
+    snapshot = reader(process.pid, job["title"]) if job["atspi"] else None
 
     def move(x, y):
         xdo("mousemove", "--window", window, x, y)
@@ -110,6 +160,9 @@ def replay(work, process):
             image = ImageGrab.grab(bbox=(x, y, x + w, y + h), xdisplay=os.environ["DISPLAY"])
             require(image.size == (w, h), "Window capture size mismatch")
             image.save(work / "shots" / (value + ".png"))
+            if snapshot:
+                nodes = snapshot()
+                (work / "shots" / (value + ".json")).write_text(json.dumps(nodes, ensure_ascii=False))
         else:
             raise ValueError(op)
         if op not in ("wait", "shot", "resize"):
@@ -122,7 +175,7 @@ if __name__ == "__main__":
     # Never fall back to a shared graphical session.
     require(os.environ.get("DISPLAY") == ":99" and os.environ.get("PRIVATE_XVFB") == str(base)
             and (base / "socket" / "studio").is_file() and (base / "socket" / "studio").samefile("/tmp/studio"),
-            "Launch through research.compose.window in a fresh private display")
+            "Launch in a fresh private display using --exercise")
     with Popen(sys.argv[1:]) as owner:
         try:
             replay(base, owner)
