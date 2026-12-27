@@ -1,0 +1,7 @@
+# How to read visits.csv
+
+The 72 rows come from the National Park Service (NPS) [IRMA public visitation report](https://irmaservices.nps.gov/v3/rest/stats/visitation?unitCodes=GRCA,ZION,ACAD&startMonth=1&startYear=2023&endMonth=12&endYear=2024) for Grand Canyon (GRCA), Zion (ZION) and Acadia (ACAD), January 2023 through December 2024. The column recreation_visits contains the monthly RecreationVisitors field. The [2023](https://doi.org/10.36967/2304344) and [2024](https://doi.org/10.36967/2310175) NPS statistical abstracts list calendar-year totals in Table 4. The [statistical data package](https://irma.nps.gov/DataStore/Reference/Profile/2316688) lists CC0 1.0.
+
+[NPS counting definitions](https://www.nps.gov/subjects/socialscience/statistics-faq.htm) describe recreation visits as estimated entries for recreation, including day visits and visits with overnight stays. The counting rule allows at most one entrance per person per park per day. People can be counted again on return visits on different days. The data do not identify distinct individuals or measure attraction attendance. [Counting methods and estimates](https://www.nps.gov/subjects/socialscience/visitor-use-statistics-dashboard.htm) can vary among parks.
+
+These are historical observations. No information is supplied on whether visitors pass a particular location, would take a workshop, or could attend on any given day. Staffing, costs, approvals and location availability still need to be checked. The program name, choice rule and workshop are hypothetical.

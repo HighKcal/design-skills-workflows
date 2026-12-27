@@ -1,9 +1,9 @@
-# 방과 후 수업에서 그림 네 장을 가지고 해 보는 실험
+# One traveling print workshop, three possible parks
 
-중학교 1학년에게 ‘새 도감 앱은 방금 본 그림을 어떻게 기억할까?’를 설명할 한국어 PowerPoint **표지 포함 5장**을 만들어 주세요. 3분 30초 동안 제가 직접 진행합니다. 컴퓨터 용어를 몰라도 좋고 아이들이 다음 일을 맞혀 볼 시간이 있었으면 합니다. 수업을 안 들은 짝이 가져가 자기 차례를 해 볼 수 있게 마지막 한 장만 학급 게시판에도 올릴 겁니다.
+Please make an **English PowerPoint of five slides including the cover** for the directors of Field Press, a fictional arts nonprofit. They will read it on their own. We can bring our traveling print workshop to one US national park for three consecutive calendar months. Recommend the park and date window to pursue first. This is a planning exercise. We have no agreement with any park.
 
-제가 만든 연습용 도감에는 최근에 연 **서로 다른 그림 세 점**만 남기는 줄이 있어요. 맨 왼쪽이 가장 최근입니다. 줄에 있는 그림을 다시 열면 그 그림을 맨 앞으로 옮기고 나머지끼리의 순서를 유지합니다. 줄에 없는 그림을 열면 맨 앞에 넣고 네 점이 될 때만 맨 뒤를 뺍니다. 줄에서 빠져도 원본은 도감에 남습니다.
+Use the monthly recreation visits in visits.csv as a rough indicator of potential exposure. A run could start on the first day of **April, May, June, July, August or September**. For each park and start month, take the sum for the three months in 2023 and the sum for the same months in 2024. Use the **lower of those two totals** as our comparison figure. Pick the largest figure. Please show the closest alternative, what we give up if we take it, and how the other parks compare. A colleague argues for the park with the most visits in 2024 as a whole. Address that argument.
 
-오늘은 줄이 왼쪽부터 **파랑어치, 홍학, 올빼미**인 상태에서 시작하세요. 먼저 올빼미를 다시 열고 다음에 독수리를 엽니다. 누가 왜 줄에서 빠지는지, 누군가 다른 그림을 골라도 스스로 다음 줄을 만들 수 있는지 보고 싶습니다. 예시의 결말을 미리 들려주지 마세요.
+The venue team will forward **only the final slide** to organizers who may find some parks or start dates unavailable. They need to choose again from what is left using the same rule without opening the CSV.
 
-첨부한 네 그림을 실제로 사용하고 그림과 글은 제가 나중에 바꿀 수 있어야 합니다. 화면만 봐도 그림을 구별할 수 있게 해 주세요. 제가 무엇을 말하고 언제 기다릴지, 그림 출처는 발표자 노트에 부탁합니다. 그림별 저장용 설명도 남겨 주세요.
+Give us a clear view of the seasonal patterns in an editable PowerPoint chart and a table we can revise. Keep the figures, underlying chart data and text editable. Include the basis for your recommendation and any important limits on the page where we need them. Put detailed sources and calculation notes in the PowerPoint. The two attachments contain the evidence.

@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0006",
+  "inputs": {
+    "brief": "dd208752ef747e687766403cb3b729bf9cba946467e092b80196cef688eb2a97",
+    "bench": "7debf5290713670562957275c05bfaeee6f858b4f59cf79ced325eceb441a2f8",
+    "draft": "5e7fc05916155626581c800b9e6632b34ed5f23a9c0dc92e78b0d236b27f04b1",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-27T10:49:31.019402+00:00",
+  "preview": "e8f8b445970ca41c75e7c439dad1b74037fef8c5bfcf68c43553aa184caad5be",
+  "outputs": {
+    "before/out": "c9e4c213455c1a611b74ad8db1ee820080b746c035e500593a703429a7166da7",
+    "before/views": "c3c2da97760aacedbdc23e688e5fa2b50777fe52e922ad1a73f9c3f8133a6e3a",
+    "after/out": "c0e542893e3cbe3253b75b6539f5f113788db263c28524211e274345433a760f",
+    "after/views": "95cb7cb99d9e189b723cd6887a9e0f4becd929bc34f260422ddcdf6a0dec74ce",
+    "pair": "619c2c7ba8b8c05eb9e0667c5b6bc267a74788ff7df1cee2332286acfc14a59f"
+  },
+  "order": [
+    "before",
+    "after"
+  ],
+  "review": "efe08889da2d2f2c3983203a69f467c0355178c7f7b2b923e562b4037ee4489e",
+  "decision": "hold",
+  "reason": "runs/0006/decision.md와 review.md. 양쪽 모두 세 가지 변경에 대응했고 연간 순위와 석 달의 다른 기준을 구별했다. 0005와 0006에 걸친 후보의 고유한 우세는 확인되지 않았다.",
+  "next": "자동 넘김과 말할 시간, 정지 화면 검사의 차이를 재현한다. 기준 0002를 유지한다.",
+  "ended": "2026-12-27T11:07:28.849050+00:00"
+}
