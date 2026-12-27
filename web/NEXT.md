@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-27 14:11 UTC. **web/ 전담, 0004 making, 기준은 제작 스킬 미사용.** 채택본·seed·배포본 없음. 루트에서 web/만 Git 상태와 두 diff를 확인한 다음, web/에서 `python3 lab.py status`와 `./with-env python3 -m research.history`를 대조한다. 같은 회차를 다시 시작하지 않는다.
+2026-12-27 14:27 UTC. **web/ 전담, 0004 reviewing, 기준은 제작 스킬 미사용.** 채택본·seed·배포본 없음. 루트에서 web/만 Git 상태와 두 diff를 확인한 다음, web/에서 `python3 lab.py status`와 `./with-env python3 -m research.history`를 대조한다. 같은 회차를 다시 시작하지 않는다.
 
 ## 결정과 근거
 
@@ -35,3 +35,9 @@
 - 14:00 UTC에 arch 완료. soil까지 여덟 제작자를 모두 배정했다. work/0004/main/times.md로 완료를 확인한다. 먼저 완료한 tide, reed, clay, loom, arch의 원본 사본과 동결 자료를 대조했다. 현재 0004 making이며 중복 배정하지 않는다.
 - 14:01 UTC wave 완료, 동일성 확인. 여섯 원본을 수집했다. objects1 화면 예행은 work/0004/exposures-4e8psd. 최초 관찰은 work/0004/main/eyes.md에 추가했다. bell·soil이 각 두 차례를 마치면 동일성 확인 후 수집한다.
 - 공통 검사 Node 153건과 Python 2건 통과. work/0004/main/core-next.log와 core-next-python.log다. 그 뒤 추가한 [키보드 경로](research/focus/README.md)는 36조건 3회 일치, 3엔진 회귀 검사 두 차례 통과. Firefox에서 편성 도구 세 안 모두 Tab만 반복하면 메모로 돌아갔다. 스크립트 없는 문서의 단추·입력란·링크로 재현해 순방향이 반복되면 역방향도 시도하도록 절차를 고쳤다. smoke-lesson.jsonl와 smoke-ff-2.jsonl에 수리 전후가 있다. 공통 검사와 원본에 같은 절차를 다시 적용한다. 기술 항목 판정은 미완료다.
+- 21ddcba 원격 확인. 14:13 UTC bell 완료, 자료와 사본 대조. soil만 남았다. 첫 쌍들 예행은 work/0004/main/audit-earlier(Chromium 64)와 audit-recheck1(Firefox 64)이다. Firefox 두 도구에서 390과 1440 모두 키보드 경로당 방향 전환이 4번 있었다. order-first에 두 도구 각 30조합의 수업지 일치. work/0004/main/dispatch.py는 lab.py pair 후에만 사용한다.
+- 14:14 UTC soil 종료. 8개 구현 완료. 각 첫 화면을 직접 보고 work/0004/main/eyes.md에 관찰 기록. work/0004/main/verify.py --collect tide clay reed loom arch wave bell soil로 원본·동결 입력·이미지를 대조할 수 있다. 아직 making. captures는 예행 후에만 확정한다. 0004 배정을 새로 시작하지 않는다.
+- 14:17 UTC. 사전 검사 20건과 52장 26쌍의 장면·치수·식별값·메타데이터 대조 후 lab.py pair를 실행했다. 0004 reviewing. 공개 전 배정이나 state.json 열람 금지. work/0004/main/dispatch.json에 32회 단일 노출과 16명 실사용의 배정이 있다. 가림은 work/0004/exposures-QMgFRC다. 예행 대비 달라진 9장과 확대 장면의 픽셀 차이, 직접 관찰은 work/0004/main/eyes.md에 있다. 단일 노출부터 배정한다. 384경로와 120조합은 matrix-{chromium,firefox,webkit,orders}.jsonl로 별도 검사한다.
+- 14:24 UTC. r01~r32 단일 노출을 모두 새 대화에 배정하고 답을 work/0004/main/answers에 수집했다. 같은 질문의 새 응답을 다시 선택하지 않는다. 세 엔진 각각 128개 핵심 경로 실행 완료. WebKit 4개 초점 경고에서 실제로 선택선과 체크를 확인했다. work/0004/main/key2-watch.log와 key2-after-1.png에 추가 관찰이 있다.
+- 장면 검사에 기사 7장씩·편성 도구 6장씩 별도로 등록했다. 공통 테스트의 장면 검사 3건과 work/0004/main/approved-views.log의 26쌍 일치. v01~v03 실사용 검토를 배정했다. work/0004/live/vNN/assignment.txt만 새 대화에 주고, 각각 first.md·second.md·verdict.md와 visit-*/events.jsonl로 실제 진행을 확인한다. v04~v16도 순서대로 배정 후 기술 검토를 따로 진행한다.
+- 384경로·120조합에서 격리 브라우저가 받은 444개 파일을 해시와 내용으로 재확인. work/0004/main/summary.json은 runs/0004/checks/report.mjs에 matrix-{chromium,firefox,webkit,orders}.jsonl을 넘겨 재생성한다. 기사 복귀 72번 중 선택 유지 30, 초기화 42였다. 수업지 복귀 24번은 모두 빈칸이었다. 실제 판정과 보조 진단은 진행 중이다.

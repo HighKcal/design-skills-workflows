@@ -9,10 +9,13 @@ const journal=['05-index','06-preview','07-large']
 const stock=['05-selected','06-pull','07-pair']
 const theatre=['05-lamp','06-last','07-return']
 const fair=['05-middle','06-long','07-subset']
+const story=['05-river','06-lake','07-note']
+const objects=['05-detail','06-sheet']
 const catalog={
   '0001':{cinema:['05-detail','06-empty','07-saved'],print:['05-stock','06-compare','07-invalid']},
   '0002':{journal1:journal,journal2:journal,stock1:stock,stock2:stock},
   '0003':{fair1:fair,fair2:fair,theatre1:theatre,theatre2:theatre},
+  '0004':{objects1:objects,objects2:objects,story1:story,story2:story},
 }
 
 export function manifest(id){
