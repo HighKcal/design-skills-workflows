@@ -4,6 +4,14 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## 한 그릇을 두 방향으로
+
+| [주홍 아래 · 처음 보는 관객에게](examples/lacquer/주홍-아래.pptx) | [검정 위에 · 칠을 올리는 순서로](examples/lacquer/검정-위에.pptx) |
+| --- | --- |
+| [![주홍 두 글자 사이로 그릇이 보인다](examples/lacquer/red-1.jpg)](examples/lacquer/주홍-아래.pptx) | [![그릇 안에 담긴 안 한 글자](examples/lacquer/red-5.jpg)](examples/lacquer/검정-위에.pptx) |
+
+[여덟 장의 두 순서와 진행법](examples/lacquer/README.md) · [주홍 아래 가로판](examples/lacquer/주홍-아래-가로판.pptx). 처음 만난 색을 따라 안으로 들어가거나, 밑칠에서 출발해 덧칠로 마친다. 세 편 모두 80초 분량의 한국어 대사와 진행 시간표를 담았다.
+
 ## 블로커의 벤치
 
 | [벤치의 용도 · 95초](examples/blokker/벤치의-용도.pptx) | [Head to Toe · 60초](examples/blokker/Head-to-Toe.pptx) |
