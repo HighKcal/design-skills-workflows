@@ -454,8 +454,9 @@ public class MainActivity extends Activity {
         row.setGravity(Gravity.CENTER);
         row.setPadding(0, dp(7), 0, dp(19));
         ScrollView page = paperScroll;
+        Story reading = story;
         Action more = new Action("더 읽기", -1, false, true, v -> {
-            if (page.canScrollVertically(1)) {
+            if (reading.hasTextBelow(page)) {
                 page.scrollBy(0, Math.max(1, page.getHeight() * 3 / 4));
             } else {
                 page.scrollTo(0, 0);
@@ -467,7 +468,7 @@ public class MainActivity extends Activity {
         row.addView(more, lp);
         row.addView(new Action("장면 고치기", PENCIL, false, true, v -> openPage(Mode.EDIT)), AUTO, AUTO);
         Runnable describe = () -> {
-            boolean below = page.canScrollVertically(1);
+            boolean below = reading.hasTextBelow(page);
             boolean scrollable = below || page.canScrollVertically(-1);
             more.setVisibility(scrollable ? View.VISIBLE : View.GONE);
             String label = below ? "더 읽기" : "맨 위로";
@@ -572,6 +573,21 @@ public class MainActivity extends Activity {
     private class Story extends LinearLayout {
         final View picture;
         final boolean editing;
+        private TextView caption;
+        private int lastLetter;
+
+        boolean hasTextBelow(ScrollView page) {
+            if (!page.canScrollVertically(1) || lastLetter < 0) return false;
+            Layout layout = caption.getLayout();
+            if (layout == null) return true;
+            // Bottom padding and trailing blank lines are not another line to read.
+            int line = layout.getLineForOffset(lastLetter);
+            Rect bounds = new Rect();
+            caption.getLineBounds(line, bounds);
+            return getTop() + caption.getTop() + bounds.bottom >
+                page.getScrollY() + page.getHeight() - page.getPaddingBottom();
+        }
+
         Story(Page page) {
             super(MainActivity.this);
             editing = mode == Mode.EDIT;
@@ -597,6 +613,8 @@ public class MainActivity extends Activity {
                 addView(speech(), lp);
             } else {
                 TextView line = text(page.words, confirm ? 20 : wide ? 28 : 24, 0xffffebbb, true);
+                caption = line;
+                lastLetter = page.words.stripTrailing().length() - 1;
                 line.setLineSpacing(dp(5), 1f);
                 line.setBreakStrategy(Layout.BREAK_STRATEGY_BALANCED);
                 line.setTextLocale(java.util.Locale.KOREA);

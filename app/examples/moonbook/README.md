@@ -19,7 +19,7 @@
 
 ## Android 15 시험용 APK
 
-[공개 API와 패키지 빌드](../../research/android/package.md)에 필요한 런타임을 준비한 후 아래 명령을 쓴다. APK는 로컬에만 생성하고, 실행할 때마다 다른 시험 서명을 사용한다. 생성한 파일은 기존 설치의 업데이트에 쓸 수 없다. 아래 아이콘은 APK에서 불러와 144·46픽셀로 그린 기본색과 두 단색 예시다.
+[공개 API와 패키지 빌드](../../research/android/package.md)에 필요한 런타임을 준비한 후 아래 명령을 쓴다. APK는 로컬에만 생성하고, 실행할 때마다 다른 시험 서명을 사용한다. 생성한 파일은 기존 설치의 업데이트에 쓸 수 없다. 위 화면은 이 APK의 테마와 리소스를 불러와 호스트에서 실행한 결과다. 아래 아이콘은 APK에서 불러와 144·46픽셀로 그린 기본색과 두 단색 예시다.
 
 ![잠든 달과 모자](launcher.png)
 
@@ -43,7 +43,8 @@ bash research/env.sh python3 -B -m research.cases.moonbook .local/book
 ```
 
 - [공통 경로](../../research/cases/moon.py)에서 360×720과 760×640 각각 아홉 조합의 실제 선택·설명·삽화를 대조했다. 찻잔과 꽃을 차례로 확정한 뒤 매번 다음 수정을 버렸다. 두 번 모두 직전 완성본과 복귀한 PNG가 같았다. 큰 화면을 직접 열거나 좁은 창에서 넓힌 결과도 일치했다.
-- [추가 검사](../../research/cases/moonbook.py)는 `--case correction`, `keyboard`, `enlarged`, `longer`, `wrapping`으로 나눠 실행할 수 있다. 순서대로 확인 중 화면 재생성과 조합 복귀, 키보드로 고른 뒤 그림 짚기, 역방향 선택과 글자 1.7배, 320×568과 마지막 줄 복귀, 한국어 어절과 직접 넣은 개행을 확인한다. 두 명령을 모두 실행하면 기본 네 번과 추가 여섯 번의 독립 실행에서 157개 상태를 기록한다.
+- [추가 검사](../../research/cases/moonbook.py)는 `--case correction`, `keyboard`, `enlarged`, `edge`, `longer`, `wrapping`으로 나눠 실행할 수 있다. 순서대로 확인 중 화면 재생성과 조합 복귀, 키보드로 고른 뒤 그림 짚기, 역방향 선택과 글자 1.7배, 마지막 줄의 경계, 320×568과 마지막 줄 복귀, 한국어 어절과 직접 넣은 개행을 확인한다. 두 명령을 모두 실행하면 기본 네 번과 추가 일곱 번의 독립 실행에서 164개 상태를 기록한다.
+- **마지막 문장**. 패키지의 테마를 적용한 360×720 화면에서 아홉 줄을 다 읽고도 ‘더 읽기’가 보였다. 아래 여백 15px도 스크롤할 수 있었기 때문이다. 마지막 글자가 속한 줄의 아래쪽과 보이는 영역을 비교하도록 고쳤다. 높이 713px에서는 기준선이 보이지만 줄 아래가 잘려 단추가 남는다. 714px부터는 숨겨진다. 끝에 빈 줄과 공백을 붙여도 읽기 동작은 같고 편집 원문은 그대로다. 열한 줄로 늘리면 ‘더 읽기’에서 끝까지 갔다가 ‘맨 위로’로 돌아온다. 기존 호스트에서는 [앱 바 차이](../../research/android/package.md)로 같은 경계가 769px와 770px다. 이 숫자는 이번 글과 글꼴에서 얻은 결과다.
 - **한국어 인쇄**. 360×720에서 독립 검토자가 쓴 문장 열 개 중 자동으로 두 줄이 된 일곱 개가 ‘내 / 가’, ‘잠 / 깐’처럼 끊겼다. [TextView의 어절 우선 줄바꿈](https://developer.android.com/reference/android/widget/TextView#setLineBreakWordStyle(int))과 [한국어 설정의 동작](https://developer.android.com/reference/android/graphics/text/LineBreakConfig#LINE_BREAK_WORD_STYLE_AUTO)을 확인했다. 같은 한국어 로캘과 글꼴에서 완성·확인 화면에 PHRASE만 적용한 경우 일곱 문장과 추가 두 문장 모두 공백에서 나뉘었다. 이모지, 빈 줄이 든 대사와 다시 연 편집 원문도 보존했다. 다른 언어와 폰트, 한 어절이 화면보다 긴 경우는 별도 확인한다.
 - **복원과 초점**. 재생성과 크기 변경 뒤 [11, 7] 선택이 [7, 11]로 바뀌던 현상은 [별도 입력란 실험](../../research/android/README.md#선택-방향과-다음-교정)을 거쳐 복원 중 두 끝이 바뀐 시점에만 처리했다. 화면 전체가 키 입력 뒤 미세하게 어두워지는 현상은 [기본 초점 강조](https://developer.android.com/reference/android/view/View#setDefaultFocusHighlightEnabled(boolean))를 조작할 수 없는 바깥 프레임에서만 꺼서 고쳤다. 활성 버튼은 초점 테두리를 유지한다.
 

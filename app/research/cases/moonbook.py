@@ -105,9 +105,41 @@ def enlarged(folder, *, resources=None):
     print("Reverse selection followed by recreation, rotation and larger type")
 
 
+VERSE = "\n".join(["같이 눈을 감고", "초록 별 하나", "노란 별 둘", "", "또 하나 세면",
+                   "달이 숨을 쉬고", "나도 따라 숨 쉬고", "토끼도 따라서", "코오 잠들어."])
+
+
+def edge(folder, *, resources=None):
+    # NoActionBar with compiled resources. The legacy host inserts 56 extra pixels.
+    fit = 714 if resources else 770
+    blank = VERSE + "\n\n "
+    actions = [
+        *rewrite(PHONE, ORIGINAL, VERSE), tap(PHONE.read), shot("first"),
+        {"resize": [360, fit-1]}, shot("clipped"),
+        {"resize": [360, fit]}, shot("fit"),
+        {"resize": [360, fit+6]}, shot("inset"),
+        tap((180, fit-40)), {"resize": list(SMALL)}, shot("editor"),
+        *rewrite(PHONE, VERSE, blank), tap(PHONE.read), {"resize": [360, fit+6]},
+        shot("blank"), tap((180, fit-40)), shot("original"),
+    ]
+    run(SOURCE, folder, *SMALL, actions, resources=resources)
+    for name in ("clipped", "fit", "inset", "blank"):
+        data = scene(folder, name)
+        check(page_mode(data) == "read", name)
+        line, = find_phrase(data, blank if name == "blank" else VERSE, editing=False)
+        check(line["lastLineInView"] == (name in ("fit", "inset")), "Line geometry")
+        if name == "clipped":
+            check(line["lastBaselineInView"], "Expected only the bottom of the line to be clipped")
+        labels = [n.get("label") for n in data["views"] if n["clickable"]]
+        check(("더 읽기" in labels) == (name == "clipped"), "Offered padding as text")
+        check("맨 위로" not in labels, "Offered return at top")
+    field, = [v for v in scene(folder, "original")["views"] if "selection" in v]
+    check(field["text"] == blank, "Trimmed the original")
+    print("One-pixel line boundary, bottom padding and trailing blank lines")
+
+
 def longer(folder, *, resources=None):
-    words = "\n".join(["같이 눈을 감고", "초록 별 하나", "노란 별 둘", "", "또 하나 세면",
-                       "달이 숨을 쉬고", "나도 따라 숨 쉬고", "토끼도 따라서", "코오 잠들어."])
+    words = VERSE.replace("코오 잠들어.", "풀벌레도 따라서\n까만 숲도 따라서\n코오 잠들어.")
     actions = [
         *rewrite(PHONE, ORIGINAL, words), shot("long"), tap(PHONE.read), shot("begin"),
         tap((95, 672)), shot("next"), tap((95, 672)), shot("top"),
@@ -190,7 +222,7 @@ def wrapping(folder, *, resources=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path)
-    cases = {test.__name__: test for test in (correction, keyboard, enlarged, longer, wrapping)}
+    cases = {test.__name__: test for test in (correction, keyboard, enlarged, edge, longer, wrapping)}
     parser.add_argument("--resources", type=Path)
     parser.add_argument("--case", choices=cases)
     args = parser.parse_args()
