@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0011",
+  "inputs": {
+    "brief": "b18b3f4c02d7a753fb13f847cbb10d22f07cdd812b2ef36f57360c0a85559944",
+    "bench": "3fc7759def43a6cb631ab72456b217a24d70b2156d767bbb2aeee0e666026886",
+    "draft": "7340ed0717f9aa6c3422d81faaee9684310c026f9ae004a60643190256d0d149",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-27T15:09:28.357238+00:00",
+  "preview": "c7e085aaba82f3db94dcf23b151cd345bfa20d71fc78ec2d495d780bf75cdb09",
+  "outputs": {
+    "after/out": "baa8940b9c7d247ed045cacd62c94f35859c1c2ac77e652abccddf824259176d",
+    "after/views": "44a323f2838e8886face0e3461d5ca99d0189dd2eceb50a6ecdf716803d48095",
+    "before/out": "ecd751c7442225c0de624f3c476b2ff1ba7a14c69ff5d3ae9a114be187fedf47",
+    "before/views": "9ae95e209d3a85e78eabb7e218b742360755eca048e45284d866cbe34dc4fb38",
+    "pair": "8cc03e1b1ea54f810ccd31a125fb55105db5e18438c99b2efe716cd46cb741b7"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "0d8a5381be4b76ccb689dcb42f839d21c9f174adcd2835b46889dc2a30ce8fb9",
+  "decision": "hold",
+  "reason": "두 비교자 모두 A의 3→4장 고정된 얼굴과 돌아온 꽃을 독창적인 구도로 골랐다. 진행 포함 상영도 A다. 두 단독 독자 모두 카민과 기존 빨강·마지막 검정을 구별했다. 후보 A가 이번 회차 우세, 네 쌍을 마칠 때까지 보류한다. 근거 runs/0011/review.md",
+  "next": "같은 입력의 0012를 독립 재제작한다. 앞선 결과를 보이지 않는다. 이후 0013·0014 자막 설정 자료를 사전에 남긴 서명과 대조한다.",
+  "ended": "2026-12-27T15:25:20.873414+00:00"
+}
