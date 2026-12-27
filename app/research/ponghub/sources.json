@@ -1,0 +1,19 @@
+{
+  "commit": "81c81bdaf908f0a576f3968901167dc788f4c57c",
+  "files": {
+    "LICENSE": "109b6c0dcce22c342daf24f99388d9f4256819d181f294b6f3b373407cadfd03",
+    "src/App.tsx": "0894d8eb26fb670c54cc68123db6c89952a88685c23d3549bc6ac47ba485a61d",
+    "src/components/ControlPanel.tsx": "ac5b1534d3e5c11bcbb2605dc7ca36b629ed75922c9815e1d01c708f94be2810",
+    "src/components/MatchSetup.tsx": "dec5432985c680552394086446580515be6698240221ac9b8b6c97d8399225d9",
+    "src/components/PlayerPanel.tsx": "90d639a526755316458139cf11cf7bb98832023d5f6ea559815174d9bbd03ad3",
+    "src/components/Scoreboard.tsx": "fc80431238532a89e2598a497bfda4e71ee71d9ba6702d4e3577cf8bbe4ac172",
+    "src/components/SetHistory.tsx": "51d3d1059fd56c8eceaabedaa1e886a85d9240903d62cdb970f2ab02dd09d878",
+    "src/components/WinnerModal.tsx": "6fcddd0d7f3032e69010e2f43a3fd09a6dedb449a64a4bb7103ad127fe2bd752",
+    "src/index.css": "d37a6092b88d9ab2c7bf239d129b659bcba63fde4c2e019c655b6a9d3ab151c7",
+    "src/main.tsx": "0fe63a090a0ddc46205b804c9003e9be09dfe7f9cd5c0131c8caf0650bc17419",
+    "src/match/MatchContext.tsx": "67bcfae6cd5e280268144cd50c5e270f918a1a5043d35fb7c6b9009abca940ab",
+    "src/match/logic.ts": "d580862ce353340f0d07a42e883faecbd782991384c2c41f642d110d3a938cde",
+    "src/match/types.ts": "f1d65205247a255a204dd0191237cbd79cdc25eb559b98329af9814a4f78bd3e",
+    "src/ponghub.css": "8cf7bde32f586a8a812d216457f484be28dbef2356e6dce8aa77365239753d23"
+  }
+}

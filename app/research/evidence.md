@@ -166,3 +166,10 @@
 - [Duolingo 일러스트레이터의 Clear to understand](https://blog.duolingo.com/shape-language-duolingos-art-style/)는 작은 화면에서 물체를 읽기 위한 세부 묘사와 여백을 조절한다. [themiracy](https://www.reddit.com/r/duolingo/comments/1kudiaf/comment/mu0u4w1/)는 캐릭터가 문맥에 들어가는지 혼란스러웠고 [helel_8](https://www.reddit.com/r/duolingo/comments/1kudiaf/comment/mu19te4/)은 문장을 소개하는 인물과 그림 문제 속 인물을 구분했다. 그림이 무엇인지 맞혀도 역할은 다르게 해석할 수 있다. 그림이 동작을 전달한다면 손과 물건이 만나는 부분을 실제 표시 크기에서 본다. 장식의 세부가 항상 필요하지는 않다.
 
 [소리섬의 구도 대조](lineup.md)에서는 같은 정답을 냈어도 읽은 선과 추정한 선이 달랐다. [틈](../examples/teum/README.md)은 단 1분의 변화로 제목이 길어져 다음 조작이 달라졌다. 새 화면을 만들 때 무엇을 함께 볼지 먼저 정하고, **결정이 달라지는 순간과 같은 대상을 다시 찾는 순간**을 확인한다. 이 연결은 이번 연구의 가설이다.
+
+## 14. 점수를 읽는 사람과 마지막 공을 기록하는 사람
+
+- [Apple Sports의 실시간 경기 안내](https://support.apple.com/guide/apple-sports-app/apdc0cb7ad64/web)는 여러 경기의 점수·시계, 탭해 들어가는 세부 통계, iPhone 잠금 화면에서 바로 확인하는 정보를 구분한다. [WWDC26 Live Activities essentials](https://developer.apple.com/videos/play/wwdc2026/223/)의 MLB 도입과 첫 잠금 화면 설계에서는 시시각각 필요한 정보를 우선 고르고 데이터 모델 계획으로 옮긴다. 경기 정보를 간간이 읽는 사람에게는 참고가 된다. 점수를 직접 입력하는 심판은 자신이 마지막에 바꾼 내용과 정정 방법도 찾아야 한다. **화면 한 장에서 바로 읽힌 것**과 **앱을 만져 정정한 결과**를 따로 보관한다.
+- [Swipe Scoreboard의 App Store 후기](https://apps.apple.com/us/app/swipe-scoreboard/id570334395?platform=ipad&see-all=reviews)에서 ScottC--는 기기를 자신과 선수들에게 번갈아 돌려 보여 줄 때의 좌우 전환을, delittlenuggett은 자리 교대 뒤 색의 대응과 잘못된 기록의 정정을 호평했다. [Scoreboard Volleyball의 Google Play 후기](https://play.google.com/store/apps/details?id=com.o_taiji.digitimer11)에서 2018년 10월 20일 이용자는 좌우를 바꿀 때 과거 점수까지 옮겨져 보였다고 지적했다. 실제 기록의 손상 여부는 확인하지 못했다. 서로 다른 제품의 개인 경험이다. 누가 기기를 들고 있는지, 선수의 자리와 화면의 방향 중 무엇이 달라졌는지 나눠 시험한다. 이름·색·과거 점수·다음 서브의 소속이 각각 경기 약속에 맞는지 검산한다.
+- [Microsoft Fluent 2의 Motion](https://fluent2.microsoft.design/motion)에서 Duration and easing과 접근성 부분은 변화를 알아차릴 시간과 초점 밖의 주의 분산을 다룬다. 화면을 다시 볼 때 이미 끝나 버린 전환은 내용 이해를 보장하지 못한다. 중간에 새로 누르는 경우와 이미 누른 손을 떼는 경우, 전환을 보지 못하고 다시 보는 경우를 나눈다. 정해진 길이나 애니메이션 유무 자체를 채점하지 않는다.
+- [PongHub 원본의 실행 대조](ponghub/README.md)에서 기존 정정 동작은 승리 뒤에도 키보드로 작동했지만 그 버튼 중심의 터치는 다른 동작으로 이어지거나 막혔다. 반복 입력에서는 앞서 터치하던 곳을 확인하고, 정정은 마지막 공을 기록한 같은 입력 방식으로 직접 시도한다. 웹에서 발견한 반례는 다른 환경에서 다시 시험할 질문으로만 사용한다.
