@@ -61,3 +61,24 @@ bash research/env.sh python3 -B -m research.flutter.run tests/fixtures/flutter/m
 [테스터용 컴파일 조건](https://github.com/flutter/flutter/blob/3.50.4/packages/flutter_tools/lib/src/build_system/tools/shader_compiler.dart)에 맞춰 기본 Material 터치 효과도 함께 준비한다. 독립 대조에서 파일 누락과 원본 GLSL 복사 모두 버튼 콜백은 실행되고 종료 코드도 0이었지만 시험은 실패했다. 정상 컴파일한 경우 효과를 끈 안과 120ms에 6,542, 200ms에 7,368픽셀이 달랐고 700ms에 같아졌다. 300×160의 별도 버튼 사례다. [실행기](run.py)는 종료 코드, 성공·실패 기록, 입력 순서, 노드와 화면의 존재, 크기와 설정을 함께 확인한다.
 
 이 검증은 Linux Flutter 테스트 셸의 소프트웨어 렌더링과 합성 입력에 한한다. 실제 IME·기기·멀티터치·네이티브 뷰·GPU 성능이나 운영체제의 접근성 서비스를 확인하지 않았다.
+
+## 물체가 움직이는 중에 터치할 때
+
+[시험 위젯](../../tests/fixtures/flutter/crossing/main.dart)은 가로 100dp인 A와 B를 800ms 동안 반대 방향으로 200dp씩 옮긴다. 두 위젯을 유지하고 B를 나중에 그린다. 내부에 누름·뗌·취소와 수락한 탭을 쌓고 별도 버튼으로 기록을 보여 준다. [입력](../../tests/fixtures/flutter/crossing/actions.json)과 [검사](../../tests/crossing_test.py)를 함께 실행한다.
+
+```bash
+bash research/env.sh python3 -B -m unittest tests.crossing_test -v
+```
+
+360×760dp, DPR 1에서 172개 동작, 63장과 19개 입력 기록을 두 테스트 셸에서 확인했다. 손가락은 같은 위치에 둔다. 기준 좌표는 (140, 270)이다.
+
+| 진행 시점과 동작 | 손가락 아래 그려진 물체 | 수락된 탭 |
+|---|---|---|
+| 300ms에 탭 | A | A |
+| 500ms에 탭 | B | B |
+| 300ms에 누르고 500ms에 뗌 | A에서 B로 | A |
+| 300ms에 누르고 500ms에 취소 | A에서 B로 | 없음 |
+
+마지막 세 경우에서 **500ms의 PNG와 JSON은 모두 같았다**. 352ms에 누르고 368ms에 떼는 16ms 차이로도 갈렸다. x=110에서 300ms에 누른 채 400ms에 빈 배경을 지나고 500ms에 떼면 A가 수락했다. 같은 위치에 400ms에 새로 누르면 아무 일도 없었다. x=180에서 400ms에 새로 누르면 A와 B의 의미 노드가 같은 사각형에 `tap`, `hidden=false`를 가져도 B가 수락했다.
+
+[Flutter의 포인터 전달](https://api.flutter.dev/flutter/gestures/GestureBinding/handlePointerEvent.html)은 누름에서 새로 대상을 찾고, 이동과 뗌에는 앞서 찾은 결과를 사용한다. 이후 [제스처 간 경쟁](https://docs.flutter.dev/ui/interactivity/gestures#gesture-disambiguation)에 따라 최종 동작이 달라질 수 있다. 새 터치와 이미 시작한 터치를 나누고 실제 실행된 변화를 확인한다. 위젯의 교체, 손가락을 움직이는 드래그, 실기 지연은 이 대조에서 다루지 않았다.

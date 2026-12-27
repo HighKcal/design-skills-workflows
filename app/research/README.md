@@ -136,4 +136,8 @@ bash research/env.sh node research/storage-probe.mjs 8
 
 ## Flutter 위젯
 
-[Flutter 3.50.4의 테스트 셸](flutter/README.md)에서 실제 위젯을 띄우고 논리 좌표의 터치·키·편집·크기 전환을 재생한다. `bash research/env.sh python3 -B -m research.flutter.setup`으로 설치한 뒤 `bash research/env.sh python3 -B -m unittest tests.flutter_test -v`로 검증한다. 스위치와 부분 선택, 접힌 입력란, 투명한 터치 가림, 화면 일부만 보이는 목록을 대조한다. Android·iOS 실제 기기 실행은 별도다.
+[Flutter 3.50.4의 테스트 셸](flutter/README.md)에서 실제 위젯을 띄우고 논리 좌표의 터치·키·편집·크기 전환을 재생한다. `bash research/env.sh python3 -B -m research.flutter.setup`으로 설치한 뒤 `bash research/env.sh python3 -B -m unittest tests.flutter_test tests.crossing_test -v`로 검증한다. 스위치와 부분 선택, 접힌 입력란, 투명한 터치 가림, 화면 일부만 보이는 목록을 대조한다. Android·iOS 실제 기기 실행은 별도다.
+
+## 경기 점수판의 입력 검증
+
+[실제 웹 앱의 마지막 공](ponghub/README.md)에서 터치와 키보드의 차이를, [독립 계산 두 가지](rally.md)로 마지막 점과 자리 교대를 확인했다. [Flutter](flutter/README.md#물체가-움직이는-중에-터치할-때)에서는 이동하는 도중에 누르고 떼는 순간을 구별했다.
