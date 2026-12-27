@@ -1,5 +1,8 @@
 // In a live cut, move the photo number with the horizon, keeping Earth still.
 import { box, exhibition } from './frames.mjs';
+// Control for a visual comparison. Both copies show the same 2383 scans.
+const fixed = process.argv.length === 4 && process.argv[3] === '--fixed';
+if (fixed) process.argv.pop();
 const { layout, style, text, photo, save, photos, cue, study } = await exhibition('Noto Sans CJK KR Black');
 const [mono, scan, edit, last] = [0, 1, 2, 3];
 const captions = [
@@ -63,7 +66,8 @@ const hinge=layout('같은 필름의 두 방향',{
   type(s,'경과 시간','약 1분 뒤',[37,82,494,54],22);
   expose(s,scan,[560,0,516,516],0.18,[818,258]);
   // Film number and horizon share the same axis, rotating together on slide 4.
-  type(s,'필름 번호','2383',[913,158,520,200],157,ink,'center',270);
+  if (fixed) type(s,'필름 번호','2383',[558,513,520,200],157,ink,'center');
+  else type(s,'필름 번호','2383',[913,158,520,200],157,ink,'center',270);
   type(s,'사진 방향','달은\n오른쪽에',[33,366,518,351],100,ink,'left',0,{lineSpacing:0.9});
   voice(s,scan,[
     '30–49초. 필름을 바꾸니 번호도 바뀌었습니다. 첫 컬러 사진은 2383번입니다. 필름을 스캔한 이 사진에서는 오른쪽에 길게 서 있는 회색 띠가 달이에요.',
