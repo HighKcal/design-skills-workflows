@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-27 11:25 UTC. web/ 전담. **0003 making.** 두 번 모두 채택하지 않아 seed와 배포본이 없다. 재개 시 루트에서 web/의 Git 상태와 인덱스를 따로 확인하고 web/에서 `python3 lab.py status`와 `./with-env python3 -m research.history`를 실행한다. 이미 실행 중인 작업을 중복 시작하지 않는다.
+2026-12-27 11:43 UTC. web/ 전담. **0003 making.** 두 번 모두 채택하지 않아 seed와 배포본이 없다. 재개 시 루트에서 web/의 Git 상태와 인덱스를 따로 확인하고 web/에서 `python3 lab.py status`와 `./with-env python3 -m research.history`를 실행한다. 이미 실행 중인 작업을 중복 시작하지 않는다.
 
 ## 확정한 결정과 근거
 
@@ -20,4 +20,6 @@
 - [독립 그림 판독](research/diagrams/reading.md)에서 새 AI 두 명이 18개씩 읽었다. 온전한 표현 8개의 해석과 심어 둔 결함 10개의 단서가 모두 맞았다. 실제 검토에서는 요약을 가리지 않고 그림 자체를 어떻게 읽었는지 별도로 적게 한다.
 - [그림 판독과 설명문 변경](research/diagrams/reading.md) 4abb32e 원격 확인. work/0003/labels-probe와 labels-retake의 독립 반례를 bench/label-bounds.mjs와 label-paint.mjs로 정리했다. 세 브라우저 63조건에서 수정 뒤 오판이 없었다. bench/labels.test.mjs도 3건 통과했다.
 - [사전 등록](research/REGISTRY.md)한 W3 지침과 도구를 유지했다. 선확정 커밋 7fc9b77 이후 편집자 과제를 열고 제작용 입력과 검토용 질문을 분리했다. bench의 사전 대조 13건 통과. 11:18 UTC에 lab.py begin으로 입력을 동결했다. 복사 검사 45abab7과 갤러리 수정 803ccbf 원격 확인. Node 72건과 Python 이력 검사 2건이 통과했다.
-- 등록 4f649a4 원격 확인. work/0003/main의 개별 지시서와 makers.json으로 8개 구현 중 3개를 시작했다. 작업자 명단과 시작 시각은 runs/0003/making.md에 이어 쓴다. 제출 파일은 대조 후 runs/0003/{before,after}/out으로 복사한다. 실물을 본 기록을 먼저 남기고, 세 브라우저의 조작 검사와 4개 크기 첫 장면·변경 3장면씩을 검증한다. 검사 조건과 한 줄 복사 예시의 반례 6건을 먼저 확인했다. 아직 pair를 실행하지 않는다.
+- 등록 4f649a4, 파일 열기 260b9a9, 양쪽 장면 누락 검사 3839d08, SVG 픽셀 범위 a0c562c, 사진 사례 6dce854 원격 확인. 8명에게 독립 배정했다. 목록은 runs/0003/making.md와 work/0003/main/makers.json이다. 6명 원본 4개씩 바이트 대조 및 첫 화면 네 장씩 확인. 남은 작업자는 dune과 mint다. 제출 후 work/0003/main/collect.py로 원본을 보존한다.
+- theatre1은 좌우 키 보정 후 60경로, fair1은 72경로로 세 엔진을 확인했다. 첫 기사 Firefox의 SVG 경계 오류는 32장면에서 실제 순위·동률 일치. 첫 편성 도구 양쪽은 각각 48조건과 유효 복사문 180개를 대조했다. 첫 두 쌍은 조작 3장면씩도 확인했다. work/0003/main의 observations.md와 incidents.md에 판정 전 관찰, maker-notes.md에 자체 점검 요약을 모으고 있다.
+- 다음은 남은 두 쌍의 세 엔진 확인, 확대·그림 재현, 장면 일치 점검이다. 그 후에만 pair를 실행한다. 검토 배정은 work/0003/main/review-plan.json, 사본 생성은 deliver.py다. 판정 전까지 제작본과 매핑을 독립 검토자에게 전달하지 않는다. 개인 피드백은 없으며 현재 W3 판정은 미정이다.
