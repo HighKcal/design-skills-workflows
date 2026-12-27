@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-27 13:46 UTC. **web/ 전담, 0004 making, 기준은 제작 스킬 미사용.** 채택본·seed·배포본 없음. 루트에서 web/만 Git 상태와 두 diff를 확인한 다음, web/에서 `python3 lab.py status`와 `./with-env python3 -m research.history`를 대조한다. 같은 회차를 다시 시작하지 않는다.
+2026-12-27 13:58 UTC. **web/ 전담, 0004 making, 기준은 제작 스킬 미사용.** 채택본·seed·배포본 없음. 루트에서 web/만 Git 상태와 두 diff를 확인한 다음, web/에서 `python3 lab.py status`와 `./with-env python3 -m research.history`를 대조한다. 같은 회차를 다시 시작하지 않는다.
 
 ## 결정과 근거
 
@@ -30,3 +30,4 @@
 - 06ec742 원격 확인. [화면 검토 도구](research/review-console.mjs)에 마우스·키보드·파일 수신과 익명 검토 순서를 넣었다. work/0004/console-test의 직접 시험과 tests/review-console.test.mjs에서 다른 너비를 본 다음에도 둘째 사이트가 배정한 너비에서 새로 시작함을 확인했다. 단일 노출 32개와 실사용 16개 배정은 runs/0004/checks/schedule.mjs로 검산한다.
 - 13:45 UTC에 tide·clay·reed가 두 차례를 마쳤고 loom·arch·wave를 새로 배정했다. 자리가 비면 차례로 bell·soil을 배정한다. 드래그 직후 누른 전체 보기 탭이 누락된다는 제작자 보고가 있어 검증 시 양쪽에 같은 경로를 적용한다. 제작자 보고는 work/0004/main/notes.md에 있다.
 - 공통 검사 Node 149건, Python 2건 통과. 로그는 work/0004/main/core-web.log와 core-python.log다. 이 실행 중 추가한 검토 도구와 다운로드는 따로 8건 통과했고 전체 재실행은 별도로 한다. 끝난 제작물은 work/0004/main/verify.py --collect에 해당 폴더명만 전달해 바이트를 대조하고 복사한다.
+- 9822334 원격 확인. 첫 두 기사에서 원고·출처·선택 24경로, 키보드·확대·터치·외부 복귀 48경로 예비 확인. 36번의 복귀 중 선택과 답이 어긋난 경우는 없었다. work/0004/main/eyes.md, story1-*-paths.jsonl, exposures-KaZzeH에 직접 관찰과 대조가 있다. 모의 터치에서 양쪽 모두 빠른 드래그 다음 탭이 빠졌다. [체크박스로 원인 분리](research/framing/gesture.md) 52회씩 2세트와 가림·입력 검사 2건을 확인했다. swipe.jsonl와 gesture-timing.jsonl은 별도 추가 진단이다. 클릭 도착·상태 변화를 구별한다. 실제 휴대전화 결과는 미확인이다.
