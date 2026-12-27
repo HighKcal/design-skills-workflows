@@ -42,7 +42,7 @@ bash research/env.sh python3 -B -m research.compose.run tests/fixtures/compose/A
 
 - [검사용 앱](../../tests/fixtures/compose-pointer/App.kt)은 입력 종류와 기본 버튼이 지금 눌렸는지, 방금 어떤 버튼이 바뀌었는지를 따로 읽는다. 원래 마우스 클릭은 누르는 동안 기본 버튼이 눌린 것으로 보이지만 변경된 버튼은 비어 있었다. [입력 처리 소스 78–91행](https://github.com/JetBrains/compose-multiplatform-core/blob/v1.8.2/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/scene/ComposeSceneInputHandler.skiko.kt#L78-L91)은 상태와 이벤트의 변경 버튼을 따로 전달한다. [175–180행](https://github.com/JetBrains/compose-multiplatform-core/blob/v1.8.2/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/scene/ComposeSceneInputHandler.skiko.kt#L175-L180)에서 상태 갱신에 쓰는 생략값은 기본 버튼이다.
 - 마우스의 누름·놓기에서만 `PointerButton.Primary`를 전달했다. 이동 12회 동안 누름이 유지되며 변경 버튼은 비어 있다. 놓은 뒤 단순 이동에서는 누르지 않은 상태다. 기존 `drag`는 터치로 유지한다. 키는 키 조합만 전달한다. 글자를 입력할 때는 `text`를 사용한다.
-- 360×480의 앨범 이름에 `abcdefghijklm`을 넣고 (25,104)에서 (112,104)까지 끌었다. 터치는 [11,11]로 이동해 Z를 입력하면 `abcdefghijkZlm`이 됐다. 마우스는 [0,11]을 선택해 `Zlm`이 됐다. [회귀 검사](../../tests/compose_test.py)는 터치·마우스·마우스·터치 순으로 먼저 내용을 복원한 뒤 매번 전후를 확인한다. 터치로 확인한 결과를 마우스 사용의 근거로 쓰지 않는다. 운영체제가 전달하는 끌어 놓기, 접근성, 실제 키 배열은 미검증이다.
+- 360×480의 앨범 이름에 `abcdefghijklm`을 넣고 (25,104)에서 (112,104)까지 끌었다. 터치는 [11,11]로 이동해 Z를 입력하면 `abcdefghijkZlm`이 됐다. 마우스는 [0,11]을 선택해 `Zlm`이 됐다. [회귀 검사](../../tests/compose_test.py)는 터치·마우스·첫 이동 전 그리지 않는 마우스 순서와 역순으로 먼저 내용을 복원한 뒤 매번 전후를 확인한다. 터치로 확인한 결과를 마우스 사용의 근거로 쓰지 않는다. 운영체제가 전달하는 끌어 놓기, 접근성, 실제 키 배열은 미검증이다.
 
 ## 환경의 근거와 한계
 
