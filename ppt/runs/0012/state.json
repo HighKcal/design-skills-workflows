@@ -1,0 +1,12 @@
+{
+  "stage": "making",
+  "id": "0012",
+  "inputs": {
+    "brief": "b18b3f4c02d7a753fb13f847cbb10d22f07cdd812b2ef36f57360c0a85559944",
+    "bench": "3fc7759def43a6cb631ab72456b217a24d70b2156d767bbb2aeee0e666026886",
+    "draft": "7340ed0717f9aa6c3422d81faaee9684310c026f9ae004a60643190256d0d149",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-27T15:26:40.536536+00:00"
+}
