@@ -41,6 +41,21 @@ class QuickTests(unittest.TestCase):
             self.assertEqual(q.resize(360, 720), (360, 720))
             label(3)
 
+    def test_popup_items_focus_and_dismissal(self):
+        with session("tests/fixtures/Overlay.qml", 360, 720) as q:
+            for size in [(360, 720), (910, 570), (360, 720)]:
+                w, h = q.resize(*size)
+                q.click(w // 2, h // 2)
+                for _ in range(3):
+                    tree = q.tree()
+                    self.assertEqual(["slot1"], [n["name"] for n in tree if n["focus"]])
+                    slot = next(n for n in tree if n["name"] == "slot1")
+                    self.assertEqual(slot["text"], "2번 서랍")
+                    x, y, width, height = slot["rect"]
+                    self.assertTrue(x < w / 2 < x + width and y < h / 2 < y + height)
+                q.key(Qt.Key_Escape)
+                self.assertFalse(any(n["name"].startswith("slot") for n in q.tree()))
+
     def test_capture_and_fresh_session(self):
         with TemporaryDirectory(dir=".local") as d:
             with session(APP, 360, 720) as q:

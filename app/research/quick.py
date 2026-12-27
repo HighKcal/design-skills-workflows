@@ -1,13 +1,14 @@
 """Drive an app-local Qt Quick prototype via QTest on an offscreen software window."""
 
 import argparse
+import json
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
-from PySide6.QtCore import QPoint, QPointF, QRectF, Qt, QUrl
+from PySide6.QtCore import QPoint, Qt, QUrl
 from PySide6.QtGui import QGuiApplication
-from PySide6.QtQml import QQmlApplicationEngine
+from PySide6.QtQml import QQmlApplicationEngine, qmlEngine
 from PySide6.QtQuick import QQuickWindow, QSGRendererInterface
 from PySide6.QtTest import QTest
 
@@ -70,22 +71,33 @@ class Quick:
 
     def tree(self):
         """Readable item geometry. Not proof of visibility, hit testing or accessibility."""
-        active = self.window.activeFocusItem()
-        items = []
-
-        def visit(item):
-            if not item.isVisible() or item.opacity() <= 0:
-                return
-            rect = item.mapRectToScene(QRectF(QPointF(0, 0), item.size()))
-            label = item.property("text") if item.metaObject().indexOfProperty("text") >= 0 else None
-            if label or item.objectName() or item == active:
-                items.append(dict(name=item.objectName(), text=label if isinstance(label, str) else "",
-                                  rect=tuple(round(n, 2) for n in rect.getRect()),
-                                  enabled=item.isEnabled(), focus=item == active))
-            for child in item.childItems():
-                visit(child)
-
-        visit(self.window.contentItem())
+        # Wrapping every overlay child as a Python object intermittently crashed
+        # on PySide6 6.12.1. Keep traversal in the engine and copy data only.
+        engine = qmlEngine(self.window)
+        query = engine.evaluate("""(function(win, root) {
+            const result = [];
+            function visit(item) {
+                if (!item.visible || item.opacity <= 0) return;
+                const text = typeof item.text === "string" ? item.text : "";
+                const focus = item === win.activeFocusItem;
+                if (text || item.objectName || focus) {
+                    const r = item.mapToItem(null, 0, 0, item.width, item.height);
+                    result.push({name: item.objectName, text, enabled: item.enabled,
+                                 focus, rect: [r.x, r.y, r.width, r.height]});
+                }
+                for (const child of item.children) visit(child);
+            }
+            visit(root);
+            return JSON.stringify(result);
+        })""")
+        # ApplicationWindow.contentItem in QML excludes overlay siblings.
+        result = query.call([engine.newQObject(self.window),
+                             engine.newQObject(self.window.contentItem())])
+        if result.isError():
+            raise RuntimeError(result.toString())
+        items = json.loads(result.toString())
+        for item in items:
+            item["rect"] = tuple(round(n, 2) for n in item["rect"])
         return items
 
 
