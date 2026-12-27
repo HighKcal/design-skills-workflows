@@ -105,3 +105,20 @@ python3 lab.py status
 - 사잇길의 기록 목록을 시작점으로 고르면 안쪽 프레임이 같은 문서의 목록 주소로 이동한다. 390px에서 프레임 외곽을 비활성으로 표시해도 Chromium에서는 조작 초점이 안으로 이동하고 바깥이 334px 아래로 내려갔다. Firefox에서는 문서 본체로 빠졌다. 한편 크기만 바꾸면 목록 끝이 사라지기도 했다. 주소에 위치가 있으면 새 크기로 다시 열고 로딩 중 마지막으로 선택한 바깥 제어를 보존한다. 검사는 로컬 프레임의 첫·끝 행과 Tab 이동, 다른 곳을 선택한 경우를 포함한다.
 - 처음에는 320px에서 제목 글자를 150%로 키우면 절대 위치의 직접 사용 링크가 제목 위에 놓였다. 두 요소가 들어갈 공간이 부족할 때 줄을 나누도록 변경했다. 정해진 요소의 글꼴 크기를 125·150·200%로 바꿔 문자 교차, 링크의 위치, 문서 가로 넘침을 확인한다. 브라우저 전체 확대나 실제 기기의 접근성 설정과는 다르다.
 - 처음 단독 실행한 검사에서는 오류가 없었지만 병렬 실행 때 WebKit의 ResizeObserver 오류를 한 번 포착했다. 갤러리의 크기 관찰기가 안쪽 프레임을 조정하면서 자신이 보는 바깥 높이가 달라졌다. 17개 너비를 세 제품에서 연속으로 적용하니 Chromium과 Firefox도 페이지의 오류 이벤트에 이를 보고했다. 너비가 달라질 때만 다음 프레임에서 갱신하도록 고쳤다. 창 오류 이벤트를 별도로 기록하는 회귀 검사에서 엔진당 51회 전환의 표시 크기와 오류 유무를 함께 대조한다.
+
+## 한 줄 복사 결과를 페이지 안에서 대조하기
+
+[메모리 전용 복사 검사](clipboard.mjs)는 로컬로 만든 실험용 페이지에 쓴다. [Playwright의 초기 스크립트](https://playwright.dev/docs/mock-browser-apis)로 문서가 만들어질 때부터 시험용 함수를 제공한다. [Clipboard.writeText](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText)는 권한이 없어 거부될 수 있다. 구형 [execCommand](https://developer.mozilla.org/en-US/docs/Web/API/Document/execCommand) 복사 동작을 쓰는 구현도 있어 선택된 문자열과 copy 이벤트의 일반 텍스트를 확인한다.
+
+```js
+import {visitCopy} from './research/clipboard.mjs'
+
+await visitCopy(browser, site, viewport, async (page, issues, lines) => {
+  await page.getByRole('button', {name: /copy/i}).click()
+  console.log(await lines())
+})
+```
+
+- 기본값 memory는 writeText와 일반 텍스트 write를 임시 배열에 넣는다. legacy는 최신 API가 없는 상황, fallback은 최신 요청이 거절되고 구형 복사가 가능한 상황, denied는 둘 다 거부된 상황이다. 필요하면 다섯 번째 인자에 브라우저 설정을, 여섯 번째에 모드 이름을 준다. 비동기로 복사하는 화면은 완료를 기다린다.
+- `./with-env node --test tests/clipboard.test.mjs`에서 세 엔진과 네 모드, 초기 로딩 시 보관한 함수, 부분 선택, 이벤트로 바꾼 내용, 다시 열 때 초기화되는지 확인한다. 페이지의 복사 버튼만 누른다. 운영체제의 복사·붙여넣기 단축키나 메뉴는 쓰지 않는다.
+- 이 검사는 페이지가 복사 함수에 보낸 문자열과 응답 이후의 화면을 확인한다. 시스템 클립보드 내용을 읽지 않는다. 실제 운영체제의 권한 창, 다른 앱에 붙이는 결과, 서식 있는 복사와 복잡한 이벤트 동작은 시험 범위 밖이다.

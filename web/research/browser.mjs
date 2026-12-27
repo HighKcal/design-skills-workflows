@@ -71,7 +71,7 @@ export async function withBrowser(name, use) {
   finally { await browser.close() }
 }
 
-export async function visit(browser, dir, viewport, use, options = {}) {
+export async function visit(browser, dir, viewport, use, options = {}, prepare) {
   const { server, origin } = await serve(dir)
   let context
   try {
@@ -94,6 +94,7 @@ export async function visit(browser, dir, viewport, use, options = {}) {
       if (response.status() >= 400 && !response.url().endsWith('/favicon.ico'))
         problems.push(response.status() + ' ' + new URL(response.url()).pathname)
     })
+    if(prepare)await prepare(page)
     await page.goto(origin + '/')
     await settle(page)
     return await use(page, problems)
