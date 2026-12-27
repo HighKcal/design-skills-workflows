@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-27 09:41 UTC. web/ 전담. 매번 루트에서 자기 폴더 Git 상태를 확인하고 web/에서 `python3 lab.py status`, `./with-env python3 -m research.history`를 먼저 실행한다. 현재 0001 closed · keep. 채택본과 seed가 없어 비교 기준은 스킬 미사용이다.
+2026-12-27 09:48 UTC. web/ 전담. 매번 루트에서 자기 폴더 Git 상태를 확인하고 web/에서 `python3 lab.py status`, `./with-env python3 -m research.history`를 먼저 실행한다. 현재 0001 closed · keep. 채택본과 seed가 없어 비교 기준은 스킬 미사용이다.
 
 ## 결정과 근거
 
@@ -10,6 +10,8 @@
 
 ## 다음 실행
 
-1. 새 과제의 원본은 work/reader-source와 work/stock-source. 웹진에서 현재 글의 같은 링크로 돌아가지 못하는 경로, 폭 조절이 숨겨지는 경계, 건너뛰기 대비를 수정하고 양쪽 제품의 원래 경험을 세 엔진에서 확인한다. 독립 조사 work/context-ops/notes.md와 반론 work/counter-bench/notes.md는 검증 후 근거로 선별한다.
+1. 새 과제 원본의 독립 검토와 교정 완료. [읽기 환경](research/reading-context.md)과 [업무 목록](research/operations.md)의 근거를 읽고 동등한 반복 제작과 판단 규칙을 확정한다.
 2. 과제당 제작을 반복하고 같은 가격의 다른 선택, 다른 진입 경로, 지정 항목과 미변경 항목을 구분하는 반례를 먼저 검증한다. 새 조건을 동결하기 전 이전 결과의 선호 축을 재정의하지 않는다. 실사용 스킬에는 연구용 명령이나 과제 이름을 넣지 않는다.
 3. 실제 자동 호출, 실물 기기와 화면 낭독기, 사람 평가가 남아 있다. 새 가설과 비교 근거가 없으면 같은 시험을 반복하지 않는다. 연구 방향과 재개 조건만 갱신한다.
+
+09:48 UTC. 첫 회차 d691f3c, 항목 동일성·촬영 상태와 워크플로우 교정 7da8287 원격 확인. 준비 파일 brief/journal, brief/stock의 기존 동작을 research/contracts 3개 검사로 확인하고 웹진의 동일 글 재선택·뒤로가기·폭 조절·강제 색상 문제를 수정했다. 검토자 2명의 W2 설명문 판별은 research/routing/existing.json 참조. 아직 lab.py begin 전이므로 새 판정 규칙의 반례를 먼저 확인한다.

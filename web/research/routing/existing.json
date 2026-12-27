@@ -1,0 +1,14 @@
+[
+  {"id": "p1", "text": "개발 중인 쇼핑몰의 가격 비교를 고쳐줘. 휴대폰에서 두 금액이 겹치는데 기존 테마와 장바구니는 유지해 줘.", "expected": "yes", "reviewers": ["yes", "yes"]},
+  {"id": "p2", "text": "휴대폰 앱 설정의 스위치 색을 iOS SwiftUI로 바꿔 줘. 웹 설정 페이지와 모양은 같아야 해.", "expected": "no", "reviewers": ["no", "no"]},
+  {"id": "p3", "text": "Here's our WordPress site. Add a keyboard accessible events menu using the existing theme.", "expected": "yes", "reviewers": ["yes", "yes"]},
+  {"id": "p4", "text": "스타트업 홈페이지를 백지에서 새로 디자인하고 정적 사이트로 구현해 줘.", "expected": "no", "reviewers": ["no", "no"]},
+  {"id": "p5", "text": "기존 웹 제품의 가입 흐름을 평가해서 개선 방향만 정리해줘. 코드는 고치지 말아줘.", "expected": "no", "reviewers": ["no", "no"]},
+  {"id": "p6", "text": "The React dashboard loses its focus when I dismiss the overlay. Implement a fix in our existing web app.", "expected": "yes", "reviewers": ["yes", "yes"]},
+  {"id": "p7", "text": "첨부 사진의 브라우저 테두리를 없애고 PNG로 내보내줘.", "expected": "no", "reviewers": ["no", "no"]},
+  {"id": "p8", "text": "온라인 잡지의 기사 읽기 화면에 본문만 확대하는 버튼을 붙여 줘. 코드는 첨부했어.", "expected": "yes", "reviewers": ["yes", "yes"]},
+  {"id": "p9", "text": "Build an admin endpoint for report exports. No frontend changes.", "expected": "no", "reviewers": ["no", "no"]},
+  {"id": "p10", "text": "우리 앱 검색 결과가 좁은 화면에서 안 보여. 화면을 수정해줘.", "expected": "uncertain", "reviewers": ["uncertain", "uncertain"]},
+  {"id": "p11", "text": "Make a second page for our current marketing site. Use the same visual language and navigation.", "expected": "yes", "reviewers": ["yes", "yes"]},
+  {"id": "p12", "text": "기존 사이트의 입력창 도움말을 실제로 고쳐 줘. 직접 조작한 다음 번역도 같이 반영해 줘.", "expected": "yes", "reviewers": ["yes", "yes"]}
+]
