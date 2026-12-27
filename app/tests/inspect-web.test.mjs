@@ -37,6 +37,11 @@ for (const [name, engine] of Object.entries(engines)) {
     assert.equal(focus.focusIndex,1);
     assert.equal(focus.controls[1].center,'covered');
     await page.locator('#away').focus();
+    // WebKit can focus before scrolling. Wait for geometry, never move the button ourselves.
+    await page.waitForFunction(() => {
+      const rect = document.getElementById('away').getBoundingClientRect();
+      return rect.top >= 0 && rect.bottom <= window.visualViewport.height;
+    }, undefined, {timeout:1500});
     const after = await page.evaluate(inspectWeb,'#away');
     assert.equal(after.focusIndex,0);
     assert.equal(after.controls[0].center,'hit');
@@ -87,6 +92,47 @@ for (const [name, engine] of Object.entries(engines)) {
     const password = await read();
     assert.equal(password.selection,undefined);
     assert.doesNotMatch(JSON.stringify([first,password,anonymous]),/별을|sample-password/);
+    assert.deepEqual(issues,[]);
+  });
+}
+for (const [name, engine] of Object.entries(engines)) {
+  test(name+' · 이동한 버튼을 다시 찾으면 두 중심 모두 맞지만 같은 자리는 이웃을 누른다', async t => {
+    const browser = await engine.launch();
+    t.after(() => browser.close());
+    const demo = `<!doctype html><meta name="viewport" content="width=device-width">
+      <style>
+        body{margin:0;display:flex;flex-direction:column}
+        button{height:64px;width:240px} span{display:block;height:100%}
+        aside{position:fixed;left:0;top:192px;width:240px;height:64px}
+      </style>
+      <button onclick="this.style.order=1"><span>하나</span></button>
+      <button onclick="this.disabled=true">둘</button>
+      <button disabled>셋</button><button>넷</button><aside></aside>`;
+    const {page,issues} = await mobile(browser,demo,{width:320,height:568});
+    const [x,y,w,h] = (await page.evaluate(inspectWeb)).controls[0].rect;
+    const point = [x+w/2,y+h/2];
+    assert.equal(await page.evaluate(([x,y]) => document.elementFromPoint(x,y).tagName,point),'SPAN');
+    const check = async point => (await page.evaluate(inspectWeb,{selector:'button',point})).controls;
+    assert.deepEqual((await check(point)).map(c=>c.point),['hit','miss','miss','miss']);
+    assert.equal((await check([20,224]))[3].point,'covered');
+    assert.ok((await check([0,568])).every(c=>c.point==='outside'));
+    assert.equal((await check([80,160]))[2].point,'hit');
+    assert.ok((await check([80,160]))[2].disabled);
+    await page.touchscreen.tap(...point);
+    const next = await check(point);
+    assert.equal(next[0].center,'covered');
+    await page.locator('aside').evaluate(el => el.remove());
+    const moved = await check(point);
+    assert.ok(moved.every(c=>c.center==='hit'));
+    assert.deepEqual(moved.map(c=>c.point),['miss','hit','miss','miss']);
+    assert.ok(!moved[1].disabled);
+    await page.touchscreen.tap(...point);
+    assert.ok((await check(point))[1].disabled);
+    assert.doesNotMatch(JSON.stringify(moved), /하나|둘/);
+    assert.ok((await page.evaluate(inspectWeb)).controls.every(c=>!('point' in c)));
+    for (const bad of [null,[10],['0',1],[0,0,0],[0,Infinity],[NaN,0],{x:5,y:10}]) {
+      await assert.rejects(check(bad),/finite/);
+    }
     assert.deepEqual(issues,[]);
   });
 }

@@ -2,9 +2,18 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { inspectWeb } from '../draft/design-app-flows/scripts/inspect-web.mjs';
 import { engines, mobile, inspectAxe, inspectLayout, stressText } from '../research/mobile.mjs';
 
 const source = 'examples/teum/index.html';
+
+async function repeatTarget(page,x,y) {
+  const {controls:[item]} = await page.evaluate(inspectWeb,{
+    selector:'button[aria-label="도면 확인 종료 1분 늦추기"]', point:[x,y],
+  });
+  assert.equal(item.center,'hit');
+  return item.point;
+}
 
 async function settled(page) {
   await page.evaluate(() => document.fonts.ready.then(() =>
@@ -72,6 +81,7 @@ for (const [name,engine] of Object.entries(engines)) {
         await tap();
         await page.waitForTimeout(300);
         assert.ok((await plus.boundingBox()).y-before.y > before.height);
+        assert.equal(await repeatTarget(page,before.x+before.width/2,before.y+before.height/2),'miss');
         if (locateAgain) await plus.tap();
         else await tap();
         await times(page,locateAgain ? '14:01' : '14:00','14:00');
@@ -94,6 +104,7 @@ for (const [name,engine] of Object.entries(engines)) {
             await page.waitForTimeout(300);
             await times(page,at,'14:00');
             assert.equal((await page.locator('h1').innerText()).replace(/\s+/g,' '), text);
+            assert.equal(await repeatTarget(page,x,y),'hit');
             const here = await plus.boundingBox();
             assert.ok(Math.abs(here.x-box.x) < 1 && Math.abs(here.y-box.y) < 1,
               JSON.stringify({width,height,factor,box,here}));

@@ -149,3 +149,20 @@
 `app/`에서 `bash research/env.sh setup` 뒤 `bash research/env.sh node --test tests/calendar.test.mjs`로 재현한다. [검사](../tests/calendar.test.mjs)는 Chromium과 WebKit에서 각 18개 장면을 열고 약속을 각각 한 번씩 눌렀다. 72번 모두 선택한 일정과 콜백의 종료 시각은 실제 입력과 맞았다. 종료를 감춘 두 조건에서는 입력이 달라도 **PNG 전체가 같았다**. 최소 높이를 없애니 앞 일정의 조작부는 높이 8~10px였고 제목이 잘렸다. 두 배로 늘리면 처음 자료는 구별됐지만 시작을 5분 늦추자 다시 겹쳤다.
 
 숫자가 정확하고 탭이 성공해도 두 시간의 관계가 보장되지는 않는다. 간격이 결정을 바꾼다면 맞닿기 직전·직후를 바꿔 보고, 같은 시각축에서 달라진 경계와 글로 읽은 시간을 대조한다. 맞닿은 표식에 큰 터치 영역을 억지로 겹치지 않도록 별도 조작부도 시험한다. 다음 목적지 순서만 필요한 경우에는 목록부터 본다. 실제 사람의 인식과 스마트폰 손가락 정확도는 이 검사에서 알 수 없다.
+
+## 13. 무엇을 같이 보고 무엇으로 다시 알아보는가
+
+두 독립 조사에서 제시한 원문과 관련 이용자 반응을 대조했다. 제작자가 바꾼 부분과 이용자가 이해한 부분을 구별했다. 게시글마다 접한 기기·버전·언어가 달라 같은 구현을 썼다고 단정하기 어렵다.
+
+### 묶어 움직일 것과 남겨 둘 것
+
+- [Apple WWDC22, Design for Arabic 중 Weather와 배터리 사용량](https://developer.apple.com/videos/play/wwdc2022/10034/)에서 아랍어판은 최저 기온을 오른쪽에 두고 최고 기온, 색의 진행 방향, 표시점을 그에 맞춘다. 배경은 유지한다. 발표자는 다른 그래프에서는 지역에 맞는 방향부터 확인하라고 했다. [StillChillBuster](https://www.reddit.com/r/ios/comments/1av4yyc/comment/kr8kgm0/)는 양 끝의 뜻을 잘 몰라도 열흘 추세를 한눈에 본다고 호평했다. [e111077](https://www.reddit.com/r/ios/comments/1av4yyc/comment/kr8vuia/)은 오늘의 점 때문에 시간축과 일출·일몰로 읽었다고 했다. 아랍어판 사용 관찰은 아니다. 추세를 알아본 것과 한 점의 뜻을 안 것을 구분해 묻는다.
+- [Pocket Casts Android 재생목록 변경](https://github.com/Automattic/pocket-casts-android/pull/4711) 당시 [PlaylistArtwork 47–66행](https://github.com/Automattic/pocket-casts-android/blob/18e7e5c316296463d066f3bbd2e4314d4c98cfc3/modules/services/compose/src/main/java/au/com/shiftyjelly/pocketcasts/compose/components/PlaylistArtwork.kt#L47-L66)은 받은 ID의 수에 따라 기본 그림, 1~3개면 첫 표지, 4개부터 네 표지를 그린다. [같은 대화의 jamesklueless와 theconk](https://www.reddit.com/r/pocketcasts/comments/1p7o7a9/image_cover_art_for_playlists_looks_messy_and/)는 각각 새 에피소드 미리보기의 장점과 재생 처리 시 그림이 바뀌는 점을 짚었다. 코드의 분기만으로 ID의 선정 순서나 실제 변경 원인을 알 수 없다. 새 내용이 보이는 표지와 목록을 다시 알아볼 단서가 함께 필요한지, 표지가 바뀌는 경계에서 확인한다.
+- [Transit 6 제작진의 도착 시간 설계](https://blog.transitapp.com/six-o/)는 홈을 떠난 뒤 예상 도착 시각을 18pt에서 60pt로 키우고 혼잡·결행 정보를 편별로 묶었다. [토론토 이용자 대화](https://www.reddit.com/r/askTO/comments/1n1mmak/anyone_else_think_the_new_transit_app_ui_isnt_so/)에서 mi1ky_tea는 시력이 좋지 않아 커진 글자를 반겼다. hellomyneko는 예측 시각보다 차량 위치를 믿어 지도가 더 필요했고 뒤에 패널을 접을 수 있다고 덧붙였다. 이 수치를 표준으로 쓰지 않는다. 크기를 키울 때 함께 볼 다른 단서가 가려지는지, 볼 수 있어도 다시 펼쳐야 하는지 살핀다.
+
+### 그림의 테두리와 독자가 생각하는 범위
+
+- [iPhone 사용 설명서의 ‘프레임 영역 밖 보기’](https://support.apple.com/ko-kr/guide/iphone/iphb362b394e/ios)에서 지원 기종은 다른 렌즈로 촬영 가능한 영역까지 보여 준다. [iPhone 15 Plus 이용자](https://www.reddit.com/r/iphone/comments/1hf20z7/)는 일부가 잘린다고 했고 [답변자](https://www.reddit.com/r/iphone/comments/1hf20z7/comment/m28bdkx/)는 바깥 부분을 다른 렌즈의 범위로 설명했다. 반대로 [Twitter Engineering의 2021년 변경, What actions are we taking?](https://blog.x.com/en/engineering/sharing-learnings-about-our-image-cropping-algorithm)은 당시 iOS·Android에서 표준 비율 사진 전체를 피드에 보여 주고 작성 중 피드의 모습도 확인하게 했다. 구도를 바꿀 때 도움이 되는 주변 정보와 받는 사람이 보게 될 영역을 구분한다. 현재 모든 비율의 표시나 파일의 저장 범위는 미확인이다.
+- [Duolingo 일러스트레이터의 Clear to understand](https://blog.duolingo.com/shape-language-duolingos-art-style/)는 작은 화면에서 물체를 읽기 위한 세부 묘사와 여백을 조절한다. [themiracy](https://www.reddit.com/r/duolingo/comments/1kudiaf/comment/mu0u4w1/)는 캐릭터가 문맥에 들어가는지 혼란스러웠고 [helel_8](https://www.reddit.com/r/duolingo/comments/1kudiaf/comment/mu19te4/)은 문장을 소개하는 인물과 그림 문제 속 인물을 구분했다. 그림이 무엇인지 맞혀도 역할은 다르게 해석할 수 있다. 그림이 동작을 전달한다면 손과 물건이 만나는 부분을 실제 표시 크기에서 본다. 장식의 세부가 항상 필요하지는 않다.
+
+[소리섬의 구도 대조](lineup.md)에서는 같은 정답을 냈어도 읽은 선과 추정한 선이 달랐다. [틈](../examples/teum/README.md)은 단 1분의 변화로 제목이 길어져 다음 조작이 달라졌다. 새 화면을 만들 때 무엇을 함께 볼지 먼저 정하고, **결정이 달라지는 순간과 같은 대상을 다시 찾는 순간**을 확인한다. 이 연결은 이번 연구의 가설이다.
