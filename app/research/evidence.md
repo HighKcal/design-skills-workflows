@@ -78,3 +78,28 @@
 | [씀의 Google Play 한국어 후기](https://play.google.com/store/apps/details?hl=ko&id=com.projectm.ezbrother.ssm)에서 조다솜과 은지, 은지에게 보낸 개발자 답변 | 한 이용자는 생각을 자기 언어로 옮기기 좋다고 했다. 다른 이용자는 네 줄을 쓴 뒤 읽을 때 끝이 사라지거나 한 줄이 나뉜다고 했다. 제작사는 저장한 글과 보이는 결과가 다르다고 답했다. | 글자를 다시 열어 확인하고, 그와 별도로 읽기 화면의 마지막 줄과 의도한 빈 줄을 본다. [AOSP StaticLayout의 마지막 줄·아래 여백 처리](https://github.com/aosp-mirror/platform_frameworks_base/blob/1cdfff555f4a21f71ccc978290e2e212e2f8b168/core/java/android/text/StaticLayout.java#L1088-L1168)를 참고해 마지막 개행 유무도 나눈다. 씀이 어떤 구현을 썼는지는 확인하지 않았다. |
 | [Moon+ Reader 눈금자 사용자의 본문과 답변](https://www.reddit.com/r/ereader/comments/1hn3ocv/trying_moonreader_no_infinite_scroll/)에서 Ahsiuqal, Black_Sarbath 및 kelticdog | 고정된 눈금자가 집중에 도움이 됐다. 장 안에서는 계속 스크롤할 수 있어도 장 끝에서 마지막 몇 줄을 눈금자까지 올리기 어려웠다. 화면 위쪽으로만 읽던 사람은 앞장으로 다시 돌아가기도 했다. | 마지막 줄을 어느 영역까지 올릴 수 있는지 따로 본다. [Readest의 여백 계산](https://github.com/readest/readest/blob/1af55e24daad045275600be50361682d65656077/apps/readest-app/src/app/reader/components/FoliateViewer.tsx#L520-L550)과 [패딩 적용](https://github.com/readest/readest/blob/1af55e24daad045275600be50361682d65656077/apps/readest-app/src/app/reader/components/FoliateViewer.tsx#L650-L660)처럼 본문과 하단 도구가 각각 사용한 공간을 확인한다. 두 앱의 장 넘김 원인이 같다고 가정하지 않는다. |
 | [Obsidian 모바일의 맞춤 도구 모음 후기](https://news.ycombinator.com/item?id=39029595) 두 번째 항목과 [Android의 들여쓰기 질문](https://www.reddit.com/r/ObsidianMD/comments/121izxt/how_do_i_indent_on_android/) | 체크박스와 들여쓰기를 앞으로 옮겨 호평한 이용자가 있다. 다른 이용자는 들여쓰기를 어디에서 찾는지 물었다. 첫 글의 기종은 알 수 없다. | 자주 하는 일을 다시 찾는 경로와 첫 발견 경로를 나눈다. [Markor의 가로 스크롤 복원](https://github.com/gsantner/markor/blob/04e8b92ab51ef950df5dc6efb4e21d2f1d43280c/app/src/main/java/net/gsantner/opoc/frontend/GsHorizontalScrollView.java#L29-L41)은 픽셀 위치를 기억한다. 폭이나 순서가 달라지면 같은 명령을 가리키는지는 별도 문제다. |
+
+## 9. 작업물의 개성과 실제로 읽히는 차이
+
+0001에서는 일러스트가 같은 제목의 장소를 구분해 주기도 하고 화면 아래의 정보를 밀어내기도 했다. 0004에서는 두 시안의 명조 제목과 작은 집 그림이 비슷했다. 특정 미감의 공식을 추가하기 전에, 무엇을 서로 구분하고 무엇을 같은 것으로 읽게 할지 조사했다. 독립 조사 뒤 아래 원문을 다시 확인했다.
+
+### 제작자가 밝힌 과정과 지침
+
+| 원문에서 확인한 선택 | 적용할 행동과 한계 |
+|---|---|
+| [Apple WWDC25 359의 Content와 Visual Design](https://developer.apple.com/videos/play/wwdc2025/359/?time=808)에서 가상의 음반 앱을 흐릿하게 보면 첫 컬렉션의 색이 추천 항목과 화면 위치 단서를 압도했다. 발표자는 추천의 강조를 바꾸고, 긴 번역과 큰 글자에서도 문구가 자리를 갖게 했다. 단순화한 목록에 제각각인 그림을 보탰다가 공통 도형과 팔레트를 정했다. | 축소해 먼저 눈에 띄는 덩어리를 확인하고 원래 크기로 돌아와 사용자의 판단에 필요한 한 줄을 읽는다. 함께 속하는 그림은 형태나 소재를 공유하게 한다. 색 개수나 음반 앱 외형을 표준으로 삼지 않는다. 시선 추적 실험으로 해석하지 않는다. |
+| [Microsoft Fluent 2의 Iconography에서 Size와 Product icons](https://fluent2.microsoft.design/iconography)는 작은 크기의 제품 아이콘에서 세부를 덜고, 작게 그린 정보 표시와 직접 누를 표적을 구분한다. [Shapes의 Stroke thickness](https://fluent2.microsoft.design/shapes/)에서는 원의 크기에 따라 둘레의 굵기도 바꾼다. | 앱의 상징을 손톱만 한 크기에서도 확인한다. 작은 원화의 외곽을 읽을 수 있는지, 누를 수 있는 전체 범위는 어디인지 따로 본다. 수치는 Microsoft 구성 요소에 한정한다. 실제 사용자 수행 결과는 제시되지 않았다. |
+| [토스 박수현, 다양한 케이스를 패턴화 해요 및 글자 확대](https://toss.tech/article/toss-design-system)에서 예상과 달리 메뉴의 5자 이상 항목이 절반 이상이었다. 하나가 길어지면 짧은 항목과 오른쪽 체크가 멀어져 체크를 왼쪽에 놓는 가설을 세웠다. 크게 볼 때에는 단어 단위 개행도 바꿨다. | 최장 문구와 최단 문구를 같은 화면에 둔다. 선택 표식이 어떤 행과 연결되는지, 확대했을 때 낱말이나 기호의 일부를 놓치는지 본다. 왼쪽 고정이나 5자 제한을 강제하지 않는다. |
+| [토스의 실시간 시세 예시](https://toss.im/tossfeed/article/beginning-of-tps)와 [산돌의 숫자 너비·형태 제작기](https://www.sandoll.co.kr/story/?bmode=view&idx=14147286)는 바뀌는 수치에는 고정폭이 도움이 되지만 1과 0 주변 공간이 다르게 느껴진다고 설명한다. | 같은 위치의 수가 자주 바뀌면 같은 자릿수에서 폭, 부호와 단위의 움직임을 살핀다. 단독 표제 숫자와 비교할 열을 같은 서체 설정으로 고정할 근거는 약하다. |
+| [리디 발췌 이미지 제작기의 문제 정의와 작업 노트](https://ridicorp.com/story/more-fancy-image-share/)에서 대화문 줄바꿈이 사라지고 분량이 제한됐다. 개행 보존 선택과 세로 판형을 추가했다. 기기 높이를 그대로 쓰면 기기마다 담기는 분량이 달라 제외했다. | 사용자가 넣은 줄과 화면 폭에 따른 줄바꿈을 나눠 본다. [한집 한말](../examples/housewords/README.md)에서 빈 줄·따옴표·꺾쇠가 든 풀이를 발행하고 재로드해 실제로 읽었다. React Native 0.81 [텍스트 속성](https://github.com/facebook/react-native/blob/v0.81.0/packages/react-native/Libraries/Text/TextProps.js#L70-L75)의 한글 옵션이 [iOS 변환 코드](https://github.com/facebook/react-native/blob/v0.81.0/packages/react-native/React/Base/RCTConvert.mm#L351-L366)에서 단어 우선 전략에 연결된다. 이 구현을 토스나 리디가 사용했는지는 알 수 없다. |
+
+### 실제 사용자의 상반된 반응
+
+- Google Maps 색 개편에서 [NebulaSaur_의 본문](https://www.reddit.com/r/GoogleMaps/comments/1801g5p/it_is_just_me_who_likes_the_new_color_scheme/)은 회색 고속도로를 보기 좋다고 했고, [SapereAudeAdAbsurdum의 댓글](https://www.reddit.com/r/GoogleMaps/comments/1801g5p/comment/ka4u0hm/)은 즐겨찾기 표시가 도드라졌다고 했다. [Character-Carpet7988](https://www.reddit.com/r/GoogleMaps/comments/1801g5p/comment/ka4zttx/)은 도로 종류가 비슷해졌다고 했다. [Apple 지도 HIG의 강조 스타일](https://developer.apple.com/design/human-interface-guidelines/maps.md)은 풍부한 내용을 올릴 때 저채도 지도를, 지도 앱을 오갈 때에는 기본색과의 시각적 연속성을 설명한다. **표식 찾기와 배경의 종류 구분을 둘 다 해 본다.** 후기에 화면 배율과 기기 조건이 빠져 있고 두 제품의 구현을 직접 비교하지 않았다.
+- Finch의 [Squidwina](https://www.reddit.com/r/finch/comments/1ldae1g/comment/my90a8b/)는 캐릭터가 움직이면 더 매력적이라고 했고, [AllyMarie93](https://www.reddit.com/r/finch/comments/1ldae1g/comment/my6siw0/)은 일괄 수령을 원했지만 모든 동작을 끄자 캐릭터까지 멈춰 아쉬웠다고 썼다. 나중에 [snatchyopurse](https://www.reddit.com/r/finch/comments/1wihnkk/am_i_the_only_one_who_doesnt_like_the_faster/)는 빨라진 움직임 자체가 불편하다고 했다. **표현을 살리는 반응과 사용자가 반복해서 기다리거나 눌러야 하는 절차를 분리한다.** 다른 시기의 개인 경험이다. 이 앱에서 움직임을 직접 측정하지 않았다.
+
+### 조작을 바꿀 때 남는 근거
+
+[iPhone 주식 앱의 차트 탐색](https://support.apple.com/ko-kr/guide/iphone/iph1ac0b1bc/27/ios/27)은 한 손가락으로 특정 시점 값, 두 손가락으로 기간 차이를 본다. 같은 그림에서도 사용자가 읽어야 하는 값이 달라진다. 두 손가락 입력을 쓸 수 없는 화면에서는 시작과 끝을 별도로 선택하는 대안을 검토한다. iPhone 실기는 미검증이다.
+
+브라우저에서 [setSelectionRange의 방향 인자](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/setSelectionRange)는 두 끝점을 같게 복원해도 다음 키가 달라진 [0004의 진단](../runs/0004/result.md)과 연결됐다. Qt에서는 [판 맞추기에서 마우스로 확정한 뒤의 방향키](../examples/harbor/README.md)가 별개 문제였다. 두 경로에서 보존할 것은 사용자가 이어서 할 다음 조작이다. 모든 화면에 자동 초점이나 같은 복귀 위치를 강제하지 않는다.
