@@ -40,3 +40,18 @@ python3 -B -m research.archive 0001 --rebuild
 저장소에는 원본과 판정에 사용한 대표 화면, 익명 순서를 담은 상태 기록, 공개 전 검토문과 공개 결과를 보관한다. `pair/`와 `compare.html`을 중복 저장하지 않는다. 번호를 바꾸면 다른 종료 회차도 확인할 수 있다. 기본 동작은 과거 동결본과 출력·검토의 지문을 대조하고 임시 위치에서 당시 순서대로 재구성한다. `--rebuild`는 일치하는 사본이 없을 때만 해당 회차에 복원한다. 기존 사본이 다르면 덮어쓰지 않는다. 검토 페이지 생성기가 바뀌어 원래 바이트를 재현할 수 없는 경우에도 중단한다. 확인 대상은 변경 감지와 순서 보존이며 서명자의 신원은 검증하지 않는다.
 
 `bench/`와 각 회차의 `frozen/bench/`에는 제작자에게 주지 않는 검토 계획을 보관한다. 공개 사본에 해당 폴더가 없으면 도구가 미검증으로 표시한다. 신규 실험을 할 때는 새 과제·계획·후보를 준비한 뒤 실행 지시문의 순서를 따른다. **작업 중인 회차에는 복원 도구를 쓰지 않는다.** 이미 무효 처리한 회차는 깨진 상태도 포함해 그대로 둔다.
+
+## Linux GTK 4 앱 조작
+
+```bash
+bash research/env.sh node --test tests/gtk.test.mjs
+```
+
+이 환경의 `/usr/bin/python3`에 PyGObject와 Gtk 4.22.4가 있으며 `/usr/bin/gtk4-broadwayd`를 쓸 수 있다. [GTK의 Broadway 설명](https://docs.gtk.org/gtk4/broadway.html)처럼 GTK 프로그램이 만든 창을 웹 소켓으로 브라우저에 보내는 실험용 백엔드다. 이 스택의 근거는 **Linux GTK 위젯 + Broadway 표시 + Chromium 마우스 입력**이다. Wayland, X11, 운영체제의 접근성 트리, 실제 터치나 입력기는 여기서 확인할 수 없다.
+
+- `withGtk`는 각 실행에 전용 임시 폴더, 루프백 포트, GTK 디스플레이, 브라우저와 Python 프로세스를 만든다. 연구자가 작성하고 검토한 가상 데이터 기반 앱에만 사용한다. 앱의 파일 접근을 강제로 격리하는 도구가 아니므로 낯선 코드를 실행하지 않는다.
+- `gtk_observe.py`가 매핑된 실제 위젯의 좌표와 라벨, 토글, 초점을 읽는다. 마우스는 해당 창의 좌표를 보정해 입력한다. 레이아웃 정보만으로 시야에 들어오거나 누를 수 있다고 단정하지 않는다. 조작 후 실제 값과 화면을 함께 확인한다.
+- `tree()`와 `click()`은 단일 창 기준이다. 다중 창이면 `read()`로 구분하고 별도로 좌표를 검증한다. 이 버전에서는 브라우저의 HTML 버튼 수가 0개여서 웹 DOM 검사기로 위젯을 채점하지 않는다.
+- 정상 대조는 버튼 위 호버 효과가 결과에 섞이지 않게 라벨 영역만 다시 캡처한다. 오류 대조에서는 앱이 열린 상태에서 의도적으로 중단한 후 전용 폴더 정리를 확인한다.
+
+[GNOME Adaptive Layouts의 작은 화면 처리](https://developer.gnome.org/hig/guidelines/adaptive.html)와 [Android 목록·상세 패턴](https://developer.android.com/develop/ui/compose/layouts/adaptive/list-detail)의 공통 질문은 가용 공간이 변할 때 읽던 대상과 행동을 어떻게 유지하는가다. [GNOME Boxed Lists의 행과 초점 지침](https://developer.gnome.org/hig/patterns/containers/boxed-lists.html)은 행 안의 포커스 중복을 찾는 데 사용한다. Android 구현과 GNOME의 치수·동작 규칙은 별도로 다룬다.
