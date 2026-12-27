@@ -2,7 +2,8 @@
 // The browser owns its temporary file. Do not trust or use suggested filenames as paths.
 import { setTimeout as wait } from 'node:timers/promises'
 
-async function readDownload(item, maxBytes) {
+export async function readDownload(item, maxBytes = 1024 * 1024) {
+  if (!Number.isSafeInteger(maxBytes) || maxBytes < 1) throw RangeError('Invalid byte limit')
   const stream = await item.createReadStream()
   if (!stream) throw Error('Browser did not provide download data')
   const chunks = []

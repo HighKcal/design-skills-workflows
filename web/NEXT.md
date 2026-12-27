@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-27 13:40 UTC. **web/ 전담, 0004 making, 기준은 제작 스킬 미사용.** 채택본·seed·배포본 없음. 루트에서 web/만 Git 상태와 두 diff를 확인한 다음, web/에서 `python3 lab.py status`와 `./with-env python3 -m research.history`를 대조한다. 같은 회차를 다시 시작하지 않는다.
+2026-12-27 13:46 UTC. **web/ 전담, 0004 making, 기준은 제작 스킬 미사용.** 채택본·seed·배포본 없음. 루트에서 web/만 Git 상태와 두 diff를 확인한 다음, web/에서 `python3 lab.py status`와 `./with-env python3 -m research.history`를 대조한다. 같은 회차를 다시 시작하지 않는다.
 
 ## 결정과 근거
 
@@ -24,6 +24,9 @@
 - [단일 화면 대조](research/framing/pilot.md)를 afb24eb에서 먼저 공개했다. work/framing-readers/pilot-9Qlt5D와 work/art/main/tickets의 6장을 각각 다른 대화에서 한 번씩 읽은 [결과](research/framing/pilot-results.md)다. 세 단서 중 하나만 잘려도 나방을 고를 수 있었고, 사진이 없어도 글에서 세 답을 알 수 있었다.
 - 6ad4d9f 원격 확인. 두 독립 검토의 [축척·해상도·전환 반례](research/framing/counterexamples.md)를 검산하고 지침과 연구 절차를 보완했다. 원문·실행은 work/art/applic와 work/art/main의 draft-v1, density·delay 기록을 참고한다.
 - 33cbc7d, [제작 지침 선확정](research/REGISTRY.md) 69735bd 원격 확인. 0004 지침을 선확정한 뒤 work/art/story와 objects의 새 의뢰를 열었다. [기관 사진](runs/0004/frozen/brief/story/assets/CREDITS.md) 5장과 [미술관 자료](runs/0004/frozen/brief/objects/assets/CREDITS.md) 6장의 권리와 원문, 바이트를 대조했다. 미술관 자료는 같은 공식 주소에서 다시 받은 파일 6장을 쓴다. 5장은 부속 정보에 차이가 있으나 세 엔진 18회 대조에서 화면 픽셀은 같았다. 원문은 work/art에, 대조 기록은 work/0004/main에 남았다.
-- 새 의뢰의 글에서 알 수 있는 단서와 사진에서 확인할 단서를 구분했다. 원본과 350px 화면을 각기 처음 본 4명의 응답을 비교했다. [평가 계획](runs/0004/frozen/bench/plan.md), [단일 노출](runs/0004/frozen/bench/first.md), [실제 사용](runs/0004/frozen/bench/tasks.md)을 동결했다. 판정·자료와 파일 검사 15단위 통과. 0004는 making이다. work/0004/main/makers.json의 순서로 격리된 8명에게 같은 조건을 준다. e108cfa 원격 등록과 서명을 확인했다. 13:30 UTC에 tide·clay·reed를 각각 독립 배정했다. 제작당 20분이 상한이며 자리가 비는 대로 loom, arch, wave, bell, soil 순서로 배정한다. 제작 시작과 완료는 work/0004/main/times.md에 기록한다. 작업 중인 제작자와 같은 폴더에 새 제작을 시작하지 않는다.
+- 새 의뢰의 글에서 알 수 있는 단서와 사진에서 확인할 단서를 구분했다. 원본과 350px 화면을 각기 처음 본 4명의 응답을 비교했다. [평가 계획](runs/0004/frozen/bench/plan.md), [단일 노출](runs/0004/frozen/bench/first.md), [실제 사용](runs/0004/frozen/bench/tasks.md)을 동결했다. 판정·자료와 파일 검사 15단위 통과. 0004는 making이다. work/0004/main/makers.json의 순서로 격리된 8명에게 같은 조건을 준다. e108cfa 원격 등록과 서명을 확인했다. 13:30 UTC에 tide·clay·reed를 각각 독립 배정했다. 제작당 20분이 상한이다. 제작 시작과 완료는 work/0004/main/times.md에 기록한다. 작업 중인 제작자와 같은 폴더에 새 제작을 시작하지 않는다.
 - [가림 화면 검사](research/framing/exposures.md)를 추가했다. 작은 사진 배경까지 사라진 WebKit과 큰 음수 좌표의 표기를 개별 재현했다. 3엔진·2배율·6배치, 원본 복귀와 가림·내용 변동 반례를 3회 다시 실행했다. 세 차례 모두 9단위 통과. 구현을 보기 전 검사 구현의 수리다. 관찰 기준은 바꾸지 않았다. work/0004/main/exposure-confirm-*.log에 결과가 있다.
 - aa5c963 원격 확인. [실제 다운로드 검사](research/README.md)를 추가했다. 기본값은 수신 차단으로 유지하고 허용한 실험에서만 직접 열기와 HTTP를 대조한다. 3엔진 6경로와 시간차·중복·실패 반례 등 9건 통과. work/0004/main/download-2.log에 결과가 있다.
+- 06ec742 원격 확인. [화면 검토 도구](research/review-console.mjs)에 마우스·키보드·파일 수신과 익명 검토 순서를 넣었다. work/0004/console-test의 직접 시험과 tests/review-console.test.mjs에서 다른 너비를 본 다음에도 둘째 사이트가 배정한 너비에서 새로 시작함을 확인했다. 단일 노출 32개와 실사용 16개 배정은 runs/0004/checks/schedule.mjs로 검산한다.
+- 13:45 UTC에 tide·clay·reed가 두 차례를 마쳤고 loom·arch·wave를 새로 배정했다. 자리가 비면 차례로 bell·soil을 배정한다. 드래그 직후 누른 전체 보기 탭이 누락된다는 제작자 보고가 있어 검증 시 양쪽에 같은 경로를 적용한다. 제작자 보고는 work/0004/main/notes.md에 있다.
+- 공통 검사 Node 149건, Python 2건 통과. 로그는 work/0004/main/core-web.log와 core-python.log다. 이 실행 중 추가한 검토 도구와 다운로드는 따로 8건 통과했고 전체 재실행은 별도로 한다. 끝난 제작물은 work/0004/main/verify.py --collect에 해당 폴더명만 전달해 바이트를 대조하고 복사한다.
