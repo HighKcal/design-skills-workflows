@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0009",
+  "inputs": {
+    "brief": "999d78e7f88e69435a5165329f027fe564d0b1fd74b4b3735086ea8780a27bae",
+    "bench": "682560b79c80588fd51a77497b31757146225f0513912b2507f642081a66a410",
+    "draft": "c8304f957c3a6e78d72e9ec360b952582a701f9373ea0c593eb7639eddb53515",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-27T13:00:58.248560+00:00",
+  "preview": "6b4cde8adb26fbe5eec78977ab67ed640c322c33c6690580fbc99f8b2829467d",
+  "outputs": {
+    "after/out": "2d21c7a817c02fadf7bb39e8a153077c38c31347a776021d7652ad7e5b6419fc",
+    "after/views": "2669737ce81a0afa8f406ab579afada9fc47c5a29000a639e09570292189e9ac",
+    "before/out": "b6f1cb9b426dc7ac0257a0b193659b77da8e38c6a0f301fec96df49c17e373a5",
+    "before/views": "36759bcf8626f95651c0feebe89309a63825701c4f3569637d8db76d5dcf9c62",
+    "pair": "138d5a24de5207507111df5c8e3b6fd19bed91f509b0a52fbbb2e94b457d7607"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "893828f90dc0345aeb09a0c21af1e9f990b70cf395f17d3b50ce656e4b48a607",
+  "decision": "hold",
+  "reason": "runs/0009/review.md에서 A를 먼저 보거나 나중에 본 두 비교자가 모두 A를 발행본으로 골랐다. 5월 사진에서 찾은 중앙 격자가 3장 같은 자리에 도면으로 돌아와 용도를 알게 됐다. 단독 독자도 확인했다. A는 다섯 번째 후보이며 첫 과제만으로 채택하지 않는다.",
+  "next": "research/series5.md의 0010 음반 제작 결정 과제에도 같은 두 스킬과 사전 판정 조건을 적용한다.",
+  "ended": "2026-12-27T13:15:56.641435+00:00"
+}
