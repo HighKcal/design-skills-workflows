@@ -4,6 +4,14 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## 두 번의 자몽 · 바이어 앞에서 2분
+
+| [껍질 향을 먼저](examples/citrus/p2.jpg) | [과육을 그다음에](examples/citrus/p3.jpg) | [한 사람이 마실 두 잔](examples/두-번의-자몽.pptx) |
+| --- | --- | --- |
+| [![40mL의 영이 된 껍질](examples/citrus/p2.jpg)](examples/citrus/p2.jpg) | [![60mL의 영이 된 단면](examples/citrus/p3.jpg)](examples/citrus/p3.jpg) | [![100mL를 이루는 과일 두 쪽](examples/citrus/p4.jpg)](examples/두-번의-자몽.pptx) |
+
+[제안서 5장 내려받기](examples/두-번의-자몽.pptx) · [숫자가 먼저 읽히는 안과 과일이 먼저 보이는 안](examples/citrus/README.md). 사진과 글를 따로 편집할 수 있다. 가상의 행사이며 원재료 사진은 Evan-Amos가 촬영했다.
+
 ## 지구돋이 사진전 · 같은 주제로 다른 개막 만들기
 
 | [어두운 극장](examples/earthrise/지구가-뜨는-쪽.pptx) | [종이 사진집](examples/earthrise/지구가-뜨던-날.pptx) | [주홍색 포스터](examples/earthrise/90도.pptx) |
