@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ed">
+<title>틈 — 두 일정 사이</title>
+<style>
+:root {
+  --ink:#20231e; --dim:#5f635e; --paper:#f6f4ed; --line:#cecfc4;
+  --first:#344dc0; --second:#c24320; --status:#147253;
+  font: 100%/1.45 -apple-system,BlinkMacSystemFont,"Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif;
+  color:var(--ink); background:var(--paper); -webkit-text-size-adjust:100%;
+}
+:root[data-state=touch]{--status:#705322}
+:root[data-state=cross]{--status:#ad301f}
+* {box-sizing:border-box}
+body,h1,h2,p,figure {margin:0}
+body {min-height:100svh; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main {max-width:34rem; margin:auto; padding:0 clamp(16px,5.64vw,32px) 1.3rem}
+header,.brand,.reset,.heading,.event,.stepper,.details,.change,.mode {display:flex; align-items:center}
+header {justify-content:space-between; gap:8px; padding:.67rem 0; border-bottom:2px solid currentColor; flex-wrap:wrap}
+button {border:0; border-radius:0; font:inherit; color:inherit; background:none; padding:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+button:focus-visible, h1:focus-visible {outline:3px solid #0a6b7b; outline-offset:3px}
+button[aria-disabled=true] {cursor:default}
+svg {display:block; flex:none}
+.brand {font-weight:900; font-size:1.38rem; letter-spacing:-.07em; gap:.3rem}
+.brand svg {width:1.43em}
+.reset {min-height:44px; font-size:.88rem; font-weight:600; gap:.3rem; margin-right:-4px; padding:0 4px}
+.reset[aria-disabled=true] {color:#797d74; opacity:.65}
+.reset svg {width:1.16em}
+.heading {justify-content:space-between; gap:8px; margin:1.51rem 0 1.25rem}
+.when {font-size:.95rem; font-weight:600; letter-spacing:-.025em; color:var(--dim)}
+.heading > div {min-width:0; flex:1}
+/* Allow the button under the finger to stay put when a heading above wraps. */
+.headline {overflow-anchor:none; display:grid; grid-template-columns:minmax(0,1fr); align-items:center}
+.headline > * {grid-area:1/1; font-size:clamp(2rem,11vw,3.68rem); font-weight:800; line-height:1.28; margin-top:.24rem; letter-spacing:-.075em; word-break:keep-all; overflow-wrap:anywhere}
+.reserve {visibility:hidden; user-select:none; pointer-events:none}
+h1 .quantity {color:var(--status); white-space:nowrap}
+.num, time, .scale, .quantity {font-family:"Helvetica Neue",Arial,"Noto Sans CJK KR",sans-serif; font-variant-numeric:tabular-nums}
+.num {font-weight:700; font-size:1.12em; letter-spacing:-.058em}
+#mark {width:clamp(66px,19vw,92px); overflow:visible}
+.chart {padding:.42rem 0 1.45rem; margin:0; position:relative}
+.plot {margin:0 1px; position:relative}
+.drawing {height:clamp(113px,18svh,170px); width:100%; overflow:visible}
+.series {font-size:.81rem; font-weight:700; letter-spacing:-.035em}
+.series.first {color:var(--first)}
+.series.second {margin-left:auto; color:var(--second)}
+.legend {display:flex; flex-wrap:wrap; justify-content:space-between; gap:.35rem; margin-bottom:.62rem}
+.series.first::before,.series.second::after {display:inline-block; content:""; width:1em; height:.46em; vertical-align:.12em; background:currentColor; margin-right:.36em}
+.series.second::after {margin:0 0 0 .36em}
+.scale {position:relative; display:flex; align-items:center; justify-content:space-between; height:1.5em; margin-top:.46em; font-size:.78rem; font-weight:600; letter-spacing:-.02em; pointer-events:none}
+.scale span {position:absolute; left:var(--at); padding:2px 4px; transform:translateX(-50%)}
+.scale span:first-child {padding-left:0; transform:none}
+.scale span:last-child {padding-right:0; transform:translateX(-100%)}
+.events {border-top:1.5px solid var(--ink)}
+.event {padding:1.16rem 0; justify-content:space-between; gap:.8rem; flex-wrap:wrap}
+.event+.event {border-top:1px solid var(--line)}
+.details {gap:.65rem; flex:1 0 auto; max-width:100%}
+.details svg {width:clamp(42px,12vw,54px)}
+h2 {font-size:1.04rem; font-weight:750; letter-spacing:-.045em; line-height:1.36; word-break:keep-all}
+.details p,.stepper small {font-size:.8rem; color:var(--dim); font-weight:500}
+.details p {margin-top:.25rem}
+time {letter-spacing:-.022em; font-weight:600; font-size:1.07em}
+.stepper {gap:.63rem; justify-content:space-between; flex:1 1 auto}
+.stepper button {scroll-margin-block:1rem; min-width:46px; height:46px; border-radius:50%; background:#e6e5dc; display:grid; place-items:center}
+.stepper button svg {width:20px}
+.stepper button[aria-disabled=true] {background:transparent; box-shadow:inset 0 0 0 1px #cccfc4; color:#898e81}
+.value {text-align:center; line-height:1.15}
+.value time {display:block; font-size:1.54rem; letter-spacing:-.044em; margin-bottom:.07rem}
+.value small {display:block}
+#limit {margin:.1rem 0 .7rem; color:#77411a; font-size:.9rem; font-weight:600}
+#limit:empty,[hidden] {display:none!important}
+.mode {width:100%; min-height:54px; justify-content:center; gap:.5rem; padding:.9rem 1rem; border-radius:13px; color:var(--paper); background:var(--ink); font-weight:650; margin-top:.62rem}
+.mode svg {width:1.25em}
+.times {font-size:1.55rem; font-weight:600; letter-spacing:-.04em}
+[data-reading=true] :is(.stepper,.details p) {display:none}
+[data-reading=true] .reset {visibility:hidden}
+[data-reading=true] .event {padding:1.7rem 0}
+[data-reading=true] .mode {background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1px #b6baaa}
+[data-reading=true] .chart {padding-bottom:2rem}
+@media (hover:hover) {
+  .stepper button[aria-disabled=false]:hover {background:#d7d9ce}
+  .mode:hover {background:#393d34}
+  [data-reading=true] .mode:hover {background:#e4e5db}
+  .reset[aria-disabled=false]:hover {text-decoration:underline}
+}
+.stepper button[aria-disabled=false]:active,.mode:active {color:white; background:#344dc0}
+@media(max-width:370px) {
+ .stepper {gap:6px}
+ .details {gap:.45rem}
+ .event {gap:.58rem}
+ h2 {font-size:1rem}
+ .value time {font-size:1.37rem}
+}
+@media(max-width:340px) {
+ .details svg {width:35px}
+ .scale {font-size:.72rem}
+}
+@media(max-height:690px) and (max-width:720px) {
+ header {padding:.22rem 0}
+ .heading {margin:.8rem 0 .5rem}
+ .headline > * {font-size:clamp(1.95rem,10.7vw,2.6rem)}
+ .chart {padding-bottom:.82rem}
+ .legend {margin-bottom:.4rem}
+ .drawing {height:94px}
+ .event {padding:.76rem 0}
+ .mode {margin-top:.45rem}
+}
+@media(min-width:850px) {
+ main {display:grid; grid-template-columns:minmax(0,1.16fr) minmax(0,1fr); gap:0 clamp(42px,7vw,108px); max-width:73rem; padding:4vh 4vw 5vh}
+ header {grid-column:1/-1; margin-bottom:clamp(1.3rem,10vh,6rem)}
+ .heading {margin-top:0}
+ .chart {padding-top:1.35rem}
+ .event {padding:1.7rem 0}
+ .events {border-top:0}
+ .event:first-child {padding-top:0}
+ .panel {align-self:center}
+ .drawing {height:clamp(138px,25vh,206px)}
+ .series {font-size:.94rem}
+}
+@media(forced-colors:active) {
+ button {outline:1px solid ButtonText}
+ button:focus-visible, h1:focus-visible {outline:3px solid Highlight}
+ .drawing {forced-color-adjust:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 40 28" aria-hidden="true">
+      <path fill="#344dc0" d="M0 2h9v13h8v11H0z"/>
+      <path fill="#d04d25" d="M40 26h-9V13h-8V2h17z"/>
+      <path fill="currentColor" d="M13 2h5v9h-5zm9 15h5v9h-5z"/>
+    </svg>틈
+  </div>
+  <button type="button" class="reset" aria-disabled="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6M4.4 10a8 8 0 1 1 .8 6"/></svg>
+    <span>원래대로</span>
+  </button>
+</header>
+<section aria-label="두 일정 사이">
+  <div class="heading">
+    <div>
+      <p class="when">12월 3일 목요일</p>
+      <div class="headline">
+        <h1 tabindex="-1" aria-live="polite" aria-atomic="true"><span class="quantity"><span class="num">1</span>분</span><span class="state"> 비어요</span></h1>
+        <span class="reserve" aria-hidden="true">바로 이어져요</span>
+        <span class="reserve" aria-hidden="true"><span class="num">38</span>분 겹쳐요</span>
+      </div>
+    </div>
+    <svg id="mark" aria-hidden="true" viewBox="0 0 100 88">
+      <defs>
+        <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="2.2" height="6" fill="#a8321c"/></pattern>
+        <clipPath id="left"><circle id="crop" cx="27" cy="44" r="22"/></clipPath>
+      </defs>
+      <circle id="one" cx="27" cy="44" r="22" fill="#e0e4fb" stroke="#344dc0" stroke-width="2.6"/>
+      <circle id="two" cx="73" cy="44" r="22" fill="#ffdfc7" stroke="#c24320" stroke-width="2.6"/>
+      <circle id="over" cx="73" cy="44" r="22" fill="url(#hatch)" clip-path="url(#left)"/>
+      <path id="alignment" stroke="#373c30" stroke-width="1.8" stroke-linecap="round" d="M50 7v10m0 54v10"/>
+    </svg>
+  </div>
+  <figure class="chart" role="img">
+    <div class="legend">
+      <p class="series first">도면 확인</p>
+      <p class="series second">현장 실측</p>
+    </div>
+    <div class="plot">
+      <svg class="drawing" aria-hidden="true" viewBox="0 0 400 140" preserveAspectRatio="none">
+        <defs>
+          <pattern id="ticks" width="10" height="140" patternUnits="userSpaceOnUse">
+            <path stroke="#9ca295" vector-effect="non-scaling-stroke" d="M0 55v6M0 79v6"/>
+          </pattern>
+          <pattern id="grid" width="50" height="140" patternUnits="userSpaceOnUse">
+            <path stroke="#b4b7ac" vector-effect="non-scaling-stroke" stroke-dasharray="2 3" d="M0 0v140"/>
+          </pattern>
+          <pattern id="conflict" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+            <rect width="6" height="6" fill="#f4d6c6"/><rect width="1.6" height="6" fill="#a5351b"/>
+          </pattern>
+        </defs>
+        <rect width="400" height="140" fill="url(#grid)"/>
+        <rect id="between" width="10" x="90" y="23" height="94" fill="#bbdfc9"/>
+        <rect width="400" height="140" fill="url(#ticks)"/>
+        <g stroke="#777e73" vector-effect="non-scaling-stroke">
+          <path d="M0 0v140M100 51v10m0 18v10M200 51v10m0 18v10M300 51v10m0 18v10M400 0v140"/>
+        </g>
+        <path stroke="#737b70" d="M0 70H400" opacity=".7"/>
+        <path id="line-a" stroke="#344dc0" stroke-width="1.8" stroke-dasharray="3 2" d="M90 19v112"/>
+        <path id="line-b" stroke="#c24320" stroke-width="1.8" stroke-dasharray="3 2" d="M100 9v112"/>
+        <rect id="bar-a" y="5" height="35" width="90" rx="3" fill="#344dc0"/>
+        <rect id="bar-b" y="100" x="100" height="35" width="300" rx="3" fill="#c24320"/>
+        <path id="cap-a" stroke="#1b2a72" stroke-width="3" d="M90 0v45"/>
+        <path id="cap-b" stroke="#7a230e" stroke-width="3" d="M100 95v45"/>
+        <path id="contact" stroke="#7b5923" stroke-width="3" d="" />
+      </svg>
+      <div aria-hidden="true" class="scale">
+        <span style="--at:0%">13:50</span><span style="--at:25%">14:00</span>
+        <span style="--at:50%">14:10</span><span style="--at:75%">14:20</span>
+        <span style="--at:100%">14:30</span>
+      </div>
+    </div>
+  </figure>
+</section>
+<section class="panel" aria-label="시간표">
+  <div class="events">
+    <div class="event">
+      <div class="details">
+        <svg viewBox="0 0 54 54" role="presentation" aria-hidden="true">
+          <g stroke="#243987" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 7h40v40H5z" fill="#f6f4ed" transform="rotate(-9 25 27)"/>
+            <path fill="#e1e8fb" d="M8 8h41v39H8z"/>
+            <path stroke="#6880d9" stroke-width=".7" d="M19 9v37m10-37v37M9 18h39M9 28h39M9 38h39M39 9v37"/>
+            <path fill="#344dc0" d="M15 16h26v23H28v-3h10V19H18v17h4v3h-7z"/>
+            <path fill="#344dc0" d="M28 27h10v2H28zM27 16h2v7h-2z"/>
+            <path d="M22 38v-6q6 0 6 6" fill="none" stroke-width="1.2"/>
+            <path d="M5 9h44M8 6v43" fill="none"/>
+          </g>
+        </svg>
+        <div><h2>도면 확인</h2><p><time datetime="13:50">13:50</time> 시작</p></div>
+      </div>
+      <div class="stepper" role="group" aria-label="도면 확인 종료 시각">
+        <button type="button" aria-label="도면 확인 종료 1분 앞당기기" data-delta="-1"></button>
+        <div class="value"><time datetime="13:59">13:59</time><small>종료</small></div>
+        <button type="button" aria-label="도면 확인 종료 1분 늦추기" data-delta="1"></button>
+      </div>
+      <p class="times" hidden><time datetime="13:50">13:50</time> – <time datetime="13:59">13:59</time></p>
+    </div>
+    <div class="event">
+      <div class="details">
+        <svg viewBox="0 0 54 54" role="presentation" aria-hidden="true">
+          <g stroke="#823113" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M27 10h9a14 14 0 0 1 14 14v17H27z" fill="#d85b27"/>
+            <path d="M32 10a15 15 0 0 1 13 15v16H28a16 16 0 1 1 4-31z" fill="#ffaf62"/>
+            <path d="M27 10v-3h9v4" fill="#ffdfbe"/>
+            <circle cx="29" cy="26" r="11" fill="#d95626"/>
+            <circle cx="29" cy="26" r="7" fill="#ffd2a2"/>
+            <path d="M25 26h8m-6-3-3 3 3 3m4-6 3 3-3 3" fill="none" stroke-width="1.3"/>
+            <path d="M4 35h20l7 6v3H4z" fill="#ffe6be"/>
+            <path d="M4 33v14H2v-9m7-3v5m5-5v3m5-3v5m5-4v2" fill="none"/>
+          </g>
+        </svg>
+        <div><h2>현장 실측</h2><p><time datetime="14:30">14:30</time> 종료</p></div>
+      </div>
+      <div class="stepper" role="group" aria-label="현장 실측 시작 시각">
+        <button type="button" aria-label="현장 실측 시작 1분 앞당기기" data-delta="-1"></button>
+        <div class="value"><time datetime="14:00">14:00</time><small>시작</small></div>
+        <button type="button" aria-label="현장 실측 시작 1분 늦추기" data-delta="1"></button>
+      </div>
+      <p class="times" hidden><time datetime="14:00">14:00</time> – <time datetime="14:30">14:30</time></p>
+    </div>
+  </div>
+  <p id="limit" role="status"></p>
+  <button type="button" class="mode">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <g id="look"><path d="M1.8 12Q12 -3 22.2 12 12 27 1.8 12Z"/><circle cx="12" cy="12" r="3.4"/></g>
+      <g id="pencil" visibility="hidden"><path d="M3 21l5-1 13-13-4-4L4 16zm11-15 4 4"/></g>
+    </svg>
+    <span>시간표만 보기</span>
+  </button>
+</section>
+</main>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const root = document.documentElement;
+const initial = [9, 10];
+let minutes = [...initial];
+let prior = null;
+let reading = false;
+const events = [...document.querySelectorAll('.event')];
+const scaleLabels = [...document.querySelectorAll('.scale span')];
+let last = $('.stepper button');
+const reset = $('.reset');
+const mode = $('.mode');
+function clock(delta) {
+  const at = 13 * 60 + 50 + delta;
+  return Math.floor(at / 60) + ':' + String(at % 60).padStart(2, '0');
+}
+function attr(id, props) {
+  for (const [key, value] of Object.entries(props)) $('#' + id).setAttribute(key, value);
+}
+function draw(end, start) {
+  const a = 10 * end, b = 10 * start, gap = start - end;
+  attr('bar-a', { width:a });
+  attr('bar-b', { x:b, width:400-b });
+  attr('line-a', { d: `M${a} 19v112` });
+  attr('line-b', { d: `M${b} 9v112` });
+  attr('cap-a', { d:`M${a} 0v45` });
+  attr('cap-b', { d:`M${b} 95v45` });
+  attr('between', { x:Math.min(a,b), width:Math.abs(b-a), fill:gap < 0 ? 'url(#conflict)' : '#b7dcc7' });
+  attr('contact', { d:gap === 0 ? `M${a} 45v50` : '' });
+  const spread = gap === 0 ? 22 : gap > 0 ? 26 : 15;
+  attr('one', { cx:50-spread });
+  attr('crop', { cx:50-spread });
+  attr('two', { cx:50+spread });
+  attr('over', { cx:50+spread });
+  $('.chart').setAttribute('aria-label',
+    `도면 확인 13:50부터 ${clock(end)}까지, 현장 실측 ${clock(start)}부터 14:30까지`);
+}
+function render() {
+  const [end,start] = minutes;
+  const gap = start-end;
+  root.dataset.state = gap === 0 ? 'touch' : gap > 0 ? 'gap' : 'cross';
+  root.dataset.reading = String(reading);
+  $('.num').textContent = Math.abs(gap);
+  $('.quantity').hidden = !gap;
+  $('.state').textContent = gap === 0 ? '바로 이어져요' : gap > 0 ? ' 비어요' : ' 겹쳐요';
+  draw(end,start);
+  let messages = [];
+  events.forEach((row,i) => {
+    const at = minutes[i], name = i ? '현장 실측 시작' : '도면 확인 종료';
+    const range = row.querySelector('.times');
+    range.hidden = !reading;
+    for (const time of [range.querySelectorAll('time')[1-i], row.querySelector('.value time')]) {
+      time.textContent = time.dateTime = clock(at);
+    }
+    for (const button of row.querySelectorAll('[data-delta]')) {
+      const next = at + Number(button.dataset.delta);
+      button.setAttribute('aria-disabled', String(next < 1 || next > 39));
+    }
+    if (at === 1 || at === 39)
+      messages.push(`${name}은 ${clock(at)}까지${at === 1 ? ' 앞당길' : ' 늦출'} 수 있어요.`);
+  });
+  $('#limit').textContent = reading ? '' : messages.join(' ');
+  reset.setAttribute('aria-disabled', String(!prior && minutes.every((n,i) => n === initial[i])));
+  $('.reset span').textContent = prior ? '되돌리기' : '원래대로';
+  $('.mode span').textContent = reading ? '시간 조정하기' : '시간표만 보기';
+  attr('look',{visibility:reading ? 'hidden':'visible'});
+  attr('pencil',{visibility:reading ? 'visible':'hidden'});
+}
+document.addEventListener('keydown', e => {
+  if (reading && e.key === 'Escape') mode.click();
+});
+function fitScale() {
+  const {width} = $('.scale').getBoundingClientRect();
+  const unit = scaleLabels[0].getBoundingClientRect().width + 4;
+  for (const i of [1,3]) scaleLabels[i].hidden = width < unit*6.2;
+  scaleLabels[2].hidden = width < unit*3.4;
+}
+events.forEach((row,i) => {
+  for (const button of row.querySelectorAll('[data-delta]')) {
+    const delta = Number(button.dataset.delta);
+    button.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 10h14' +
+      (delta > 0 ? 'M10 3v14' : '') + '"/></svg>';
+    button.onclick = () => {
+      if (reading || button.getAttribute('aria-disabled') === 'true') return;
+      last = button;
+      minutes[i] += delta;
+      prior = null;
+      render();
+    };
+  }
+});
+reset.onclick = () => {
+  if (reading || reset.getAttribute('aria-disabled') === 'true') return;
+  if (prior) { minutes = prior; prior = null; }
+  else { prior = minutes; minutes = [...initial]; }
+  render();
+};
+mode.onclick = () => {
+  reading = !reading;
+  render();
+  if (reading) {
+    window.scrollTo(0, 0);
+    $('h1').focus({preventScroll:true});
+  } else {
+    last.focus({preventScroll:true});
+    last.closest('.event').scrollIntoView({block:'nearest'});
+  }
+};
+const resize = new ResizeObserver(fitScale);
+resize.observe($('.scale'));
+resize.observe(scaleLabels[0]);
+render();
+fitScale();
+</script>
+</body>
+</html>
