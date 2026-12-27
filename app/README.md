@@ -16,6 +16,13 @@
 
 파일로 연 브라우저의 저장 방식은 환경마다 다를 수 있다. [같은 내용을 쓴 직후와 다시 열었을 때의 차이](research/README.md#파일을-다시-열-때-저장값이-사라질-경우)를 재현했다.
 
+## 짐을 챙기고 사진을 고르기
+
+| [산 너머 한 밤](examples/overnight/index.html) · 모바일 웹 | [인화 봉투](examples/printroom/README.md) · Android View |
+|---|---|
+| [![텐트 본체와 말뚝을 챙겼다](examples/overnight/pack.png)](examples/overnight/README.md) | [![같은 사진에서 이름의 방향과 번호를 보고 고른다](examples/printroom/three.png)](examples/printroom/README.md) |
+| 남은 두 물건을 한 번에 체크하고 다른 가방에 다녀온다. [일괄 취소 뒤 일요일에 남는 짐](examples/overnight/README.md)을 확인한다. | 골목 사진 중 남쪽을 고른다. 세 장을 채운 뒤 한 장을 바꾼다. [두 줄로 늘려도 사라진 번호](research/names/README.md)를 살펴본다. |
+
 ## 앱으로 조작하기
 
 | [달아, 아직 안 자?](examples/moonbook/README.md) · Android View | [달꽃 퀼트](examples/dalkkot/README.md) · GTK 4 |

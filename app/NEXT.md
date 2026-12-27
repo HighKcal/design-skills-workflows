@@ -1,6 +1,29 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-27 15:25 UTC · `app/` · 0008 closed · hold · 비교 기준은 제작 스킬 미사용
+2026-12-27 15:35 UTC · `app/` · 사용자 요청으로 종료 · 0008 closed · hold · 비교 기준은 제작 스킬 미사용
+
+**진행 중인 작업 없음.** 마지막 세 작업과 하위 에이전트의 검증을 마쳤다. 자동 재개나 예약은 없다. 새 요청을 받기 전까지 다섯 번째 후보와 0009를 시작하지 않는다. 아래 과거 기록의 ‘다음’은 당시 계획이다.
+
+## 재개 지점
+
+1. 재개 요청을 받으면 루트 `AGENTS.md`와 앱 전용 변경·스테이징을 확인한다. `app/`에서 [지시문 v2.6](App_Design_Workflow.txt)을 읽고 아래 명령으로 대조한다. 마지막 확인에서 기본 검사 68건, 후보와 동결본, 공개 원본·익명 순서·검토 기록이 일치했다.
+2. [0008 판정](runs/0008/result.md)은 끝났다. [네 번째 후보](draft/design-app-flows/SKILL.md) `acaf0e1`에는 채택 근거가 부족했다. 기준은 여전히 스킬 미사용이다. 0008을 다시 열거나 후보를 채택본으로 내보내지 않는다.
+3. 다음 연구는 [우선순위](research/priorities.md) `cacc2ce`, [복귀 시 안내](research/action-reading.md), 아래 세 결과와 로컬 `.local/fox-transfer/notes.md`, `.local/elm-crit/notes.md`를 함께 검토하는 데서 시작한다. 복원할 값과 반복할 필요 없는 안내, 선택 전에 보여야 할 차이를 구분해 다음 후보에 넣을 행동을 결정한다. 새 후보를 검증해 고정하기 전에는 맨 아래 두 의뢰와 메모를 열지 않는다.
+
+```bash
+python3 -B lab.py status
+python3 -B -m research.checkpoint --frozen 0008
+python3 -B -m research.archive 0008
+python3 -B -m unittest discover -s tests
+```
+
+## 종료 전 완료한 세 작업
+
+- [Qt 이름 비교](research/names/README.md) `8327077`. 두 이름 묶음에서 96장과 조작 전후 12장이 독립 재실행과 일치했다. 인화 이름의 가운데 생략과 두 줄이 각각 9/27쌍을 같게 그렸지만 사라진 단서가 달랐다. 폭 320~390을 1px씩 검사했다. 로컬 결과 `.local/move-filenames1/`.
+- [인화 봉투](examples/printroom/README.md) `4cf5225`. 두 시안에서 각 5장을 대조했다. 최종 API 35 시험 APK `.local/trials/printroom-final.apk`의 v3 서명과 DEX를 확인했다. 호스트의 선택·교체·확정·재생성 19장을 검증했다. 리소스 적용 두 번의 38개 파일이 일치했다. 최종 결과 `.local/press-final/`.
+- [산 너머 한 밤](examples/overnight/README.md) `4dc8d87`. Chromium·WebKit 두 크기 및 오프라인 파일에서 가방별 일괄 취소, 직접 재체크, 일요일 연동과 새로고침을 검사했다. 색 대비 자동 판정이 엔진별 4건 남았다. 로컬 결과 `.local/overnight-final/`.
+
+세 작업은 비교 밖에서 수행했다. 실제 단말, 보조기기 발화와 사람의 선호는 미검증이다. 각 링크에 재실행 명령이 있다. `.local/`의 독립 시안과 로그, 시험 APK는 이 작업 트리에만 남겼다.
 
 재개 시 루트 공통 규칙, [실행 지시문](App_Design_Workflow.txt), 앱 Git 변경, `python3 -B lab.py status`와 최근 회차를 대조한다. 모든 실행은 `app/`에서 한다. 앞 회차의 동결본과 공개한 검토를 변경하지 않는다. 설치와 검증은 [연구 환경](research/README.md)을 따른다.
 
@@ -37,7 +60,7 @@
 - [금요 탁구 공지](examples/rallyday/README.md#점수와-서브-공지)는 새 빌드 `.local/trials/rallyday-a11y/preview`를 쓴다. 54쌍의 화면·트리는 같아도 실제로 점수가 바뀐 45번의 공지는 각 0건에서 1건으로 늘었다. 두 번 빌드한 결과에서 장면별 162개 파일이 같았다. 회귀 검사는 173개 상태 두 번·Linux 창 52개 상태를 확인했다. 직접 공지는 Linux 분기에 한정했다. 실제 발화와 모바일은 미확인이다.
 - Linux 공지 앱 보완은 `414eca6`으로 반영했다. [현재 상태와 새로 해야 할 일](research/evidence.md#15-지금-읽는-결과와-새로-해야-할-일)을 대조했다. [Tasks.org 15.15 재현](research/checklist/README.md)은 별도 원본을 내려받아 지문 27개를 확인하고 제한된 JVM의 공개 검사 114건과 30가지 초기 목록을 두 순서로 검산했다. 원래 완료 상태와 시각이 즉시 취소는 30개, 직접 해제는 4개에서 같았다. 수정 시각·다시 쓸 목록·저장 전 편집을 구분했다. 실제 Room과 Android 창은 미검증이다.
 - 체크리스트 교차 검산은 `ff01f37`로 반영했다. [v2.6의 근거](research/priorities.md)에서 여섯 회차의 같은 관찰을 대조하고, 0006의 첫 상태와 이웃을 본 뒤 저장의 방향이 뒤집히는 반례를 확인했다. [검산기](research/priorities.py)는 1~5개 항목의 1,364가지 근거, 필수조건과 이름 교환 144가지에서 확인했다. 이전 판정은 변경하지 않는다. 주된 일과 근접한 일을 먼저 정하고 직접 사용 선호도 결정을 좌우한다면 반대 순서 두 명으로 확인한다.
-- 다음 작업은 `.local/pocket-ink/` 캠핑 짐의 일괄 완료와 정정, `.local/quartz-roll/` 인화 목록과 `.local/cotton-names/` Qt 이름 검산이다. 같은 행동을 담은 표현을 바꿔 실제 읽히는 차이를 본다. 긴 이름이 구별되는지 확인하고 같은 동작의 표현을 대조한 뒤 새 제작 후보를 고정한다.
+- 위 세 작업의 독립 제작·검산 원본은 `.local/pocket-ink/`, `.local/quartz-roll/`, `.local/cotton-names/`에 보존했다.
 
 | 앱 내부 폴더 | request.md SHA-256 | note.md SHA-256 |
 |---|---|---|
