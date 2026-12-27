@@ -103,3 +103,24 @@
 [iPhone 주식 앱의 차트 탐색](https://support.apple.com/ko-kr/guide/iphone/iph1ac0b1bc/27/ios/27)은 한 손가락으로 특정 시점 값, 두 손가락으로 기간 차이를 본다. 같은 그림에서도 사용자가 읽어야 하는 값이 달라진다. 두 손가락 입력을 쓸 수 없는 화면에서는 시작과 끝을 별도로 선택하는 대안을 검토한다. iPhone 실기는 미검증이다.
 
 브라우저에서 [setSelectionRange의 방향 인자](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/setSelectionRange)는 두 끝점을 같게 복원해도 다음 키가 달라진 [0004의 진단](../runs/0004/result.md)과 연결됐다. Qt에서는 [판 맞추기에서 마우스로 확정한 뒤의 방향키](../examples/harbor/README.md)가 별개 문제였다. 두 경로에서 보존할 것은 사용자가 이어서 할 다음 조작이다. 모든 화면에 자동 초점이나 같은 복귀 위치를 강제하지 않는다.
+
+## 10. 그림을 짚는 일과 다음 장면을 여는 일
+
+[0005의 두 구현](../runs/0005/result.md)에서는 작은 그림을 여러 번 고를 수 있었고 완성은 따로 눌렀다. 이 구조가 공동 읽기 자체를 개선했는지는 알 수 없다. 비교 도중 별도 조사자가 수집한 아래 근거는 사후 예제와 다음 질문에만 쓴다.
+
+- [Hoel 외의 영상 612appMU1](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2020.570652/full)에서 교사와 여섯 아이는 읽기 전에 책장 표지에서 특정 대상을 찾았다. 아이가 가리켰고 넘길 차례도 논의했다. 두 번째 분석은 읽기 전 시간이 가장 길었던 두 앱 사례를 골랐다. 선택 목록에서도 함께 살펴볼 대상이 사라지지 않는지 확인할 이유가 있다. 보통 얼마나 오래 기다려야 할지까지 정하지 못한다.
+- [Strouse와 Ganea의 부모와 유아 연구](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2017.00677/full) 표 2와 논의에서는 아무 데나 눌러 넘길 수 있던 전자책에서 아이가 먼저 내용에 관해 말하고 페이지를 넘기는 일이 더 잦았다. 그 책의 소리와 자동 낭독 등도 달랐다. 탭 위치만 따로 시험한 연구가 아니다. 화면 전체를 눌러 넘길 수 있는 일이 항상 해롭다고 볼 수 없다.
+- [Vooks 미국 앱스토어 후기](https://apps.apple.com/us/app/vooks-read-aloud-kids-books/id1435813450?platform=iphone&see-all=reviews)의 ‘Impossible to load’ 작성자는 종이책과 영상을 맞춰 보는 점을 좋아했지만 내려받은 책의 표지가 안 보일 때는 짐작해야 했다고 썼다. ‘High quality screen time!’ 작성자는 즐겨찾기를 여러 번 함께 본다고 하면서 Apple TV에서 그 목록 밖으로 자동 재생되는 점은 아쉬워했다. 두 자기보고로 전체 이용자의 선호나 현재 동작을 추정하지 않는다.
+- iPhone [사진 보기의 팁](https://support.apple.com/ko-kr/guide/iphone/iph3d267610/26/ios/26)에서 사진을 탭하면 같은 대상을 둔 채 제어기가 사라지거나 돌아온다. [도서의 책 읽기 2단계와 북마크](https://support.apple.com/ko-kr/guide/iphone/iphc1af7c57/26/ios/26)에서는 한 쪽 넘기기, 앞서 읽던 위치로 돌아가기, 닫을 때 저장되는 위치와 관심 있는 쪽 표시가 서로 다르다. 안내서의 설명까지 확인했다. 공동 읽기 성과나 iPhone 실기 검증과는 구별한다.
+
+후속 실험에서는 같은 그림을 두 번 짚고 옆 물건을 가리킨 뒤에도 함께 읽던 장면으로 돌아올 수 있는지 본다. 반대로 이미 고를 대상을 아는 경우에는 얼마나 더 눌러야 하는지 따진다. 그림을 크게 보여 주는 화면, 수정 중인 값, 함께 본 마지막 값이 같은 순간도 있다. [확인을 확정으로 잘못 센 대조](../tests/test_moon.py)를 넣은 이유다. 기계 입력으로 터치가 단순한 가리킴이었는지 판정할 수 없다.
+
+## 11. 같은 측정의 전체와 일부를 동시에 읽을 때
+
+[Apple의 차트 제작 과정](https://developer.apple.com/videos/play/wwdc2022/110342/)은 푸드 트럭 매출 예에서 전체·부분·개별 거래를 구분한다. 요약에서 상세 차트로 갈 때 이미 본 값과 모양을 유지한다. 두 사본의 비교 대상이 바뀌는 예에서는 설명만 바꿨을 때와 표시의 색·형태도 바꿨을 때를 차례로 보여 준다. [차트 지침의 Anatomy와 Marks](https://developer.apple.com/design/human-interface-guidelines/charts)는 축과 표시 위치로 수치를 읽는 방식의 근거다.
+
+[Microsoft의 Power BI 작성 방법](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-accessibility-creating-reports) ‘Tab order’에서는 화면을 이해하는 순서에 맞춰 이동 순서를 조정한다. ‘Markers’에서는 선의 색과 표식의 모양으로 계열을 구분한다. 실제 Power BI 화면이나 이용자를 관찰한 증거와는 구별한다. [iPhone 주식의 두 가지 범위](https://support.apple.com/ko-kr/guide/iphone/iph1ac0b1bc/27/ios/27)처럼 같은 도표에서도 현재 값과 범위가 따로 쓰일 수 있다.
+
+기존 앱에서 작은 기능을 추가할 때 이전 높낮이와 현재 짚은 한 점을 계속 읽을 수 있는지 본다. 두 값을 대조한 새 구간과 기존 기준선을 넘는 모든 점, 저장할 범위가 섞이는지 먼저 읽고, 한 점과 여러 점 사이에서 입력을 바꿔 본다. 필요한 구별에 맞춰 짧은 표나 이름이 붙은 범위도 대안으로 살핀다.
+
+[정렬된 측정의 독립 대조](cases/series.py)와 [교정 자료](../tests/test_series.py)는 길이 8의 이진 배열 256개에서 경계와 바로 붙은 구간을 검사한다. 이전에 초과한 값이 더 커졌어도 새로 넘은 값과 구별한다. 예상 좌표 수가 같지만 이웃이 바뀌는 경우, 기존 한 점이 두 번 들어가는 경우를 거른다. 초가 같아도 장면이 다르면 다른 값이다. 표시가 실제로 그 초와 붙어 보이는지와 표시를 누른 뒤의 입력 대상은 별도로 판독한다.
