@@ -43,3 +43,11 @@ bash research/env.sh android tests/fixtures/android/MainActivity.java .local/and
 [이용자 후기와 근거](../evidence.md#8-작성자가-쓴-줄과-독자가-보는-줄)에서 글을 제대로 저장했어도 독자가 마지막 줄을 못 읽는 사례를 택했다. 대조 앱에 빈 행을 넣은 같은 네 줄을 두 번 그렸다. 두 뷰 모두 화면 안에 일부가 있고, 텍스트와 줄 수, 마지막 문자 위치, 말줄임 수가 같았다. 한쪽만 높이를 42 px로 제한했다. 두 곳의 [마지막 행과 기준선](https://developer.android.com/reference/android/widget/TextView#getLineBounds(int,android.graphics.Rect))이 로컬 표시 영역에 들어오는지, 실제 이미지의 해당 높이에 글자 픽셀이 있는지 따로 대조했다. 높이가 작은 쪽은 끝 줄이 보이지 않았다.
 
 `{"fontScale":1.7}`은 [프레임워크의 글꼴 배율 설정](https://github.com/robolectric/robolectric/blob/robolectric-4.18.1/shadows/framework/src/main/java/org/robolectric/RuntimeEnvironment.java#L223-L254) 뒤 Activity를 다시 만든다. 아홉 번째 캡처에서 15 sp 본문이 15 px에서 약 24.3 px로 바뀌었다. 단순히 배율을 곱한 결과를 기대하지 않는다. `lastLineInView`는 줄의 위·아래, `lastBaselineInView`는 기준선을 본다. 스크롤로 볼 수 있거나 글꼴 여백만 잘릴 수도 있다. 다른 요소가 덮은 문자와 가로 잘림은 별도 검토한다. 일반 앱에서 이 값 하나만 보고 통과나 실패를 정하지 않는다.
+
+## 같은 제목 안에서 그림도 달라지는가
+
+`python3 -B -m unittest tests.test_panels -v`로 [그림과 문자 대조](../cases/panels.py)를 확인한다. 두 대상을 독립적으로 고를 수 있을 때 같은 크기와 문장을 두고 한 번에 하나씩 바꾼다. 각 장면의 키와 실제 입력 순서는 따로 남긴다.
+
+- `artwork`는 모든 조합이 한 번씩 준비된 뒤 공통 좌표에서 완전히 동일한 RGB 영역을 찾는다. (왼쪽, 위, 오른쪽, 아래) 픽셀 좌표에서 오른쪽과 아래는 포함하지 않는다. 텍스트나 선택 표시가 달라지는 부분은 그림과 독립적으로 확인한다.
+- 첫 교정에서는 대상 두 종류에 세 가지 선택지를 주었다. 두 번째 대상이 움직이지 않아도 화면의 글자 자리가 바뀌면 아홉 장이 모두 다르다. 해당 부분을 빼자 그림만 같은 쌍 아홉 개가 나왔다. 반대로 두 물체의 매핑이 틀려도 모든 그림이 다르면 중복은 없다. 해당 그림의 정체와 관계는 원자료·화면으로 확인한다. 픽셀 차이를 미감 점수로 쓰지 않는다.
+- `find_phrase`는 줄바꿈까지 같은 입력과 읽기 노드를 구분한다. `lines_in_view`는 수집한 마지막 글자·기준선·줄 경계·말줄임을 대조하며 정보가 없으면 미확인이다. 직접 그린 텍스트, 입력란을 잠가서 보여 주는 구현, 노드를 여러 개로 나눈 구현에서는 실제 화면과 조작을 별도로 확인한다.
