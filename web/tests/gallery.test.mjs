@@ -5,12 +5,17 @@ import { realpath,stat } from 'node:fs/promises'
 import { screens,settle,withBrowser } from '../research/browser.mjs'
 import { textIntersections } from '../research/text-intersection.mjs'
 import { layout } from '../research/signals.mjs'
+import { distanceControl } from '../runs/0003/checks/distance.mjs'
+import { readers } from '../runs/0003/checks/theatre.mjs'
+import { expectedStage,stageValues } from '../runs/0003/checks/reading.mjs'
+import { views } from '../runs/0003/checks/fair.mjs'
 
 const web=fileURLToPath(new URL('../',import.meta.url))
 const gallery=new URL('../gallery/index.html',import.meta.url)
 const devices=[['desktop',1440,900],['mobile',390,844]]
 const tasks=[
-  ['cinema','0001',1],['print','0001',1],['journal','0002',2],['stock','0002',2]
+  ['cinema','0001',1],['print','0001',1],['journal','0002',2],['stock','0002',2],
+  ['theatre','0003',2],['fair','0003',2]
 ]
 
 async function checkLinks(page) {
@@ -69,7 +74,7 @@ for(const engine of ['chromium','firefox','webkit']){
             assert.equal(await page.locator('#round').isVisible(),repeats>1)
             assert.equal(await page.locator('#start').isVisible(),key==='journal')
             const editions=await page.locator('#editions button:visible').all()
-            assert.equal(editions.length,repeats>1?3:2)
+            assert.equal(editions.length,id==='0002'?3:2)
             const paths=new Set()
             for(let n=1;n<=repeats;n++){
               if(repeats>1)await page.locator('#round').selectOption(String(n))
@@ -93,7 +98,7 @@ for(const engine of ['chromium','firefox','webkit']){
                   const frame=await page.locator('iframe').boundingBox()
                   assert.ok(frame.width>220 && frame.x+frame.width<=viewport.width+0.1)
                 }
-                // Exercise both local W2 products in a regular tab, beyond the inert preview.
+                // Exercise the local products in a regular tab, beyond the inert preview.
                 if(viewport.width===390){
                   const real=await launch(page)
                   if(key==='journal'){
@@ -114,15 +119,51 @@ for(const engine of ['chromium','firefox','webkit']){
                       assert.match(await real.getByRole('dialog').innerText(),/68\.1\s*m/)
                     }
                   }
+                  const side=version==='0'?'before':'after'
+                  if(key==='theatre'){
+                    const distance=distanceControl(real,key+n,side,50)
+                    await distance.hit.click()
+                    assert.ok(await distance.pressed())
+                    const state=await readers[key+n+'/'+side](real)
+                    assert.deepEqual(stageValues(state.distance,state.rows,state.speech),expectedStage(50))
+                  }
+                  if(key==='fair'){
+                    const [read,controls]=views[key+n+'/'+side]
+                    const ui=controls(real)
+                    for(const target of [ui.duration(40),ui.start('11:00')])await (ui.hit?ui.hit(target):target).click()
+                    const state=await read(real)
+                    assert.equal(state.duration,40)
+                    assert.equal(state.selected,'11:00')
+                    assert.equal(state.rows.find(r=>r.start===state.selected).total,45)
+                  }
                   await real.close()
                 }
               }
             }
-            assert.equal(paths.size,repeats*2+(repeats>1?1:0))
+            assert.equal(paths.size,repeats*2+(id==='0002'?1:0))
           }
           assert.deepEqual(faults,[])
         } finally { await context.close() }
       }
+    })
+  })
+  test(engine+' entry settings cannot select a nonexistent source product',async()=>{
+    await withBrowser(engine,async browser=>{
+      const page=await browser.newPage({viewport:screens[1],reducedMotion:'reduce'})
+      await page.goto(gallery.href+'?case=stock&round=2&edition=original')
+      assert.ok((await loaded(page)).url().endsWith('/frozen/brief/stock/index.html'))
+      await page.locator('[data-id=theatre]').click()
+      assert.equal(await page.locator('#editions [value="2"]').isVisible(),false)
+      assert.equal(await page.locator('#editions [aria-pressed=true]').getAttribute('value'),'1')
+      assert.ok((await loaded(page)).url().endsWith('/after/out/theatre2/index.html'))
+      await page.goto(gallery.href+'?case=fair&round=2&edition=before')
+      assert.ok((await loaded(page)).url().endsWith('/before/out/fair2/index.html'))
+      assert.equal(await page.locator('#round').inputValue(),'2')
+      await page.goto(gallery.href+'?case=theatre&edition=original&round=3')
+      assert.ok((await loaded(page)).url().endsWith('/after/out/theatre1/index.html'))
+      await page.goto(gallery.href+'?case=unknown')
+      assert.ok((await loaded(page)).url().endsWith('/after/out/cinema/index.html'))
+      await page.close()
     })
   })
   test(engine+' gallery can resize repeatedly without a resize feedback loop',async()=>{
@@ -176,7 +217,7 @@ for(const engine of ['chromium','firefox','webkit']){
           },factor)
           await settle(page)
           const trace=await textIntersections(targets)
-          assert.equal(trace.blocks,key==='cinema'||key==='print'?9:10)
+          assert.equal(trace.blocks,key==='journal'||key==='stock'?10:9)
           assert.equal(trace.withText,trace.blocks)
           assert.deepEqual(trace.pairs,[],key+' '+factor+' '+JSON.stringify(trace))
           assert.equal((await layout(page)).overflow,0,key+' '+factor)

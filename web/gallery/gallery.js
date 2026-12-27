@@ -51,6 +51,40 @@ const cases=[
         evidence:'전체 17롤을 담은 뒤 후보는 이미 담긴 버튼 17개가 키보드 순서에 남습니다. 기준은 비우고 돌아와도 접근성 안내에 이전 합계가 남았습니다. 화면 낭독기의 실제 발화는 확인하지 않았습니다.'
       }
     ]
+  },
+  {
+    key:'theatre',name:'토요일의 서랍',scope:'그림자극 기사',run:'0003',
+    purpose:'조명을 옮겨 거인 역을 뽑고, 처음보다 가장 많이 자란 인형을 찾아봅니다.',
+    outcome:'기존 방식 유지',
+    rounds:[
+      {
+        versions:['왕관과 움직이는 옆모습으로 거인 찾기','처음 키와 자란 길이를 점선과 빗금으로 비교'],
+        comparison:'80cm에서 거인 역은 두 인형이 나눠 맡고, 가장 많이 자란 인형은 따로 있습니다. 후보의 빗금은 성장량을 나란히 읽기 좋습니다. 기준에서는 조명과 인형의 자리도 선택에 맞춰 움직입니다.',
+        evidence:'시각 완성도는 검토자 네 명이 모두 후보를 골랐고, 개인적으로는 네 명 모두 기준을 선호했습니다. 가장 큰 인형과 많이 자란 인형을 구별하기 쉬운 쪽은 두 표씩으로 갈렸습니다.'
+      },
+      {
+        versions:['불빛을 움직이고 무대 아래에서 키 확인','그림자 옆 괄호로 처음과 지금 비교'],
+        comparison:'기준의 조명 버튼은 휴대폰 첫 화면에 모두 보입니다. 후보는 각 인형 옆에 지금의 키와 성장량을 함께 적어 숫자를 찾기 좋습니다.',
+        evidence:'Chromium에서 후보의 50cm를 선택하고 다른 페이지에서 뒤로 돌아오면 선택은 남아도 거인은 처음의 토끼로 바뀌었습니다. 다른 거리를 거쳐 50cm를 고르면 병아리로 돌아옵니다.'
+      }
+    ]
+  },
+  {
+    key:'fair',name:'Little Fold',scope:'행사 시각 편성',run:'0003',
+    purpose:'시연 시간과 함께 볼 행사를 바꾸고, 덜 겹치는 시각과 직접 고른 시각을 비교합니다.',
+    outcome:'기존 방식 유지',
+    rounds:[
+      {
+        versions:['네 시각의 겹침을 표의 마지막 줄에서 비교','추천을 함께 보고 파란 열로 내 선택 추적'],
+        comparison:'30분을 고르면 두 시각의 합계가 같습니다. 후보는 표 위에 두 추천 시각을 함께 적고 막대에도 표시합니다. 기준은 접힌 종이 모양의 숫자와 복사 후 단추의 색 변화가 돋보입니다.',
+        evidence:'네 명 모두 명료성에서 후보를 골랐습니다. 두 안 모두 Chromium에서 다른 페이지로 갔다가 뒤로 돌아오면 선택한 조건과 복사 내용이 어긋날 수 있습니다.'
+      },
+      {
+        versions:['선택한 시각에서 합계까지 파란 선으로 잇기','무늬가 다른 막대로 행사별 시간 읽기'],
+        comparison:'후보의 줄과 점무늬는 어떤 행사가 빠졌는지 보여 줍니다. 내 선택을 따라가려면 시각과 합계를 한 테두리로 감싼 기준이 더 쉬웠습니다. 두 판단에서 네 명이 각각 같은 쪽을 골랐습니다.',
+        evidence:'40분과 11시를 고르면 두 행사에 25분과 20분씩 겹칩니다. 두 안 모두 Chromium에서 뒤로 돌아온 다음에는 복사 전에 다른 조건을 한 번 거쳐 다시 선택해야 할 수 있습니다.'
+      }
+    ]
   }
 ]
 const $=id=>document.getElementById(id)
@@ -65,10 +99,10 @@ let start=''
 const repeated=item=>Boolean(item.rounds)
 function updateCase(item){
   selection=item
-  if(!repeated(item)&&edition===2)edition=1
+  if(!item.original&&edition===2)edition=1
   $('options').hidden=!repeated(item)
   $('start').hidden=item.key!=='journal'
-  $('editions').querySelector('[value="2"]').hidden=!repeated(item)
+  $('editions').querySelector('[value="2"]').hidden=!item.original
   $('release').replaceChildren()
   const label=document.createElement('strong')
   label.textContent='제작 스킬'
@@ -156,6 +190,8 @@ function show(){
     previewEvents?.abort()
     const frame=document.createElement('iframe')
     frame.tabIndex=-1
+    // WebKit can restore the previous unnamed document despite a new iframe.src.
+    frame.name=['preview',key,edition,item.key==='journal'&&start?'list':'main',device].join('-')
     frame.title=subject+' 미리보기'
     frame.setAttribute('scrolling','no')
     frame.dataset.device=device
@@ -196,7 +232,44 @@ $('start').onchange=e=>{start=e.target.value;show()}
 const method=document.querySelector('dialog')
 $('about').onclick=()=>{method.showModal();method.scrollTop=0;$('method-title').focus({preventScroll:true})}
 $('dismiss').onclick=()=>method.close()
-updateCase(cases[0])
+// Only known cases and options affect the preview, including links opened from disk.
+function restoreEntry(){
+  const params=new URLSearchParams(location.search)
+  const saved=history.state?.gallery
+  const item=cases.find(c=>c.key===(saved?.key??params.get('case')))??cases[0]
+  const initialRound=repeated(item)&&params.get('round')==='2'?2:1
+  round=(saved?.round??initialRound)===2?2:1
+  const version=saved?.edition??['before','after','original'].indexOf(params.get('edition'))
+  edition=(version===0||(item.original&&version===2))?version:1
+  start=saved?.start==='#index-037'?saved.start:''
+  if(['mobile','desktop'].includes(saved?.device))device=saved.device
+  alignOptions()
+  updateCase(item)
+}
+function alignOptions(){
+  $('round').value=String(round)
+  $('start').value=start
+}
+function rememberEntry(){
+  // Keep this tab's selection together without writing storage or adding a Back step.
+  const gallery={key:selection.key,round,edition,start,device}
+  try{history.replaceState({gallery},'')}
+  catch(error){if(error.name!=='SecurityError')throw error}
+}
+for(const id of ['cases','editions','devices'])$(id).addEventListener('click',event=>{
+  if(event.target.closest('button'))rememberEntry()
+})
+$('options').addEventListener('change',rememberEntry)
+restoreEntry()
+// Browsers can restore a select separately after the page's scripts have run.
+window.addEventListener('pageshow',()=>requestAnimationFrame(alignOptions))
+// A new #findings entry has no state yet. Back and Forward can also revisit
+// an entry with a different comparison without reloading the outer document.
+window.addEventListener('hashchange',()=>{
+  if(history.state?.gallery)restoreEntry()
+  else rememberEntry()
+  requestAnimationFrame(alignOptions)
+})
 // The frame sets the stage height. Never resize it from inside the same delivery.
 narrow.addEventListener('change',sizeFrame)
 let measuredWidth=$('stage').clientWidth

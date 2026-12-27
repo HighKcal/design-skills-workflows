@@ -102,7 +102,7 @@ dialog a{font-weight:700;font-size:15px;color:var(--blue);margin-top:20px;min-he
   main{display:flex;flex-direction:column;gap:24px;margin-top:0}
   .catalogue{display:contents}
   .catalogue h2{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-  #cases{display:grid;grid-template-columns:repeat(4,1fr);gap:0 10px;border-bottom:1px solid var(--line);margin-top:0;border-top:0}
+  #cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px;border-bottom:1px solid var(--line);margin-top:0;border-top:0}
   #cases button{width:auto;justify-content:center;padding:13px 2px;gap:7px;border-bottom:3px solid transparent}
   #cases button[aria-pressed=true]{border-color:currentColor}
   #cases button:focus-visible{outline-offset:-3px}
@@ -151,7 +151,7 @@ dialog a{font-weight:700;font-size:15px;color:var(--blue);margin-top:20px;min-he
 #options select:hover{border-color:var(--blue);color:var(--blue)}
 @media(max-width:520px){
   #cases{grid-template-columns:1fr 1fr;gap:0 18px}
-  #cases button{justify-content:start;padding-block:8px}
+  #cases button{justify-content:start;padding-block:8px;min-height:44px}
   #options select{font-size:13px}
 }
 @media(max-width:360px){
