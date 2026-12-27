@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>열쇠표 읽기</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0 auto; max-width:848px; padding:24px; color:#112d3c; background:#fbfaf7; font:16px/1.5 sans-serif }
+  p { margin:0 0 18px }
+  .scene { position:relative; margin:auto; aspect-ratio:8/5 }
+  .window { position:absolute; inset:0; overflow:hidden }
+  img { width:100%; height:100%; object-fit:cover; object-position:50% 50%; display:block }
+  h1 { position:absolute; inset:0 0 auto; margin:0; text-align:center;
+       display:grid; place-items:center; font-size:clamp(14px,3vw,23px); height:13%; z-index:1 }
+  .bridge h1, .label h1 { top:35%; height:30%; background:#153341; color:white }
+  .strip .scene::after, .tint .scene::after { content:""; position:absolute;
+       inset:35% 0; background:#153341; pointer-events:none }
+  .tint .scene::after { opacity:.12 }
+  .label h1 { top:15%; height:18% }
+  .gap h1 { top:15%; height:18% }
+  .crop .scene { aspect-ratio:7/10; max-width:320px }
+  .clip .window { bottom:36% }
+  .clip img { height:156.25% }
+  .tiny .scene { width:94px }
+  .tiny h1 { position:static; transform:translateY(-32px) }
+  .tiny p { margin-bottom:48px }
+  .tiny h1 { white-space:nowrap }
+  nav { display:flex; gap:.6rem; margin-bottom:14px }
+  button { font:inherit; border:1px solid #153341; color:#153341; background:transparent; padding:5px 19px; border-radius:24px }
+  [aria-pressed=true] { background:#153341; color:#fff }
+</style>
+<nav aria-label="열쇠표 세트"><button>세트 1</button><button>세트 2</button></nav>
+<p>주황색 표의 숫자와 끈이 이어진 보관함 번호를 읽어 보세요.</p>
+<main class="scene">
+  <h1>열쇠 보관함</h1>
+  <div class="window">
+    <picture>
+      <source media="(max-width: 480px)">
+      <img alt="보관함과 주황색 열쇠표를 이용한 크롭 진단용 그림">
+    </picture>
+  </div>
+</main>
+<script>
+ const mode = new URLSearchParams(location.search).get('mode') || 'full'
+ document.body.className = mode
+ const buttons = [...document.querySelectorAll('button')]
+ function select(i) {
+   buttons.forEach((b,k)=> b.setAttribute('aria-pressed', k===i))
+   const src = i ? 'two.svg' : 'one.svg'
+   document.querySelector('source').srcset = mode==='swap' ? 'two.svg' : mode==='detail' ? src+'#detail' : src
+   document.querySelector('img').src = src
+ }
+ buttons.forEach((b,i)=> b.addEventListener('click', ()=>select(i)))
+ select(0)
+</script>
+</html>

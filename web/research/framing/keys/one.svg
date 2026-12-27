@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+ <view id="detail" viewBox="40 16 720 450"/>
+ <rect width="800" height="500" rx="16" fill="#d5dfdd"/>
+ <g fill="#1c3b48">
+  <rect x="92" y="78" width="136" height="92" rx="13"/>
+  <rect x="572" y="78" width="136" height="92" rx="13"/>
+ </g>
+ <g font-family="sans-serif" font-weight="700" font-size="56" text-anchor="middle" fill="#fff">
+  <text x="160" y="140">17</text><text x="640" y="140">42</text>
+ </g>
+ <g fill="#294955" stroke="#f9f9e9" stroke-width="6">
+  <circle cx="160" cy="207" r="20"/><circle cx="640" cy="207" r="20"/>
+ </g>
+ <path d="M 160 207 C 160 299 400 211 400 308 V 370" fill="none" stroke="#c34713" stroke-width="14" stroke-linecap="round"/>
+ <rect x="306" y="352" width="188" height="106" rx="35" fill="#fa8f33"/>
+ <circle cx="400" cy="370" r="9" fill="#863f27"/>
+ <text x="400" y="428" fill="#172b33" font-family="monospace" text-anchor="middle" font-size="42" font-weight="700">6038</text>
+</svg>
