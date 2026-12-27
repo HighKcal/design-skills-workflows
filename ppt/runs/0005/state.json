@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0005",
+  "inputs": {
+    "brief": "04c0e48d3e4d83b07c1b834e972c0d76c3abf64dec14b966c3da86fd8793dc24",
+    "bench": "53e5b8b837aebca2a00c6857f2327f22a0c30dea1b0f136be66151a889cf7d6e",
+    "draft": "5e7fc05916155626581c800b9e6632b34ed5f23a9c0dc92e78b0d236b27f04b1",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-27T10:34:40.580263+00:00",
+  "preview": "f8e167c57af278e873afa0932ad35624cd3d7af412f9c49228c2b713025f1fac",
+  "outputs": {
+    "after/out": "9b50322ab02b1f5fe19b8de08edbf72704506264d9ecceb4ff5ffc84d734f2dd",
+    "after/views": "c3b6e42990e64c9f5afc01a10ed1f23eb69c4c6ec7075e3d27e41641ecbe9f92",
+    "before/out": "0b02509b58182fc56877e03614e07a169b74e28ee6f40788db73d5d4fcd53f23",
+    "before/views": "75e54a5141d7d831b1b0b1e8d38a92a2de9a1b238f09de0330a280d6ca854a11",
+    "pair": "b6a5e68ce92c74670f9bb2b053941b749ac9b4c75eb00147bc784cd4ea8c50e1"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "0ad9e34d5c265886315fcbac0970202ac1243a07c69f5688d6dcced9e620c53b",
+  "decision": "hold",
+  "reason": "runs/0005/decision.md와 review.md. 마지막 장 독자 둘 다 세 문제의 여섯 단계와 원본 보존을 설명했다. 수업에서는 질문 대상 그림, 크롭과 다음 줄 단서의 이점이 갈렸다.",
+  "next": "0002를 기준으로 같은 후보와 미리 정한 0006 영어 공원 안건을 비교한다.",
+  "ended": "2026-12-27T10:48:29.899723+00:00"
+}
