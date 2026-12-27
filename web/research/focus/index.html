@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>목록으로 돌아가기</title>
+<style>
+body { font: 1.125rem/1.6 system-ui, sans-serif; max-width: 38rem; margin: auto; padding: 1rem }
+header { min-height: 120vh }
+section { min-height: 140vh }
+button { display: block; margin: 1rem 0; padding: .6rem; font: inherit }
+:focus { outline: 3px solid #3750db; outline-offset: 3px }
+</style>
+<header>
+  <h1>목록으로 돌아가기</h1>
+  <label>복귀 방식
+    <select id="mode">
+      <option value="native">브라우저 기본 동작</option>
+      <option value="guarded">포커스를 잃은 경우에만 복귀</option>
+    </select>
+  </label>
+  <p><a href="#list">목록으로</a> · <a href="#heading">목록 제목으로</a></p>
+  <p>바로가기나 스크롤로 이동해 목판화를 여세요. Esc나 뒤로가기로 닫고 Tab을 한 번 누르면 도예로 이동해야 합니다.</p>
+</header>
+<section id="list">
+  <h2 id="heading" tabindex="-1">오늘의 수업</h2>
+  <button id="first">유리 공예</button>
+  <button id="second">목판화</button>
+  <button id="third">도예</button>
+</section>
+<dialog aria-labelledby="title">
+  <h2 id="title"></h2>
+  <button id="close" autofocus>목록으로</button>
+</dialog>
+<script>
+const dialog = document.querySelector('dialog')
+const mode = document.querySelector('#mode')
+let current, pending
+
+function openDetail(state) {
+  pending = null
+  current = state
+  document.querySelector('#title').textContent = document.getElementById(state.item).textContent
+  dialog.showModal()
+}
+for (const button of document.querySelectorAll('section button')) {
+  button.onclick = () => {
+    const state = { item: button.id, from: location.href }
+    history.pushState(state, '', '?item=' + state.item)
+    openDetail(state)
+  }
+}
+dialog.oncancel = event => {
+  event.preventDefault()
+  history.back()
+}
+document.querySelector('#close').onclick = () => history.back()
+window.onpopstate = event => {
+  pending = null
+  if (event.state?.item) return openDetail(event.state)
+  if (!dialog.open) return
+  if (mode.value === 'guarded' && current.from === location.href && location.hash) pending = current
+  dialog.close()
+}
+
+// 취소 동작 뒤에 새 입력을 받으면 브라우저와 사용자가 정한 위치를 존중한다.
+for (const type of ['keydown', 'pointerdown']) {
+  window.addEventListener(type, () => { pending = null }, true)
+}
+dialog.onclose = () => {
+  const origin = pending
+  pending = null
+  if (!origin || dialog.open || location.href !== origin.from) return
+  const target = document.querySelector(':target')
+  if (!target || ![document.body, target].includes(document.activeElement)) return
+  document.getElementById(origin.item)?.focus({ preventScroll: true })
+}
+</script>
+</html>
