@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-27 13:05 UTC. **web/ 전담, 0003 closed, 기존 방식 유지.** 채택본·seed·배포본 없음. 루트에서 web/만 Git 상태와 두 diff를 확인한 다음, web/에서 `python3 lab.py status`와 `./with-env python3 -m research.history`를 대조한다. 같은 회차를 다시 시작하지 않는다.
+2026-12-27 13:13 UTC. **web/ 전담, 0003 closed, 기존 방식 유지.** 채택본·seed·배포본 없음. 루트에서 web/만 Git 상태와 두 diff를 확인한 다음, web/에서 `python3 lab.py status`와 `./with-env python3 -m research.history`를 대조한다. 같은 회차를 다시 시작하지 않는다.
 
 ## 결정과 근거
 
@@ -22,4 +22,5 @@
 - [픽셀 측정](research/framing/pixels/README.md)은 work/art/pixel의 독립 실험과 work/framing-pixels의 새 촬영에서 18장의 화면, 312칸 전체 보고서가 같았다. 30,000회 계산과 잘못된 입력도 확인했다. 591f36c 원격 확인.
 - 3개 독립 조사와 총괄의 [실운영 사례 대조](research/photo-sequence.md)에서 사진의 순서와 중간 여백 변화, 장소의 분위기, 작은 화면의 잘린 날짜를 확인했다. work/art/main의 facts.log, prose.log, gaps.log는 로컬 진단이다. [설명문 판별](research/routing/photos.json)은 두 AI가 20건씩 기대와 일치했다. 자동 호출은 미확인이다.
 - [단일 화면 대조](research/framing/pilot.md)를 afb24eb에서 먼저 공개했다. work/framing-readers/pilot-9Qlt5D와 work/art/main/tickets의 6장을 각각 다른 대화에서 한 번씩 읽은 [결과](research/framing/pilot-results.md)다. 세 단서 중 하나만 잘려도 나방을 고를 수 있었고, 사진이 없어도 글에서 세 답을 알 수 있었다.
+- 6ad4d9f 원격 확인. 두 독립 검토의 [축척·해상도·전환 반례](research/framing/counterexamples.md)를 검산하고 지침과 연구 절차를 보완했다. 원문·실행은 work/art/applic와 work/art/main의 draft-v1, density·delay 기록을 참고한다.
 - **새 비교 과제 work/art/objects, story는 제작 지침 선확정 전 열지 않는다.** W4 지침을 작성해 독립 점검하고 서명을 먼저 공개한다. 이후 새 입력과 출처를 확인한다. 벤치마크 반례를 시험하고 판정 조건을 확정한 뒤에만 회차를 연다.

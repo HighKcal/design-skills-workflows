@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세 그릇의 지름 · 비교 실험</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:900px;margin:auto;padding:22px 4%;color:#342d24;line-height:1.5;background:#f8f5ed;font-family:"Noto Sans CJK KR",sans-serif}
+h1,h2,p,figure{margin:0}
+h1{font:700 clamp(1.56rem,4vw,2.5rem)/1.5 "Noto Serif CJK KR",serif;letter-spacing:-.04em;overflow-wrap:anywhere}
+h2{margin:26px 0 8px;font-size:1rem;border-block-start:1px solid #897863;padding-top:10px}
+p{font-size:.875rem;color:#594a38;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:15px}
+.item{display:flex;height:100%;flex-direction:column;justify-content:end;align-items:center}
+.board{display:flex;align-items:end;justify-content:center;background:#ece6da;width:100%;aspect-ratio:1.3;padding-bottom:11%}
+figure svg{width:88%;height:auto;display:block}
+.common svg{width:calc(var(--d)*.88%)}
+figcaption{padding-top:6px;line-height:1.45;font-size:.9375rem;overflow-wrap:anywhere}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="clay" x2="100%" y2="10%">
+  <stop stop-color="#793d26"/><stop offset=".23" stop-color="#b3603b"/><stop offset=".64" stop-color="#ca754e"/><stop offset=".96" stop-color="#995430"/>
+ </linearGradient>
+ <symbol id="bowl" viewBox="0 0 100 57">
+  <path fill="#5b321f" d="M30 48h40l-1 8H31z"/>
+  <path fill="url(#clay)" d="M0 0H100C99 24 85 51 65 52H35C15 51 1 24 0 0"/>
+  <path fill="#633f2e" d="M0 0H100L99.8 3H.2Z"/>
+  <path fill="#f0d7ae" opacity=".84" d="M.65 7H99.35L99 9H1ZM2 13H98L97.6 14H2.4Z"/>
+ </symbol>
+</defs></svg>
+<main>
+<h1>세 그릇의 지름</h1>
+<p>같은 비율로 만든 세 가지 크기의 모형입니다.</p>
+<section><h2>각 그릇을 따로 확대하면</h2><div class="items"></div><p>테두리 무늬는 잘 보여도 지름은 같아 보입니다.</p></section>
+<section><h2>공통 축척을 쓰면</h2><div class="items common"></div><p>각 지름을 가장 큰 그릇에 대한 비율로 그렸습니다. 화면의 크기는 실물 크기와 다릅니다.</p></section>
+</main>
+<script>
+for(const row of document.querySelectorAll('.items')){
+  for(const size of [85,65,100]){
+    const item=document.createElement('figure')
+    item.className='item'
+    item.style.setProperty('--d',size)
+    item.innerHTML='<div class="board"><svg viewBox="0 0 100 57" aria-hidden="true"><use href="#bowl"/></svg></div><figcaption>'+size+' mm</figcaption>'
+    row.append(item)
+  }
+}
+</script>
+</html>
