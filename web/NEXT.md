@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-27 12:59 UTC. **web/ 전담, 0003 closed, 기존 방식 유지.** 채택본·seed·배포본 없음. 루트에서 web/만 Git 상태와 두 diff를 확인한 다음, web/에서 `python3 lab.py status`와 `./with-env python3 -m research.history`를 대조한다. 같은 회차를 다시 시작하지 않는다.
+2026-12-27 13:01 UTC. **web/ 전담, 0003 closed, 기존 방식 유지.** 채택본·seed·배포본 없음. 루트에서 web/만 Git 상태와 두 diff를 확인한 다음, web/에서 `python3 lab.py status`와 `./with-env python3 -m research.history`를 대조한다. 같은 회차를 다시 시작하지 않는다.
 
 ## 결정과 근거
 
@@ -19,5 +19,6 @@
 ## 사진을 쓰는 새 웹 작업 준비
 
 - [사진 한 칸](research/framing/index.html)을 직접 열 수 있다. 9b5a531 원격 확인. 공개 사진 여섯 장의 [기관 원문과 촬영자](research/framing/photos/CREDITS.md)를 확인했다. work/art/trial 독립 편집 검토, work/art/main에 조작과 오류의 재현 기록이 있다. [검증 방법](research/framing/README.md)에 키보드·복사·터치·창 크기·파일 교체를 남겼다. 여섯 비율과 13개 영역 중 14개는 위치, 21개는 비율을 바꿔야 했다. 키보드로 창을 바꾼 뒤 현재 항목이 보이지 않는 문제가 처음 76/180건, 추가 조건 2/120건에서 수리 후 각 0건이다. 전체 Node 128건, Python 2건 통과와 세 회차 공개 이력 일치를 확인했다.
-- [픽셀 측정](research/framing/pixels/README.md)은 work/art/pixel의 독립 실험과 work/framing-pixels의 새 촬영에서 18장의 화면, 312칸 전체 보고서가 같았다. 30,000회 계산과 잘못된 입력도 확인했다. work/art/sequence·atmosphere·semantics는 사진의 순서, 장소의 인상, 캡션과 키보드에 관한 독립 연구다. 원문과 대표 동작을 다시 확인한다. work/art/design은 쌍을 보기 전 첫 판독의 평가 방법, routing은 적용 범위 분류다.
+- [픽셀 측정](research/framing/pixels/README.md)은 work/art/pixel의 독립 실험과 work/framing-pixels의 새 촬영에서 18장의 화면, 312칸 전체 보고서가 같았다. 30,000회 계산과 잘못된 입력도 확인했다. 591f36c 원격 확인. work/art/sequence·atmosphere·semantics는 사진의 순서, 장소의 인상, 캡션과 키보드에 관한 독립 연구다. 원문과 대표 동작을 다시 확인한다. work/art/design은 쌍을 보기 전 첫 판독의 평가 방법, routing은 적용 범위 분류다.
+- [단일 화면 대조](research/framing/pilot.md)의 문항과 판정 방법을 먼저 남겼다. work/framing-readers/pilot-9Qlt5D와 work/art/main/tickets에 첫 6개 입력이 있다. 각각 새 대화에서 1장만 보여 준다.
 - **새 비교 과제 work/art/objects, story는 제작 지침 선확정 전 열지 않는다.** 다음은 첫 판독과 사진을 가린 대조를 분리할 방법을 반례로 시험하고 W4 지침을 선확정하는 일이다. 초안 서명 공개 후에만 새 입력과 원문을 확인한다. 독립 편집자가 만든 과제를 수정해야 하면 양쪽에 똑같이 적용한 뒤 회차를 연다.
