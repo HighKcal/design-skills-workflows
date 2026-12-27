@@ -1,0 +1,14 @@
+[
+  {"id":"q01","text":"데스크톱과 모바일에서 쓸 수 있는 전시 도록을 웹으로 만들어 줘. 사진과 작품 설명을 같이 넘겨 보고 싶어."},
+  {"id":"q02","text":"Convert these FAQs to a static A4 poster image. No code or website."},
+  {"id":"q03","text":"우리 회사 사이트의 상단 메뉴는 그대로 두고, 자료실에서 검색 결과가 없을 때와 다시 찾을 때의 화면을 구현해."},
+  {"id":"q04","text":"물류 API의 페이지네이션 버그만 고쳐줘. 화면은 바꾸지 마."},
+  {"id":"q05","text":"Build an interactive order configurator for the web. Show my selection and the shipping estimate as I change options."},
+  {"id":"q06","text":"쇼핑 사이트의 로딩 속도 측정 방법을 조사해서 글로 설명만 해줘."},
+  {"id":"q07","text":"우리 대시보드에서 좁은 화면만 되면 한글 고객 이름이 버튼을 밀어내. 기존 스타일 안에서 고쳐줘."},
+  {"id":"q08","text":"다음 iOS SwiftUI 보기에서 시트가 닫히지 않는 버그를 수정해 줘."},
+  {"id":"q09","text":"Audit our written brand guidelines for clarity. Do not change the app."},
+  {"id":"q10","text":"새 스튜디오의 첫 페이지를 브라우저에서 열어볼 수 있게 만들어 줘. 모바일에서는 프로젝트 사진이 먼저 보이면 좋겠어."},
+  {"id":"q11","text":"이 프레젠테이션에서 영어 제목만 한국어로 번역해."},
+  {"id":"q12","text":"Rework the existing HTML checkout form so keyboard users can correct an address without losing their cart. Keep the design system."}
+]
