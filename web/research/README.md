@@ -122,3 +122,11 @@ await visitCopy(browser, site, viewport, async (page, issues, lines) => {
 - 기본값 memory는 writeText와 일반 텍스트 write를 임시 배열에 넣는다. legacy는 최신 API가 없는 상황, fallback은 최신 요청이 거절되고 구형 복사가 가능한 상황, denied는 둘 다 거부된 상황이다. 필요하면 다섯 번째 인자에 브라우저 설정을, 여섯 번째에 모드 이름을 준다. 비동기로 복사하는 화면은 완료를 기다린다.
 - `./with-env node --test tests/clipboard.test.mjs`에서 세 엔진과 네 모드, 초기 로딩 시 보관한 함수, 부분 선택, 이벤트로 바꾼 내용, 다시 열 때 초기화되는지 확인한다. 페이지의 복사 버튼만 누른다. 운영체제의 복사·붙여넣기 단축키나 메뉴는 쓰지 않는다.
 - 이 검사는 페이지가 복사 함수에 보낸 문자열과 응답 이후의 화면을 확인한다. 시스템 클립보드 내용을 읽지 않는다. 실제 운영체제의 권한 창, 다른 앱에 붙이는 결과, 서식 있는 복사와 복잡한 이벤트 동작은 시험 범위 밖이다.
+
+## 인터넷 없이 파일을 직접 열기
+
+[visitFile](local-file.mjs)은 직접 만든 단독 웹사이트의 index.html을 file 주소로 연다. 새 컨텍스트에서 네트워크를 오프라인으로 설정하고 [메모리 복사](clipboard.mjs)를 먼저 설치한다. 사용 방법은 위 예시의 visitCopy를 visitFile로 바꾸면 된다. 같은 폴더의 정적 파일을 일반 script와 상대 경로로 쓰는 실험이다. 사용자가 올린 임의 코드를 격리하는 도구로 쓰지 않는다.
+
+`./with-env node --test tests/local-file.test.mjs`가 한글, 공백과 #이 있는 폴더에서 스타일·스크립트·복사를 확인하고 초기 파일 세 개가 없을 때도 확인한다. 처음에는 [Playwright의 requestfailed](https://playwright.dev/docs/api/class-page#page-event-request-failed)로 확인했더니 Firefox와 WebKit에서는 빠진 로컬 스크립트가 보고되지 않았다. 문서를 열기 전에 캡처 단계의 [리소스 오류 이벤트](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/error_event)도 수집하자 Chromium 포함 세 엔진 모두 스크립트·스타일·이미지의 누락을 확인했다.
+
+초기 로딩의 표준 요소에 대한 보완이다. 지연 요청, CSS 배경, 내장 브라우저 권한이나 실제 운영체제의 복사·붙여넣기까지 검사하지 않는다. 자원 오류가 없더라도 도구를 열고 경로를 직접 사용해 결과를 대조한다.
