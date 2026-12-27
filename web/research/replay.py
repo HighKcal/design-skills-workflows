@@ -16,7 +16,19 @@ QUESTIONS = {
         "cinema": ("파랑극장", "작품을 먼저 고를 때와 시간이 정해져 있을 때 각각 어느 쪽이 덜 헷갈리나요?"),
         "print": ("두겹인쇄소", "두 견적을 비교할 때 어느 쪽에서 이전 금액을 다시 찾기 쉬웠나요?"),
     },
+    "0002": {
+        "journal1": ("사잇길 · 첫 비교", "그림을 보고 다음 글을 고르거나, 보류한 뒤 다른 글을 살펴보기 쉬운 쪽은 어디인가요?"),
+        "journal2": ("사잇길 · 두 번째 비교", "그림을 보고 다음 글을 고르거나, 보류한 뒤 다른 글을 살펴보기 쉬운 쪽은 어디인가요?"),
+        "stock1": ("Boltroom · 첫 비교", "담을 수 있는 범위를 알고, 하나를 뺀 뒤 원래 결과로 돌아오기 쉬운 쪽은 어디인가요?"),
+        "stock2": ("Boltroom · 두 번째 비교", "담을 수 있는 범위를 알고, 하나를 뺀 뒤 원래 결과로 돌아오기 쉬운 쪽은 어디인가요?"),
+    },
 }
+
+
+def check_script(identifier: str, task: str) -> tuple[str, ...]:
+    if identifier == "0002":
+        return task[:-1] + ".mjs", task
+    return (task + ".mjs",)
 
 
 def verify(identifier: str) -> Path:
@@ -53,7 +65,8 @@ def render(identifier: str) -> Path:
         for task in tasks:
             node("research/capture.mjs", run / side / "out" / task, output / side / "views" / task)
     for task in tasks:
-        node(run / "checks" / (task + ".mjs"), "--quick", "--capture", "--replay", output.relative_to(lab.ROOT))
+        script, *selection = check_script(identifier, task)
+        node(run / "checks" / script, *selection, "--quick", "--capture", "--replay", output.relative_to(lab.ROOT))
     node("research/check-views.mjs", output.relative_to(lab.ROOT))
     verify(identifier)
     order = lab.read(run)["order"]

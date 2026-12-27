@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fabric stock · Boltroom</title>
+  <link rel="stylesheet" href="stock.css">
+  <script src="rolls.js" defer></script>
+  <script src="stock.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 42 38" fill="none" aria-hidden="true">
+          <path d="M3 10 14 4l8 4 9-5 8 4v20l-10 6-9-4-9 5-8-4Z" fill="#ff8262"/>
+          <path d="M3 10 11 14v20l-8-4Zm19-2 7 3v22l-9-4V9Zm-8-4v20l6 3V7Z" fill="#d73c2e"/>
+          <path d="m11 14 9-5v20l-9 5Zm18-3 10-4v20l-10 6Z" fill="#ff9975"/>
+          <path d="M3 15 11 19l9-5 9 3 10-5M3 24l8 4 9-5 9 3 10-5" stroke="#fff4d9" stroke-width="2.2"/>
+        </svg>
+        Boltroom
+      </div>
+      <div class="workspace">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+          <path d="M2 20h20M4 17h16M5 8v9m4-9v9m6-9v9m4-9v9M2 8l10-5 10 5Z"/>
+        </svg>
+        <strong>Alder Theatre</strong><span>Costume shop</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="overview" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Fabric stock</h1>
+        <p class="summary" id="summary" role="status" aria-atomic="true"></p>
+      </div>
+
+      <!-- Three bolts drawn in the stockroom palette. -->
+      <svg class="bolts" viewBox="0 0 360 166" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#fff" stop-opacity=".1"/>
+            <stop offset=".24" stop-color="#fff" stop-opacity=".23"/>
+            <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+            <stop offset=".78" stop-color="#440824" stop-opacity=".12"/>
+            <stop offset="1" stop-color="#34091e" stop-opacity=".46"/>
+          </linearGradient>
+          <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse">
+            <path d="M-1 3 3-1M0 4 4 0M3 5 5 3" stroke="#562434" stroke-opacity=".3" stroke-width=".6"/>
+          </pattern>
+          <pattern id="stripe" width="5" height="5" patternUnits="userSpaceOnUse">
+            <rect width="5" height="5" fill="#edc98b"/>
+            <path d="M0 1h5" stroke="#69273b" stroke-width="1.1"/>
+          </pattern>
+          <pattern id="plaid" width="18" height="18" patternUnits="userSpaceOnUse">
+            <rect width="18" height="18" fill="#ffedd1"/>
+            <path d="M0 5h18M5 0v18" stroke="#522236" stroke-width="7" stroke-opacity=".55"/>
+            <path d="M0 15h18M15 0v18" stroke="#722d3d" stroke-width=".8"/>
+            <path d="M0 5h18M5 0v18" stroke="#ffdfc1" stroke-width=".6"/>
+          </pattern>
+          <pattern id="stars" width="32" height="24" patternUnits="userSpaceOnUse">
+            <rect width="32" height="24" fill="#e44b31"/>
+            <path id="petal" d="M8 1q.3 4 4 5-3.7 1-4 5-.4-4-4-5 3.6-1 4-5Z" fill="#fff0cc"/>
+            <use href="#petal" x="16" y="12"/>
+            <circle cx="8" cy="18" r="1" fill="#ffe8c5"/><circle cx="24" cy="6" r="1" fill="#ffe8c5"/>
+          </pattern>
+          <path id="tube" d="M0-31h-184a23 31 0 0 0 0 62H0Z"/>
+          <g id="roll" stroke="#562433" stroke-width="1.5">
+            <use href="#tube" stroke="none"/>
+            <use href="#tube" fill="url(#shade)"/>
+            <path d="M-178-31a23 31 0 0 0 0 62M-9-31a23 31 0 0 0 0 62" stroke-width="1" fill="none"/>
+            <path d="M-174-31a23 31 0 0 0 0 62M-13-31a23 31 0 0 0 0 62" stroke-width="1" stroke-dasharray="2 2" fill="none"/>
+            <ellipse rx="23" ry="31" fill="currentColor"/>
+            <g stroke-width=".9" fill="none">
+              <ellipse rx="20" ry="28"/>
+              <ellipse rx="18" ry="25"/>
+              <ellipse rx="15" ry="21"/>
+              <ellipse rx="12" ry="17"/>
+            </g>
+            <ellipse rx="10" ry="14" fill="#ffdeab"/>
+            <ellipse rx="7.4" ry="11" fill="#522235"/>
+            <path d="M4-8q-7 7-4 18Q12 3 4-8Z" fill="#a75d4a" stroke="none"/>
+          </g>
+        </defs>
+        <path d="m4 122 125-40 227 38-154 45Z" fill="url(#hatch)"/>
+        <use href="#roll" fill="url(#stripe)" color="#f5c677" transform="translate(326 101) rotate(12)"/>
+        <use href="#roll" fill="url(#plaid)" color="#ffead1" transform="translate(225 129) rotate(12)"/>
+        <use href="#roll" fill="url(#stars)" color="#ff8260" transform="translate(277 77) rotate(12)"/>
+      </svg>
+    </section>
+
+    <div class="toolbar" role="search" aria-label="Find fabric rolls">
+      <div class="search">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+          <circle cx="10.7" cy="10.7" r="7.4"/><path d="m16.2 16.2 5 5"/>
+        </svg>
+        <input id="query" type="search" aria-label="Search fabric, colour, roll ID or location"
+               placeholder="Search fabric, colour, roll ID or location" autocomplete="off" spellcheck="false">
+        <kbd aria-hidden="true">/</kbd>
+        <button type="button" id="clear-search" aria-label="Clear search" hidden>
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <label class="filter">
+        <input type="checkbox" id="available">
+        <span>Available only</span>
+      </label>
+      <label class="sort">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 5h16M4 12h11M4 19h6"/></svg>
+        <select id="order" aria-label="Sort by remaining length">
+          <option value="desc">Longest first</option>
+          <option value="asc">Shortest first</option>
+        </select>
+        <svg viewBox="0 0 24 24" class="icon chevron" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </label>
+      <button class="reset" id="reset" type="button" disabled>
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+          <path d="M4 4v6h6M4 10a8.4 8.4 0 1 1 .6 6"/>
+        </svg>
+        Reset
+      </button>
+    </div>
+
+    <div class="pull-tools">
+      <button type="button" id="add-matches" aria-controls="pull-count">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+        <span class="tool-label">
+          <strong>Add all available</strong>
+          <span id="match-count"></span>
+        </span>
+      </button>
+      <button type="button" id="open-pull" aria-haspopup="dialog" aria-controls="pull">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+          <path d="M8 5H5a1 1 0 0 0-1 1v15h16V6a1 1 0 0 0-1-1h-3M8 3h8v4H8ZM8 12h8m-8 4h5"/>
+        </svg>
+        <span class="tool-label">
+          <strong>Pull list</strong>
+          <span id="pull-count"></span>
+        </span>
+        <svg viewBox="0 0 24 24" class="icon forward" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+    <p id="added" class="visually-hidden" role="status" aria-atomic="true"></p>
+
+    <table class="inventory" aria-label="Fabric rolls">
+      <thead>
+        <tr>
+          <th scope="col">Fabric &amp; colour</th>
+          <th scope="col">Roll ID</th>
+          <th scope="col">Location</th>
+          <th scope="col">Status</th>
+          <th scope="col" id="length-heading" aria-sort="descending">Remaining</th>
+          <th scope="col">Pull list</th>
+        </tr>
+      </thead>
+      <tbody id="results"></tbody>
+    </table>
+
+    <div class="empty" id="empty" hidden>
+      <h2>No matching rolls</h2>
+      <p id="empty-hint">Try another fabric, colour, roll ID or location.</p>
+      <button type="button" id="show-all">Show all rolls</button>
+    </div>
+    <noscript>Enable JavaScript to view fabric stock.</noscript>
+  </main>
+
+  <template id="stock-row">
+    <tr>
+      <th scope="row" class="fabric">
+        <span class="swatch" aria-hidden="true"></span>
+        <span class="names"><span class="name"></span><span class="colour"></span></span>
+      </th>
+      <td class="roll-id"></td>
+      <td class="location"></td>
+      <td class="status"><span></span></td>
+      <td class="remaining">
+        <span class="scale" aria-hidden="true"></span>
+        <span class="quantity"></span>
+      </td>
+      <td class="pick">
+        <button type="button" class="add-roll">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+          <span>Add</span>
+        </button>
+      </td>
+    </tr>
+  </template>
+
+  <dialog id="pull" closedby="any" aria-labelledby="pull-title" aria-describedby="pull-total">
+    <header class="pull-header">
+      <div class="pull-heading">
+        <h2 id="pull-title">Pull list</h2>
+        <button type="button" id="close-pull" aria-label="Close pull list" autofocus>
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+        </button>
+      </div>
+      <p id="pull-total"></p>
+      <p class="pull-note">No stock changes. This list clears on reload.</p>
+    </header>
+    <div class="pull-content" tabindex="-1">
+      <ul id="pull-items" role="list" aria-label="Rolls in shelf order"></ul>
+      <div id="pull-empty">
+        <svg viewBox="0 0 260 115" aria-hidden="true">
+          <use href="#roll" fill="url(#stars)" color="#ff8260" transform="translate(221 74) rotate(12)"/>
+        </svg>
+        <h3>No rolls on your list</h3>
+        <p>Use Add beside an available roll or add all available rolls from your results.</p>
+        <button type="button" id="undo-clear" hidden>Undo clear</button>
+      </div>
+    </div>
+    <p id="removed" class="visually-hidden" role="status" aria-atomic="true"></p>
+    <footer class="pull-footer">
+      <button type="button" id="clear-pull">Clear list</button>
+      <button type="button" id="back-to-results">Back to results</button>
+    </footer>
+  </dialog>
+
+  <template id="pull-row">
+    <li>
+      <span class="swatch" aria-hidden="true"></span>
+      <div class="pull-fabric">
+        <span class="name"></span>
+        <span class="colour"></span>
+        <span class="roll-id"></span>
+      </div>
+      <span class="quantity"></span>
+      <span class="location"></span>
+      <button type="button" class="remove-roll">Remove</button>
+    </li>
+  </template>
+</body>
+</html>

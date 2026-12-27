@@ -1,0 +1,28 @@
+{
+  "stage": "closed",
+  "id": "0002",
+  "inputs": {
+    "brief": "cd9d50b586946a2d8c6fc1897885b5c523dd29fb21f8c6730e297c0b384ed244",
+    "bench": "3971358918aa10d94be61531a3b03886f88aae5ed4b379caa64e2f591fa4dc2d",
+    "draft": "8b2302e219994042597566faf6ee6baf2dbd225d9a6da56ab7558af0f4a055f5"
+  },
+  "baseline": null,
+  "started": "2026-12-27T09:50:27.160007+00:00",
+  "preview": "d8090caf2ce0b8a9245ee7b39639d4e2b881265c4e37a3e7589e04b82daf8922",
+  "outputs": {
+    "after/out": "adc59e613ef837c7c37b315c3372e4d5fa73f7cea8e79573850832427e1c7be0",
+    "after/views": "20ca7e920e4a03f70982c4296d036cec92f57fc1b00b890775a98169d92080f5",
+    "before/out": "ae7650fe1c46d342bdb868030e49395329c23b65b4fba0b520b7f518118e6ec4",
+    "before/views": "624b514993bd2293a3c60161ca23f337eb8d39b48a5ad0248087f77de8faee34",
+    "pair": "04474a1a56d3c110819d33b2bbb94c97707e434af00f3191a5221dfd4f6293db"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "c08611dabc51a028a1dd4dc4a167965997d820b65dced8172bc58d8542c4f05e",
+  "decision": "keep",
+  "reason": "네 쌍 모두 사용 흐름은 후보가 우세했다. 두 제품의 첫 통일성 비교는 기준 우세이고 첫 웹진 후보의 037 큰 글자가 실제로 겹쳤다. runs/0002/results.md",
+  "next": "발견한 겹침과 연속 조작 문제를 별도 검증하고, 새 시각 자료로 화면에서 근거를 읽어 판단하는 과제를 시험한다.",
+  "ended": "2026-12-27T10:52:37.761988+00:00"
+}

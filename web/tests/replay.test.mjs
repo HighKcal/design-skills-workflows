@@ -20,22 +20,28 @@ test('closed runs can only render to fresh folders',async()=>{
   await assert.rejects(captureRoot(first,['--capture','--replay','work/replays/0002-abcdefgh']),/replay command/)
 })
 
-test('portable W1 replay has two neutral review pages with separate questions',async()=>{
-  const state=await readFile(new URL('state.json',first))
-  const {stdout}=await command('./with-env',['python3','-m','research.replay','0001'])
-  const launch=stdout.match(/^새 렌더링 • (work\/replays\/0001-[a-z0-9_-]{8})$/m)
+const replayCases={
+  '0001':{cinema:/작품/,print:/견적/},
+  '0002':{journal1:/그림/,journal2:/그림/,stock1:/담을/,stock2:/담을/}
+}
+
+for(const [id,tasks] of Object.entries(replayCases))test('portable replay '+id+' has one neutral page per pair',async()=>{
+  const record=new URL('../runs/'+id+'/state.json',import.meta.url)
+  const state=await readFile(record)
+  const {stdout}=await command('./with-env',['python3','-m','research.replay',id])
+  const launch=stdout.match(new RegExp('^새 렌더링 • (work/replays/'+id+'-[a-z0-9_-]{8})$','m'))
   assert.ok(launch)
   const dir=resolve(launch[1])
   assert.equal(dir,await realpath(dir))
   try {
     await withBrowser('chromium',async browser=>{
-      for(const viewport of [screens[0],screens[3]])for(const task of ['cinema','print']){
+      for(const viewport of [screens[0],screens[3]])for(const [task,pattern] of Object.entries(tasks)){
         const page=await browser.newPage({viewport})
         try {
           await page.goto(pathToFileURL(resolve(dir,task+'.html')).href)
           const btn=name=>page.getByRole('button',{name,exact:true})
           const question=await page.getByRole('heading',{level:2}).innerText()
-          assert.match(question,task==='cinema'?/작품/:/견적/)
+          assert.match(question,pattern)
           assert.match(await page.title(),/새 렌더링/)
           for(let i=1;i<=7;i++){
             await settle(page)
@@ -61,6 +67,6 @@ test('portable W1 replay has two neutral review pages with separate questions',a
         } finally { await page.close() }
       }
     })
-    assert.deepEqual(await readFile(new URL('state.json',first)),state)
+    assert.deepEqual(await readFile(record),state)
   } finally { await rm(dir,{recursive:true,force:true}) }
 })

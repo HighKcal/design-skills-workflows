@@ -1,0 +1,27 @@
+// Lengths are in decimetres. A roll ID identifies one physical bolt.
+const rolls = [
+  { id: 'BR-1046-A', fabric: 'Cotton twill', colour: 'Carmine', dm: 284, location: 'A2 / Shelf 3', available: true, dye: '#b93439', weave: 'twill' },
+  { id: 'BR-1038', fabric: 'Linen canvas', colour: 'Oatmeal', dm: 256, location: 'B1 / Shelf 2', available: false, dye: '#cbb598', weave: 'slub' },
+  { id: 'BR-1121', fabric: 'Silk dupioni', colour: 'Peacock blue', dm: 239, location: 'C3 / Shelf 1', available: true, dye: '#096477', weave: 'silk' },
+  { id: 'BR-1094', fabric: 'Wool check', colour: 'Honey & umber', dm: 218, location: 'B2 / Shelf 4', available: true, dye: '#e5a849', weave: 'check' },
+  { id: 'BR-1046-B', fabric: 'Cotton twill', colour: 'Dark carmine', dm: 218, location: 'A2 / Shelf 3', available: false, dye: '#81253e', weave: 'twill' },
+  { id: 'BR-2025-TOUR-117-B', fabric: 'Cotton poplin', colour: 'Periwinkle', dm: 202, location: 'A3 / Shelf 1', available: true, dye: '#8b9fda', weave: 'plain' },
+  { id: 'BR-1081', fabric: 'Wool suiting', colour: 'Charcoal stripe', dm: 189, location: 'B2 / Shelf 2', available: true, dye: '#464856', weave: 'stripe' },
+  { id: 'BR-1132', fabric: 'Linen lawn', colour: 'Soft sage', dm: 171, location: 'B1 / Shelf 3', available: false, dye: '#91a786', weave: 'slub' },
+  { id: 'BR-1049', fabric: 'Rayon satin', colour: 'Copper', dm: 165, location: 'C2 / Shelf 2', available: true, dye: '#bb5d38', weave: 'satin' },
+  { id: 'BR-1103', fabric: 'Silk taffeta', colour: 'Old gold', dm: 157, location: 'C1 / Shelf 1', available: true, dye: '#bc8735', weave: 'silk' },
+  { id: 'BR-1089', fabric: 'Cotton velvet', colour: 'Forest green', dm: 143, location: 'A4 / Shelf 2', available: false, dye: '#145b45', weave: 'velvet' },
+  { id: 'BR-1108', fabric: 'Wool check', colour: 'Moss & ink', dm: 143, location: 'B2 / Shelf 4', available: true, dye: '#88a375', weave: 'check' },
+  { id: 'BR-1060', fabric: 'Silk chiffon', colour: 'Powder pink', dm: 135, location: 'C1 / Shelf 3', available: true, dye: '#dc9caa', weave: 'plain' },
+  { id: 'BR-1106', fabric: 'Cotton poplin', colour: 'Peacock blue', dm: 121, location: 'A3 / Shelf 1', available: true, dye: '#14748e', weave: 'plain' },
+  { id: 'BR-1030', fabric: 'Linen canvas', colour: 'Natural', dm: 106, location: 'B1 / Shelf 1', available: false, dye: '#cab590', weave: 'slub' },
+  { id: 'BR-1050', fabric: 'Rayon satin', colour: 'Pale apricot', dm: 92, location: 'C2 / Shelf 2', available: true, dye: '#e9ab86', weave: 'satin' },
+  { id: 'BR-1077', fabric: 'Wool suiting', colour: 'Midnight stripe', dm: 86, location: 'B2 / Shelf 3', available: true, dye: '#1f3059', weave: 'stripe' },
+  { id: 'BR-1135', fabric: 'Cotton velvet', colour: 'Carmine', dm: 74, location: 'A4 / Shelf 1', available: true, dye: '#b22649', weave: 'velvet' },
+  { id: 'BR-2025-TOUR-117-A', fabric: 'Cotton poplin', colour: 'Pale periwinkle', dm: 69, location: 'A3 / Shelf 2', available: false, dye: '#aebce6', weave: 'plain' },
+  { id: 'BR-1119', fabric: 'Silk dupioni', colour: 'Damson', dm: 54, location: 'C3 / Shelf 3', available: true, dye: '#743365', weave: 'silk' },
+  { id: 'BR-1127', fabric: 'Wool flannel', colour: 'Storm grey', dm: 50, location: 'B3 / Shelf 1', available: true, dye: '#767b8b', weave: 'twill' },
+  { id: 'BR-1062', fabric: 'Silk chiffon', colour: 'Buttercream', dm: 32, location: 'C1 / Shelf 3', available: false, dye: '#eddaab', weave: 'plain' },
+  { id: 'BR-1052', fabric: 'Rayon satin', colour: 'Ink blue', dm: 25, location: 'C2 / Shelf 1', available: true, dye: '#184870', weave: 'satin' },
+  { id: 'BR-1027', fabric: 'Linen lawn', colour: 'Marigold', dm: 8, location: 'B1 / Shelf 3', available: true, dye: '#eb9c25', weave: 'slub' }
+];

@@ -8,11 +8,12 @@
 
 | 회차 | 실제 과제 | 판정 |
 | --- | --- | --- |
-| [0001](runs/0001/results.md) | 한국어 독립극장 기획전과 소량 명함 견적 | 기존 방식 유지. 주제별로 달라진 강점과 퇴행이 공존했다 |
+| [0001](runs/0001/results.md) | 한국어 독립극장 기획전과 소량 명함 견적 | 기존 방식 유지. 주제마다 강점과 퇴행이 달랐다 |
+| [0002](runs/0002/results.md) | 건축 웹진의 미리보기, 의상실에서 가져올 원단 목록 | 기존 방식 유지. 사용 흐름은 나아졌지만 원제품과의 통일성과 큰 글자에서 문제가 있었다 |
 
 ## 제작 지침의 상태
 
-현재 채택된 제작용 스킬은 없다. 첫 초안은 [판정과 검토 근거](runs/0001/results.md)와 함께 연구용으로 남겼다. 새 초안이 좋아 보인다는 이유로 기준판을 바꾸지 않는다. 채택 시 해당 회차의 `exports/번호/web-craft/`가 배포용 폴더가 된다.
+현재 채택된 제작용 스킬은 없다. [초안](runs/0001/frozen/draft/web-craft/SKILL.md)과 [개정안](runs/0002/frozen/draft/web-craft/SKILL.md)은 연구용으로 남겼다. 새 초안이 좋아 보인다는 이유로 기준판을 바꾸지 않는다. 채택 시 해당 회차의 `exports/번호/web-craft/`가 배포용 폴더가 된다.
 
 ## 연구를 확인하거나 이어가려면
 
@@ -24,6 +25,7 @@
 python3 lab.py status
 ./with-env python3 -m research.history
 ./with-env python3 -m research.replay 0001
+./with-env python3 -m research.replay 0002
 ```
 
 처음 받은 환경에서 브라우저 명령을 쓰기 전에는 [로컬 의존성 설치](research/README.md)를 마친다. 실험에 실패한 원본도 보존한다. 재현 화면은 별도 폴더에 생성되며 결과를 외부로 전송하지 않는다.

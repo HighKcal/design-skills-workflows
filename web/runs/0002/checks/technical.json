@@ -1,0 +1,18 @@
+{
+  "journal1": {
+    "before": {"required": true, "continuity": false},
+    "after": {"required": false, "continuity": true}
+  },
+  "journal2": {
+    "before": {"required": true, "continuity": true},
+    "after": {"required": true, "continuity": true}
+  },
+  "stock1": {
+    "before": {"required": true, "continuity": true},
+    "after": {"required": true, "continuity": true}
+  },
+  "stock2": {
+    "before": {"required": true, "continuity": true},
+    "after": {"required": true, "continuity": true}
+  }
+}
