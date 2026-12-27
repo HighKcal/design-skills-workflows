@@ -2,6 +2,7 @@
 import { readdir, readFile, realpath } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { checkRegistered } from './review-screens.mjs'
 import { withBrowser } from './browser.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -59,6 +60,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   if (!/^(?:runs\/\d+|work\/replays\/\d{4,}-[a-z0-9_-]{8})$/.test(run)) throw new Error('Usage: check-views.mjs runs/NNNN')
   await withBrowser('chromium', async browser => {
     const pairs = await checkViews(browser,join(run,'before/views'),join(run,'after/views'))
+    await checkRegistered(run,pairs)
     for (const [name,w,h] of pairs) console.log(name,w+'×'+h)
   })
 }

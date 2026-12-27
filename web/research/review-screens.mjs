@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict'
+import {readFile} from 'node:fs/promises'
+import {join} from 'node:path'
+
+// These releases all used the same first four exposures. The list is independent of
+// browser.mjs so a change in the capture code cannot change both sides of the test.
+const first=[['01-1440',1440,900],['02-390',390,844],['03-768',768,900],['04-320',320,640]]
+const journal=['05-index','06-preview','07-large']
+const stock=['05-selected','06-pull','07-pair']
+const catalog={
+  '0001':{cinema:['05-detail','06-empty','07-saved'],print:['05-stock','06-compare','07-invalid']},
+  '0002':{journal1:journal,journal2:journal,stock1:stock,stock2:stock},
+}
+
+export function manifest(id){
+  if(!Object.hasOwn(catalog,id))return undefined
+  return Object.entries(catalog[id]).flatMap(([name,extra])=>
+    [...first,...extra.map(code=>[code,390,844])].map(([file,w,h])=>[name+'/'+file+'.png',w,h]))
+}
+
+// Deliberately limited to the lab's own Chromium captures, after browser decoding.
+// Metadata is never stripped or silently rewritten during a comparison.
+export function plainPng(bytes){
+  assert.deepEqual(bytes.subarray(0,8),Buffer.from('89504e470d0a1a0a','hex'),'Expected PNG capture')
+  const chunks=[]
+  for(let pos=8;pos<bytes.length;){
+    assert.ok(pos+12<=bytes.length,'Incomplete chunk')
+    const length=bytes.readUInt32BE(pos)
+    const type=bytes.toString('latin1',pos+4,pos+8)
+    assert.ok(['IHDR','IDAT','IEND'].includes(type),'Unexpected PNG chunk '+type)
+    if(type==='IEND')assert.equal(length,0)
+    chunks.push(type)
+    pos+=12+length
+    assert.ok(pos<=bytes.length,'Truncated capture')
+  }
+  assert.ok(chunks.length>=3 && chunks[0]==='IHDR' && chunks.at(-1)==='IEND' &&
+    chunks.slice(1,-1).every(v=>v==='IDAT'),'Unexpected capture layout')
+}
+
+export async function checkRegistered(run,scenes){
+  const id=run.match(/^(?:runs\/|work\/replays\/)(\d{4,})(?:-|$)/)?.[1]
+  const expected=manifest(id)
+  if(!expected)return false
+  assert.deepEqual(scenes,expected,'Names, counts and dimensions must match the registered list')
+  for(const side of ['before','after'])for(const [name] of expected)
+    plainPng(await readFile(join(run,side,'views',name)))
+  return true
+}

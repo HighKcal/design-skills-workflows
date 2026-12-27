@@ -130,3 +130,9 @@ await visitCopy(browser, site, viewport, async (page, issues, lines) => {
 `./with-env node --test tests/local-file.test.mjs`가 한글, 공백과 #이 있는 폴더에서 스타일·스크립트·복사를 확인하고 초기 파일 세 개가 없을 때도 확인한다. 처음에는 [Playwright의 requestfailed](https://playwright.dev/docs/api/class-page#page-event-request-failed)로 확인했더니 Firefox와 WebKit에서는 빠진 로컬 스크립트가 보고되지 않았다. 문서를 열기 전에 캡처 단계의 [리소스 오류 이벤트](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/error_event)도 수집하자 Chromium 포함 세 엔진 모두 스크립트·스타일·이미지의 누락을 확인했다.
 
 초기 로딩의 표준 요소에 대한 보완이다. 지연 요청, CSS 배경, 내장 브라우저 권한이나 실제 운영체제의 복사·붙여넣기까지 검사하지 않는다. 자원 오류가 없더라도 도구를 열고 경로를 직접 사용해 결과를 대조한다.
+
+## 양쪽에 같은 실수가 있을 때
+
+같은 장면 하나가 두 곳에서 동시에 빠지거나 두 곳 모두 잘못된 크기로 찍혀도 양쪽 비교만으로는 찾을 수 없다. `./with-env node research/check-views.mjs runs/0001` 같은 실행에서는 양쪽의 파일 목록과 디코딩한 크기를 비교한 다음, [등록한 회차](review-screens.mjs)는 촬영 코드와 별개인 원래 계획에도 대조한다. 새로 렌더링한 작업 경로에도 같은 검사를 쓴다. 미등록 회차는 양쪽 비교만 하므로 검토를 시작하기 전에 필요한 전체 목록과 수동 대조한다.
+
+실험에 쓰는 Chromium 캡처 84장에는 IHDR·IDAT·IEND 블록만 있었다. 같은 형태인지 검사하고, 그 밖의 블록이 있으면 원인을 확인한다. `./with-env node --test tests/views.test.mjs tests/review-screens.test.mjs`는 그대로 열리지만 별도 텍스트에 버전 단서가 들어간 PNG, 두 쪽이 똑같이 잘못된 반례를 포함한다. 일반 PNG 포맷 검증기가 아니며, 이 검사로 화면에 그려진 문구, 장면의 내용, 다른 이미지 형식까지 확인할 수는 없다.
