@@ -1,0 +1,9 @@
+'use strict'
+const photographs=[
+  {"id":"anna", "title":"벌새와 붉은 꽃", "credit":"USFWS", "source":"https://www.fws.gov/media/annas-hummingbird-julia-butler-hansen-refuge-columbian-white-tailed-deer", "size":[1300, 865], "alt":"벌새가 왼쪽으로 날개를 뻗고 오른쪽 붉은 꽃에 부리를 댄다.", "views":[["날개 끝부터 꼬리까지", [150, 276, 719, 715]], ["벌새의 눈과 꽃에 닿은 부리", [512, 282, 858, 422]], ["벌새와 오른쪽의 활짝 핀 꽃", [150, 175, 1070, 715]]]},
+  {"id":"karner", "title":"보랏빛 꽃 위의 나비", "credit":"Jill Utrup / USFWS", "source":"https://www.fws.gov/media/karner-blue-butterfly-male-leadplant", "size":[1300, 889], "alt":"왼쪽 꽃에 앉은 나비의 푸른 날개와 옆으로 솟은 보랏빛 꽃들.", "views":[["나비의 양 날개와 더듬이", [239, 187, 552, 473]], ["나비와 두 줄기 꽃", [237, 140, 1030, 713]]]},
+  {"id":"swamp", "title":"꽃 사이의 뒤영벌", "credit":"Mara Koenig / USFWS", "source":"https://www.fws.gov/media/bumble-bee-swamp-milkweed-0", "size":[943, 1300], "alt":"벌이 양 날개를 위로 펼치고 분홍꽃에 앉아 있다. 아래에 둥근 꽃봉오리가 모여 있다.", "views":[["벌의 날개와 다리", [308, 287, 580, 596]], ["벌과 아래쪽 꽃봉오리", [130, 287, 640, 1100]]]},
+  {"id":"moth", "title":"한 꽃에 모인 두 나방", "credit":"Tom Koerner / USFWS", "source":"https://www.fws.gov/media/hummingbird-moth-milkweed", "size":[1300, 958], "alt":"한 마리는 왼쪽 아래에서 옆모습을, 다른 한 마리는 오른쪽에서 등을 보인다.", "views":[["두 나방의 다른 자세", [40, 265, 1260, 847]], ["오른쪽 나방의 등 무늬", [735, 355, 942, 707]]]},
+  {"id":"sweat", "title":"초록빛 벌과 노란 꽃", "credit":"Laurie Sheppard / USFWS", "source":"https://www.fws.gov/media/green-metallic-sweat-bee", "size":[1218, 974], "alt":"초록색 벌이 몸을 구부리고 노란 꽃 한가운데로 고개를 숙인다.", "views":[["날개 끝과 검은 더듬이", [350, 81, 790, 759]], ["벌의 머리와 꽃의 중심", [340, 500, 858, 875]]]},
+  {"id":"monarch", "title":"활짝 펼친 주황 날개", "credit":"Jim Hudgins / USFWS", "source":"https://www.fws.gov/media/monarch-butterfly-purple-coneflower-3", "size":[1300, 897], "alt":"제왕나비의 양 날개가 두 꽃 사이에 가로로 펼쳐져 있다. 검은 테두리에 흰 점이 있다.", "views":[["양 날개의 흰 점과 검은 테두리", [116, 140, 1210, 805]], ["더듬이와 몸의 줄무늬", [324, 84, 647, 716]]]}
+]

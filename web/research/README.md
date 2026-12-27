@@ -176,3 +176,7 @@ await visitCopy(browser, site, viewport, async (page, issues, lines) => {
 `./with-env node --test tests/text-intersection.test.mjs`에서 같은 블록 안의 두 문구 중 하나만 잘라 두고 다른 블록의 두 문구와 각각 교차시켰다. 세 엔진 모두 두 교차가 남고 한 곳만 표시됐다. 40%만 안쪽으로 잘라 둔 상자와 sr이라는 클래스가 있는 일반 글자는 따로 표시하지 않았다. 변형, 그 밖의 마스크와 실제 발화는 판단하지 않는다.
 
 기사와 편성 도구의 글자 확대 모의 128건에서 1px를 넘는 교차 조각 92건 중 89건에 이 표시가 붙었다. 나머지는 200%에서 서로 닿은 거리 단추 세 사례였다. 전체 경고와 수치가 추가 표시 전후에 일치하는지도 대조했다. 표시가 붙은 교차를 제외한 수를 품질 점수로 쓰지 않는다.
+
+## 사진에서 남길 부분과 실제 보이는 부분
+
+[사진 한 칸](framing/README.md)에서 위치만 옮겨도 되는 경우와 틀의 비율을 바꿔야 하는 경우를 비교한다. 계산 코드는 [cover.js](framing/cover.js)에 있다. 위의 브라우저 설치 후 `./with-env node --test tests/cover.test.mjs tests/framing*.test.mjs`로 사진과 조작 경로를 재현한다. [두 보관함의 대조](framing/keys.md)는 영역이 들어와도 연결선이 가려지거나 예상과 다른 그림이 선택되는 경우를 다룬다.

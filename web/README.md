@@ -14,6 +14,10 @@
 | [0002](runs/0002/results.md) | 건축 웹진의 미리보기, 의상실에서 가져올 원단 목록 | 기존 방식 유지. 사용 흐름은 나아졌지만 원제품과의 통일성과 큰 글자에서 문제가 있었다 |
 | [0003](runs/0003/results.md) | 그림자극을 읽는 가족과 공예 행사의 시연 시간 편성 | 기존 방식 유지. 선택과 추천을 구별하기 어려운 사례와 복귀 오류를 확인했다 |
 
+## 사진의 구도를 실험하려면
+
+[사진 한 칸](research/framing/index.html)을 로컬에서 연다. 벌새의 날개를 모두 남기는 구도와 부리가 꽃에 닿는 순간을 강조하는 구도를 고르고 화면 비율을 바꿔 본다. 자동 맞춤, 잘라 보기, CSS 복사를 지원한다. [계산 방법과 검증 결과](research/framing/README.md), [원본 사진의 출처](research/framing/photos/CREDITS.md)를 함께 제공한다.
+
 ## 제작 지침의 상태
 
 현재 채택된 제작용 스킬은 없다. [신규 사이트](runs/0001/frozen/draft/web-craft/SKILL.md), [기존 제품](runs/0002/frozen/draft/web-craft/SKILL.md), [상호작용이 있는 그림](runs/0003/frozen/draft/web-craft/SKILL.md)을 위한 지침은 연구용으로 남겼다. 새 초안이 좋아 보인다는 이유로 기준판을 바꾸지 않는다. 채택 시 해당 회차의 `exports/번호/web-craft/`가 배포용 폴더가 된다.
