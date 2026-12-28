@@ -205,13 +205,13 @@ python3 exports/0002/scripts/inspect_deck.py runs/0003/after/out/deck.pptx --jso
 | 영화제 프로그램을 닮은 영문 제안서 | [한 단어만 움직일 때](runs/0013/after/out/deck.pptx) · [50%가 화면을 채울 때](runs/0014/before/out/deck.pptx) · [같은 의뢰를 두 번씩 만든 결과](runs/0014/decision.md). 어떤 대목을 보여 주고 싶었는지와 어느 파일을 실제로 보낼지 구분했다. |
 | 영어 이사회 자료 | [연간·계절 순위 비교](runs/0006/before/out/deck.pptx) · [일정 변경 예시](runs/0006/after/out/deck.pptx) · [검토와 집계](runs/0006/decision.md) · 두 벌 각 5장. 공원 방문 기록 2년치를 차트에서 편집하고 마지막 장으로만 다른 공원과 날짜를 고를 수 있다. |
 
-한글 예제는 Noto Sans CJK KR 또는 Noto Serif CJK KR로 제작했다. Ubuntu에서 저작 미리보기, 재개봉, LibreOffice Impress·Poppler의 실제 저장본 렌더 및 수정 사본을 확인했다. **실제 현장과 Microsoft PowerPoint에서의 실행, 화면 낭독기, 새 자료에 대한 사람의 선호는 확인하지 않았다.** 위 비교의 독립 검토자는 AI다. [실제 공연과 시청자 반응 조사](research/audience.md)는 별도 기록이다.
+한글 예제는 Noto Sans CJK KR, Noto Serif CJK KR, 구기, IBM Plex Sans KR 등을 썼다. 각 예제에 안내한 서체를 설치하면 제작 당시 줄바꿈을 재현하는 데 도움이 된다. Ubuntu에서 저작 미리보기, 재개봉, LibreOffice Impress·Poppler의 실제 저장본 렌더 및 수정 사본을 확인했다. **실제 현장과 Microsoft PowerPoint에서의 실행, 화면 낭독기, 새 자료에 대한 사람의 선호는 확인하지 않았다.** 위 비교의 독립 검토자는 AI다. [실제 공연과 시청자 반응 조사](research/audience.md)는 별도 기록이다.
 
 ## 연구를 이어 갈 때
 
 - [채택 근거](runs/0002/decision.md)와 [최근 상태](NEXT.md)부터 읽는다. `exports/`는 해당 회차에서 승인한 복사본이다. 진행 중인 `draft/`는 채택 전이다. `runs/`에는 동결한 의뢰·자료·평가 조건, 두 원본·재현 소스, 검토와 판정이 있다.
 - [연구 절차](PPT_Design_Workflow.txt) · [실행과 재현](research/protocol.md) · [실행 환경과 오류 재현](research/calibration.md) · [어떤 관찰이 결정을 바꿨나](research/decisions.md)
-- [단계별 공개](research/reveal_evidence.md) · [설명형 작품과 일반 독자](research/readers.md) · [조건이 달라진 문제](research/transfer.md) · [화살표 방향](research/paths.md) · [그림 설명 유실](research/picture_roundtrip.md) · [차트와 원본 수치](research/chart_consistency.md)
+- [공개 발표에서 다시 보여 줄 장면을 찾는 법](research/working_scene.md) · [단계별 공개](research/reveal_evidence.md) · [설명형 작품과 일반 독자](research/readers.md) · [조건이 달라진 문제](research/transfer.md) · [화살표 방향](research/paths.md) · [그림 설명 유실](research/picture_roundtrip.md) · [차트와 원본 수치](research/chart_consistency.md)
 
 ```bash
 python3 lab.py status
