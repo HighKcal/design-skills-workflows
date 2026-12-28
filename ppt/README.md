@@ -4,6 +4,16 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## Second Line · 자막을 바꾸자는 제안
+
+[편집 가능한 영어 제안서](examples/second/Second-Line.pptx) · [다섯 장과 도입부 시안](examples/second/README.md)
+
+| 첫 줄 끝에 남은 when | 둘째 줄에서 기다린 자리 |
+| --- | --- |
+| [![두 번째 줄이 오른쪽으로 밀려 있는 자막](examples/second/s-1.jpg)](examples/second/Second-Line.pptx) | [![둘째 줄 첫머리로 내려온 노란 단어 when](examples/second/s-2.jpg)](examples/second/README.md) |
+
+자막에서는 한 단어가 옮겨 간다. 다음 두 장에서는 막대 끝을 맞추자 정답률 순위가 뒤집힌다. 마지막 승인 조건도 제안한 자막처럼 읽힌다.
+
 ## 또각또각 · 가족 판화실의 첫 2분
 
 [열 장짜리 상영본](examples/steps/또각또각.pptx) · [〈두 점〉 교체 표지](examples/steps/두-점-표지.pptx) · [구두 확대 세 장](examples/steps/구두-세-장.pptx) · [전체 화면과 진행법](examples/steps/README.md)
