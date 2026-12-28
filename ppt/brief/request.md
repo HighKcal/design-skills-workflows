@@ -1,9 +1,7 @@
-# Second Line • product council
+# 과학관 심야 개장 · 달 두 장
 
-Our streaming service has one English subtitle setting for the next pilot. Should we stay with Flow or change to Cue?
+저녁에 과학관을 찾은 중학생과 가족에게 강연자가 들려줄 100초짜리 이야기가 필요합니다. “11월에는 달이 29%나 더 넓게 보였다”는 얘기를 듣고, 누군가 지름도 그만큼 늘었냐고 물었어요. 4월과 11월의 달 두 개를 같은 눈금으로 보고 그 답을 직접 발견하게 해 주세요. 밤에만 여는 특별 상영으로 기억에 남으면 좋겠습니다.
 
-Make five editable 16:9 PowerPoint slides in English. We’ll read them on our laptops before the meeting, without a presenter. The council includes designers, engineers and our distribution lead. Give this the visual character of a film festival programme. I want to see the actual subtitle change in the first two slides and know which setting you would put in the build.
+표지 포함 여섯 장, 16:9 한국어 PowerPoint입니다. 진행자가 큰 화면을 직접 넘깁니다. 100초 안에 아이들이 답을 고를 시간도 넣어 주세요. 어느 달이 더 커 보이는지와 그 까닭, 지름과 넓이의 차이, 친구에게 이 비교를 다시 보여 줄 때 주의할 점까지 알 수 있으면 좋겠어요. 계산이 낯선 가족도 따라오게 해 주세요.
 
-Our distribution lead thinks the topline numbers settle it. Show the evidence for both devices, what the forecast mix means for the pilot, and exactly when a change in that mix would change Rin’s decision at build lock. Tell us what the results can and cannot support, and leave a decision our release lead can use.
-
-Use the supplied material only. Make the words, including both subtitle examples, editable. Give us a real PowerPoint table where we can check the counts and a meaningful native chart with its data. Cite the internal sources on the relevant slides or in their notes. The reasoning must work on screen.
+첨부 자료만 씁니다. 두 달의 실제 비교를 보여 줄 때는 두 원본에서 달의 둘레가 모두 보이고 상대 크기가 정확해야 합니다. 그림과 글자는 각각 나중에 고칠 수 있어야 합니다. 진행자가 말할 내용, 멈추고 넘길 때와 출처를 해당 장 노트에 넣어 주세요.
