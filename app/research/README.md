@@ -128,6 +128,10 @@ bash research/env.sh node research/storage-probe.mjs 8
 - 2026-12-27 Ubuntu의 Chromium 161.0.8219.4에서 첫 명령의 실제 파일은 96회 중 4회 읽지 못했고, 520ms 뒤에도 네 번, 다시 새로고침한 뒤에는 두 번 남았다. 가상 HTTPS에서는 96회 중 누락이 없었다. WebKit 27.2의 두 경로 각각 16회, 두 저장소를 함께 쓴 검사에서는 각 엔진·경로별 8회 중 누락이 없었다.
 - 재현을 시도하는 진단 도구다. 실패 횟수가 달라질 수 있고 숫자를 앱 신뢰도나 보조 저장소의 효과로 환산할 수 없다. 첫 읽기 실패 뒤 초기 자료를 자동으로 덮어쓰는지 별도로 시험한다. 실제 브라우저의 일반 프로필이나 사용자의 기존 파일은 읽지 않는다.
 
+## 그림 안에서 겹치는 색
+
+[배경 위 글자](paint.md)는 글자를 감추거나 채워서 원래 자리의 대비를 확인한다. [두 판을 포갠 그림](pigments.md)은 각 판을 따로 끌 수 있을 때 교차점의 실제 네 색을 대조한다.
+
 ## Android View 로컬 실행
 
 [Android 전용 안내서](android/README.md)에서 설치와 입력 명령, 화면·초점·크기 전환 검사, 적용 범위를 확인한다. Linux JVM에서 `bash research/env.sh android-setup`으로 준비한 뒤 `bash research/env.sh python3 -B -m unittest tests.android_test -v`를 실행한다. 실제 기기, Android 에뮬레이터와 APK 설치는 검증 대상에 포함되지 않는다.
