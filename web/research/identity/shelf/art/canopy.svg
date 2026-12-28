@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 800" fill="#4a3212">
+  <defs>
+    <path id="leaf" d="M0 0C48-56 83-37 164-14C121-23 61 25 0 0Z"/>
+    <path id="long" d="M0 0C63-76 120-16 206-25C144-10 98 34 0 0Z"/>
+  </defs>
+  <g stroke="#4a3212" stroke-linecap="round" fill="none">
+    <path stroke-width="5" d="M950 105Q749 132 557 47M907 123Q787 150 676 274M918 648Q749 650 580 817M0 690Q134 724 252 883"/>
+    <path stroke-width="2" d="M805 111Q707 96 665 -12M768 98Q647 109 590 142M791 174Q752 242 759 311M132 757Q119 699 54 649"/>
+  </g>
+  <use href="#leaf" transform="translate(653 78) rotate(149) scale(1.1 .85)"/>
+  <use href="#long" transform="translate(669 85) rotate(186) scale(1.05 .87)"/>
+  <use href="#long" transform="translate(777 111) rotate(-109)"/>
+  <use href="#leaf" transform="translate(578 57) rotate(215)"/>
+  <use href="#leaf" transform="translate(865 106) rotate(232)"/>
+  <use href="#long" transform="translate(788 178) rotate(176) scale(.89)"/>
+  <use href="#leaf" transform="translate(773 218) rotate(68) scale(1.3)"/>
+  <use href="#long" transform="translate(758 283) rotate(113)"/>
+  <use href="#leaf" transform="translate(718 229) rotate(169) scale(.87 1)"/>
+  <use href="#long" transform="translate(674 275) rotate(152)"/>
+  <use href="#long" transform="translate(586 148) rotate(171) scale(.8)"/>
+  <use href="#leaf" transform="translate(851 136) rotate(74)"/>
+  <use href="#long" transform="translate(831 658) rotate(-86)"/>
+  <use href="#long" transform="translate(807 683) rotate(103)"/>
+  <use href="#long" transform="translate(738 709) rotate(241)"/>
+  <use href="#leaf" transform="translate(886 648) rotate(135) scale(.97 1.42)"/>
+  <use href="#leaf" transform="translate(674 735) rotate(116)"/>
+  <use href="#leaf" transform="translate(697 725) rotate(197)"/>
+  <use href="#long" transform="translate(54 650) rotate(198)"/>
+  <use href="#leaf" transform="translate(85 690) rotate(274)"/>
+  <use href="#long" transform="translate(128 756) rotate(-46)"/>
+  <use href="#long" transform="translate(164 786) rotate(188)"/>
+</svg>

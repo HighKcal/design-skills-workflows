@@ -1,0 +1,103 @@
+/* Keep room for the reader's text size, even in a wide browser. */
+header{container:top / inline-size}
+main{container:reading / inline-size}
+.mast{flex-wrap:wrap}
+.mast nav{flex-wrap:wrap}
+.mast .mine{max-width:100%}
+.mast .logo{max-width:100%}
+.editions .option{min-width:0}
+.shelf .filters{gap:10px clamp(10px,3vw,36px)}
+.shelf .filters a{flex-wrap:wrap;justify-content:center}
+.shelf .item h2{line-height:1.5}
+.shelf .remove{max-width:100%}
+.jong .lead{max-width:44%}
+@media(max-width:740px){.jong .lead{max-width:none}}
+.jong.shelf .filters a{padding-inline:10px}
+.actions{flex-wrap:wrap}
+.actions .primary{min-width:min(11em,100%)}
+.actions .visit{min-height:44px}
+.local{font-size:.875rem}
+@container top (max-width:39rem){
+  .mast{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding-top:10px}
+  body .mast{gap:0 12px}
+  .mast nav{grid-row:2;grid-column:1/-1}
+  .mast .mine{grid-row:1;grid-column:2}
+  .midnight .mast nav{justify-content:flex-start}
+  .binding .mast nav{padding-left:12px}
+}
+@container top (max-width:19.5rem){
+  body .mast{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-block:14px}
+  .mast nav{order:2;flex-basis:100%;justify-content:flex-start}
+  .mast .mine{margin-left:0}
+  body .mast nav{gap:12px 1em}
+  .mast .logo{width:150px}
+}
+/* At sizes where the two-column lead has only a few characters per line. */
+@container reading (max-width:43rem){
+  body .blurbs{grid-template-columns:1fr}
+  .binding .blurb:first-child,.binding .blurb+.blurb{padding-inline:0}
+  .binding .blurb+.blurb::before{content:none}
+  .midnight .blurb{display:block}
+  .midnight .intro{margin-top:14px}
+  .midnight .picks{display:block}
+  .midnight .picks .section-title{display:flex;justify-content:space-between}
+  .binding .intro{padding-left:0}
+  .feature{min-width:0}
+  .lead{min-width:0}
+  .primary{padding-inline:1em}
+  .about{grid-template-columns:1fr}
+  .catalog{grid-template-columns:1fr}
+  .details .editions label{padding-inline:10px}
+  .shelf .catalog{grid-template-columns:1fr}
+  .jong.shelf .catalog{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:741px){
+  @container reading (max-width:43rem){
+    body:is(.binding,.jong,.midnight) .feature{display:flex;flex-direction:column;gap:28px}
+    body .feature .lead{width:100%;max-width:none;position:relative;padding:0}
+    body .feature .lead h1{font-size:clamp(1.8rem,6.8vw,2.3rem)}
+    .binding .feature .pair,.midnight .feature .pair{width:min(90%,650px)}
+    .binding .pair{aspect-ratio:1.35}
+    .binding .featured{width:32%;top:18%}
+    .jong .feature .pair{position:relative;aspect-ratio:1.6;width:min(90%,600px)}
+    .jong .feature .featured{width:33%}
+    .jong .feature .pool{left:12%}
+    .jong .feature .leaves{right:12%}
+    .midnight .feature .lead{margin:0;max-width:760px}
+    body .product-inner{display:flex;flex-direction:column;gap:32px}
+    .product .details{width:100%;max-width:none}
+    .product .portrait{align-self:center;width:min(78%,510px);aspect-ratio:1}
+    .product .plate,.jong .portrait .plate{width:54%}
+    .product .plate[data-art=dusk],.jong .portrait [data-art=dusk]{width:72%}
+  }
+}
+@container reading (max-width:19.5rem){
+  body .feature .lead h1,.collection h1,.prose h1{font-size:1.44rem;line-height:1.28;letter-spacing:-.055em}
+  .midnight .feature .lead{display:block}
+  .midnight .feature .lead h1{margin-block:12px}
+  .midnight .lead .tag{writing-mode:horizontal-tb;padding:0;border:0;font-size:.86rem}
+  .midnight .lead .primary{margin-top:20px}
+  .tag,.jong .tag{font-size:.86rem}
+  .entry{flex-wrap:wrap}
+  .entry h3{font-size:1.2rem}
+  .heading h1{font-size:1.34rem}
+  .editions{grid-template-columns:1fr}
+  .editions label{padding:10px 14px}
+  .editions .option{display:block}
+  .option>*{display:block}
+  .actions{align-items:stretch;flex-direction:column}
+  .actions .primary,.lead .primary,.jong .primary,.browse,.chapter .primary{padding-inline:.7em;gap:.55em}
+  .type-size{flex-wrap:wrap}
+  .type-size button{padding-inline:.6em}
+  .type-size span{flex-basis:100%}
+  .collection .catalog,.jong.shelf .collection .catalog{grid-template-columns:1fr}
+  .collection .item{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+  .collection .item .tile{width:min(60%,180px);align-self:center}
+  .collection .item .info{width:100%}
+  .jong .collection .item .tile{width:100%}
+  .collection .item .right{display:none}
+  .shelf .filters a{justify-content:flex-start}
+  .filters{row-gap:14px}
+  .sample,.wordmark{flex-wrap:wrap}
+  .extract,.extract.large{word-break:normal}
+}

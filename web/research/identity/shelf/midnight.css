@@ -1,0 +1,142 @@
+.midnight{
+  color-scheme:dark;
+  --ink:#f8edd5;--dim:#b7c3c7;--paper:#101d29;--inset:#1d3340;
+  --accent:#e7ae79;--action:#96d9ca;--hover:#b7f5e7;--line:#40545f;
+  --on-action:#101d29;--ring:#baffdc;--weight:500;--radius:6px
+}
+
+.midnight{
+  --serif-ink:#f8edd5;--max:1260px
+}
+.midnight .mast{border-bottom:1px solid var(--line);justify-content:space-between}
+.midnight .mast nav{justify-content:flex-end}
+.midnight .mast{column-gap:clamp(24px,3.2vw,52px)}
+.midnight .mast .mine{margin-left:0}
+.midnight .mast a,.midnight .link{font-weight:500}
+.midnight .mast [aria-current]::before{
+  content:"";position:absolute;width:5px;height:5px;transform:rotate(45deg);
+  top:3px;left:50%;background:var(--accent)
+}
+.midnight .spread{background:radial-gradient(ellipse at 28% 52%,#1f3545,transparent 54%)}
+.midnight .feature{
+  grid-template-columns:56% 44%;padding-block:clamp(34px,4vw,64px);
+  border-bottom:1px solid var(--line)
+}
+.midnight .lead{
+  grid-column:2;grid-row:1;display:grid;
+  grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;
+  margin:0 2% 0 11%;align-items:center;gap:26px 7%
+}
+.midnight .tag{letter-spacing:.12em;font-size:.9rem;font-weight:500}
+.midnight .lead .tag{
+  grid-row:1/4;grid-column:2;align-self:start;writing-mode:vertical-rl;text-orientation:upright;
+  gap:.9em;border-left:1px solid #51646f;padding-left:clamp(10px,1.45vw,22px);
+  font-size:.96rem;letter-spacing:.16em
+}
+.midnight .lead .tag .sprig{width:2em}
+.midnight .lead h1{
+  grid-column:1;grid-row:1;line-height:1.32;font-weight:500;
+  margin-top:-.15em;font-size:clamp(2rem,4vw,4rem);letter-spacing:-.035em
+}
+.midnight .lead h1 em{color:var(--accent)}
+.midnight .deck{font-size:clamp(1rem,1.25vw,1.16rem);line-height:2;text-wrap:balance}
+@media(max-width:1350px){.midnight .deck br{display:none}}
+.midnight .primary{border-radius:2px;gap:1.25em}
+.midnight .lead .primary{margin-top:4px;align-self:start;justify-self:start;padding-inline:1.35em}
+.midnight .pair{grid-column:1;grid-row:1;aspect-ratio:1000/780}
+.midnight .pair .backdrop{background:url("art/dome.svg") center/100% 100% no-repeat}
+.midnight .featured{width:27.5%;top:auto;bottom:17.2%;transition:transform .2s}
+.midnight .pool{left:19.5%}
+.midnight .leaves{right:19.5%}
+.midnight .featured:hover,.midnight .featured:focus-visible{transform:translateY(-4%)}
+.midnight .cover::before{background:#b1a588;inset:1% -1.5% -.6% 2%}
+.midnight .cover{box-shadow:0 4px 4px #050609a6,12px 14px 30px -6px #03050aa3}
+.midnight .picks{display:grid;grid-template-columns:25% 1fr;gap:8%}
+.midnight .section-title{align-self:start;display:grid;gap:18px;justify-items:start}
+.midnight .picks h2{letter-spacing:.1em}
+.midnight .blurbs{display:flex;flex-direction:column;gap:38px}
+.midnight .blurb{display:grid;grid-template-columns:43% 1fr;gap:5%}
+.midnight .blurb+.blurb{padding-top:36px;border-top:1px solid var(--line)}
+.midnight .intro{margin:0}
+.midnight .intro h4{font-weight:500;color:var(--accent)}
+.midnight .intro .link{color:var(--action)}
+.midnight .entry h3{font-size:clamp(1.35rem,2vw,1.78rem);letter-spacing:-.035em}
+.midnight .number{font-size:2rem}
+.midnight .product-inner{
+  grid-template-columns:1fr 49%;gap:6%;padding-block:16px 64px;align-items:center
+}
+.midnight .portrait{
+  grid-column:2;grid-row:1;aspect-ratio:1;
+  background:radial-gradient(ellipse at 50% 57%,#3d535c 0%,#233947 40%,#101d29 70%)
+}
+.midnight .portrait .backdrop::before,.midnight .portrait .backdrop::after{
+  content:"";position:absolute;border:1px solid #bc976a77;
+  inset:10% 8% 9%;border-radius:100%
+}
+.midnight .portrait .backdrop::after{inset:14% 12% 13%;border-color:#e7ae793b}
+.midnight .portrait .backdrop i{border-radius:50%;width:3%;height:3%;background:var(--accent);left:19%;top:21%}
+.midnight .portrait .backdrop i+i{height:1.6%;width:1.6%;top:71%;left:84%}
+.midnight .details{padding-left:5%}
+.midnight .heading h1{letter-spacing:.015em}
+.midnight .pitch{font-family:var(--display);font-weight:500}
+.midnight .editions label{border-color:#657f8b}
+.midnight .editions label:has(:checked){border-color:var(--accent);color:var(--accent)}
+.midnight .about h2{color:var(--accent)}
+.midnight .about blockquote{font-weight:500}
+.midnight .catalog{column-gap:6%}
+.midnight .filters a{font-weight:500}
+.midnight .filters,.midnight .item,.midnight .about{border-color:#526473}
+.midnight .extract{font-weight:400;color:#f8f0de}
+.midnight .chapter .prose{margin-top:2rem}
+
+@media(max-width:1150px){
+  .midnight .lead{margin:0 1% 0 6%;gap:16px 8%}
+  .midnight .lead .primary{padding:14px 18px}
+  .midnight .product-inner{grid-template-columns:1fr 44%;gap:5%}
+  .midnight .details{padding-left:0}
+  .midnight .blurb{grid-template-columns:46% 1fr}
+}
+@media(max-width:960px){
+  .midnight .feature{grid-template-columns:50% 50%}
+  .midnight .lead{gap:18px 8%;margin:0 0 0 8%}
+  .midnight .lead h1{font-size:4.2vw}
+  .midnight .lead .tag{font-size:.85rem}
+  .midnight .deck{font-size:1rem;line-height:1.8}
+  .midnight .lead .primary{min-height:48px;font-size:.92rem;padding-inline:20px}
+  .midnight .picks{display:block}
+  .midnight .section-title{display:flex;justify-content:space-between;align-items:center}
+  .midnight .blurb{grid-template-columns:39% 1fr;gap:6%}
+  .midnight .entry{gap:1rem}
+  .midnight .product-inner{grid-template-columns:1fr 39%}
+}
+@media(max-width:740px){
+  .midnight .feature{display:flex;flex-direction:column;padding-block:36px 22px;gap:18px}
+  .midnight .lead{margin:0 auto;gap:15px 10px;max-width:480px}
+  .midnight .lead h1{font-size:clamp(2rem,9.7vw,2.85rem)}
+  .midnight .lead .tag{font-size:.94rem}
+  .midnight .lead .deck{font-size:.96rem}
+  .midnight .lead .primary{min-height:44px;margin-top:0}
+  .midnight .pair{max-width:440px}
+  .midnight .blurb{display:block}
+  .midnight .blurb .intro{margin-top:22px}
+  .midnight .blurbs{gap:26px}
+  .midnight .blurb+.blurb{padding-top:26px}
+  .midnight .product-inner{padding:0 0 40px;gap:26px}
+  .midnight .portrait{aspect-ratio:auto;min-height:clamp(254px,72vw,326px)}
+  .midnight .portrait .backdrop{width:clamp(249px,72vw,326px);margin-inline:auto}
+  .midnight .portrait .backdrop::before{inset:6%}
+  .midnight .portrait .backdrop::after{inset:10%}
+  .midnight .portrait .backdrop i:first-child{top:17%;left:17%}
+  .midnight .portrait .backdrop i+i{left:87%;top:71%}
+  .midnight .portrait [data-art=dusk]{width:clamp(176px,51vw,240px)}
+  .midnight .heading h1{letter-spacing:0}
+}
+@media(max-width:590px){
+  .midnight .mast nav{justify-content:flex-start}
+  .midnight .mast [aria-current]::before{top:auto;bottom:1px}
+}
+@media(max-width:370px){
+  .midnight .lead{gap:12px 6%}
+  .midnight .lead .primary{font-size:.88rem;padding-inline:16px}
+  .midnight .lead .deck{font-size:.88rem}
+}
