@@ -16,9 +16,9 @@ export function original(site) {
   return join(root,site[0]==='a' ? 'after' : 'before','out',site.slice(1))
 }
 
-async function read(dir) {
+async function read(dir,names=files) {
   const data = {}
-  for (const name of files) {
+  for (const name of names) {
     const path = join(dir, name)
     assert.equal(await realpath(path), path)
     data[name] = await readFile(path,'utf8')
@@ -31,7 +31,7 @@ export async function confirmCopy(folder,site,variant,edit) {
   edit(expected,site)
   const path = join(folder,'copies',site,variant)
   assert.deepEqual((await readdir(path)).sort(),Object.keys(expected).sort())
-  assert.deepEqual(await read(path),expected)
+  assert.deepEqual(await read(path,Object.keys(expected)),expected)
 }
 
 export async function inventory() {

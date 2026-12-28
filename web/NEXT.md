@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-28 06:00 UTC. **web/ · 0005 closed · hold.** 이번 재개 시점은 2026-12-28 01:04 UTC다. 기존 채택판·배포본은 없고 이번 후보도 보류했다. 다음 회차를 시작하지 않았다.
+2026-12-28 06:28 UTC. **web/ · 0005 closed · hold.** 이번 재개 시점은 2026-12-28 01:04 UTC다. 기존 채택판·배포본은 없고 이번 후보도 보류했다. 다음 회차를 시작하지 않았다.
 
 ## 결정과 근거
 
@@ -42,14 +42,18 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 
 - 화면과 설명 순서 결과 0099d69 원격 확인. [초점 수리 대조](runs/0005/repair/README.md)는 원본 8곳을 복사해서만 했다. 192번의 크기 변경 경로에서 2,496개 상태의 선택·글자·상자·선·스크롤을 두 실행에서 대조했다. work/0005/main/{c,w,f}{focus2,ink2,intent1}-stat.json은 전체 검산 결과다. 640구간의 실제 선 픽셀 수를 sideaudit.py로 재확인했다. 별도 조작 432경로 중 follow로 직접 떠난 176경로에서 읽던 위치 유지 후 재조작 확인. 클릭 후에도 선은 남는다.
 - work/0005/targets-wgXHdK 기반 첫 검토 자료 work/0005/active-read와 다시 만든 work/0005/predict-43To0i/1이 전부 일치했다. 나머지는 그 폴더의 2~4에서 판독했다. 1차의 대상 편중을 2차에서 뒤집고 3·4차는 섞었다. 독립 AI 대화 네 건에서 선택값 64/64, 다음 방향키는 원본 모름 32/32, follow 적중 32/32다. 완료 후 근거까지 보존한 work/0005/main/a-read-번호.json과 화면·답·키를 `./with-env python3 -m work.0005.main.vote-focus 4`로 검산했다. 공개 재현은 [안내](runs/0005/repair/README.md)를 따른다.
-- 뒤로 가기의 실제 메모리 복원을 보려고 `./with-env node node_modules/playwright/cli.js install chromium --no-shell --no-remove`로 web/.local에 동일 버전의 전체 실행 파일을 추가했다. work/0005/main/cache-calibrate.mjs의 최소 두 문서에서 전체 실행 + 비활성화 기본 인자 제외 조건만 pageshow.persisted가 참이었다. 실제 공방 도구의 결과는 별도 확인한다.
+- 뒤로 가기의 실제 메모리 복원을 보려고 `./with-env node node_modules/playwright/cli.js install chromium --no-shell --no-remove`로 web/.local에 동일 버전의 전체 실행 파일을 추가했다. work/0005/main/cache-calibrate.mjs의 최소 두 문서에서 전체 실행 + 비활성화 기본 인자 제외 조건만 pageshow.persisted가 참이었다. 공방 도구는 아래에서 별도 확인했다.
+- 초점 수리 ea2e39b 원격 확인. [복귀와 저장](runs/0005/repair/return.md)에서 504경로, TXT 1,632개, 화면 276장, 도해 기준 384개를 대조했다. 전체판의 기본 실행과 캐시 허용 실행에서 첫 문서 요청이 한 번이어도 메모리 복귀 여부가 달랐다. 9칸 이동 후 다시 짧게 왕복한 원본 16건에서 화면은 8건, TXT는 12건만 맞았다.
+- 즉시 기록하는 대안도 WebKit의 빠른 입력에서 16경로 모두 101번째에 처음 어긋났다. 총 144경로에서 17,424번 변경하고 TXT 144개를 받았다. work/0005/main/check-{return,burst}-last.jsonl은 15개 조건의 결과를 다시 읽은 기록이다. repair-latest.log의 초점과 복귀 테스트 19건 통과. 도중에 바꾼 두 작업을 세 엔진에서 저장한 여섯 건은 위 합계 밖이다.
+- 독립 대조 work/0005/{back-independent,cache-independent}/report.md와 메모리 복귀의 화면 근거를 확인했다. work/0005/main/cache-check.json에 후자의 보고서·판독·표를 보존했다. 로컬 원본을 재사용할 경우 `work/0005/main/{c,w,f}{paused1,normal1,file1,burst1}.log`, `c{enabled1,disabled1,loop3}.log` 첫 줄의 폴더명으로 verify-return.mjs를 실행한다. 중단한 WebKit 대기·긴 이동의 초기 시도는 별도다.
+- work/0005/return-check의 독립 검산 완료본 14개를 work/0005/main/return-check.json에 보존했다. 처음의 집계기는 repeat와 changed도 첫 출발과 대조했다. 각 단계 요청 기준으로 고친 뒤 `./with-env python3 work/0005/main/match-return.py`에서 단계별 120개와 빠른 입력 144건 일치. 첫 복귀·도해·파일 수와 W5 판정 유지. 화면 276장 중 선택과 도해 불일치 28장에 스위치와 선 불일치 15장이 포함됐다. 별도 반례 세 가지는 정규 표와 합치지 않는다.
 
 ## 재개 절차
 
 1. 루트에서 `track=web`으로 지정해 AGENTS.md의 세 Git 조회를 실행한다. 이후 명령은 web/에서 실행한다. [실행 지시문](Web_Design_Workflow.txt)과 이 기록을 읽고 `python3 lab.py status`와 `./with-env python3 -m research.history`를 대조한다. W5는 닫혔고 seed나 다음 회차의 입력은 없다.
 2. `./with-env python3 runs/0005/checks/ledger.py --revealed`로 판정과 서명을 대조한다. `./with-env python3 runs/0005/checks/slots.py`에서 같은 순서 31/32쌍, 반대 순서 9/32쌍의 같은 안 선택을 확인한다. 생성한 원본과 검토서는 수정하지 않는다.
-3. work/0005/back-independent/report.md의 복귀 수리 대조를 원본 밖에서 재현한다. 복귀 직후의 이른 저장과 완료 후 저장, 페이지 전체 복원과 새로 읽기를 구분한다. work/0005/cache-independent에서 별도 관찰 중이다.
-4. [첫인상과 식별](research/identity/reading.md) d0304de의 후속으로 다른 페이지의 시각 단서가 이동과 내용 식별에 주는 도움을 탐색한다. work/continuity/{praise,native,ms}의 findings.md는 각각 완료 후 work/continuity/이름-check.json에 보존했다. live·method에서 실구현과 검토 설계를 따로 조사 중이다. 새 회차 판정은 별도로 등록한다.
+3. 초점과 복귀 실험은 종료 후의 대조다. 회차 원본에 이 수리를 덮지 않는다. work/0005/return-check/report.md의 추가 가설을 복사본에서 재현한다. 직전 작업이 이미 기록된 경우, 로드 전에 완성되지 않은 그림, 오류 보고와 실제 기록 실패 수를 나눠 본다.
+4. [첫인상과 식별](research/identity/reading.md) d0304de의 후속으로 다른 페이지의 시각 단서가 이동과 내용 식별에 주는 도움을 탐색한다. work/continuity/{praise,native,ms,live,method,skills}의 findings.md는 각각 완료 후 work/continuity/이름-check.json에 보존했다. work/continuity/main/direct.mjs에서 카카오페이 기술 블로그의 두 검색을 주소와 홈에서 다시 확인했다. 같은 책을 다루는 세 가상 서점과 판본·서가 식별 실험을 준비한다. work/continuity/art/{leaves,pool}에서 독립 표지 시안, work/continuity/book-practice에서 실서비스를 조사 중이다. 새 회차 판정은 별도로 등록한다.
 
 ### 남겨 둔 선행 자료
 
