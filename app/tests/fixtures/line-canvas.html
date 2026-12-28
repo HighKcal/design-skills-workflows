@@ -1,0 +1,35 @@
+<!doctype html><html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>작은 그림판</title>
+<style>
+* { margin:0; touch-action:none; user-select:none }
+body { background:#fff5df; color:#343e44; font:20px sans-serif }
+canvas { display:block; position:absolute; top:0; left:0 }
+p { padding:24px; font-weight:bold }
+</style>
+<p>오늘의 선</p><canvas></canvas>
+<script>
+const canvas=document.querySelector('canvas'), text=document.querySelector('p')
+canvas.width=innerWidth
+canvas.height=innerHeight
+const pen=canvas.getContext('2d')
+pen.lineWidth=9
+pen.lineCap='round'
+pen.strokeStyle='#e9643e'
+canvas.onpointerdown=e=>{
+  pen.beginPath()
+  pen.moveTo(e.clientX,e.clientY)
+  text.textContent='그리는 중'
+  canvas.setPointerCapture(e.pointerId)
+  if(e.clientX<10) throw Error('비공개 진단')
+}
+canvas.onpointermove=e=>{
+  if (!e.buttons) return
+  pen.lineTo(e.clientX,e.clientY)
+  pen.stroke()
+}
+canvas.onpointerup=e=>{
+  text.textContent='완료'
+  if (e.clientY>650) setTimeout(()=>text.textContent='잠시 뒤',1200)
+}
+</script></html>

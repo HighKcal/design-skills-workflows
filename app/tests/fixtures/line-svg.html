@@ -1,0 +1,36 @@
+<!doctype html><html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>선 연습</title>
+<style>
+body { margin:0; background:#153654; color:#c7ebff; font:20px sans-serif }
+svg { position:absolute; inset:0; width:100%; height:100%; touch-action:none }
+p { margin:26px; font-weight:bold; user-select:none }
+</style>
+<p>산책길</p><svg></svg>
+<script>
+const map = document.querySelector('svg'), label=document.querySelector('p')
+let path
+map.onpointerdown=e=>{
+  path=document.createElementNS(map.namespaceURI,'polyline')
+  path.setAttribute('stroke','#80e5cf')
+  path.setAttribute('stroke-width',8)
+  path.setAttribute('fill','none')
+  map.append(path)
+  label.textContent='이동 중'
+  map.setPointerCapture(e.pointerId)
+  map.onpointermove(e)
+  if(e.clientX<10) throw Error('비공개 진단')
+}
+map.onpointermove=e=>{
+  if (!path) return
+  const point = map.createSVGPoint()
+  point.x=e.clientX
+  point.y=e.clientY
+  path.points.appendItem(point)
+}
+map.onpointerup=e=>{
+  label.textContent='도착'
+  path=undefined
+  if(e.clientY>650) setTimeout(()=>label.textContent='휴식 중',1200)
+}
+</script></html>
