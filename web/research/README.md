@@ -258,6 +258,10 @@ try {
 - [경로 재현](verify-visit.mjs)은 기록이 완료된 정적 단일 폴더 예제에서만 쓴다. 예를 들어 `./with-env node research/verify-visit.mjs work/reader-01/visit-abcdef`에서 마지막 폴더명을 실제 방문 기록으로 바꾼다. 사이트와 계획을 새로운 work/rehearsal- 폴더에 복사하고 답변은 replay로 대체한다. 단계, 파일의 바이트 수와 내용 확인값, 표시 여부와 조작이 달라지면 중단한다. PNG가 다른 장면은 changed에 남긴다. 시간에 따른 표현이나 원래 선택 상태가 달라졌는지 직접 확인한다. 기록과 같은 시점의 대기 시간이나 사고 과정을 재현하는 도구는 아니다.
 - 실행 경로를 다르게 한 뒤 실제로 같은 상태를 얻었는지 별도 확인한다. `./with-env node --test tests/first-use.test.mjs tests/review-console.test.mjs`가 첫 화면 재사용, 질문 순서, 배정 폭, 파일과 중단 처리를 검증한다. 이 도구는 서로 다른 대화에서 검토 절차를 맞춘다. 파일 접근 자체를 격리하거나 기록의 변조를 방지하는 장치는 없다.
 
+### 라디오 그룹 안에서의 초점
+
+[여섯 가지 라디오 표현](focus/radio.md)에서 선택 값과 키보드 초점이 함께 움직여도 화살표 직후에만 테두리가 보이지 않는 사례가 있었다. `./with-env node research/focus/radio.mjs`로 항목이 선택된 채 초점만 옮겨간 상태를 대조한다.
+
 ### 문서 끝에서 다시 앞쪽 제어로 이동
 
 [Tab과 Shift+Tab을 사용한 실험](focus/README.md)에서는 Firefox에서 메모 칸을 거친 뒤 앞쪽 두 단추가 순방향으로 다시 나오지 않았다. [tabRoute](focus/tab.mjs)는 키를 누를 때마다 도착한 요소를 기록한다. `reverse: false`로 순방향 경로를 따로 확인할 수 있다. 기본값은 문서 본체를 두 번 만나면 한 번 반대로 간다. 성공과 이때의 방향 전환, 실제 초점 표시, 의도한 동작의 성공을 구분한다.
