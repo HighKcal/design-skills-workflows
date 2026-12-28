@@ -4,6 +4,16 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## 달과 달 사이 · 야간 과학관
+
+[100초 강연](examples/moonstage/달과-달-사이.pptx) · [사라진 14% · 60초 문제](examples/moonstage/사라진-14퍼센트.pptx) · [가운데 한 줄 · 4장 교체용](examples/moonstage/가운데-한-줄.pptx) · [구기 서체](examples/moonstage/Gugi.zip) · [전체 화면과 진행법](examples/moonstage/README.md)
+
+| 지름을 가로질러 한 줄 | 하늘에서 차지하는 넓이를 따라 한 바퀴 |
+| --- | --- |
+| [![가운데 한 줄의 두 끝이 더 보인다](examples/moonstage/night-4.jpg)](examples/moonstage/달과-달-사이.pptx) | [![원의 양끝에서 나온 차이가 둘레 전체에 나타난다](examples/moonstage/night-5.jpg)](examples/moonstage/README.md) |
+
+두 날의 달을 포개고 손끝으로 바깥을 따라가 본다. [가늘게 닫혀 있던 틈이 열리는 순간과 원반 위에 띠가 생기는 순간을 비교했다.](examples/moonstage/studio.md)
+
 ## 넘김 · 책을 덮은 뒤의 빛
 
 [빛을 넘기다 · 42초 무대](examples/turnlamp/빛을-넘기다.pptx) · [입구에서 보여 줄 한 장](examples/turnlamp/입구.pptx) · [서점 전시 제안](examples/turnlamp/서점-제안.pptx) · [포스터 다섯 장](examples/turnlamp/포스터-다섯-장.pptx) · [전체 화면과 진행법](examples/turnlamp/README.md)
