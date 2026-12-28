@@ -4,6 +4,16 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## 넘김 · 책을 덮은 뒤의 빛
+
+[빛을 넘기다 · 42초 무대](examples/turnlamp/빛을-넘기다.pptx) · [입구에서 보여 줄 한 장](examples/turnlamp/입구.pptx) · [서점 전시 제안](examples/turnlamp/서점-제안.pptx) · [포스터 다섯 장](examples/turnlamp/포스터-다섯-장.pptx) · [전체 화면과 진행법](examples/turnlamp/README.md)
+
+| 책을 읽는 동안 | 마지막 장을 덮으면 |
+| --- | --- |
+| [![책에서. 책상에 빛이 떨어지고 글자도 낮은 곳에 있다](examples/turnlamp/turn-2.jpg)](examples/turnlamp/빛을-넘기다.pptx) | [![벽으로. 같은 등의 위쪽이 밝아지고 글자도 솟아 있다](examples/turnlamp/turn-4.jpg)](examples/turnlamp/입구.pptx) |
+
+두 장면 사이에 [손끝이 닿는다](examples/turnlamp/turn-3.jpg). 등을 반 바퀴 돌리면 빛이 옮겨 간다. 가상의 독서등을 알리는 포스터 중 [다시 보고 싶은 한 장과 입구에서 보여 줄 한 장](examples/turnlamp/studio.md)은 달랐다.
+
 ## 별밤극장 · 한 글자에 한 자리
 
 [나란히 · 가족을 위한 80초](examples/row/나란히.pptx) · [세 분이세요? · 매표소 포스터](examples/row/세-분이세요.pptx) · [빈자리 · 좌석도](examples/row/빈자리.pptx) · [전체 화면과 진행법](examples/row/README.md)
