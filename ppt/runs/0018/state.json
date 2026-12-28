@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0018",
+  "inputs": {
+    "brief": "dae1e5c02d7869f79717fe4bbe2d31be39d24b6c6c6fd86f266f374e6e396c17",
+    "bench": "b4451c0bb919f1cedefbf5550156d3c6782a3051c85b285340bc51fb6d627751",
+    "draft": "9c96bb58615cd4c7e93ad84550ed1f659905aaf585bfdcdc9141b5419953b6d2",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-28T03:35:11.148966+00:00",
+  "preview": "223a7ce2ad74ac1300c299ea28c344c61ce8cb60fa5dccc255ec9905fdd0473e",
+  "outputs": {
+    "before/out": "6335d947139bdb8fdd17604700feac6af197ca8cca946453b48c1fa5e2c19da3",
+    "before/views": "e8c619f1d136b9a22d6978af9016f52321d724ae404d7f422f8a5edbf6645ba6",
+    "after/out": "164568ced70fcf59f5e70c84f8b205bfc20aa21e51fe89ec8d5146d813ddb094",
+    "after/views": "05fc2dead1f8f324d3876296690ed1b8db0d346258658a61d7c87c2d8fb52752",
+    "pair": "51f0fca1e0dc91df24cc859d202484c99140753641e721be2fbb97c7a9a50ab5"
+  },
+  "order": [
+    "before",
+    "after"
+  ],
+  "review": "c189f053083f6681f88f63f25fefb567e6cb72db57d939e1df11d0e4f075df8a",
+  "decision": "hold",
+  "reason": "후보 네 편 모두 독창성 합의. 네 쌍 모두 우세 없음. 강연의 지름과 넓이 설명과 꽃집 발송에서 채택 기준 미달 · runs/0018/decision.md",
+  "next": "같은 표의 행 순서를 바꿔 본다. 어려운 설명과 인상적인 장면을 결합한 실례로 다음 후보와 평가를 설계한다",
+  "ended": "2026-12-28T03:48:49.231034+00:00"
+}
