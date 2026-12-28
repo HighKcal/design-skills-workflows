@@ -1,10 +1,12 @@
 """Compile a single View-based MainActivity and exercise it with Android 15 on the JVM."""
 
 import argparse
+from contextlib import ExitStack
 import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 
 from lab import ROOT, check
@@ -24,7 +26,7 @@ def local(path):
 
 
 def run(source, output, width=360, height=720, actions=None, *, resources=None, archive_content=False,
-        fresh_boot=False):
+        fresh_boot=False, public_api=False):
     source, output = local(source), local(output)
     check(Path.cwd() == ROOT, "Run in app/")
     check(source.is_file() and source.name == "MainActivity.java", "Expected MainActivity.java")
@@ -38,11 +40,23 @@ def run(source, output, width=360, height=720, actions=None, *, resources=None, 
     check((jdk / "java").is_file() and all(p.is_file() for p in jars),
           "Run bash research/env.sh android-setup")
     output.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=ROOT / ".local", prefix="android-") as folder:
-        work = Path(folder)
+    with ExitStack() as scope:
+        work = Path(scope.enter_context(TemporaryDirectory(dir=ROOT / ".local", prefix="android-")))
         out = work / "views"
         out.mkdir()
-        cp = os.pathsep.join(map(str, [work, *jars]))
+        app_sources = [source]
+        roots = [work]
+        if public_api:
+            # Resolve the app against the same API as the APK. The host also
+            # exposes hidden members, which can silently change name lookup.
+            from research.android.public_api import android_classpath, compiled_classes
+            sdk, args = scope.enter_context(android_classpath())
+            classes, _, notes = scope.enter_context(compiled_classes(sdk, args, source))
+            if notes:
+                print(notes, file=sys.stderr)
+            roots.append(classes)
+            app_sources = []
+        cp = os.pathsep.join(map(str, [*roots, *jars]))
         config = work / "com/android/tools/test_config.properties"
         config.parent.mkdir(parents=True)
         manifest = (HERE / "TestManifest.xml").as_uri()
@@ -71,7 +85,7 @@ def run(source, output, width=360, height=720, actions=None, *, resources=None, 
                  "-Djava.awt.headless=true", "-XX:-UsePerfData"]
         subprocess.run([
             jdk / "javac", *["-J" + f for f in flags], "-Xlint:deprecation", "-proc:none", "-encoding", "UTF-8",
-            "--release", "17", "-cp", cp, "-d", work, source, HERE / "Probe.java",
+            "--release", "17", "-cp", cp, "-d", work, *app_sources, HERE / "Probe.java",
         ], env=env, check=True)
         subprocess.run([
             jdk / "java", *flags, "-Xmx1200m", f"-Dstudio.job={job}",
@@ -95,11 +109,12 @@ def main():
     cli.add_argument("--size", type=int, nargs=2, default=[360, 720])
     cli.add_argument("--actions", type=Path)
     cli.add_argument("--resources", type=Path, help="Use the resources of a local test APK")
+    cli.add_argument("--public-api", action="store_true", help="Compile the app against public API 35 before hosting it")
     cli.add_argument("--fresh-boot", action="store_true", help="Keep Robolectric's initial clock")
     args = cli.parse_args()
     actions = json.loads(local(args.actions).read_text()) if args.actions else None
     run(args.source, args.destination, *args.size, actions, resources=args.resources,
-        fresh_boot=args.fresh_boot)
+        fresh_boot=args.fresh_boot, public_api=args.public_api)
 
 
 if __name__ == "__main__":

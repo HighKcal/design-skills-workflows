@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from research.android.public_api import PUBLIC, android_classpath, compile_activity, javac, verify
+from research.android.run import run
 from research.android.setup import INSTALL, artifacts
 
 
@@ -49,6 +50,45 @@ class AndroidPublicApi(unittest.TestCase):
                         else:
                             self.assertEqual(proc.returncode, 0, proc.stdout)
                             self.assertTrue((dest / "Surface.class").is_file())
+
+    def test_hosted_public_classes(self):
+        # The host adds a View.getWindow() that shadows Activity.getWindow()
+        # inside the nested View. Only the host's app compilation should reject it.
+        source = Path("tests/fixtures/bars/MainActivity.java")
+        qualified = source.read_text()
+        self.assertEqual(qualified.count("MainActivity.this.getWindow()"), 2)
+        with TemporaryDirectory(dir=".local") as folder:
+            root = Path(folder)
+            unqualified = root / "MainActivity.java"
+            unqualified.write_text(qualified.replace("MainActivity.this.getWindow()", "getWindow()"))
+            host = os.pathsep.join(str((INSTALL / "deps" / f).with_suffix(".jar"))
+                                   for f in artifacts())
+            dest = root / "classes"
+            dest.mkdir()
+            result = javac(root, "--release", "17", "-cp", host, "-d", dest, unqualified)
+            self.assertEqual(result.returncode, 1, result.stdout)
+            self.assertIn("android.view.IWindow", result.stdout)
+            self.assertIn("getInsetsController", result.stdout)
+            self.assertIn("isNavigationBarContrastEnforced", result.stdout)
+            actions = [{"shot": "start"}, {"tap": [140, 390]}, {"shot": "next"}]
+            run(source, root / "default", 360, 640, actions)
+            run(unqualified, root / "public", 360, 640, actions, public_api=True)
+            for name in ("start.json", "start.png", "next.json", "next.png"):
+                with self.subTest(frame=name):
+                    self.assertEqual((root / "public" / name).read_bytes(),
+                                     (root / "default" / name).read_bytes())
+            self.assertNotEqual((root / "public/start.png").read_bytes(),
+                                (root / "public/next.png").read_bytes())
+
+    def test_hosted_app_cannot_use_host_dependency_at_compile_time(self):
+        with TemporaryDirectory(dir=".local") as folder:
+            root = Path(folder)
+            src = root / "MainActivity.java"
+            src.write_text("package studio.app; public class MainActivity extends android.app.Activity"
+                           " { org.junit.Test t; }")
+            with self.assertRaisesRegex(ValueError, "compiler.err.doesnt.exist: org.junit"):
+                run(src, root / "rejected", public_api=True)
+            self.assertFalse((root / "rejected").exists())
 
     def test_pin_mismatch(self):
         with self.assertRaisesRegex(ValueError, "Invalid android.jar"):

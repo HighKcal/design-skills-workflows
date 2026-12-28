@@ -159,3 +159,18 @@ bash research/env.sh python3 -B -m unittest tests.public_api_test -v
 [그림책 예제](../../examples/moonbook/README.md) 15개, [0005 비교 원본](../../runs/0005/result.md) 10·12개, 선택·기본 시험 앱 2·1개의 Java 17 클래스가 생성됐다. 0005의 `after` 588행에서 `Drawable.getOpacity()`의 사용 중단 경고가 있었다. 비교를 닫은 뒤 확인한 결과다.
 
 직접 참조 가능성을 확인하는 검사다. 리플렉션·하위 버전·리소스·매니페스트·DEX 변환·기기 실행은 별도다. 시험용 매니페스트가 minSdk 24여도 라이브러리 호출별 사용 가능 시점은 확인해 주지 않는다. 예컨대 그림책에서 뒤로 가기를 등록하는 [getOnBackInvokedDispatcher](https://developer.android.com/reference/android/app/Activity#getOnBackInvokedDispatcher())는 API 33부터다. 이 예제의 검증 대상은 API 35에 한정한다.
+
+### 공개 API에서 유효한 앱이 호스트에서 거절될 때
+
+[두 표시줄 시험](../../tests/fixtures/bars/MainActivity.java)은 Activity 안의 View에서 창의 상태를 읽는다. 수신자를 생략한 `getWindow()`는 공개 API 35에서 바깥쪽 Activity의 창으로 연결됐다. 호스트의 프레임워크 전체를 참조하면 [View가 감춘 메서드](https://github.com/aosp-mirror/platform_frameworks_base/blob/android-15.0.0_r1/core/java/android/view/View.java#L21438-L21445)가 보인다. [Java 17의 메서드 탐색 순서](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.12.1) 때문에 View 쪽이 먼저 선택돼 반환형 `IWindow`에 `getInsetsController`와 `isNavigationBarContrastEnforced`가 없다는 두 오류가 났다.
+
+공개 API 준비가 끝나면 다음처럼 앱만 공개 SDK로 컴파일해 호스트에서 실행할 수 있다. 이 옵션은 보관된 회차의 기본 컴파일 경로를 유지한다. 입력용 Probe는 여전히 호스트에 의존한다. 앱 실행도 Linux의 Robolectric 환경이다.
+
+```bash
+bash research/env.sh android tests/fixtures/bars/MainActivity.java .local/bars-host --size 360 640 --public-api
+bash research/env.sh python3 -B -m unittest tests.public_api_test -v
+```
+
+- [회귀 검사](../../tests/public_api_test.py)는 원래 수신자를 생략한 경우를 다시 만들고 두 컴파일 경로를 대조한다. `--public-api`에서 그 소스를 그대로 실행한 첫 장과 한 번 누른 장의 PNG·JSON이 `MainActivity.this.getWindow()`라고 쓴 앱의 기본 실행과 같았다. 두 장 사이는 달라야 한다. 호스트 전용 JUnit을 앱에서 직접 참조하면 앱 컴파일에서 거부한다.
+- [시험 APK](package.md)도 두 소스로 각각 빌드했다. `classes.dex`의 SHA-256은 둘 다 `4a5c9c06c1c6da0162801285274fb071f827f129b39b3c8969169f8d7c4ec699`, `resources.arsc`는 둘 다 `fbf21cbd6c4967c23bd3322f2524b831aca6e53c15fc6cd042adf9096b46182d`였다. 같은 APK 리소스를 `--resources`로 지정하면 첫 장의 PNG·JSON도 일치했다. 서명이나 APK 전체의 일치는 요구하지 않는다.
+- 리소스를 한쪽에만 제공한 첫 대조는 일치하지 않았다. 패키지명·테마·최소 SDK·액션 바 설정과 화면이 달랐다. 같은 리소스 조건에서만 컴파일 효과를 비교한다. 상태줄·내비게이션 영역의 실제 표시를 확인하려면 시스템이 있는 환경에서 별도로 실행한다.
