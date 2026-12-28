@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>한지 책갈피 고르기  ·  산잠 판화 공방</title>
+  <meta name="theme-color" content="#faf8f1">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 61 48" fill="currentColor">
+        <path d="M2 36Q14 20 22 7L28 13L32 11L51 34L57 37C35 33 23 42 2 36Z"/>
+        <path d="M1 40Q13 43 32 39T58 41Q44 38 33 42T1 40ZM8 45Q13 46 33 44T51 45Q38 45 28 47T8 45"/>
+        <path d="M6 35L22 11L18 22L27 15L17 26L23 24ZM25 31L33 16L44 32L33 22L34 28L32 24Z" fill="var(--sheet)"/>
+        <path fill="var(--seal)" d="M31 7C35 -4 55 1 51 14Q50 19 45 21L33 7Z"/>
+      </svg>
+      <b>산잠</b><span>판화 공방</span>
+    </div>
+    <div class="market">
+      <svg aria-hidden="true" viewBox="0 0 30 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M15 3a11 11 0 1 0 11 15a10 10 0 0 1-11-15Z"/>
+        <path fill="currentColor" stroke="none" d="M22 2q0 6 5 6q-5 1-5 6q-1-5-5-6q4 0 5-6ZM28 11l2 2-2 2-2-2Z"/>
+      </svg>
+      가을 야시장
+    </div>
+  </header>
+
+  <main>
+    <figure class="stage">
+      <canvas id="scene" role="img"></canvas>
+      <button class="enlarge" type="button" aria-label="책갈피 크게 보기" aria-haspopup="dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7M10.5 7v7"/></svg>
+      </button>
+    </figure>
+    <section class="picker" aria-labelledby="product">
+      <div class="intro">
+        <h1 id="product">한지 책갈피</h1>
+        <p class="price"><small>한 장</small> <strong>3,500</strong>원</p>
+        <p class="specs">42 × 132 mm</p>
+      </div>
+      <fieldset>
+        <legend>판화 고르기</legend>
+        <span class="detail" id="palette"></span>
+        <div class="options prints"></div>
+      </fieldset>
+      <fieldset>
+        <legend>실 고르기</legend>
+        <span class="detail" id="shade"></span>
+        <div class="options threads"></div>
+      </fieldset>
+      <div class="save">
+        <div class="summary" aria-live="polite" aria-atomic="true">
+          <b id="choice"></b>
+          <span id="codes"></span>
+        </div>
+        <div class="action">
+          <button type="button" id="record">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+            조합 기록 내려받기 <span>TXT</span>
+          </button>
+          <p class="status" role="status"></p>
+        </div>
+        <p class="terms">포장과 결제는 야시장 부스에서만 가능해요.</p>
+      </div>
+    </section>
+  </main>
+  <dialog aria-labelledby="expanded-name">
+    <canvas id="expanded" role="img"></canvas>
+    <button class="close" type="button" aria-label="크게 보기 닫기" autofocus>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg>
+    </button>
+    <div class="caption">
+      <h2 id="expanded-name"></h2>
+      <p id="description"></p>
+    </div>
+  </dialog>
+</body>
+</html>
