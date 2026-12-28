@@ -1,5 +1,5 @@
 {
-  "stage": "making",
+  "stage": "closed",
   "id": "0012",
   "inputs": {
     "brief": "b18b3f4c02d7a753fb13f847cbb10d22f07cdd812b2ef36f57360c0a85559944",
@@ -8,5 +8,22 @@
     "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
   },
   "baseline": "runs/0002/frozen/draft",
-  "started": "2026-12-27T15:26:40.536536+00:00"
+  "started": "2026-12-27T15:26:40.536536+00:00",
+  "preview": "a40bde0729708da3461d2eb68bec4cea7b82b7871f6918d860870cfa16591c90",
+  "outputs": {
+    "after/out": "2a6fb80c019730049192491a00b5bc1080ff09546a5f9f00d715be4e764d8c81",
+    "after/views": "dc517d9f1781aea5dfa188cd0a2aefa0529b85d4b80d5368198ed8ae189bd8fc",
+    "before/out": "1990a8fb646358a192a32f7f65c8c838b1e556647949eb6f7e09af7136abdb9b",
+    "before/views": "8e5e2e17051619060c0401a361ac0438cca9534a70555137ad50ea61cdd05d20",
+    "pair": "3d6258538b988b6fcb3330a9045ac38e69e60e3553af25fb6c2e9defd270e73e"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "823dd6eee5956fde5e546108138ee4d8ee4a272c4c900145e004cf8713a3b1f0",
+  "decision": "hold",
+  "reason": "독창성은 두 비교자 모두 기준 B의 2~3장, 진행 포함 상영은 한 명씩 갈렸다. 단독 관람은 양쪽 모두 위치와 검정 효과를 찾았다. 두 번째 회차 우세 없음. runs/0012/decision.md",
+  "next": "research/series6-next의 사전 등록 서명을 대조하고 0013과 0014를 같은 조건으로 각각 독립 제작한다.",
+  "ended": "2026-12-28T01:09:55.190678+00:00"
 }
