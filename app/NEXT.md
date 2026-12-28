@@ -1,6 +1,6 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-28 03:55 UTC · `app/` · 0009 closed / hold · 기준은 제작 스킬 미사용
+2026-12-28 04:02 UTC · `app/` · 0009 closed / hold · 기준은 제작 스킬 미사용
 
 **사용자 요청으로 연구를 재개했다.** [다섯 번째 후보](draft/design-app-flows/SKILL.md) `91cf041` 지문 `cb8dd9448a0e0ccefeef35f565af43dc6fac4ca93d45f1fc95a94cb22ca7e93a`. [변경 근거와 새 비교 계획](research/iterations.md#다섯-번째-후보)을 고정했다. 아직 채택하지 않았다.
 
@@ -20,9 +20,10 @@ python3 -B -m unittest discover -s tests
 
 ## 0010 준비 · 접힌 종이에 남은 선
 
-- [연속 터치](research/touch.md)로 오프라인 Chromium·WebKit에서 경계, 중단과 다음 탭을 대조했다. 14개 검사와 36조건을 두 번 확인했다. `.local/cut-lab/`과 `.local/snow-touch/`는 별도 교정. [단면과 연결](research/folds.md) `787e09c`에서 1픽셀 잔여와 3픽셀 중심 오차를 확인했다. Python 110건 통과, 별도 Canvas·SVG 144장씩 두 번 일치. 다음은 동결 전 연속 경로 교정이다.
+- [연속 터치](research/touch.md)로 오프라인 Chromium·WebKit에서 경계, 중단과 다음 탭을 대조했다. 14개 검사와 36조건을 두 번 확인했다. `.local/cut-lab/`과 `.local/snow-touch/`는 별도 교정. [단면과 연결](research/folds.md) `787e09c`에서 1픽셀 잔여와 3픽셀 중심 오차를 확인했다. Python 110건 통과, 별도 Canvas·SVG 144장씩 두 번 일치. [접힌 변의 연속 경로](research/touch.md#같은-접힌-변에-남기는-다른-선)는 350개 좌표 조합과 오프라인 브라우저 80건씩 세 번 확인했다. 검토 계획과 배정은 `.local/pine-lab/`에 기록했다. 다음은 0010 동결과 첫 제작 두 명이다.
 - `.local/snow-shape/notes.md`에는 외곽과 연결되지 않은 12개·반대쪽 접힌 선 주위에 놓인 12개·한 곳의 반사 오류가 있다. [실물 제작과 디지털 오리기 경험](research/evidence.md#21-오리는-동안-보이는-선과-펼쳤을-때-알아보는-손길)은 원문별로 확인했다. [Cutfold](research/cutfold/README.md) `9618a92`의 원본을 새로 받아 두 번 검증하고 Chromium 화면에서 비교했다. 1px 차이로 버리는 대상이 달라지고 펼치기 자체가 취소 대상이 됐다. 내부 더블클릭의 오류도 보존했다.
-- [검토자별 직접 조작](research/web-play.md)과 대조 도구를 기존 0001에서 시험했다. `python3 -B -m research.web_record compare .local/arch-garden .local/silk-bell .local/small-moth`. 두 AI의 38장·17개 서로 다른 장면과 선호 불일치. 호스트 종료. 두 스크롤 재생에서 WebKit 한계가 나타나 0010 직접 사용은 Chromium으로, 통제된 동작은 두 엔진으로 한다.
+- [검토자별 직접 조작](research/web-play.md) `5a1359e`와 대조 도구를 기존 0001에서 시험했다. `python3 -B -m research.web_record compare .local/arch-garden .local/silk-bell .local/small-moth`. 두 AI의 38장·17개 서로 다른 장면과 선호 불일치. 호스트 종료. 두 스크롤 재생에서 WebKit 한계가 나타나 0010 직접 사용은 Chromium으로, 통제된 동작은 두 엔진으로 한다.
+- Python 110건 통과. 웹 기본 검사 122건 통과 뒤 새 5건을 포함해 다시 확인했을 때 126/127. 기존 사전 합성 대조 `tests/editions.test.mjs:87`의 Chromium 파일 재로드가 이전 풀이를 읽었다. `.local/cut-lab/all-2.log` 원래 실패와 `.local/reed-storage/`에 별도 재현을 보존한다. 0010은 새로고침 보관 요구가 없다.
 - `.local/glass-sample/`에 게스트 내 색 대조용 코드를 받았다. `notes.md`에 재현 방법이 있다. 총괄 확인 전이다.
 
 ## 0009 · 두 번 찍는 밤
