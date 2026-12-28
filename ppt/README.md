@@ -4,6 +4,16 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## Parcel · 막차에 들고 탈 꽃 한 다발
+
+[발주 제안서 · 영문 다섯 장](examples/parcel/Parcel.pptx) · [금요일 입고대](examples/parcel/Friday-Count.pptx) · [양귀비 22송이](examples/parcel/22-Poppies.pptx) · [서체와 전체 화면](examples/parcel/README.md)
+
+| 가게 이름에 꽂힌 세 송이 | 마흔아홉 다발을 묶고 나면 |
+| --- | --- |
+| [![Parcel의 P, a, c 안쪽에 실제 상품 구성과 같은 세 송이가 피었다](examples/parcel/parcel-1.jpg)](examples/parcel/Parcel.pptx) | [![분홍 화면에서 c만 비어 있다](examples/parcel/parcel-3.jpg)](examples/parcel/README.md) |
+
+줄기가 여섯 대 더 많은데 왜 두 다발이 모자랄까? [발주표에서 비교할 두 수](examples/parcel/studio.md)와 [입고대에서 확인할 두 수](examples/parcel/Friday-Count.pptx)를 다른 방법으로 보여 준다.
+
 ## 달과 달 사이 · 야간 과학관
 
 [100초 강연](examples/moonstage/달과-달-사이.pptx) · [사라진 14% · 60초 문제](examples/moonstage/사라진-14퍼센트.pptx) · [가운데 한 줄 · 4장 교체용](examples/moonstage/가운데-한-줄.pptx) · [구기 서체](examples/moonstage/Gugi.zip) · [전체 화면과 진행법](examples/moonstage/README.md)
