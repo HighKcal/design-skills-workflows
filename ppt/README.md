@@ -4,6 +4,16 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## 22 secondes plus tard · 22초 뒤에
+
+[프랑스어 특집](examples/combloux/22-secondes-plus-tard.pptx) · [숫자와 그림으로 읽는 한 장](examples/combloux/Passy-Combloux.pptx) · [Barlow Condensed](examples/combloux/Barlow-Condensed.zip) · [한국어 안내와 전 장](examples/combloux/README.md)
+
+| 프랑스 알프스의 산길 | 콩블루의 결승선 |
+| --- | --- |
+| [![판화 속 주황 산비탈에 큰 22와 두 줄의 제목이 보인다](examples/combloux/tour-1.jpg)](examples/combloux/22-secondes-plus-tard.pptx) | [![노란 선수 한 명이 흰색 결승선을 넘는다](examples/combloux/tour-3.jpg)](examples/combloux/README.md) |
+
+2023년 투르 드 프랑스 [제16구간의 기록](examples/combloux/source.md)으로 만든 독립 특집이다. [두 결말](examples/combloux/studio.md)을 각자 다른 순서로 읽었다. [그림](examples/combloux/prints.md)은 이 해설을 위해 새로 그린 AI 삽화다.
+
 ## 오늘의 레이스 · 바람제 개인 기록전
 
 [100초 해설](examples/road/오늘의-레이스.pptx) · [140초라면](examples/road/140초.pptx) · [세 가지 출발](examples/road/세-가지-출발.pptx) · [도현체](examples/road/Do-Hyeon.zip) · [여섯 장과 진행법](examples/road/README.md)
