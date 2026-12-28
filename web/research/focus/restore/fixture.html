@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Radio history probe</title>
+<h1>Export a letter</h1>
+<form>
+  <label><input type="radio" name="letter" value="A" checked> Letter A</label>
+  <label><input type="radio" name="letter" value="B"> Letter B</label>
+</form>
+<p>Selection <strong id="display"></strong></p>
+<a id="download" download>Save selection</a>
+<a id="leave" href="./other.html">Another document</a>
+<script>
+(() => {
+  const method = '__METHOD__'
+  const display = document.getElementById('display')
+  const download = document.getElementById('download')
+  const radios = [...document.querySelectorAll('[name="letter"]')]
+  const current = () => radios.find(r => r.checked)?.value || '-'
+  const trace = window.trace = []
+  function record(event, extra = {}) {
+    trace.push({event, checked: current(), shown: display.textContent, file: download.download, ...extra})
+  }
+  function makeFile(letter) {
+    if (download.href) URL.revokeObjectURL(download.href)
+    download.href = URL.createObjectURL(new Blob([letter + '\n'], {type: 'text/plain'}))
+    download.download = letter + '.txt'
+  }
+  function sync(reason) {
+    const letter = current()
+    display.textContent = letter
+    makeFile(letter)
+    record('sync:' + reason)
+  }
+  const restore = () => {
+    if (method === 'history') {
+      const saved = radios.find(r => r.value === history.state?.letter)
+      if (saved) saved.checked = true
+    }
+  }
+  record('script')
+  restore()
+  sync('init')
+  document.addEventListener('input', e => record('input', {trusted: e.isTrusted}))
+  document.addEventListener('change', e => {
+    record('change', {trusted: e.isTrusted})
+    if (method === 'history') history.replaceState({letter: current()}, '')
+    sync('change')
+  })
+  document.addEventListener('click', e => {
+    if (!radios.includes(e.target)) return
+    record('radioClick', {trusted: e.isTrusted})
+    if (method === 'click') sync('click')
+  })
+  download.addEventListener('click', () => {
+    if (method === 'lazy') makeFile(current())
+    record('download')
+  })
+  for (const event of ['DOMContentLoaded', 'load', 'pagehide', 'popstate']) {
+    window.addEventListener(event, e => {
+      record(event, {persisted: e.persisted})
+      if (method === 'load' && event === 'load') sync('load')
+      if (method === 'ready' && event === 'DOMContentLoaded') sync('ready')
+      if (method === 'pop' && event === 'popstate') sync('popstate')
+    })
+  }
+  window.addEventListener('pageshow', e => {
+    record('pageshow', {persisted: e.persisted})
+    restore()
+    if (['show', 'history'].includes(method) || (method === 'persisted' && e.persisted)) sync('pageshow')
+    queueMicrotask(() => record('microtask'))
+    setTimeout(() => {
+      record('timer')
+      if (method === 'timer') sync('timer')
+    }, 0)
+    requestAnimationFrame(() => {
+      record('frame')
+      if (method === 'frame') sync('frame')
+    })
+  })
+})()
+</script>
+</html>
