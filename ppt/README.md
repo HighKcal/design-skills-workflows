@@ -4,6 +4,16 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## 별밤극장 · 한 글자에 한 자리
+
+[나란히 · 가족을 위한 80초](examples/row/나란히.pptx) · [세 분이세요? · 매표소 포스터](examples/row/세-분이세요.pptx) · [빈자리 · 좌석도](examples/row/빈자리.pptx) · [전체 화면과 진행법](examples/row/README.md)
+
+| 나란히 앉을 수 있을까? | 한 친구가 건너편에 남았다. |
+| --- | --- |
+| [![빛을 낮춘 객석 위의 C5 C6 C7](examples/row/stage-2.jpg)](examples/row/나란히.pptx) | [![통로가 열려 히와 C7이 건너편에 남았다](examples/row/stage-3.jpg)](examples/row/README.md) |
+
+자리 번호가 이어져도 한 글자가 떨어진다. 무대에서는 세 친구가 함께 앉을 곳을 관객이 찾는다. [매표소에서는 빨간 등받이 세 개가 먼저 대답한다.](examples/row/studio.md)
+
 ## 이쪽저쪽 · 색연필 한 자루로 그린 아침
 
 [반 바퀴 · 2분 무대](examples/duo/반-바퀴.pptx) · [쓱쓱 휙 빙글 · 40초 무음](examples/duo/쓱쓱-휙-빙글.pptx) · [대기 화면과 숫자 놀이](examples/duo/입장과-숫자놀이.pptx) · [전 장과 진행법](examples/duo/README.md)

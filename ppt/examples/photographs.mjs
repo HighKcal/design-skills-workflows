@@ -37,9 +37,10 @@ export async function photographicDeck(family, directory) {
     return item;
   }
 
-  async function save(count, { tables = [], charts = [], chartSources } = {}) {
+  async function save(count, { tables = [], charts = [], chartSources, coverRole = 'cover' } = {}) {
+    assert(['cover', 'none'].includes(coverRole), 'Choose a cover or a standalone exhibit.');
     const author = path.join(work, 'author');
-    await finish(deck, author, {explicitTotalSlideCount:count, layoutArgs:['--cover-role', 'cover'],
+    await finish(deck, author, {explicitTotalSlideCount:count, layoutArgs:['--cover-role', coverRole],
       requiredNativeTableOwnerSlides:tables, requiredNativeChartOwnerSlides:charts,
       ...(charts.length ? {materializeLiteralChartWorkbooks:true, chartSources} : {})});
     const source = path.join(author, 'out/deck.pptx');
