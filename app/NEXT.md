@@ -1,30 +1,35 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-28 04:02 UTC · `app/` · 0009 closed / hold · 기준은 제작 스킬 미사용
+2026-12-28 05:13 UTC · `app/` · 0009와 0010 closed / hold · 기준은 제작 스킬 미사용
 
-**사용자 요청으로 연구를 재개했다.** [다섯 번째 후보](draft/design-app-flows/SKILL.md) `91cf041` 지문 `cb8dd9448a0e0ccefeef35f565af43dc6fac4ca93d45f1fc95a94cb22ca7e93a`. [변경 근거와 새 비교 계획](research/iterations.md#다섯-번째-후보)을 고정했다. 아직 채택하지 않았다.
+**사용자 요청으로 연구를 재개했다.** [다섯 번째 후보](draft/design-app-flows/SKILL.md) `91cf041` 지문 `cb8dd9448a0e0ccefeef35f565af43dc6fac4ca93d45f1fc95a94cb22ca7e93a`. [비교 계획](research/iterations.md#새-의뢰를-열기-전의-비교-계획)의 두 의뢰 모두 끝났다. 후보를 현재 기준으로 승격하거나 내보내지 않는다.
 
 ## 다음 행동
 
-1. 루트 `AGENTS.md`, 앱 변경과 스테이징, [지시문 v2.7](App_Design_Workflow.txt)을 먼저 확인한다. 아래 명령으로 회차와 지문을 대조한다. 사용자 요청이 오면 우선한다.
-2. [0009](runs/0009/result.md) 평가와 결정은 끝났고 `27191a6`으로 푸시했다. 중복 제작·재배정하지 않는다. 공개 자료로 `.local/postcard-WO63oUi8/`에 새로 빌드했다. 네 작품의 원본 재생 496장, 분리 재생 960장과 입력·화면 기록, 그림 검토용 견본 및 APK 프로젝트가 각각 최초 기록과 같다. 서명된 APK·임시 파일·검토 계획은 게시하지 않는다.
-3. 다음은 책방 오리기 앱이다. 03:20 UTC에 두 번째 의뢰와 메모의 지문을 확인한 뒤 열었다. `.local/{snow-touch,snow-shape,snow-voice}/`에 입력, 도형, 실제 사용 관찰을 분리해 교정한다. 현재 0010 제작 전이다. 같은 후보를 유지하고 기준은 미사용, 조건마다 독립 제작 두 작품씩이다. [교차 대조](research/repeat.md), 반대 순서별 독립 검토와 과제에 맞는 실행으로 확인한다. 필수사항과 우선순위, 반례는 제작 전에 고정한다.
-4. 별도 전체 시스템 진단은 `.local/pearl-device/`이다. QEMU 10.2.1, KVM, BlissOS 20.2 Vanilla 20261128 Android 17. vm1…5 종료. vm6(360×640, DPI=160, 상태·하단 28·48px, 3버튼)에서 네 개의 시험 APK 모두 설치, 8회씩 터치, 교대 뒤 첫 화면 4개 본문 일치. 편집 복귀 버튼 표현 차이 2건과 내비게이션 흰색 아이콘을 별도 진단한다. 호스트 네트워크와 쓰기 가능한 외부 저장소 없이 진행했다. vm6도 종료. 별도의 색판은 창에서 맞아도 QMP PNG·PPM에서 적청 반전. vm5는 120dpi였다. 미완료 진단은 별도 보관하고 Android 15 결과에 섞지 않는다.
+1. 루트 `AGENTS.md`, 앱 변경과 스테이징, [지시문 v2.7](App_Design_Workflow.txt)을 먼저 확인한다. 아래 명령으로 종료와 지문을 대조한다. 진행 중인 독립 작업을 중복 배정하지 않는다. 사용자 요청이 오면 우선한다.
+2. [0010](runs/0010/result.md)은 네 제품 모두 필수 충족. 전원 AI다. 첫인상 8명이 모두 두 번째 안을 골랐다. 정지 화면에서 첫 노출과 최종 제시 위치를 고정하거나 따로 바꿔 같은 순서의 흔들림과 구분한다. 독립 조사 `.local/rain-table/notes.md`. 과거 판정에 소급 적용하지 않는다.
+3. 이력이 다른데 현재 그림이 같으면 무엇이 되돌려질지 먼저 보이는가. [오림 두 개](runs/0010/review.md)의 순서만 바꿔 16쌍 중 14쌍에서 접은 화면이 픽셀까지 같았다. 같은 자리를 거듭 누른 경우와 즉시 수정 의도도 나눠 본다. `.local/lapis-route/notes.md`의 독립 조사와 원문을 대조하고 별도 사례와 반례를 만들어 다음 후보를 설계한다. 아직 0011을 시작하지 않았다.
+4. 별도 Android 진단은 `.local/pearl-device/`이다. QEMU 10.2.1, KVM, BlissOS 20.2 Vanilla 20261128 Android 17. vm1…8 종료. vm6(360×640, DPI=160, 상·하단 28·48px, 3버튼)에서 네 시험 APK를 설치해 8회씩 터치했다. 교대 뒤 첫 화면 본문이 일치했다. 편집 복귀 버튼 표현 차이 2건과 내비게이션 아이콘을 따로 진단한다. 외부 네트워크와 쓰기 가능한 호스트 디스크 연결은 없었다. vm5는 120dpi였다. Android 15 결과에 섞지 않는다. 근거와 선택 실행 코드를 정리하고, 서명 APK·게스트 이미지·원시 로그는 게시하지 않는다.
 
 ```bash
 python3 -B lab.py status
-python3 -B -m research.checkpoint --frozen 0009
+python3 -B -m research.checkpoint --frozen 0010
+python3 -B -m research.archive 0010
 python3 -B -m research.archive 0009
 python3 -B -m unittest discover -s tests
 ```
 
-## 0010 준비 · 접힌 종이에 남은 선
+## 0010 · 접힌 종이에 남은 선
 
-- [연속 터치](research/touch.md)로 오프라인 Chromium·WebKit에서 경계, 중단과 다음 탭을 대조했다. 14개 검사와 36조건을 두 번 확인했다. `.local/cut-lab/`과 `.local/snow-touch/`는 별도 교정. [단면과 연결](research/folds.md) `787e09c`에서 1픽셀 잔여와 3픽셀 중심 오차를 확인했다. Python 110건 통과, 별도 Canvas·SVG 144장씩 두 번 일치. [접힌 변의 연속 경로](research/touch.md#같은-접힌-변에-남기는-다른-선)는 350개 좌표 조합과 오프라인 브라우저 80건씩 세 번 확인했다. 검토 계획과 배정은 `.local/pine-lab/`에 기록했다. 다음은 0010 동결과 첫 제작 두 명이다.
-- `.local/snow-shape/notes.md`에는 외곽과 연결되지 않은 12개·반대쪽 접힌 선 주위에 놓인 12개·한 곳의 반사 오류가 있다. [실물 제작과 디지털 오리기 경험](research/evidence.md#21-오리는-동안-보이는-선과-펼쳤을-때-알아보는-손길)은 원문별로 확인했다. [Cutfold](research/cutfold/README.md) `9618a92`의 원본을 새로 받아 두 번 검증하고 Chromium 화면에서 비교했다. 1px 차이로 버리는 대상이 달라지고 펼치기 자체가 취소 대상이 됐다. 내부 더블클릭의 오류도 보존했다.
-- [검토자별 직접 조작](research/web-play.md) `5a1359e`와 대조 도구를 기존 0001에서 시험했다. `python3 -B -m research.web_record compare .local/arch-garden .local/silk-bell .local/small-moth`. 두 AI의 38장·17개 서로 다른 장면과 선호 불일치. 호스트 종료. 두 스크롤 재생에서 WebKit 한계가 나타나 0010 직접 사용은 Chromium으로, 통제된 동작은 두 엔진으로 한다.
-- Python 110건 통과. 웹 기본 검사 122건 통과 뒤 새 5건을 포함해 다시 확인했을 때 126/127. 기존 사전 합성 대조 `tests/editions.test.mjs:87`의 Chromium 파일 재로드가 이전 풀이를 읽었다. `.local/cut-lab/all-2.log` 원래 실패와 `.local/reed-storage/`에 별도 재현을 보존한다. 0010은 새로고침 보관 요구가 없다.
-- `.local/glass-sample/`에 게스트 내 색 대조용 코드를 받았다. `notes.md`에 재현 방법이 있다. 총괄 확인 전이다.
+- [결과](runs/0010/result.md)와 [검토](runs/0010/review.md). A가 미사용, B가 후보. 제품 ???? · 기념 ??BB · 첫 오림 BA?B · 손질과 마감 ?B?B. 검토 26명. 실제 사용 16건 모두 3획 7탭, 첫 입력 16개 예상 모두 일치. 공통 우선순위와 미확인 해석 472,392가지에서 두 조건과 유보가 모두 가능했다. 비공개 검토 계획은 동결본에 둔다.
+- 검토 전용 자료 `.local/pine-lab/`의 `roles.json`, `roster.json`과 `.local/lamp-round/`에 지시·순서와 근거가 있다. 11·22 다음 12·21을 검토했다. 네 브라우저 호스트 모두 종료. 제작자별 첫 구현과 납품은 `.local/이름/submissions/`, 독립 교차 검산은 `.local/{pale-quartz,silver-mesa}/notes.md`다. 공개 파일만으로 `.local/snow-public-xy7egflr/`에 복사해 익명 페이지와 순서를 복원했다. 비공개 계획은 미검증으로 표시됐다.
+- [재생법](research/solstice.md)과 `.local/pine-lab/` 첫 재생, 같은 위치 `repeat-{core,extra}` 두 번째 재생. 주 48개와 추가 132개 브라우저 컨텍스트, 580입력·2,464장씩. `predict*-*`는 예상 입력 15회. `reverse1`과 `back1`에서 역순 16건과 중복·의도 72건을 별도 검산했다. `measured{,-2,-3}.log`에 열두 면 방향과 좌표 투영. 원판 밖 점은 `56242e5`로 추가 대조했다. 경계에서 중단 뒤 WebKit 클릭 누락은 빈 문서까지 재현. 전체 Python 121건 통과.
+- 도구와 외부 근거는 [연속 터치](research/touch.md) `4d21874`, [접힌 선](research/folds.md) `787e09c`, [실물과 디지털 오리기](research/evidence.md#21-오리는-동안-보이는-선과-펼쳤을-때-알아보는-손길)·[Cutfold](research/cutfold/README.md) `9618a92`, [직접 조작](research/web-play.md) `5a1359e`, 입력 좌표 `cf3aedd`, 중단 대조 `992831a`다.
+
+## 비교와 별도로 진행한 진단
+
+- Python 110건 통과. 웹 기본 검사 122건 통과 뒤 새 5건을 포함해 다시 확인했을 때 126/127. 기존 사전 합성 대조 `tests/editions.test.mjs:87`의 Chromium 파일 재로드가 이전 풀이를 읽었다. `.local/cut-lab/all-2.log` 원래 실패와 `.local/reed-storage/`에 별도 재현을 보존한다. 추가로 저장을 기대한 원본 조건 256회 중 2회, 계측한 파일 192회 중 4회에서 첫 재로드 시 새 내용이 사라졌다. 영구 삭제 여부는 미확인. 가상 HTTPS 192회는 0건. 숨은 필드와 다른 행의 글자가 겹쳐도 검증기가 통과하는 별도 문제를 재현했다. 0004 양쪽과 사전 예제에서 숨긴 제목이 있는 18개 대조 모두 새 검증기가 거부했다. 사전 관련 46건 통과, `8e8715d` 푸시. `tests/check_editions.mjs` 추가 파일·오프라인 가상 HTTPS 96쌍 중 파일 88회차 첫 재로드 누락, 후속 탭에는 남아 있었다. 전체 웹 검사 `.local/pine-lab/suite1.log` 152/154. 사전 검사 통과, 소리섬 WebKit `tests/soriseom.test.mjs:283` 제목·중앙 가림 한 건으로 상위와 함께 실패. 원검사 순서만 38회 재연 시 같은 실패가 없었으나 별도 조사 `.local/cedar-focus/`에서 키를 놓는 시점과 이후 실제 이동이 달랐다. 확대 및 회전 순서를 바꾸거나 작은 창에 선택 안내를 띄우면 초점과 이름이 계속 가려졌다. `.local/pine-lab/{check_focus,lineup-window}.mjs`, `row-focus.html` 등 임시 사본과 독립 대조 176회 후 [소리섬](research/airtime.md)의 선택과 이동을 고쳤다. `tests/check_lineup.mjs`의 2,100가지 상태에서 각각 3개 시점과 별도 배치 624건 확인. 전체 웹 재실행 `.local/pine-lab/suite2.log` 158/158. `a2ef902` 푸시. 처음 한 건의 정확한 원인은 미확인. 0010은 새로고침 보관 요구가 없다.
+- `.local/glass-sample/` 코드로 vm7에서 Android 17 창 PixelCopy와 게스트 자체 캡처를 다시 열어 각 기준색 25픽셀이 모두 일치함을 확인했다. 바깥 QMP PNG·PPM은 적청 반전. vm8의 `tests/fixtures/bars/` 16조합을 두 번 재생(`.local/pearl-device/measure8.py`와 `vm8/meter-{4..35}.png`). 상·하단 밝기 요청·대비 보정 반환은 32/32 일치. 실제 3버튼은 32회 모두 흰색, 배경 녹색값 25·205·244·249. 상단 시계는 지시대로 변함. 여기서만 관찰했다. 공개 SDK와 호스트의 창 접근자 해석 차이를 `--public-api`로 분리했다. 19건 통과, `d50ce33` 푸시. 가상 기기 실행 근거·재현 코드는 별도 정리 중이다.
 
 ## 0009 · 두 번 찍는 밤
 
@@ -40,10 +45,10 @@ python3 -B -m unittest discover -s tests
 - [Android 호스트](research/android/README.md#activity가-가로채는-터치와-화면에서-보이는-범위) 교정. Activity 차단, 창 배경, 그리기 요청, 재생성 시점과 빠른 글 선택을 나누어 14건 통과. 그림책 기존 입력 경로의 110장은 이전 파일과 같고 새 공통 테마와 입력에서도 110개 상태를 따로 확인했다. [익명 PNG 검사](research/repeat.md#android-원본-png) `097037e`, 136장 확인. Python 82건 통과.
 - 재개 전 인수인계는 `6578b2c`다. 아래의 과거 계획은 작성 당시 기준이다.
 
-## 다음 새 의뢰
+## 두 의뢰를 열기 전의 기록
 
 첫 번째는 스킬을 고정하고 원격에 반영한 뒤 열었다. `.local/pearl-letter/` 의뢰 `e58353168ddcd617d405609b0e7bfac3f247a71803f4cac050ab99a55d9809a7`, 별도 메모 `027c9c8160b93f979ec04046af15d9c1710b078f8ed201773373538a2fb7dc52`를 확인했다.
-두 번째 의뢰는 `.local/pine-letter/`에 있다. 의뢰 `cb5d8acbf60d86a6ee5ad843c9cc3f0d8a429c165e3a86fd6973a28ea99b1a68`, 별도 메모 `75a2887b5368e9e1161bb2ee0e05a16f9ae4bee6651bb94860cff18407949fb5`.
+두 번째 의뢰는 첫 의뢰를 닫은 뒤 `.local/pine-letter/`에서 열었다. 의뢰 `cb5d8acbf60d86a6ee5ad843c9cc3f0d8a429c165e3a86fd6973a28ea99b1a68`, 별도 메모 `75a2887b5368e9e1161bb2ee0e05a16f9ae4bee6651bb94860cff18407949fb5`.
 
 ## 지난 실행에서 완료한 세 작업
 

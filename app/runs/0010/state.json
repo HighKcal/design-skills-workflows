@@ -1,0 +1,28 @@
+{
+  "stage": "closed",
+  "id": "0010",
+  "inputs": {
+    "brief": "172c255c01d0af511fa4fd325992c147d4671f347d685e5fe3325bd7d82525ea",
+    "bench": "e5ad8c0658c06139f68a42aa962c7a4479e6cb9a37b5d532e07711bd262d9a6a",
+    "draft": "cb8dd9448a0e0ccefeef35f565af43dc6fac4ca93d45f1fc95a94cb22ca7e93a"
+  },
+  "baseline": null,
+  "started": "2026-12-28T04:02:39.987586+00:00",
+  "preview": "8697eb9ad1a6789eed3c103a9321ed1a5c2d3dc0edf0765b62a68abfa009dcb3",
+  "outputs": {
+    "before/out": "3834c7c2d357b2c4a5c9f0014c24ae2a2ce24863cd7f4fea47ebe26f00bad80b",
+    "before/views": "3029391c5ff72d9f88d384a215660762efd90e6a0dc1464efffcb26cc89fbe1c",
+    "after/out": "0672557ee326a0a47c923a6a42236a7208ced8341b1ac11a6fc9b9ebf49286a7",
+    "after/views": "be8417a47d15f2b38a6a5e6305aa33f9a6ff5d03bede16d1b9a899b9b997d5dc",
+    "pair": "d2309b55cc02e4483c6b920d6cc1eb630899bd02cd518e3d00c2d06acf09dff8"
+  },
+  "order": [
+    "before",
+    "after"
+  ],
+  "review": "55733983a401a41791e5ed24cdfe0ee535a27de31a2e5eb6c70bbeaaec39419e",
+  "decision": "hold",
+  "reason": "runs/0010/review.md의 네 작품 모두 필수 충족. B의 기념 화면과 수정·마감 장점은 두 쌍에 그쳤고 처음 오리고 펼치기에서는 상대를 바꾸면 선택이 달라졌다. 0009와 일관된 목적상 개선을 확인하지 못해 미사용 기준 유지.",
+  "next": "첫 노출 순서와 마지막 재제시를 분리해 대조한다. 같은 모양에 다른 이력으로 도착했을 때 직전 손질을 예고하는 효과와 비용을 별도 앱에서 시험한다.",
+  "ended": "2026-12-28T05:11:26.876310+00:00"
+}
