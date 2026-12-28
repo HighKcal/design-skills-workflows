@@ -4,6 +4,16 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## 기운 자리 · 청바지 한 벌의 수선 기록
+
+[3분 발표](examples/indigo/기운-자리.pptx) · [세 해의 수선](examples/indigo/세-해의-수선.pptx) · [한 벌의 4주](examples/indigo/한-벌의-4주.pptx) · [기록 예시](examples/indigo/4주-예시.pptx) · [Black Han Sans](examples/indigo/Black-Han-Sans.zip) · [진행법](examples/indigo/README.md)
+
+| 전체 수선량 | 자체 매장 한 곳당 평균 |
+| --- | --- |
+| [![노란 실 한 땀이 7% 앞에 놓인다](examples/indigo/denim-2.jpg)](examples/indigo/기운-자리.pptx) | [![같은 자리에서 실 한 땀을 더 뜬다](examples/indigo/denim-3.jpg)](examples/indigo/README.md) |
+
+누디진의 [공개 수선 실적](examples/indigo/source.md)에서 같은 해 같은 7%가 어떻게 반대 방향을 가리키는지 살펴본다. [손으로 기운 제목](examples/indigo/denim-1.jpg)에 [한 글자를 덧댄 뒤](examples/indigo/denim-8.jpg) 물음이 달라진다. [실과 숫자를 맞춰 본 세 가지 시안](examples/indigo/studio.md)을 비교했다.
+
 ## 마지막 차 · 야간 출고 회의
 
 [3분 발표](examples/dispatch/마지막-차.pptx) · [마지막 200개 · 한 장으로 검토](examples/dispatch/마지막-200개.pptx) · [인쇄용](examples/dispatch/출고표.pptx) · [IBM Plex Sans KR](examples/dispatch/IBM-Plex-Sans-KR.zip) · [시각별 계산과 전체 화면](examples/dispatch/README.md)
