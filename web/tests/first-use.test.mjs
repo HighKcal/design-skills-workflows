@@ -214,7 +214,13 @@ test('revisit preserves the reader’s pixels, stage boundaries and downloaded b
     other.find(r => r.route).route[0] = null
     assert.throws(() => commands(other), /unrecorded/)
     assert.throws(() => commands(rows.slice(0, -1)), /incomplete/)
-    const result = await replayVisit(relative(process.cwd(), dir))
+    const observed = []
+    const result = await replayVisit(relative(process.cwd(), dir), {
+      async afterFrame({page,name,stage}) {
+        observed.push([name,stage,await page.locator('#choose').innerText()])
+      }
+    })
+    assert.deepEqual(observed,[['001.png',-1,'A'],['002.png',1,'B'],['003.png',2,'B']])
     assert.match(result.dir, /^work\/rehearsal-[\w-]+\/visit-[\w-]+$/)
     try {
       assert.deepEqual(result.changed, [])
@@ -223,5 +229,34 @@ test('revisit preserves the reader’s pixels, stage boundaries and downloaded b
       assert.deepEqual(await read(dir), rows)
       assert.deepEqual((await read(result.dir)).filter(r => r.answer).map(r => r.answer), Array(4).fill('replay'))
     } finally { await rm(join(result.dir, '..'), { recursive: true, force: true }) }
+  })
+})
+
+test('the delivered selection and the next selection can legitimately differ', async () => {
+  await fixture(async (folder, write) => {
+    await write(plan)
+    const actions = ['answer first','c 22 22','answer use','c 22 90','c 22 22','answer recently received','answer done']
+    const dir = await firstUse(folder,async function* () { yield* actions }(),()=>{})
+    const rows = await read(dir)
+    const screens = [], attempts = []
+    const replayed = await replayVisit(relative(process.cwd(),dir),{
+      async afterFrame({page,name,stage}) {
+        if (stage===2) screens.push([name,await page.locator('#choose').innerText()])
+      },
+      async beforeAttempt({page,attempt,action}) {
+        attempts.push([attempt,action,await page.locator('#choose').innerText()])
+      }
+    })
+    try {
+      assert.deepEqual(screens,[['003.png','B'],['004.png','A']])
+      assert.deepEqual(attempts,[[2,'c 22 90','B'],[3,'c 22 22','B']])
+      const [download] = rows.filter(r=>r.file)
+      assert.equal(download.sha256,createHash('sha256').update('B 결과').digest('hex'))
+      assert.equal(download.after,2)
+      assert.equal(rows.find(r=>r.stage===2 && r.answer).screen,'004.png')
+      assert.equal(replayed.files,1)
+      assert.equal(replayed.pictures,4)
+      assert.deepEqual(await read(dir),rows)
+    } finally { await rm(join(replayed.dir,'..'),{recursive:true,force:true}) }
   })
 })

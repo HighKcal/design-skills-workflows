@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-28 03:15 UTC. **web/ 재개. 0004 closed · keep. 0005 making.** 기존 채택본·배포본 없음. 재개 시 web/ 변경과 스테이징이 없었고 원격과 로컬이 48178cf에서 일치했다. 네 회차 공개 이력이 모두 맞았다.
+2026-12-28 03:36 UTC. **web/ 재개. 0004 closed · keep. 0005 making.** 기존 채택본·배포본 없음. 재개 시 web/ 변경과 스테이징이 없었고 원격과 로컬이 48178cf에서 일치했다. 네 회차 공개 이력이 모두 맞았다.
 
 ## 결정과 근거
 
@@ -39,6 +39,13 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - 5d9d5d5와 e41beac 원격 확인. [뒤로 가기 복원](research/focus/restore/README.md)에서 B 선택이 복귀하면서 요약과 저장은 A에 남는 경우와 모두 A로 돌아오는 경우를 나눴다. 독립 제작과 재검산 각 374회·1,423개 파일. work/0005/main/rest-{1,2,3}.log. 실제 BFCache 복귀 미관찰. 같은 링크를 빠르게 누른 경우는 rapid1.log와 rapid2.log에서 두 구현과 일반 링크가 모두 같은 양상을 보였다.
 - 03:10 UTC 두 번째 쌍의 제작을 마치고 x2를 시작했다. y1-matrix-*.log와 y1-access-*.log의 96건과 별도 82경로에서 Chromium 복귀 문제를 확인했다. 치수선 표시 여부를 바꾼 96건은 y1guide-matrix-*.log다. y1-marks.log와 y1guide-marks.log에서 치수선을 켤 때만 어두운 띠의 위치 자동 판독이 크게 빗나갔다. 장애 신호와 제품 결함을 구분한다.
 - 별도 실험인 [같은 문서의 선택 복원](research/focus/restore/README.md)에서 선택이 방문 기록을 따라가는지 검산했다. work/0005/same-doc/check.jsonl과 main/same-{1,2}.jsonl이 일치했다. 36경로와 파일 144개씩이다. 워크플로우에 기록된 목표를 따로 확인하는 조건을 추가했다.
+
+- b8fa227 원격 확인. 03:27 UTC x2 보정 단계. runs/0005/checks 아래 단위 검사 Node 10개와 Python 9개 통과. 첫 쌍의 눈 위치와 겹침을 검토하는 첫 모음은 work/0005/main/fish1-sheets.log, 조립 안내창의 대조는 x1-instructions-*.log다. 전체 실행은 네 제작쌍이 끝나면 다시 한다.
+- work/0005/obscured에서 독립적으로 불투명한 표식이 이동을 감추는 경우를 확인했다. 제어 그림 960장에 대한 측정표와 표본 PNG 24장은 총괄의 두 번 실행에서도 같았다. 로컬 work/0005/main/obs1.tsv 및 obs2.tsv, work/0005/obscured-tMpmFG 및 obscured-U7MdJY다. work/0005/main/dry-m8i9YI는 **보정 전** 두 화면을 점검한 자료이며 검토에 쓰지 않는다.
+
+- x2는 03:30 UTC 완료, y2의 wren·fern이 그 순서로 제작 시작. 6개 원본 세 파일씩 전부 복사 전후 바이트 일치. work/0005/main/x2-matrix-*.log와 x2-access-*.log, 두 쌍의 x1end-instructions-*.log와 x2-instructions-*.log에 추가 경로 위치가 있다. Chromium 복귀 때 두 사이트 모두 표시와 파일이 달랐다. work/0005/main/x2-rapid{1,2}.log에서 빠른 연속 저장은 일반 링크와 함께 확인했다.
+- work/0005/ledger-audit의 독립 검산에서 장면 표식만 맞는 경우와 원표를 잘못 옮긴 경우를 확인했다. 실제 배정 전 각 장면의 선택과 표준 파일을 대조하고, 공개 전 reading.py --brief --compare로 v의 원표도 대조한다. 검사 Python 12개 통과. n의 의뢰별 역할 안에는 순서가 치우쳐 있어 효과를 따로 볼 수 없다.
+- [조작 재현](research/verify-visit.mjs)에 파일을 요청하기 직전과 화면을 본 직후의 선택을 구별하는 검산을 추가했다. work/0005/main/reader-replay3.log의 11건과 practice2.log에서 5개 합성 경로를 확인했다. 한 경로에서 여울 파일을 받은 뒤 물수제비를 눌러, 파일만 맞고 답변 때의 선택은 다르게 했다. 실제 판독에 포함하지 않는다.
 
 ## 재개 절차
 

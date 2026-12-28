@@ -59,7 +59,7 @@ const regular = async path => {
 const events = async path => (await readFile(await regular(join(path, 'events.jsonl')), 'utf8'))
   .trim().split('\n').map(line => JSON.parse(line))
 
-export async function replayVisit(folder) {
+export async function replayVisit(folder, inspectReplay) {
   assert.match(folder, /^work\/(?:[\w-]+\/)+visit-[\w-]+$/)
   const original = await regular(resolve(folder))
   const base = dirname(original)
@@ -78,7 +78,7 @@ export async function replayVisit(folder) {
     await copyFile(join(files, entry.name), join(site, entry.name))
   }
   const dir = await firstUse(relative(process.cwd(), parent),
-    async function* () { yield* send }(), () => {})
+    async function* () { yield* send }(), () => {}, inspectReplay)
   const replayed = await events(dir)
   assert.equal(replayed.at(-1)?.complete, true, 'replay stopped')
   assert.deepEqual(evidence(replayed), initial, 'downloads, actions or stages changed')

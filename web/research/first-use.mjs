@@ -53,7 +53,7 @@ async function readPlan(base) {
   return { viewport: { width, height: width === 390 ? 844 : 900 }, start, stages }
 }
 
-export async function firstUse(folder, commands, print = console.log) {
+export async function firstUse(folder, commands, print = console.log, inspectReplay = {}) {
   assert.match(folder, /^work\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*$/)
   const base = await outputFolder(folder)
   const { viewport, start, stages } = await readPlan(base)
@@ -110,6 +110,9 @@ export async function firstUse(folder, commands, print = console.log) {
           const name = String(++count).padStart(3, '0') + '.png'
           await writeFile(join(dir, name), png, { flag: 'wx' })
           await report({ stage, name, actions, route })
+          // The presentation CLI never supplies this. Inspect a replay only after
+          // the frame has been saved, without adding fields to the reader's record.
+          if (inspectReplay.afterFrame) await inspectReplay.afterFrame({ page, name, stage })
           return name
         }
         const show = name => print(relative(process.cwd(), join(dir, name)))
@@ -145,6 +148,9 @@ export async function firstUse(folder, commands, print = console.log) {
             for (const step of steps) {
               sequence++
               if (mode === 'receive' && (verb(step) === 'c' || /^key\s+(Enter|Space)$/.test(step.trim()))) {
+                if (inspectReplay.beforeAttempt) {
+                  await inspectReplay.beforeAttempt({ page, stage, attempt: sequence, action: routeStep(step) })
+                }
                 trigger = sequence
                 await report({ stage, attempt: sequence, action: verb(step) })
               }
