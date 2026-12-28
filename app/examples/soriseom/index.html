@@ -121,11 +121,45 @@ footer button:focus-visible {outline-color:#ffe095}
   .schedule .tag {display:flex; align-items:center; gap:4px; font-size:0.8125rem; font-weight:600}
   .schedule [aria-pressed=true] .tag {color:inherit}
   .schedule .art {width:72px}
-  .schedule .select {width:25px; height:25px; right:13px; bottom:12px}
+  .schedule .select {width:25px; height:25px; right:13px; top:12px; bottom:auto}
+  .schedule .name {margin-right:36px}
   .event .name {overflow-wrap:anywhere}
 }
-@media (max-height:370px) {
-  footer {padding-block:6px}
+@media (max-height:520px) {
+  main {min-height:0}
+  header {padding-block:6px}
+  footer {padding-block:6px calc(6px + env(safe-area-inset-bottom))}
+  @container page (width < 15.25em) {
+    header {display:grid; grid-template-columns:1fr auto; row-gap:2px}
+    header nav {grid-area:1 / 2 / 3 / 3}
+    header h1, header time {line-height:1.15}
+  }
+  @container page (width >= 14.5em) and (width < 18.5em) {
+    footer .picks:has(#notice:not(:empty)) {order:0; flex:1}
+    footer:has(#notice:not(:empty)) {flex-wrap:nowrap}
+  }
+  /* Keep both the illustration and the performance details in a short window. */
+  @container program (width >= 11.75em) and (width < 18em) {
+    .gallery .event, .schedule .event {
+      display:grid; grid-template-columns:37% minmax(0,1fr) 25px; align-items:center;
+      column-gap:.5em; row-gap:.08em;
+    }
+    .gallery .art {grid-area:1 / 1 / 4 / 2; margin:0}
+    .gallery .name {grid-area:1 / 2}
+    .gallery .select {grid-area:1 / 3; align-self:center; margin:0}
+    .gallery .hours {grid-area:2 / 2 / 3 / -1}
+    .gallery .tag {grid-area:3 / 2 / 4 / -1}
+    .schedule .event {grid-template-columns:minmax(0,1fr) 28% 25px; padding-block:5px}
+    .schedule .art {width:100%}
+    .schedule .select {position:static; align-self:start; margin-top:.25em}
+    .schedule .name {margin:0}
+  }
+}
+@media (max-height:400px) {
+  @container program (width >= 18em) and (width < 23em) {
+    .schedule .select {top:13px; bottom:auto}
+    .schedule .name {margin-right:28px}
+  }
 }
 @media (max-width:370px) {
  header {gap:8px}
@@ -294,6 +328,34 @@ function card(show, i, chart) {
     </span>
   </button>`;
 }
+function reveal(card) {
+  const area = main.getBoundingClientRect();
+  const box = card.getBoundingClientRect();
+  const room = area.height - 12;
+  let target = box;
+  if (box.height > room) {
+    // Retain the title, choice and time together before cropping the poster.
+    target = card.querySelector('.name').getBoundingClientRect();
+    for (const part of ['.select', '.hours', '.tag']) {
+      const r = card.querySelector(part).getBoundingClientRect();
+      if (!r.height) continue;
+      const top = Math.min(target.top, r.top), bottom = Math.max(target.bottom, r.bottom);
+      if (bottom - top <= room) target = {top,bottom};
+    }
+  }
+  const offset = target.top < area.top+6 ? target.top - area.top - 6 :
+    Math.max(0, target.bottom - area.bottom + 6);
+  if (offset) main.scrollTop += offset;
+}
+main.addEventListener('focusin', e => {
+  if (e.target.matches('.event:focus-visible')) reveal(e.target);
+});
+
+// A focused button can move when the list grows without a new Tab event.
+const follow = new ResizeObserver(() => {
+  const card = main.querySelector('.event:focus-visible');
+  if (card) reveal(card);
+});
 function render() {
   const chart = location.hash !== '#two';
   for (const a of document.querySelectorAll('nav a')) {
@@ -310,10 +372,13 @@ function render() {
       ${series(9,i => `<span class="tick ${i%2 ? 'half' : ''}" aria-hidden="true" style="top:${i*12.5}%">${16+Math.floor(i/2)}:${i%2 ? '30' : '00'}</span>`)}
       ${cards}
     </div>` : `<div class="gallery">${cards}</div>`;
+  follow.disconnect();
+  follow.observe(main);
+  follow.observe(main.querySelector('.schedule, .gallery'));
   const recent = [...chosen].pop();
-  if (recent === undefined) main.scrollTop = 0;
-  else main.querySelector('[data-index="' + recent + '"]').scrollIntoView({block:'nearest'});
   update();
+  if (recent === undefined) main.scrollTop = 0;
+  else reveal(main.querySelector('[data-index="' + recent + '"]'));
 }
 function update() {
   for (const el of main.querySelectorAll('.event')) {
@@ -340,9 +405,11 @@ main.addEventListener('click', e => {
   if (chosen.has(id)) chosen.delete(id);
   else if (chosen.size === 2) {
     notice.textContent = '하나를 다시 눌러 빼세요';
+    if (el.matches(':focus-visible')) reveal(el);
     return;
   } else chosen.add(id);
   update();
+  if (el.matches(':focus-visible')) reveal(el);
 });
 clear.addEventListener('click', () => {
   const last = [...chosen].pop();
@@ -351,7 +418,7 @@ clear.addEventListener('click', () => {
   const back = main.querySelector('[data-index="' + last + '"]');
   if (back) {
     back.focus({preventScroll:true});
-    back.scrollIntoView({block:'nearest'});
+    reveal(back);
   }
 });
 window.addEventListener('hashchange', render);

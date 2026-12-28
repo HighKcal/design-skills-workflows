@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { engines, mobile, inspectAxe, inspectLayout, stressText } from '../research/mobile.mjs';
+import { cardFrames, shownAfterKey, verifyLayout } from '../research/cases/lineup-window.mjs';
+import { engines, mobile, inspectAxe, stressText } from '../research/mobile.mjs';
 
 const target = 'examples/soriseom/index.html';
 const views = ['one','two'];
@@ -28,45 +29,6 @@ async function verifySelection(page, indices) {
   assert.deepEqual(await picked.evaluateAll(nodes => nodes.map(n => Number(n.dataset.index))), indices);
   assert.equal(await page.locator('#count').textContent(), String(indices.length));
   assert.equal(await page.locator('#clear').isDisabled(), !indices.length);
-}
-async function verifyLayout(page, width, allVisible) {
-  const result = await inspectLayout(page);
-  assert.equal(result.width, width);
-  assert.equal(result.overflow, 0);
-  assert.deepEqual(result.small, []);
-  if (allVisible) {
-    assert.deepEqual(result.clipped, []);
-    assert.deepEqual(result.covered, []);
-  }
-  const info = await page.evaluate(() => {
-    const root = document.querySelector('main');
-    const cards = Array.from(document.querySelectorAll('.event'));
-    const boxes = cards.map(n => n.getBoundingClientRect());
-    const intersection = (a,b) => a.right > b.left+.1 && b.right > a.left+.1 &&
-      a.bottom > b.top+.1 && b.bottom > a.top+.1;
-    return {
-      scroll: Math.max(0,root.scrollHeight-root.clientHeight),
-      sideways: root.scrollWidth - root.clientWidth,
-      sizes: boxes.every(b => b.width >= 44 && b.height >= 44),
-      overlaps: boxes.some((b,i) => boxes.slice(i+1).some(c => intersection(b,c))),
-      jam: cards.some(card => {
-        const parts = [...card.querySelectorAll('.name,.art,.hours,.select,.tag')]
-          .filter(p => p.getClientRects().length).map(p => p.getBoundingClientRect());
-        return parts.some((r,i) => parts.slice(i+1).some(s => intersection(r,s)));
-      }),
-      outside: cards.some((card,i) => [...card.querySelectorAll('.name,.art,.hours,.select,.tag')].some(part => {
-        if (!part.getClientRects().length) return false;
-        const box = boxes[i], r = part.getBoundingClientRect();
-        return box.left>r.left+.5 || box.right<r.right-.5 || box.top>r.top+.5 || box.bottom<r.bottom-.5;
-      })),
-    };
-  });
-  if (allVisible) assert.equal(info.scroll, 0);
-  assert.equal(info.sideways,0);
-  assert.equal(info.jam,false);
-  assert.equal(info.sizes, true);
-  assert.equal(info.overlaps, false);
-  assert.equal(info.outside, false);
 }
 // The fixed header and footer are outside the scroller. Check each previously hidden
 // label only when its text is in view and axe actually evaluates the same DOM node.
@@ -172,7 +134,12 @@ async function exercise(page, view) {
 
 async function visibleCard(page, index, keyboard = false) {
   const card = page.locator('.event').nth(index);
-  if (!keyboard) await card.evaluate(el => el.scrollIntoView({block:'center'}));
+  if (keyboard) {
+    const frames = await cardFrames(card);
+    assert.ok(shownAfterKey(frames), JSON.stringify({index,frames}));
+    return;
+  }
+  await card.evaluate(el => el.scrollIntoView({block:'center'}));
   const visible = await card.evaluate(el => {
     const r = el.getBoundingClientRect(), area = el.closest('main').getBoundingClientRect();
     const x = r.left + r.width / 2;
@@ -184,7 +151,7 @@ async function visibleCard(page, index, keyboard = false) {
       focused: document.activeElement === el,
     };
   });
-  assert.ok(visible.center && visible.label && (!keyboard || visible.focused),
+  assert.ok(visible.center && visible.label,
     JSON.stringify({index,keyboard,visible}));
 }
 
@@ -284,6 +251,7 @@ for (const [name,engine] of Object.entries(engines)) {
           }
           await page.keyboard.press('Enter');
           await verifySelection(page,[0,5]);
+          await visibleCard(page,5,true);
           await page.locator('.event').nth(1).tap();
           await verifySelection(page,[0,5]);
           const notice = await page.locator('#notice').boundingBox();
@@ -294,6 +262,64 @@ for (const [name,engine] of Object.entries(engines)) {
           assert.deepEqual(issues,[]);
           await context.close();
         }
+      }
+    });
+    await t.test('초점을 옮긴 뒤 확대하거나 눕혀도 보고 있는 공연을 선택한다',async()=>{
+      for (const [width,height,factor,turn] of [[390,844,1.3,false],[390,844,2,false],
+             [320,568,2,true],[390,844,2,true]]) for (const view of views) {
+        const {context,page,issues}=await mobile(browser,target,{width,height,reducedMotion:'reduce'});
+        try {
+          await navigate(page,view);
+          if (turn) await stressText(page,factor);
+          await page.locator('.event').first().focus();
+          await page.keyboard.press('Space');
+          for (let i=1;i<=4;++i) await page.keyboard.press('Tab');
+          await visibleCard(page,4,true);
+          if (turn) await page.setViewportSize({width:height,height:width});
+          else await stressText(page,factor);
+          await visibleCard(page,4,true);
+          await page.keyboard.press('Enter');
+          await verifySelection(page,[0,4]);
+          await visibleCard(page,4,true);
+          await page.keyboard.press('Tab');
+          await visibleCard(page,5,true);
+          await page.keyboard.press('Enter');
+          await verifySelection(page,[0,4]);
+          await visibleCard(page,5,true);
+          const notice=await page.locator('#notice').boundingBox();
+          assert.ok(notice.height && notice.y+notice.height<=page.viewportSize().height+.5);
+          assert.deepEqual(issues,[]);
+        } finally {await context.close();}
+      }
+    });
+    await t.test('화면 밖의 초점과 가림, 잘못된 공연을 선택한 경우를 구별한다',async()=>{
+      for (const cause of ['moved','covered','redirected']) {
+        const {context,page,issues}=await mobile(browser,target,{width:390,height:844,reducedMotion:'reduce'});
+        try {
+          await navigate(page,'two');
+          const cards=page.locator('.event');
+          await cards.first().focus();
+          await page.keyboard.press('Space');
+          for (let i=1;i<=4;++i) await page.keyboard.press('Tab');
+          await visibleCard(page,4,true);
+          const targetCard=cards.nth(4);
+          if (cause==='moved') await targetCard.evaluate(el=>el.style.transform='translateY(-300vh)');
+          else if (cause==='covered') await page.evaluate(()=>{
+            const cover=document.createElement('div');
+            cover.style.cssText='position:fixed;inset:0;background:white;z-index:100';
+            document.body.append(cover);
+          });
+          else await cards.nth(3).focus();
+          const frames=await cardFrames(targetCard);
+          assert.equal(shownAfterKey(frames),false);
+          for (const f of frames) {
+            assert.equal(f.focus,cause!=='redirected');
+            if (cause!=='redirected') assert.ok(!f.center && !f.title);
+          }
+          await page.keyboard.press('Enter');
+          await verifySelection(page,[0,cause==='redirected'?3:4]);
+          assert.deepEqual(issues,[]);
+        } finally {await context.close();}
       }
     });
   });
