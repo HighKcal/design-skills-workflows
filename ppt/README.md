@@ -4,6 +4,16 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## 좌석도 날아간다 · 핀에어 2024년 운송 실적
+
+[**한국어 강연 10장**](examples/air/좌석도-날아간다.pptx) · [전 노선 한 장](examples/air/전-노선.pptx) · [유럽 노선 한 장](examples/air/유럽-노선.pptx) · [열 장 보기와 진행법](examples/air/README.md)
+
+| 1. 빈 의자가 떠오른다 | 8. 손님이 한 명 더 온다면 |
+| --- | --- |
+| [![하늘에 떠 있는 파란 좌석과 흰 종이 구름](examples/air/flight-1.jpg)](examples/air/좌석도-날아간다.pptx) | [![왼쪽은 짧은 구간 두 자리, 오른쪽은 3천 킬로미터를 혼자 가는 승객](examples/air/flight-8.jpg)](examples/air/README.md) |
+
+[연간 실적](examples/air/source.md)을 읽다 두 번 가상 노선에 올라탄다. 좌석 밑의 노란 띠는 PowerPoint 차트다. [의자와 막대가 만나는 세 가지 시안](examples/air/studio.md)을 비교했다.
+
 ## Low Season · 베라가 보고 있는 것
 
 [영문 영화 제안서](examples/lido/Low-Season.pptx) · [편집실에 둘 한 장](examples/lido/Six-seconds.pptx) · [Instrument Serif](examples/lido/Instrument-Serif.zip) · [한국어 안내와 전 장](examples/lido/README.md)
