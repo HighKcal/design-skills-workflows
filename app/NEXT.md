@@ -1,21 +1,28 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-28 02:05 UTC · `app/` · 0009 제작 전 교정 중 · 마지막 0008 closed · 기준은 제작 스킬 미사용
+2026-12-28 03:24 UTC · `app/` · 0009 closed / hold · 기준은 제작 스킬 미사용
 
 **사용자 요청으로 연구를 재개했다.** [다섯 번째 후보](draft/design-app-flows/SKILL.md) `91cf041` 지문 `cb8dd9448a0e0ccefeef35f565af43dc6fac4ca93d45f1fc95a94cb22ca7e93a`. [변경 근거와 새 비교 계획](research/iterations.md#다섯-번째-후보)을 고정했다. 아직 채택하지 않았다.
 
 ## 다음 행동
 
-1. 재개 시 루트 `AGENTS.md`, 앱 변경과 스테이징, [지시문 v2.7](App_Design_Workflow.txt)을 먼저 확인한다. 아래 명령으로 진행 중인 회차와 지문을 대조한다. [0008](runs/0008/result.md)은 닫혔다. 직전 동결본은 네 번째 후보이므로 새 후보와 다르다.
-2. 첫 의뢰 `pearl-letter`를 확인했다. 야시장 두 색 엽서 앱이다. `.local/pearl-lab/`에서 시험 호스트와 입력을 교정했다. 두 폰을 별도 JVM에서 열어 같은 크기의 재생성을 보고, 크기 전환은 분리한다. `.local/{pumice-host,glaze-control,flute-criteria}/notes.md`에 독립 교정 기록이 있다. `pine-letter`는 다음 독립 비교까지 열지 않는다. 두 의뢰 모두 같은 후보와 미사용을 [두 작품씩 제작](research/repeat.md)해 비교한다.
-3. 0009부터는 실제 의뢰를 읽은 뒤 목적과 필수조건, 상대를 바꿔 볼 범위와 생략 조건을 제작 전에 보존한다. [검산기](research/repeat.py)에 넣을 기준을 결과를 보고 바꾸지 않는다. 새 요구가 도착하면 우선한다.
+1. 루트 `AGENTS.md`, 앱 변경과 스테이징, [지시문 v2.7](App_Design_Workflow.txt)을 먼저 확인한다. 아래 명령으로 회차와 지문을 대조한다. 사용자 요청이 오면 우선한다.
+2. [0009](runs/0009/result.md) 평가와 결정은 끝났다. 중복 제작·재배정하지 않는다. 공개 자료로 `.local/postcard-WO63oUi8/`에 새로 빌드했다. 네 작품의 원본 재생 496장, 분리 재생 960장과 입력·화면 기록, 그림 검토용 견본 및 APK 프로젝트가 각각 최초 기록과 같다. 서명된 APK·임시 파일·검토 계획은 게시하지 않는다.
+3. 다음은 책방 오리기 앱이다. 03:20 UTC에 두 번째 의뢰와 메모의 지문을 확인한 뒤 열었다. `.local/{snow-touch,snow-shape,snow-voice}/`에 입력, 도형, 실제 사용 관찰을 분리해 교정한다. 현재 0010 제작 전이다. 같은 후보를 유지하고 기준은 미사용, 조건마다 독립 제작 두 작품씩이다. [교차 대조](research/repeat.md), 반대 순서별 독립 검토와 과제에 맞는 실행으로 확인한다. 필수사항과 우선순위, 반례는 제작 전에 고정한다.
+4. 별도 전체 시스템 진단은 `.local/pearl-device/`이다. QEMU 10.2.1, KVM, BlissOS 20.2 Vanilla 20261128 Android 17. vm1…5 종료. vm6(360×640, DPI=160, 상태·하단 28·48px, 3버튼)에서 네 개의 시험 APK 모두 설치, 8회씩 터치, 교대 뒤 첫 화면 4개 본문 일치. 편집 복귀 버튼 표현 차이 2건과 내비게이션 흰색 아이콘을 별도 진단한다. 호스트 네트워크와 쓰기 가능한 외부 저장소 없이 진행했다. vm6도 종료. 별도의 색판은 창에서 맞아도 QMP PNG·PPM에서 적청 반전. vm5는 120dpi였다. 미완료 진단은 별도 보관하고 Android 15 결과에 섞지 않는다.
 
 ```bash
 python3 -B lab.py status
-python3 -B -m research.checkpoint
-python3 -B -m research.archive 0008
+python3 -B -m research.checkpoint --frozen 0009
+python3 -B -m research.archive 0009
 python3 -B -m unittest discover -s tests
 ```
+
+## 0009 · 두 번 찍는 밤
+
+- [첫 의뢰 네 작품](runs/0009/result.md) 모두 필수 결과를 충족했다. 360×640·412×892에서 24개 단일 전이, 편집과 인계의 종이 영역 64쌍, 같은 프로세스 재생성과 크기 변경 등 총 496장. [판 분리](research/cases/separations.py)로도 전체 렌더 64장 일치. [한 줄 버튼의 최소 재현](research/android/README.md#눌리는데-글자가-보이지-않는-버튼) `4ccd7a6`, [교차 위치](research/pigments.md) `8bf8dba`. Python 기본 검사 100건 통과.
+- [검토 기록](runs/0009/review.md)은 독립 AI 26명. 반대 순서 제품·그림·직접 사용, 구현 별도 검토. 예상 첫 터치 16개 모두 직전 편집 조합, 직접 사용 16번 모두 8탭으로 완료. A가 후보, B가 미사용이다. 첫 판독은 AAAA여도 제품 BBBA, 그림 ??BB, 선택·수정 BB?A, 판 확인·교대 AAA?로 종합 판단이 달라졌다. 채택 보류.
+- 제작자와 검토자별 보관 위치는 `.local/pearl-lab/packets.py`, 검토 지시 원문은 `.local/quiet-reading/`이다. 첫 짝 B1→A1, 둘째 A2→B2. `.local/{tile-even,stone-flour}/notes.md`에서 연타 직후의 초기화와 23·24px 경계를 재현했다. [작은 그림과 실제 효과](research/evidence.md#19-작은-그림을-보고-고르는-것과-큰-그림에서-확인하는-것) `a39d9d8`와 함께 후속 과제다.
 
 ## 이번 재개에서 완료한 작업
 
@@ -28,7 +35,7 @@ python3 -B -m unittest discover -s tests
 ## 다음 새 의뢰
 
 첫 번째는 스킬을 고정하고 원격에 반영한 뒤 열었다. `.local/pearl-letter/` 의뢰 `e58353168ddcd617d405609b0e7bfac3f247a71803f4cac050ab99a55d9809a7`, 별도 메모 `027c9c8160b93f979ec04046af15d9c1710b078f8ed201773373538a2fb7dc52`를 확인했다.
-두 번째 미열람 의뢰는 `.local/pine-letter/`에 있다. 의뢰 `cb5d8acbf60d86a6ee5ad843c9cc3f0d8a429c165e3a86fd6973a28ea99b1a68`, 별도 메모 `75a2887b5368e9e1161bb2ee0e05a16f9ae4bee6651bb94860cff18407949fb5`.
+두 번째 의뢰는 `.local/pine-letter/`에 있다. 의뢰 `cb5d8acbf60d86a6ee5ad843c9cc3f0d8a429c165e3a86fd6973a28ea99b1a68`, 별도 메모 `75a2887b5368e9e1161bb2ee0e05a16f9ae4bee6651bb94860cff18407949fb5`.
 
 ## 지난 실행에서 완료한 세 작업
 

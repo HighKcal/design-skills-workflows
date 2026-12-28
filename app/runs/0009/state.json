@@ -1,0 +1,28 @@
+{
+  "stage": "closed",
+  "id": "0009",
+  "inputs": {
+    "brief": "90718b0a5e7924a5047cc5dca7630c9b4b61b8e8eeb58de7a3f8f5a2272d60ab",
+    "bench": "f3b05b10a04b1ae3ffd40b10feba1bb7429b5ff24cfb1f616fbf7691b153e811",
+    "draft": "cb8dd9448a0e0ccefeef35f565af43dc6fac4ca93d45f1fc95a94cb22ca7e93a"
+  },
+  "baseline": null,
+  "started": "2026-12-28T02:06:33.824296+00:00",
+  "preview": "675310c429da26162cee413302dacbbf1613864e2f38c31814ad609226b28d3d",
+  "outputs": {
+    "after/out": "69370e943d6c581ea8eb395953ee169cc7a367bc6234f05aca6f67fb75980071",
+    "after/views": "9b1a9f6bdd4a266aa8a01c13be53c66cf6e405accd96d68096438216ec6a338a",
+    "before/out": "2d6910d655abc4bd024589a755cb903d162392b115acde18d7d8eb58a7fa6b7f",
+    "before/views": "6d8556d494bade06228f44f584d24d260744a0f77937fa1124c07ded40365f2c",
+    "pair": "70fc80dca1bf2d6a26b98fb2656920364520f0a39af8cbd3d4453a6136f36bff"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "9a7331dd1df7928eca0dd9623a99a78c0eef3ac58063aba88f22f5e47f0c7023",
+  "decision": "hold",
+  "reason": "review.md의 네 작품 모두 필수 결과 충족. A(다섯 번째 후보)는 첫 판독 네 쌍에서 일치했지만 교대까지 하면 한 쌍이 갈렸다. 제품 BBBA, 그림 ??BB, 선택·수정 BB?A, 판 확인·교대 AAA?에서 우선순위와 미확인을 넘어서는 반복 우세가 없다.",
+  "next": "기준은 미사용으로 둔다. 같은 후보로 보관해 둔 두 번째 의뢰를 처음 열어 조건마다 두 작품씩 새로 비교한다. 같은 자리의 연타와 의도한 즉시 수정은 별도 시험한다.",
+  "ended": "2026-12-28T03:16:30.764664+00:00"
+}
