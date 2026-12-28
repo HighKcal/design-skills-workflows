@@ -35,6 +35,17 @@ public class MainActivity extends Activity {
             b.putString("words", words);
             return b;
         }
+        // Preserve the exact draft. Reading, comparison and the last readable line
+        // depend on whether something besides separators or format marks remains.
+        int lastSpoken() {
+            for (int end = words.length(); end > 0; ) {
+                int c = words.codePointBefore(end);
+                end -= Character.charCount(c);
+                if (!Character.isWhitespace(c) && !Character.isSpaceChar(c) &&
+                        !Character.isISOControl(c) && Character.getType(c) != Character.FORMAT) return end;
+            }
+            return -1;
+        }
         String description() {
             return NAMES[friend] + "가 달에게 " + NAMES[gift+3] + (gift == 1 ? "을" : "를") + " 건네고 있어요.";
         }
@@ -43,7 +54,7 @@ public class MainActivity extends Activity {
     private Page last = new Page(0, 0, "내 꿈을 반 나눠 줄게.");
     private Page draft = last;
     private Mode mode = Mode.EDIT;
-    private boolean wide, large, compact;
+    private boolean wide, large, compact, shortWindow, shortSpread;
     private float density;
     private FrameLayout frame;
     private Insets controls = Insets.NONE;
@@ -61,6 +72,9 @@ public class MainActivity extends Activity {
     private boolean shared;
     private int start = draft.words.length(), end = start, composing = -1, until = -1;
     private int focus = -1, pageY, trayY, editorY, readY;
+    private int compareFocus = -1, copyY;
+    private boolean keyboard;
+    private LinearLayout strip;
 
     private int dp(float n) { return Math.round(n * density); }
     private static LinearLayout.LayoutParams flex(int w, int h, float weight) {
@@ -76,7 +90,12 @@ public class MainActivity extends Activity {
     private ScrollView scroll(View body) {
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
-        scroll.setVerticalScrollBarEnabled(false);
+        scroll.setVerticalScrollBarEnabled(shortSpread || mode == Mode.RETURN);
+        if (scroll.isVerticalScrollBarEnabled()) {
+            scroll.setScrollbarFadingEnabled(false);
+            scroll.setScrollBarSize(dp(3));
+            scroll.setVerticalScrollbarThumbDrawable(paper(body == story ? BUTTER : BERRY, 0, 2, 0));
+        }
         scroll.addView(body, FULL, AUTO);
         return scroll;
     }
@@ -107,16 +126,37 @@ public class MainActivity extends Activity {
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
         density = getResources().getDisplayMetrics().density;
+        // In short landscape windows the keyboard may leave room for only one row.
         int width = getResources().getConfiguration().screenWidthDp;
-        wide = width >= 680;
+        shortWindow = getResources().getConfiguration().screenHeightDp <= 480;
+        shortSpread = width >= 560 && shortWindow;
+        wide = width >= 680 || shortSpread;
         large = getResources().getConfiguration().fontScale >= 1.3f;
-        compact = width < 355 || large;
+        compact = width < 355 || large || shortSpread;
         frame = new FrameLayout(this) {
             private final Paint sky = new Paint();
             @Override protected void onMeasure(int widthSpec, int heightSpec) {
                 if (tray != null && !wide && MeasureSpec.getMode(heightSpec) == MeasureSpec.EXACTLY)
                     fitEditor(MeasureSpec.getSize(heightSpec) - pageBars);
+                if (strip != null && !wide) {
+                    // Keep a line for typing. The actions return as the keyboard closes.
+                    int room = MeasureSpec.getSize(heightSpec) - getPaddingTop() - getPaddingBottom();
+                    boolean enough = true;
+                    if (keyboard) {
+                        int width = MeasureSpec.getSize(widthSpec) - getPaddingLeft() - getPaddingRight();
+                        strip.measure(MeasureSpec.makeMeasureSpec(Math.max(0, width), MeasureSpec.EXACTLY),
+                                      MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
+                        int line = words.getLineHeight() + words.getPaddingTop() + words.getPaddingBottom();
+                        enough = room >= strip.getMeasuredHeight() + Math.max(dp(56), line);
+                    }
+                    strip.setVisibility(enough ? VISIBLE : GONE);
+                }
                 super.onMeasure(widthSpec, heightSpec);
+                if (wide && tray != null) {
+                    int first = choices[0].getMeasuredHeight() + questions[0].getMeasuredHeight();
+                    boolean fits = !keyboard || trayScroll.getMeasuredHeight() >= first;
+                    trayScroll.setVisibility(fits ? VISIBLE : INVISIBLE);
+                }
             }
             @Override protected void onDraw(Canvas canvas) {
                 super.onDraw(canvas);
@@ -139,6 +179,7 @@ public class MainActivity extends Activity {
                 v.requestLayout();
             }
             Insets bars = Insets.max(edges, i.getInsets(WindowInsets.Type.ime()));
+            keyboard = bars.bottom > edges.bottom;
             v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
             // The keyboard can take far more space than the system buttons.
             Insets nav = Insets.min(i.getInsets(WindowInsets.Type.navigationBars()),
@@ -167,6 +208,8 @@ public class MainActivity extends Activity {
                 trayY = saved.getInt("tray");
                 editorY = saved.getInt("editor");
                 readY = saved.getInt("read");
+                compareFocus = saved.getInt("compareFocus", -1);
+                copyY = saved.getInt("copy");
             }
         }
         getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
@@ -177,6 +220,10 @@ public class MainActivity extends Activity {
     private void remember() {
         if (words == null) {
             readY = paperScroll.getScrollY();
+            if (mode == Mode.RETURN) {
+                compareFocus = stops.indexOf(frame.findFocus());
+                copyY = trayScroll == null ? 0 : trayScroll.getScrollY();
+            }
             return;
         }
         focus = stops.indexOf(frame.findFocus());
@@ -204,6 +251,8 @@ public class MainActivity extends Activity {
         out.putInt("tray", trayY);
         out.putInt("editor", editorY);
         out.putInt("read", readY);
+        out.putInt("compareFocus", compareFocus);
+        out.putInt("copy", copyY);
         super.onSaveInstanceState(out);
     }
 
@@ -219,7 +268,8 @@ public class MainActivity extends Activity {
     private void ask() {
         if (draft.equals(last)) return;
         remember();
-        readY = 0;
+        readY = copyY = 0;
+        compareFocus = -1;
         mode = Mode.RETURN;
         display();
     }
@@ -233,6 +283,14 @@ public class MainActivity extends Activity {
         else if (mode == Mode.READ) openPage(Mode.EDIT);
         else if (!last.equals(draft)) ask();
         else finish();
+    }
+    private boolean canFocus(View target) {
+        if (!target.isShown() || !target.isEnabled()) return false;
+        if (target instanceof ScrollView)
+            return target.canScrollVertically(-1) || target.canScrollVertically(1);
+        if (target instanceof Tile)
+            return target.getHeight() <= (wide ? trayScroll : paperScroll).getHeight();
+        return true;
     }
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
         if (e.getKeyCode() == KeyEvent.KEYCODE_ESCAPE && e.hasNoModifiers()) {
@@ -248,11 +306,22 @@ public class MainActivity extends Activity {
                 for (int i = 0; i < stops.size(); i++) {
                     at = (at + step + stops.size()) % stops.size();
                     View target = stops.get(at);
-                    if (target.isShown() && target.isEnabled() && target.requestFocusFromTouch()) {
-                        target.requestRectangleOnScreen(new Rect(0, 0, target.getWidth(), target.getHeight()), true);
+                    if (canFocus(target) && target.requestFocusFromTouch()) {
+                        if (!(target instanceof ScrollView))
+                            target.requestRectangleOnScreen(new Rect(0, 0, target.getWidth(), target.getHeight()), true);
                         break;
                     }
                 }
+            }
+            return true;
+        }
+        // On the comparison page each column may scroll independently.
+        if (mode == Mode.RETURN && e.hasNoModifiers() &&
+                (e.getKeyCode() == KeyEvent.KEYCODE_PAGE_DOWN || e.getKeyCode() == KeyEvent.KEYCODE_PAGE_UP)) {
+            if (e.getAction() == KeyEvent.ACTION_DOWN) {
+                ScrollView panel = trayScroll != null && frame.findFocus() == trayScroll ? trayScroll : paperScroll;
+                int direction = e.getKeyCode() == KeyEvent.KEYCODE_PAGE_DOWN ? 1 : -1;
+                panel.scrollBy(0, direction * Math.max(1, 3 * panel.getHeight() / 4));
             }
             return true;
         }
@@ -269,7 +338,7 @@ public class MainActivity extends Activity {
         stops.clear();
         java.util.Arrays.fill(choices, null);
         java.util.Arrays.fill(questions, null);
-        tray = null;
+        tray = strip = null;
         fitted = -1;
         words = null;
         previous = null;
@@ -278,6 +347,7 @@ public class MainActivity extends Activity {
         boolean editing = mode == Mode.EDIT;
         boolean dark = mode == Mode.READ;
         frame.setBackgroundColor(dark ? SKY : PAPER);
+        int left = shortSpread ? (large ? 45 : 49) : 54;
         LinearLayout book = stack(LinearLayout.VERTICAL);
         frame.addView(book, FULL, FULL);
         if (editing) {
@@ -286,14 +356,14 @@ public class MainActivity extends Activity {
             story = new Story(draft);
             tray = choices();
             stops.add(words);
-            LinearLayout strip = editActions();
+            strip = editActions();
             if (wide) {
                 LinearLayout spread = stack(LinearLayout.HORIZONTAL);
                 book.addView(spread, FULL, FULL);
                 paperScroll = scroll(story);
-                spread.addView(paperScroll, flex(0, FULL, 54));
+                spread.addView(paperScroll, flex(0, FULL, left));
                 LinearLayout right = stack(LinearLayout.VERTICAL);
-                spread.addView(right, flex(0, FULL, 46));
+                spread.addView(right, flex(0, FULL, 100 - left));
                 trayScroll = scroll(tray);
                 right.addView(trayScroll, flex(FULL, 0, 1));
                 right.addView(strip, FULL, AUTO);
@@ -327,10 +397,11 @@ public class MainActivity extends Activity {
         } else {
             story = new Story(last);
             paperScroll = scroll(story);
+            if (!dark) stops.add(paperScroll);
             if (wide && !dark) {
                 book.setOrientation(LinearLayout.HORIZONTAL);
-                book.addView(paperScroll, flex(0, FULL, 54));
-                book.addView(confirmActions(), flex(0, FULL, 46));
+                book.addView(paperScroll, flex(0, FULL, left));
+                book.addView(confirmActions(), flex(0, FULL, 100 - left));
             } else {
                 book.addView(paperScroll, flex(FULL, 0, 1));
                 book.addView(dark ? readActions() : confirmActions(), FULL, AUTO);
@@ -340,17 +411,38 @@ public class MainActivity extends Activity {
             @Override public boolean onPreDraw() {
                 book.getViewTreeObserver().removeOnPreDrawListener(this);
                 if (book.getParent() != frame) return true;
-                paperScroll.scrollTo(0, editing ? pageY : readY);
-                if (trayScroll != null) trayScroll.scrollTo(0, trayY);
+                restorePage(paperScroll, editing ? pageY : readY);
+                if (trayScroll != null) restorePage(trayScroll, editing ? trayY : copyY);
+                if (mode == Mode.RETURN && compareFocus >= 0 && compareFocus < stops.size()) {
+                    View target = stops.get(compareFocus);
+                    if (canFocus(target)) target.requestFocusFromTouch();
+                }
                 if (words != null) {
                     words.scrollTo(0, editorY);
-                    words.showCaret();
+                    // If the last line was already visible, revealing the whole bubble
+                    // would put a different animal under a just-tapped gift.
+                    if (!words.caretVisible()) words.showCaret();
                 }
                 return true;
             }
         });
         systemAppearance();
     }
+    private void restorePage(ScrollView pane, int target) {
+        pane.scrollTo(0, target);
+        if (pane.getScrollY() >= target) return;
+        // The first layout can be taller while system bars are being attached.
+        // Retry a clamped offset only if the reader hasn't since moved elsewhere.
+        pane.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            int placed = pane.getScrollY();
+            @Override public void onLayoutChange(View v, int l, int t, int r, int b,
+                                                  int ol, int ot, int or, int ob) {
+                pane.removeOnLayoutChangeListener(this);
+                if (pane.getScrollY() == placed && b - t < ob - ot) pane.scrollTo(0, target);
+            }
+        });
+    }
+
     private void systemAppearance() {
         boolean covered = controls.left > 0 || controls.right > 0 || controls.bottom > 0;
         Window window = getWindow();
@@ -377,7 +469,7 @@ public class MainActivity extends Activity {
     }
     private void refreshActions() {
         previous.refresh();
-        complete.setEnabled(!draft.words.isBlank());
+        complete.setEnabled(draft.lastSpoken() >= 0);
         complete.setAlpha(complete.isEnabled() ? 1f : .59f);
     }
     // Compress the single column over the last 60dp of room. Keep both read-aloud
@@ -402,12 +494,12 @@ public class MainActivity extends Activity {
     private LinearLayout choices() {
         LinearLayout box = stack(LinearLayout.VERTICAL);
         box.setBackgroundColor(PAPER);
-        box.setPadding(dp(16), dp(wide ? 18 : 9), dp(16), dp(4));
+        box.setPadding(dp(shortSpread ? 6 : 16), dp(shortSpread ? 3 : wide ? 18 : 9), dp(shortSpread ? 6 : 16), dp(4));
         for (int group = 0; group < 2; group++) {
             TextView heading = text(group == 0 ? "누가 달에게 갈까?" : "무엇을 건넬까?",
-                    wide ? 19 : 17, INK, true);
+                    wide && !shortSpread ? 19 : 17, INK, true);
             heading.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
-            heading.setPadding(dp(2), dp(group == 0 ? 0 : wide ? 22 : 9), 0, dp(wide ? 12 : 5));
+            heading.setPadding(dp(2), dp(group == 0 ? 0 : shortSpread ? 4 : wide ? 22 : 9), 0, dp(shortSpread ? 2 : wide ? 12 : 5));
             questions[group] = heading;
             box.addView(heading, FULL, AUTO);
             ChoiceRow row = new ChoiceRow();
@@ -449,7 +541,7 @@ public class MainActivity extends Activity {
             super(MainActivity.this);
             setOrientation(VERTICAL);
             setGravity(Gravity.CENTER);
-            setPadding(dp(3), dp(4), dp(3), dp(6));
+            setPadding(dp(3), dp(shortSpread ? 2 : 4), dp(3), dp(shortSpread ? 2 : 6));
             option = number;
             setContentDescription(NAMES[number]);
             setFocusable(true);
@@ -463,7 +555,7 @@ public class MainActivity extends Activity {
                     art.icon(canvas, getWidth(), getHeight(), number);
                 }
             };
-            addView(icon, flex(FULL, dp(wide ? 93 : 58), 1));
+            addView(icon, flex(FULL, dp(shortSpread ? (large ? 45 : 34) : wide ? 93 : 58), 1));
             label = text(NAMES[number], 14, INK, true);
             label.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
             addView(label, FULL, AUTO);
@@ -595,19 +687,20 @@ public class MainActivity extends Activity {
     // when a larger font needs several lines or the keyboard is moving away.
     private LinearLayout pair(View left, View right) {
         LinearLayout row = stack(LinearLayout.HORIZONTAL);
-        boolean close = wide && large;
-        row.setPadding(dp(16), dp(close ? 4 : wide ? 14 : 9), dp(16), dp(close ? 4 : 13));
-        int share = compact ? 46 : 44;
+        boolean close = (wide && large) || shortWindow;
+        int margin = dp(shortWindow ? 4 : 16);
+        row.setPadding(margin, dp(close ? 4 : wide ? 14 : 9), margin, dp(close ? 4 : 13));
+        int share = shortSpread ? 49 : compact ? 46 : 44;
         row.addView(left, flex(0, FULL, share));
         LinearLayout.LayoutParams lp = flex(0, FULL, 100 - share);
-        lp.leftMargin = dp(10);
+        lp.leftMargin = dp(shortSpread ? 7 : 10);
         row.addView(right, lp);
         return row;
     }
     private LinearLayout editActions() {
         previous = new Earlier();
         complete = new Action("함께 보기", BOOK, true, false, v -> {
-            if (draft.words.isBlank()) return;
+            if (draft.lastSpoken() < 0) return;
             last = draft;
             openPage(Mode.READ);
         });
@@ -669,7 +762,10 @@ public class MainActivity extends Activity {
         };
         artView.setContentDescription(NAMES[draft.friend] + ", " + NAMES[draft.gift + 3]);
         panel.addView(artView, flex(FULL, dp(46), 1));
-        TextView notes = text(draft.words.isBlank() ? "아직 대사가 없어요." : draft.words, 18, BERRY, true);
+        TextView notes = text(draft.lastSpoken() < 0 ? "아직 대사가 없어요." : draft.words, 18, BERRY, true);
+        notes.setTextLocale(java.util.Locale.KOREA);
+        notes.setLineBreakWordStyle(android.graphics.text.LineBreakConfig.LINE_BREAK_WORD_STYLE_PHRASE);
+        notes.setBreakStrategy(Layout.BREAK_STRATEGY_BALANCED);
         notes.setBackground(paper(0xfffffcf4, 0xffe6c8a9, 16, 1));
         notes.setPadding(dp(10), dp(10), dp(10), dp(10));
         panel.addView(notes, FULL, AUTO);
@@ -678,10 +774,13 @@ public class MainActivity extends Activity {
     private LinearLayout confirmActions() {
         LinearLayout column = stack(LinearLayout.VERTICAL);
         if (wide) {
-            column.addView(scroll(workingCopy()), flex(FULL, 0, 1));
+            trayScroll = scroll(workingCopy());
+            stops.add(trayScroll);
+            column.addView(trayScroll, flex(FULL, 0, 1));
         } else {
-            TextView notice = text("지금 고친 내용은 그대로 있어요.", 17, INK, true);
-            notice.setPadding(dp(12), dp(13), dp(12), 0);
+            TextView notice = text(shortWindow ? "수정한 건 남아 있어요." : "지금 고친 내용은 그대로 있어요.",
+                    shortWindow ? 14 : 17, INK, true);
+            notice.setPadding(dp(12), dp(shortWindow ? 2 : 13), dp(12), 0);
             column.addView(notice, FULL, AUTO);
         }
         View cancel = new Action("계속 쓰기", -1, true, false, v -> resumeDraft());
@@ -698,11 +797,16 @@ public class MainActivity extends Activity {
         Words() {
             super(MainActivity.this);
             setSaveEnabled(false);
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, wide ? 20 : 18);
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, wide && !shortSpread ? 20 : 18);
             setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
-            setImeOptions(EditorInfo.IME_FLAG_NO_EXTRACT_UI | EditorInfo.IME_FLAG_NO_FULLSCREEN);
-            setMinHeight(dp(wide ? 82 : 64));
+            if (shortSpread) {
+                setTextLocale(java.util.Locale.KOREA);
+                setLineBreakWordStyle(android.graphics.text.LineBreakConfig.LINE_BREAK_WORD_STYLE_PHRASE);
+                setBreakStrategy(Layout.BREAK_STRATEGY_BALANCED);
+            }
+            setImeOptions(EditorInfo.IME_FLAG_NO_FULLSCREEN);
+            setMinHeight(dp(shortSpread ? 52 : wide ? 82 : 64));
             setMaxLines(wide ? 7 : 4);
             setGravity(Gravity.CENTER);
             setLineSpacing(dp(2), 1f);
@@ -714,6 +818,12 @@ public class MainActivity extends Activity {
             setHighlightColor(0xffded3ff);
             setPadding(dp(compact ? 9 : 0), dp(5), dp(compact ? 9 : 0), dp(5));
             setVerticalScrollBarEnabled(true);
+        }
+        boolean caretVisible() {
+            if (getLayout() == null || getSelectionEnd() < 0) return false;
+            Rect line = new Rect(), visible = new Rect();
+            getLineBounds(getLayout().getLineForOffset(getSelectionEnd()), line);
+            return getLocalVisibleRect(visible) && visible.top <= line.top && line.bottom <= visible.bottom;
         }
         void showCaret() {
             if (!isAttachedToWindow() || !isFocused() || getLayout() == null || getSelectionEnd() < 0) return;
@@ -804,33 +914,40 @@ public class MainActivity extends Activity {
             setOrientation(VERTICAL);
             setGravity(Gravity.CENTER_HORIZONTAL);
             setWillNotDraw(false);
-            String previousTitle = shared ? "직전에 함께 본 장면" : "처음 장면";
+            String previousTitle = shared ? (shortWindow ? "아까 본 장" : "직전에 함께 본 장면") : "처음 장면";
+            boolean shortTitle = (shortSpread && editing) || (shortWindow && confirm);
             title = text(confirm ? previousTitle : "달아, 아직 안 자?",
-                !editing ? 24 : wide ? 25 : 22, PAPER, true);
+                shortTitle ? (wide ? 20 : 16) : !editing ? 24 : wide ? 25 : 22, PAPER, true);
             title.setLetterSpacing(.02f);
-            title.setPadding(dp(8), dp(wide || !editing ? 18 : 9), dp(8), dp(4));
+            boolean tight = shortWindow && !wide && confirm;
+            title.setPadding(dp(8), dp(tight ? 0 : shortTitle ? 5 : wide || !editing ? 18 : 9), dp(8), dp(tight ? 0 : 4));
             addView(title, FULL, AUTO);
             picture = new View(MainActivity.this);
             picture.setContentDescription(page.description());
             picture.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
-            int minimum = editing ? (wide ? 204 : 156) : confirm ? (wide ? 108 : 157) : 212;
+            int minimum = editing ? (shortSpread ? 112 : wide ? 204 : 156)
+                    : confirm ? (shortSpread ? 92 : wide ? 108 : 157) : 212;
             addView(picture, flex(FULL, dp(minimum), 1));
             if (editing) {
                 LinearLayout.LayoutParams lp = flex(FULL, AUTO, 0);
-                lp.leftMargin = lp.rightMargin = dp(wide ? 22 : 16);
+                lp.leftMargin = lp.rightMargin = dp(shortSpread ? 7 : wide ? 22 : 16);
                 lp.topMargin = dp(5);
-                lp.bottomMargin = dp(wide ? 32 : 9);
+                lp.bottomMargin = dp(shortSpread ? 7 : wide ? 32 : 9);
                 addView(speech(), lp);
             } else {
                 TextView line = text(page.words, confirm ? 20 : wide ? 28 : 24, 0xffffebbb, true);
                 caption = line;
-                lastLetter = page.words.stripTrailing().length() - 1;
+                lastLetter = page.lastSpoken();
                 line.setLineSpacing(dp(5), 1f);
                 line.setBreakStrategy(Layout.BREAK_STRATEGY_BALANCED);
                 line.setTextLocale(java.util.Locale.KOREA);
                 line.setLineBreakWordStyle(android.graphics.text.LineBreakConfig.LINE_BREAK_WORD_STYLE_PHRASE);
                 line.setPadding(dp(wide && !confirm ? 46 : 18), dp(10), dp(wide && !confirm ? 46 : 18), dp(confirm ? 17 : 21));
-                addView(line, FULL, AUTO);
+                if (tight) {
+                    line.setPadding(dp(12), 0, dp(12), dp(7));
+                    addView(line, 1, new LayoutParams(FULL, AUTO));
+                }
+                else addView(line, FULL, AUTO);
             }
         }
         @Override protected void onDraw(Canvas canvas) {

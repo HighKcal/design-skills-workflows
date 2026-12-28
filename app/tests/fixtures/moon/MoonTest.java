@@ -9,6 +9,7 @@ import android.graphics.Rect;
 import android.os.Looper;
 import android.os.SystemClock;
 import android.view.InputDevice;
+import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -461,6 +462,286 @@ public class MoonTest {
             assertSame(words, get("친구가 달에게 하는 말"));
             assertTrue(words.isFocused());
             assertEquals(1, words.getSelectionEnd());
+        }
+    }
+
+    private EditText editor() {
+        return (EditText) get("친구가 달에게 하는 말");
+    }
+
+    private Rect lineOnScreen(TextView text, int index) {
+        Rect line = new Rect(), clip = new Rect();
+        int[] at = new int[2];
+        text.getLocationInWindow(at);
+        text.getLineBounds(index, line);
+        line.offset(at[0] - text.getScrollX(), at[1] - text.getScrollY());
+        assertTrue("no visible text", text.getGlobalVisibleRect(clip));
+        assertTrue("line " + index + " at " + line + " clipped to " + clip, clip.contains(line));
+        return line;
+    }
+
+    private Rect caretLine() {
+        EditText field = editor();
+        assertTrue(field.isFocused());
+        return lineOnScreen(field, field.getLayout().getLineForOffset(field.getSelectionEnd()));
+    }
+
+    private void swipeUp(int x, int y, int distance) {
+        long t = SystemClock.uptimeMillis();
+        dispatch(t, MotionEvent.ACTION_DOWN, x, y);
+        for (int i = 1; i <= 12; i++) dispatch(t, MotionEvent.ACTION_MOVE, x, y - distance*i/12);
+        idle();
+        dispatch(t, MotionEvent.ACTION_UP, x, y - distance);
+        idle();
+    }
+
+    private void key(int code) {
+        activity.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, code));
+        activity.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, code));
+        idle();
+    }
+
+    private TextView textIn(View node, String words) {
+        if (node instanceof TextView t && words.contentEquals(t.getText())) return t;
+        if (node instanceof ViewGroup group)
+            for (int i = 0; i < group.getChildCount(); i++) {
+                TextView match = textIn(group.getChildAt(i), words);
+                if (match != null) return match;
+            }
+        return null;
+    }
+
+    @Test public void returnToTheGiftAndContinueTheLastLine() {
+        String lines = "한줄\n두줄\n세줄\n네줄\n다섯줄\n여섯줄\n일곱줄\n여덟줄\n마지막";
+        for (int w : new int[]{320, 360}) {
+            int height = w == 320 ? 568 : 640;
+            RuntimeEnvironment.setQualifiers("ko-rKR-w" + w + "dp-h" + height + "dp-port-mdpi");
+            RuntimeEnvironment.setFontScale(2f);
+            try (var c = Robolectric.buildActivity(MainActivity.class).setup()) {
+                attach(c.get(), w, height);
+                buttons(0);
+                tap("말 고치기");
+                write(lines);
+                buttons(270);
+                buttons(0);
+                swipeUp(155, 360, 250);
+                swipeUp(155, 360, 250);
+                tap("꽃 한 송이");
+                Rect flower = visible(get("꽃 한 송이")), caret = caretLine();
+                assertEquals(lines.length(), editor().getSelectionEnd());
+                tap("처음 장면");
+                tap("계속 쓰기");
+                assertEquals(caret, caretLine());
+                assertEquals(flower, visible(get("꽃 한 송이")));
+                touch(flower.centerX(), flower.centerY());
+                idle();
+                assertTrue(get("토끼").isSelected());
+                assertTrue(get("꽃 한 송이").isSelected());
+                assertTrue(editor().onCreateInputConnection(new EditorInfo()).commitText(" 꽃", 1));
+                idle();
+                assertEquals(lines + " 꽃", editor().getText().toString());
+                caretLine();
+            }
+        }
+    }
+
+    @Test public void landscapeKeepsTypingAboveBothNavigationLayouts() {
+        String text = "내일 또 와.";
+        for (int w : new int[]{640, 560, 600, 680, 740}) {
+            RuntimeEnvironment.setQualifiers("ko-rKR-w" + w + "dp-h320dp-land-mdpi");
+            RuntimeEnvironment.setFontScale(2f);
+            for (boolean side : new boolean[]{true, false}) {
+                try (var c = Robolectric.buildActivity(MainActivity.class).setup()) {
+                    attach(c.get(), w, 320);
+                    int top = side ? 24 : 28;
+                    Insets bar = side ? Insets.of(0, 0, 48, 0) : Insets.of(0, 0, 0, 48);
+                    edges(top, bar, bar, 0);
+                    Rect pencil = new Rect();
+                    if (!get("말 고치기").getGlobalVisibleRect(pencil) || pencil.height() < 32) {
+                        swipeUp(149, 174, 126);
+                        idle();
+                        idle();
+                    }
+                    assertTrue(get("말 고치기").getGlobalVisibleRect(pencil));
+                    touch(pencil.centerX(), pencil.centerY());
+                    idle();
+                    EditText field = editor();
+                    assertTrue("pencil at " + w, field.isFocused());
+                    var k = field.onCreateInputConnection(new EditorInfo());
+                    assertTrue(k.setSelection(0, field.length()));
+                    assertTrue(k.commitText(text, 1));
+                    idle();
+                    for (int ime : new int[]{192, 220, 0}) {
+                        edges(top, bar, bar, ime);
+                        assertSame(field, editor());
+                        Rect line = caretLine();
+                        assertTrue(line.top >= top && line.bottom <= 320 - Math.max(bar.bottom, ime));
+                        readable("처음 대사");
+                        readable("함께 보기");
+                    }
+                    assertTrue(k.setSelection(3, 3));
+                    edges(top, bar, bar, 220);
+                    caretLine();
+                    assertTrue(k.setComposingText("꼬", 1));
+                    edges(top, bar, bar, 192);
+                    caretLine();
+                    assertTrue(k.commitText("꼭 ", 1));
+                    idle();
+                    assertEquals("내일 꼭 또 와.", field.getText().toString());
+                    tap("처음 대사");
+                    edges(top, bar, bar, 0);
+                    readable("계속 쓰기");
+                    readable("수정만 버리기");
+                    tap("계속 쓰기");
+                    assertEquals(5, editor().getSelectionEnd());
+                    assertTrue(editor().onCreateInputConnection(new EditorInfo()).commitText("다시 ", 1));
+                    idle();
+                    assertEquals("내일 꼭 다시 또 와.", editor().getText().toString());
+                    caretLine();
+                }
+            }
+        }
+    }
+
+    @Test public void previousWordsVisibleOnOpeningShortPage() {
+        String old = "내일도 모레도 그다음 날도 우리 함께 좋은 꿈을 꾸렴.";
+        for (int w : new int[]{640, 560, 680}) {
+            RuntimeEnvironment.setQualifiers("ko-rKR-w" + w + "dp-h320dp-land-mdpi");
+            for (float scale : new float[]{1f, 1.3f, 2f}) {
+                RuntimeEnvironment.setFontScale(scale);
+                try (var c = Robolectric.buildActivity(MainActivity.class).setup()) {
+                    attach(c.get(), w, 320);
+                    Insets nav = Insets.of(0, 0, 48, 0);
+                    edges(24, nav, nav, 0);
+                    write(old);
+                    tap("함께 보기");
+                    tap("장면 고치기");
+                    write("내일 또 만나.");
+                    tap("아까 한 말");
+                    TextView caption = textIn(frame, old);
+                    assertNotNull(caption);
+                    lineOnScreen(caption, 0);
+                    if (scale == 1) lineOnScreen(caption, caption.getLineCount() - 1);
+                    key(KeyEvent.KEYCODE_PAGE_DOWN);
+                    lineOnScreen(caption, caption.getLineCount() - 1);
+                    key(KeyEvent.KEYCODE_PAGE_UP);
+                    lineOnScreen(caption, 0);
+                    tap("계속 쓰기");
+                    assertEquals("내일 또 만나.", editor().getText().toString());
+                }
+            }
+        }
+    }
+
+    @Test public void keyboardReadsBothLongColumnsAndReturnsToEdit() {
+        String old = "처음\n별 하나\n별 둘\n별 셋\n별 넷\n별 다섯\n별 여섯\n끝";
+        String now = "달빛과\n노란\n꽃을\n가득\n안고\n내일\n또\n만나자.";
+        RuntimeEnvironment.setQualifiers("ko-rKR-w640dp-h320dp-land-mdpi");
+        RuntimeEnvironment.setFontScale(2f);
+        try (var c = Robolectric.buildActivity(MainActivity.class).setup()) {
+            attach(c.get(), 640, 320);
+            buttons(0);
+            write(old);
+            tap("함께 보기");
+            tap("장면 고치기");
+            write(now);
+            tap("아까 한 말");
+            TextView left = textIn(frame, old), right = textIn(frame, now);
+            assertNotNull(left);
+            assertNotNull(right);
+            key(KeyEvent.KEYCODE_TAB);
+            assertTrue("past", frame.findFocus() instanceof android.widget.ScrollView);
+            Rect first = lineOnScreen(right, 0);
+            for (int i = 0; i < 4; i++) key(KeyEvent.KEYCODE_PAGE_DOWN);
+            int tail = left.getLineCount() - 1;
+            Rect last = lineOnScreen(left, tail);
+            assertEquals(first, lineOnScreen(right, 0));
+            key(KeyEvent.KEYCODE_TAB);
+            assertTrue("draft", frame.findFocus() instanceof android.widget.ScrollView);
+            for (int i = 0; i < 5; i++) key(KeyEvent.KEYCODE_PAGE_DOWN);
+            Rect end = lineOnScreen(right, right.getLineCount() - 1);
+            assertEquals(last, lineOnScreen(left, tail));
+            c.recreate();
+            attach(c.get(), 640, 320);
+            buttons(0);
+            left = textIn(frame, old);
+            right = textIn(frame, now);
+            assertTrue(frame.findFocus() instanceof android.widget.ScrollView);
+            assertEquals(last, lineOnScreen(left, tail));
+            assertEquals(end, lineOnScreen(right, right.getLineCount() - 1));
+            key(KeyEvent.KEYCODE_PAGE_UP);
+            assertEquals(last, lineOnScreen(left, tail));
+            key(KeyEvent.KEYCODE_PAGE_DOWN);
+            assertEquals(end, lineOnScreen(right, right.getLineCount() - 1));
+            key(KeyEvent.KEYCODE_TAB);
+            assertSame(get("계속 쓰기"), frame.findFocus());
+            key(KeyEvent.KEYCODE_ENTER);
+            assertEquals(now, editor().getText().toString());
+            caretLine();
+        }
+    }
+
+    @Test public void narrowKeyboardTakesPriorityOverButtonsAndHiddenGifts() {
+        for (int w : new int[]{640, 559, 560, 540, 480, 360, 320}) {
+            RuntimeEnvironment.setQualifiers("ko-rKR-w" + w + "dp-h320dp-land-mdpi");
+            RuntimeEnvironment.setFontScale(2f);
+            try (var c = Robolectric.buildActivity(MainActivity.class).setup()) {
+                attach(c.get(), w, 320);
+                buttons(0);
+                write("내일 또 와.");
+                for (int ime : new int[]{176, 192, 220}) {
+                    buttons(ime);
+                    caretLine();
+                    if (w >= 560) {
+                        readable("처음 대사");
+                        readable("함께 보기");
+                    }
+                }
+                for (int i = 0; i < 6; i++) {
+                    key(KeyEvent.KEYCODE_TAB);
+                    View focused = frame.findFocus();
+                    if (focused != editor()) {
+                        assertTrue(focused == get("처음 대사") || focused == get("함께 보기"));
+                        visible(focused);
+                    }
+                }
+                assertTrue(get("토끼").isSelected());
+                buttons(0);
+                readable("처음 대사");
+                readable("함께 보기");
+                tap("처음 대사");
+                lineOnScreen(textIn(frame, "내 꿈을 반 나눠 줄게."), 0);
+                tap("계속 쓰기");
+                assertEquals("내일 또 와.", editor().getText().toString());
+            }
+        }
+    }
+
+    @Test public void separatorsCannotReplaceTheLastPage() {
+        String first = "달님,\u00a0내일 봐.";
+        try (var c = Robolectric.buildActivity(MainActivity.class).setup()) {
+            attach(c.get());
+            buttons(0);
+            write(first);
+            tap("함께 보기");
+            tap("장면 고치기");
+            for (String blank : new String[]{"", " \t\n", "\u00a0", "\u2007", "\u202f", "\u200b\u200d"}) {
+                write(blank);
+                assertFalse(get("함께 보기").isEnabled());
+                tap("함께 보기");
+                assertEquals(blank, editor().getText().toString());
+                tap("아까 한 말");
+                assertNotNull(textIn(frame, first));
+                tap("계속 쓰기");
+                assertEquals(blank, editor().getText().toString());
+            }
+            String emoji = "\u00a0🌙\u200d⭐\u00a0";
+            write(emoji);
+            assertTrue(get("함께 보기").isEnabled());
+            tap("함께 보기");
+            assertNotNull(textIn(frame, emoji));
+            tap("장면 고치기");
+            assertEquals(emoji, editor().getText().toString());
         }
     }
 }
