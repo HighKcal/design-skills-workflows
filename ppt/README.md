@@ -4,6 +4,16 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## Low Season · 베라가 보고 있는 것
+
+[영문 영화 제안서](examples/lido/Low-Season.pptx) · [편집실에 둘 한 장](examples/lido/Six-seconds.pptx) · [Instrument Serif](examples/lido/Instrument-Serif.zip) · [한국어 안내와 전 장](examples/lido/README.md)
+
+| 앉을 자리는 충분하다 | 베라가 내려다본다 |
+| --- | --- |
+| [![긴 그림자가 진 플라스틱 의자](examples/lido/cut-1.jpg)](examples/lido/Low-Season.pptx) | [![노란 수영모에 꽃을 단 베라의 옆얼굴](examples/lido/cut-2.jpg)](examples/lido/README.md) |
+
+소리 없이 2초씩 넘겨 본다. [같은 얼굴](examples/lido/studio.md)을 다시 만났을 때 무엇이 보일까? 아드리아해의 작은 영화관을 상상해 만든 가상 제안이다.
+
 ## 22 secondes plus tard · 22초 뒤에
 
 [프랑스어 특집](examples/combloux/22-secondes-plus-tard.pptx) · [숫자와 그림으로 읽는 한 장](examples/combloux/Passy-Combloux.pptx) · [Barlow Condensed](examples/combloux/Barlow-Condensed.zip) · [한국어 안내와 전 장](examples/combloux/README.md)

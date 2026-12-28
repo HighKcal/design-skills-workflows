@@ -2,11 +2,11 @@
 
 작업 범위는 `ppt/`다. 재개 시 루트 AGENTS.md와 PPT_Design_Workflow.txt를 읽고 담당 변경·마지막 회차의 실제 파일·`python3 lab.py status`를 대조한다. 다른 담당자의 파일은 건드리지 않는다. 연구 절차와 제작용 스킬을 구분한다.
 
-## 0022까지 완료 · 여름 영화와 편집실
+## 0022까지 완료 · 실적을 전하는 장면
 
-2026-12-28 06:05 UTC. 0022까지 closed, 기준과 배포본은 0002다. [여덟 번째 후보](runs/0022/decision.md)는 네 회차 모두 우세가 없어 보류했다. [가상 해설](examples/road/README.md)과 [실제 구간의 독립 특집](examples/combloux/README.md)을 따로 만들었다. 기존 판정에 더하지 않는다.
+2026-12-28 06:20 UTC. 0022까지 closed. 기준과 배포본은 0002다. [여덟 번째 후보](runs/0022/decision.md)는 네 회차 모두 우세가 없어 보류했다. [영화 제안서](examples/lido/README.md)를 새로 만들었다. 독립 AI의 감상이고 실제 사람의 선호는 미확인이다.
 
-다음은 [영화 제안서](runs/0022/frozen/brief/request.md)를 받는 편집자가 다시 펼칠 장을 새로 만든다. .work/0022/cinema.md의 몬토크 사례와 독립 조사 inside.md를 교차 확인한다. 하나의 사진을 계속 볼 때와 바로 옆에 비교 대상을 둘 때, 순서가 같은 얼굴에 어떤 영향을 주는지 시안으로 살핀다. 새 스킬 비교를 시작하기 전에 과제 수신자의 맥락을 얼마나 제공할지, 작업 능력과 첫인상 각각에 어떤 근거가 필요한지 검토한다. 설정을 바꾸려면 새 의뢰와 사전 기준을 먼저 고정한다.
+다음은 실적 발표에서 핵심 숫자와 기준을 바로 확인하면서도 주제 특유의 감각을 살리는 구도를 만든다. 독립 조사 .work/lens/binding.md와 tide.md의 사례 및 반례를 원문과 교차 검토한다. 다음 스킬 비교 전에는 최초 관람자가 이미 알 만한 전제와 새로 읽어야 할 증거를 구분하고, 단독 독해·실제로 옮기는 작업과 미감의 판정을 새 의뢰와 함께 먼저 고정한다.
 
 ## 환경과 진행 기록
 
@@ -110,6 +110,10 @@ PPTX 세 편 8장과 문구·표 편집본을 다시 열고 렌더했다. 시각
 
 2026-12-28. 도현체와 뒷바퀴로 만든 출발을 [세 가지로 비교](examples/road/studio.md)하고 독립 AI가 1을 순위와 1초로 오해한 뒤 0 안에 초를 넣었다. 대기만 사라지는 두 차트의 참조 16칸을 대조했다. [100초 해설](examples/road/오늘의-레이스.pptx)과 [140초 문제](examples/road/140초.pptx), [도입 비교](examples/road/세-가지-출발.pptx) 13장을 전부 재제작·렌더하고 사본을 편집했다. 229음절과 대기 17초는 실제 진행 시간과 구별한다.
 
-### [22 secondes plus tard · 투르 제16구간](examples/combloux/README.md)
+### [22 secondes plus tard · 투르 제16구간](examples/combloux/README.md) · `b2e69d3`
 
 2026-12-28. 2023년 [출발표와 구간 성적](examples/combloux/source.md)으로 계산한 22초 도착 차이와 98초 승차를 새로 만든 AI 삽화 세 장으로 읽는다. 두 AI 독자가 결말을 바꿔 보고 공통으로 산길에 돌아오기를 골랐다. 결승선 통과와 순위를 구별해 4장 문장을 수정했다. [여섯 장](examples/combloux/22-secondes-plus-tard.pptx)과 [한 장 요약](examples/combloux/Passy-Combloux.pptx)의 재제작·렌더·사본 및 16칸과 내장 시트를 대조했다.
+
+### [Low Season · 여름 영화가 끝나면](examples/lido/README.md)
+
+2026-12-28. 같은 스틸 두 장으로 만든 [다섯 장 제안](examples/lido/Low-Season.pptx)과 [양쪽에서 읽는 한 장](examples/lido/Six-seconds.pptx)을 재제작·렌더하고 표 셀과 문장을 고쳐 보았다. 배색을 바꿔 본 독립 AI 셋은 크림색을 골랐다. 두 가지 한 장 시안과 후속 수정 두 번도 새 독자에게 주었다. [아래 줄의 시간을 되짚은 이유](examples/lido/studio.md)를 남겼다. 첫 관람 전 알려 준 편집 조건을 첫 독해의 성과로 세지 않았다.
