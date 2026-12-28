@@ -59,6 +59,86 @@ for(const [name, engine] of Object.entries(engines)) {
       assert.deepEqual(issues,[]);
     });
 
+    await t.test('취소가 저장되지 않으면 지정을 유지한다. 닫기와 재시도도 구별한다', async t=>{
+      const {page,context,issues}=await mobile(browser,path,{width:320,height:600});
+      t.after(()=>context.close());
+      const row=page.locator('.row').nth(5);
+      const open=async()=>{await row.tap(); await page.waitForSelector('dialog[open]')};
+      const apply=async()=>{await page.locator('.action').tap()};
+      const back=async()=>page.waitForFunction(()=>!document.querySelector('main').inert);
+      const read=async()=>page.evaluate(()=>localStorage.getItem(localStorage.key(0)));
+      await page.evaluate(()=>scrollTo(0,document.scrollingElement.scrollHeight));
+      await open();
+      await apply(); await back();
+      assert.equal(await read(),'[5]');
+      await page.evaluate(()=>{
+        const write=Storage.prototype.setItem;
+        Storage.prototype.setItem=function(...args) {
+          if(!window.allowWrite) throw new Error('Unavailable');
+          return write.apply(this,args);
+        };
+      });
+      for(const scale of [1,2]) {
+        if(scale!==1) {
+          await stressText(page,scale);
+          await settle(page);
+        }
+        await open();
+        assert.equal(await page.locator('#problem').isVisible(),false);
+        assert.equal(await page.locator('.action').innerText(),'대기 지정 취소');
+        await apply();
+        const message=page.locator('#problem:focus');
+        assert.match(await message.innerText(),/기존 지정은 그대로/);
+        const {y,height}=await message.boundingBox();
+        assert.ok(y>=0 && y+height<=600);
+        assert.equal(await row.locator('.flag').textContent(),'지정');
+        assert.equal(await read(),'[5]');
+        if (scale===1) {
+          await page.keyboard.press('Escape');
+          await back();
+          assert.equal(await row.locator('.flag').textContent(),'지정');
+        } else {
+          await page.evaluate(()=>window.allowWrite=true);
+          await apply(); await back();
+          assert.equal(await read(),'[]');
+          assert.equal(await row.locator('.flag').textContent(),'가능');
+        }
+      }
+      await page.reload();
+      assert.equal(await row.locator('.flag').textContent(),'가능');
+      assert.deepEqual(issues,[]);
+    });
+
+    await t.test('임시 지정은 직접 선택한 경우에만 적용하고 새로 연 기록을 보호한다', async t=>{
+      const {page,context,issues}=await mobile(browser,path);
+      t.after(()=>context.close());
+      const row=page.locator('.row').nth(2);
+      await page.evaluate(()=>Storage.prototype.setItem=()=>{throw new Error('Unavailable')});
+      await row.tap();
+      await page.locator('.action').tap();
+      assert.match(await page.locator('#problem').innerText(),/지정하지 않았어요/);
+      assert.equal(await row.locator('.flag').textContent(),'가능');
+      await page.locator('.temporary').tap();
+      await page.waitForFunction(()=>!document.querySelector('main').inert);
+      assert.equal(await row.locator('.flag').textContent(),'지정');
+      assert.equal(await page.evaluate(()=>localStorage.length),0);
+      await row.tap();
+      assert.match(await page.locator('.action').innerText(),/이 창에서만/);
+      await page.reload();
+      assert.equal(await row.locator('.flag').textContent(),'가능');
+      await row.tap(); await page.locator('.action').tap();
+      await page.waitForFunction(()=>!document.querySelector('main').inert);
+      await page.evaluate(()=>localStorage.setItem(localStorage.key(0),'[2,null]'));
+      await page.reload();
+      assert.match(await page.locator('.storage').innerText(),/읽을 수 없어요/);
+      await row.tap();
+      assert.match(await page.locator('.action').innerText(),/이 창에서만/);
+      await page.locator('.action').tap();
+      await page.waitForFunction(()=>!document.querySelector('main').inert);
+      assert.equal(await page.evaluate(()=>localStorage.getItem(localStorage.key(0))),'[2,null]');
+      assert.deepEqual(issues,[]);
+    });
+
     await t.test('빈 여백, 근처의 실제 행, 키보드 동작을 구분한다',async t=>{
       const {page,context,issues}=await mobile(browser,path);
       t.after(()=>context.close());

@@ -118,6 +118,12 @@ h2 { font-size:1.56rem; line-height:1.35; font-weight:850; letter-spacing:-.048e
   background:#195a9a; color:white; font-weight:750; font-size:1.08rem; letter-spacing:-.025em }
 .action.undo { color:#a53626; background:#fff4f0; border-color:#daa89d }
 .action.back { background:var(--ink) }
+#problem { color:#973321; background:#fff1ea; border-radius:12px; padding:12px 15px;
+  margin-top:14px; line-height:1.55; font-weight:650 }
+#problem:focus-visible { outline:3px solid #973321; outline-offset:2px }
+#problem:not([hidden]) + .action { margin-top:10px }
+.temporary { display:block; width:100%; min-height:48px; padding:10px 6px 4px;
+  border:0; background:none; color:#195a9a; font-weight:650; border-radius:12px }
 [hidden] { display:none!important }
 :root[data-large] .identity .art { display:none }
 @media (max-height:31em) {
@@ -237,7 +243,7 @@ h2 { font-size:1.56rem; line-height:1.35; font-weight:850; letter-spacing:-.048e
     <p class="summary"><b>토요일</b><span class="num" id="day"></span><span class="total"></span></p>
     <svg aria-hidden="true" class="van" viewBox="0 0 160 116"><use href="#van"/></svg>
   </header>
-  <p class="status" role="status"><span>중계 종료 후 45분 대기</span><span class="count"></span><span class="storage" hidden>이 화면에서만 유지됩니다</span></p>
+  <p class="status" role="status"><span>중계 종료 후 45분 대기</span><span class="count"></span><span class="storage" hidden>이 창에서만 변경됩니다. 다시 열면 마지막으로 저장한 기록이 표시돼요.</span></p>
   <ol aria-label="토요일 야외 중계" id="lineup" role="list"></ol>
 </main>
 <dialog aria-labelledby="title" aria-describedby="details">
@@ -256,7 +262,9 @@ h2 { font-size:1.56rem; line-height:1.35; font-weight:850; letter-spacing:-.048e
       <div class="next"><span>다음 중계</span><strong></strong></div>
       <div class="panel"><strong></strong><p></p></div>
     </div>
+    <p id="problem" tabindex="-1" role="alert" hidden></p>
     <button type="button" class="action"></button>
+    <button type="button" class="temporary" hidden></button>
   </div>
 </dialog>
 <script>
@@ -281,9 +289,12 @@ const key = 'yeoul.saturday.'+stops.map(stop=>stop.start).join('.');
 let saved = new Set();
 let disk = true;
 try {
-  const data = JSON.parse(localStorage.getItem(key) || '[]');
-  if (Array.isArray(data)) saved = new Set(data.filter(i=>Number.isInteger(i) && stops[i] && eligible(i)));
+  const data = JSON.parse(localStorage.getItem(key) ?? '[]');
+  if (!Array.isArray(data) || !data.every(i=>Number.isInteger(i) && stops[i] && eligible(i))) {
+    disk = false;
+  } else saved = new Set(data);
 } catch { disk = false }
+if (!disk) $('.storage').textContent = '저장 기록을 읽을 수 없어요. 이 창에서만 변경됩니다.';
 function spacing() {
   document.documentElement.dataset.spacing = location.hash === '#time' ? 'time' : 'even';
 }
@@ -333,6 +344,8 @@ function render() {
 render();
 const modal = $('dialog');
 const action = $('.action');
+const problem = $('#problem');
+const temporary = $('.temporary');
 let active = null;
 function openDetails(i) {
   active = i;
@@ -352,20 +365,43 @@ function openDetails(i) {
     : minutes===hold ? '45분 대기가 끝나면 바로 다음 중계가 시작돼요.'
     : '45분 대기 후 다음 중계까지 '+(minutes-hold)+'분이 남아요.';
   action.className = 'action'+(canSave ? (marked?' undo':''):' back');
-  action.textContent = !canSave?'목록으로':marked?'대기 지정 취소':'45분 대기 지정';
+  problem.hidden = temporary.hidden = true;
+  action.removeAttribute('aria-describedby');
+  action.textContent = !canSave ? '목록으로'
+    : (disk ? '' : '이 창에서만 ')+(marked?'대기 지정 취소':'45분 대기 지정');
   modal.showModal();
   $('main').inert = true;
   modal.scrollTop = 0;
 }
 $('.close').addEventListener('click',()=>modal.close());
-action.addEventListener('click',()=>{
-  if (active!==null && eligible(active)) {
-    if (saved.has(active)) saved.delete(active); else saved.add(active);
-    try { localStorage.setItem(key,JSON.stringify([...saved])); disk = true } catch { disk = false }
-    render();
-  }
+function changeDuty(thisWindowOnly) {
+  if (!modal.open || active===null) return;
+  if (!eligible(active)) { modal.close(); return }
+  const next = new Set(saved);
+  const cancelling = next.delete(active);
+  if (!cancelling) next.add(active);
+  if (disk && !thisWindowOnly) {
+    try {
+      localStorage.setItem(key,JSON.stringify([...next]));
+    } catch {
+      problem.textContent = cancelling
+        ? '취소를 저장하지 못했어요. 기존 지정은 그대로예요.'
+        : '저장하지 못했어요. 아직 대기를 지정하지 않았어요.';
+      problem.hidden = temporary.hidden = false;
+      action.textContent = '저장 다시 시도';
+      action.setAttribute('aria-describedby','problem');
+      temporary.textContent = cancelling ? '이 창에서만 취소' : '이 창에서만 지정';
+      problem.focus({preventScroll:true});
+      problem.scrollIntoView({block:'center'});
+      return;
+    }
+  } else disk = false;
+  saved = next;
+  render();
   modal.close();
-});
+}
+action.addEventListener('click',()=>changeDuty(false));
+temporary.addEventListener('click',()=>changeDuty(true));
 modal.addEventListener('close',()=>{
   if (modal.open) return;
   $('main').inert = false;
