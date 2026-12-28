@@ -1,0 +1,161 @@
+"""Check four deliveries, then copy one anonymous work per side for review."""
+import argparse
+from itertools import product
+import os
+from pathlib import Path
+import re
+import shutil
+import sys
+from tempfile import TemporaryDirectory
+from zlib import crc32
+
+import lab
+from research.firstlook import screen
+
+SLOTS = ("01", "02")
+
+
+class LayoutError(ValueError):
+    """A validation message that does not disclose source names or paths."""
+
+
+def require(ok, reason):
+    if not ok:
+        raise LayoutError(reason)
+
+
+def _run(number: str):
+    require(re.fullmatch("[0-9]+", number), "회차 번호 확인")
+    run = lab.RUNS / number
+    state = run / "state.json"
+    require(state.resolve() == state and state.is_file(), "회차 경로 확인")
+    record = lab.read(run)
+    require(record["id"] == number and record.get("decision") != "invalid", "회차 기록 확인")
+    return run, record
+
+
+def _local(path: Path):
+    path = lab.ROOT / path
+    require(path.parent == lab.ROOT / ".local" and not path.is_symlink() and
+            path.resolve() == path, "전용 폴더 경로 확인")
+    return path
+
+
+def _size(path: Path):
+    size, data = screen(path)
+    # Pillow's info/text dictionaries omit e.g. tIME, private chunks and trailing data.
+    pos = 8
+    while pos + 12 <= len(data):
+        kind = data[pos+4:pos+8]
+        end = pos + 8 + int.from_bytes(data[pos:pos+4], "big")
+        checksum = crc32(memoryview(data)[pos+4:end]).to_bytes(4, "big")
+        require(checksum == data[end:end+4], "PNG 손상 확인")
+        if kind == b"IEND" and end == pos + 8 and end + 4 == len(data):
+            return size
+        require(kind in (b"IHDR", b"PLTE", b"IDAT", b"pHYs", b"sRGB", b"gAMA", b"cHRM"),
+                "PNG 부가 정보 확인")
+        pos = end + 4
+    raise LayoutError("PNG 끝부분 확인")
+
+
+def _works(sides, views=None):
+    """Validate both 2 × 2 layouts. Only common relative filenames may reach reviewers."""
+    names = {"views": sorted(views)} if views is not None else {}
+    sizes = {}
+    works = {}
+    for side in sides:
+        for part in ("out", "views"):
+            parent = side / part
+            require(parent.resolve() == parent and sorted(p.name for p in parent.iterdir()) == list(SLOTS),
+                    "각 조건에 작품 두 개가 필요합니다.")
+            for slot in SLOTS:
+                folder = parent / slot
+                stamp = lab.signature(folder)
+                files = sorted(p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file())
+                require(files == names.setdefault(part, files), "작품별 파일명이나 장면 목록이 다릅니다.")
+                if part == "views":
+                    for name in files:
+                        require(re.fullmatch(r"(?:[-_A-Za-z0-9]+/)*[-_A-Za-z0-9]+\.png", name),
+                                "상대 PNG 경로 확인")
+                        size = _size(folder / name)
+                        require(size == sizes.setdefault(name, size), "대응하는 장면의 크기가 다릅니다.")
+                works[side.name, slot, part] = folder, stamp, files
+    return works
+
+
+def verify(number: str, makers: list[Path], views: list[str]):
+    run, _ = _run(number)
+    makers = [_local(p) for p in makers]
+    require(len(makers) == len(set(makers)) == 4, "서로 다른 네 제작 폴더가 필요합니다.")
+    require(views and len(set(views)) == len(views), "장면 누락 또는 중복")
+    sides = ("before", "after")
+    works = _works([run / name for name in sides], views)
+    for maker, (side, slot) in zip(makers, product(sides, SLOTS)):
+        saved = maker / "submissions/delivery"
+        require(saved.resolve() == saved and lab.signature(saved) == works[side, slot, "out"][1],
+                "제출본과 원본 결과가 다릅니다.")
+
+
+def split(number: str, left: str, right: str, dest: Path):
+    run, state = _run(number)
+    require(left in SLOTS and right in SLOTS, "작품 번호 확인")
+    dest = _local(dest)
+    pair = run / "pair"
+    require(state["stage"] in ("reviewing", "revealed", "closed") and
+            lab.signature(pair) == state["outputs"]["pair"], "익명 사본 지문 확인")
+    works = _works([pair / tag for tag in "AB"])
+    dest.parent.mkdir(exist_ok=True)
+    with TemporaryDirectory(dir=dest.parent) as tmp:
+        packet = Path(tmp) / "packet"
+        packet.mkdir(mode=0o700)
+        for tag, slot in zip("AB", (left, right)):
+            for part in ("out", "views"):
+                source, stamp, files = works[tag, slot, part]
+                target = packet / tag / part
+                for name in files:
+                    path = target / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    with (source / name).open("rb") as src, path.open("xb") as out:
+                        shutil.copyfileobj(src, out)
+                require(lab.signature(target) == stamp, "복사본 불일치")
+        require(lab.signature(pair) == state["outputs"]["pair"], "복사 도중 원본 변경")
+        for path in [*packet.rglob("*"), packet]:
+            os.utime(path, (0, 0), follow_symlinks=False)
+        # Reserve a new name exclusively. On Linux rename the complete packet over
+        # our own empty directory, never a pre-existing reviewer folder.
+        dest.mkdir(mode=0o700)
+        try:
+            packet.rename(dest)
+        except OSError:
+            dest.rmdir()
+            raise
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="action", required=True)
+    check = commands.add_parser("check")
+    check.add_argument("number")
+    check.add_argument("makers", nargs=4, type=Path, help="before 01, 02, after 01, 02 순서")
+    check.add_argument("--views", nargs="+", required=True)
+    copy = commands.add_parser("split")
+    copy.add_argument("number")
+    copy.add_argument("left", choices=SLOTS)
+    copy.add_argument("right", choices=SLOTS)
+    copy.add_argument("dest", type=Path)
+    args = parser.parse_args(argv)
+    try:
+        if args.action == "check":
+            verify(args.number, args.makers, args.views)
+            print("네 제출본 및 장면 목록·크기 일치 • 장면 의미는 별도로 확인하세요.")
+        else:
+            split(args.number, args.left, args.right, args.dest)
+            print("익명 검토용 두 작품 복사 및 지문 확인")
+    except (OSError, ValueError, TypeError, KeyError, RuntimeError, SyntaxError) as error:
+        # File errors and lab.signature may include identifying paths.
+        reason = str(error) if isinstance(error, LayoutError) else "경로·형식·기록 확인"
+        sys.exit(f"교차 검토 준비 중단 • {reason}")
+
+
+if __name__ == "__main__":
+    main()
