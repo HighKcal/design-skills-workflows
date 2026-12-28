@@ -114,3 +114,20 @@ bash research/env.sh python3 -B -m research.android.guest moon boot .local/bliss
 4. 완료 후 `bash research/env.sh python3 -B -m research.android.guest moon stop`으로 종료한다. `run.json`에는 실행 시 지정한 해상도, 밀도, PS/2 사용 여부와 APK 지문이 남는다.
 
 [호스트 JUnit 실행기](junit.py)는 신뢰한 예제에 한해 시험용 APK를 만들고 매니페스트의 패키지와 리소스를 연결한다. Activity는 공개 API 35로 컴파일한다. 호스트 전용 검사는 별도 클래스 경로로 컴파일하고 해당 시험 클래스가 DEX에 섞이지 않았는지 확인한다. 앱이 그린 내용과 운영체제가 실제로 덮어 그린 내용은 위와 같이 따로 확인한다.
+
+## 가로로 시작해 키보드를 올리기
+
+별도의 640×360 창에서도 같은 순서를 실행할 수 있다. 위의 미디어와 APK를 준비해 새 세션 이름을 정한다. 전원은 처음부터 이 방향으로 켠다. 회전 전후 복원을 확인하려면 추가로 시험해야 한다.
+
+```bash
+bash research/env.sh python3 -B -m research.android.guest lake boot .local/bliss .local/bliss/story.apk --size side --no-ps2
+# 게스트에서 한국어와 3버튼 탐색을 선택하고 시험 APK 설치
+bash research/env.sh python3 -B -m research.android.guest lake shot first
+# 화면에서 좌표를 직접 확인해 아래 비교를 마친 뒤
+bash research/env.sh python3 -B -m research.android.guest lake stop
+```
+
+1. 이 창에서는 위 28px와 아래 48px를 빼면 본문이 y=28~311이다. 오른쪽에 48px를 뺀 호스트 환경과 다르다. [세로 표시줄 표본 판독](display.py)을 여기에 쓰지 않는다. [가로 좌표 경계 시험](../../tests/test_guest.py)은 마지막 픽셀 (639, 359)과 범위 밖을 구분한다.
+2. 토끼와 베개가 선택된 채로 연필이 다 보일 때까지 스크롤한다. 첫 연필 위치를 기록한다. 연필을 누르고 영문 키보드에서 `no`를 입력한다. 이전 대사를 확인하고 돌아온 다음 **첫 연필과 같은 좌표**로 키보드를 다시 열 수 있는지 본다. 실제 연필을 눌러 `w`를 입력했을 때도 본다.
+3. 키보드를 닫고 설정의 디스플레이 크기 및 텍스트에서 글꼴 크기만 맨 오른쪽으로 옮긴 뒤 최근 앱에서 그림책으로 돌아온다. 커서가 있는 줄, 화면에 남은 두 단추, 다음 입력이 고친 글자와 직전 장을 대조한다. 여기서는 키보드 제안 영역이 y=133부터였다. **글자가 실제로 들어갔어도 본문이 보이지 않을 수 있다.**
+4. [이전 구현](https://github.com/HighKcal/design-skills-workflows/tree/e357607/app/examples/moonbook)을 별도 부팅에 설치했다. 처음에는 연필이 거의 가려져 위로 밀었다. 연필이 보였던 (600, 122)에서 복귀 후에는 고슴도치가 선택됐다. (600, 43)으로 이동한 연필을 누르면 이어 쓸 수 있었다. 최대 글꼴에서 키보드를 열면 앱 본문 높이는 105px이고 그 안에서 입력란은 y=28~47만 보였다. `s`까지 입력하고 확인창을 거쳐 키보드가 닫힌 상태에서야 `nows` 전체를 읽었다. 키보드와 단추 사이에 충분한 높이가 있었다고 추정하면 놓치게 되는 예다.

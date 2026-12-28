@@ -21,7 +21,7 @@ MEDIA = {
     "kernel": "343a0e182023f21f1f9cf4cfae2526f1cda74bf737c2feb5c5d93962701569a8",
     "initrd.img": "389807cbdc3ebc7fcc881df848e59b632ae854243415f5b5caec28b8269b45d9",
 }
-SIZES = {"small": (360, 640), "large": (720, 1280)}
+SIZES = {"small": (360, 640), "large": (720, 1280), "side": (640, 360)}
 NAME = re.compile(r"[a-z][a-z0-9-]{0,30}")
 
 

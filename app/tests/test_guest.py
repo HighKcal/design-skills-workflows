@@ -27,6 +27,18 @@ class GuestTest(TestCase):
         self.assertIn("file=fat:.local/guest/pixel/apps,", disks[1])
         self.assertNotIn("-netdev", cmd)
 
+    def test_landscape_touches_match_the_display(self):
+        cmd = guest.qemu(guest.session("land"), Path(".local/live"), "side", 160, ps2=False)
+        self.assertIn("virtio-vga,xres=640,yres=360", cmd)
+        self.assertIn("video=Virtual-1:640x360@60", cmd[cmd.index("-append") + 1])
+        with patch.object(guest.time, "sleep"):
+            calls = []
+            guest.touch(lambda *a, **kw: calls.append(kw["events"]), guest.SIZES["side"], [639, 359])
+            self.assertTrue(calls)
+            for position in ([640, 12], [37, 360], [32, 400]):
+                with self.assertRaises(ValueError):
+                    guest.touch(lambda *a, **kw: self.fail("invalid tap"), guest.SIZES["side"], position)
+
     def test_ps2_is_optional_and_usb_stays_available(self):
         args = guest.session("keys"), Path(".local/live"), "small", 160
         standard = guest.qemu(*args)
