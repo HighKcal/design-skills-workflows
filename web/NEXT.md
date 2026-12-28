@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-28 05:40 UTC. **web/ · 0005 closed · hold.** 이번 재개 시점은 2026-12-28 01:04 UTC다. 기존 채택판·배포본은 없고 이번 후보도 보류했다. 다음 회차를 시작하지 않았다.
+2026-12-28 06:00 UTC. **web/ · 0005 closed · hold.** 이번 재개 시점은 2026-12-28 01:04 UTC다. 기존 채택판·배포본은 없고 이번 후보도 보류했다. 다음 회차를 시작하지 않았다.
 
 ## 결정과 근거
 
@@ -38,12 +38,18 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - work/position/main/starts.jsonl은 열람(o)·근거 지시(s) 기록이다. r26·r27 작성 도중 읽은 문장에 근거해 r27을 오독이라고 잘못 보고했다. 두 완료본을 다시 읽고 오류 표시를 지웠다. **완료를 확인한 뒤에만** work/position/read/r번호/answer.md와 같이 개별 지정해 로컬 사본을 만든다. work/position/main/finished.json은 64건 전체의 완료본이다. `./with-env python3 -m work.position.main.reconcile`로 별도 work/position/count-audit의 원답 해시·배정·수치와 대조했다. x-audit, y-audit는 공개용 요약을 보지 않고 확인한 이미지와 응답이다. 원본·재현본의 256장과 질문이 일치했다.
 - 위치 실험 Python 15건, 공통 Python 8건 통과. 공개 환경에서 [검산 안내](research/README.md)와 `./with-env python3 -m research.position.ballot`을 쓴다. 로컬 원답이 없는 새 환경에서는 과거의 대화 내용을 재현했다고 간주하지 않는다.
 
+## 입력한 곳을 잃는 경우
+
+- 화면과 설명 순서 결과 0099d69 원격 확인. [초점 수리 대조](runs/0005/repair/README.md)는 원본 8곳을 복사해서만 했다. 192번의 크기 변경 경로에서 2,496개 상태의 선택·글자·상자·선·스크롤을 두 실행에서 대조했다. work/0005/main/{c,w,f}{focus2,ink2,intent1}-stat.json은 전체 검산 결과다. 640구간의 실제 선 픽셀 수를 sideaudit.py로 재확인했다. 별도 조작 432경로 중 follow로 직접 떠난 176경로에서 읽던 위치 유지 후 재조작 확인. 클릭 후에도 선은 남는다.
+- work/0005/targets-wgXHdK 기반 첫 검토 자료 work/0005/active-read와 다시 만든 work/0005/predict-43To0i/1이 전부 일치했다. 나머지는 그 폴더의 2~4에서 판독했다. 1차의 대상 편중을 2차에서 뒤집고 3·4차는 섞었다. 독립 AI 대화 네 건에서 선택값 64/64, 다음 방향키는 원본 모름 32/32, follow 적중 32/32다. 완료 후 근거까지 보존한 work/0005/main/a-read-번호.json과 화면·답·키를 `./with-env python3 -m work.0005.main.vote-focus 4`로 검산했다. 공개 재현은 [안내](runs/0005/repair/README.md)를 따른다.
+- 뒤로 가기의 실제 메모리 복원을 보려고 `./with-env node node_modules/playwright/cli.js install chromium --no-shell --no-remove`로 web/.local에 동일 버전의 전체 실행 파일을 추가했다. work/0005/main/cache-calibrate.mjs의 최소 두 문서에서 전체 실행 + 비활성화 기본 인자 제외 조건만 pageshow.persisted가 참이었다. 실제 공방 도구의 결과는 별도 확인한다.
+
 ## 재개 절차
 
 1. 루트에서 `track=web`으로 지정해 AGENTS.md의 세 Git 조회를 실행한다. 이후 명령은 web/에서 실행한다. [실행 지시문](Web_Design_Workflow.txt)과 이 기록을 읽고 `python3 lab.py status`와 `./with-env python3 -m research.history`를 대조한다. W5는 닫혔고 seed나 다음 회차의 입력은 없다.
 2. `./with-env python3 runs/0005/checks/ledger.py --revealed`로 판정과 서명을 대조한다. `./with-env python3 runs/0005/checks/slots.py`에서 같은 순서 31/32쌍, 반대 순서 9/32쌍의 같은 안 선택을 확인한다. 생성한 원본과 검토서는 수정하지 않는다.
-3. work/0005/{focus-independent,back-independent}/report.md에서 8개 원본의 초점 및 복귀 수리 대조를 확인했다. 원본을 유지한 채 수리 조건을 주 실험에서 재현한다. 초점선·이름이 보이는지, 복귀 직후의 이른 저장과 완료 후 저장이 모두 맞는지를 구분한다.
-4. [첫인상과 식별](research/identity/reading.md) d0304de의 후속으로 다른 페이지의 시각 단서가 이동과 내용 식별에 주는 도움을 탐색한다. work/continuity/{praise,native,ms}에서 원문을 조사 중이다. 새 회차 판정은 별도로 등록한다.
+3. work/0005/back-independent/report.md의 복귀 수리 대조를 원본 밖에서 재현한다. 복귀 직후의 이른 저장과 완료 후 저장, 페이지 전체 복원과 새로 읽기를 구분한다. work/0005/cache-independent에서 별도 관찰 중이다.
+4. [첫인상과 식별](research/identity/reading.md) d0304de의 후속으로 다른 페이지의 시각 단서가 이동과 내용 식별에 주는 도움을 탐색한다. work/continuity/{praise,native,ms}의 findings.md는 각각 완료 후 work/continuity/이름-check.json에 보존했다. live·method에서 실구현과 검토 설계를 따로 조사 중이다. 새 회차 판정은 별도로 등록한다.
 
 ### 남겨 둔 선행 자료
 
