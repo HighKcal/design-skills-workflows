@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0019",
+  "inputs": {
+    "brief": "06ce1cfd2bf87c25adbf75b9a908b9ad4c6a21788eeaf9af0f036d11ee864abd",
+    "bench": "50de5f21a027ba3b58d2127e47b532760949c2a4e1b910fba58fad0a8d6cfee4",
+    "draft": "2eeaa471870f0babb2d91d9917ede0e0896c581fe47c56537d05066872014f00",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-28T04:52:58.693803+00:00",
+  "preview": "451b927e45593704e11ec427d165f2a0446e588b5f406f3f71df32b8388dcb4a",
+  "outputs": {
+    "after/out": "daad59b9e94b4c48b209a72f59bccae049cbaba702b36a3ec596a19b34e8a5e7",
+    "after/views": "0db4277e9b7dd78affd7f045976f10fbf26a4f8e4b5f09ec87e7a207eac3298a",
+    "before/out": "bd1df4db8187d4c4f6bad6c765e6e7da2b26a19c4ed0ad6866ce3fd763e17ad0",
+    "before/views": "2f7a7722ff2679688177653b040c03172d5d24d3ef5f25dcfee2a7097b0c63b8",
+    "pair": "37da23a265e7bd0bd97b66991992437a54ec8aad83af1d44fa10b0d4118ade32"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "5e861cccb6b82599c94501c12341476ab4942ad186509974ebf763ad390fcb19",
+  "decision": "hold",
+  "reason": "두 첫 독해 모두 4→5장에 해당 관계와 효과가 있다. 독창성과 상영은 각자 두 번째에 본 편을 골라 우세 없음 · runs/0019/decision.md",
+  "next": "두 번째 바람제 의뢰를 같은 조건으로 재제작한다",
+  "ended": "2026-12-28T05:05:46.265372+00:00"
+}
