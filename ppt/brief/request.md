@@ -1,18 +1,15 @@
-# 바람제 · 오늘의 레이스
+# Low Season
 
-여름 사이클 축제의 관중석입니다. 방금 끝난 가상 개인 기록전, 두 선수의 승부를 100초 동안 진행자가 해설합니다. 결승선을 먼저 통과한 선수를 응원하던 분들이 많아요. 사이클을 처음 보는 분도 중간 지점부터 무슨 일이 있었는지, 누가 얼마나 이겼고 왜 그런지 따라오게 해 주세요. 큰 화면에 경기를 한 번 더 달리는 기분이면 좋겠습니다.
+I'm editing a wordless short for a little cinema on the Adriatic. Send me a five-slide treatment in English that I can read alone on a laptop. I want to feel the stillness and the odd humour of a hot afternoon at the lido.
 
-한국어 16:9 PowerPoint로 여섯 장입니다. 관중이 승자를 골라 볼 시간을 한 번 주고 나서 결과를 밝혀 주세요. 안내와 답할 시간까지 합쳐 100초예요. 말할 대사와 진행 시간, 시선을 유도할 곳과 출처를 해당 장 노트에 남겨 주세요.
+We have six seconds for the teaser. All we can change is the order of three stills. Each gets two seconds, straight cuts, no sound, titles or movement in the teaser. Vera must stay in the middle. I want to see an ordinary chair, study Vera’s face and only then discover what is strange about the location of that chair. It’s fine to suspect a swimming pool before the last cut. Let the images do the telling before the treatment gives it away.
 
-아래 기록지와 첨부 그림만 사용합니다. 두 선수 모두 등장해야 해요. 그림과 글자는 따로 고칠 수 있게 해 주세요. 여섯 시각과 각 선수의 전반·후반 및 전체 소요 시간은 보는 사람이 화면에서 확인할 수 있어야 합니다. 글로 못 박기 어려운 위치나 순간을 임의로 정하지 마세요.
+I'd like to try the cut you favour as I turn the slides, then have enough on screen to build it and to see how the alternative would change my reading of the same face. I haven't decided what Vera is thinking. Please leave that open.
 
-## 바람제 계측실 · 가상 기록지
+## The rushes
 
-선수별로 같은 코스를 달립니다. 각자 출발한 때부터 완주까지 **덜 걸린 사람**이 이깁니다. 기록지에 있는 모든 숫자는 첫 선수가 출발하며 0으로 맞춘 **한 대의 경기장 시계**에 찍힌 시각입니다. 초 단위의 정확한 값입니다. 중간 지점은 두 선수가 각각 달린 거리의 절반입니다. 다른 계측이나 벌점은 없습니다.
+- `vera.png` is the portrait. Keep her face and eyes visible.
+- `basin.png` is the wide. We need both a readable chair and the setting that gives its position away.
+- Take the close shot from that same wide. Keep the entire red chair on the tiled floor. Leave the edges and walls of the pool, its markings and ladder out of this shot.
 
-| 선수 | 출발 | 중간 지점 통과 | 결승선 통과 |
-| --- | ---: | ---: | ---: |
-| 윤슬 | 0초 | 62초 | 130초 |
-| 다온 | 10초 | 75초 | 136초 |
-
-`orange.png`의 주황 유니폼은 윤슬, `blue.png`의 파랑은 다온입니다. 두 그림은 이 행사를 위해 AI로 만든 가상 선수의 모습입니다. 특정 시각의 실제 경기 사진은 없습니다.
+These are original AI stills made for this fictional project. Use only these two files. Make a 16:9 PowerPoint with editable pictures, crops and type. Credit the stills in the relevant slides or notes. I need the presentation only.

@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0021",
+  "inputs": {
+    "brief": "e80907776950d59837dbda85087936dd8a74b71f44c48517732e37e320c290c4",
+    "bench": "3c15c989804755f5c7af68ad04cda1e6760d97eefd32a0d7eb7ccc0c665f7977",
+    "draft": "2eeaa471870f0babb2d91d9917ede0e0896c581fe47c56537d05066872014f00",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-28T05:22:15.639294+00:00",
+  "preview": "199f00af9c5f8343408bd2802dc27aa755d9c3ff4af623324064841d247a138b",
+  "outputs": {
+    "after/out": "4e1352e9f6f77b9838b87296e167b3acb3af4a27e012000fa3034a2a77738d53",
+    "after/views": "3c7990461c657371ad65ce919d371c74186e57becb4f655bd199f87bd6e94cb6",
+    "before/out": "a885326ec85964a20ce7b0c6a308cf82803fc24ff74893a3f80378bad7a9c1c4",
+    "before/views": "21a3870bdf6bff5a4e837d0e8a06f4b4c9af8aef668a89967d7b040ee45eae32",
+    "pair": "bc3a3f66ba8ea2ddfe55368ef27752925beffa46d645155fb5dd099e6352c307"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "022f27b47bcc505834d90873c94ddadcf89ae1ffdd3cb8cb1cfa090d008f4cbe",
+  "decision": "hold",
+  "reason": "두 비교자가 시간 안내와 마지막 한 장이 있는 후보를 발송용으로, 같은 얼굴을 고정한 채 앞뒤를 바꾸는 기준을 독창성으로 골랐다. 우세가 없다. · runs/0021/decision.md",
+  "next": "무성 단편 의뢰를 처음 보는 두 명이 0022에서 다시 제작한다. 네 번의 결과를 합해 판단한다.",
+  "ended": "2026-12-28T05:35:39.414605+00:00"
+}
