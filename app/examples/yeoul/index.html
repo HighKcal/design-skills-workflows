@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ed">
+<title>토요일 야외 중계표 · 여울라디오</title>
+<style>
+:root {
+  --paper:#f6f4ed; --card:#fffefa; --ink:#152f42; --quiet:#4e6572;
+  --line:#dfdfd6; --blue:#2168b3; --tomato:#ff623c; --sky:#acddea;
+  --mint:#83c6b2; --gold:#ffca55; --green:#136b52;
+  font-family:"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  color:var(--ink); background:var(--paper); -webkit-text-size-adjust:100%;
+  overflow-wrap:anywhere; word-break:keep-all;
+}
+* { box-sizing:border-box }
+body,h1,h2,p,ol { margin:0 }
+button { font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation }
+button:focus-visible { outline:3px solid var(--blue); outline-offset:2px }
+svg { display:block; flex:none; stroke-linejoin:round; stroke-linecap:round; fill:none; stroke:currentColor }
+.defs { position:absolute; width:0; height:0; overflow:hidden }
+.num { font-family:"Helvetica Neue",Arial,sans-serif; font-variant-numeric:tabular-nums; font-kerning:none; white-space:nowrap; letter-spacing:-.025em }
+main { width:min(100%,540px); margin:auto;
+  padding:max(22px,env(safe-area-inset-top)) max(17px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(17px,env(safe-area-inset-left)) }
+header { position:relative; padding:0 4px 21px }
+.brand { font-size:.89rem; line-height:1.4; letter-spacing:-.03em; font-weight:800; display:flex; align-items:center; gap:6px; color:#1e5689 }
+.brand svg { width:25px; height:25px }
+h1 { font-size:2.08rem; font-weight:900; letter-spacing:-.065em; line-height:1.27; margin:9px 0 }
+.summary { font-size:.93rem; line-height:1.46; color:var(--quiet); font-weight:600; letter-spacing:-.02em; display:flex; flex-wrap:wrap; gap:0 .48em; align-items:baseline }
+.summary b { color:var(--ink) }
+.total::before { content:"·"; margin-right:.48em }
+.van { position:absolute; width:min(42%,160px); right:0; bottom:17px; stroke-width:2.1; pointer-events:none }
+@media (max-width:23.6em) { .van { width:35%; bottom:30px } }
+@media (max-width:20em) { .van { width:31%; bottom:36px } }
+ol { display:grid; list-style:none; padding:0 }
+li+li { margin-block-start:18px }
+:root[data-spacing=time] li+li { margin-block-start:var(--interval) }
+.row { display:flex; align-items:center; text-align:left; gap:13px; width:100%; min-height:76px;
+  padding:10px 13px 10px 15px; border:1px solid var(--line); background:var(--card); border-radius:14px;
+  box-shadow:0 2px 0 #203a4d08; letter-spacing:-.033em }
+.row:active,.action:active,.close:active { transform:translateY(1px) }
+.times { display:grid; text-align:center; gap:4px; line-height:1.22; padding-right:14px; border-inline-end:1px solid var(--line); flex:none }
+.times time:first-child { font-size:1.18rem; font-weight:700 }
+.times time+time { font-size:1rem; font-weight:500; color:var(--quiet) }
+.show { flex:1 1 0; min-width:0 }
+.show strong { font-size:1.06rem; line-height:1.4; font-weight:800; display:block }
+.place { display:block; font-size:.865rem; line-height:1.5; color:var(--quiet); margin-top:2px; letter-spacing:-.022em }
+.art { width:46px; height:46px; stroke-width:1.85 }
+.chevron { width:14px; height:20px; stroke-width:2.1; margin-left:-4px; color:#60727c }
+.row.saved { border-color:#429875; background:#f2fff7 }
+.flag { display:flex; flex-direction:column; align-items:center; font-size:.86rem; font-weight:750; min-width:46px; color:var(--green); letter-spacing:-.02em; gap:.16em }
+.flag svg { width:24px; height:24px; stroke-width:1.9 }
+.status { text-align:center; color:var(--quiet); font-weight:500; font-size:.855rem; line-height:1.6; margin:17px 0 0; letter-spacing:-.025em }
+.status.set { color:var(--green); font-weight:650 }
+@media (max-width:22.5em) {
+  main { padding-inline:12px }
+  .row { padding-inline:11px 9px; gap:10px }
+  .times { padding-right:10px }
+  .art { width:40px; height:40px }
+  .chevron { width:12px }
+  .flag { min-width:40px }
+  h1 { font-size:1.88rem }
+  .summary { font-size:.875rem }
+}
+@media (max-width:18em) { .row .art,.van { display:none } }
+@media (max-height:31em) and (min-width:33em) {
+  header { padding-bottom:14px }
+  .van { width:132px; bottom:6px }
+  main { padding-block:14px }
+  h1 { margin-block:3px; font-size:1.72rem }
+}
+:root[data-large] .van { display:none }
+:root[data-large] .summary .num { order:3; flex-basis:100% }
+:root[data-large] .row { position:relative; display:grid; grid-template-columns:minmax(0,1fr) 18px; gap:8px; padding:15px }
+:root[data-large] .times { grid-column:1; padding:0; display:flex; align-items:baseline; flex-wrap:wrap; border:none; column-gap:.35em; text-align:left }
+:root[data-large] .times time+time::before { content:"–"; margin-right:.35em }
+:root[data-large] .show { grid-column:1 }
+:root[data-large] .chevron { grid-column:2; grid-row:1/3; margin:0 }
+:root[data-large] .row .art { display:none }
+:root[data-large] .flag { grid-column:2; grid-row:1/3; min-width:0 }
+:root[data-large] .flag span,:root[data-large] .saved .chevron { display:none }
+:root[data-large] .status { min-height:3.2em }
+html:has(dialog[open]) { overflow:hidden }
+dialog { background:var(--card); color:var(--ink); width:min(100%,540px); max-width:100%; margin:auto auto 0; inset:auto 0 0;
+  max-height:calc(100% - 10px); max-height:calc(100dvh - 10px); padding:0;
+  border:none; border-radius:23px 23px 0 0; overflow:auto; overscroll-behavior:contain;
+  letter-spacing:-.035em; box-shadow:0 -10px 44px #122f421a }
+dialog::backdrop { background:#0a233a77 }
+.sheet { padding:8px 22px max(env(safe-area-inset-bottom),22px) }
+.sheetbar { display:flex; align-items:center; justify-content:space-between; color:var(--quiet); font-weight:600; font-size:.94rem; margin-bottom:8px }
+.close { background:none; border:none; margin-right:-10px; width:46px; height:46px; display:grid; place-items:center; flex:none; color:var(--ink) }
+.close svg { width:24px; height:24px; stroke-width:2 }
+.identity { display:flex; gap:10px; align-items:center; justify-content:space-between; margin-bottom:20px }
+.identity .art { width:68px; height:68px }
+h2 { font-size:1.56rem; line-height:1.35; font-weight:850; letter-spacing:-.048em }
+.where { margin-top:5px; font-size:1rem; line-height:1.5; color:var(--quiet) }
+.next { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 10px; margin-bottom:13px; font-size:.96rem }
+.next span { color:var(--quiet) }
+.panel { padding:17px 18px; border-radius:15px; background:#e9f2fc }
+.panel.ok { background:#e2f6ee; color:#135c49 }
+.panel.no { background:#f5f0e7 }
+.panel strong { font-size:1.13rem; font-weight:750; line-height:1.5; display:flex; align-items:center; gap:7px; flex-wrap:wrap }
+.panel svg { width:22px; height:22px; stroke-width:1.85 }
+.panel p { font-size:.97rem; line-height:1.58; margin-top:5px }
+.action { width:100%; min-height:56px; border:1px solid transparent; border-radius:14px; margin-top:19px; padding:11px 12px;
+  background:#195a9a; color:white; font-weight:750; font-size:1.08rem; letter-spacing:-.025em }
+.action.undo { color:#a53626; background:#fff4f0; border-color:#daa89d }
+.action.back { background:var(--ink) }
+[hidden] { display:none!important }
+:root[data-large] .identity .art { display:none }
+@media (max-height:31em) {
+  .sheet { padding-top:3px; padding-bottom:max(14px,env(safe-area-inset-bottom)) }
+  .sheetbar { margin-bottom:0 }
+  .identity { margin-bottom:10px }
+  .panel { padding:12px 16px }
+  .action { margin-top:12px }
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <symbol id="wave" viewBox="0 0 26 26">
+   <circle cx="13" cy="13" r="13" stroke="none" fill="currentColor"/>
+   <circle cx="16.6" cy="8" r="3.3" stroke="none" fill="var(--tomato)"/>
+   <path d="M4.4 13Q8 9.3 13 13T21.5 13M5.4 17Q8.4 14 13 17T20.5 17" stroke="#fff" stroke-width="2.1"/>
+ </symbol>
+ <symbol id="van" viewBox="0 0 160 116">
+   <g stroke="none">
+    <circle cx="113" cy="47" r="34" fill="#ffd067"/>
+    <path d="M11 85Q21 61 44 64Q55 51 76 59Q91 63 98 68Q130 56 157 84Z" fill="#b8dace"/>
+    <path d="M4 88H155L144 98H13Z" fill="#9ed9e5"/>
+   </g>
+   <path d="M4 88H154M18 95h17m5 0h4m89 0h11m-9 5h16M12 102h9" stroke="#4a8d9a" stroke-width="1.6"/>
+   <path d="M10 43q5-1 8 3 2-5 8-5m-4-10q4 0 6 3 2-4 6-4" stroke-width="1.9"/>
+   <path d="M92 32q4-6 10-3 6-14 17-3 6-2 9 6Z" fill="#fffefa" stroke="none"/>
+   <path d="M15 106H146M37 111h44m6 0h8" stroke-width="1.7"/>
+   <path d="M74 51l5-16 6 16M68 51h23" fill="#fffefa" stroke-width="2.4"/>
+   <path d="M58 12l32 23c-17 8-35-3-32-23Z" fill="#fffefa"/>
+   <path d="M74 23L82 12" stroke-width="2.4"/><circle cx="83" cy="11" r="3.3" fill="var(--tomato)"/>
+   <path d="M90 12q1 4-2 7m9-10q3 9-4 15" stroke="#ed5e38" stroke-width="2.5"/>
+   <path d="M45 52v-4q0-3 4-3h9q4 0 4 3v4" fill="var(--sky)"/>
+   <path d="M29 94V60q0-8 9-8h71q6 0 9 6l10 16 9 4q4 2 4 7v11H29Z" fill="var(--tomato)"/>
+   <path d="M29 75V60q0-8 9-8h71q6 0 9 6l10 16v1Z" fill="#fffefa"/>
+   <g fill="var(--sky)" stroke-width="1.7">
+    <rect x="36" y="58" width="48" height="12" rx="3.5"/>
+    <path d="M94 70V58h15q3 0 5 4l5 8Z"/>
+    <path d="M60 58v12M89 55v40"/>
+   </g>
+   <g stroke="white" stroke-width="2">
+    <path d="M50 60.5l-6 7m13-7-6 7m25-7-6 7m36-7-6 7"/>
+   </g>
+   <path d="M47 85q5-5 11-1t11-1m-22 6q5-5 11-1t11-1" stroke="white" stroke-width="2.4"/>
+   <path d="M95 79h6"/>
+   <path d="M132 81h9v6h-9Z" fill="var(--gold)"/>
+   <rect x="25" y="91" width="10" height="6" rx="2" fill="#fffefa"/>
+   <rect x="132" y="91" width="12" height="6" rx="2" fill="#fffefa"/>
+   <g fill="var(--ink)"><circle cx="49" cy="96" r="10"/><circle cx="116" cy="96" r="10"/></g>
+   <g fill="#fffefa" stroke="none"><circle cx="49" cy="96" r="4.1"/><circle cx="116" cy="96" r="4.1"/></g>
+ </symbol>
+ <symbol id="sun" viewBox="0 0 48 48">
+   <path d="M11 28a13 13 0 0 1 26 0" fill="var(--gold)"/>
+   <path d="M24 5v5M8 12l3.5 3.5M40 12l-3.5 3.5M3 21l3.5 1M45 21l-3.5 1" stroke="#e66a37" stroke-width="2.5"/>
+   <path d="M4 29q5-5 10 0t10 0 10 0 10 0L39 40H9Z" stroke="none" fill="var(--sky)"/>
+   <path d="M4 29q5-5 10 0t10 0 10 0 10 0M7 35q4-4 9 0t9 0 9 0q4 3 7 0M16 41h16"/>
+ </symbol>
+ <symbol id="fish" viewBox="0 0 48 48">
+   <path d="M4 27l8-5-6-7 3-1 11 3q8-10 19-3l5 4-5 9q-10 12-24 1Z" fill="var(--sky)"/>
+   <path d="M19 18l3-7 9 1M22 32l-1 5 8-5" fill="var(--mint)"/>
+   <path d="M31 13q-4 10 6.5 15M15 21l8-1M16 25l7-1m12-1 5 1"/>
+   <circle cx="36" cy="18" r="1.6" fill="currentColor" stroke="none"/>
+   <path d="M6 39q4.5-4 9 0t9 0 9 0 9 0" stroke="#2685a0" stroke-width="2.3"/>
+   <circle cx="42" cy="8" r="2" fill="var(--tomato)" stroke="none"/>
+ </symbol>
+ <symbol id="stall" viewBox="0 0 48 48">
+   <path d="M9 17h30v24H9Z" fill="#fff8df"/>
+   <path d="M13 28h22v7H13Z" fill="var(--mint)"/>
+   <path d="M8 34h32v7H8Z" fill="var(--gold)"/>
+   <path d="M4 18l6-11h28l6 11v2q-4 6-8 0-4 6-8 0-4 6-8 0-4 6-8 0-4 6-8 0Z" fill="var(--tomato)"/>
+   <path d="M12 18l4-11h5l-1 11v2q-4 6-8 0ZM28 18L27 7h5l4 11v2q-4 6-8 0Z" fill="#fffefa" stroke-width="1.5"/>
+   <path d="M5 41h38"/>
+ </symbol>
+ <symbol id="bowl" viewBox="0 0 48 48">
+   <path d="M12 15q3-3 0-5t0-6m7 11q3-3 0-5t0-6" stroke="#68999e"/>
+   <path d="M24 25L39 5M29 25L45 8" stroke-width="2.3"/>
+   <path d="M12 22q0-6 6-6t6 6m1 0q2-5 6-5t6 5" fill="var(--gold)"/>
+   <path d="M17 36h14v5H17Z" fill="var(--sky)"/>
+   <path d="M5 22h38c-2 10-9 16-19 16S7 32 5 22Z" fill="var(--sky)"/>
+   <path d="M6 23h36l-2 5H8Z" fill="#fffefa"/>
+   <path d="M9 41h30"/>
+   <path d="M21 32h6" stroke-width="2.5" stroke="#24649f"/>
+ </symbol>
+ <symbol id="bike" viewBox="0 0 48 48">
+   <g fill="#ebf8f5"><circle cx="11" cy="31" r="9"/><circle cx="37" cy="31" r="9"/></g>
+   <path d="M11 31l8-12 6 12H11l8-12 13-1-7 13M37 31L30 11" stroke="#e85b36" stroke-width="2.7"/>
+   <path d="M19 19l-2-5m-5-1h8m10-2h7q4 1 1 5" stroke-width="2.4"/>
+   <circle cx="25" cy="31" r="2.6" fill="var(--gold)"/>
+   <path d="M6 41h36" stroke="#73a99a"/>
+ </symbol>
+ <symbol id="guitar" viewBox="0 0 48 48">
+   <path d="M21 15q4-3 10 2t2 10q-1 2-4 3-1 9-7 12-7 3-14-4Q2 32 5 25q2-5 10-6 2 0 6-4Z" fill="var(--gold)"/>
+   <path d="M20 24L36 6l5 4-17 18Z" fill="var(--tomato)"/>
+   <path d="M33 8l6-5 6 6-6 5Z" fill="var(--tomato)"/>
+   <path d="M11 30l6 6M34 5l-1-1m10 10 1 1" stroke-width="2.4"/>
+   <circle cx="21" cy="26" r="4.4" fill="currentColor"/>
+   <path d="M6 13V5l9 1" stroke="#267799" stroke-width="2.1"/><ellipse cx="4" cy="13" rx="3" ry="2.6" fill="#267799" stroke="none"/>
+ </symbol>
+ <symbol id="tower" viewBox="0 0 48 48">
+   <path d="M26 11L5 5v12Z" fill="#ffd372" stroke="none"/>
+   <path d="M25 4v3M16 12l9-6 9 6ZM18 18v-6h14v6" fill="var(--tomato)"/>
+   <path d="M15 18h20M19 18l-4 22h20l-4-22Z" fill="#fffefa"/>
+   <path d="M18 23l14 4 1 6-16-4Z" fill="var(--tomato)"/>
+   <path d="M25 35v5M37 14q2-1 4 2 1-3 4-3"/>
+   <path d="M4 41q5-5 10 0t10 0 10 0 10 0" stroke="#287f99" stroke-width="2.5"/>
+ </symbol>
+ <symbol id="arrow" viewBox="0 0 14 20"><path d="m4 4 6 6-6 6"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12 3 3 6-6"/></symbol>
+</defs>
+</svg>
+<main>
+  <header>
+    <p class="brand"><svg aria-hidden="true"><use href="#wave"/></svg>여울라디오</p>
+    <h1>야외 중계표</h1>
+    <p class="summary"><b>토요일</b><span class="num" id="day"></span><span class="total"></span></p>
+    <svg aria-hidden="true" class="van" viewBox="0 0 160 116"><use href="#van"/></svg>
+  </header>
+  <ol aria-label="토요일 야외 중계" id="lineup" role="list"></ol>
+  <p class="status" role="status"></p>
+</main>
+<dialog aria-labelledby="title" aria-describedby="details">
+  <div class="sheet">
+    <div class="sheetbar">
+      <span>중계 상세</span>
+      <button class="close" type="button" aria-label="닫기" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <div class="identity">
+      <div><h2 id="title"></h2><p class="where"></p></div>
+      <svg aria-hidden="true" class="art" viewBox="0 0 48 48"><use/></svg>
+    </div>
+    <div id="details">
+      <div class="next"><span>다음 중계</span><strong></strong></div>
+      <div class="panel"><strong></strong><p></p></div>
+    </div>
+    <button type="button" class="action"></button>
+  </div>
+</dialog>
+<script>
+'use strict';
+const stops = [
+  [480, '아침을 여는 파도', '해맞이 해변', 'sun'],
+  [530, '포구 사람들', '여울항 위판장', 'fish'],
+  [600, '장날 라디오', '중앙시장 동문', 'stall'],
+  [690, '오늘의 한 그릇', '국수골목 쉼터', 'bowl'],
+  [730, '두 바퀴 산책', '물빛 자전거길', 'bike'],
+  [850, '방파제 콘서트', '방파제 광장', 'guitar'],
+  [930, '등대에서 온 편지', '흰등대 전망대', 'tower']
+].map(([start, title, place, icon]) => ({start, end:start+30, title, place, icon}));
+const hold = 45;
+const $ = sel => document.querySelector(sel);
+const clock = value => [Math.floor(value/60), value%60].map(n=>String(n).padStart(2,'0')).join(':');
+const range = (a,b) => clock(a)+'–'+clock(b);
+const vector = (name, cls='') => '<svg class="'+cls+'" aria-hidden="true"><use href="#'+name+'"/></svg>';
+const gap = i => stops[i+1] ? stops[i+1].start - stops[i].end : null;
+const key = 'yeoul.saturday.'+stops.map(stop=>stop.start).join('.');
+let saved = new Set();
+let disk = true;
+try {
+  const data = JSON.parse(localStorage.getItem(key) || '[]');
+  if (Array.isArray(data)) saved = new Set(data.filter(i=>Number.isInteger(i) && stops[i] && gap(i)>=hold));
+} catch { disk = false }
+function spacing() {
+  document.documentElement.dataset.spacing = location.hash === '#time' ? 'time' : 'even';
+}
+spacing();
+window.addEventListener('hashchange',spacing);
+$('#day').textContent = range(stops[0].start,stops[stops.length-1].end);
+$('.total').textContent = stops.length+'건';
+// Some touch browsers redirect a tap in empty space to a nearby button.
+let tappedGap = false;
+document.addEventListener('pointerdown', event => {
+  const actual = document.elementFromPoint(event.clientX, event.clientY);
+  tappedGap = !!actual?.closest('#lineup') && !actual.closest('.row');
+}, true);
+const rows = stops.map((show,i) => {
+  const li = document.createElement('li');
+  if (i) li.style.setProperty('--interval', Math.max(0,gap(i-1))*.4+'px');
+  const row = document.createElement('button');
+  row.type = 'button';
+  row.className = 'row';
+  row.setAttribute('aria-haspopup','dialog');
+  row.innerHTML = '<span class="times num"><time>'+clock(show.start)+'</time><time>'+clock(show.end)+'</time></span>'
+    +'<span class="show"><strong>'+show.title+'</strong><span class="place">'+show.place+'</span></span>'
+    +vector(show.icon,'art')+'<span hidden class="flag">'+vector('check')+'<span>대기</span></span>'+vector('arrow','chevron');
+  row.addEventListener('click', event=>{
+    if (event.detail && tappedGap) return;
+    openDetails(i);
+  });
+  li.append(row);
+  $('#lineup').append(li);
+  return row;
+});
+function render() {
+  rows.forEach((row,i)=>{
+    const show = stops[i];
+    const chosen = saved.has(i);
+    row.classList.toggle('saved',chosen);
+    row.querySelector('.art').toggleAttribute('hidden',chosen);
+    row.querySelector('.flag').hidden = !chosen;
+    row.setAttribute('aria-label',range(show.start,show.end)+' '+show.title+' '+show.place
+      +(chosen ? ', 대기 지정됨' : ''));
+  });
+  $('.status').classList.toggle('set',saved.size>0);
+  $('.status').textContent = (saved.size?'대기 '+saved.size+'건 지정됨':'중계를 눌러 종료 후 45분 대기가 가능한지 확인하세요')
+    +(disk?'':' · 이 화면에서만 유지됩니다');
+}
+render();
+const modal = $('dialog');
+const action = $('.action');
+let active = null;
+function openDetails(i) {
+  active = i;
+  const show = stops[i], next = stops[i+1], minutes = gap(i);
+  const canSave = minutes>=hold, marked = saved.has(i);
+  $('#title').textContent = show.title;
+  $('.where').innerHTML = show.place+' · <span class="num">'+range(show.start,show.end)+'</span>';
+  $('.identity use').setAttribute('href','#'+show.icon);
+  $('.next').hidden = !next;
+  $('.next strong').textContent = next ? clock(next.start)+' '+next.title : '';
+  $('.panel').className = 'panel'+(canSave ? (marked ? ' ok':''):' no');
+  $('.panel strong').innerHTML = vector(marked?'check':'clock')+(canSave
+    ? '<span class="num">'+range(show.end,show.end+hold)+'</span> '+(marked?'대기 지정됨':'대기 가능')
+    : (next?'45분 대기 불가':'마지막 중계'));
+  $('.panel p').textContent = !next ? '이후 중계가 없어 대기를 지정할 수 없어요.'
+    : !canSave ? '다음 중계까지 '+minutes+'분이라 '+(hold-minutes)+'분이 부족해요.'
+    : minutes===hold ? '45분 대기가 끝나면 바로 다음 중계가 시작돼요.'
+    : '45분 대기 후 다음 중계까지 '+(minutes-hold)+'분이 남아요.';
+  action.className = 'action'+(canSave ? (marked?' undo':''):' back');
+  action.textContent = !canSave?'목록으로':marked?'대기 지정 취소':'45분 대기 지정';
+  modal.showModal();
+  $('main').inert = true;
+  modal.scrollTop = 0;
+}
+$('.close').addEventListener('click',()=>modal.close());
+action.addEventListener('click',()=>{
+  if (active!==null && gap(active)>=hold) {
+    if (saved.has(active)) saved.delete(active); else saved.add(active);
+    try { localStorage.setItem(key,JSON.stringify([...saved])); disk = true } catch { disk = false }
+    render();
+  }
+  modal.close();
+});
+modal.addEventListener('close',()=>{
+  if (modal.open) return;
+  $('main').inert = false;
+  rows[active]?.focus({preventScroll:true});
+  active = null;
+});
+function adaptText() {
+  const available = $('header').clientWidth;
+  const font = parseFloat(getComputedStyle($('.show strong')).fontSize);
+  document.documentElement.toggleAttribute('data-large',font>Math.min(22, available/15));
+}
+const observer = new ResizeObserver(()=>requestAnimationFrame(adaptText));
+observer.observe($('header'));
+observer.observe($('.row'));
+adaptText();
+</script>
+</body>
+</html>
