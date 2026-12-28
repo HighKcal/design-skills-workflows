@@ -4,6 +4,16 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## 비 오면 만나 · 여름 기획전
+
+[**발표 6장**](examples/rain/비-오면-만나.pptx) · [견본 제안 한 장](examples/rain/정어리-우산.pptx) · [세 가지 표정](examples/rain/세-가지-표정.pptx) · [글꼴](examples/rain/Diphylleia.zip) · [전체 화면과 발표법](examples/rain/README.md)
+
+| 비가 오기 전 | 퇴근길 |
+| --- | --- |
+| [![미색 천 위의 주홍 물고기 한 마리](examples/rain/direct-1.jpg)](examples/rain/비-오면-만나.pptx) | [![검은 우산 사이에서 빗속을 헤엄치는 정어리 떼](examples/rain/direct-6.jpg)](examples/rain/README.md) |
+
+편집숍에 처음 제안하는 가상의 우산이다. [글씨 네 가지와 두 가지 촬영 거리](examples/rain/studio.md)를 비교했다. 견본 한 장을 만들어 볼지 정하는 장면에서는 펜으로 그린 스포이트를 꺼낸다.
+
 ## 좌석도 날아간다 · 핀에어 2024년 운송 실적
 
 [**한국어 강연 10장**](examples/air/좌석도-날아간다.pptx) · [전 노선 한 장](examples/air/전-노선.pptx) · [유럽 노선 한 장](examples/air/유럽-노선.pptx) · [열 장 보기와 진행법](examples/air/README.md)
