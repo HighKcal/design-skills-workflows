@@ -40,12 +40,12 @@ button:enabled:not([aria-disabled=true]):active{background-color:#e3e8d5}
   position:relative;color:var(--forest);padding:calc(env(safe-area-inset-top) + 7%) 0 0 5.7%;
   background:linear-gradient(#fff5d6,#ffe9b5);
 }
-#sky::after{content:"";display:block;padding-bottom:24%}
-#art{position:absolute;inset:auto 0 0;width:100%;height:auto;z-index:0}
+#sky::after{content:"";display:block;padding-bottom:25%}
+#art{position:absolute;inset:auto 0 -1px;width:100%;height:auto;z-index:0}
 #word{width:57%;position:relative;margin:0 0 8px;transform:rotate(-2deg)}
 #summary{
   line-height:1.35;display:flex;align-items:center;gap:0 .35em;position:relative;flex-wrap:wrap;
-  width:64%;font-size:.9rem;font-weight:550;
+  width:58%;font-size:.9rem;font-weight:550;
 }
 #summary strong{font-weight:850;font-size:1.14em}
 #summary .amount{font-family:inherit;font-variant-numeric:tabular-nums}
@@ -81,7 +81,7 @@ body[data-phase="1"] #sky .cloud{fill:#557185}
 body[data-phase="1"] #sky .wall{fill:#e17132}
 body[data-phase="1"] #sky .flap{fill:#f9bd4c}
 body[data-phase="1"] #sky .shade{fill:#923d32}
-#phases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:7px 3% 0;background:var(--forest);color:var(--paper)}
+#phases{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:7px 3% 0;background:var(--forest);color:var(--paper)}
 #phases button{border-radius:15px 15px 0 0;gap:6px;padding:10px 5px 12px;min-height:50px;font-size:.97rem;font-weight:650;flex-wrap:wrap}
 #phases button:focus-visible{outline-color:#58b1ff;outline-offset:-4px}
 #phases button[aria-pressed="true"]:focus-visible{outline-color:#005fb7}
@@ -92,7 +92,7 @@ body[data-phase="1"] #sky .shade{fill:#923d32}
 #phases button[aria-pressed="true"] svg{color:#b94c20}
 #phases .dayofweek{font-size:.83em;white-space:normal}
 #bags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 var(--space);border-bottom:1.5px solid #b6c3ac}
-#bags button{flex-direction:column;padding:13px 0 11px;gap:3px;font-weight:600;font-size:.92rem;color:var(--soft)}
+#bags button{flex-direction:column;padding:13px 4px 11px;gap:3px;text-wrap:balance;font-weight:600;font-size:.92rem;color:var(--soft)}
 #bags button[aria-pressed=true]{font-weight:850;color:var(--ink)}
 #bags button[aria-pressed=true]::after{
   content:"";position:absolute;inset:auto 3% -2px;height:4px;background:var(--mark);border-radius:5px;
@@ -169,7 +169,7 @@ html:has(dialog[open]){overflow:hidden}
   #camp{display:grid;grid-template-columns:minmax(338px,45%) minmax(0,1fr);max-width:1000px}
   #intro{display:flex;flex-direction:column;border-right:1px dashed #b3baa8}
   #sky{flex-grow:1;min-height:180px;display:flex;flex-direction:column;justify-content:center}
-  #word{width:78%;margin-bottom:16px}
+  #word{width:59%;margin-bottom:16px}
   #summary{font-size:1.04rem}
   #bags{margin:0 14px 20px}
   #bags button{padding-block:20px 16px}
@@ -226,20 +226,20 @@ html:has(dialog[open]){overflow:hidden}
   <path fill="#ffd187" d="M273 65C257 42 275 13 298 12C326 11 342 42 329 63C312 85 286 80 273 65Z"/>
   <path fill="#f9783c" d="M299 16C319 16 335 35 327 55C320 76 290 82 276 61C262 39 276 17 299 16Z"/>
   <g class="dark">
-    <use href="#swallow" transform="translate(235 66) rotate(-11) scale(.74)"/>
-    <use href="#swallow" transform="translate(251 52) rotate(8) scale(.55)"/>
-    <use href="#swallow" transform="translate(217 75) rotate(3) scale(.47)"/>
+    <use href="#swallow" transform="translate(257 52) rotate(-11) scale(.74)"/>
+    <use href="#swallow" transform="translate(244 41) rotate(8) scale(.55)"/>
+    <use href="#swallow" transform="translate(247 66) rotate(3) scale(.47)"/>
   </g>
 </g>
 <g class="night" fill="#ffecae">
   <path d="M312 16Q286 15 282 35C276 62 312 76 327 52C309 57 291 32 312 16Z"/>
   <use href="#spark" transform="translate(258 41)"/>
-  <use href="#spark" transform="translate(228 63) scale(.66)"/>
+  <use href="#spark" transform="translate(246 68) scale(.66)"/>
   <use href="#spark" transform="translate(339 14) scale(.72)"/>
-  <circle cx="247" cy="12" r="1.2"/><circle cx="202" cy="76" r="1.1"/>
+  <circle cx="247" cy="12" r="1.2"/><circle cx="354" cy="38" r="1.1"/>
   <circle cx="351" cy="54" r="1.3"/><circle cx="323" cy="33" r="1.5"/>
-  <circle cx="115" cy="16" r="1.2"/><circle cx="16" cy="22" r="1.2"/>
-  <circle cx="178" cy="69" r="1.4"/><circle cx="269" cy="62" r="1.1"/>
+  <circle cx="272" cy="11" r="1.2"/><circle cx="16" cy="22" r="1.2"/>
+  <circle cx="263" cy="26" r="1.4"/><circle cx="269" cy="62" r="1.1"/>
 </g>
 <g class="cloud">
   <path d="M251 55L270 52L272 50L290 50L293 53L311 54L264 56Z"/>

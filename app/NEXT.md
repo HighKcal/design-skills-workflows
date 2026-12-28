@@ -1,12 +1,14 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-28 01:12 UTC · `app/` · 연구 재개 · 0008 closed · hold · 비교 기준은 제작 스킬 미사용
+2026-12-28 01:26 UTC · `app/` · 연구 재개 · 0008 closed · hold · 비교 기준은 제작 스킬 미사용
 
 **사용자 요청으로 재개했다.** 이전 인수인계 `6578b2c`에서 앱 변경 없음, 아래 네 검사 통과. 아직 다섯 번째 후보를 고정하지 않았다. 다음 의뢰 두 개를 미열람으로 유지한다. 아래 과거 기록의 ‘다음’은 당시 계획이다.
 
-독립 조사 자료는 `.local/mango-return/`(돌아온 상태), `.local/birch-quality/`(표현 선택), `.local/rain-camp/`(색과 초점)에 있다. [캠핑 앱](examples/overnight/README.md)에서 탁구처럼 손을 뗄 때 이미 다른 대상에 작동했다. 누름 중 가방 이동과 초점만 이동한 경우를 분리했다. 수정 뒤 `bash research/env.sh node --test tests/overnight.test.mjs` 17건과 두 엔진의 기존 오프라인·복귀 경로가 통과했다. 초기 자료는 `.local/on-release/`에 있다.
+독립 조사 자료는 `.local/mango-return/`(돌아온 상태), `.local/birch-quality/`(표현 선택), `.local/rain-camp/`(색과 초점)에 있다. [캠핑 앱](examples/overnight/README.md)에서 탁구처럼 손을 뗄 때 이미 다른 대상에 작동했다. 누름 중 가방 이동과 초점만 이동한 경우를 분리했다. 수정 `e983fcc` 뒤 `bash research/env.sh node --test tests/overnight.test.mjs` 17건과 두 엔진의 기존 오프라인·복귀 경로가 통과했다. 초기 자료는 `.local/on-release/`에 있다.
 
-다음으로 캠핑 앱에서 두 줄로 바뀌는 문구와 그림이 겹치는지 `.local/sky-study/`의 두 안을 실제 크기로 대조한다. `.local/breeze-gaps/`에서 같은 길이 안에 여백을 나눠 쓰는 문제를, `.local/juniper-repeat/`에서 같은 의뢰로 제작을 반복할 때의 판정 문제를 독립 검증 중이다.
+[그림 위의 글자 검사](research/paint.md)로 원본에서 26/112개 화면의 진행 문구에 대비 문제가 생겼고, 글자와 그림을 재배치해 0개로 줄였다. 하단 조작부가 밀리는 대안을 기록했다. 두 엔진 실측과 기존 앱의 오프라인·복귀 경로, Node 92건 통과. 원본·대안은 `.local/ink6-{before,apart}`, 최종은 `.local/ink7-final`이다.
+
+다음으로 `.local/breeze-gaps/` 중계표에서 같은 길이 안에 여백을 나눠 쓰는 문제를 정리한다. 비공개 첫 관찰은 `.local/cove1`·`cove2`·`cove4`로 각각 두 번, 표본은 예전 자간과 새 자간이 다르니 그림을 다시 대조한다. `.local/juniper-repeat/`과 `.local/myrtle-repeat/`에서는 같은 의뢰를 여러 번 제작할 때 판정이 바뀌는 조건을 확인한다.
 
 ## 재개 지점
 

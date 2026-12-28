@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { engines, mobile } from '../research/mobile.mjs';
+import { engines, mobile, stressText } from '../research/mobile.mjs';
+import { contrast } from '../research/ink.mjs';
 import { inspectWeb } from '../draft/design-app-flows/scripts/inspect-web.mjs';
 
 const source = 'examples/overnight/index.html';
@@ -38,16 +39,6 @@ async function state(page) {
   });
 }
 
-function contrast(first, second) {
-  function luminance(rgb) {
-    const [r,g,b] = rgb.map(n => n / 255).map(
-      v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
-    return .2126*r + .7152*g + .0722*b;
-  }
-  const [light, dark] = [first, second].map(luminance).sort((a,b) => b-a);
-  return (light+.05)/(dark+.05);
-}
-
 async function checkIndicator(page) {
   const image = (await page.screenshot()).toString('base64');
   const [ring, inside, outside] = await page.evaluate(async bytes => {
@@ -70,6 +61,34 @@ for (const [name,engine] of Object.entries(engines)) {
   test(name + ' · 산 너머 한 밤', async t => {
     const browser = await engine.launch();
     t.after(() => browser.close());
+
+    await t.test('그림과 요일 사이에 밝은 가로줄이 생기지 않는다', async t => {
+      const {page,context,issues} = await mobile(browser,source,view);
+      t.after(() => context.close());
+      for (const scale of [1,1.4]) {
+        if (scale!==1) await stressText(page,scale);
+        for (const phase of [0,1]) {
+          await page.locator('button[data-phase="'+phase+'"]').tap();
+          const {x,y,width}=await page.locator('#phases').boundingBox();
+          const image=await page.screenshot({clip:{
+            x:Math.ceil(x)+4, y:Math.floor(y)-1, width:Math.floor(width)-8, height:4,
+          }});
+          const solid=await page.evaluate(async bytes=>{
+            const img=new Image();
+            img.src='data:image/png;base64,'+bytes;
+            await img.decode();
+            const canvas=document.createElement('canvas');
+            canvas.width=img.width; canvas.height=img.height;
+            const c=canvas.getContext('2d');
+            c.drawImage(img,0,0);
+            const pixels=c.getImageData(0,0,img.width,img.height).data;
+            return pixels.every((v,i)=>v===pixels[i%4]);
+          },image.toString('base64'));
+          assert.ok(solid,'phase='+phase+' scale='+scale);
+        }
+      }
+      assert.deepEqual(issues,[]);
+    });
 
     // The same element, coordinates and item index can now refer to a different bag.
     for (const selector of [row,'#batch','#undo','#clear']) {
