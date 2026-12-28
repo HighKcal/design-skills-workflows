@@ -156,7 +156,7 @@ bash research/env.sh python3 -B -m unittest tests.public_api_test -v
 | java.awt.Point | 성공 | 성공 | 거절 |
 | org.junit.Test | 성공 | 거절 | 거절 |
 
-[그림책 예제](../../examples/moonbook/README.md) 15개, [0005 비교 원본](../../runs/0005/result.md) 10·12개, 선택·기본 시험 앱 2·1개의 Java 17 클래스가 생성됐다. 0005의 `after` 588행에서 `Drawable.getOpacity()`의 사용 중단 경고가 있었다. 비교를 닫은 뒤 확인한 결과다.
+[그림책 예제](../../examples/moonbook/README.md) 초기 15개([짧은 화면 대응](moon.md) 뒤 16개), [0005 비교 원본](../../runs/0005/result.md) 10·12개, 선택·기본 시험 앱 2·1개의 Java 17 클래스가 생성됐다. 0005의 `after` 588행에서 `Drawable.getOpacity()`의 사용 중단 경고가 있었다. 비교를 닫은 뒤 확인한 결과다.
 
 직접 참조 가능성을 확인하는 검사다. 리플렉션·하위 버전·리소스·매니페스트·DEX 변환·기기 실행은 별도다. 시험용 매니페스트가 minSdk 24여도 라이브러리 호출별 사용 가능 시점은 확인해 주지 않는다. 예컨대 그림책에서 뒤로 가기를 등록하는 [getOnBackInvokedDispatcher](https://developer.android.com/reference/android/app/Activity#getOnBackInvokedDispatcher())는 API 33부터다. 이 예제의 검증 대상은 API 35에 한정한다.
 
