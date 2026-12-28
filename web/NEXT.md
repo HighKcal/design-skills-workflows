@@ -1,6 +1,27 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-28 07:42 UTC. **web/ · 0005 closed · hold.** 이번 재개 시점은 2026-12-28 01:04 UTC다. 기존 채택판·배포본은 없고 이번 후보도 보류했다. 다음 회차를 시작하지 않았다.
+2026-12-28 07:54 UTC. **web/ · 사용자 요청으로 작업 종료 · 0005 closed · hold.** 진행하던 세 서점과 위임한 검증을 마쳤다. 0006을 시작하지 않았다. 채택판과 배포본은 없다.
+
+## 다시 시작할 때
+
+새 재개 요청이 들어오면 루트의 AGENTS.md를 읽고 루트에서 아래 Git 조회로 담당 변경과 인덱스를 확인한다.
+
+```bash
+track=web
+git status --short --untracked-files=all -- "$track/"
+git diff -- "$track/"
+git diff --cached -- "$track/"
+```
+
+이후 모든 일반 명령의 작업 디렉터리를 `web/`으로 지정한다. [실행 지시문](Web_Design_Workflow.txt)과 이 파일을 읽고 아래 순서로 시작한다. 새 체크아웃은 [검증 환경](research/README.md) 첫 절을 참고한다.
+
+```bash
+python3 lab.py status
+./with-env python3 -m research.history
+./with-env node --test tests/plates.test.mjs tests/books.test.mjs
+```
+
+**재개 지점은 수정한 서점의 첫 방문 확인이다.** [사용 기록과 재현](research/identity/visits.md)을 총괄만 읽고, [세 서점](research/identity/shelf/index.html)의 주소에서 `?shop=binding`, `?shop=jong`, `?shop=midnight`를 구별한다. 최초 사용 기록은 수정 전 버전이다. 새 검토자에게 처음 보이는 상호와 제목 순서, 담기와 빼기 직전의 판본·모임, 새로고침 뒤 남은 책을 확인할 때까지 수정 효과의 사용자 판단은 미확인으로 둔다. 자동 검사에서 보류한 대비 32장면도 남았다. 서비스 식별의 조건과 판단 규칙은 고정하지 않았고 본 비교는 시작하지 않았다. 로컬의 `work/continuity/method/findings.md`는 설계 제안이다. 첫 사용 결과를 식별 시험이나 정식 스킬 채택 근거와 구분한다.
 
 ## 결정과 근거
 
@@ -62,12 +83,20 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - 현재 서점용 표지는 [dusk.svg](research/identity/shelf/art/dusk.svg)다. 밤 원본은 바꾸지 않았다. main/color.json과 independent-color, 보완 측정 color-v3 및 main/mail-c.mjs가 근거다. 자정서점 표제 변경 전 색 검사를 했다. 변경 후 main/scan-03-*.log의 972건에서 화면 밖 가로 넘침과 보이는 글자끼리의 충돌은 없었다. 자동 검사 보류 32개 장면과 숨긴 글자를 별도 검토한다.
 - [밤 표지 대조](research/identity/plates.md)를 완료했다. main/dusk-{a,b,c,d}.json에 응답 완료 후 보존했다. boards-AlWcuJ와 재생성 boards-tGK1L2 일치. main/letter-{chromium,firefox,webkit}.jsonl의 72개 결과 중 Chromium의 1200px 6개가 별도 측정과 일치했다. 96px에서는 저자·출판사 표본이 없었고 새 검토자 한 명이 두 장 모두 저자를 도현우로 적었다. 표지 테스트 5개 통과.
 
-## 재개 절차
+## 마지막 검증과 근거
+
+- 밤 표지와 독립 판독 `9f911e1`, 세 서점과 [검증 보고](research/identity/visits.md) `a96dd15`가 원격 main에 반영됐다. 표지 5건과 서점 42건이 통과했다. 파일로 연 9경로에서도 9월 오디오북이 유지됐다. 아래 로컬 경로는 `work/continuity/` 기준이다.
+- 최종 `main/scan-final-*.log`의 972장면에서 가로 넘침이나 보이는 글자·그림의 충돌은 없었다. axe 108장면의 위반 보고는 0건, 대비 판단 미완료는 32장면이었다. 숨긴 보조 글자의 교차 후보 5건을 구분했다. `main/trace-site-final-01.log`, `main/local-1.log`, `main/focus-verify.log`에 서점 테스트, 로컬 파일, 키보드 복원 확인을 남겼다.
+- `main/point-03-*.log`의 1,134경로를 검산했다. 페이지가 움직이는 대조에서 좌표상 다른 빼기 37건 중 실제 추가 삭제는 36건이고 한 번은 링크로 이동했다. 수정본 567경로에서 추가 삭제·원치 않은 복원·이동은 0건이다. WebKit 문서 교체로 중단된 02는 집계에서 뺐다.
+- `main/{mark-midnight,fiction,code,color,history}.json`에 완료본을 보존했다. `history-v3/check.json`의 일반 165시점과 로드 중·후 24경로가 일치했다. WebKit 부하 6건 모두 주소가 일시적으로 달랐고 수정본은 복귀·저장 시 마지막 선택을 지켰다. 주소 표시줄을 복사하면 이전 값이 남을 수 있다. 복원한 문서의 메모리 캐시 사용은 확인하지 못했다.
+- 위임한 W5 대조 72경로는 `entry-repro/findings.md`, `checked.tsv`, `main/entry-repro.json`에 보존했다. `./with-env node work/continuity/entry-repro/verify.mjs checked | cmp - work/continuity/entry-repro/checked.tsv`로 검산했다. 5,448회 변경 후 복귀한 화면과 TXT는 72건 모두 맞았으나 11건은 직전 작업이 달랐다. WebKit 로컬 파일에서 방문별 기록 6개가 복귀 시 모두 비었다. 이 대조는 회차 밖의 사본에 한정했다.
+
+## 기존 회차 확인
 
 1. 루트에서 `track=web`으로 지정해 AGENTS.md의 세 Git 조회를 실행한다. 이후 명령은 web/에서 실행한다. [실행 지시문](Web_Design_Workflow.txt)과 이 기록을 읽고 `python3 lab.py status`와 `./with-env python3 -m research.history`를 대조한다. W5는 닫혔고 seed나 다음 회차의 입력은 없다.
 2. `./with-env python3 runs/0005/checks/ledger.py --revealed`로 판정과 서명을 대조한다. `./with-env python3 runs/0005/checks/slots.py`에서 같은 순서 31/32쌍, 반대 순서 9/32쌍의 같은 안 선택을 확인한다. 생성한 원본과 검토서는 수정하지 않는다.
 3. 초점과 복귀 실험은 종료 후의 대조다. 회차 원본에 이 수리를 덮지 않는다. 직전 작업 관련 가설의 대조를 마쳤다. 새 의뢰에서도 저장이 중요한 경우 실제 파일과 저장 직전 화면을 대조한다.
-4. 세 가상 서점의 선택·저장을 검증 중이다. work/continuity/main/{mark-midnight,fiction}.json에 완성 원문을 보존했다. 모임 둘과 서점명을 함께 노출하는 두 번째 구현은 work/continuity/walk/edition2다. 두 번째 구현에서 main/code.json의 연속 클릭과 탭 사이 문제가 재현됐다. 수리 중인 세 번째 구현은 research/identity/shelf다. work/continuity/independent-history 검증을 마치고 정상 경로·명시적인 실패를 확인한다. 수정 후 새 사용자 역할로 다시 확인하고 서비스 식별 실험은 비교 전에 조건을 고정한다.
+4. 위 첫 방문 확인을 재개할 때 초기본은 `work/continuity/walk/edition1`, 모임 둘을 노출한 중간본은 `edition2`, 검증한 최종본은 커밋 `a96dd15`의 `research/identity/shelf/`다. `work/continuity/main/walk.mjs`는 초기본에 연결돼 있다. 이전 답·화면·배정을 덮어쓰지 않는다. 로컬 작업 자료는 Git 배포물에 포함하지 않았다.
 
 ### 남겨 둔 선행 자료
 
