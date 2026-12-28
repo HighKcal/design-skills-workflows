@@ -1,24 +1,27 @@
-# 밤숲 우체국
+# Sole · a season in the light
 
-숲속 등불 축제에서 초등 고학년과 어른들이 함께 보는 2분짜리 무대입니다. 조용하다가 문득 등불에 생명이 깃드는 동화 같으면 좋겠어요. 관객은 다음 이야기만 들은 상태예요.
+We are opening our first exhibition around a single garment. I'd like a short English proposal for our registrar at the theatre archive. She will open it on her laptop without a presenter. She knows the object is an opera cape and that the portrait team has provisionally reserved 300 lux hours.
 
-> 밤숲 우체국에 온 가족 관객입니다. 여우와 토끼 중 한 친구가 불빛으로 편지를 보냈습니다. 관측기는 색이나 모양 없이 켜진 시각만 기록한다고 들었습니다.
+Give the pages the presence and quiet of a couture exhibition catalogue. I want to see the whole silhouette and to get close enough to feel the work in that sun. Can the play of light on the cloth stay with us when we reach the figures?
 
-두 친구의 약속과 오늘 밤의 기록을 보여 주세요. 어느 친구가 보냈는지 다 같이 골라 볼 시간을 준 뒤, 둘 다 그럴듯한데도 왜 한 친구만 맞는지 눈앞에서 풀어 주세요. 시작을 놓쳐도 다음 편지를 읽을 수 있었으면 해요.
+Which run should she hold now? The call and what it depends on should be visible by the second slide. Show how all three options fare, including how close each comes to the limit. Before we confirm, the portrait team may revise its booking. Leave the registrar a practical way to choose the right programme for **any** new booking, even if it costs us the show. She should be able to open the relevant page on its own when the call comes in.
 
-한국어 편집 가능 PowerPoint로 여섯 장, 16:9예요. 끝날 때까지 정지 화면만 손으로 넘깁니다. 실제 점멸, 자동 넘김, 동영상과 소리는 쓰지 않습니다. 손을 들 시간과 대사를 합쳐 120초예요. 각 장의 노트에 진행 시간, 실제 할 말, 어디를 짚고 언제 넘길지, 자료 출처를 남겨 주세요. 여우 등과 토끼 등, 두 친구의 약속에 적힌 시각들과 관측기가 기록한 네 시각을 화면에서 확인할 수 있어야 합니다. 글자와 그림을 따로 고칠 수 있게 해 주세요.
+Five editable 16:9 PowerPoint slides. Include a native PowerPoint table for checking the calculations. If you use a chart it must have editable data. Keep the type and the picture crops editable. Use only these records and the supplied image. Put sources on the relevant pages or in their notes. Mark this as a fictional commission somewhere on screen.
 
-## 밤숲 우체국의 약속
+## Object file
 
-두 친구에게는 각각 12초마다 처음으로 돌아오는 자기 시계가 있어요. 친구는 자기 시계가 다음 숫자를 가리킬 때마다 자기 등을 한 번 켭니다. 항상 이대로 반복합니다.
+*Sole*, 1962. Black silk opera cape with a single sun embroidered across the back. The only image, `cape.png`, is an AI studio view made for this fictional archive. The object, schedules, limit and figures are invented.
 
-| 친구 | 자기 시계에서 켜는 때 |
-| --- | --- |
-| 여우 | 0초, 2초, 6초 |
-| 토끼 | 0초, 2초, 8초 |
+## Registrar's sheet
 
-## 오늘 밤의 기록
+- The exhibition is allocated at most **5,000 lux hours**, including the installation tests, one portrait session and one public run. The tests have already used **600 lux hours**. Use the full portrait booking for the decision. A new figure replaces the 300 and may be any nonnegative whole number of lux hours. No other charges or changes apply.
+- A run consumes its constant light level in lux multiplied by its total lit hours. No light is used between sessions. No rounding or extra margin is required. This is a booking exercise. The allocation carries no conservation advice.
+- Hold the complete run with the highest forecast visits that fits. Do not shorten, dim or combine runs. If no run fits, hold none. This decision covers the public run only. The registrar makes the final call when the portrait booking is confirmed.
 
-이미 한 친구가 혼자 등을 거듭 켜고 있었어요. 관측기가 중간에 도착해서 처음 본 불빛에 자기 초시계를 0으로 맞췄습니다. 친구의 시계는 계속 돌고 있었고, 관측기는 그 시계를 볼 수 없었어요. 관측기에 찍힌 연속 네 번의 시각은 **0초, 4초, 10초, 12초**입니다. 빠지거나 섞인 신호는 없고 모두 켜진 순간의 정확한 값입니다.
+## Programme desk
 
-이 이야기와 기록은 가상입니다. 위 자료와 함께 만든 두 종이등 이미지 `fox.png`와 `hare.png`만 사용합니다. 둘 다 이 작품을 위해 AI로 만든 그림입니다.
+| Full run | Days | Lit hours each day | Lux | Forecast visits over the run |
+| --- | ---: | ---: | ---: | ---: |
+| Encore | 16 | 6 | 40 | 1,820 |
+| Prima | 14 | 7 | 42 | 2,460 |
+| Matinee | 18 | 5 | 45 | 2,150 |
