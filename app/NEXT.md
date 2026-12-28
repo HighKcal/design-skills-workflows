@@ -1,6 +1,6 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-28 03:34 UTC · `app/` · 0009 closed / hold · 기준은 제작 스킬 미사용
+2026-12-28 03:45 UTC · `app/` · 0009 closed / hold · 기준은 제작 스킬 미사용
 
 **사용자 요청으로 연구를 재개했다.** [다섯 번째 후보](draft/design-app-flows/SKILL.md) `91cf041` 지문 `cb8dd9448a0e0ccefeef35f565af43dc6fac4ca93d45f1fc95a94cb22ca7e93a`. [변경 근거와 새 비교 계획](research/iterations.md#다섯-번째-후보)을 고정했다. 아직 채택하지 않았다.
 
@@ -20,8 +20,8 @@ python3 -B -m unittest discover -s tests
 
 ## 0010 준비 · 접힌 종이에 남은 선
 
-- [연속 터치](research/touch.md)로 오프라인 Chromium·WebKit에서 경계, 중단과 다음 탭을 대조했다. 14개 검사와 36조건을 두 번 확인했다. `.local/cut-lab/`과 `.local/snow-touch/`는 별도 교정. 다음은 입력 경로와 도형 검산, 새 검토자에게 동작을 맡기는 도구, 기록의 검증부터 한다.
-- `.local/snow-shape/notes.md`에는 외곽과 연결되지 않은 12개·반대쪽 접힌 선 주위에 놓인 12개·한 곳의 반사 오류가 있다. `.local/snow-voice/notes.md`의 실물 제작과 디지털 오리기 경험은 원문별로 다시 확인한다. `.local/flat-fold/`에서 외부 구현 검증, 별도 게스트 색 확인 도구는 `.local/glass-sample/`에서 작업 중이다.
+- [연속 터치](research/touch.md)로 오프라인 Chromium·WebKit에서 경계, 중단과 다음 탭을 대조했다. 14개 검사와 36조건을 두 번 확인했다. `.local/cut-lab/`과 `.local/snow-touch/`는 별도 교정. [단면과 연결](research/folds.md)에서 1픽셀 잔여와 3픽셀 중심 오차를 확인했다. Python 110건 통과, 별도 Canvas·SVG 144장씩 두 번 일치. 다음은 외부 구현 교차 확인과 검토자별 실제 입력, 동결 전 연속 경로 교정이다.
+- `.local/snow-shape/notes.md`에는 외곽과 연결되지 않은 12개·반대쪽 접힌 선 주위에 놓인 12개·한 곳의 반사 오류가 있다. `.local/snow-voice/notes.md`의 실물 제작과 디지털 오리기 경험은 원문별로 다시 확인한다. `.local/flat-fold/`에 외부 구현 실행, `.local/snow-session/`에 새 검토자용 조작, `.local/glass-sample/`에 게스트 내 색 대조용 코드를 받았다. 각 `notes.md`에 재현 방법이 있다. 총괄 확인 전이다.
 
 ## 0009 · 두 번 찍는 밤
 
