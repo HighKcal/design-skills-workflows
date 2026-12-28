@@ -1,15 +1,24 @@
-# Low Season
+# 밤숲 우체국
 
-I'm editing a wordless short for a little cinema on the Adriatic. Send me a five-slide treatment in English that I can read alone on a laptop. I want to feel the stillness and the odd humour of a hot afternoon at the lido.
+숲속 등불 축제에서 초등 고학년과 어른들이 함께 보는 2분짜리 무대입니다. 조용하다가 문득 등불에 생명이 깃드는 동화 같으면 좋겠어요. 관객은 다음 이야기만 들은 상태예요.
 
-We have six seconds for the teaser. All we can change is the order of three stills. Each gets two seconds, straight cuts, no sound, titles or movement in the teaser. Vera must stay in the middle. I want to see an ordinary chair, study Vera’s face and only then discover what is strange about the location of that chair. It’s fine to suspect a swimming pool before the last cut. Let the images do the telling before the treatment gives it away.
+> 밤숲 우체국에 온 가족 관객입니다. 여우와 토끼 중 한 친구가 불빛으로 편지를 보냈습니다. 관측기는 색이나 모양 없이 켜진 시각만 기록한다고 들었습니다.
 
-I'd like to try the cut you favour as I turn the slides, then have enough on screen to build it and to see how the alternative would change my reading of the same face. I haven't decided what Vera is thinking. Please leave that open.
+두 친구의 약속과 오늘 밤의 기록을 보여 주세요. 어느 친구가 보냈는지 다 같이 골라 볼 시간을 준 뒤, 둘 다 그럴듯한데도 왜 한 친구만 맞는지 눈앞에서 풀어 주세요. 시작을 놓쳐도 다음 편지를 읽을 수 있었으면 해요.
 
-## The rushes
+한국어 편집 가능 PowerPoint로 여섯 장, 16:9예요. 끝날 때까지 정지 화면만 손으로 넘깁니다. 실제 점멸, 자동 넘김, 동영상과 소리는 쓰지 않습니다. 손을 들 시간과 대사를 합쳐 120초예요. 각 장의 노트에 진행 시간, 실제 할 말, 어디를 짚고 언제 넘길지, 자료 출처를 남겨 주세요. 여우 등과 토끼 등, 두 친구의 약속에 적힌 시각들과 관측기가 기록한 네 시각을 화면에서 확인할 수 있어야 합니다. 글자와 그림을 따로 고칠 수 있게 해 주세요.
 
-- `vera.png` is the portrait. Keep her face and eyes visible.
-- `basin.png` is the wide. We need both a readable chair and the setting that gives its position away.
-- Take the close shot from that same wide. Keep the entire red chair on the tiled floor. Leave the edges and walls of the pool, its markings and ladder out of this shot.
+## 밤숲 우체국의 약속
 
-These are original AI stills made for this fictional project. Use only these two files. Make a 16:9 PowerPoint with editable pictures, crops and type. Credit the stills in the relevant slides or notes. I need the presentation only.
+두 친구에게는 각각 12초마다 처음으로 돌아오는 자기 시계가 있어요. 친구는 자기 시계가 다음 숫자를 가리킬 때마다 자기 등을 한 번 켭니다. 항상 이대로 반복합니다.
+
+| 친구 | 자기 시계에서 켜는 때 |
+| --- | --- |
+| 여우 | 0초, 2초, 6초 |
+| 토끼 | 0초, 2초, 8초 |
+
+## 오늘 밤의 기록
+
+이미 한 친구가 혼자 등을 거듭 켜고 있었어요. 관측기가 중간에 도착해서 처음 본 불빛에 자기 초시계를 0으로 맞췄습니다. 친구의 시계는 계속 돌고 있었고, 관측기는 그 시계를 볼 수 없었어요. 관측기에 찍힌 연속 네 번의 시각은 **0초, 4초, 10초, 12초**입니다. 빠지거나 섞인 신호는 없고 모두 켜진 순간의 정확한 값입니다.
+
+이 이야기와 기록은 가상입니다. 위 자료와 함께 만든 두 종이등 이미지 `fox.png`와 `hare.png`만 사용합니다. 둘 다 이 작품을 위해 AI로 만든 그림입니다.
