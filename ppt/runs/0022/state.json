@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0022",
+  "inputs": {
+    "brief": "e80907776950d59837dbda85087936dd8a74b71f44c48517732e37e320c290c4",
+    "bench": "3c15c989804755f5c7af68ad04cda1e6760d97eefd32a0d7eb7ccc0c665f7977",
+    "draft": "2eeaa471870f0babb2d91d9917ede0e0896c581fe47c56537d05066872014f00",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-28T05:36:46.233674+00:00",
+  "preview": "2a4aef53beba4dd384be8b11a4b76c6f146467b3cc967f3bc16be16c15f6371e",
+  "outputs": {
+    "after/out": "053a5033038fd1ffa0d833ae812b7401c261203816e2d5e2fb7cd534d6bce03e",
+    "after/views": "b9dc9ba5f281b168cd9cd6e773e84077a897d02b9147e5f163ca9c7ec0b2c416",
+    "before/out": "688a673b174e8dbe302760e935973dbc4e4c596cac3618fa218fbc109df17a92",
+    "before/views": "689d035b326402745738292e6fe475d7f77ba862f1f2ee92b72a4c2e4662941e",
+    "pair": "9607256d7f936e72b0aed0e1835214bc24b88f4bc70ed3725e4c962642f1cc4b"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "8a942138bc5aa23d6c06d17dadda35c14d3792cbe7ed9841bd44792b097b0eef",
+  "decision": "hold",
+  "reason": "후보와 기준 모두 필수·단독 사용을 지켰으나 우세한 회차가 없다. 두 편집 제안 모두 발송은 후보, 독창성은 기준이었다 · runs/0022/decision.md",
+  "next": "의뢰를 받는 사람이 이미 아는 정보와 다시 열 장의 쓰임을 분리하고 새 과제 전에 검증한다",
+  "ended": "2026-12-28T05:51:08.951900+00:00"
+}
