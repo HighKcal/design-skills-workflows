@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0023",
+  "inputs": {
+    "brief": "5900d07141a2425b7d9ce8f0ec23e709d1dc8da0eb9e99cdad73754003c29e42",
+    "bench": "ec55eb3c414f5c54fee339f3ced58addae9e3de57851a173c14016bbe5e7effa",
+    "draft": "2404537b03585821caeaa6ce26f18ae0b4a6f0e5e60a3511fe63a34b94af3daa",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-28T07:47:03.891275+00:00",
+  "preview": "71e410b3da8462f9d9f724c1e4c416f502f667d22f7a12e9e8a88ed692b64683",
+  "outputs": {
+    "before/out": "346311392ecf42ad2dc0de846e4aca0a3d7fab1a3d4af2d0237a7bda78259bde",
+    "before/views": "9e556c9970414f7c3a3aade661ba29b04bfde4085274158a24b6e0715f7b902d",
+    "after/out": "10350dd17f5be8155699e92696c654d4a3fdcf5a6af9a48725173ee84371c993",
+    "after/views": "70d6f34f3837577a670b17206b0e13da36bcc702aa7cb9c0ff7b5d28b86eef50",
+    "pair": "fb44583c7d4906d7454f1b2f5463d67eb187ba4e44a83ebddade498a2a7ad7e4"
+  },
+  "order": [
+    "before",
+    "after"
+  ],
+  "review": "169a9cdf56f8a533ddf32fd9c7f7495d5f20e06ea1e962c18307228a5465a7fd",
+  "decision": "hold",
+  "reason": "두 비교자 모두 독창성은 후보 B의 종이등 간격, 상영은 기준 A의 금빛 시간 막대를 골랐다. 양쪽 모두 본문 추천과 단독 사용을 충족했으나 회차 우세는 없다. 첫 유효 비교 보류 · runs/0023/decision.md",
+  "next": "사용자가 재개를 요청할 때 0024를 열어 같은 밤숲 우체국을 새 두 제작자에게 맡긴다.",
+  "ended": "2026-12-28T08:02:38.853354+00:00"
+}

@@ -2,11 +2,38 @@
 
 작업 범위는 `ppt/`다. 재개 시 루트 AGENTS.md와 PPT_Design_Workflow.txt를 읽고 담당 변경·마지막 회차의 실제 파일·`python3 lab.py status`를 대조한다. 다른 담당자의 파일은 건드리지 않는다. 연구 절차와 제작용 스킬을 구분한다.
 
-## 0022까지 완료 · 밤숲과 Sole 의뢰를 확정
+## 0023 완료 후 중지 · 다음 실행은 0024
 
-2026-12-28 07:46 UTC. 기준과 배포본은 0002다. 아홉 번째 후보를 아직 비교하지 않았다. [두 의뢰 검산과 사전 서명](research/series9.md), [비교 절차](research/small_detail.md), [질문 제시 순서](research/firstlook.md)를 먼저 본다.
+2026-12-28 08:03 UTC. 사용자가 진행 중인 작업까지 완료하고 멈추도록 했다. **0024는 열지 않았다.** 배포본은 [0002](releases/audience-pptx-0002.zip)다. 0023은 [아홉 번째 후보](runs/0023/frozen/draft/SKILL.md)의 첫 유효 비교다. 사전 규칙에 따라 보류(hold)로 닫았다.
 
-다음은 python3 lab.py status와 실제 최신 회차를 대조한다. 0022 closed이면 python3 lab.py begin으로 0023을 연다. 그 뒤라면 해당 작업부터 잇는다. 밤숲 우체국 두 쌍을 끝낸 뒤 research/series9-next의 두 입력을 대조하고 다음 두 쌍을 만든다. 같은 회차의 두 안은 대화를 물려받지 않은 독립 제작자가 만든다.
+[밤숲 우체국 의뢰](runs/0023/frozen/brief/request.md) · [기준판 6장](runs/0023/before/out/deck.pptx) · [후보 6장](runs/0023/after/out/deck.pptx) · [독립 검토 원문](runs/0023/review.md) · [판정과 확인 범위](runs/0023/decision.md)
+
+두 AI 비교자 모두 독창성은 B의 종이등 간격, 상영은 A의 금빛 시간 막대를 골랐다. 두 안 모두 5장 본문 추천과 단독 독해를 통과했다. 양쪽 모두 회차 우세는 없다. **두 비교자가 기준만 상영하겠다고 한 회차가 생겨 이 묶음의 후보 채택은 불가능하다.** 남은 세 쌍은 같은 효과가 반복되는지와 목적별 차이를 판정하기 위해 남겨 두었다.
+
+두 편은 각 6장, 발표 노트는 투표를 포함해 각각 120초다. 원본·미리보기와 사본 편집, 독립 AI 검토 5건, 회차 해시 11건, 보존 소스의 재현과 배포 ZIP을 확인했다. A의 그림 설명은 개체 이름에 있다. B는 저작기로 전체 재저장한 시험 사본에서 대체 텍스트가 사라져 문구만 바꾼 사본과 구분했다. 실제 관객과 Microsoft PowerPoint에서는 확인하지 않았다.
+
+### 사용자가 재개를 요청하면
+
+1. 저장소 루트의 AGENTS.md와 이 폴더의 PPT_Design_Workflow.txt를 읽는다. 루트에서 Git 상태와 작업 트리·스테이징 차이를 ppt/에 한정해 확인한다. Git 이외 명령은 ppt/를 작업 디렉터리로 지정한다. 마지막 PPT 커밋은 루트에서 `git log -1 --oneline -- ppt/`로 확인한다.
+2. 아래 첫 블록으로 닫힌 상태와 배포본, 입력을 대조한다. 임시 렌더가 없는 다른 작업 환경에서는 해당 항목이 미검증으로 표시될 수 있다. [재현 안내](research/protocol.md)를 참고한다.
+
+```bash
+source tools/runtime.sh
+python3 lab.py status
+python3 tools/audit_run.py 0023
+python3 tools/package_skill.py 0002 --check
+python3 - <<'PY'
+from pathlib import Path
+from lab import signature
+for name in ("brief", "bench", "draft"):
+    assert signature(Path(name)) == signature(Path("runs/0023/frozen") / name), name
+print("0023과 같은 제작 조건")
+PY
+```
+
+3. 마지막이 0023 closed이고 재개 요청이 있을 때만 `python3 lab.py begin`으로 0024를 연다. 이미 이후 회차가 있으면 그 상태를 따른다. [사전 서명](research/series9.md)과 [판정 조건](research/small_detail.md)을 바꾸지 않는다. 같은 밤숲 입력과 같은 스킬 두 판을 **새로운 두 제작자**에게 각각 맡긴다. 대화·앞선 예시·판정·비교표를 주지 않는다. 0023의 원본과 기록은 보존한다.
+4. [제작 인계와 평가](research/protocol.md)를 따른다. 네 관람자에게는 대사나 다음 질문을 먼저 주지 않는다. `lab.py pair` 뒤 .work 아래 회차 전용 새 폴더에 context.txt(사전 안내 한 단락), ask.txt(뒤에 여는 문제), A.txt와 B.txt(서로 구분한 실제 발화문)를 준비하고 `python3 tools/prepare_reading.py 0024 .work/0024/reviews --talk`를 실행한다. 개인마다 첫 경로 하나만 준다. 파일 검토는 따로 맡긴다.
+5. 0024까지 닫고 난 다음에만 [Sole](research/series9-next/brief/request.md)의 brief와 [bench](research/series9-next/bench/plan.md)를 서명과 대조해 교체한다. 그때도 draft와 기준판은 그대로 둔다. Sole 두 쌍은 위 명령에서 회차 경로를 바꾸고 대사 파일과 `--talk`를 뺀다. 유효한 네 쌍이 끝나면 남은 판정인 기존 유지 또는 보류를 결정한다. 이번 결과를 보고 판정 규칙이나 짝을 바꾸지 않는다.
 
 ## 환경과 진행 기록
 
@@ -142,6 +169,14 @@ PPTX 세 편 8장과 문구·표 편집본을 다시 열고 렌더했다. 시각
 
 2026-12-28. 발표자가 먼저 짚은 한 자리와 발표를 기억한 사람의 해석, 독자가 놓친 대상을 대조했다. 독립 반론 두 편에서 한곳을 계속 짚으라는 요구는 뺐다. 0002에서 본문 시안 선택을 중심으로 아홉 번째 후보를 작성했다. 원본 보존 안내와 검사 자원은 남겼다. [판정과 변경 범위](research/small_detail.md)를 정했고 채택 전이다.
 
-### [두 무대의 불빛과 전시 일정](research/series9.md)
+### [두 무대의 불빛과 전시 일정](research/series9.md) · `ade8db1`
 
-2026-12-28. 아홉 번째 후보를 비교할 두 의뢰를 사전 검증했다. [등불 축제](brief/request.md)에서 4초 간격만으로 답을 고를 수 없도록 두 신호의 순서를 달리했다. [전시 제안](research/series9-next/brief/request.md)의 관람 예상과 한계량을 대조했다. 각자 원본을 본 두 명씩과 검산 후 두 의뢰와 평가 질문, 후보·기준 및 절차의 해시를 남겼다.
+2026-12-28. 아홉 번째 후보를 비교할 두 의뢰를 사전 검증했다. [등불 축제](runs/0023/frozen/brief/request.md)에서 4초 간격만으로 답을 고를 수 없도록 두 신호의 순서를 달리했다. [전시 제안](research/series9-next/brief/request.md)의 관람 예상과 한계량을 대조했다. 각자 원본을 본 두 명씩과 검산 후 두 의뢰와 평가 질문, 후보·기준 및 절차의 해시를 남겼다.
+
+### [관람자에게 단계별로 건넬 질문](tools/prepare_reading.py) · `53de06c`
+
+2026-12-28. [v8 절차](research/firstlook.md)를 구현했다. 독립 관람과 두 순서의 비교에서 맨 처음 보는 같은 편의 질문은 같게 하고, 권할 본문·동료에게 한 문장·대사·새 문제를 뒤 파일로 나눴다. 0020과 0022의 기존 자료로 제작 순서를 대조했고 관련 테스트 6개를 통과했다. 질문을 나눠 보여 주는 도구이며 파일 접근 권한을 제한하지는 않는다.
+
+### [0023 · 세 번째 토끼가 벌써 와 있었다](runs/0023/decision.md)
+
+2026-12-28. A는 기준 0002, B는 아홉 번째 후보다. 5장에 길고 짧은 금빛 칸을 맞춘 A는 상영에, 세 번째 토끼와 여우 사이의 빈자리를 보여 준 B는 독창성에 각각 두 표를 받았다. 두 단독 독자는 A 5장, B 4장을 다시 열고 다음 날의 문제까지 풀었다. 원본과 재제작 화면, 비교 페이지가 모두 일치했다. 첫 비교를 보류로 닫고 사용자 요청에 따라 중지했다.
