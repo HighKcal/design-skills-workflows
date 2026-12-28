@@ -1,6 +1,6 @@
 # 앱에서 사람이 하려던 일을 지키는 설계
 
-2026-12-27에 공개 원문을 확인했다. 관찰한 **제품 판단**과 **제작 방식**, 팀이 시험할 **가설**을 구분했다. 공개 후기와 코드의 저자가 각자 보고한 내용을 이 프로젝트의 관찰 결과로 합산하지 않는다. 외부 원본은 저장하지 않는다.
+2026-12-27~28에 공개 원문을 확인했다. 관찰한 **제품 판단**과 **제작 방식**, 팀이 시험할 **가설**을 구분했다. 공개 후기와 코드의 저자가 각자 보고한 내용을 이 프로젝트의 관찰 결과로 합산하지 않는다. 외부 원본은 저장하지 않는다.
 
 ## 1. 제품을 쓰는 사람이 말한 가치
 
@@ -226,3 +226,29 @@ iPhone에서 [미리 알림 목록](https://support.apple.com/ko-kr/guide/iphone
 - 움직이는 대상이나 작업 순서가 갈리는 경우에는 각 방법으로 다음 동작까지 해 본다.
 - 표현을 정할 때는 동작과 내용을 고정하고 실제 크기에서 한 곳을 바꿔 본다. [중계표](airtime.md)에서 여백의 분배만 바꾸자 대기할 시간을 찾는 일과 화면이 고르게 보이는 일의 평가가 달라졌다. [캠핑 그림](paint.md)은 위쪽 그림만 잘라 보면 하단 버튼의 손실을 놓칠 수 있었다.
 - 작은 고침에서 시안 수를 강제하거나 한 앱의 그림체를 다른 제품의 목표로 삼지 않는다. 표현을 고른 뒤에는 다른 값과 폭에서 다시 열어 본다.
+
+## 19. 작은 그림을 보고 고르는 것과 큰 그림에서 확인하는 것
+
+**사용자에게 같은 모양의 단추가 무엇을 바꾸는지 묻는다.** 결과를 고르는 일, 도구를 고르는 일, 도구를 쓰는 동안 다른 기능까지 켜 두는 일의 답이 다르다. 이 절과 다음 절은 0009의 계획을 고정한 뒤 확인한 후속 연구다.
+
+| 실제로 본 자료 | 바뀌는 것과 남는 것 | 옮길 때의 한계 |
+|---|---|---|
+| [iPhone 사진 편집 안내](https://support.apple.com/en-sg/guide/iphone/iphb08064d57/27/ios/27)의 조정과 필터, [노출 화면](https://ipcdn-web.apple.com/assets/v2/web/20f13846-57fb-4287-a987-a160fa30c50e)과 [필터 화면](https://ipcdn-web.apple.com/assets/v2/web/37e82c20-b788-4eff-9778-fef9f2da9258) | 조정 화면은 노출 19와 둘레선·눈금, 필터 화면은 같은 사진의 여러 색과 선택한 견본의 테두리를 보여 준다. 큰 사진 아랫부분에 각기 설정명과 필터명이 있다. 그 아래의 작업 종류 선택은 둘 다 남는다. | 사진이 서로 달라 효과의 크기를 두 캡처로 비교할 수 없다. 작은 견본에서 색은 비교해도 가는 획의 유무나 이름은 큰 그림에서 다시 봐야 할 수 있다. |
+| [WWDC24의 PencilKit 도장 시연](https://developer.apple.com/videos/play/wwdc2024/10214/), 도구 선택기와 사용자 정의 도구 부분 | 속성을 바꾸면 선택기에 표시되는 도장도 바뀐다. 선택기를 접으면 사라지는 보조 동작은 다른 곳에도 두라고 설명한다. | iPad와 Pencil 예다. 손가락으로 그릴 때 펜을 띄워 미리 보는 동작을 기대하기 어렵다. 도장 아이콘은 다음에 찍을 도장을 예고한다. 앞서 찍은 그림의 변경 여부는 따로 확인해야 한다. |
+| [Microsoft의 UWP 잉크 도구 모음](https://learn.microsoft.com/en-us/windows/uwp/ui-input/inking-controls)에서 도구와 함께 쓰는 기능, [WinUI 예제](https://learn.microsoft.com/en-gb/windows/apps/develop/ui/controls/inking-controls)에서 손가락 쓰기 설정 | UWP 예의 펜과 지우개는 하나씩 고르고 자는 펜과 함께 쓴다. 활성 도구를 다시 누르면 속성을 고른다. WinUI의 별도 설정은 손가락으로 그릴 수 있는지만 바꾼다. | 도구별 동작의 사례다. 이미 고른 버튼을 다시 누르면 항상 해제되거나 속성이 열릴 것이라는 일반화는 성립하지 않는다. |
+
+사진을 누르면 원본과 **비교**할 수 있다. 편집 중엔 위쪽에서 여러 단계를 취소하거나 다시 실행하고 저장한 후에는 더보기에서 원본으로 돌린다. [iPhone 사진 변경 취소 안내](https://support.apple.com/en-sg/guide/iphone/iph2413db0ab/27/ios/27). 반면 [카메라의 사진 스타일](https://support.apple.com/en-au/guide/iphone/iph629d2cd37/27/ios/27)은 지원 기종에서 다음 촬영에도 적용된다. 해당 도구에서 ‘지금 다른 모습만 보는가, 이 한 장에 남는가, 다음 장에도 이어지는가’를 각각 확인한다. 사진을 돌려 보여 주기 직전에 눌러 본 경우까지 포함한다.
+
+## 20. 견본이 다음 모습을 예고하지 못할 때
+
+[Snapseed 3의 휴대폰 사용 기록](https://lifehacker.ru/obzor-snapseed-3/)과 [즐겨찾기 화면](https://cdn.lifehacker.ru/wp-content/uploads/2025/07/IMG_7467_1751633865-472x1024.png)에서 사진 아래에 이름 붙인 다섯 도구가 있다. 2025년 7월 [사진 포럼의 열 번째 글](https://openphotographyforums.com/forums/threads/snapseed-is-not-dead.26600/post-216804) 작성자는 자주 쓰는 네 항목을 고정해 찾는 수고가 줄었다고 했다. 같은 토론의 [다섯 번째 글](https://openphotographyforums.com/forums/threads/snapseed-is-not-dead.26600/post-216799)에서는 새 분류에서 아이콘 위치를 다시 익혀야 했고 작은 사진들이 무엇을 하는지 물었다. 즐겨찾기가 편리하다는 반응을 낯선 기능의 첫 사용으로 확대하지 않는다.
+
+[Waterlogue의 2014년 시연](https://fushime.com/blog/photo-app/1778/)에서 아래의 건물 견본과 실제로 작업하는 병 사진이 다르다. ‘Bold’를 누른 화면에는 병의 작은 결과가 겹쳐 있다. 기사에 그린 화살표와 강조 테두리는 앱의 선택 표식으로 세지 않았다. [미국 App Store 후기](https://apps.apple.com/us/app/waterlogue-photo-to-painting/id764925064?platform=iphone&see-all=reviews) 중 2024-02-04 ‘I am a great artist!’는 새 효과의 작은 결과로 비교하는 일을 반겼다. 개발사의 [2.0 변경 기록](https://documentation.tinrocket.com/waterlogue/version-current/)은 이 미리보기를 제거했다고 밝힌다. 과거에 호평이 있었다는 사실만으로 복원할 기능을 정하지 않는다.
+
+같은 후기 목록의 2014-09-05 ‘Nice Improvements’는 크기 이름을 저장 해상도로 오해했다. [당시 조정 화면](https://www.kitamura.jp/smahoto/photolife/app/images/124/img_f_l.jpg)에 Small과 Medium이 숫자 눈금과 함께 있다. 개발사 [Detail Control의 Export flexibility](https://documentation.tinrocket.com/waterlogue/how-to-waterlogue/size/)는 가상의 종이 크기로 바뀌는 묘사 정도와 출력 크기를 분리해 설명한다. **고르기 쉬운 견본이어도 무엇을 바꾼 것인지는 틀리게 읽을 수 있다.**
+
+[White Border의 2019-12-10 ‘Add a back button’](https://apps.apple.com/us/app/white-border/id1232787087?platform=iphone&see-all=reviews)은 비슷한 사진에 여백을 넣어 비교하려다가 목록 위치를 잃은 경험이다. 처음 결과를 기억하며 다시 폴더와 위치를 찾아야 했고, 작성자가 이후 수정됐다고 덧붙였다. 되돌아가기 아이콘의 유무와 원래 비교하던 두 후보를 다시 찾을 수 있는지를 따로 본다.
+
+### 다음에 분리해 시험할 것
+
+같은 원본과 화면 크기에서 선택지의 **고정 표본**과 **지금 그림에 적용한 표본**을 바꿔 본다. 처음 보는 사람이 이름을 말하기 전 예상한 결과, 가는 선을 확인하려고 바꿨다가 돌아간 수고, 다음 작업에 무엇이 이어질 거라 생각했는지를 각각 남긴다. 같은 사진을 쓴 표본이 정작 작은 차이를 지워 버리거나 다른 설정까지 이미 적용된 것처럼 보이는 경우도 대조한다. 의뢰의 필수조건이나 진행 중인 후보 스킬은 그대로 유지한다.
