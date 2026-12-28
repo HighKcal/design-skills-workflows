@@ -4,6 +4,16 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## 이쪽저쪽 · 색연필 한 자루로 그린 아침
+
+[반 바퀴 · 2분 무대](examples/duo/반-바퀴.pptx) · [쓱쓱 휙 빙글 · 40초 무음](examples/duo/쓱쓱-휙-빙글.pptx) · [대기 화면과 숫자 놀이](examples/duo/입장과-숫자놀이.pptx) · [전 장과 진행법](examples/duo/README.md)
+
+| 한쪽 끝으로 파란 물결을 그리다가 | 반대쪽으로 해를 그린다. |
+| --- | --- |
+| [![비스듬히 돌아간 한 자루가 휙의 밑줄이 된다](examples/duo/loop-4.jpg)](examples/duo/쓱쓱-휙-빙글.pptx) | [![파란 바다와 주황 해가 만나는 그림에 한 자루로 그린 아침이라고 적었다](examples/duo/loop-6.jpg)](examples/duo/README.md) |
+
+무대에선 연필을 반 바퀴 돌려야 주황색 낱말이 읽힌다. 상자에서 한 자루를 꺼내고 나면 몇 가지 색이 남을까? [관객의 손과 화면이 만나는 장면을 고른 과정](examples/duo/studio.md)
+
 ## Second Line · 자막을 바꾸자는 제안
 
 [편집 가능한 영어 제안서](examples/second/Second-Line.pptx) · [다섯 장과 도입부 시안](examples/second/README.md)
