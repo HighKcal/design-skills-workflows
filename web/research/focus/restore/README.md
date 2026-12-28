@@ -57,6 +57,10 @@ Firefox에서 `no-store`가 있으면 요청 가로채기 유무와 관계없이
 - 이동 전 파일을 내려받지 않은 별도 135회에서는 3개 엔진, 일반 HTTP·가로채기가 있는 no-store HTTP·오프라인 file, 기본·pageshow·history 구현과 5개 마크업을 조합했다. 일반 폼, 폼 밖 라디오, 외부 defer 스크립트의 양상은 같았다. 폼 전체 또는 개별 라디오에 `autocomplete="off"`를 주면 세 엔진의 기본·pageshow 조건에서 모두 A/A/A가 됐다. 명시적으로 방문 기록에 저장한 조건은 B/B/B였다.
 - `navigation.type`은 374회 모두 `back_forward`, `pageshow.persisted`는 전부 거짓이었다. 추가 8회에서 Chromium의 BFCache 비활성화 인자를 제외하거나 Firefox의 `browser.sessionhistory.max_total_viewers`를 8로 지정해도 결과는 같았다. Chromium 진단에 `BackForwardCacheDisabledForDelegate`가 포함됐다. 실제 BFCache에서 살아 있는 문서를 재사용하는 경우와 다른 엔진 버전은 이 결과로 보장할 수 없다.
 
+## 한 작업에 선택이 두 개라면
+
+[재단 모양과 종이](groups/README.md)에서는 돌아왔을 때 체크와 요약, 실제 수령물이 전부 같은데도 한 번도 고른 적 없는 조합이 나타났다. 두 조건을 모두 바꾸고 순서를 반대로도 해 보면 어느 한쪽만 복원되는 경우를 구별할 수 있다.
+
 ## 화면을 설계하거나 고칠 때
 
 비교할 선택지를 바꾼 뒤 결과 하나를 받는다. 같은 탭에서 다른 문서를 열고 뒤로 온 직후에는 선택 표시와 결과물의 대상을 각각 적는다. 아직 다른 항목을 누르지 않는다. 선택한 항목을 다시 누른 뒤, 다른 항목을 눌렀다가 돌아온 뒤에도 대조한다. 어느 단계에서 처음 어긋나고 어느 단계에서 다시 맞는지 구별한다.
