@@ -1,12 +1,16 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-27 15:35 UTC · `app/` · 사용자 요청으로 종료 · 0008 closed · hold · 비교 기준은 제작 스킬 미사용
+2026-12-28 01:12 UTC · `app/` · 연구 재개 · 0008 closed · hold · 비교 기준은 제작 스킬 미사용
 
-**진행 중인 작업 없음.** 마지막 세 작업과 하위 에이전트의 검증을 마쳤다. 자동 재개나 예약은 없다. 새 요청을 받기 전까지 다섯 번째 후보와 0009를 시작하지 않는다. 아래 과거 기록의 ‘다음’은 당시 계획이다.
+**사용자 요청으로 재개했다.** 이전 인수인계 `6578b2c`에서 앱 변경 없음, 아래 네 검사 통과. 아직 다섯 번째 후보를 고정하지 않았다. 다음 의뢰 두 개를 미열람으로 유지한다. 아래 과거 기록의 ‘다음’은 당시 계획이다.
+
+독립 조사 자료는 `.local/mango-return/`(돌아온 상태), `.local/birch-quality/`(표현 선택), `.local/rain-camp/`(색과 초점)에 있다. [캠핑 앱](examples/overnight/README.md)에서 탁구처럼 손을 뗄 때 이미 다른 대상에 작동했다. 누름 중 가방 이동과 초점만 이동한 경우를 분리했다. 수정 뒤 `bash research/env.sh node --test tests/overnight.test.mjs` 17건과 두 엔진의 기존 오프라인·복귀 경로가 통과했다. 초기 자료는 `.local/on-release/`에 있다.
+
+다음으로 캠핑 앱에서 두 줄로 바뀌는 문구와 그림이 겹치는지 `.local/sky-study/`의 두 안을 실제 크기로 대조한다. `.local/breeze-gaps/`에서 같은 길이 안에 여백을 나눠 쓰는 문제를, `.local/juniper-repeat/`에서 같은 의뢰로 제작을 반복할 때의 판정 문제를 독립 검증 중이다.
 
 ## 재개 지점
 
-1. 재개 요청을 받으면 루트 `AGENTS.md`와 앱 전용 변경·스테이징을 확인한다. `app/`에서 [지시문 v2.6](App_Design_Workflow.txt)을 읽고 아래 명령으로 대조한다. 마지막 확인에서 기본 검사 68건, 후보와 동결본, 공개 원본·익명 순서·검토 기록이 일치했다.
+1. 다시 들어오면 루트 `AGENTS.md`와 앱 전용 변경·스테이징을 확인한다. `app/`에서 [지시문 v2.6](App_Design_Workflow.txt)을 읽고 아래 명령으로 대조한다. 마지막 확인에서 기본 검사 68건, 후보와 동결본, 공개 원본·익명 순서·검토 기록이 일치했다.
 2. [0008 판정](runs/0008/result.md)은 끝났다. [네 번째 후보](draft/design-app-flows/SKILL.md) `acaf0e1`에는 채택 근거가 부족했다. 기준은 여전히 스킬 미사용이다. 0008을 다시 열거나 후보를 채택본으로 내보내지 않는다.
 3. 다음 연구는 [우선순위](research/priorities.md) `cacc2ce`, [복귀 시 안내](research/action-reading.md), 아래 세 결과와 로컬 `.local/fox-transfer/notes.md`, `.local/elm-crit/notes.md`를 함께 검토하는 데서 시작한다. 복원할 값과 반복할 필요 없는 안내, 선택 전에 보여야 할 차이를 구분해 다음 후보에 넣을 행동을 결정한다. 새 후보를 검증해 고정하기 전에는 맨 아래 두 의뢰와 메모를 열지 않는다.
 
@@ -17,7 +21,7 @@ python3 -B -m research.archive 0008
 python3 -B -m unittest discover -s tests
 ```
 
-## 종료 전 완료한 세 작업
+## 지난 실행에서 완료한 세 작업
 
 - [Qt 이름 비교](research/names/README.md) `8327077`. 두 이름 묶음에서 96장과 조작 전후 12장이 독립 재실행과 일치했다. 인화 이름의 가운데 생략과 두 줄이 각각 9/27쌍을 같게 그렸지만 사라진 단서가 달랐다. 폭 320~390을 1px씩 검사했다. 로컬 결과 `.local/move-filenames1/`.
 - [인화 봉투](examples/printroom/README.md) `4cf5225`. 두 시안에서 각 5장을 대조했다. 최종 API 35 시험 APK `.local/trials/printroom-final.apk`의 v3 서명과 DEX를 확인했다. 호스트의 선택·교체·확정·재생성 19장을 검증했다. 리소스 적용 두 번의 38개 파일이 일치했다. 최종 결과 `.local/press-final/`.

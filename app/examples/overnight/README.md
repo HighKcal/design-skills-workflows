@@ -17,12 +17,21 @@
 
 [등고선 지도](map.png)와 [풍경 인쇄화](pack.png)는 위쪽 그림과 배경색만 다르다. 등고선은 제목 끝에 닿고 깃발과 점선은 경로 안내로 읽힐 여지가 있었다. 텐트 가방의 그림과 이어지고 출발과 귀가를 해와 달로 구분할 수 있는 풍경을 택했다. 제작자의 판단이다. 실제 사용자의 선호도는 조사하지 않았다. 글자와 그림은 SVG로 그렸으며 외부 파일을 요청하지 않는다.
 
+## 누른 곳과 놓은 곳이 같아도 가방이 달라졌다
+
+360×760에서 ‘텐트 본체’ 행을 마우스로 누른 채 Tab으로 주방 가방에 이동하고 Enter를 보냈다. 손을 뗄 때까지 체크한 짐은 없었다. 손을 떼자 주방의 가스버너가 체크됐다. 원래 위치, DOM 버튼과 행 번호가 모두 같았다. 두 엔진에서 같은 가방 이동을 일괄 체크·취소·모두 해제의 왼쪽에서도 시험했다. 주방 가방이 모두 채워지거나 비워지거나 해제 확인이 열렸다. WebKit에서 일괄 체크·취소의 **글자 가운데**에서는 같은 오류가 생기지 않았다.
+
+[W3C의 누름 취소 지침](https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation.html#up-event-activation-or-completion)처럼 손을 뗄 때 작동하게 해도 한 버튼이 가리키는 물건은 바뀔 수 있다. [포인터와 키보드의 클릭 구분](https://www.w3.org/TR/pointerevents3/#event-attributes)을 참고했다. 이 예제에서는 누르고 있는 동안 기록이 바뀌면 이전 누름을 취소한다. 초점만 움직였을 때, 새로 누른 경우, 키보드로 직접 체크할 때는 작동한다. 이 동작을 시험할 때 실제 손가락을 여럿 사용하지는 않았다.
+
+선택된 요일의 안쪽 초점선은 양쪽이 종이색인데도 어두운 바탕용 색이 남아 2.21:1이었다. [초점선의 인접 색](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html#relationship-with-focus-visible)에 따라 선택 상태에서 진한 파랑을 쓴다. Chromium 강제 색상 모의 화면은 첫 Tab 전후가 같았다. 선택은 밑줄로, 초점은 점선으로 분리했다. [입력과 초점 검사](../../tests/overnight.test.mjs)로 두 엔진의 실제 체크와 재개 값, 요일의 초점선 안팎 5개 상태, Chromium의 강제 색상 전환을 확인한다.
+
 ## 실행과 검사
 
 HTML 하나를 브라우저에 열면 된다. [두 그림과 조작을 재현하는 검사](../../research/cases/overnight.mjs)는 `app/`에서 실행한다. 처음에는 [브라우저 환경](../../research/README.md)을 준비하고 출력은 새 폴더를 쓴다.
 
 ```bash
 bash research/env.sh setup
+bash research/env.sh node --test tests/overnight.test.mjs
 bash research/env.sh node research/cases/overnight.mjs .local/overnight-check
 ```
 

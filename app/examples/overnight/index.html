@@ -84,6 +84,7 @@ body[data-phase="1"] #sky .shade{fill:#923d32}
 #phases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:7px 3% 0;background:var(--forest);color:var(--paper)}
 #phases button{border-radius:15px 15px 0 0;gap:6px;padding:10px 5px 12px;min-height:50px;font-size:.97rem;font-weight:650;flex-wrap:wrap}
 #phases button:focus-visible{outline-color:#58b1ff;outline-offset:-4px}
+#phases button[aria-pressed="true"]:focus-visible{outline-color:#005fb7}
 #phases button[aria-pressed="true"]{background:var(--paper);color:var(--ink);font-weight:800}
 #phases button[aria-pressed="false"]:active{background:#356253}
 #phases svg{width:21px;flex-shrink:0}
@@ -188,7 +189,12 @@ html:has(dialog[open]){overflow:hidden}
 }
 @media (forced-colors:active){
   button{border:1px solid ButtonText}
-  button[aria-pressed=true]{outline:3px solid Highlight;outline-offset:-4px}
+  button[aria-pressed=true]{text-decoration:underline 2px;text-underline-offset:3px}
+  #bags button[aria-pressed=true]::after{display:none}
+  #phases button:focus-visible,#bags button:focus-visible{
+    outline:3px dashed ButtonText;outline-offset:-4px;
+  }
+  #phases button svg,.primary svg,.tick svg{color:ButtonText}
 }
 </style>
 </head>
@@ -722,6 +728,29 @@ function resolveQuestion(proceed,event) {
     closedAt = {x:event.clientX,y:event.clientY,time:performance.now()};
   }
 }
+// A reused row may show a new item even while the same pointer is still down.
+const presses = new Map();
+let released = null;
+const checklist = select('#checklist');
+checklist.addEventListener('pointerdown',event=>{
+  if (event.button===0) presses.set(event.pointerId,state.revision);
+},true);
+document.addEventListener('pointercancel',event=>presses.delete(event.pointerId),true);
+document.addEventListener('pointerup',event=>{
+  released = {id:event.pointerId, revision:presses.get(event.pointerId)};
+  presses.delete(event.pointerId);
+},true);
+checklist.addEventListener('click',event=>{
+  // Keyboard activation has no pointer sequence and must still be delivered.
+  if (!event.detail || !released || released.revision===undefined) return;
+  if (event.pointerId!==undefined && released.id!==event.pointerId) return;
+  const stale = released.revision!==state.revision;
+  released = null;
+  if (stale) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+},true);
 let closedAt = null;
 document.addEventListener('click',event=>{
   if (!closedAt || !event.detail) return;
