@@ -1,12 +1,11 @@
 """Build the palette reader and exercise its document flow offline on the API 35 host."""
-import os
 from struct import pack
 import unittest
 from zlib import crc32
 
 from PIL import Image, ImageDraw
 
-from research.android import package, public_api, run
+from research.android import junit, run
 
 
 SOURCE = run.local("tests/fixtures/glass")
@@ -77,35 +76,16 @@ def controls(folder):
         (folder / f"{name}.png").write_bytes(data[:-12] + payload + data[-12:])
 
 
+def prepare(work):
+    inputs = work / "input"
+    inputs.mkdir()
+    for name in ("small", "large", "small-swap", "large-swap", "noise", "no-clock"):
+        palette(inputs, name)
+    controls(inputs)
+    return [f"-Dglass.dir={inputs}"]
+
+
 class AndroidGlass(unittest.TestCase):
     def test_palette_reader(self):
-        with public_api.android_classpath() as (work, flags):
-            apk = work / "glass.apk"
-            dex = package.build(SOURCE, apk)
-            self.assertNotIn(b"Lstudio/app/GlassTest;", package.dex_definitions(dex))
-            inputs = work / "input"
-            inputs.mkdir()
-            for name in ("small", "large", "small-swap", "large-swap", "noise", "no-clock"):
-                palette(inputs, name)
-            controls(inputs)
-
-            # Only the test harness needs Robolectric. Compile the Activity against public API 35.
-            config = work / "com/android/tools/test_config.properties"
-            config.parent.mkdir(parents=True)
-            config.write_text(f"android_merged_manifest={(SOURCE / 'AndroidManifest.xml').as_uri()}\n"
-                              "android_custom_package=studio.palette.glass\n"
-                              f"android_resource_apk={apk.as_uri()}\n")
-            deps = run.local(run.INSTALL / "deps")
-            jars = [run.local((deps / name).with_suffix(".jar")) for name in run.artifacts()]
-            with public_api.compiled_classes(work, flags, SOURCE / "MainActivity.java") as (app, _, _):
-                cp = os.pathsep.join(map(str, [work, app, *jars]))
-                result = public_api.javac(work, "--release", "17", "-cp", cp, "-d", work,
-                                          run.local(SOURCE / "GlassTest.java"))
-                self.assertEqual(result.returncode, 0, result.stdout)
-                report = package.command(
-                    work, package.BIN / "java", *package.jvm(work), "-Djava.awt.headless=true",
-                    f"-Dglass.dir={inputs}", f"-Drobolectric.dependency.dir={deps}",
-                    "-Drobolectric.usePreinstrumentedJars=false", "-Drobolectric.offline=true",
-                    *[f"--add-opens={name}=ALL-UNNAMED" for name in run.OPENS],
-                    "-cp", cp, "org.junit.runner.JUnitCore", "studio.app.GlassTest")
-                self.assertIn("OK (3 tests)", report)
+        report = junit.exercise(SOURCE, SOURCE / "GlassTest.java", prepare=prepare)
+        self.assertIn("OK (3 tests)", report)

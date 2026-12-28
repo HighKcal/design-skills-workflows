@@ -53,16 +53,17 @@ def session(label):
     return scoped(BASE / "guest" / label)
 
 
-def qemu(folder, media, size, dpi):
+def qemu(folder, media, size, dpi, *, ps2=True):
     """Read-only live media and an isolated folder of explicitly selected APKs."""
     work = folder.relative_to(ROOT)
     w, h = SIZES[size]
     check(dpi in (160, 320), "Use the tested densities")
     settings = ("root=/dev/ram0 androidboot.live=true ROOT=/dev/sr0 console=tty0 "
                 f"console=ttyS0,115200 video=Virtual-1:{w}x{h}@60 DPI={dpi}")
+    machine = "q35,accel=kvm,vmport=off" + ("" if ps2 else ",i8042=off")
     return [
         "qemu-system-x86_64", "-name", "lab-" + folder.name,
-        "-machine", "q35,accel=kvm,vmport=off", "-cpu", "host", "-m", "4608", "-smp", "3",
+        "-machine", machine, "-cpu", "host", "-m", "4608", "-smp", "3",
         "-nodefaults", "-no-user-config", "-no-reboot",
         "-sandbox", "on,obsolete=deny,elevateprivileges=deny,spawn=deny,resourcecontrol=deny",
         "-display", "none", "-monitor", "none", "-nic", "none",
@@ -86,13 +87,14 @@ def boot(folder, args):
         p.is_file() and p.suffix == ".apk" and NAME.fullmatch(p.stem) for p in inputs),
         "Give each reviewed test APK a distinct lowercase name")
     media = verify(args.media)
-    cmd = qemu(folder, media, args.size, args.dpi)
+    cmd = qemu(folder, media, args.size, args.dpi, ps2=not args.no_ps2)
     folder.mkdir(parents=True, mode=0o700)
     share = folder / "apps"
     share.mkdir()
     for path in inputs:
         shutil.copyfile(path, share / path.name)
-    info = {"size": args.size, "dpi": args.dpi, "apks": {p.name: digest(p) for p in share.iterdir()}}
+    info = {"size": args.size, "dpi": args.dpi, "ps2": not args.no_ps2,
+            "apks": {p.name: digest(p) for p in share.iterdir()}}
     (folder / "run.json").write_text(json.dumps(info, indent=2))
     with (folder / "trace.log").open("xb") as trace:
         os.dup2(trace.fileno(), 2)
@@ -173,6 +175,8 @@ def main():
     start.add_argument("apks", type=Path, nargs="+")
     start.add_argument("--size", choices=SIZES, default="small")
     start.add_argument("--dpi", type=int, choices=(160, 320), default=160)
+    start.add_argument("--no-ps2", action="store_true",
+                       help="Disable the PS/2 controller for IME tests. Keep USB input.")
     screen = subs.add_parser("shot")
     screen.add_argument("name")
     screen.add_argument("--format", choices=("png", "ppm"), default="png")

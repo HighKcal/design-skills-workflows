@@ -27,6 +27,16 @@ class GuestTest(TestCase):
         self.assertIn("file=fat:.local/guest/pixel/apps,", disks[1])
         self.assertNotIn("-netdev", cmd)
 
+    def test_ps2_is_optional_and_usb_stays_available(self):
+        args = guest.session("keys"), Path(".local/live"), "small", 160
+        standard = guest.qemu(*args)
+        touch = guest.qemu(*args, ps2=False)
+        idx = standard.index("-machine") + 1
+        self.assertNotIn("i8042", standard[idx])
+        self.assertEqual(touch[idx], standard[idx] + ",i8042=off")
+        self.assertIn("usb-kbd", touch)
+        self.assertEqual(standard[:idx] + standard[idx+1:], touch[:idx] + touch[idx+1:])
+
     def test_verify_all_inputs(self):
         with patch.dict(guest.MEDIA, clear=True):
             for name in ("image.iso", "kernel", "initrd"):
