@@ -1,30 +1,50 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-28 07:44 UTC · `app/` · 0009와 0010 closed / hold · 기준은 제작 스킬 미사용
+2026-12-28 07:54 UTC · `app/` · 사용자 요청으로 진행 중이던 작업과 위임분까지 완료하고 종료
 
-**사용자 요청으로 연구를 재개했다.** [다섯 번째 후보](draft/design-app-flows/SKILL.md) `91cf041` 지문 `cb8dd9448a0e0ccefeef35f565af43dc6fac4ca93d45f1fc95a94cb22ca7e93a`. [비교 계획](research/iterations.md#새-의뢰를-열기-전의-비교-계획)의 두 의뢰 모두 끝났다. 후보를 현재 기준으로 승격하거나 내보내지 않는다.
+**다음 요청 전에는 새 회차를 열지 않는다.** 실행 중인 제작·검토·위임·가상 기기가 없다. 0009와 0010은 모두 `closed / hold`다. [다섯 번째 후보](draft/design-app-flows/SKILL.md) `91cf041`의 두 의뢰를 끝냈다. 기준은 제작 스킬 미사용으로 유지하며 후보를 승격하거나 내보내지 않았다. 0011은 시작하지 않았다.
 
-## 다음 행동
+## 다시 시작할 때
 
-1. 루트 `AGENTS.md`, 앱 변경과 스테이징, [지시문 v2.10](App_Design_Workflow.txt)을 먼저 확인한다. 아래 명령으로 종료와 지문을 대조한다. 진행 중인 독립 작업을 중복 배정하지 않는다. 사용자 요청이 오면 우선한다.
-2. `07b8a71` [0010](runs/0010/result.md) 종료 뒤 `697d836` [첫 노출과 마지막 위치](research/positions.md)를 분리해 검토했다. 다른 대화의 독립 AI 24명 전원 완료. 과제 포함, 첫 장만, 첫 장 재제시에서 0009는 BBBB·AABB·BBBB, 0010은 BBAA·BBAA·BBBA다. 최초 64장·재제시 16장 대조, 129개 단위 시험 통과. 지시문에 판단 시점과 반복 종료점을 명시했다. 사후 진단을 기존 회차에 소급 적용하지 않는다.
-3. 이력이 다른데 현재 그림이 같으면 무엇이 되돌려질지 먼저 보이는가. [오림 두 개](runs/0010/review.md)의 순서만 바꿔 16쌍 중 14쌍에서 접은 화면이 픽셀까지 같았다. 같은 자리를 거듭 누른 경우와 즉시 수정 의도도 나눠 본다. `.local/lapis-route/notes.md`의 독립 조사와 원문을 대조하고 별도 사례와 반례를 만들어 다음 후보를 설계한다. 실제 편집기와 작은 화면에서의 반례 조사 `.local/tide-marks/notes.md`도 확인한다. 아직 0011을 시작하지 않았다.
-4. `64c21c1` [그림책 작은 창](research/android/moon.md) 정리 완료. `3681ae9` 화면 키보드 검증과 JUnit 실행기. `.local/gold-leaf/` 시안 4개 중 질문 하나와 두 개를 비교한 AI 4명은 모두 뒤에 본 화면을 골랐다. 질문 두 개를 유지했다. 164개 상태, 새 JUnit 7개, 360×564 첫 장 재현, APK와 공개 API 시험 8개 통과. `moonrise`·`palebook`·`inkbook` 종료.
-5. `.local/turnpage/`와 `.local/dew-*/` 독립 AI 9명. 오른쪽 단추만 함께 보기·한 장 완성·이 장 펴기로 바꿨다. 이전 장면에서 뜰 그림의 첫 예상은 8/9 일치, 9명 모두 다른 가능성도 열어 뒀다. 한 번만 고쳤더니 단일 취소와 직전 완성본 복귀가 같은 그림이다. 이후 대사와 동물과 선물을 차례로 바꾸어 단일 취소와 복귀를 구분했다.
-6. `.local/backleaf/`에서 6가지 구현과 네 경로를 실행했다. `.local/reed-*/` 첫 예상 12회, `.local/milk-{iris,clover}/`에서 반대 순서로 조작 두 건 모두 종료. 두 리뷰에서 총 14장 지문 대조. 기본부터 본 한 명은 ‘함께 보기’에서 지난 장을 교체한 뒤 찾지 못했다. ‘아까 본 장’은 두 순서 모두 확인하고 계속 쓸 수 있었다. 과제 문구와 학습 효과에 주의. `a515305` [중간에서 시작하는 검토 도구](research/android/README.md#같은-화면-다른-이전-장면에서-시작하기)는 첫 장과 대조 경로를 따로 확인한다. 경로 오배정 대조, 양방향 8장 확인, 148개 단위 시험 통과.
-7. `94f241f` [무엇을 예상했고 무엇이 남았나](research/android/return.md)와 [원문 근거](research/evidence.md#22-잠시-비교할-때와-돌아갈-때)를 대조해 지시문 v2.10에 반영했다. `.local/{kind-moss,ink-kite,aspen-map,frost-etch,marble-tint}/notes.md` 독립 조사 종료. 이전 검토나 판정은 그대로 둔다.
-8. `.local/blossom/` 시안 4개 및 단어가 다른 두 이야기 교차 배정. `.local/lace-*/` 새 독립 AI 8건, 16회 조작 과제 46장 대조 완료. 대사만 읽고 계속할 때는 짧은 인용과 계속 쓰기 강조 쪽을 4/4 선택. 버릴 때는 범위를 묻는 기존 쪽을 3/4 선택. `book/`, `aligned/`, `beside/`는 중간 시안. 과거 그림을 다시 보여 주고 말만 다르면 한 줄을 인용하는 방식을 시험했다. `flash.py`에서 길이와 실제 글꼴로 조건을 확인했다.
-9. `e357607` [반복 탭과 실제 버리기](research/android/again.md) 완료. 21조건 중 18개 겹침을 0개로 줄였다. `.local/wisp-*/` 독립 AI 네 명, 16장 대조. 164개 상태, 단위 149개, Android 통합 9개 통과. 720×1280 160dpi Android 17 가상 기기 `pinepad`와 `plumtree`에서 반복·계속·버리기 3간격 18개 결과 확인 후 종료했다. `.local/blossom/{padtouch,padreview}.py`에 재현 순서가 있다.
-10. [640×360 가로 기기](research/android/guest.md#가로로-시작해-키보드를-올리기) `lakeside`에서 이전 앱 `e357607`의 커서 줄 가림과 연필 재접촉 때 엉뚱한 선택을 확인했다. `.local/nest/side.py`의 매번 나타난 화면을 확인하고 진행한다. 두 칸 시안 `dusk`를 설치한 `hemlock`에서는 `no`, 이전 말 확인 뒤 같은 연필 재접촉으로 `now`, 최대 글자 `nows`, 줄바꿈과 `y`, 꽃 선택까지 확인했다. 비교 전·복귀·꽃 재접촉 3장 본문 RGB 일치. 두 기기 종료. `--size side` 실행기와 좌표 검사 7개 통과.
-11. 다음은 `.local/ink-robin/notes.md`의 세 반례를 고친 `.local/nest/dusk/` 시안의 13개 시험에 560dp 미만 입력란과 확인 중 재생성 후 오른쪽 초점·스크롤 회복을 추가한다. `.local/hazel-wren/` 독립 검토 중. `.local/{lake-willow,flax-tree,maple-corn}` 원문 교차 확인. `.local/ember-pear/notes.md` 연속 탭은 3번과 대조한다. 아직 제작 스킬과 회차는 바꾸지 않았다.
+1. 담당은 `app/`다. 루트 Bash에서 Git 상태부터 확인한다. 다른 담당자의 변경은 보존한다.
 
 ```bash
+track=app
+git status --short --untracked-files=all -- "$track/"
+git diff -- "$track/"
+git diff --cached -- "$track/"
+git log -5 --oneline -- "$track/"
+```
+
+2. 이후 모든 명령은 저장소의 `app/`을 작업 디렉터리로 지정한다. 중복 실행이 없는지 보고 지시문과 현재 기록을 대조한다.
+
+```bash
+cat ../AGENTS.md App_Design_Workflow.txt NEXT.md
 python3 -B lab.py status
 python3 -B -m research.checkpoint --frozen 0010
 python3 -B -m research.archive 0010
 python3 -B -m research.archive 0009
 python3 -B -m unittest discover -s tests
 ```
+
+기대 결과는 0010 종료·보류, 후보와 동결본 지문 `cb8dd9448a0e0ccefeef35f565af43dc6fac4ca93d45f1fc95a94cb22ca7e93a`, 공개 원본·검토·익명 순서 일치다. 비공개 검토 계획은 이 작업 환경에만 있다. 새 복제본에서는 미검증 표시를 확인한다. [연구 환경](research/README.md)과 [가로 입력 재현](research/android/place.md#다시-확인하기)을 참고한다.
+
+3. **재개 지점은 0010 종료 뒤의 별도 진단이다.** [첫 노출과 재제시](research/positions.md) 검토는 이미 `697d836`에서 끝났다. [오림 두 개](runs/0010/review.md)의 순서만 바꾸면 16쌍 중 14쌍에서 접은 그림이 픽셀까지 같다. [순서 재생](research/cases/paper-order.mjs)과 [그림책의 복귀](research/android/again.md)를 먼저 읽는다. 과거가 다른데 지금 보이는 결과가 같을 때 무엇을 되돌릴지 미리 알 수 있는지, 같은 곳의 반복 입력과 의도적으로 빠른 다른 입력을 어떻게 구별할지 살핀다. 기존 비교·동결본·판정은 수정하지 않는다. 다음 후보와 새 의뢰는 아직 정하지 않았다.
+
+## 종료 시점의 검증
+
+- `449f09b` [그림책](examples/moonbook/README.md)의 [가로 입력과 편집 복귀](research/android/place.md)까지 `origin/main`에 반영했다. 복귀 뒤 꽃의 위치, 현재 쓰는 줄, 비교 화면의 양쪽 위치와 키보드 초점을 보존한다. 줄바꿈 없는 공백만으로 지난 장을 덮는 경우도 막았다. `.local/nest/old`가 이전 앱, `dusk`가 가상 기기 시안, `shade-c`가 최종 보정 사본이다. 재실행 기준은 공개한 소스와 시험이다.
+- 단위 시험 **150개**, Android 통합 시험 **9개** 통과. 후자에 그림책 JUnit **15개**가 포함된다. API 35·Java 17 클래스 20개, DEX 정의 41개, 시험 APK v3 서명 검증. `.local/nest/delivery/`의 `with-res` 164상태, `repeat` 18장, `history` 8장 대조 통과. [예제 명령](examples/moonbook/README.md#android-15-시험용-apk)에 새 출력 경로를 사용한다. 로그·시험 키·APK·검토자 기록은 게시하지 않는다.
+- `3f98034` [가로 가상 기기](research/android/guest.md#가로로-시작해-키보드를-올리기). `lakeside`와 `hemlock` 모두 종료했다. 640×360의 이전 APK와 두 칸 시안은 영문 화면 키보드로 `no`를 쓴 뒤 같은 연필 자리를 다시 누르고 `now`까지 마치는 경로와 최대 글꼴을 대조했다. 최종 보정은 Android 15 호스트에서 확인했다. 물리 기기·한국어 소프트 키보드·실제 사람의 사용성·iOS 실행은 확인하지 않았다.
+- `e357607` [같은 자리 반복 탭과 실제 버리기](research/android/again.md). `.local/blossom/` 시안, `.local/lace-*/` 8명 16회·46장과 `.local/wisp-*/` 4명 8회·16장 대조. 열기와 버리기가 겹치는 경우가 21개 중 18개에서 0개로 줄었다. 720×1280 `pinepad`·`plumtree`에서 18개 결과를 대조하고 종료했다.
+- `64c21c1` [짧은 창](research/android/moon.md), `a515305` [중간 상태에서 출발](research/android/README.md#같은-화면-다른-이전-장면에서-시작하기), `94f241f` [같은 화면과 다른 과거](research/android/return.md) 및 [지시문 v2.10](App_Design_Workflow.txt). `.local/{turnpage,backleaf}/`의 첫 실험은 새 대화의 AI 9명·12명·2명이 확인했다. 한 번 취소와 직전 완성본 복귀가 실제로 달라지도록 두 곳 이상을 고쳤다.
+
+## 종료한 독립 검토와 아직 적용하지 않은 조사
+
+- `.local/{ink-robin,hazel-wren}/notes.md`의 반례와 `.local/{lake-willow,flax-tree}/notes.md`의 출처를 가로 입력과 복귀 검증에 사용했다. `.local/maple-corn/notes.md`의 작은 확인창에서 원문을 대조할 때의 비용은 미결이다.
+- 독립 조사는 모두 종료했다. 다음 재개 시 `.local/{ember-pear,lapis-route,tide-marks}/notes.md`의 반복 입력·이력, `.local/{cotton-shore,owl-mist}/notes.md`의 그림 사이 이동·문장 강조·Microsoft 연구를 원문과 대조한다. 후자는 위임한 조사 메모이며 총괄의 교차 검증과 제작 스킬 반영은 남았다. 공개 근거와 기존 파일만 있는 환경에서는 위의 재개 지점에서 출발한다.
+
+아래는 각 시점의 실험 이력이다. 당시의 다음 행동보다 위 종료 상태와 최신 사용자 요청을 우선한다.
 
 ## 모바일 창과 버튼의 실제 표시
 
