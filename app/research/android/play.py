@@ -27,7 +27,48 @@ def area(folder):
     return shown, local(QUEUE / shown.name)
 
 
-def assign(pair, left, right, resources, size):
+def launch(work, source, apk, size, actions, log, *, public_api):
+    save(work / "actions.json", actions)
+    with local(log).open("wb") as stream:
+        result = subprocess.run([
+            sys.executable, "-B", "-m", "research.android.run", local(source),
+            work / "out", "--size", *map(str, size), "--actions", work / "actions.json",
+            "--resources", local(apk), *(["--public-api"] if public_api else []),
+        ], stdout=stream, stderr=subprocess.STDOUT)
+    check(result.returncode == 0, "출발 경로를 다시 실행할 수 없습니다." if log.parent == work else
+          "실행 실패. 진행자가 로컬 기록을 확인해야 합니다.")
+
+
+def opening(pair, program, resources, size, *, public_api):
+    """Verify a mid-task start against two separately reviewed images, before assignment."""
+    folder = local(pair / "opening")
+    steps = json.loads(local(folder / "steps.json").read_text())
+    check(isinstance(steps, dict) and set(steps) == {"prefix", "check"}, "출발과 확인 경로를 지정하세요.")
+    for part in steps.values():
+        check(isinstance(part, list) and part, "출발과 확인에 각각 한 단계 이상 필요합니다.")
+        for step in part:
+            check(isinstance(step, dict) and len(step) == 1 and next(iter(step)) in
+                  {"tap", "swipe", "wait", "key", "select", "commit", "compose", "recreate", "fontScale"},
+                  "고정된 창에서 캡처 없이 동작만 지정하세요.")
+    actions = [*steps["prefix"], {"shot": "start"}, *steps["check"], {"shot": "check"}]
+    expected = {}
+    for name in ("start", "check"):
+        bounds, png = screen(folder / f"{name}.png")
+        check(list(bounds) == list(size), "출발 자료의 창 크기 확인")
+        expected[name] = sha256(png).hexdigest()
+    with TemporaryDirectory(dir=ROOT / ".local") as temp:
+        work = Path(temp)
+        keep(work / CLASS, program)
+        keep(work / "theme.apk", resources)
+        launch(work, work / CLASS, work / "theme.apk", size, actions,
+               work / "preflight.log", public_api=public_api)
+        for name, digest in expected.items():
+            _, png = screen(work / "out" / f"{name}.png")
+            check(sha256(png).hexdigest() == digest, f"{name} 장면이 검토한 파일과 다릅니다.")
+    return dict(steps=steps, expected=expected)
+
+
+def assign(pair, left, right, resources, size, *, mid_task=False, public_api=False):
     pair, apk = local(pair), local(resources)
     check(ROOT / ".local" in pair.parents and ROOT / ".local" in apk.parents
           and apk.suffix == ".apk" and apk.is_file(), "전용 비교 자료와 시험 리소스 확인")
@@ -37,14 +78,20 @@ def assign(pair, left, right, resources, size):
           "미사용 검토 폴더 두 개가 필요합니다.")
     group, order = secrets.token_hex(12), secrets.choice(("AB", "BA"))
     programs = {tag: local(pair / tag / "out" / CLASS).read_bytes() for tag in "AB"}
+    theme = apk.read_bytes()
+    openings = {}
+    if mid_task:
+        for tag, program in programs.items():
+            openings[tag] = opening(pair / tag, program, theme, size, public_api=public_api)
     for (shown, private), labels in zip(people, (order, order[::-1])):
         private.mkdir(mode=0o700, parents=True)
-        keep(private / "theme.apk", apk.read_bytes())
+        keep(private / "theme.apk", theme)
         for i, tag in enumerate(labels, 1):
             (private / str(i)).mkdir()
             keep(private / str(i) / CLASS, programs[tag])
         save(private / "record.json", dict(group=group, order=labels, size=size, current=1,
-                                           history=[[], []]))
+                                           history=[[], []], public_api=public_api,
+                                           openings=[openings.get(tag) for tag in labels]))
         shown.mkdir(mode=0o700)
 
 
@@ -74,26 +121,23 @@ def replay(folder, operation, values=(), reason=""):
     command = {operation: values[0] if operation == "wait" else list(values)}
     entry = dict(why=reason.strip(), action=command, name=f"{i}-{total:02}")
     entries.append(entry)
-    actions = []
+    start = data.get("openings", [None, None])[i-1]
+    actions = list(start["steps"]["prefix"]) if start else []
     for j, e in enumerate(entries):
         if j:
             actions.append(e["action"])
         actions.append({"shot": e["name"]})
     with TemporaryDirectory(dir=private) as tmp:
         work = Path(tmp)
-        save(work / "actions.json", actions)
-        with local(private / "last.log").open("wb") as log:
-            result = subprocess.run([
-                sys.executable, "-B", "-m", "research.android.run", local(private / str(i) / CLASS),
-                work / "out", "--size", *map(str, data["size"]), "--actions", work / "actions.json",
-                "--resources", local(private / "theme.apk"),
-            ], stdout=log, stderr=subprocess.STDOUT)
-        check(result.returncode == 0, "실행 실패. 진행자가 로컬 기록을 확인해야 합니다.")
+        launch(work, private / str(i) / CLASS, private / "theme.apk", data["size"], actions,
+               private / "last.log", public_api=data.get("public_api", False))
         for e in entries:
             name = e["name"] + ".png"
             size, image = screen(work / "out" / name)
             check(list(size) == data["size"], "잘못된 창 크기")
             digest = sha256(image).hexdigest()
+            if start and e is entries[0]:
+                check(digest == start["expected"]["start"], "준비한 출발 장면과 차이가 있습니다.")
             if e is not entry:
                 check(e["digest"] == digest and local(shown / name).read_bytes() == image,
                       "동일 경로 재현에 차이가 있습니다. 진행자가 확인해야 합니다.")
@@ -110,6 +154,10 @@ def main():
     for attr in ("pair", "first", "second", "resources"):
         prepare.add_argument(attr, type=Path)
     prepare.add_argument("--size", type=int, nargs=2, required=True)
+    prepare.add_argument("--mid-task", action="store_true",
+                         help="Replay each design's reviewed opening/steps.json before the first view")
+    prepare.add_argument("--public-api", action="store_true",
+                         help="Compile the Activity against the public API 35 stubs")
     for op in ("start", "tap", "swipe", "wait", "finish"):
         sub = actions.add_parser(op)
         sub.add_argument("folder", type=Path)
@@ -119,7 +167,8 @@ def main():
     args = cli.parse_args()
     try:
         if args.op == "prepare":
-            assign(args.pair, args.first, args.second, args.resources, args.size)
+            assign(args.pair, args.first, args.second, args.resources, args.size,
+                   mid_task=args.mid_task, public_api=args.public_api)
         else:
             reason = "" if args.op == "start" else args.why or sys.stdin.read()
             print(replay(args.folder, args.op, args.values, reason))

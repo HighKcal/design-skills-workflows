@@ -49,6 +49,26 @@ bash research/env.sh python3 -B -m research.android.play finish .local/iris --wh
 - `.local/android-queue/검토자폴더/record.json`은 진행자 전용이다. 순서, 동작과 당시 예측, 화면 지문을 기록한다. 파일 분리는 검토 절차를 위한 것이다. 같은 사용자의 파일 접근 권한을 격리하지 않는다. 공개 저장소에 내부 기록을 올리지 않는다.
 - [회귀 검사](../../tests/test_android_play.py)는 이미 본 화면이 달라지거나 예측이 비었을 때 다음 장 노출을 막는지 확인한다. 별도의 Android 대조 앱 두 개를 쓰고 서로 반대 순서로 탭했을 때 앞뒤 네 장면 모두 양쪽이 일치했다.
 
+### 같은 화면, 다른 이전 장면에서 시작하기
+
+[그림책](../../examples/moonbook/)에서 토끼가 베개를 건넨 장을 함께 봐도, 부엉이가 찻잔을 건넨 장을 함께 봐도 다음 편집을 똑같은 고슴도치·꽃과 같은 대사로 시작할 수 있다. 이전 장면이 달라도 [이 버전](https://github.com/HighKcal/design-skills-workflows/tree/64c21c1/app/examples/moonbook)에서 편집 PNG가 같았다. **첫 화면 한 장만 확인하면 어떤 그림으로 돌아가는지 구별할 수 없다.**
+
+- 중간부터 시작하려면 각 안의 `out/` 옆에 `opening/`을 둔다. `steps.json`에 출발점까지 가는 `prefix`와 다른 과거를 구별할 수 있는 다음 조작 `check`를 각각 배열로 넣는다. 캡처와 창 크기 변경은 제외한다. 앱이 실제로 받는 입력을 쓰고 필요한 타이밍은 `wait`에 명시한다.
+- 진행자가 따로 검토한 정지 PNG 두 장을 이 디렉터리에 보관한다. `start.png`는 첫 배열 직후, `check.png`는 두 배열을 연이어 실행한 결과다. 출발점 지문만 같은 다른 경로를 의도적으로 넣어도 두 번째 그림에서 구분돼야 한다. 과제상 구별이 불가능하면 그 한계를 따로 기록한다.
+- 준비 명령은 두 출발점과 확인 결과를 각각 새 JVM에서 재생해 원본과 대조한 뒤에 배정한다. `--public-api`는 준비와 실제 검토에서 모두 [공개 API](#공개-api와-호스트-전용-참조)로 앱을 컴파일한다. 두 옵션은 독립적으로 쓸 수 있다.
+- 검토자는 위와 동일하게 `start`로 열고 다음 행동을 선택한다. 진행자의 확인 조작과 답은 검토자 앞에서 실행되지 않는다. 매번 처음 경로와 지금까지 본 화면을 모두 대조한다. 확인한 다음 행동 한 가지의 결과가 같아도 파일·외부 상태와 다른 행동까지 일치한다는 보장은 없다.
+
+[그림책 경로 생성](../cases/moon_history.py)은 아래처럼 쓴다. 처음 준비한 앱에서 네 장을 직접 열어 시작·확인·계속 쓰기·버린 뒤의 대사와 그림을 대조하고 나서 배정한다. 같은 과거를 두 구현에서 비교하려면 `--stories words words --second-source 두번째폴더/MainActivity.java`를 지정한다. 예제 기본값은 한 구현과 두 과거를 대조하는 것이다.
+
+```bash
+bash research/env.sh python3 -B -m research.android.package examples/moonbook .local/story.apk
+bash research/env.sh python3 -B -m research.cases.moon_history examples/moonbook/MainActivity.java .local/story.apk .local/stories
+# .local/stories/{A,B}/opening/의 각 네 장을 검토한 뒤
+bash research/env.sh python3 -B -m research.android.play prepare .local/stories .local/fern .local/laurel .local/story.apk --size 360 564 --mid-task --public-api
+```
+
+[단위 검사](../../tests/test_android_play.py)는 출발점만 같은 다른 이력, 배정 뒤 화면 변경, 준비용 동작과 검토자의 동작 분리, 숨은 경로에 캡처가 들어간 경우를 포함한다. 실제 Android 15 호스트에서도 위 두 장의 이력을 바꿔 주자 출발 그림이 같아도 확인 그림에서 배정 전에 멈췄다. 올바른 이력의 두 순서는 각각 출발과 확인 화면 네 장 모두가 먼저 검토한 파일과 같았다. 이 자동 재생은 독립 사용자의 선택에 포함하지 않는다.
+
 ## Activity가 가로채는 터치와 화면에서 보이는 범위
 
 [두 칸을 막는 대조 앱](../../tests/fixtures/window/MainActivity.java)에서 x=45, 135, 225를 차례로 눌렀다. 45는 Activity에서 처리하고 135는 차단한다. 내용 뷰에 직접 입력을 줄 때는 세 번 다 자식에 도착했다. 자식은 손가락으로 판별한 입력이 없었고, 창 배경을 바꿔도 여섯 장의 가운데 픽셀이 모두 투명했다.

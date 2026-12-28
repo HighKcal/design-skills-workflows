@@ -3,6 +3,7 @@ from itertools import product
 import unittest
 
 from research.cases.moon import LAYOUTS, PATH, TEA, grid, page_mode, rewrite
+from research.cases.moon_history import DRAFT, STORIES, plan
 from research.cases.panels import find_phrase
 
 
@@ -42,6 +43,21 @@ class Moon(unittest.TestCase):
         self.assertIsNone(page_mode(caption(button("계속 쓰기"), button("장면 고치기"))))
         steps = rewrite(LAYOUTS["book"][0], "꽃🌙", "찻잔")
         self.assertEqual(steps[1], {"select": [0, 3]})
+
+    def test_independent_edits_distinguish_previous_page_from_one_undo(self):
+        for story, (friend, gift, text) in STORIES.items():
+            with self.subTest(story=story):
+                steps = plan(story)
+                self.assertEqual(steps["check"], [{"tap": [73, 520]}])
+                before = steps["prefix"]
+                self.assertEqual([e["commit"] for e in before if "commit" in e], [text, DRAFT])
+                self.assertNotEqual(text, DRAFT)
+                self.assertEqual(before[-3:], [
+                    {"commit": DRAFT}, {"tap": [289, 332]}, {"tap": [288, 445]}])
+                if story == "words":
+                    self.assertEqual((friend, gift), (2, 2))
+                else:
+                    self.assertNotIn(2, (friend, gift))
 
     def test_each_gesture_changes_only_one_object(self):
         self.assertEqual(set(PATH), set(product(range(3), repeat=2)))
