@@ -1,13 +1,13 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-28 03:24 UTC · `app/` · 0009 closed / hold · 기준은 제작 스킬 미사용
+2026-12-28 03:34 UTC · `app/` · 0009 closed / hold · 기준은 제작 스킬 미사용
 
 **사용자 요청으로 연구를 재개했다.** [다섯 번째 후보](draft/design-app-flows/SKILL.md) `91cf041` 지문 `cb8dd9448a0e0ccefeef35f565af43dc6fac4ca93d45f1fc95a94cb22ca7e93a`. [변경 근거와 새 비교 계획](research/iterations.md#다섯-번째-후보)을 고정했다. 아직 채택하지 않았다.
 
 ## 다음 행동
 
 1. 루트 `AGENTS.md`, 앱 변경과 스테이징, [지시문 v2.7](App_Design_Workflow.txt)을 먼저 확인한다. 아래 명령으로 회차와 지문을 대조한다. 사용자 요청이 오면 우선한다.
-2. [0009](runs/0009/result.md) 평가와 결정은 끝났다. 중복 제작·재배정하지 않는다. 공개 자료로 `.local/postcard-WO63oUi8/`에 새로 빌드했다. 네 작품의 원본 재생 496장, 분리 재생 960장과 입력·화면 기록, 그림 검토용 견본 및 APK 프로젝트가 각각 최초 기록과 같다. 서명된 APK·임시 파일·검토 계획은 게시하지 않는다.
+2. [0009](runs/0009/result.md) 평가와 결정은 끝났고 `27191a6`으로 푸시했다. 중복 제작·재배정하지 않는다. 공개 자료로 `.local/postcard-WO63oUi8/`에 새로 빌드했다. 네 작품의 원본 재생 496장, 분리 재생 960장과 입력·화면 기록, 그림 검토용 견본 및 APK 프로젝트가 각각 최초 기록과 같다. 서명된 APK·임시 파일·검토 계획은 게시하지 않는다.
 3. 다음은 책방 오리기 앱이다. 03:20 UTC에 두 번째 의뢰와 메모의 지문을 확인한 뒤 열었다. `.local/{snow-touch,snow-shape,snow-voice}/`에 입력, 도형, 실제 사용 관찰을 분리해 교정한다. 현재 0010 제작 전이다. 같은 후보를 유지하고 기준은 미사용, 조건마다 독립 제작 두 작품씩이다. [교차 대조](research/repeat.md), 반대 순서별 독립 검토와 과제에 맞는 실행으로 확인한다. 필수사항과 우선순위, 반례는 제작 전에 고정한다.
 4. 별도 전체 시스템 진단은 `.local/pearl-device/`이다. QEMU 10.2.1, KVM, BlissOS 20.2 Vanilla 20261128 Android 17. vm1…5 종료. vm6(360×640, DPI=160, 상태·하단 28·48px, 3버튼)에서 네 개의 시험 APK 모두 설치, 8회씩 터치, 교대 뒤 첫 화면 4개 본문 일치. 편집 복귀 버튼 표현 차이 2건과 내비게이션 흰색 아이콘을 별도 진단한다. 호스트 네트워크와 쓰기 가능한 외부 저장소 없이 진행했다. vm6도 종료. 별도의 색판은 창에서 맞아도 QMP PNG·PPM에서 적청 반전. vm5는 120dpi였다. 미완료 진단은 별도 보관하고 Android 15 결과에 섞지 않는다.
 
@@ -17,6 +17,11 @@ python3 -B -m research.checkpoint --frozen 0009
 python3 -B -m research.archive 0009
 python3 -B -m unittest discover -s tests
 ```
+
+## 0010 준비 · 접힌 종이에 남은 선
+
+- [연속 터치](research/touch.md)로 오프라인 Chromium·WebKit에서 경계, 중단과 다음 탭을 대조했다. 14개 검사와 36조건을 두 번 확인했다. `.local/cut-lab/`과 `.local/snow-touch/`는 별도 교정. 다음은 입력 경로와 도형 검산, 새 검토자에게 동작을 맡기는 도구, 기록의 검증부터 한다.
+- `.local/snow-shape/notes.md`에는 외곽과 연결되지 않은 12개·반대쪽 접힌 선 주위에 놓인 12개·한 곳의 반사 오류가 있다. `.local/snow-voice/notes.md`의 실물 제작과 디지털 오리기 경험은 원문별로 다시 확인한다. `.local/flat-fold/`에서 외부 구현 검증, 별도 게스트 색 확인 도구는 `.local/glass-sample/`에서 작업 중이다.
 
 ## 0009 · 두 번 찍는 밤
 

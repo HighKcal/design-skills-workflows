@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>드로잉 입력 대조</title>
+<style>
+body {margin:0; min-height:1880px; background:#f6f4eb}
+canvas, button {position:absolute; touch-action:none}
+canvas {top:100px; left:60px; background:#274e46}
+button {top:292px; left:306px; width:48px; height:150px}
+</style>
+<canvas width="240" height="400" aria-label="선을 그리는 곳"></canvas>
+<button>0</button>
+<script>
+const pad = document.querySelector('canvas');
+const ctx = pad.getContext('2d');
+const button = document.querySelector('button');
+const path = [];
+let id;
+function add(e) {
+  path.push([e.clientX,e.clientY]);
+  const rect = pad.getBoundingClientRect();
+  ctx.lineTo(e.clientX - rect.left,e.clientY - rect.top);
+  ctx.stroke();
+}
+pad.onpointerdown = e => {
+  pad.setPointerCapture(e.pointerId);
+  id = e.pointerId;
+  path.length = 0;
+  ctx.clearRect(0,0,pad.width,pad.height);
+  ctx.beginPath();
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = '#ffb941';
+  add(e);
+};
+pad.onpointermove = e => {if (e.pointerId === id) add(e)};
+pad.onpointerup = () => {id = undefined};
+pad.onpointercancel = () => {
+  id = undefined;
+  path.length = 0;
+  ctx.clearRect(0,0,pad.width,pad.height);
+};
+button.onclick = () => button.textContent = String(Number(button.textContent)+1);
+window.seen = () => ({
+  path, clicks:Number(button.textContent), active:id !== undefined,
+  count:ctx.getImageData(0,0,pad.width,pad.height).data.filter((value,i) => i%4 === 3 && value).length,
+});
+</script>
+</html>
