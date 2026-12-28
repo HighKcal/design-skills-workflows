@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-28 01:15 UTC. **web/ 재개. 0004 closed · keep. 0005 준비 중.** 기존 채택본·배포본 없음. 재개 시 web/ 변경과 스테이징이 없었고 원격과 로컬이 48178cf에서 일치했다. 네 회차 공개 이력이 모두 맞았다.
+2026-12-28 01:45 UTC. **web/ 재개. 0004 closed · keep. 0005 준비 중.** 기존 채택본·배포본 없음. 재개 시 web/ 변경과 스테이징이 없었고 원격과 로컬이 48178cf에서 일치했다. 네 회차 공개 이력이 모두 맞았다.
 
 ## 결정과 근거
 
@@ -22,9 +22,11 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 
 ## 5회차 준비
 
-- 기존 환경에서 Chromium 161.0.8219.4, Firefox 162.0.1, WebKit 27.2의 입력 작동과 4회차의 배정 반례를 재확인했다. 새 평가를 아직 동결하지 않았다. work/0005/reasons, process, measure에서 독립 조사 세 건을 진행 중이다. work/0005/main은 총괄의 현행 서비스 대조와 진단 기록이다.
+- 기존 환경에서 Chromium 161.0.8219.4, Firefox 162.0.1, WebKit 27.2의 입력 작동과 4회차의 배정 반례를 재확인했다. 새 평가를 아직 동결하지 않았다. work/0005/reasons, process, measure에 독립 조사 세 건을 보존했다. work/0005/main은 총괄의 현행 서비스 대조와 진단 기록이다.
 - [조리법 두 곳](research/at-use/field.md)의 첫 시도와 다시 누른 시도, [제품과 제작 과정](research/at-use/practice.md)을 대조했다. `python3 work/0005/main/check-field.py`로 로컬 관찰 세 묶음을 확인했다. 배수 버튼을 눌렀다는 사실과 실제 선택, 지금 읽고 있는 양을 나눠야 한다. 외부 화면 원본과 원시 로그는 로컬에만 있다.
-- 다음은 같은 수량도 다른 순서로 만들 수 있는 작은 제작 도구에서 구별에 쓸 단서를 실제로 대조하는 일이다. 5회차 비교용 의뢰는 아직 만들지 않았다.
+- 관찰 기록 733f980 원격 확인. [한여름 금붕어](research/at-use/beads/index.html) 제작과 검증을 마쳤다. 5회차 판정에는 쓰지 않는다. 도안을 누르거나 줄을 고르고 왕복·왼쪽 고정으로 읽을 수 있다. 독립 검토 네 건은 work/0005/bead-{read,use}-{a,q}/verdict.md, 검토 당시 초기·중간·수정 시안은 work/0005/main/{initial,strand,quiet}에 있다. 선택 상자 좌표 문제는 work/0005/main/native.mjs로 기본 select에서도 재현됐다.
+- [반복 조작 대조](research/at-use/README.md) 384경로를 세 번 실행했다. 첫 실행과 나머지에서 도달한 줄은 전부 같았다. 다른 동작을 추가로 확인한 두 번째와 최종본의 세 번째는 기록별 수치도 전부 같았다. 로컬 work/0005/main/steady{1,2,3}.jsonl, beadtest3.log와 focus4.log. 기능 12건, 실제 TXT 36개와 Python 공통 5건을 검증했다.
+- 새 비교용 과제는 아직 만들지 않았다. work/0005/form, past, judgment의 독립 조사와 [시각 근거](research/at-use/attention.md), work/0005/main/shared-b.log를 바탕으로 다음 지침을 정한다. work/0005/main/dispatch/{entry.txt,requests.json,key.json}에 설명문과 24개 요청을 기록했다. work/0005/route{1,2}/choices.json의 두 독립 분류 모두 일치했다. 실제 자동 호출은 미확인이다.
 
 ## 재개 절차
 

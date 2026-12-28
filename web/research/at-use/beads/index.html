@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>한여름 금붕어 · 알알이</title>
+  <meta name="description" content="유리 비즈로 만드는 금붕어 도안. 색을 고르고 한 줄씩 꿰어 보세요.">
+  <link rel="stylesheet" href="studio.css">
+  <script src="pattern.js" defer></script>
+  <script src="render.js" defer></script>
+  <script src="studio.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="forward" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><path d="M3 4c3.25-1 6.25-.5 9 1.5C14.75 3.5 17.75 3 21 4v15q-4.9-1.5-9 1.5Q7.9 17.5 3 19Zm9 1.5v15"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="pick" viewBox="0 0 24 24"><path d="M4 3v16l4.5-4.7 3.6 7 3.6-1.8-3.6-7 6.8-.5Z"/></symbol>
+    <symbol id="both" viewBox="0 0 24 24"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></symbol>
+    <symbol id="one" viewBox="0 0 24 24"><path d="M3 7h17m-4-4 4 4-4 4M3 17h17m-4-4 4 4-4 4"/></symbol>
+  </svg>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 60 46" width="57" height="44" aria-hidden="true">
+        <path d="M2 29C10 4 29 4 30 19c2 23 18 27 28 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        <g fill="none" stroke-width="8.5">
+          <circle cx="13" cy="16" r="7.3" stroke="#ef4320"/>
+          <circle cx="30" cy="29" r="7.3" stroke="#1474c1"/>
+          <circle cx="47" cy="16" r="7.3" stroke="#f7ac14"/>
+        </g>
+      </svg>
+      알알이
+      <span>비즈 도안실</span>
+    </div>
+    <nav aria-label="도안">
+      <button class="how" id="how" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#info"/></svg>사용법</button>
+      <button class="download" id="download" aria-describedby="what-saves"><svg aria-hidden="true"><use id="save-icon" href="#file"/></svg><span id="save-label">도안 저장 · TXT</span></button>
+      <span class="sr-only" id="what-saves">색 조합과 현재 줄, 전체 순서를 글자 파일로 저장합니다.</span>
+    </nav>
+  </header>
+  <noscript>브라우저의 자바스크립트를 켜면 도안과 줄별 순서를 볼 수 있어요.</noscript>
+  <main>
+    <div class="title">
+      <h1>한여름 금붕어</h1>
+      <p>가로 23알 <span aria-hidden="true">×</span> 세로 17줄</p>
+    </div>
+    <section class="board" aria-label="금붕어 도안">
+      <div class="paper">
+        <div class="art">
+          <canvas id="picture" width="1472" height="1088" role="img"
+            aria-label="왼쪽으로 헤엄치는 긴 꼬리 금붕어와 작은 파문, 별 모양 물빛. 각 줄은 줄 선택기에서 읽을 수 있어요."></canvas>
+          <div id="ruler" aria-hidden="true"></div>
+          <div id="marker" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="caption">
+        <span><svg aria-hidden="true"><use href="#pick"/></svg>도안에서 줄을 눌러 이동하세요</span>
+        <strong id="caption"></strong>
+      </div>
+    </section>
+    <section class="working" aria-labelledby="now">
+      <div class="step">
+        <button id="previous"><svg aria-hidden="true"><use href="#back"/></svg>이전 줄</button>
+        <h2 id="now">
+          <label for="which" class="sr-only">줄 선택</label>
+          <span class="picker">
+            <select id="which"></select>
+            <span id="number" aria-hidden="true"></span>
+            <svg aria-hidden="true"><use href="#down"/></svg>
+          </span>
+          <span> / 17줄</span>
+        </h2>
+        <button id="next">다음 줄<svg aria-hidden="true"><use href="#forward"/></svg></button>
+      </div>
+      <div class="tools">
+        <h3 id="direction"></h3>
+        <label class="mode">
+          <select id="mode" aria-label="꿰는 방식">
+            <option value="turn">왕복 꿰기</option>
+            <option value="right">항상 왼쪽부터</option>
+          </select>
+          <svg aria-hidden="true"><use id="route" href="#both"/></svg>
+          <span id="mode-name" aria-hidden="true"></span>
+          <svg aria-hidden="true"><use href="#down"/></svg>
+        </label>
+      </div>
+      <ol id="order" aria-label="꿰는 순서"></ol>
+    </section>
+    <fieldset>
+      <legend>색 조합</legend>
+      <div id="palette"></div>
+    </fieldset>
+    <details>
+      <summary>준비할 구슬 <span>전체 391알</span><svg aria-hidden="true"><use href="#down"/></svg></summary>
+      <ul id="supplies"></ul>
+    </details>
+  </main>
+  <p id="live" class="sr-only" role="status" aria-atomic="true"></p>
+  <dialog aria-labelledby="guide-name">
+    <form method="dialog">
+      <h2 id="guide-name" tabindex="-1" autofocus>한 줄씩 꿰어 보세요</h2>
+      <h3>색 고르기</h3>
+      <p>세 가지 색 조합 중 하나를 골라요. 준비할 구슬을 열면 도안 전체에 필요한 색별 수량을 볼 수 있어요.</p>
+      <h3>꿰는 순서</h3>
+      <p>도안의 위에서 아래로 진행해요. 왕복으로 꿸 때는 홀수 줄을 왼쪽에서, 짝수 줄을 오른쪽에서 시작해요. ‘항상 왼쪽부터’를 고르면 짝수 줄도 왼쪽에서 시작해요.</p>
+      <p>어느 쪽에서 시작해도 순서 목록은 왼쪽부터 읽어요. 같은 색이 이어지면 한 묶음에 알 수를 표시해요.</p>
+      <h3>이어서 만들기</h3>
+      <p>줄 번호나 그림을 눌러 이동해요. 도안 저장을 누르면 현재 색 조합과 줄 번호, 전체 순서를 글자 파일로 내려받아요.</p>
+      <button>닫기</button>
+    </form>
+  </dialog>
+</body>
+</html>
