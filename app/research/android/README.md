@@ -1,6 +1,6 @@
 # Android 15 View를 Linux JVM에서 확인하기
 
-이 도구는 `android.app.Activity` 하나에 표준 Android View로 만든 앱을 대상에 맞는 프레임워크에서 실행한다. 기본은 Java 한 파일이며 자체 리소스는 [직접 빌드한 시험 패키지](package.md)를 통해 제공할 수 있다. 문구, 보이는 결과, 합성 입력과 Activity 재생성의 차이를 확인하는 데 쓴다. 실제 단말, Android 에뮬레이터, APK 설치는 별도 과제다.
+이 도구는 `android.app.Activity` 하나에 표준 Android View로 만든 앱을 대상에 맞는 프레임워크에서 실행한다. 기본은 Java 한 파일이며 자체 리소스는 [직접 빌드한 시험 패키지](package.md)를 통해 제공할 수 있다. 문구, 보이는 결과, 합성 입력과 Activity 재생성의 차이를 확인하는 데 쓴다. 실제 APK를 일회용 Android 17 가상 기기에 설치해 [창 안의 색, 터치와 표시줄](guest.md)을 대조하는 절차는 별도다. 두 환경을 실제 단말과 구분한다.
 
 ## 재현
 

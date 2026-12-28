@@ -1,15 +1,15 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-28 05:29 UTC · `app/` · 0009와 0010 closed / hold · 기준은 제작 스킬 미사용
+2026-12-28 05:54 UTC · `app/` · 0009와 0010 closed / hold · 기준은 제작 스킬 미사용
 
 **사용자 요청으로 연구를 재개했다.** [다섯 번째 후보](draft/design-app-flows/SKILL.md) `91cf041` 지문 `cb8dd9448a0e0ccefeef35f565af43dc6fac4ca93d45f1fc95a94cb22ca7e93a`. [비교 계획](research/iterations.md#새-의뢰를-열기-전의-비교-계획)의 두 의뢰 모두 끝났다. 후보를 현재 기준으로 승격하거나 내보내지 않는다.
 
 ## 다음 행동
 
 1. 루트 `AGENTS.md`, 앱 변경과 스테이징, [지시문 v2.8](App_Design_Workflow.txt)을 먼저 확인한다. 아래 명령으로 종료와 지문을 대조한다. 진행 중인 독립 작업을 중복 배정하지 않는다. 사용자 요청이 오면 우선한다.
-2. `07b8a71` [0010](runs/0010/result.md) 종료 뒤 [첫 노출과 마지막 위치](research/positions.md)를 분리해 검토했다. 다른 대화의 독립 AI 24명 전원 완료. 과제 포함, 첫 장만, 첫 장 재제시에서 0009는 BBBB·AABB·BBBB, 0010은 BBAA·BBAA·BBBA다. 최초 64장·재제시 16장 대조, 129개 단위 시험 통과. 지시문에 판단 시점과 반복 종료점을 명시했다. 사후 진단을 기존 회차에 소급 적용하지 않는다.
+2. `07b8a71` [0010](runs/0010/result.md) 종료 뒤 `697d836` [첫 노출과 마지막 위치](research/positions.md)를 분리해 검토했다. 다른 대화의 독립 AI 24명 전원 완료. 과제 포함, 첫 장만, 첫 장 재제시에서 0009는 BBBB·AABB·BBBB, 0010은 BBAA·BBAA·BBBA다. 최초 64장·재제시 16장 대조, 129개 단위 시험 통과. 지시문에 판단 시점과 반복 종료점을 명시했다. 사후 진단을 기존 회차에 소급 적용하지 않는다.
 3. 이력이 다른데 현재 그림이 같으면 무엇이 되돌려질지 먼저 보이는가. [오림 두 개](runs/0010/review.md)의 순서만 바꿔 16쌍 중 14쌍에서 접은 화면이 픽셀까지 같았다. 같은 자리를 거듭 누른 경우와 즉시 수정 의도도 나눠 본다. `.local/lapis-route/notes.md`의 독립 조사와 원문을 대조하고 별도 사례와 반례를 만들어 다음 후보를 설계한다. 실제 편집기와 작은 화면에서의 반례 조사 `.local/tide-marks/notes.md`도 확인한다. 아직 0011을 시작하지 않았다.
-4. 별도 Android 진단은 `.local/pearl-device/`이다. QEMU 10.2.1, KVM, BlissOS 20.2 Vanilla 20261128 Android 17. vm1…8 종료. vm6(360×640, DPI=160, 상·하단 28·48px, 3버튼)에서 네 시험 APK를 설치해 8회씩 터치했다. 교대 뒤 첫 화면 본문이 일치했다. 편집 복귀 버튼 표현 차이 2건과 내비게이션 아이콘을 따로 진단한다. 외부 네트워크와 쓰기 가능한 호스트 디스크 연결은 없었다. vm5는 120dpi였다. vm7의 PixelCopy와 게스트 스크린샷은 일치, QMP 경로에서만 빨강·파랑이 바뀌었다. `.local/hazel-pine/notes.md`의 독립 검산도 확인한다. vm8의 표시줄 32장과 독립 판독은 `.local/gray-proof/notes.md`. Android 15 결과에 섞지 않는다. 근거와 선택 실행 코드를 정리하고, 서명 APK·게스트 이미지·원시 로그는 게시하지 않는다.
+4. [Android 가상 기기 진단](research/android/guest.md)과 아래 기록에서 이어 간다. 모든 게스트 종료. 야시장 선택 직후와 인계 뒤의 눌린 버튼 잔상, 그림책 시스템 버튼의 전경과 바탕을 별도 실험으로 확인했다. 재현 자료와 회귀 시험을 정리하고, 짧은 그림책 편집 창에서 선물 이름을 보이게 할 때 발생하는 비용도 비교한다.
 
 ```bash
 python3 -B lab.py status
@@ -18,6 +18,13 @@ python3 -B -m research.archive 0010
 python3 -B -m research.archive 0009
 python3 -B -m unittest discover -s tests
 ```
+
+## 모바일 창과 버튼의 실제 표시
+
+- `.local/pearl-device/vm1…8` 및 `.local/guest/`의 iris, indigo, quartz, flint는 종료했다. QEMU 10.2.1 KVM에서 BlissOS 20.2 Vanilla Android 17. 재현 도구는 `research/android/guest.py`, `display.py`다. vm8과 iris 360×640의 32장씩에서 16가지 장면별 본문과 하단 요청만 바꾼 표시줄이 같았다. 자체 PNG의 색판 네 칸은 창의 수치와 일치, QMP는 빨강·파랑 반전. 일괄 변환하지 않는다. 독립 판독은 `.local/{hazel-pine,gray-proof}/notes.md`. APK와 호스트 검사 근거는 [재현 문서](research/android/guest.md)에 있다.
+- indigo에서 그림책 원본과 `.local/calibrate-one/night-book`의 시스템 버튼 받침을 비교했다. 3버튼 10쌍의 앱 본문, 제스처 읽기·복귀 2쌍의 본문·하단 일치. 명도 차이는 3버튼에서만 바뀌었다. 아직 예제에 적용하기 전이다.
+- quartz에서 0009 A1과 B1의 마지막 선택 자리에 눌린 표현이 계속 남았다. flint에서 `research/cases/pressed.py`를 사용해 별도 사본으로 다시 그리자 6경로 해소. 수정 사본만 드래그 직전 눌림 표시도 보였다. `.local/calibrate-one/{presspass,dragpass}.py`에 확인 절차가 있다. 회차 원본과 판정 유지.
+- 다음 후보의 독립 반론 `.local/white-sedge/notes.md`, 실제 사람의 반응 `.local/sea-sprig/notes.md`, 제작 과정 `.local/mica-petal/notes.md`. 출처를 대조해 행동을 바꿀 근거만 반영한다.
 
 ## 0010 · 접힌 종이에 남은 선
 
@@ -29,7 +36,7 @@ python3 -B -m unittest discover -s tests
 ## 비교와 별도로 진행한 진단
 
 - Python 110건 통과. 웹 기본 검사 122건 통과 뒤 새 5건을 포함해 다시 확인했을 때 126/127. 기존 사전 합성 대조 `tests/editions.test.mjs:87`의 Chromium 파일 재로드가 이전 풀이를 읽었다. `.local/cut-lab/all-2.log` 원래 실패와 `.local/reed-storage/`에 별도 재현을 보존한다. 추가로 저장을 기대한 원본 조건 256회 중 2회, 계측한 파일 192회 중 4회에서 첫 재로드 시 새 내용이 사라졌다. 영구 삭제 여부는 미확인. 가상 HTTPS 192회는 0건. 숨은 필드와 다른 행의 글자가 겹쳐도 검증기가 통과하는 별도 문제를 재현했다. 0004 양쪽과 사전 예제에서 숨긴 제목이 있는 18개 대조 모두 새 검증기가 거부했다. 사전 관련 46건 통과, `8e8715d` 푸시. `tests/check_editions.mjs` 추가 파일·오프라인 가상 HTTPS 96쌍 중 파일 88회차 첫 재로드 누락, 후속 탭에는 남아 있었다. 전체 웹 검사 `.local/pine-lab/suite1.log` 152/154. 사전 검사 통과, 소리섬 WebKit `tests/soriseom.test.mjs:283` 제목·중앙 가림 한 건으로 상위와 함께 실패. 원검사 순서만 38회 재연 시 같은 실패가 없었으나 별도 조사 `.local/cedar-focus/`에서 키를 놓는 시점과 이후 실제 이동이 달랐다. 확대 및 회전 순서를 바꾸거나 작은 창에 선택 안내를 띄우면 초점과 이름이 계속 가려졌다. `.local/pine-lab/{check_focus,lineup-window}.mjs`, `row-focus.html` 등 임시 사본과 독립 대조 176회 후 [소리섬](research/airtime.md)의 선택과 이동을 고쳤다. `tests/check_lineup.mjs`의 2,100가지 상태에서 각각 3개 시점과 별도 배치 624건 확인. 전체 웹 재실행 `.local/pine-lab/suite2.log` 158/158. `a2ef902` 푸시. 처음 한 건의 정확한 원인은 미확인. 0010은 새로고침 보관 요구가 없다.
-- `.local/glass-sample/` 코드로 vm7에서 Android 17 창 PixelCopy와 게스트 자체 캡처를 다시 열어 각 기준색 25픽셀이 모두 일치함을 확인했다. 바깥 QMP PNG·PPM은 적청 반전. vm8의 `tests/fixtures/bars/` 16조합을 두 번 재생(`.local/pearl-device/measure8.py`와 `vm8/meter-{4..35}.png`). 상·하단 밝기 요청·대비 보정 반환은 32/32 일치. 실제 3버튼은 32회 모두 흰색, 배경 녹색값 25·205·244·249. 상단 시계는 지시대로 변함. 여기서만 관찰했다. 공개 SDK와 호스트의 창 접근자 해석 차이를 `--public-api`로 분리했다. 19건 통과, `d50ce33` 푸시. 가상 기기 실행 근거·재현 코드는 별도 정리 중이다.
+- `.local/glass-sample/` 코드로 vm7에서 Android 17 창 PixelCopy와 게스트 자체 캡처를 다시 열어 각 기준색 25픽셀이 모두 일치함을 확인했다. 바깥 QMP PNG·PPM은 적청 반전. vm8의 `tests/fixtures/bars/` 16조합을 두 번 재생(`.local/pearl-device/measure8.py`와 `vm8/meter-{4..35}.png`). 상·하단 밝기 요청·대비 보정 반환은 32/32 일치. 실제 3버튼은 32회 모두 흰색, 배경 녹색값 25·205·244·249. 상단 시계는 지시대로 변함. 여기서만 관찰했다. 공개 SDK와 호스트의 창 접근자 해석 차이를 `--public-api`로 분리했다. 19건 통과, `d50ce33` 푸시. 별도 [가상 기기 실행과 재현](research/android/guest.md)을 참고한다.
 
 ## 0009 · 두 번 찍는 밤
 

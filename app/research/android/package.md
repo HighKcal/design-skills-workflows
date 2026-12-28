@@ -1,6 +1,6 @@
 # Android 15에서 읽는 시험용 패키지
 
-[그림책](../../examples/moonbook/README.md) 한 편으로 시험한 경로다. 하나의 `studio.app.MainActivity`, 자체 `AndroidManifest.xml`과 `res/`를 사용한다. API 35를 최소·대상·참조 버전으로 잡았다. 로컬 시험용 빌드이며 게시하거나 기기에 설치하지 않는다.
+[그림책](../../examples/moonbook/README.md) 한 편으로 시험한 경로다. 하나의 `studio.app.MainActivity`, 자체 `AndroidManifest.xml`과 `res/`를 사용한다. API 35를 최소·대상·참조 버전으로 잡았다. 로컬 시험용 빌드다. 여기서는 호스트가 리소스만 읽는다. [별도 가상 기기 시험](guest.md)에서 검토한 APK만 일회용 게스트에 설치한다. 빌드한 파일을 게시하지 않는다.
 
 ## 패키지 만들기
 
