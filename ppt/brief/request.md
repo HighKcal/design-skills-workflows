@@ -1,7 +1,7 @@
-# 과학관 심야 개장 · 달 두 장
+# Parcel · Friday's flower counter
 
-저녁에 과학관을 찾은 중학생과 가족에게 강연자가 들려줄 100초짜리 이야기가 필요합니다. “11월에는 달이 29%나 더 넓게 보였다”는 얘기를 듣고, 누군가 지름도 그만큼 늘었냐고 물었어요. 4월과 11월의 달 두 개를 같은 눈금으로 보고 그 답을 직접 발견하게 해 주세요. 밤에만 여는 특별 상영으로 기억에 남으면 좋겠습니다.
+We make a small bunch you can take home on the last train. Give us a proposal that feels like the window of an independent florist, with enough detail to run Friday's order. We will open it on our laptops without a presenter. The shop owner and the florist making the bunches will use the same file.
 
-표지 포함 여섯 장, 16:9 한국어 PowerPoint입니다. 진행자가 큰 화면을 직접 넘깁니다. 100초 안에 아이들이 답을 고를 시간도 넣어 주세요. 어느 달이 더 커 보이는지와 그 까닭, 지름과 넓이의 차이, 친구에게 이 비교를 다시 보여 줄 때 주의할 점까지 알 수 있으면 좋겠어요. 계산이 낯선 가족도 따라오게 해 주세요.
+Which consignment should we book? I'd like the signature bunch to be unmistakable. The offer with more stems looks tempting. Show whether it can do the job, how many complete bunches each offer can make and what would be left at that point. Make it clear how much damage to the chosen stock we could absorb before we have to call the owner.
 
-첨부 자료만 씁니다. 두 달의 실제 비교를 보여 줄 때는 두 원본에서 달의 둘레가 모두 보이고 상대 크기가 정확해야 합니다. 그림과 글자는 각각 나중에 고칠 수 있어야 합니다. 진행자가 말할 내용, 멈추고 넘길 때와 출처를 해당 장 노트에 넣어 주세요.
+Make five editable PowerPoint slides in English, 16:9. Show your recommendation and the product in the opening two slides. Include a real PowerPoint table we can use to check the numbers. Use both flowers from the supplied artwork. Keep each pictured stem independently replaceable. No other assets. Put sources on the relevant slides or in their notes. Mark the exercise as fictional somewhere on screen.

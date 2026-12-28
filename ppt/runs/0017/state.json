@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0017",
+  "inputs": {
+    "brief": "dae1e5c02d7869f79717fe4bbe2d31be39d24b6c6c6fd86f266f374e6e396c17",
+    "bench": "b4451c0bb919f1cedefbf5550156d3c6782a3051c85b285340bc51fb6d627751",
+    "draft": "9c96bb58615cd4c7e93ad84550ed1f659905aaf585bfdcdc9141b5419953b6d2",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-28T03:17:48.680756+00:00",
+  "preview": "aeaee1f189cdd2c03c5c365f6eba5415c1edfa6d99f420062703dc16d242ef29",
+  "outputs": {
+    "after/out": "daf771db1be5c7ca2c3529842f4b08f7be1e25167a72f17071a0a5abf7b949de",
+    "after/views": "d1532f4d0435ed32fd9c80c7cc34e478006166499e51e68643514c0e76f366ee",
+    "before/out": "8eb3236ebf33b45d0a306fbd39ad0958892801a59a81c1fce12dc2cb6b065566",
+    "before/views": "9230763fc22445c0083a630b7a18018c9f8866fd759e6620853b97973b5eeac6",
+    "pair": "e65cccd13d7fe8a202e987277901c6b6d866a4dea85ae0b97fb941743fe5bee2"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "1c423829fef75b4c0041b45cdb354f5a7cb13087d5e64cb52ef3f90990b9b781",
+  "decision": "hold",
+  "reason": "두 작품 모두 주문과 검수 통과. 두 비교자 모두 후보의 독창성과 기준의 발송을 골랐다. 우세 없음 · runs/0017/decision.md",
+  "next": "같은 꽃집 과제 0018을 새로 만든 뒤 0015~0018 사전 조건으로 판정한다",
+  "ended": "2026-12-28T03:33:56.064894+00:00"
+}
