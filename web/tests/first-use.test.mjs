@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto'
 import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { relative, join } from 'node:path'
 import { firstUse } from '../research/first-use.mjs'
+import { commands, evidence, replayVisit } from '../research/verify-visit.mjs'
 import { outputFolder } from '../research/browser.mjs'
 
 const site = `<!doctype html><meta charset="utf-8"><style>
@@ -179,5 +180,48 @@ test('an answer before delivery stays unverified even if the file arrives in the
     assert.equal(rows.find(r => r.answer).filesShown, 0)
     assert.ok(!printed.join('').includes('A 결과'))
     assert.deepEqual(rows.filter(r => r.file).map(r => [r.stage, r.visible]), [[1,false]])
+  })
+})
+
+test('preserve navigation and tested positions without replaying text or failed events', async () => {
+  await fixture(async (folder, write) => {
+    await write({ ...plan, stages: [{ mode: 'use', question: '둘러보기' }] })
+    const lines = [
+      'm 24.5 20 | c 21 20 | w -110 0 | key Shift+Tab',
+      'text sample_text | key q | show | c 590 20 | key ArrowDown',
+      'answer done'
+    ]
+    const rows = await read(await firstUse(folder, async function* () { yield* lines }(), () => {}))
+    assert.deepEqual(rows.filter(row => row.route).map(row => row.route), [
+      ['m 24.5 20', 'c 21 20', 'w -110 0', 'key Shift+Tab'],
+      [null, null, 'show', null]
+    ])
+    assert.ok(!JSON.stringify(rows).includes('sample_text'))
+    assert.ok(rows.at(-1).complete)
+  })
+})
+
+test('revisit preserves the reader’s pixels, stage boundaries and downloaded bytes separately', async () => {
+  await fixture(async (folder, write) => {
+    await write({ ...plan, start: ['m 160 160'] })
+    const actions = ['answer A', 'c 22 22 | m 168 180', 'answer B', 'c 22 90', 'answer file', 'answer remembered']
+    const dir = await firstUse(folder, async function* () { yield* actions }(), () => {})
+    const rows = await read(dir)
+    assert.deepEqual(commands(rows), actions.map(s => s.startsWith('answer') ? 'answer replay' : s))
+    const other = structuredClone(rows)
+    other.find(r => r.file).sha256 = '0'.repeat(64)
+    assert.notDeepEqual(evidence(rows), evidence(other))
+    other.find(r => r.route).route[0] = null
+    assert.throws(() => commands(other), /unrecorded/)
+    assert.throws(() => commands(rows.slice(0, -1)), /incomplete/)
+    const result = await replayVisit(relative(process.cwd(), dir))
+    assert.match(result.dir, /^work\/rehearsal-[\w-]+\/visit-[\w-]+$/)
+    try {
+      assert.deepEqual(result.changed, [])
+      assert.equal(result.pictures, 3)
+      assert.equal(result.files, 1)
+      assert.deepEqual(await read(dir), rows)
+      assert.deepEqual((await read(result.dir)).filter(r => r.answer).map(r => r.answer), Array(4).fill('replay'))
+    } finally { await rm(join(result.dir, '..'), { recursive: true, force: true }) }
   })
 })

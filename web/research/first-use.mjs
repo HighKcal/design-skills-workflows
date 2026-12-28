@@ -17,6 +17,28 @@ const input = 'c X Y | m X Y | w DY [DX] | drag X Y X Y | key Tab | text words |
 const verb = text => text.trim().split(/\s+/)[0]
 const allowed = new Set(['c', 'm', 'w', 'drag', 'key', 'text', 'show'])
 
+// Use the same input timing both for scene checks and for the next reader.
+export async function prepareVisit(page, start, stop = () => false) {
+  assert.ok(Array.isArray(start) && start.every(s => allowed.has(verb(s))))
+  for (const step of start) {
+    if (stop()) return false
+    await act(page, step)
+    await wait(200)
+  }
+  await wait(300)
+  return !stop()
+}
+
+// Only pointer, scrolling and navigation commands can be used for replays.
+// Never store inserted text or arbitrary individual characters as a route.
+function routeStep(step) {
+  const [kind, ...args] = step.trim().split(/\s+/)
+  if (['c', 'm', 'drag', 'w'].includes(kind)) return [kind, ...args.map(Number)].join(' ')
+  if (kind === 'key' && /^(?:Shift\+Tab|Tab|Enter|Space|Arrow(?:Down|Up|Left|Right)|Home|End|PageUp|PageDown|Escape)$/.test(args[0]))
+    return 'key ' + args[0]
+  return kind === 'show' ? 'show' : null
+}
+
 async function readPlan(base) {
   const file = join(base, 'plan.json')
   assert.equal(await realpath(file), file)
@@ -79,7 +101,7 @@ export async function firstUse(folder, commands, print = console.log) {
       visit(browser, join(base, 'site'), viewport, async page => {
         let count = 0
         let latest
-        const screen = async actions => {
+        const screen = async (actions, route) => {
           await settle(page)
           const png = await page.screenshot({ caret: 'hide' })
           plainPng(png)
@@ -87,17 +109,11 @@ export async function firstUse(folder, commands, print = console.log) {
           assert.equal(png.readUInt32BE(20), viewport.height)
           const name = String(++count).padStart(3, '0') + '.png'
           await writeFile(join(dir, name), png, { flag: 'wx' })
-          await report({ stage, name, actions })
+          await report({ stage, name, actions, route })
           return name
         }
         const show = name => print(relative(process.cwd(), join(dir, name)))
-        for (const step of start) {
-          if (interrupted) return stop()
-          await act(page, step)
-          await wait(200)
-        }
-        await wait(300)
-        if (interrupted) return stop()
+        if (!await prepareVisit(page, start, () => interrupted)) return stop()
         const first = await screen(['open'])
         latest = first
         for (stage = 0; stage < stages.length; stage++) {
@@ -125,6 +141,7 @@ export async function firstUse(folder, commands, print = console.log) {
               continue
             }
             const actions = []
+            const route = []
             for (const step of steps) {
               sequence++
               if (mode === 'receive' && (verb(step) === 'c' || /^key\s+(Enter|Space)$/.test(step.trim()))) {
@@ -135,14 +152,16 @@ export async function firstUse(folder, commands, print = console.log) {
               catch {
                 trigger = null
                 actions.push('failed')
+                route.push(null)
                 print('조작 실패')
                 break
               }
               actions.push(verb(step))
+              route.push(routeStep(step))
               await wait(100)
             }
             await wait(260)
-            latest = await screen(actions)
+            latest = await screen(actions, route)
             show(latest)
           }
         }

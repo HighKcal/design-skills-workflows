@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-28 02:35 UTC. **web/ 재개. 0004 closed · keep. 0005 making.** 기존 채택본·배포본 없음. 재개 시 web/ 변경과 스테이징이 없었고 원격과 로컬이 48178cf에서 일치했다. 네 회차 공개 이력이 모두 맞았다.
+2026-12-28 02:40 UTC. **web/ 재개. 0004 closed · keep. 0005 making.** 기존 채택본·배포본 없음. 재개 시 web/ 변경과 스테이징이 없었고 원격과 로컬이 48178cf에서 일치했다. 네 회차 공개 이력이 모두 맞았다.
 
 ## 결정과 근거
 
@@ -32,7 +32,8 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - [산잠 공방 두 곳](research/at-use/sanjam/README.md)과 [단독 검토 도구](research/first-use.mjs) 제작. work/0005/g1~g8, h1~h8은 독립 판독 16건으로 화면 58장, 답 52개, 파일 8개. work/0005/main/check-san.py로 확인. 첫 화면 1장의 선택선 6픽셀 차이, 자동 스크롤 27px를 대조했다. 원본·변형 검사 8건과 TXT 102개, 검토 도구 8건 통과. 작업대에서 위치와 용도를 따로 드러냈다.
 - work/0005/inspect-use의 초기 반례를 반영해 준비 중 경고와 늦은 파일의 노출을 보완했다. main/first-test3.log, san-final.log, redo.log에 검증 기록. 80300fa 원격 확인. lens/note.md, falsify/critique.md에서 결정 전 확인할 단서와 판단 기준의 반례를 검토했다.
 - [제작 지침 선확정](research/REGISTRY.md) 0005. `draft/web-craft/SKILL.md` 형식과 서명을 확인했다. 8936cba 원격 확인. 이후 두 편집자가 새 의뢰를 만들었다. 지침의 서명은 같다.
-- 02:35 UTC. 독립 검산한 20개 조합과 질문의 답 일치. work/0005/ready, reference-ready, rule-audit의 반례를 검토하고 검산 8+15개와 배정 144건을 점검했다. 동결 전후 서명과 배정표가 일치한다. 이 회차 결과는 결정 뒤 공개한다.
+- 02:35 UTC. 독립 검산한 20개 조합과 질문의 답 일치. work/0005/ready, reference-ready, rule-audit의 반례를 검토하고 검산 8+15개와 배정 144건을 점검했다. 동결 전후 서명과 배정표가 일치한다. 이 회차 결과는 결정 뒤 공개한다. 등록 ad5077b 원격 확인.
+- 02:36 UTC에 첫 제작쌍을 별도 대화에서 시작했다. [단독 검토 기록](research/first-use.mjs)에 좌표와 이동 조작을 추가했다. [검토 경로 재현](research/verify-visit.mjs)은 첫 시험에서 파일을 누른 사건을 처리하지 못했다. 시도와 실제 도착을 따로 대조하여 보완했다. 혼합 화면 크기와 방문 기록 검사 13개 통과. work/0005/main/prepare-test3.log 참고.
 
 ## 재개 절차
 

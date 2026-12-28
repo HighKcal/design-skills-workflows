@@ -14,7 +14,19 @@ test('both galleries can be equally wrong',async()=>{
   assert.deepEqual(manifest('0004').filter(([path])=>/0[67]-/.test(path)).map(([path])=>path),
     ['objects1/06-sheet.png','objects2/06-sheet.png',
       'story1/06-lake.png','story1/07-note.png','story2/06-lake.png','story2/07-note.png'])
-  for(const id of ['0001','0002','0003','0004']){
+  const items=manifest('0005')
+  assert.equal(items.length,40)
+  for(const name of ['x1','x2','y1','y2']){
+    const group=items.filter(([path])=>path.startsWith(name+'/'))
+    assert.deepEqual(group.slice(4),[
+      [name+'/05-390-flow.png',390,844],[name+'/06-390-handoff.png',390,844],
+      [name+'/07-390-end.png',390,844],[name+'/08-1440-flow.png',1440,900],
+      [name+'/09-1440-handoff.png',1440,900],[name+'/10-1440-end.png',1440,900]
+    ])
+  }
+  const allNarrow=items.map(row=>row[0].includes('1440-handoff')?[row[0],390,844]:row)
+  await assert.rejects(checkRegistered('runs/0005',allNarrow),/registered list/)
+  for(const id of ['0001','0002','0003','0004','0005']){
     const scenes=manifest(id)
     const short=scenes.slice(0,-1)
     const wrong=structuredClone(scenes)
