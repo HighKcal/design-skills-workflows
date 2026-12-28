@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0016",
+  "inputs": {
+    "brief": "f401639be345fab0b12323200f02c573415137b4af735ac6ad9e6555bc7ca715",
+    "bench": "8e91b55fb4225ff9faa4e7c4c9bfc492493d64585f0899915c2322d2d39acbe4",
+    "draft": "9c96bb58615cd4c7e93ad84550ed1f659905aaf585bfdcdc9141b5419953b6d2",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-28T03:03:51.979646+00:00",
+  "preview": "9584c192b31c3d947c63f162921d520e5c8fb7ca3404abb633a02164c1a0031d",
+  "outputs": {
+    "after/out": "50cd9e76d0ffa026f4e2fb4441e57c55bdd066fbfd276ab9cc3b844eed30842f",
+    "after/views": "15708ae9825b34f34820b7fbc10a410f83cdb1d4db775cfc498838feb8d3f6f9",
+    "before/out": "036290b7c80b3c331946c0c185e1bfd44266235d7b9f3233aee8aafff2ac943e",
+    "before/views": "ac05773dd6e58a47ef2aebeeaae9442e1a35e0c515adebbd7e53dc8f4557a537",
+    "pair": "507e5ed0fc75987aed0a53d705924cd32c67873ad8866c9560b9726aec70e76f"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "f2b399f65c53d3f26e2708cd704f2cfa2ed8f096db202c57875f793e399d7a4f",
+  "decision": "hold",
+  "reason": "두 비교자가 후보 발상을 택했으나 상영은 갈렸고 지름과 넓이 본문을 권한 첫 독자가 없음 · runs/0016/decision.md",
+  "next": "고정한 두 번째 의뢰를 활성화하고 Parcel의 독립 열람용 제안 두 쌍을 제작",
+  "ended": "2026-12-28T03:17:00.329095+00:00"
+}
