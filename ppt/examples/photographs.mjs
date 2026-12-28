@@ -14,6 +14,7 @@ export async function photographicDeck(family, directory) {
   await fs.mkdir(work);
   const deck = createDeck(family);
   const descriptions = new Map();
+  const inputs = new Set();
 
   // Width is measured in original pixels. Compute height from the frame to avoid distortion.
   function photo(slide, original, name, alt, frame, region, geometry = 'rect') {
@@ -31,6 +32,7 @@ export async function photographicDeck(family, directory) {
     item.lockAspectRatio = true;
     // Where an image fills the page, editable text is intentionally in its quiet area.
     for (const shape of slide.shapes.items) shape.bringToFront();
+    inputs.add(blob);
     descriptions.set(name, alt);
     return item;
   }
@@ -44,8 +46,9 @@ export async function photographicDeck(family, directory) {
     const reduced = path.join(work, 'plates.pptx');
     const script = 'runs/0006/frozen/draft/scripts/picture_text.py';
     const py = (...args) => execFileSync('python3', ['-B', ...args], {encoding:'utf8'});
-    // These examples intentionally reuse details of the same photograph.
-    py('tools/compact_media.py', source, reduced);
+    // Single slides and short inserts may use each source only once.
+    if (descriptions.size === inputs.size) await fs.copyFile(source, reduced, fs.constants.COPYFILE_EXCL);
+    else py('tools/compact_media.py', source, reduced);
     const form = JSON.parse(py(script, reduced));
     assert.deepEqual(new Set(form.pictures.map(p => p.name)), new Set(descriptions.keys()));
     assert.equal(form.pictures.length, descriptions.size);

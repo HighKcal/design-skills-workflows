@@ -4,6 +4,16 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## 또각또각 · 가족 판화실의 첫 2분
+
+[열 장짜리 상영본](examples/steps/또각또각.pptx) · [〈두 점〉 교체 표지](examples/steps/두-점-표지.pptx) · [구두 확대 세 장](examples/steps/구두-세-장.pptx) · [전체 화면과 진행법](examples/steps/README.md)
+
+| 분홍 자국 두 개를 짚는다. | 손을 그대로 두고 넘긴다. |
+| --- | --- |
+| [![왼쪽 아래와 오른쪽 위에 놓인 또각 두 마디](examples/steps/step-1.jpg)](examples/steps/또각또각.pptx) | [![같은 자리에 보이는 구두 장식 두 개](examples/steps/step-2.jpg)](examples/steps/README.md) |
+
+구두에서 어깨까지 눈으로 올라가면, 이번에는 내가 짚은 꽃잎과 볼만 남는다. 1785년 판화 다섯 점을 번갈아 보여 주는 짧은 강연이다.
+
 ## Teapot · 60초 무성 상영
 
 [검은 손잡이에서 은빛 주둥이까지](examples/dresser/Teapot.pptx). 두 단어를 같은 방향으로 읽고 나면 21초에 처음으로 찻주전자 전체가 보인다. [일곱 장과 상영 시각, 바닥 각인 해설](examples/dresser/README.md)
