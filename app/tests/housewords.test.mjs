@@ -294,3 +294,28 @@ for (const [name, engine] of Object.entries(engines)) {
     assert.ok(await fullyVisible(page.locator('#bookTitle')));
   });
 }
+
+for(const [name,engine] of Object.entries(engines)) {
+  test(name+' · 세 사전의 첫 행에서만 제목이 사라지면 다른 행의 같은 단어로 통과할 수 없다',async t=>{
+    const browser=await engine.launch();
+    t.after(()=>browser.close());
+    for(const source of ['runs/0004/before/out/index.html','runs/0004/after/out/index.html',app]) {
+      const {page,context,issues}=await fileApp(browser,source,{width:320,height:568});
+      try {
+        const ui=controls(page);
+        if (!await ui.entry.count()) await tap(ui.toggle);
+        await ui.entry.first().waitFor();
+        await book(page,original,[]);
+        const title=ui.entry.first().locator('h3');
+        for (const css of ['display:none','visibility:hidden','opacity:0']) {
+          await title.evaluate((el,css)=>el.style.cssText=css,css);
+          assert.ok((await displayed(page)).includes(original[0].word));
+          await assert.rejects(book(page,original,[]),/unrendered publication field/);
+        }
+        await title.evaluate(el=>el.removeAttribute('style'));
+        await book(page,original,[]);
+        assert.deepEqual(issues,[]);
+      } finally {await context.close();}
+    }
+  });
+}

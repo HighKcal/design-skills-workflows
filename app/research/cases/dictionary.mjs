@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 
 import { engines, mobile, inspectAxe, inspectLayout, stressText } from '../mobile.mjs';
 import { fileApp } from '../file-app.mjs';
-import { expectEdition, displayed } from './editions.mjs';
+import { expectEdition, displayed, fieldText } from './editions.mjs';
 import { tabOrder } from '../screens.mjs';
 
 const quotes = new Map([...(
@@ -42,12 +42,13 @@ async function tap(node) {
 async function book(page, expected, hidden) {
   const rows=[];
   for (const row of await controls(page).entry.all()) {
-    const label=tidy(await row.innerText());
-    const matches=[...quotes].filter(([id,{home}])=>label.includes(id)&&label.includes(home));
+    const identity=row.locator('.between .name, .row-head .identity, .entryName');
+    const label=(await fieldText(identity)).replace(/\s+/g,'');
+    const matches=[...quotes].filter(([id,{home}])=>label===id+home);
     assert.equal(matches.length,1,'ambiguous published home '+label);
     const [[id,{home}]]=matches;
-    rows.push({id, home, word:tidy(await row.locator('h3').innerText()),
-      sense:tidy(await row.locator('.definition').innerText())});
+    rows.push({id, home, word:tidy(await fieldText(row.locator('h3'))),
+      sense:tidy(await fieldText(row.locator('.definition')))});
   }
   expectEdition({rows,text:await displayed(page)}, expected, hidden);
 }

@@ -2,93 +2,126 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, writeFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
-import { engines } from '../research/mobile.mjs';
+import { engines, mobile } from '../research/mobile.mjs';
 import { fileApp } from '../research/file-app.mjs';
-import { displayed, expectEdition } from '../research/cases/editions.mjs';
+import { displayed, expectEdition, fieldText } from '../research/cases/editions.mjs';
 
-const original = [
-  {id:'12',home:'풀잎',word:'동그라미',sense:'품앗이하는 친구'},
-  {id:'21',home:'풀잎네',word:'동그라미',sense:'보름달'},
-];
-const pending = '내 차례를 기억해 주는 친구';
-const revised = [{...original[0],sense:pending},original[1]];
-const text = original.map(row => Object.values(row).join(' ')).join('\n');
+import { original, pending, revised, text, fixture } from './fixtures/edition.mjs';
 
 test('공개 내용의 개수가 같아도 집 변경·초안 노출·중복·숨은 정답을 검출한다', () => {
   const check = data => expectEdition(data, original, [pending]);
   check({rows:original.toReversed(),text});
   for (const wrong of [
     {rows:original.map((r,i)=>({...r,sense:original[1-i].sense})),text},
+    {rows:original.map((r,i)=>({...r,home:original[1-i].home})),text},
     {rows:original,text:text+'\n'+pending}, {rows:original,text:text.replace('보름달','')},
     {rows:[original[0],original[0]],text}, {rows:revised,text},
   ]) assert.throws(() => check(wrong), assert.AssertionError);
 });
 
-function fixture(fault) {
-  return `<!doctype html><html lang="ko"><meta charset="utf-8">
-    <meta name="viewport" content="width=device-width"><title>동그라미</title>
-    <main></main><button>초안</button><button>읽기</button><button>확정</button>
-    <textarea hidden></textarea><script>
-    const main=document.querySelector('main'), field=document.querySelector('textarea');
-    const [edit,read,save]=document.querySelectorAll('button');
-    const data=JSON.parse(localStorage.getItem('edition'))||${JSON.stringify(original)};
-    function show() {
-      main.replaceChildren();
-      for(const item of data){
-        const row=document.createElement('article');
-        for(const v of Object.values(item)) {
-          const s=document.createElement('span');s.innerText=v;row.append(s);
-        }
-        main.append(row);
-      }
-    }
-    show();
-    edit.onclick=()=>field.hidden=false;
-    read.onclick=()=>field.hidden=${fault !== 'leak'};
-    save.onclick=()=>{
-      data[0].sense=field.value;field.hidden=true;show();
-      if(${fault !== 'lost'})localStorage.setItem('edition',JSON.stringify(data));
-    };
-    </script></html>`;
-}
-
 async function edition(page) {
-  const rows = await page.locator('article:visible').evaluateAll(nodes=>nodes.map(el=>{
-    const [id,home,word,sense]=[...el.children].map(n=>n.innerText);
-    return {id,home,word,sense};
-  }));
+  const rows=[];
+  for(const row of await page.locator('article:visible').all()) {
+    const fields=await row.locator('span').all();
+    assert.equal(fields.length,4);
+    const [id,home,word,sense]=await Promise.all(fields.map(fieldText));
+    rows.push({id,home,word,sense});
+  }
   return {rows,text:await displayed(page)};
 }
 
+function documentFor(fault,store) {
+  const source=fixture(fault);
+  if (store==='local') return source;
+  // Same-entry rendering control only. No fallback store in the file/localStorage trial.
+  const html=source.replace("localStorage.getItem('edition')","history.state")
+    .replace("localStorage.setItem('edition',JSON.stringify(data))","history.replaceState(JSON.stringify(data),'')");
+  assert.ok(!html.includes('localStorage'));
+  return html;
+}
+
+function checkRead(read,fault) {
+  if (fault==='leak') {
+    expectEdition(read,original);
+    assert.throws(()=>expectEdition(read,original,[pending]),/draft surfaced/);
+  } else expectEdition(read,original,[pending]);
+}
+
+function checkRestored(restored,fault) {
+  if (fault==='lost') {
+    expectEdition(restored,original,[pending]);
+    assert.throws(()=>expectEdition(restored,revised),/wrong published edition/);
+  } else expectEdition(restored,revised);
+}
+
+test('반례는 원래 풀이가 맞는지 먼저 확인한다',()=>{
+  for(const rows of [[],revised]) {
+    assert.throws(()=>checkRead({rows,text:text+' '+pending},'leak'),/wrong published edition/);
+    assert.throws(()=>checkRestored({rows,text},'lost'),/wrong published edition/);
+  }
+  assert.throws(()=>checkRead({rows:original,text},'leak'),/Missing expected exception/);
+});
+
 for (const [name,engine] of Object.entries(engines)) {
-  test(name+' · 실제 파일에서 표시와 입력값 노출 및 다시 읽은 기록을 분리한다', async t => {
-    const folder=await mkdtemp('.local/editions-');
-    t.after(()=>rm(folder,{recursive:true,force:true}));
-    const path=join(folder,'index.html');
+  test(name+' · 다른 행에 같은 낱말이나 더 긴 이름이 있어도 감춰진 칸을 검출한다',async t=>{
     const browser=await engine.launch();
     t.after(()=>browser.close());
-    for (const fault of ['none','leak','lost']) {
-      await writeFile(path,fixture(fault));
-      const {context,page,issues}=await fileApp(browser,path,{width:320,height:568});
-      try {
-        expectEdition(await edition(page),original,[pending]);
-        await page.getByText('초안').tap();
-        await page.locator('textarea').fill(pending);
-        await page.getByText('읽기').tap();
-        const read=await edition(page);
-        assert.ok(!(await page.locator('body').innerText()).includes(pending));
-        if (fault==='leak') assert.throws(()=>expectEdition(read,original,[pending]),assert.AssertionError);
-        else expectEdition(read,original,[pending]);
-        await page.getByText('확정').tap();
-        expectEdition(await edition(page),revised);
-        await page.reload();
-        const restored=await edition(page);
-        if (fault==='lost') assert.throws(()=>expectEdition(restored,revised),assert.AssertionError);
-        else expectEdition(restored,revised);
-        assert.deepEqual(issues,[]);
-      } finally {
-        await context.close();
+    const {page,context,issues}=await mobile(browser,fixture('none'),{width:320,height:568,offline:true});
+    try {
+      const first=page.locator('article').first();
+      for(const n of [1,2]) {
+        const node=first.locator('span').nth(n);
+        const old=await node.innerText();
+        for(const css of ['display:none','visibility:hidden','opacity:0']) {
+          await node.evaluate((el,css)=>el.style.cssText=css,css);
+          assert.ok((await displayed(page)).includes(old));
+          await assert.rejects(edition(page),/unrendered publication field/);
+          await node.evaluate(el=>el.removeAttribute('style'));
+          expectEdition(await edition(page),original,[pending]);
+        }
       }
-    }
+      await first.evaluate(el=>el.style.opacity=0);
+      await assert.rejects(edition(page),/unrendered publication field/);
+      assert.deepEqual(issues,[]);
+    } finally {await context.close();}
   });
+  for(const [what,open,store] of [
+    ['실제 파일 첫 재로드',fileApp,'local'],
+    ['실제 파일 방문 기록 대조',fileApp,'history'],
+    ['가상 HTTPS 대조',mobile,'local'],
+  ]) {
+    test(name+' · '+what+' · 표시와 입력값 노출 및 다시 읽은 기록을 분리한다',async t=>{
+      const folder=await mkdtemp('.local/editions-');
+      t.after(()=>rm(folder,{recursive:true,force:true}));
+      const path=join(folder,'index.html');
+      const browser=await engine.launch();
+      t.after(()=>browser.close());
+      for (const fault of ['none','leak','lost']) {
+        await t.test(fault,async()=>{
+          await writeFile(path,documentFor(fault,store));
+          const {context,page,issues}=await open(browser,path,{width:320,height:568,offline:true});
+          try {
+            const url=page.url();
+            assert.equal(new URL(url).protocol,open===fileApp?'file:':'https:');
+            expectEdition(await edition(page),original,[pending]);
+            await page.getByText('초안').tap();
+            await page.locator('textarea').fill(pending);
+            await page.getByText('읽기').tap();
+            const read=await edition(page);
+            assert.ok(!(await page.locator('body').innerText()).includes(pending));
+            checkRead(read,fault);
+            await page.getByText('확정').tap();
+            expectEdition(await edition(page),revised);
+            await page.reload();
+            const restored=await edition(page);
+            assert.equal(page.url(),url);
+            checkRestored(restored,fault);
+            const raw=await page.evaluate(store=>store==='history'?history.state:localStorage.getItem('edition'),store);
+            assert.equal(raw,fault==='lost'?null:JSON.stringify(revised),'first reload API value');
+            assert.deepEqual(issues,[]);
+          } finally {await context.close();}
+        });
+      }
+    });
+  }
 }
