@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-28 01:45 UTC. **web/ 재개. 0004 closed · keep. 0005 준비 중.** 기존 채택본·배포본 없음. 재개 시 web/ 변경과 스테이징이 없었고 원격과 로컬이 48178cf에서 일치했다. 네 회차 공개 이력이 모두 맞았다.
+2026-12-28 01:57 UTC. **web/ 재개. 0004 closed · keep. 0005 준비 중.** 기존 채택본·배포본 없음. 재개 시 web/ 변경과 스테이징이 없었고 원격과 로컬이 48178cf에서 일치했다. 네 회차 공개 이력이 모두 맞았다.
 
 ## 결정과 근거
 
@@ -26,7 +26,8 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - [조리법 두 곳](research/at-use/field.md)의 첫 시도와 다시 누른 시도, [제품과 제작 과정](research/at-use/practice.md)을 대조했다. `python3 work/0005/main/check-field.py`로 로컬 관찰 세 묶음을 확인했다. 배수 버튼을 눌렀다는 사실과 실제 선택, 지금 읽고 있는 양을 나눠야 한다. 외부 화면 원본과 원시 로그는 로컬에만 있다.
 - 관찰 기록 733f980 원격 확인. [한여름 금붕어](research/at-use/beads/index.html) 제작과 검증을 마쳤다. 5회차 판정에는 쓰지 않는다. 도안을 누르거나 줄을 고르고 왕복·왼쪽 고정으로 읽을 수 있다. 독립 검토 네 건은 work/0005/bead-{read,use}-{a,q}/verdict.md, 검토 당시 초기·중간·수정 시안은 work/0005/main/{initial,strand,quiet}에 있다. 선택 상자 좌표 문제는 work/0005/main/native.mjs로 기본 select에서도 재현됐다.
 - [반복 조작 대조](research/at-use/README.md) 384경로를 세 번 실행했다. 첫 실행과 나머지에서 도달한 줄은 전부 같았다. 다른 동작을 추가로 확인한 두 번째와 최종본의 세 번째는 기록별 수치도 전부 같았다. 로컬 work/0005/main/steady{1,2,3}.jsonl, beadtest3.log와 focus4.log. 기능 12건, 실제 TXT 36개와 Python 공통 5건을 검증했다.
-- 새 비교용 과제는 아직 만들지 않았다. work/0005/form, past, judgment의 독립 조사와 [시각 근거](research/at-use/attention.md), work/0005/main/shared-b.log를 바탕으로 다음 지침을 정한다. work/0005/main/dispatch/{entry.txt,requests.json,key.json}에 설명문과 24개 요청을 기록했다. work/0005/route{1,2}/choices.json의 두 독립 분류 모두 일치했다. 실제 자동 호출은 미확인이다.
+- 새 비교용 과제는 아직 만들지 않았다. work/0005/form, past, judgment의 독립 조사와 [시각 근거](research/at-use/attention.md), work/0005/main/shared-b.log를 바탕으로 다음 지침을 정한다. work/0005/main/dispatch/{entry.txt,requests.json,key.json}에 설명문과 24개 요청을 기록했다. work/0005/route{1,2}/choices.json의 두 독립 분류 모두 일치했다. 별도로 위임한 16건도 정·역순 2회 일치했다. 실제 자동 호출은 미확인이다.
+- 7f3567f 원격 확인. work/0005/main/alpha 아래 지침 초안으로 work/0005/{moss,pine}에서 목적만 달리한 책갈피 웹 두 가지를 따로 제작하고 있다. 정식 평가 전 탐색이다. work/0005/readonly에 읽기 전용이라는 말이 붙는 요청을 따로 준비했다. [수령증 검사와 배정](research/at-use/benchmark.md) 18종은 두 폭에서 받은 파일 184개를 대조했다. work/0005/main/m-18.log와 m-18b.log가 일치했다. `python3 research/at-use/order.py`에 검산이 있다. 읽기 전용 범위에서 판독이 갈려 work/0005/main/dispatch/entry2.txt를 시험 중이다.
 
 ## 재개 절차
 
