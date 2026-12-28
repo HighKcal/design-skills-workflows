@@ -26,6 +26,29 @@ bash research/env.sh android tests/fixtures/android/MainActivity.java .local/and
 | `{"recreate":true}` · `{"resize":[760,640]}` | [ActivityController.recreate](https://github.com/robolectric/robolectric/blob/robolectric-4.18.1/shadows/framework/src/main/java/org/robolectric/android/controller/ActivityController.java#L527-L592)를 사용한다. 크기 변경은 먼저 화면 설정을 바꾸고 재생성한다. 기존 객체와 다른지 확인하고 generation을 올린다. 살아 있는 프로세스 안의 재생성이다. |
 | `{"shot":"after"}` | 유일한 이름으로 기록한다. 실제 크기와 요청 크기가 다르면 멈춘다. 노드가 화면 영역과 교차해도 다른 요소가 그 위를 가릴 수 있다. |
 
+## 화면만 보고 한 번씩 조작하기
+
+[play.py](play.py)는 검토자에게 이미 본 PNG와 직접 쓴 관찰만 남긴다. 미리 정한 정답 좌표나 구현 코드 없이 지금 화면을 보고 다음 터치를 고른다. 첫 앱을 마쳐야 다음 앱이 열린다. 두 사람이 보는 순서는 반대다.
+
+진행자가 검토를 마친 단일 Java 파일 두 개를 `.local/packet/A/out/MainActivity.java`와 `.local/packet/B/out/MainActivity.java`에 둔다. [공통 시험 리소스](package.md)와 빈 검토 경로 두 개를 지정한다.
+
+```bash
+bash research/env.sh python3 -B -m research.android.play prepare .local/packet .local/iris .local/linden .local/layout.apk --size 360 640
+```
+
+검토자는 배정받은 폴더 하나에서만 다음과 같이 사용한다. 위치와 이유는 화면을 보고 매번 직접 정한다. `--why` 대신 표준입력도 쓸 수 있다. `finish`는 그 앱의 관찰을 마치는 명령이다. 두 번째 앱도 `start`로 시작한다. 두 관찰을 모두 기록한 뒤 별도로 비교하고 순서를 대조한다.
+
+```bash
+bash research/env.sh python3 -B -m research.android.play start .local/iris
+bash research/env.sh python3 -B -m research.android.play tap .local/iris 330 80 --why '둘째 칸을 누르면 가운데 색만 바뀔 것 같다'
+bash research/env.sh python3 -B -m research.android.play finish .local/iris --why '가운데 색이 바뀌고 배경은 유지됐다'
+```
+
+- `tap x y`, `swipe x y x2 y2`, `wait ms`를 지원한다. 앞에서 선택한 입력을 포함한 전체 경로를 매번 별도 JVM에서 처음부터 재생한다. 실제 기기에서 연속 조작한 시간, 손가락을 가리는 면적, 지연감은 알 수 없다.
+- 앞의 모든 PNG가 보관한 파일과 바이트 단위로 같을 때만 새 장을 내준다. 무작위 배치·시계·외부 자료나 독립 실행 사이에 남는 기록이 있으면 이 도구에 맞지 않을 수 있다. 픽셀이 같아도 숨은 상태까지 같다고 단정하지 않는다.
+- `.local/android-queue/검토자폴더/record.json`은 진행자 전용이다. 순서, 동작과 당시 예측, 화면 지문을 기록한다. 파일 분리는 검토 절차를 위한 것이다. 같은 사용자의 파일 접근 권한을 격리하지 않는다. 공개 저장소에 내부 기록을 올리지 않는다.
+- [회귀 검사](../../tests/test_android_play.py)는 이미 본 화면이 달라지거나 예측이 비었을 때 다음 장 노출을 막는지 확인한다. 별도의 Android 대조 앱 두 개를 쓰고 서로 반대 순서로 탭했을 때 앞뒤 네 장면 모두 양쪽이 일치했다.
+
 ## Activity가 가로채는 터치와 화면에서 보이는 범위
 
 [두 칸을 막는 대조 앱](../../tests/fixtures/window/MainActivity.java)에서 x=45, 135, 225를 차례로 눌렀다. 45는 Activity에서 처리하고 135는 차단한다. 내용 뷰에 직접 입력을 줄 때는 세 번 다 자식에 도착했다. 자식은 손가락으로 판별한 입력이 없었고, 창 배경을 바꿔도 여섯 장의 가운데 픽셀이 모두 투명했다.
