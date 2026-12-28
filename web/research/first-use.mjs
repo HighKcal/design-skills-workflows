@@ -9,7 +9,7 @@ import { setTimeout as wait } from 'node:timers/promises'
 import { pathToFileURL } from 'node:url'
 import { outputFolder, settle, visit, withBrowser } from './browser.mjs'
 import { readDownload } from './downloads.mjs'
-import { act } from './review-console.mjs'
+import { act, holdPointer, popupNotice } from './review-console.mjs'
 import { plainPng } from './review-screens.mjs'
 
 const instructions = 'answer 한 줄 | quit'
@@ -22,6 +22,7 @@ export async function prepareVisit(page, start, stop = () => false) {
   assert.ok(Array.isArray(start) && start.every(s => allowed.has(verb(s))))
   for (const step of start) {
     if (stop()) return false
+    assert.ok(!await holdPointer(page, step), popupNotice)
     await act(page, step)
     await wait(200)
   }
@@ -146,6 +147,11 @@ export async function firstUse(folder, commands, print = console.log, inspectRep
             const actions = []
             const route = []
             for (const step of steps) {
+              if (await holdPointer(page, step)) {
+                await report({ stage, withheld: verb(step), reason: 'select-open' })
+                print(popupNotice)
+                break
+              }
               sequence++
               if (mode === 'receive' && (verb(step) === 'c' || /^key\s+(Enter|Space)$/.test(step.trim()))) {
                 if (inspectReplay.beforeAttempt) {
@@ -167,7 +173,7 @@ export async function firstUse(folder, commands, print = console.log, inspectRep
               await wait(100)
             }
             await wait(260)
-            latest = await screen(actions, route)
+            if (actions.length) latest = await screen(actions, route)
             show(latest)
           }
         }

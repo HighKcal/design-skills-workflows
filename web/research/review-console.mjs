@@ -1,5 +1,5 @@
 // Hands-on comparison for two trusted static submissions in isolated local contexts.
-// No DOM queries, automatic scrolling to a solution, or exposure of source and URLs.
+// No scripted search for a target. Only check for a native popup before pointer input.
 import assert from 'node:assert/strict'
 import { createInterface } from 'node:readline'
 import { appendFile, mkdtemp, writeFile } from 'node:fs/promises'
@@ -13,6 +13,16 @@ import { plainPng } from './review-screens.mjs'
 const sizes = { 390: { width: 390, height: 844 }, 1440: { width: 1440, height: 900 } }
 const help = 'c X Y | m X Y | drag X Y X Y | w DY [DX] | key Tab | text words | resize | reload | show | next | quit'
 
+export const popupNotice = '기본 선택 목록이 열려 있어 좌표 입력과 이어진 동작을 보류했습니다. 방향키와 Enter로 선택한 뒤 화면을 확인하세요.'
+
+// Chromium can picture a native option at a point where Playwright's mouse
+// hits a button underneath. Do not read option names, values or coordinates.
+export async function holdPointer(page, command) {
+  if (!/^(c|drag)(?:\s|$)/.test(command.trim())) return false
+  return page.evaluate(() => CSS.supports('selector(select:open)') && !!document.querySelector('select:open'))
+}
+
+// Raw actions allow diagnosis on inert test pages. Both review CLIs check holdPointer first.
 export async function act(page, command) {
   const [verb, ...args] = command.trim().split(/\s+/)
   const numbers = n => {
@@ -100,16 +110,26 @@ export async function compareInBrowser(folder, start, commands, print = console.
             if (done || value.trim() === 'quit') return false
             if (value.trim() === 'next') return true
             const steps = value.split(/\s+\|\s+/)
+            const actions = []
             for (const action of steps) {
-              try { await act(page, action) }
-              catch {
+              const verb = action.trim().split(/\s+/)[0]
+              if (await holdPointer(page, action)) {
+                await report({ side, withheld: verb, reason: 'select-open' })
+                print(popupNotice)
+                break
+              }
+              try {
+                await act(page, action)
+                actions.push(verb)
+              } catch {
+                actions.push('failed')
                 print('Action failed. ' + help)
                 break
               }
               await wait(100)
             }
             await wait(260)
-            await show(steps.map(step => step.trim().split(/\s+/)[0]))
+            await show(actions)
           }
         } finally {
           page.off('download', receive)

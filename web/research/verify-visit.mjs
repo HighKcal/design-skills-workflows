@@ -20,6 +20,12 @@ export function commands(rows) {
       continue
     }
     assert.ok(opened && !row.stopped && !row.complete, 'not a single visit')
+    if (row.withheld) {
+      // No pointer action was sent. Never try it again on replay.
+      assert.ok(row.stage === stage && ['c','drag'].includes(row.withheld) && row.reason === 'select-open')
+      assert.deepEqual(Object.keys(row).sort(), ['reason','stage','withheld'])
+      continue
+    }
     if (row.answer) {
       assert.equal(row.stage, stage++)
       out.push('answer replay')

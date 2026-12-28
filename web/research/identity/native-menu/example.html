@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>도서관 미리보기</title>
+<style>
+  body { margin: 32px; color: #17283d; font: 18px/1.5 sans-serif }
+  h1 { margin: 0 0 24px; font-size: 24px }
+  label, select, button { display: block; width: 100%; font: inherit }
+  select, button { height: 48px; margin-top: 8px }
+  select[size] { height: 132px }
+  option { padding: 6px }
+  button { border: 0; background: #174875; color: white }
+  output { display: block; margin-top: 24px }
+</style>
+<h1>도서관 미리보기</h1>
+<label for="area">지역</label>
+<select id="area">
+  <option selected>마포구</option>
+  <option>양천구</option>
+  <option>중랑구</option>
+</select>
+<button type="button">미리보기</button>
+<output>아직 미리보지 않았습니다.</output>
+<script>
+  const field = document.querySelector('select')
+  let count = 0
+  document.querySelector('button').addEventListener('click', () => {
+    document.querySelector('output').textContent = field.value + ' · 미리보기 ' + (++count) + '회'
+  })
+</script>
+</html>
