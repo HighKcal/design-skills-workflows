@@ -45,6 +45,7 @@ def _size(path: Path):
     size, data = screen(path)
     # Pillow's info/text dictionaries omit e.g. tIME, private chunks and trailing data.
     pos = 8
+    allow_depth = True
     while pos + 12 <= len(data):
         kind = data[pos+4:pos+8]
         end = pos + 8 + int.from_bytes(data[pos:pos+4], "big")
@@ -52,8 +53,18 @@ def _size(path: Path):
         require(checksum == data[end:end+4], "PNG 손상 확인")
         if kind == b"IEND" and end == pos + 8 and end + 4 == len(data):
             return size
-        require(kind in (b"IHDR", b"PLTE", b"IDAT", b"pHYs", b"sRGB", b"gAMA", b"cHRM"),
-                "PNG 부가 정보 확인")
+        if kind == b"sBIT":
+            # Android emits the full significant bit depth of 8-bit RGB(A). Keep
+            # accepting only that fixed payload, once, before palette and pixels.
+            depth, colour = data[24:26]
+            channels = {2: 3, 6: 4}.get(colour)
+            require(allow_depth and depth == 8 and channels is not None
+                    and data[pos+8:end] == bytes([depth]) * channels, "PNG 유효 비트 수 확인")
+        else:
+            require(kind in (b"IHDR", b"PLTE", b"IDAT", b"pHYs", b"sRGB", b"gAMA", b"cHRM"),
+                    "PNG 부가 정보 확인")
+        if kind in (b"sBIT", b"PLTE", b"IDAT"):
+            allow_depth = False
         pos = end + 4
     raise LayoutError("PNG 끝부분 확인")
 

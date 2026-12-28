@@ -142,6 +142,28 @@ class CrossTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             cross.verify("0009", self.makers, self.views)
 
+    def test_android_sbit_with_no_hidden_payload(self):
+        view = self.round / "before/views/01/01.png"
+        # Android Bitmap.compress emits an sBIT record ignored by Pillow's info dict.
+        original = view.read_bytes()
+        data = original.index(b"IDAT") - 4
+
+        def bits(n, value=8):
+            chunk = b"sBIT" + bytes([value]) * n
+            return n.to_bytes(4, "big") + chunk + crc32(chunk).to_bytes(4, "big")
+
+        view.write_bytes(original[:data] + bits(3) + original[data:])
+        cross.verify("0009", self.makers, self.views)
+        for extra in (bits(4), bits(3, 7), bits(3) * 2):
+            view.write_bytes(original[:data] + extra + original[data:])
+            with self.assertRaises(ValueError):
+                cross.verify("0009", self.makers, self.views)
+        view.write_bytes(original[:-12] + bits(3) + original[-12:])
+        with self.assertRaises(ValueError):
+            cross.verify("0009", self.makers, self.views)
+        android = Path("runs/0005/before/views/01.png").absolute()
+        self.assertEqual(cross._size(android), (360, 720))
+
     def test_links_do_not_cross_boundaries(self):
         maker = self.local / "alias"
         maker.symlink_to(self.makers[0])
