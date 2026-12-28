@@ -1,0 +1,31 @@
+{
+  "shop": "Hushwell Cases",
+  "veneer": "olive ash",
+  "unit": "mm",
+  "leaf_width": 100,
+  "leaf_height": 140,
+  "top": "hinge",
+  "bottom": "catch",
+  "leaf_1": "face up as traced",
+  "leaf_2": "perfect reflection across the joining edge",
+  "approx_band_width": 10,
+  "band_y": [0, 35, 70, 105, 140],
+  "sleeves": [
+    {"id": "F17", "band_x": [29, 55, 74, 40, 24], "knot_xy": [33, 32]},
+    {"id": "F18", "band_x": [23, 48, 74, 41, 28], "knot_xy": [67, 108]},
+    {"id": "F27", "band_x": [77, 59, 26, 55, 73], "knot_xy": [33, 32]},
+    {"id": "F28", "band_x": [71, 57, 26, 45, 76], "knot_xy": [67, 108]}
+  ],
+  "joining_edges": ["left", "right"],
+  "finished_wh": [200, 140],
+  "outcomes": [
+    {"sleeve": "F17", "edge": "left",  "leaf_1_side": "right", "from_hinge": 32,  "knot_gap": 66,  "mid_band_gap": 148},
+    {"sleeve": "F17", "edge": "right", "leaf_1_side": "left",  "from_hinge": 32,  "knot_gap": 134, "mid_band_gap": 52},
+    {"sleeve": "F18", "edge": "left",  "leaf_1_side": "right", "from_hinge": 108, "knot_gap": 134, "mid_band_gap": 148},
+    {"sleeve": "F18", "edge": "right", "leaf_1_side": "left",  "from_hinge": 108, "knot_gap": 66,  "mid_band_gap": 52},
+    {"sleeve": "F27", "edge": "left",  "leaf_1_side": "right", "from_hinge": 32,  "knot_gap": 66,  "mid_band_gap": 52},
+    {"sleeve": "F27", "edge": "right", "leaf_1_side": "left",  "from_hinge": 32,  "knot_gap": 134, "mid_band_gap": 148},
+    {"sleeve": "F28", "edge": "left",  "leaf_1_side": "right", "from_hinge": 108, "knot_gap": 134, "mid_band_gap": 52},
+    {"sleeve": "F28", "edge": "right", "leaf_1_side": "left",  "from_hinge": 108, "knot_gap": 66,  "mid_band_gap": 148}
+  ]
+}

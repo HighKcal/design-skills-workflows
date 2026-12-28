@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf9f2">
+  <title>우산천 물고기 발 · 헤엄집</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./main.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" width="0" height="0" aria-hidden="true">
+    <defs>
+      <g id="book">
+        <path d="M12 6Q8 3 2 4.8v14Q8 17 12 20q4-3 10-1.2v-14Q16 3 12 6Zm0 0v14"/>
+      </g>
+      <g id="download">
+        <path d="M12 2.5v13M6.5 10l5.5 5.5 5.5-5.5M3 15v4.5a1.5 1.5 0 0 0 1.5 1.5h15a1.5 1.5 0 0 0 1.5-1.5V15"/>
+      </g>
+      <g id="eye">
+        <path d="M1.5 12Q6 4.7 12 4.7T22.5 12q-4.5 7.3-10.5 7.3T1.5 12Z"/>
+        <circle cx="12" cy="12" r="3.4"/>
+      </g>
+      <g id="arrow">
+        <path d="M2 12h20m-8-8 8 8-8 8"/>
+      </g>
+      <g id="tick">
+        <path d="m5 12 4.5 4.5L19 7"/>
+      </g>
+      <g id="cord">
+        <path d="M2 17c6 0 13-3 16-8 3-6-3-8-5-3-3 7 6 13 8 9 3-5-12-5-16-7-4-3 3-6 5-2 2 5-3 14-6 14-4-1 4-12 10-10 4 1 3 9 8 10"/>
+      </g>
+      <pattern id="weave" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
+        <path stroke="#fff4df" stroke-width=".6" d="M0 1h3" opacity=".22"/>
+        <path stroke="#192e30" stroke-width=".6" d="M1 0v3" opacity=".16"/>
+      </pattern>
+      <!-- The fish is sewn around an asymmetric, 100-unit paper pattern. -->
+      <path id="cut" d="M-50-1C-47-16-30-26-13-26-1-26 14-16 22-9L49-23 42 0 50 22 22 9C10 20-5 26-17 25-33 24-48 13-50-1Z"/>
+      <g id="fish">
+        <use href="#cut" fill="var(--fabric)" stroke="var(--hem)" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M-49 2Q-31 19-11 17C6 16 16 7 23 4L47 17 50 22 22 9C10 20-5 26-17 25-31 24-46 14-49 2Z" fill="var(--hem)" opacity=".36"/>
+        <path d="M22-9 49-23 42 0 50 22 22 9Q26 0 22-9" fill="var(--hem)" opacity=".62"/>
+        <path d="M27-6 43-17M28-1l11-3M28 4l14 11" stroke="#ffefc4" stroke-width="1.7" opacity=".64"/>
+        <path d="M-15-24Q-4-1-17 24" fill="none" stroke="var(--hem)" stroke-width="3.8"/>
+        <path d="M-16-23Q-7-1-18 21" fill="none" stroke="#fff4ce" stroke-width="1.5"/>
+        <g fill="none" stroke="#fff2c2" stroke-width="2.8" stroke-linecap="round" opacity=".82">
+          <path d="M-4-13q8 4 0 9M-4 1q8 4 0 9M7-7q8 4 0 9M7 6q6 3 0 7M16-2q6 3 0 7"/>
+        </g>
+        <use href="#cut" fill="url(#weave)"/>
+        <path d="M-46-1C-43-13-28-22-13-22-1-22 12-13 22-5L44-17 38 0 44 16 22 5Q-1 23-18 21C-32 20-44 10-46-1Z" fill="none" stroke-linejoin="round" stroke-dasharray="3.3 3.1" stroke-width="1.3" stroke="#fffad6" opacity=".92"/>
+        <circle cx="-31" cy="-4.3" r="7.2" fill="#fff5d9"/>
+        <circle cx="-32.5" cy="-4.2" r="4.5" fill="#163330"/>
+        <circle cx="-33.8" cy="-6.1" r="1.4" fill="white"/>
+      </g>
+    </defs>
+  </svg>
+
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 62 46" fill="none" aria-hidden="true">
+          <path d="M7 23Q18 4 42 19L58 10 54 23 59 37 42 29Q19 42 7 23Z" fill="#0a726c"/>
+          <path d="M40 20L58 10 54 23 59 37 40 28Q44 24 40 20Z" fill="#db593b"/>
+          <path d="M27 14q7 9 0 19m4-18q7 8 0 17m4-15q6 7 0 13" stroke="#fcf7e8" stroke-width="1.7"/>
+          <circle cx="19" cy="21.5" r="2.4" fill="#fff9dc"/>
+          <path d="M12 12Q9 6 4 7m15 2q0-5 4-7M6 38q5-3 10 0t10 0 10 0 10 0" stroke="#0a726c" stroke-width="2.7" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">헤엄집</span>
+        <span class="brand-note">동네 바느질 모임</span>
+      </div>
+      <button type="button" id="show-guide" aria-haspopup="dialog">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#book"/></svg>만드는 법
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap workspace">
+    <div class="intro">
+      <h1>우산천 물고기 발<svg viewBox="0 0 67 34" fill="none" aria-hidden="true">
+        <path d="M2 9q8-9 16 0t16 0 16 0 15 0M12 22q8-9 16 0t16 0 16 0" stroke="#0e8178" stroke-width="4" stroke-linecap="round"/>
+      </svg></h1>
+      <p>비를 막아 주던 우산천이 여름 창가를 헤엄쳐요.</p>
+    </div>
+
+    <figure class="preview" aria-labelledby="viewpoint">
+      <div class="picture">
+        <svg class="scene" viewBox="0 0 920 576" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scene-title">
+          <title id="scene-title">길에서 창을 바라본 우산천 물고기 발</title>
+          <defs>
+            <linearGradient id="glass" x2="0" y2="1">
+              <stop stop-color="#95cecf"/><stop offset=".38" stop-color="#c2e4df"/>
+              <stop offset=".79" stop-color="#dfedda"/><stop offset="1" stop-color="#fae9c0"/>
+            </linearGradient>
+            <linearGradient id="sash" x2="0" y2="1">
+              <stop stop-color="#76aaa0"/><stop offset=".36" stop-color="#a5c9b7"/>
+              <stop offset=".74" stop-color="#b5d4bf"/><stop offset="1" stop-color="#82ada3"/>
+            </linearGradient>
+            <linearGradient id="wood" x2="0" y2="1">
+              <stop stop-color="#96623a"/><stop offset=".13" stop-color="#d79c5f"/>
+              <stop offset=".34" stop-color="#e7b775"/><stop offset=".66" stop-color="#c28246"/>
+              <stop offset=".91" stop-color="#ab6739"/><stop offset="1" stop-color="#834a31"/>
+            </linearGradient>
+            <linearGradient id="brass" x2="1" y2="0">
+              <stop stop-color="#794b2a"/><stop offset=".4" stop-color="#efc674"/>
+              <stop offset=".63" stop-color="#c98a41"/><stop offset="1" stop-color="#764829"/>
+            </linearGradient>
+            <filter id="cast" x="-10%" y="-12%" width="125%" height="145%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+              <feOffset dx="4" dy="7" result="shadow"/>
+              <feFlood flood-color="#364c3e" flood-opacity=".22"/>
+              <feComposite in2="shadow" operator="in"/>
+            </filter>
+            <filter id="grain">
+              <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/>
+              <feColorMatrix type="saturate" values="0"/>
+            </filter>
+            <pattern id="paper" width="168" height="168" patternUnits="userSpaceOnUse">
+              <rect width="168" height="168" filter="url(#grain)" opacity=".51"/>
+            </pattern>
+            <clipPath id="inside"><path d="M59 47H861V510H59Z"/></clipPath>
+            <g id="leaf">
+              <path d="M0 0Q-17-23 6-51C16-41 24-13 0 0" fill="currentColor"/>
+              <path d="M0 0Q0-21 6-46Q8-30 11-25L5-31Q2-17 1 0" fill="#f6e6a3" opacity=".4"/>
+            </g>
+            <g id="sprig">
+              <path d="M0 0Q8-65-3-122" stroke="currentColor" stroke-width="3.4" fill="none"/>
+              <use href="#leaf" transform="translate(-2 -110) rotate(-7) scale(.83)"/>
+              <use href="#leaf" transform="translate(1 -90) rotate(-63)"/>
+              <use href="#leaf" transform="translate(1 -76) rotate(42) scale(1.2)"/>
+              <use href="#leaf" transform="translate(2 -50) rotate(-79) scale(1.24)"/>
+              <use href="#leaf" transform="translate(2 -32) rotate(55) scale(1.06)"/>
+            </g>
+            <g id="blossom">
+              <path fill="currentColor" d="M0-4C-17-28 14-33 6-5 29-24 34 6 8 1 28 19 1 31 3 6-7 32-25 9-5 3-33 5-23-24 0-4Z"/>
+              <circle r="4.3" fill="#ffc75f"/>
+            </g>
+            <g id="drape">
+              <path d="M49 23H245C223 99 141 222 112 312L175 516 48 525Z" fill="#fff6df"/>
+              <path d="M77 20H155Q132 183 95 313L126 531H60Z" fill="#eedcba" opacity=".75"/>
+              <path d="M104 32 79 277 77 40Zm88-4q-20 137-84 258 47-173 42-258ZM89 321l11 186h-21Zm20 4 48 182-28 1Z" fill="#d8cfaa" opacity=".68"/>
+              <path d="M204 30Q160 210 105 302m30-271Q118 213 94 306m17 11q19 97 47 202" fill="none" stroke="#fffdf1" stroke-width="6"/>
+              <path d="M50 303Q97 327 118 303L116 320Q81 340 49 314" fill="#b7986c"/>
+              <path d="M56 310Q94 332 115 311" fill="none" stroke="#fff1cc" stroke-width="3"/>
+            </g>
+          </defs>
+
+          <!-- Painted plaster, glass and curtains behind the rail. -->
+          <path fill="#efdcad" d="M0 0H920V576H0Z"/>
+          <path fill="#fff2cb" d="M0 0H920V72L692 0H0V357L35 469H0Z"/>
+          <path fill="#b8a77b" opacity=".58" d="M19 11H907V556H26Z"/>
+          <path fill="#5f8c84" d="M24 9H896V538H24Z"/>
+          <path fill="url(#sash)" d="M29 14H890V531H29Z"/>
+          <path fill="#d6dfbf" d="M29 14H890L881 21H37V530H29Z"/>
+          <path fill="#59877d" d="M50 37H870V519H50Z"/>
+          <path fill="url(#glass)" d="M59 47H861V510H59Z"/>
+          <g clip-path="url(#inside)">
+            <g fill="#fffcef" opacity=".6">
+              <path d="M79 234q19-37 65-30 32-65 96-41 36-16 66 14 53 9 70 47l63 10Z"/>
+              <path d="M550 309q23-23 63-22 22-49 81-30 29-56 108-26 47 4 66 38l13 39Z"/>
+            </g>
+            <path d="M55 470Q240 385 419 446T866 416V524H55Z" fill="#bad3b2"/>
+            <path d="M49 459Q146 426 256 457T523 465Q765 403 866 453V526H49Z" fill="#93bdab"/>
+            <use href="#drape"/>
+            <use href="#drape" transform="translate(920 0) scale(-1 1)"/>
+            <g fill="#ffffe9" opacity=".24">
+              <path d="M372 44H464L160 509H73ZM491 42H518L213 514H185Z"/>
+              <path d="M748 34H881L555 520H417ZM670 42H694L380 514H351Z"/>
+            </g>
+            <path fill="#537d72" opacity=".12" d="M53 42H873L810 87H109L59 157Z"/>
+            <path d="M446 42H475V520H446Z" fill="#739d94"/>
+            <path d="M449 42H471V514H449Z" fill="#e2ead1"/>
+            <path d="M449 42H461V514H449Z" fill="#fff4d4"/>
+            <path d="M467 48V508" stroke="#a5beb0" stroke-width="3"/>
+          </g>
+          <path d="M49 518 58 509H861L870 518Z" fill="#fff5ce"/>
+          <path d="M0 525 22 519H896L920 525V552H0Z" fill="#fdf1c7"/>
+          <path d="M0 536H920V558H0Z" fill="#e5bc83"/>
+          <path d="M0 545H920V551H0Z" fill="#c79562"/>
+          <path d="M0 552H920V576H0Z" fill="#d6b07a"/>
+          <path d="M0 558H920L776 576H204Z" fill="#b99265"/>
+
+          <!-- Leaves on the street side of the glass. -->
+          <g id="garden">
+            <g transform="translate(12 -14)">
+              <path d="M931 86Q834 52 801-7M859 50Q787 44 732-5" stroke="#557144" fill="none" stroke-width="4"/>
+              <use href="#leaf" color="#417362" transform="translate(876 59) rotate(218) scale(1.54)"/>
+              <use href="#leaf" color="#6f9857" transform="translate(893 65) rotate(125) scale(1.3)"/>
+              <use href="#leaf" color="#82a552" transform="translate(834 33) rotate(246) scale(1.52)"/>
+              <use href="#leaf" color="#3f7f63" transform="translate(845 38) rotate(59) scale(1.25)"/>
+              <use href="#leaf" color="#a6b257" transform="translate(784 30) rotate(233) scale(1.09)"/>
+              <use href="#leaf" color="#629054" transform="translate(778 25) rotate(85) scale(.88)"/>
+              <use href="#leaf" color="#4c8460" transform="translate(759 19) rotate(254) scale(.94)"/>
+              <use href="#leaf" color="#74a15a" transform="translate(813 8) rotate(83) scale(1.21)"/>
+              <use href="#leaf" color="#356f56" transform="translate(912 84) rotate(177) scale(1.51)"/>
+            </g>
+            <g transform="translate(-14 15)">
+              <use href="#sprig" color="#47815f" transform="translate(15 602) rotate(7) scale(1.8)"/>
+              <use href="#sprig" color="#699247" transform="translate(47 586) rotate(41) scale(1.38)"/>
+              <use href="#sprig" color="#92ab53" transform="translate(89 605) rotate(-19) scale(1.25)"/>
+              <use href="#sprig" color="#326f58" transform="translate(43 622) rotate(62) scale(1.72)"/>
+              <use href="#sprig" color="#4d905f" transform="translate(2 616) rotate(9) scale(1.1)"/>
+              <use href="#blossom" color="#fff2bf" transform="translate(100 491) rotate(-32) scale(.83)"/>
+              <use href="#blossom" color="#fff9de" transform="translate(157 480) rotate(21) scale(.61)"/>
+              <use href="#blossom" color="#fff6da" transform="translate(35 442) rotate(23) scale(.88)"/>
+              <use href="#blossom" color="#ffedb7" transform="translate(77 559) rotate(32) scale(.55)"/>
+            </g>
+            <ellipse cx="805" cy="531" rx="81" ry="6" fill="#996d45" opacity=".36"/>
+            <g transform="translate(825 473) scale(.9)">
+              <g transform="scale(.73)">
+                <use href="#sprig" color="#3a775e" transform="rotate(26) scale(.73)"/>
+                <use href="#sprig" color="#64954d" transform="rotate(-37) scale(.66)"/>
+                <use href="#sprig" color="#90ad52" transform="rotate(66) scale(.56)"/>
+                <use href="#sprig" color="#669e61" transform="rotate(1) scale(.64)"/>
+                <use href="#sprig" color="#4e8564" transform="rotate(-73) scale(.53)"/>
+                <use href="#blossom" color="#ef8251" transform="translate(-58 -77) rotate(20) scale(.88)"/>
+                <use href="#blossom" color="#db6442" transform="translate(-27 -66) rotate(-16) scale(.8)"/>
+                <use href="#blossom" color="#e27045" transform="translate(19 -77) rotate(30) scale(.74)"/>
+                <use href="#blossom" color="#e85736" transform="translate(48 -102) rotate(34) scale(1.01)"/>
+              </g>
+              <path d="M-47-5H47L33 61Q4 70-33 61Z" fill="#ce704b"/>
+              <path d="M8-4H47L33 61Q24 65 9 64Z" fill="#ae533b"/>
+              <path d="M-42 9H42L40 17H-40Z" fill="#994934"/>
+              <path d="M-51-8H51V8H-51Z" fill="#e28a54"/>
+              <path d="M-48-5H32" stroke="#ffc582" stroke-width="3"/>
+              <path d="M-29 23  -23 49" stroke="#ef9562" stroke-width="6" stroke-linecap="round"/>
+            </g>
+            <use href="#sprig" color="#53825c" transform="translate(965 598) rotate(-43) scale(1.08)"/>
+            <use href="#sprig" color="#457057" transform="translate(898 617) rotate(6) scale(1.23)"/>
+            <use href="#sprig" color="#93a94e" transform="translate(883 610) rotate(-68) scale(.9)"/>
+          </g>
+          <path d="M0 0H920V576H0Z" fill="url(#paper)" style="mix-blend-mode:multiply"/>
+          <g transform="translate(0 12)">
+            <g id="shadows" filter="url(#cast)"></g>
+            <g id="hanging"></g>
+          </g>
+        </svg>
+        <span id="viewpoint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#eye"/></svg>길에서 본 모습</span>
+      </div>
+      <figcaption>
+        <ol id="positions" aria-label="왼쪽부터 물고기 색, 머리 방향과 끈 길이"></ol>
+      </figcaption>
+    </figure>
+
+    <div class="options">
+      <fieldset>
+        <legend>무늬</legend>
+        <span class="hint">네 자리씩 반복해요</span>
+        <div id="designs" class="choices"></div>
+      </fieldset>
+      <fieldset>
+        <legend>봉 길이</legend>
+        <div id="rods" class="choices"></div>
+      </fieldset>
+    </div>
+
+    <section class="packing" aria-labelledby="packing-title">
+      <div class="packing-head">
+        <h2 id="packing-title">준비물</h2>
+        <span id="chosen"></span>
+      </div>
+      <div id="materials"></div>
+      <button type="button" class="save">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#download"/></svg>조립 메모 내려받기<span class="ext">TXT</span>
+      </button>
+      <p id="changes" class="sr" aria-live="polite" aria-atomic="true"></p>
+    </section>
+  </main>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-head">
+      <h2 id="guide-title">만드는 법</h2>
+      <button type="button" id="close-guide" aria-label="닫기" autofocus>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <div class="instructions" tabindex="0" role="region" aria-label="조립 안내와 자리별 순서">
+      <h3 id="guide-choice"></h3>
+      <p>길에서 창을 보고 왼쪽부터 한 마리씩 달아요. 양면 물고기를 뒤집어 머리 방향을 맞춰요.</p>
+      <table>
+        <caption class="sr">현재 무늬를 왼쪽부터 다는 순서</caption>
+        <thead><tr><th scope="col">자리</th><th scope="col">물고기</th><th scope="col">머리 방향</th><th scope="col">끈 길이</th></tr></thead>
+        <tbody id="guide-steps"></tbody>
+      </table>
+      <p id="guide-materials"></p>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="save">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#download"/></svg>조립 메모 내려받기<span class="ext">TXT</span>
+      </button>
+    </div>
+  </dialog>
+</body>
+</html>

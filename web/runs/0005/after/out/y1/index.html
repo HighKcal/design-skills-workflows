@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <title>Bookmatch planner · Hushwell Cases</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23174439'/%3E%3Cpath d='M5 5V27M27 5V27M10 5C10 15 19 13 10 27M22 5C22 15 13 13 22 27M5 16H27' fill='none' stroke='%23faf8f2' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="frame masthead">
+      <div class="brand">
+        <svg class="crest" viewBox="0 0 44 42" fill="none" stroke="currentColor" aria-hidden="true">
+          <g id="side" stroke-linecap="round">
+            <path d="M3 3v36" stroke-width="3.6"/>
+            <path d="M8.3 3c0 9 7.3 11 7.3 18S8.3 30 8.3 39M13.9 3c0 6 6 9 6 18s-6 12-6 18M3 10c1 4 7.2 6 7.2 11S4 28 3 32" stroke-width="2.1"/>
+          </g>
+          <use href="#side" transform="translate(44) scale(-1 1)"/>
+          <path d="M3 21h38" stroke-width="2.5"/>
+        </svg>
+        <span class="name">Hushwell Cases</span>
+        <h1>Bookmatch planner</h1>
+      </div>
+      <div class="stock">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <path d="m2 11 13-7 15 7-13 7zM2 16l15 7 13-7M2 21l15 7 13-7"/>
+          <path d="M7 13c7-1 7-6 14-6M11 15c6 0 8-6 14-6"/>
+        </svg>
+        <strong>Olive ash</strong>
+        <span>100 × 140 mm per leaf</span>
+      </div>
+    </div>
+  </header>
+  <main class="frame">
+    <section class="sleeves" aria-labelledby="sleeve-title">
+      <div class="heading">
+        <h2 id="sleeve-title">Sleeve</h2>
+        <span>Leaf 1 tracings</span>
+      </div>
+      <div class="samples" role="radiogroup" aria-labelledby="sleeve-title">
+        <label class="sample">
+          <input type="radio" name="sleeve" value="F17" checked aria-describedby="tracing-F17">
+          <canvas width="500" height="700" aria-hidden="true"></canvas>
+          <span class="tag">F17</span>
+        </label>
+        <label class="sample">
+          <input type="radio" name="sleeve" value="F18" aria-describedby="tracing-F18">
+          <canvas width="500" height="700" aria-hidden="true"></canvas>
+          <span class="tag">F18</span>
+        </label>
+        <label class="sample">
+          <input type="radio" name="sleeve" value="F27" aria-describedby="tracing-F27">
+          <canvas width="500" height="700" aria-hidden="true"></canvas>
+          <span class="tag">F27</span>
+        </label>
+        <label class="sample">
+          <input type="radio" name="sleeve" value="F28" aria-describedby="tracing-F28">
+          <canvas width="500" height="700" aria-hidden="true"></canvas>
+          <span class="tag">F28</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="joining" aria-labelledby="edge-title">
+      <h2 id="edge-title">Leaf 1 joining edge</h2>
+      <div class="options" role="radiogroup" aria-labelledby="edge-title">
+        <label>
+          <input type="radio" name="edge" value="left">
+          <svg viewBox="0 0 20 22" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="M4 2h13v18H4" stroke-width="1.5"/>
+            <path d="M3 1.2v19.6" stroke-width="3.4"/>
+            <path class="mini-band" opacity=".8"/>
+            <circle class="mini-knot" r=".9" fill="currentColor" stroke="none"/>
+          </svg>
+          Left edge
+        </label>
+        <label>
+          <input type="radio" name="edge" value="right" checked>
+          <svg viewBox="0 0 20 22" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="M16 2H3v18h13" stroke-width="1.5"/>
+            <path d="M17 1.2v19.6" stroke-width="3.4"/>
+            <path class="mini-band" opacity=".8"/>
+            <circle class="mini-knot" r=".9" fill="currentColor" stroke="none"/>
+          </svg>
+          Right edge
+        </label>
+      </div>
+    </section>
+
+    <section class="preview" aria-labelledby="lid-title">
+      <div class="heading">
+        <h2 id="lid-title">Finished lid</h2>
+        <span>200 × 140 mm</span>
+      </div>
+      <div class="board">
+        <div class="grid" aria-hidden="true"></div>
+        <div class="registration" aria-hidden="true"></div>
+        <div class="lid">
+          <div class="orientation hinge" aria-hidden="true">Hinge</div>
+          <div class="orientation catch" aria-hidden="true">Catch</div>
+          <div class="placement left" aria-hidden="true"></div>
+          <div class="placement right" aria-hidden="true"></div>
+          <canvas id="match" width="1000" height="700" role="img" aria-label="Bookmatched lid"></canvas>
+          <div class="guides" id="guides" hidden aria-hidden="true">
+            <svg viewBox="0 0 200 140" fill="none">
+              <g id="marks">
+                <path id="lines" vector-effect="non-scaling-stroke"/>
+                <circle id="knot-a" r="3.8" vector-effect="non-scaling-stroke"/>
+                <circle id="knot-b" r="3.8" vector-effect="non-scaling-stroke"/>
+              </g>
+              <use href="#marks"/>
+            </svg>
+            <span id="height-mark"></span>
+            <span id="knot-mark"></span>
+            <span id="band-mark"></span>
+          </div>
+        </div>
+      </div>
+      <div class="checking heading">
+        <h2>Ruler checks</h2>
+        <label class="switch">
+          Show on lid
+          <input type="checkbox" id="toggle" aria-controls="guides">
+          <span aria-hidden="true"></span>
+        </label>
+      </div>
+      <dl class="checks">
+        <div>
+          <dt>
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M7 4h26M20 4v21m-4-4 4 4 4-4"/>
+              <circle cx="20" cy="32" r="4"/>
+            </svg>
+            Hinge to knot centres
+          </dt>
+          <dd><strong id="height"></strong> mm</dd>
+        </div>
+        <div>
+          <dt>
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="5" cy="20" r="4"/><circle cx="35" cy="20" r="4"/>
+              <path d="M12 20h16m-4-4 4 4-4 4m-8-8-4 4 4 4"/>
+            </svg>
+            Between knot centres
+          </dt>
+          <dd><strong id="knots"></strong> mm</dd>
+        </div>
+        <div>
+          <dt>
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M2 4c8 15 8 17 0 32M38 4c-8 15-8 17 0 32" stroke-width="3.7"/>
+              <path d="M11 20h18m-4-4 4 4-4 4m-10-8-4 4 4 4"/>
+            </svg>
+            Band centres at half-height
+          </dt>
+          <dd><strong id="bands"></strong> mm</dd>
+        </div>
+      </dl>
+      <div class="sr-only" role="status" id="plan"></div>
+    </section>
+
+    <section class="save" aria-label="Press note">
+      <button id="download" type="button" aria-describedby="summary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/>
+        </svg>
+        Download press note
+        <span>.txt</span>
+      </button>
+      <p id="summary"></p>
+    </section>
+  </main>
+  <noscript>Enable JavaScript to draw the bookmatch and save your note.</noscript>
+</body>
+</html>

@@ -1,0 +1,126 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { withBrowser, settle } from '../research/browser.mjs'
+
+const home=new URL('../gallery/index.html',import.meta.url)
+
+async function catalogue(page){
+  return page.evaluate(()=>{
+    const rows=[...document.querySelectorAll('#cases .number')]
+    const split=rows.filter(item=>{
+      const range=document.createRange()
+      range.selectNodeContents(item)
+      return new Set([...range.getClientRects()].map(r=>Math.round(r.y))).size>1
+    }).map(item=>item.textContent)
+    const visible=element=>{
+      const rect=element.getBoundingClientRect()
+      return rect.top>=0&&rect.bottom<=innerHeight&&rect.left>=0&&rect.right<=innerWidth&&rect.width>0
+    }
+    const target=document.querySelector('#cases [aria-pressed=true]')
+    const r=target.getBoundingClientRect()
+    const box=document.querySelector('#cases').getBoundingClientRect()
+    const inside=visible(target)&&r.top>=box.top-1&&r.bottom<=box.bottom+1
+    const controls=['#name','#open','#round'].filter(id=>!visible(document.querySelector(id)))
+    return {split,inside,controls,overflow:document.documentElement.scrollWidth>innerWidth}
+  })
+}
+
+const expected={split:[],inside:true,controls:[],overflow:false}
+for(const engine of ['chromium','firefox','webkit']){
+  test(engine+' wide catalogue keeps numbers, selected row and next controls readable', async()=>{
+    await withBrowser(engine,async browser=>{
+      const page=await browser.newPage({viewport:{width:768,height:900},reducedMotion:'reduce',locale:'ko-KR'})
+      page.setDefaultTimeout(5000)
+      const item=key=>page.locator('#cases [data-id="'+key+'"]')
+      for(const [width,height] of [[761,740],[768,900],[980,768],[981,760],[1100,800],[1280,800],[1440,900]]){
+        const where=engine+' '+width
+        await page.setViewportSize({width,height})
+        await page.goto(home.href+'?case=y&round=2&from='+width)
+        await settle(page)
+        assert.deepEqual(await catalogue(page),expected,where+' direct')
+        await item('cinema').click()
+        await item('y').click()
+        await settle(page)
+        assert.deepEqual(await catalogue(page),expected,where+' click')
+        // Finish the page scroll before starting the keyboard path. Two frames
+        // alone do not imply that a native End scroll has finished.
+        await item('y').focus()
+        await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight))
+        await settle(page)
+        await page.keyboard.press('Shift+Tab')
+        assert.ok(await item('x').evaluate(el=>document.activeElement===el))
+        await page.keyboard.press('Enter')
+        await settle(page)
+        assert.deepEqual(await catalogue(page),expected,where+' enter')
+        assert.ok(await item('x').evaluate(el=>document.activeElement===el))
+        await page.keyboard.press('Tab')
+        assert.ok(await item('y').evaluate(el=>document.activeElement===el))
+        await page.keyboard.press('Enter')
+        await settle(page)
+        assert.deepEqual(await catalogue(page),expected,where+' next')
+      }
+      await page.close()
+    })
+  })
+  test(engine+' quick keyboard changes finish at the new case and permit further scrolling',async()=>{
+    await withBrowser(engine,async browser=>{
+      const page=await browser.newPage({viewport:{width:761,height:740},reducedMotion:'reduce',locale:'ko-KR'})
+      await page.goto(home.href+'?case=y&round=2')
+      await settle(page)
+      const item=key=>page.locator('#cases [data-id="'+key+'"]')
+      // Test activation while a previous native page scroll is still in progress.
+      for(const immediate of [true,false]){
+        await page.evaluate(()=>window.scrollTo(0,0))
+        await item('y').focus()
+        await page.keyboard.press('End')
+        if(!immediate)await settle(page)
+        await page.keyboard.press('Shift+Tab')
+        await page.keyboard.press('Enter')
+        assert.ok(await item('x').evaluate(el=>document.activeElement===el&&el.getAttribute('aria-pressed')==='true'))
+        await page.keyboard.press('Tab')
+        await page.keyboard.press('Enter')
+        // Observe through the short native End animation in all three engines.
+        await page.waitForTimeout(500)
+        await settle(page)
+        assert.ok(await item('y').evaluate(el=>document.activeElement===el&&el.getAttribute('aria-pressed')==='true'))
+        assert.deepEqual(await catalogue(page),expected)
+        await page.keyboard.press('End')
+        await page.waitForFunction(()=>document.querySelector('#intro').getBoundingClientRect().top<0,null,{timeout:3000})
+        await page.waitForTimeout(500)
+        assert.ok(await page.evaluate(()=>scrollY>140))
+      }
+      await page.close()
+    })
+  })
+  test(engine+' the results link works in the small header without hiding the method',async()=>{
+    await withBrowser(engine,async browser=>{
+      const page=await browser.newPage({viewport:{width:320,height:640},reducedMotion:'reduce',locale:'ko-KR'})
+      page.setDefaultTimeout(5000)
+      for(const width of [320,360,390,430,431]){
+        await page.setViewportSize({width,height:640})
+        await page.goto(home.href+'?case=y&round=2&from='+width)
+        const link=page.getByRole('link',{name:'검증 기록'})
+        assert.ok(await link.isVisible(),engine+' '+width)
+        assert.equal(await page.locator('header').evaluate(el=>el.offsetHeight<=76&&el.scrollWidth<=el.clientWidth),true)
+        const method=page.getByRole('button',{name:'연구 방법'})
+        assert.equal(await method.isVisible(),true)
+        await link.click()
+        await settle(page)
+        assert.equal(new URL(page.url()).hash,'#findings')
+        const rect=await page.locator('#decision-title').boundingBox()
+        assert.ok(rect.y>=0&&rect.y+rect.height<=640)
+        assert.equal(await page.locator('#trial-context').innerText(),'Hushwell Cases · 두 번째 비교')
+        await page.getByRole('button',{name:'다른 실험 선택'}).click()
+        assert.equal(await page.evaluate(()=>document.activeElement.dataset.id),'y')
+        assert.equal(await page.locator('#case-menu').getAttribute('aria-expanded'),'true')
+        await page.keyboard.press('Escape')
+        assert.equal(await page.evaluate(()=>document.activeElement.id),'case-menu')
+        await page.goBack()
+        await settle(page)
+        assert.equal(await page.locator('#cases [aria-pressed=true]').getAttribute('data-id'),'y')
+        assert.equal(await page.locator('#round').inputValue(),'2')
+      }
+      await page.close()
+    })
+  })
+}

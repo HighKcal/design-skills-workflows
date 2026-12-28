@@ -13,13 +13,17 @@ import { views } from '../runs/0003/checks/fair.mjs'
 import { storyUI,choose } from '../runs/0004/checks/story.mjs'
 import { objectUI } from '../runs/0004/checks/objects.mjs'
 import { prepareSheet } from '../runs/0004/checks/object-scenes.mjs'
+import { connect } from '../runs/0005/checks/sites.mjs'
+import { choose as setOptions } from '../runs/0005/checks/observe.mjs'
+import { goals } from '../runs/0005/checks/facts.mjs'
 
 const web=fileURLToPath(new URL('../',import.meta.url))
 const gallery=new URL('../gallery/index.html',import.meta.url)
 const devices=[['desktop',1440,900],['mobile',390,844]]
 const tasks=[
   ['cinema','0001',1],['print','0001',1],['journal','0002',2],['stock','0002',2],
-  ['theatre','0003',2],['fair','0003',2],['story','0004',2],['objects','0004',2]
+  ['theatre','0003',2],['fair','0003',2],['story','0004',2],['objects','0004',2],
+  ['x','0005',2],['y','0005',2]
 ]
 
 async function checkLinks(page) {
@@ -147,6 +151,14 @@ for(const engine of ['chromium','firefox','webkit']){
                     const ui=await objectUI(real)
                     await prepareSheet(ui)
                     assert.ok(await ui.save.isEnabled())
+                  }
+                  if(id==='0005'){
+                    const pair=key+n
+                    const ui=await connect(real,real.url(),pair)
+                    for(const step of ['flow','handoff']){
+                      const target=goals(pair)[step]
+                      assert.deepEqual((await setOptions(real,ui,pair,target)).key,target)
+                    }
                   }
                   await real.close()
                 }

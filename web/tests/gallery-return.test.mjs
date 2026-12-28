@@ -10,7 +10,9 @@ const cases=[
   {key:'stock',run:'0002',round:1,start:'',version:2},
   {key:'theatre',run:'0003',round:1,start:'',version:1},
   {key:'story',run:'0004',round:2,start:'',version:1},
-  {key:'objects',run:'0004',round:1,start:'',version:0}
+  {key:'objects',run:'0004',round:1,start:'',version:0},
+  {key:'x',run:'0005',round:2,start:'',version:1},
+  {key:'y',run:'0005',round:1,start:'',version:0}
 ]
 for(const engine of ['chromium','firefox','webkit']){
   test(engine+' gallery controls and loaded page agree on return',async()=>{

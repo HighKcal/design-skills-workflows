@@ -24,7 +24,8 @@ const replayCases={
   '0001':{cinema:/작품/,print:/견적/},
   '0002':{journal1:/그림/,journal2:/그림/,stock1:/담을/,stock2:/담을/},
   '0003':{theatre1:/자란/,theatre2:/자란/,fair1:/선택한/,fair2:/선택한/},
-  '0004':{story1:/비친 눈/,story2:/산책할/,objects1:/수업지/,objects2:/메모/}
+  '0004':{story1:/비친 눈/,story2:/산책할/,objects1:/수업지/,objects2:/메모/},
+  '0005':{x1:/물고기/,x2:/준비할/,y1:/옹이/,y2:/맞댈/}
 }
 
 for(const [id,tasks] of Object.entries(replayCases))test('portable replay '+id+' has one neutral page per pair',async()=>{
@@ -45,7 +46,7 @@ for(const [id,tasks] of Object.entries(replayCases))test('portable replay '+id+'
           const question=await page.getByRole('heading',{level:2}).innerText()
           assert.match(question,pattern)
           assert.match(await page.title(),/새 렌더링/)
-          const count=id==='0004'&&task.startsWith('objects')?6:7
+          const count=id==='0005'?10:id==='0004'&&task.startsWith('objects')?6:7
           for(let i=1;i<=count;i++){
             await settle(page)
             assert.equal(await page.locator('#page').innerText(),i+' / '+count)

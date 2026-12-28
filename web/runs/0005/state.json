@@ -1,0 +1,28 @@
+{
+  "stage": "closed",
+  "id": "0005",
+  "inputs": {
+    "brief": "ce105f0b2637f515877ffda187f662729f8efccf0b92d4341ead8587d85ecb97",
+    "bench": "c7c764630d669fabcbda50e35a5a5699863cf1566275429f8dd7f50b23c1d8cb",
+    "draft": "e211ef9057c758f6be7486d3594d18203dd678fe3e0f68f25c52c0c7ac01b027"
+  },
+  "baseline": null,
+  "started": "2026-12-28T02:35:34.928759+00:00",
+  "preview": "0b8c6c17d140464fe5cec0757bc32d61e3d76a73f6c6171f574f308022821c35",
+  "outputs": {
+    "after/out": "8517310bcbe910e34a58078afa36c956d0439780b5f5a6c0e7a54d0d888a0ee9",
+    "after/views": "a53d9893a2f9baf504729f19ac73b4346b2af2448b498e65501da227eac87788",
+    "before/out": "89e5f7fdd9fe79414955c4939546fe59dbc9007d7ea1b4ab2a47cdd4fe305256",
+    "before/views": "b032168f5b6e2622e280cd1cdfbb4afe8dc3906e8d5c5f7077b3f51a7445717e",
+    "pair": "0c8a236ec2923aa2e6d2e932f239c5348b53ab1db306df3607fa06ac760b6c75"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "d366034a989cfa490658a603c93f556c9d69d529c5a016bf98a7cf3a3134be8c",
+  "decision": "hold",
+  "reason": "runs/0005/review.md와 checks/ledger.py의 원표 152건에서 후보 A의 사용 장면 지지는 헤엄집 세 칸에 모였고 첫인상 두 칸은 기준 B였다. 후보 세 곳에서 복귀 후 표시가, 한 곳은 파일도 달랐다. 후보 네 곳 모두 WebKit에서 방향키 이동 뒤 다음 키의 대상을 구별할 수 없었다.",
+  "next": "화면을 보는 순서와 근거를 쓰는 순서를 분리해 평가를 검증한다. 남겨 둔 원본 밖에서 뒤로 가기와 초점 수리를 대조하고 새 의뢰의 제작 지침으로 전이되는지 시험한다.",
+  "ended": "2026-12-28T04:51:41.229377+00:00"
+}

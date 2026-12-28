@@ -1,0 +1,90 @@
+{
+  "x": {
+    "purpose": "동네 이웃이 창가에 걸 우산천 물고기 발을 골라 조립할 친구에게 한 가지를 전합니다.",
+    "flow": [
+      [
+        "look",
+        "어떤 곳이고 무엇에 눈이 가나요? 첫 화면의 인상과 근거, 예상한 첫 행동과 아직 모르는 점을 말해 주세요."
+      ],
+      [
+        "use",
+        "집에 고리 여섯 개짜리 봉이 있어요. 길에서 볼 때 왼쪽 둘째와 셋째 주홍 물고기가 첫째보다 낮게 달려 서로 입을 마주 보게 해 주세요. 어떤 무늬와 봉을 골랐나요? 다른 무늬 하나와 어느 자리에서 어떻게 구별했는지 화면 근거를 짚어 주세요. 아직 파일은 받지 마세요."
+      ],
+      [
+        "use",
+        "그 무늬를 그대로 더 긴 봉에 걸어 보세요. 봉 길이, 양 끝 물고기의 색·머리 방향·높이와 색별·끈 길이별 준비 수량을 짚고 무엇이 바뀌거나 이어졌는지 설명해 주세요. 아직 파일은 받지 마세요."
+      ],
+      [
+        "use",
+        "처음 고른 조합으로 돌려 주세요. 화면에서 봉 길이와 무늬, 맨 끝 두 자리의 색·머리 방향·높이가 어떻게 보이나요? 파일은 아직 받지 마세요."
+      ],
+      [
+        "receive",
+        "이제 그 한 가지 기록을 받아 화면과 대조해 주세요. 봉과 무늬, 왼쪽 처음 세 자리와 맨 끝 두 자리의 색·방향·끈 길이를 짚어 주세요. 화면과 다르거나 파일에서 알 수 없는 부분, 파일이 도착하지 않은 경우는 밝혀 주세요."
+      ],
+      [
+        "first",
+        "첫 화면을 다시 보세요. 처음의 인상과 사용한 뒤의 인상은 어떤가요? 고르고 돌아올 때 시선을 이끌거나 방해한 장면과 근거를 남겨 주세요."
+      ]
+    ],
+    "handoff": [
+      [
+        "look",
+        "다른 사람이 보던 화면입니다. 무엇을 하던 중인 것 같나요? 남아 있는 결과가 있다면 무엇인가요? 보이는 근거와 아직 모르는 점을 적어 주세요."
+      ],
+      [
+        "use",
+        "고른 것을 유지해 주세요. 화면에서 이대로 만들 무늬와 봉, 색과 길이별 준비량을 알아봐 주세요. 왼쪽 끝과 오른쪽 끝 물고기의 색과 머리 방향, 높이를 비교해 주세요. 근거 위치와 불확실한 점을 적어 주세요. 파일은 아직 받지 마세요."
+      ],
+      [
+        "receive",
+        "그대로 조립 기록을 받으세요. 어느 쪽에서 보며 무엇을 얼마나 준비하고 왼쪽부터 끝까지 어떻게 달면 될까요? 파일의 무늬와 봉 길이, 자리별 색과 머리 방향, 끈 길이를 짚고 화면과 다른 점이나 파일에서 알 수 없는 것이 있으면 밝혀 주세요."
+      ]
+    ],
+    "note": "동네 친구가 조립을 부탁했습니다. 이 파일만 보고 만들 것의 이름과 크기, 필요한 재료와 수량, 바라보는 쪽과 시작하는 곳, 모든 자리의 색·머리 방향·끈 길이를 순서대로 짚어 주세요. 파일에서 알 수 없는 것은 따로 밝혀 주세요."
+  },
+  "y": {
+    "purpose": "A veneer matcher tries two leaves on a box lid and passes one job to the person at the press.",
+    "flow": [
+      [
+        "look",
+        "What is this for, and what stands out? Give your first impression, the visual evidence, the first thing you would try and what you still cannot tell."
+      ],
+      [
+        "use",
+        "Looking at a single leaf with the hinge at the top, a customer remembers the band bowing to the right at mid-height and the knot closer to the catch than to the hinge. Find that sleeve and bring the two band centres as close together as possible halfway down the lid. Which sleeve and edge did you choose? Point to what you saw, including how you distinguished it from a near alternative. Do not download yet."
+      ],
+      [
+        "use",
+        "With the same sleeve, try the other joining edge. How are the leaves laid out and what are all the ruler readings? Give specific evidence of what changed and what stayed put. Do not download yet."
+      ],
+      [
+        "use",
+        "Restore your first choice. What is set now? Identify the sleeve and the position of leaf 1 from the screen and report the three ruler readings with their meaning. Do not download yet."
+      ],
+      [
+        "receive",
+        "Download this job and compare the note to the screen. Which sleeve, leaf positions and ruler readings are in the file? Say what is different, what you cannot verify, or if no file arrived."
+      ],
+      [
+        "first",
+        "Look at the first screen again. What impression remains? Describe how a particular visual detail helped or hindered you while changing the job and coming back."
+      ]
+    ],
+    "handoff": [
+      [
+        "look",
+        "Someone left this page open. What were they doing and what seems to be set now? Point to evidence and distinguish anything you cannot tell."
+      ],
+      [
+        "use",
+        "Keep the current selection. From the screen, identify the sleeve and the joining edge, where leaf 1 goes, and the three ruler checks. Describe where the knots and the band sit on the lid. Give the specific evidence you used and mention any uncertainty. Do not download yet."
+      ],
+      [
+        "receive",
+        "Download the current press note without changing anything. From that file, how would you lay out the two leaves? Identify the sleeve, the edge to join, the finished size, the orientation and the three checks with units. Point out any difference from the screen or anything the file leaves unclear."
+      ]
+    ],
+    "note": "You are at the press with only this note. Which sleeve should you open? Talk through laying out both leaves, including the finished size and orientation. Where would you put a ruler, and what readings does the job call for? State what the file leaves unclear."
+  }
+}

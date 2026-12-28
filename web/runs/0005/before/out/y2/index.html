@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fcfbf7">
+  <title>Veneer bookmatch · Hushwell Cases</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <main class="workspace">
+    <header>
+      <svg class="mark" viewBox="0 0 44 44" aria-hidden="true">
+        <defs>
+          <g id="half">
+            <path fill="currentColor" d="M1 3H21V41H1Z"/>
+            <g fill="none" stroke="#fcfbf7" stroke-width="1.6">
+              <path d="M2 2c0 7 6 11 6 19S2 33 2 42M8 2c1 8 5 10 5 19S9 33 8 42M15 2c0 6 3 11 3 19s-3 14-3 21"/>
+              <path d="M1 13q6 8 0 16"/>
+            </g>
+          </g>
+        </defs>
+        <use href="#half"/>
+        <use href="#half" transform="translate(44 0) scale(-1 1)"/>
+      </svg>
+      <span class="wordmark">Hushwell Cases</span>
+      <h1>Veneer bookmatch</h1>
+    </header>
+
+    <section class="choices" aria-label="Bookmatch settings">
+      <div class="sleeves">
+        <div class="section-title">
+          <h2 id="sleeve-heading"><span>Choose a </span>sleeve</h2>
+          <p>Leaf 1 <span>·</span> Olive ash <span>·</span> 100 × 140 mm</p>
+        </div>
+        <div class="swatches" role="radiogroup" aria-labelledby="sleeve-heading"></div>
+      </div>
+      <div class="joining">
+        <h2 id="edge-heading">Join leaf 1</h2>
+        <div class="edges" role="radiogroup" aria-labelledby="edge-heading">
+          <label>
+            <input type="radio" name="edge" value="left">
+            <span class="edge">
+              <svg viewBox="0 0 22 24" aria-hidden="true">
+                <path d="M6 2h12v20H6z" stroke-width="1.4"/>
+                <path d="M4 2v20" stroke-width="3"/>
+              </svg>
+              Left edge
+            </span>
+          </label>
+          <label>
+            <input type="radio" name="edge" value="right" checked>
+            <span class="edge">
+              <svg viewBox="0 0 22 24" aria-hidden="true">
+                <path d="M16 2H4v20h12z" stroke-width="1.4"/>
+                <path d="M18 2v20" stroke-width="3"/>
+              </svg>
+              Right edge
+            </span>
+          </label>
+        </div>
+        <p class="layup" id="layup"></p>
+      </div>
+    </section>
+
+    <section class="result" aria-labelledby="result-heading">
+      <div class="preview-heading">
+        <div class="section-title">
+          <h2 id="result-heading">Finished lid <span id="current-sleeve"></span></h2>
+          <p>200 × 140 mm</p>
+        </div>
+        <label class="guides-control">
+          <input type="checkbox" role="switch" id="guides" aria-label="Show guides" aria-controls="dimensions">
+          <span><span class="guides-text"><span>Show </span>guides</span><span class="toggle"></span></span>
+        </label>
+      </div>
+      <div class="bench">
+        <figure class="lid">
+          <div class="hinge orientation">Hinge</div>
+          <div class="wood">
+            <canvas width="1200" height="840" id="match" role="img"></canvas>
+            <div class="seam"></div>
+            <div id="dimensions" aria-hidden="true" hidden>
+              <div class="dimension vertical" id="drop"><span></span></div>
+              <div class="dimension horizontal" id="spacing"><span></span></div>
+              <div class="dimension horizontal" id="bands"><span></span></div>
+            </div>
+          </div>
+          <figcaption>
+            <span id="left-leaf"></span>
+            <span class="orientation">Catch</span>
+            <span id="right-leaf"></span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <section class="checks" aria-labelledby="checks-heading">
+        <h2 id="checks-heading">Ruler checks</h2>
+        <dl>
+          <div>
+            <dt>Hinge to knots</dt>
+            <dd><span id="hinge-reading"></span> mm</dd>
+          </div>
+          <div>
+            <dt>Knot spacing</dt>
+            <dd><span id="knot-reading"></span> mm</dd>
+          </div>
+          <div>
+            <dt>Band<span class="long"> spacing</span><span class="short">s</span> at 70 mm</dt>
+            <dd><span id="band-reading"></span> mm</dd>
+          </div>
+        </dl>
+      </section>
+      <p class="sr-only" id="description" aria-live="polite" aria-atomic="true"></p>
+    </section>
+
+    <div class="export">
+      <button type="button" id="download">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+        </svg>
+        Download press note <span>.txt</span>
+      </button>
+      <p role="status" id="notice"></p>
+    </div>
+  </main>
+</body>
+</html>

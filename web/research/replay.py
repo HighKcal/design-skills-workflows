@@ -34,11 +34,17 @@ QUESTIONS = {
         "objects1": ("Saturday paper cuts · 첫 비교", "사진에서 찾은 무늬와 수업지에 넣을 자료를 어느 쪽에서 맞춰 보기 쉽나요?"),
         "objects2": ("Saturday paper cuts · 두 번째 비교", "사진 한 장을 바꾸고 남아 있는 메모를 대조할 때 어느 쪽이 덜 헷갈리나요?"),
     },
+    "0005": {
+        "x1": ("헤엄집 · 첫 비교", "창가의 물고기 방향과 높이를 보고 무늬를 고를 때 어느 쪽에서 구별하기 쉽나요?"),
+        "x2": ("헤엄집 · 두 번째 비교", "무늬를 바꾼 뒤 그림과 준비할 수량을 어느 쪽에서 대조하기 쉽나요?"),
+        "y1": ("Hushwell Cases · 첫 비교", "무늬목 한 장에서 본 옹이와 띠가 완성한 뚜껑에서 어떻게 보일지 어느 쪽에서 짐작하기 쉽나요?"),
+        "y2": ("Hushwell Cases · 두 번째 비교", "맞댈 변을 바꿨을 때 잎의 위치와 치수를 어느 쪽에서 함께 읽기 쉽나요?"),
+    },
 }
 
 
 def check_script(identifier: str, task: str) -> tuple[str, ...]:
-    if identifier == "0004":
+    if identifier in {"0004", "0005"}:
         return "capture.mjs", task
     if identifier in {"0002", "0003"}:
         return task[:-1] + ".mjs", task
@@ -75,9 +81,8 @@ def render(identifier: str) -> Path:
     output = workspace(identifier)
     print("새 렌더링 •", output.relative_to(lab.ROOT), flush=True)
     tasks = QUESTIONS[identifier]
-    # The fourth experiment captures its first four screens and the
-    # corresponding masked still in one pass. Never rewrite a historical view.
-    if identifier != "0004":
+    # Later experiments take all their own views in one pass.
+    if identifier not in {"0004", "0005"}:
         for side in ("before", "after"):
             for task in tasks:
                 node("research/capture.mjs", run / side / "out" / task, output / side / "views" / task)

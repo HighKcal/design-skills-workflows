@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfaf3">
+  <title>우산천 물고기 발 · 헤엄집</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./main.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M12 6c-3-2-6.2-2.6-10-1.8V19c4.1-.9 7 0 10 1.6 3.1-1.8 6-2.4 10-1.6V4.2c-3.9-.8-7-.2-10 1.8v14.6M5 8.5l3.8.8M5 12l3.8.8"/>
+      </symbol>
+      <symbol id="eye" viewBox="0 0 24 24">
+        <path d="M1.5 12c1.8-3 5.4-7 10.5-7s8.7 4 10.5 7c-1.8 3-5.5 7-10.5 7S3.3 15 1.5 12Z"/>
+        <circle cx="12" cy="12" r="3.4"/>
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24">
+        <path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/>
+      </symbol>
+      <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 2.5v13m-5-5 5 5 5-5M3 15.5V19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3.5"/>
+      </symbol>
+      <symbol id="fish" viewBox="0 0 40 24">
+        <path fill="currentColor" d="M1 12.5C2 8.3 7 3.2 14.7 3.2c5.8 0 10.8 3.3 14.5 6.2C32.9 7.3 37.2 3.3 39 4q.7.4-1.9 8Q39.7 19.4 39 20q-1.9 1.2-9.9-5.3c-4.8 4.1-10.5 6.5-15 6.3C8.1 20.7 2 16.8 1 12.5"/>
+        <circle cx="8.9" cy="11.2" r="2.1" fill="#fffdf8"/>
+        <path d="M14 6q4 6.4 0 12" stroke="#fffdf8" stroke-width="1.35" fill="none"/>
+      </symbol>
+      <symbol id="string" viewBox="0 0 40 28">
+        <g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2.8 22c2 0 4.6-1.9 6-4.1C11 14.1 11.5 7.8 9 7c-2.9-1-6 5.2-2 9.5C12.3 22.4 20 12 22.6 8c3.2-4.9 7.2-5.3 8.2-1.7 1.5 5.6-7.2 10-10.7 12.7-3.8 3-2.7 6.6 2.2 5.1C26.9 22.7 31.4 14 37 14"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+  <header class="masthead">
+    <div class="page-width header-content">
+      <div class="identity">
+        <svg class="brand" viewBox="0 0 163 48" role="img" aria-label="헤엄집">
+          <g fill="currentColor">
+            <path d="M2 27C3 21 13 14 22 14c7 0 13 3 18 8q11-9 13-8c2 2-1 9-3 13 2 4 5 12 3 13q-3 1-13-7c-7 6-13 8-20 7C11 39 4 33 2 27Z"/>
+            <path d="M19 13q6-9 9-9 2 1 3 9l-1 4-13-1M16 38q5 7 9 7l3-7"/>
+            <circle cx="4" cy="12" r="2.8"/><circle cx="11.3" cy="5" r="2"/>
+          </g>
+          <circle cx="14.2" cy="25" r="2.8" fill="#fcfaf3"/>
+          <g stroke-linecap="round" fill="none">
+            <path d="M24 19q6 8 0 16" stroke="#fcfaf3" stroke-width="2.1" stroke-dasharray="2 4"/>
+            <g stroke="currentColor" stroke-width="5.2" stroke-linejoin="round">
+              <path d="M68 8h5m-10 7h15m-7.4 6c-9.7.1-10.1 15 .1 15C80 36 80 21 70.6 21Zm7.4 5h6m.3-17v31m7-33v35"/>
+              <path d="M107 9c-10.8.2-10.8 15.4.1 15.4S117.9 8.8 107 9Zm8.8 7.4h8m.2-9.4v18M102.3 30l21.5-.1.2 11.5-21.9.1Z"/>
+              <path d="M133 10h16m-7.8 1q-.1 8.7-9.7 13m9.4-8 9 7.5m7.4-16.3V24M136 29v12.3h21.4V29M137 35h20"/>
+            </g>
+          </g>
+        </svg>
+        <span>동네 바느질 모임</span>
+      </div>
+      <button class="guide-button" type="button" aria-haspopup="dialog" aria-controls="guide">
+        <svg class="icon" aria-hidden="true"><use href="#book"/></svg>만드는 법
+      </button>
+    </div>
+  </header>
+
+  <main class="page-width studio">
+    <section class="intro">
+      <h1>우산천 물고기 발<svg viewBox="0 0 43 39" aria-hidden="true">
+        <path d="M6 20 11 4M17 25 32 11M22 34l16-3" stroke="#ed5b3f" stroke-width="5" fill="none" stroke-linecap="round"/>
+      </svg></h1>
+      <p>비를 막아 주던 우산천이 창가에서 헤엄쳐요.</p>
+    </section>
+
+    <figure class="window">
+      <div id="landscape" aria-hidden="true"></div>
+      <figcaption>
+        <svg class="icon" aria-hidden="true"><use href="#eye"/></svg>
+        길에서 본 모습
+        <span class="sr-only" id="description"></span>
+      </figcaption>
+      <button class="zoom" aria-haspopup="dialog" aria-controls="preview" aria-label="완성 모습과 자리별 순서 크게 보기" type="button">
+        <span class="circle-button">
+          <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
+        </span>
+      </button>
+    </figure>
+
+    <div class="choices">
+      <fieldset>
+        <legend>봉 길이</legend>
+        <div id="sizes" class="options"></div>
+      </fieldset>
+      <fieldset>
+        <legend>무늬</legend>
+        <div id="patterns" class="options"></div>
+      </fieldset>
+    </div>
+
+    <section class="materials" aria-labelledby="supplies-title">
+      <div class="materials-heading">
+        <h2 id="supplies-title">준비물</h2>
+        <span>물고기 한 마리 8cm</span>
+      </div>
+      <dl id="supplies"></dl>
+      <a class="save" id="save" download>
+        <svg class="icon" aria-hidden="true"><use href="#download"/></svg>
+        조립 메모 내려받기<span>TXT</span>
+      </a>
+    </section>
+    <span class="sr-only" role="status" id="status"></span>
+  </main>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-head">
+      <h2 id="guide-title">물고기 발 만드는 법</h2>
+      <button class="circle-button" type="button" autofocus aria-label="닫기">
+        <svg class="icon" aria-hidden="true"><use href="#cross"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p>헤엄집은 비 오는 날 뒤집어진 우산을 모으는 동네 바느질 모임이에요. 우산천에서 8cm 길이로 오려 낸 양면 물고기와 끈을 준비했어요.</p>
+      <ol class="steps">
+        <li><strong>봉과 무늬를 골라요.</strong>길에서 창을 바라본 모습이에요. 고리가 네 개보다 많으면 왼쪽 첫 자리부터 무늬가 되풀이돼요.</li>
+        <li><strong>조립 메모를 내려받아요.</strong>메모에 적힌 수량만큼 청록과 주홍 물고기, 10cm와 20cm 끈을 각각 꺼내요.</li>
+        <li><strong>맨 왼쪽 고리부터 차례로 달아요.</strong>고리 하나에 끈 하나, 물고기 한 마리씩 달아요. 머리 방향이 다르면 물고기를 뒤집어 주세요.</li>
+      </ol>
+    </div>
+  </dialog>
+
+  <dialog id="preview" aria-labelledby="preview-title">
+    <div class="dialog-head">
+      <h2 id="preview-title"></h2>
+      <button class="circle-button" type="button" autofocus aria-label="닫기">
+        <svg class="icon" aria-hidden="true"><use href="#cross"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <div id="detail" aria-hidden="true"></div>
+      <h3>길에서 창을 바라보며 왼쪽부터</h3>
+      <ol id="assembly"></ol>
+    </div>
+  </dialog>
+</body>
+</html>

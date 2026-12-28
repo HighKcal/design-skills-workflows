@@ -1,0 +1,15 @@
+I match veneer for the box lids at Hushwell Cases. Customers remember the sweep of the grain and where the little knot sat. They rarely remember a sleeve number. I'd like a small web app in English where I can recognise a sleeve from its single-leaf tracing and try the bookmatch before I take the leaves out. I usually work at a desk but sometimes all I have by the press is my phone.
+
+Each sleeve holds two consecutive leaves of olive ash, each 100 mm wide by 140 mm high. Leaf 1 stays face up as traced, hinge at the top and catch at the bottom. I can use its left or right long edge as the centre seam. Treat leaf 2 as a perfect reflection across that edge. There's no gap or trimming.
+
+Here are my tracings of leaf 1. All measurements are in mm from the top left, x to the right and y down. The sweeping dark band is about 10 mm wide. The five readings track its centre x at y = 0, 35, 70, 105 and 140. The last two numbers locate the centre of the pin knot.
+
+Sleeve    Band x readings    Knot x y
+F17       29 55 74 40 24      33  32
+F18       23 48 74 41 28      67 108
+F27       77 59 26 55 73      33  32
+F28       71 57 26 45 76      67 108
+
+Let me change the sleeve or the joining edge independently and see the finished lid and our three ruler checks as I go. We check the distance down from the hinge to the knot centres, the distance between the knot centres and the distance between the band centres halfway down the lid.
+
+The presser gets just a downloaded .txt file for one lid. Include the sleeve, finished width and height, which way the hinge goes, where leaf 1 sits, which of its edges to join, how to lay leaf 2 and all three checks in mm. I'd like to go straight on to the next lid after saving the note. The tool needs to work offline.

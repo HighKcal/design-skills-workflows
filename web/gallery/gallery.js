@@ -87,7 +87,7 @@ const cases=[
     ]
   },
   {
-    key:'story',name:'손가락으로 걷는 저녁',scope:'산책 소식지',run:'0004',brief:'story/brief',
+    key:'story',name:'손가락으로 걷는 저녁',scope:'산책 소식지',run:'0004',brief:'story/brief.md',
     purpose:'마지막 두 장의 물에 비친 얼굴을 보고, 단짝에게 건넬 산책 제안을 골라 봅니다.',
     outcome:'기존 방식 유지',
     rounds:[
@@ -104,7 +104,7 @@ const cases=[
     ]
   },
   {
-    key:'objects',name:'Saturday paper cuts',scope:'종이 오리기 수업지',run:'0004',brief:'objects/brief',
+    key:'objects',name:'Saturday paper cuts',scope:'종이 오리기 수업지',run:'0004',brief:'objects/brief.md',
     purpose:'칼코등이의 무늬를 살피고, 두 사진의 번호와 따라 그릴 부분을 메모해 수업지로 받습니다.',
     outcome:'기존 방식 유지',
     rounds:[
@@ -117,6 +117,40 @@ const cases=[
         versions:['축소판과 큰 사진에서 수업지 번호까지 대조','무늬의 세부로 이동하고 교체 전 이름 확인'],
         comparison:'기준은 큰 사진과 수업지의 번호를 함께 보고 메모를 고칠 수 있습니다. 후보는 바꿀 사진 두 장을 확인하고 나서 새 메모를 적기 쉬웠습니다.',
         evidence:'후보에서 46.122.14의 추천 확대를 열면 구멍 하나가 거의 잘렸습니다. 4배에서 한 단계씩 줄이면서 다섯 윤곽이 모두 보이는 시점을 찾아보세요.'
+      }
+    ]
+  },
+  {
+    key:'x',name:'헤엄집',scope:'우산천 물고기 발',run:'0005',brief:'x/request.txt',
+    purpose:'창에 달 물고기의 색과 머리 방향을 보고 무늬와 길이를 고른 뒤 조립할 친구에게 순서를 전합니다.',
+    outcome:'채택 보류',
+    rounds:[
+      {
+        versions:['네 마리의 비늘과 바느질을 크게 보기','반복되는 두 자리를 보고 준비물 확인'],
+        comparison:'390px의 첫인상은 기준에 네 표, 조건을 바꿔 본 구성은 후보에 네 표였습니다. 첫 화면은 기준이 네 마리, 후보가 여섯 마리입니다. 두 안을 70cm로 맞춰서도 살펴보세요.',
+        evidence:'Chromium에서 여울 70cm를 고른 뒤 다른 페이지를 거쳐 뒤로 돌아오면 두 안 모두 물수제비 그림과 파일을 남겼습니다. 여울을 다시 눌러도 그대로였습니다.'
+      },
+      {
+        versions:['견본 네 개와 창가의 물고기 모양 비교','자리마다 화살표와 끈 길이를 짚어 확인'],
+        comparison:'후보의 그림과 여섯 칸을 대조해 물고기의 색·방향·높이를 읽을 수 있습니다. 두 폭 모두 사용 장면의 완성도에서 후보에 네 표가 모였습니다. 첫인상은 두 폭 모두 나중에 본 쪽을 골랐습니다.',
+        evidence:'70cm에서 물수제비와 물장구는 수량이 맞아도 모든 물고기의 방향이 다릅니다. 두 안 모두 Chromium에서 뒤로 돌아오자 고른 대로 파일을 받았지만 그림의 방향이 달랐습니다.'
+      }
+    ]
+  },
+  {
+    key:'y',name:'Hushwell Cases',scope:'무늬목 뚜껑 맞추기',run:'0005',brief:'y/request.txt',
+    purpose:'무늬목 두 장을 맞대어 보고, 이음선 양옆의 옹이와 결 사이 거리를 확인해 작업표를 받습니다.',
+    outcome:'채택 보류',
+    rounds:[
+      {
+        versions:['뚜껑의 치수선과 아래의 수치표 대조','단판을 크게 보고 앞면과 반사면 확인'],
+        comparison:'같은 52mm 표시가 재는 곳을 알려 준다는 의견과 나뭇결을 가린다는 의견이 갈렸습니다. 선을 켰다 끄며 양 끝이 닿는 곳을 확인해 보세요.',
+        evidence:'Chromium에서 F27 왼쪽 변을 고르고 뒤로 돌아왔을 때 두 안 모두 처음의 F17을 그렸습니다. 파일은 기준에서 F17, 후보에서 F27이었습니다.'
+      },
+      {
+        versions:['경첩과 잠금쇠를 보고 옹이 위치 짚기','강조된 번호와 네 견본으로 고른 판 확인'],
+        comparison:'390px에서 첫인상은 경첩과 잠금쇠를 그린 기준에 세 표였습니다. 사용 장면에서는 두 폭에서 여덟 표 모두 나중에 본 안을 따랐습니다.',
+        evidence:'후보는 브라우저가 복원한 선택으로 다시 그려 화면과 파일이 맞았습니다. 다만 두 안 모두 WebKit에서 방향키로 옮긴 뒤에는 다음 키가 단판과 이음 변 중 어느 쪽을 바꿀지 화면으로 구별하기 어려웠습니다.'
       }
     ]
   }
@@ -246,10 +280,11 @@ function show(){
   sizeFrame()
   $('caption').textContent=names[edition]+' · '+(edition===2?item.original:trial.versions[edition])
   $('decision').textContent=item.outcome
+  $('trial-context').textContent=item.name+(repeated(item)?' · '+$('round').options[round-1].textContent:'')
   $('comparison').textContent=trial.comparison
   $('evidence').textContent=trial.evidence
   $('sources').replaceChildren(
-    makeLink('원래 요청',folder+'frozen/brief/'+(item.brief||item.key)+'.md'),
+    makeLink('원래 요청',folder+'frozen/brief/'+(item.brief||item.key+'.md')),
     makeLink('검토 원문',folder+'review.md'),
     makeLink('판정 근거',folder+'results.md')
   )
@@ -259,17 +294,51 @@ for (const [i,item] of cases.entries()){
   b.dataset.id=item.key
   b.innerHTML='<span class="number" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span>'+
     '<span class="text"><strong>'+item.name+'</strong><small>'+item.scope+'</small></span>'+icon('forward')
-  b.onclick=()=>{foldList();updateCase(item)}
+  b.onclick=event=>{
+    foldList()
+    updateCase(item)
+    if(!narrow.matches)revealIntro(b,event.detail===0)
+  }
   $('cases').append(b)
+}
+function revealIntro(row,keyboard){
+  function reveal(){
+    if(!narrow.matches&&$('intro').getBoundingClientRect().top<0)
+      $('intro').scrollIntoView({block:'start'})
+  }
+  reveal()
+  if(!keyboard||document.activeElement!==row)return
+  // Enter can arrive before a previous End scroll has finished. Recheck on
+  // scroll end, but yield immediately to the next input or navigation.
+  const guard=new AbortController()
+  const stop=()=>guard.abort()
+  for(const name of ['keydown','wheel','pointerdown','resize','pagehide','popstate'])
+    window.addEventListener(name,stop,{capture:true,passive:true,signal:guard.signal})
+  row.addEventListener('blur',stop,{signal:guard.signal})
+  document.addEventListener('scrollend',reveal,{signal:guard.signal})
 }
 function listVisible(open){
   $('case-menu').setAttribute('aria-expanded',String(open))
   $('cases').hidden=!open
 }
+function showCurrentRow(){
+  if(narrow.matches)return
+  const list=$('cases')
+  const row=list.querySelector('[aria-pressed="true"]')
+  if(!row||list.contains(document.activeElement)&&row!==document.activeElement)return
+  // Restore only the list's own scroll position. Moving the window would
+  // interfere with #findings and a browser's restored position.
+  const rect=row.getBoundingClientRect()
+  const top=list.getBoundingClientRect().top+list.clientTop
+  const bottom=top+list.clientHeight
+  if(rect.top<top)list.scrollTop-=Math.ceil(top-rect.top)
+  else if(rect.bottom>bottom)list.scrollTop+=Math.ceil(rect.bottom-bottom)
+}
 function alignCatalogue(){
   const active=document.activeElement
   const inList=$('cases').contains(active)
   listVisible(!narrow.matches||inList)
+  showCurrentRow()
   if(!narrow.matches&&$('case-bar').contains(active)){
     $('cases').querySelector('[aria-pressed="true"]')?.focus()
   }
@@ -285,6 +354,14 @@ function stepCase(delta){
   if(!$('cases').hidden)listVisible(false)
   updateCase(item)
   rememberEntry()
+}
+$('return-cases').onclick=()=>{
+  const selected=$('cases').querySelector('[aria-pressed="true"]')
+  listVisible(true)
+  selected.focus({preventScroll:true})
+  showCurrentRow()
+  document.querySelector('.case-picker').scrollIntoView({block:'start'})
+  selected.scrollIntoView({block:'nearest'})
 }
 $('case-menu').onclick=()=>listVisible($('cases').hidden)
 $('case-prev').onclick=()=>stepCase(-1)
@@ -323,6 +400,7 @@ function restoreEntry(){
   if(['mobile','desktop'].includes(saved?.device))device=saved.device
   alignOptions()
   updateCase(item)
+  showCurrentRow()
 }
 function alignOptions(){
   $('round').value=String(round)
@@ -368,7 +446,7 @@ $('options').addEventListener('change',rememberEntry)
 restoreEntry()
 alignCatalogue()
 // Browsers can restore a select separately after the page's scripts have run.
-window.addEventListener('pageshow',()=>requestAnimationFrame(alignOptions))
+window.addEventListener('pageshow',()=>requestAnimationFrame(()=>{alignOptions();showCurrentRow()}))
 // A new #findings entry has no state yet. Back and Forward can also revisit
 // an entry with a different comparison without reloading the outer document.
 window.addEventListener('hashchange',()=>{

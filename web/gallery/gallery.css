@@ -33,11 +33,11 @@ main{display:grid;grid-template-columns:minmax(208px,22%) minmax(0,1fr);gap:5.2%
 .catalogue h2,.series{font-size:14px;font-weight:700}
 .catalogue h2{color:var(--sub)}
 #cases{border-top:1px solid var(--line);margin-top:19px}
-#cases button{display:flex;align-items:center;gap:16px;width:100%;padding:19px 2px;border-bottom:1px solid var(--line);text-align:left;position:relative}
+#cases button{display:flex;align-items:center;gap:16px;width:100%;padding:7px 2px;border-bottom:1px solid var(--line);text-align:left;position:relative}
 #cases .number,.series span,#size{font-family:"SFMono-Regular",Consolas,monospace;font-weight:500;letter-spacing:.025em;font-variant-numeric:tabular-nums}
-#cases .number{font-size:13px;color:var(--sub);align-self:start;line-height:29px}
-#cases .text{display:flex;flex-direction:column;gap:3px}
-#cases strong{font-size:18px;font-weight:700;letter-spacing:-.04em}
+#cases .number{flex:none;white-space:nowrap;font-size:13px;color:var(--sub);align-self:start;line-height:29px}
+#cases .text{min-width:0;display:flex;flex-direction:column;gap:1px}
+#cases strong{font-size:17px;font-weight:700;letter-spacing:-.04em}
 #cases small{font-size:13px;color:var(--sub)}
 #cases svg{visibility:hidden;margin-left:auto}
 #cases [aria-pressed=true]{color:var(--blue)}
@@ -76,6 +76,9 @@ iframe{position:absolute;inset:0;display:block;border:none;transform-origin:top 
 .section-title{gap:14px}
 h2{font-size:26px;font-weight:750;letter-spacing:-.04em}
 #decision{color:var(--blue);font-size:15px;font-weight:700}
+#trial-context{font-size:14px;color:var(--sub);margin-top:4px}
+#return-cases{display:flex;align-items:center;gap:8px;color:var(--blue);font-size:14px;margin-top:24px;min-height:44px;font-weight:700}
+#return-cases svg{transform:rotate(-90deg);height:17px;width:17px}
 #comparison{margin-top:14px;max-width:56em;line-height:1.85}
 #evidence{margin-top:15px;color:var(--sub);font-size:15px}
 #sources{margin-top:13px;color:var(--blue);flex-wrap:wrap;column-gap:24px;row-gap:0}
@@ -87,6 +90,11 @@ dialog::backdrop{background:#141b2d8f}
 dialog h3{font-size:17px;margin-top:23px}
 dialog p{line-height:1.85;font-size:15px;margin-top:8px;color:var(--sub)}
 dialog a{font-weight:700;font-size:15px;color:var(--blue);margin-top:20px;min-height:42px}
+@media(min-width:761px){
+  #cases{overflow-y:auto;max-height:max(180px,calc(100dvh - 214px))}
+  #cases button:focus-visible{outline-offset:-3px}
+  #intro{scroll-margin-top:18px}
+}
 @media(max-width:980px){
   body{padding-inline:3.5vw}
   main{gap:4%;grid-template-columns:185px minmax(0,1fr)}
@@ -124,7 +132,6 @@ dialog a{font-weight:700;font-size:15px;color:var(--blue);margin-top:20px;min-he
   #intro>div{display:contents}
   #intro .series,#purpose{flex-basis:100%}
   #purpose{order:4}
-  #cases .number{flex:none}
   h1{font-size:33px;line-height:1.34;margin:0;max-width:100%}
   .series,.series span{font-size:13px}
   #purpose{font-size:15px;margin-top:4px}
@@ -142,7 +149,7 @@ dialog a{font-weight:700;font-size:15px;color:var(--blue);margin-top:20px;min-he
   dialog{padding:18px 22px}
 }
 @media(max-width:430px){
-  header nav a{display:none}
+  header nav{gap:14px;font-size:13px}
   .identity{font-size:17px}
   header{flex-wrap:wrap;padding-block:6px}
   #editions{gap:12px}
@@ -163,6 +170,9 @@ dialog a{font-weight:700;font-size:15px;color:var(--blue);margin-top:20px;min-he
   #options select{font-size:13px}
 }
 @media(max-width:360px){
+  .identity{gap:7px;font-size:16px}
+  .mark{width:30px}
+  header nav{gap:11px}
   #cases .number{display:none}
   h1{font-size:29px}
 }
