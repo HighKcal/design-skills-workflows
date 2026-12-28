@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-28 05:09 UTC. **web/ · 0005 closed · hold.** 이번 재개 시점은 2026-12-28 01:04 UTC다. 기존 채택판·배포본은 없고 이번 후보도 보류했다. 다음 회차를 시작하지 않았다.
+2026-12-28 05:10 UTC. **web/ · 0005 closed · hold.** 이번 재개 시점은 2026-12-28 01:04 UTC다. 기존 채택판·배포본은 없고 이번 후보도 보류했다. 다음 회차를 시작하지 않았다.
 
 ## 결정과 근거
 
@@ -8,7 +8,7 @@
 - [W2](runs/0002/results.md) c61d25a. 기존 제품의 사용 흐름은 후보가 네 쌍 모두 다수였다. 두 제품의 첫 비교에서 통일성 열세, 첫 웹진 037의 설명과 건물 정보 겹침으로 유지했다. [검사](runs/0002/checks/README.md)에는 조작 120경로와 키보드 288경로, [수리 실험](research/grid-repair.md)이 있다.
 - [W3](runs/0003/results.md) 선확정 7fc9b77, 등록 4f649a4, 결과 bb68de2 원격 확인. [그림 판독](research/diagrams/reading.md)과 [라벨](runs/0003/frozen/bench/label-limits.md) 검증 뒤 새 그림자극 기사·편성 도구 각 두 쌍을 제작했다. 시각 검토 16명과 기술 검토 2명의 [기록](runs/0003/review.md)을 공개 전 봉인했다. 두 번째 편성 도구의 명료성은 기준 4표, 시각 완성도는 후보 4표였다. 추가 복귀 경로를 제외해도 유지다.
 - [W4](runs/0004/results.md)는 15:12 UTC 종료. 604dd01 원격 포함 확인. 산책 사진 기사 첫 쌍의 명료성, 칼코등이 수업지 둘째 쌍의 시각 완성도에서 기준이 앞섰다. 다른 두 쌍에서 후보가 더 명료했다. U+0085만 쓴 메모의 파일 수신을 제외해도 유지다. 4회차 이력과 원본 서명 일치. 준비본은 work/staging-0004로 옮겼다. 당시 제작과 검토를 모두 마쳤다.
-- [W5](runs/0005/results.md)는 04:51 UTC 종료. [제작](runs/0005/making.md) 8건, 별개 AI 검토 148건의 [판정 입력](runs/0005/review.md) 152행을 공개 전에 확정했다. 후보 A는 헤엄집의 사용 장면에서 세 칸을 지지받았다. 첫인상 두 칸은 기준 B였다. Chromium에서 복귀 시 후보 세 사이트는 그림이, 한 곳은 TXT도 선택과 달랐다. WebKit 방향키 후 초점이 보이지 않는 경로는 양쪽 네 쌍 모두에서 나왔다. [제작 지침](runs/0005/frozen/draft/web-craft/SKILL.md)은 연구용이다.
+- [W5](runs/0005/results.md)는 04:51 UTC 종료. f8a68c6 원격 확인. [제작](runs/0005/making.md) 8건, 별개 AI 검토 148건의 [판정 입력](runs/0005/review.md) 152행을 공개 전에 확정했다. 후보 A는 헤엄집의 사용 장면에서 세 칸을 지지받았다. 첫인상 두 칸은 기준 B였다. Chromium에서 복귀 시 후보 세 사이트는 그림이, 한 곳은 TXT도 선택과 달랐다. WebKit 방향키 후 초점이 보이지 않는 경로는 양쪽 네 쌍 모두에서 나왔다. [제작 지침](runs/0005/frozen/draft/web-craft/SKILL.md)은 연구용이다.
 
 AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)와 명시적으로 지침을 제공한 결과만 있다. 실제 사람의 선호, 자동 호출, 실기기와 화면 낭독기 발화는 미확인이다. 개인 의견을 저장·전송하지 않는다.
 
@@ -36,7 +36,7 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 
 1. 루트에서 `track=web`으로 지정해 AGENTS.md의 세 Git 조회를 실행한다. 이후 명령은 web/에서 실행한다. [실행 지시문](Web_Design_Workflow.txt)과 이 기록을 읽고 `python3 lab.py status`와 `./with-env python3 -m research.history`를 대조한다. W5는 닫혔고 seed나 다음 회차의 입력은 없다.
 2. `./with-env python3 runs/0005/checks/ledger.py --revealed`로 판정과 서명을 대조한다. `./with-env python3 runs/0005/checks/slots.py`에서 같은 순서 31/32쌍, 반대 순서 9/32쌍의 같은 안 선택을 확인한다. 생성한 원본과 검토서는 수정하지 않는다.
-3. 화면을 보는 순서와 근거를 쓰는 순서를 구분하는 별도 시각 검증을 준비한다. work/position/{sources,critique}에 독립 조사와 반례가 있다. 첫 관찰 전 계획을 기록한다. 별도로 work/0005/focus-independent 및 back-independent에서 실제 구현의 수리를 대조한다.
+3. [화면 순서와 근거 문단 순서](research/position/plan.md)를 구분하는 사전 계획을 먼저 확인한다. 126을 뽑았다. work/position/{sources,critique,math}의 독립 조사와 반례, 256개 배정과 625개 응답 조합의 검산이 끝났다. work/position/read에 원래 제시본, work/position/0005-lt594myt에 재현본을 준비했다. 05:10 UTC 현재 배정을 시작하지 않았다. 각 r 번호에 한 대화를 배정하고 열람을 확인한 후에만 같은 대화에 문단 순서 지시를 보낸다. 별도로 work/0005/focus-independent 및 back-independent에서 실제 구현의 수리를 대조한다.
 4. [첫 인상과 식별에 대한 조사](research/identity/reading.md) d0304de는 별도 후속 과제용이다. 5회차에 소급하지 않는다.
 
 ### 남겨 둔 선행 자료
