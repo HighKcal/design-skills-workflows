@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-28 07:27 UTC. **web/ · 0005 closed · hold.** 이번 재개 시점은 2026-12-28 01:04 UTC다. 기존 채택판·배포본은 없고 이번 후보도 보류했다. 다음 회차를 시작하지 않았다.
+2026-12-28 07:42 UTC. **web/ · 0005 closed · hold.** 이번 재개 시점은 2026-12-28 01:04 UTC다. 기존 채택판·배포본은 없고 이번 후보도 보류했다. 다음 회차를 시작하지 않았다.
 
 ## 결정과 근거
 
@@ -58,13 +58,16 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - 표지·상호와 판독 58cf5b0 원격 확인. [그림 옆 가격](research/identity/occlusion/README.md)의 36장과 총괄 재현본을 대조했다. 35쌍을 확인했고 Chromium I는 복원 차이로 보류했다. 원문을 보지 않은 여섯 AI의 K·A·E·L·H·I 답안은 work/continuity/words/{1..6}, 고정본은 main/words-*.json이다. main/cue.json과 main/overlap.log에 제작 원문과 검사를 남겼다. E와 L은 18,600원이 8,600원으로 읽혔다. 지시문에 선택 전 판독과 가림 대조를 추가했다.
 - 그림 옆 가림 실험 d144255 원격 확인. 390px 사용 검토의 초기 웹은 work/continuity/walk/edition1, 첫 세 답은 main/walk-{1,2,3}.json에 완료 후 보존했다. 태스크를 끝낸 종종·자정에서 모임을 고르다가 다른 모임에 저장한 일이 있어 두 경로를 같은 PNG까지 재현했다. main/recall-{VTA8ll,GkrY7o,uvNYfj}에 좌표와 키보드 대조를 남겼다.
 - [기본 목록과 뒤의 동작](research/identity/native-menu/README.md)에서 39경로를 독립 조사하고 동일한 조건에서 총괄도 다시 실행했다. work/continuity/picker/{screens-zrKC7u,events-vpcDM1}의 사진 138쌍이 일치했다. 검토 도구에서 열린 기본 목록의 좌표 클릭과 끌기를 보류한다. 조작·재생 등 20건 통과. 실제 기기의 마우스나 터치 결과는 미확인이다.
+- 검토 도구 보강 29293f8 원격 확인. work/continuity/main/reflow에 서가 자리 유지와 확대를 합친 중간 사본을 남겼다. 9개 조합에서 두 번째 구현의 연속 클릭이 다음 책까지 뺐고 다른 탭 복원 뒤 되돌리기도 남았다. main/trace-{old-fail,old-correct,draft-e}.log에서 첫 실험의 옛 버튼 선택자 차이와 재검사를 구분한다.
+- 현재 서점용 표지는 [dusk.svg](research/identity/shelf/art/dusk.svg)다. 밤 원본은 바꾸지 않았다. main/color.json과 independent-color, 보완 측정 color-v3 및 main/mail-c.mjs가 근거다. 자정서점 표제 변경 전 색 검사를 했다. 변경 후 main/scan-03-*.log의 972건에서 화면 밖 가로 넘침과 보이는 글자끼리의 충돌은 없었다. 자동 검사 보류 32개 장면과 숨긴 글자를 별도 검토한다.
+- [밤 표지 대조](research/identity/plates.md)를 완료했다. main/dusk-{a,b,c,d}.json에 응답 완료 후 보존했다. boards-AlWcuJ와 재생성 boards-tGK1L2 일치. main/letter-{chromium,firefox,webkit}.jsonl의 72개 결과 중 Chromium의 1200px 6개가 별도 측정과 일치했다. 96px에서는 저자·출판사 표본이 없었고 새 검토자 한 명이 두 장 모두 저자를 도현우로 적었다. 표지 테스트 5개 통과.
 
 ## 재개 절차
 
 1. 루트에서 `track=web`으로 지정해 AGENTS.md의 세 Git 조회를 실행한다. 이후 명령은 web/에서 실행한다. [실행 지시문](Web_Design_Workflow.txt)과 이 기록을 읽고 `python3 lab.py status`와 `./with-env python3 -m research.history`를 대조한다. W5는 닫혔고 seed나 다음 회차의 입력은 없다.
 2. `./with-env python3 runs/0005/checks/ledger.py --revealed`로 판정과 서명을 대조한다. `./with-env python3 runs/0005/checks/slots.py`에서 같은 순서 31/32쌍, 반대 순서 9/32쌍의 같은 안 선택을 확인한다. 생성한 원본과 검토서는 수정하지 않는다.
 3. 초점과 복귀 실험은 종료 후의 대조다. 회차 원본에 이 수리를 덮지 않는다. 직전 작업 관련 가설의 대조를 마쳤다. 새 의뢰에서도 저장이 중요한 경우 실제 파일과 저장 직전 화면을 대조한다.
-4. 세 가상 서점의 선택·저장을 검증 중이다. work/continuity/main/{mark-midnight,fiction}.json에 완성 원문을 보존했다. 모임 둘과 서점명을 함께 노출하는 두 번째 구현은 work/continuity/walk/edition2다. main/code.json의 더블클릭, 탭 사이 초점·되돌리기 문제가 남았다. main/reflow에 확대 레이아웃 수리 실험이 있다. 수정 후 새 사용자 역할로 다시 확인하고 서비스 식별 실험은 비교 전에 조건을 고정한다.
+4. 세 가상 서점의 선택·저장을 검증 중이다. work/continuity/main/{mark-midnight,fiction}.json에 완성 원문을 보존했다. 모임 둘과 서점명을 함께 노출하는 두 번째 구현은 work/continuity/walk/edition2다. 두 번째 구현에서 main/code.json의 연속 클릭과 탭 사이 문제가 재현됐다. 수리 중인 세 번째 구현은 research/identity/shelf다. work/continuity/independent-history 검증을 마치고 정상 경로·명시적인 실패를 확인한다. 수정 후 새 사용자 역할로 다시 확인하고 서비스 식별 실험은 비교 전에 조건을 고정한다.
 
 ### 남겨 둔 선행 자료
 

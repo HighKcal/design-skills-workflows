@@ -13,10 +13,11 @@ export const boards=[
   ['f',210,['leaves','coast','pool','moon']]
 ]
 
-export async function render(browser,dir) {
+export async function render(browser,dir,night='moon') {
+  if (!['dusk','moon'].includes(night)) throw Error('Unknown edition')
   const images={}
   for (const id of boards[0][2]) {
-    const path=resolve('research/identity/shelf/art/'+id+'.svg')
+    const path=resolve('research/identity/shelf/art/'+(id==='moon'?night:id)+'.svg')
     if (await realpath(path)!==path) throw Error('Unexpected path')
     const data=await readFile(path)
     images[id]='<img src="data:image/svg+xml;base64,'+data.toString('base64')+'">'
@@ -36,5 +37,5 @@ export async function render(browser,dir) {
 if (process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
   const dir=await mkdtemp(join(await outputFolder('work/continuity'),'boards-'))
   console.log(relative(process.cwd(),dir))
-  await withBrowser('chromium',browser=>render(browser,dir))
+  await withBrowser('chromium',browser=>render(browser,dir,process.argv[2]))
 }
