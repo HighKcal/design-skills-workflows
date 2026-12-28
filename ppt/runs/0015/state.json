@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0015",
+  "inputs": {
+    "brief": "f401639be345fab0b12323200f02c573415137b4af735ac6ad9e6555bc7ca715",
+    "bench": "8e91b55fb4225ff9faa4e7c4c9bfc492493d64585f0899915c2322d2d39acbe4",
+    "draft": "9c96bb58615cd4c7e93ad84550ed1f659905aaf585bfdcdc9141b5419953b6d2",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-28T02:50:39.763497+00:00",
+  "preview": "b587636df335a6dc1a70382c21fdc1aa19b3e3c71d5eba3296244c37234fc274",
+  "outputs": {
+    "before/out": "bfc1fe656987c3ee3c1b37becf3a39b420077e367e26eab1b11ce8244f4d4146",
+    "before/views": "dde2837f2287d1f261d5e49291bb237e1b84b0ae7976cbae7b37f32ccfcd1352",
+    "after/out": "8dc2101d25187e92b4c6022991a2a1db33fc2988dc7d26e1cc5ae83dcbcefcb0",
+    "after/views": "822827f2586c30db25b3d16e168747e5c470eb26728734e910aeae71b7329cfd",
+    "pair": "db22c37b01922bb754dc370d22e3450dfba15cdaa42846c444c7996263781353"
+  },
+  "order": [
+    "before",
+    "after"
+  ],
+  "review": "436c3085f978f7679032b42fd53cff84e0c251fc6de1403fcc7e3f9a78a5b3e8",
+  "decision": "hold",
+  "reason": "두 비교자가 독창성과 대사 포함 상영에서 후보를 택했으나 두 편 모두 지름과 넓이 본문 추천 미충족 · runs/0015/decision.md",
+  "next": "같은 달 강연을 새 제작자 두 명에게 맡겨 0016에서 다시 검토",
+  "ended": "2026-12-28T03:03:05.010773+00:00"
+}
