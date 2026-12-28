@@ -1,5 +1,6 @@
 /** Re-create the radio study. The old spacing study preceded the typesetting change. */
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {mkdir,readFile,realpath,writeFile} from 'node:fs/promises';
 import {join,dirname,resolve} from 'node:path';
@@ -12,11 +13,14 @@ assert.equal(process.cwd(),root);
 const out=resolve(process.argv[2] ?? '');
 assert.equal(dirname(out),local);
 assert.equal(await realpath(local),local);
-const current=join(root,'examples/yeoul/index.html');
-const path=resolve(process.argv[3] ?? current);
-assert.ok(path===current || (dirname(dirname(path))===local && path.endsWith('.html')));
-assert.equal(await realpath(path),path);
-const source=await readFile(path,'utf8');
+async function historicalSource(path) {
+  if (!path) return execFileSync('git',['show','e8f47a0e7fe8f54d551b5b29a7bf73d25f67a2ab:app/examples/yeoul/index.html'], {encoding:'utf8'});
+  const file=resolve(path);
+  assert.ok(dirname(dirname(file))===local && file.endsWith('.html'));
+  assert.equal(await realpath(file),file);
+  return readFile(file,'utf8');
+}
+const source=await historicalSource(process.argv[3]);
 const digest=s=>createHash('sha256').update(s).digest('hex');
 assert.equal(digest(source),'4938576a2f029588c973dcdadd9691e9fd7de55784f33a67d5bcb6e2e89f3dfd',
   'Use the original footer version as described in research/airtime.md');

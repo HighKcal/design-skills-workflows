@@ -78,7 +78,8 @@ async function dimensions(page,mode,deltas,regular=true) {
     data.boxes.forEach(r=>closeEnough(r[3],76));
     assert.equal(data.slots.length,7);
     closeEnough(data.listHeight,640,.11);
-    if (page.viewportSize().width===390) assert.equal(data.onScreen,7);
+    const goal=new Map([[390,7],[320,5],[812,3]]).get(page.viewportSize().width);
+    if (goal) assert.equal(data.onScreen,goal);
   }
   return data;
 }
@@ -124,7 +125,7 @@ async function visit(page,n,minutes,source=starts,keyboard=false) {
     const text=await pluck(page,'.panel');
     assert(text.includes(format(source[n]+30)+'–'+format(source[n]+75)),text);
     assert(text.includes(minutes===45?'바로 다음':(minutes-45)+'분이 남아요'),text);
-    const chosen=await row.locator('.flag').isVisible();
+    const chosen=(await row.locator('.flag').textContent())==='지정';
     assert.equal(await pluck(page,'.action'),chosen?'대기 지정 취소':'45분 대기 지정');
   }
   return async (selector='.action')=>{
@@ -136,12 +137,18 @@ async function visit(page,n,minutes,source=starts,keyboard=false) {
     assert(await row.evaluate(el=>el===document.activeElement),'focus was not restored');
   };
 }
-async function savedRows(page,expected) {
+async function savedRows(page,expected,allowed=[2,4,5]) {
   const actual=await page.locator('.row').evaluateAll(rows=>rows.flatMap((row,i)=>row.classList.contains('saved')?[i]:[]));
   assert.deepEqual(actual,expected);
-  assert.equal(await page.locator('.row .flag:visible').count(),expected.length);
-  const label=await pluck(page,'.status');
-  assert(label.includes(expected.length?'대기 '+expected.length+'건 지정됨':'중계를 눌러'),label);
+  const flags=await page.locator('.row').evaluateAll(rows=>rows.map(row=>{
+    const flag=row.querySelector('.flag');
+    return [flag.hidden ? '' : flag.textContent, row.getAttribute('aria-label').split(', ')[1] || ''];
+  }));
+  assert.deepEqual(flags,starts.map((_,i)=>expected.includes(i)
+    ? ['지정','종료 후 45분 대기 지정됨']
+    : allowed.includes(i) ? ['가능','종료 후 45분 대기 가능'] : ['','']));
+  assert.equal(await pluck(page,'.count'),'지정 '+expected.length+'건');
+  assert.equal(await page.locator('.storage').isVisible(),false);
 }
 async function axeCheck(page) {
   const {violations,incomplete}=await inspectAxe(page);
@@ -158,6 +165,9 @@ async function checkRealFile(browser,engine,width,height,mode) {
     assert.deepEqual(initial.slots,shifts);
     assert(!/#time|#even/.test(initial.labels));
     assert.match(initial.labels,/종료 후 45분 대기/);
+    await savedRows(page,[]);
+    const status=await page.locator('.status').boundingBox();
+    assert(status.y>=0 && status.y+status.height<initial.firstTop && initial.firstTop<height);
     await layout(page);
     if (primary) await shot(page,mode);
     if (engine==='chromium'&&mode==='time'&&!primary) await shot(page,'time-'+width);
@@ -199,6 +209,7 @@ async function checkRealFile(browser,engine,width,height,mode) {
     await settle(page);
     await layout(page);
     const large=await dimensions(page,mode,gaps,false);
+    assert(large.firstTop<height);
     if(engine==='chromium'&&mode==='time'&&width===320) await shot(page,'large-320');
     const apply=await visit(page,5,gaps[5]);
     await layout(page);
@@ -227,14 +238,52 @@ async function checkChangedData(browser,engine,mode) {
       const leave=await visit(page,i,gaps2[i]??null,shifted);
       await leave();
       if(gaps2[i]>=45) decisions.push(i);
-      await savedRows(page,decisions);
+      await savedRows(page,decisions,[0,1,3,4]);
     }
     assert.deepEqual(decisions,[0,1,3,4]);
     await setMode(page,mode==='time'?'even':'time');
-    await savedRows(page,[0,1,3,4]);
+    await savedRows(page,[0,1,3,4],[0,1,3,4]);
     assert.deepEqual(issues,[]);
     console.log(engine,'changed',mode,measured.intervals.join(' '),'accepted',decisions.join(' '));
   } finally { await context.close() }
+}
+// Replay the first inputs predicted in the one-minute boundary study.
+async function checkLabels(browser,engine) {
+  const times=[480,554,629,705,765,860,930];
+  const changed=starts.reduce((text,start,i)=>text.replace('['+start+',','['+times[i]+','),html);
+  const plain=changed.replace('flag.hidden = !eligible(i);','flag.hidden = !chosen;');
+  assert.notEqual(changed,plain);
+  for (const [label,source] of [['marked',changed],['plain',plain]]) {
+    const {page,context,issues}=await mobile(browser,source,{reducedMotion:'reduce'});
+    try {
+      await settle(page);
+      const measured=await dimensions(page,'even',[44,45,46,30,65,40]);
+      assert.deepEqual(measured.slots,times.map(t=>[format(t),format(t+30)]));
+      const flagged=page.locator('.row').filter({has:page.locator('.flag:visible')});
+      assert.deepEqual(await flagged.locator('.show strong').allTextContents(),
+        label==='marked' ? ['포구 사람들','장날 라디오','두 바퀴 산책'] : []);
+      if (engine==='chromium') await shot(page,label);
+      if (label==='plain') {
+        await page.touchscreen.tap(354,220);
+        assert.equal(await pluck(page,'h2'),'아침을 여는 파도');
+        assert.match(await pluck(page,'.panel p'),/44분이라 1분이 부족/);
+        await page.locator('.action').tap();
+        await page.waitForFunction(()=>!document.querySelector('main').inert);
+      }
+      await page.touchscreen.tap(354,314);
+      assert.equal(await pluck(page,'h2'),'포구 사람들');
+      assert.match(await pluck(page,'.panel strong'),/09:44–10:29/);
+      assert.match(await pluck(page,'.panel p'),/바로 다음/);
+      assert.equal(await pluck(page,'.count'),'지정 0건');
+      assert.equal(await page.evaluate(()=>localStorage.length),0);
+      await page.locator('.action').tap();
+      await page.waitForFunction(()=>!document.querySelector('main').inert);
+      assert.equal(await pluck(page,'.saved strong'),'포구 사람들');
+      assert.equal(await pluck(page,'.saved .flag'),'지정');
+      assert.equal(await pluck(page,'.count'),'지정 1건');
+      assert.deepEqual(issues,[]);
+    } finally {await context.close()}
+  }
 }
 async function testEngine([engine,impl]) {
   const browser=await impl.launch();
@@ -246,6 +295,7 @@ async function testEngine([engine,impl]) {
       for(const key of ['contents','geometry','labels','slots','listHeight','firstTop','lastBottom']) assert.deepEqual(even[key],time[key],key);
     }
     for(const mode of ['even','time']) await checkChangedData(browser,engine,mode);
+    await checkLabels(browser,engine);
   } finally { await browser.close() }
 }
 const results=await Promise.allSettled(Object.entries(engines).map(testEngine));

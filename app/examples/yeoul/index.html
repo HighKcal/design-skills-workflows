@@ -21,23 +21,25 @@ button:focus-visible { outline:3px solid var(--blue); outline-offset:2px }
 svg { display:block; flex:none; stroke-linejoin:round; stroke-linecap:round; fill:none; stroke:currentColor }
 .defs { position:absolute; width:0; height:0; overflow:hidden }
 .num { font-family:"Helvetica Neue",Arial,sans-serif; font-variant-numeric:tabular-nums; font-kerning:none; white-space:nowrap; letter-spacing:-.025em }
-main { width:min(100%,540px); margin:auto;
+main { width:min(100%,540px); margin:auto; container-type:inline-size;
   padding:max(22px,env(safe-area-inset-top)) max(17px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(17px,env(safe-area-inset-left)) }
-header { position:relative; padding:0 4px 21px }
+header { position:relative; padding:0 0 15px 4px; display:grid;
+  grid-template-columns:fit-content(100%) minmax(0,1fr); column-gap:8px }
+header > :not(.van) { grid-column:1 }
 .brand { font-size:.89rem; line-height:1.4; letter-spacing:-.03em; font-weight:800; display:flex; align-items:center; gap:6px; color:#1e5689 }
 .brand svg { width:25px; height:25px }
 h1 { font-size:2.08rem; font-weight:900; letter-spacing:-.065em; line-height:1.27; margin:9px 0 }
 .summary { font-size:.93rem; line-height:1.46; color:var(--quiet); font-weight:600; letter-spacing:-.02em; display:flex; flex-wrap:wrap; gap:0 .48em; align-items:baseline }
 .summary b { color:var(--ink) }
 .total::before { content:"·"; margin-right:.48em }
-.van { position:absolute; width:min(42%,160px); right:0; bottom:17px; stroke-width:2.1; pointer-events:none }
-@media (max-width:23.6em) { .van { width:35%; bottom:30px } }
-@media (max-width:20em) { .van { width:31%; bottom:36px } }
+.van { position:absolute; grid-column:2; width:100%; width:min(42cqw,160px); max-width:100%; right:0; bottom:17px; stroke-width:2.1; pointer-events:none }
+@media (max-width:23.6em) { .van { width:35cqw; bottom:30px } }
+@media (max-width:20em) { .van { width:31cqw; bottom:36px } }
 ol { display:grid; list-style:none; padding:0 }
 li+li { margin-block-start:18px }
 :root[data-spacing=time] li+li { margin-block-start:var(--interval) }
-.row { display:flex; align-items:center; text-align:left; gap:13px; width:100%; min-height:76px;
-  padding:10px 13px 10px 15px; border:1px solid var(--line); background:var(--card); border-radius:14px;
+.row { display:flex; align-items:center; text-align:left; gap:10px; width:100%; min-height:76px;
+  padding:10px 11px 10px 15px; border:1px solid var(--line); background:var(--card); border-radius:14px;
   box-shadow:0 2px 0 #203a4d08; letter-spacing:-.033em }
 .row:active,.action:active,.close:active { transform:translateY(1px) }
 .times { display:grid; text-align:center; gap:4px; line-height:1.22; padding-right:14px; border-inline-end:1px solid var(--line); flex:none }
@@ -45,23 +47,31 @@ li+li { margin-block-start:18px }
 .times time+time { font-size:1rem; font-weight:500; color:var(--quiet) }
 .show { flex:1 1 0; min-width:0 }
 .show strong { font-size:1.06rem; line-height:1.4; font-weight:800; display:block }
-.place { display:block; font-size:.865rem; line-height:1.5; color:var(--quiet); margin-top:2px; letter-spacing:-.022em }
-.art { width:46px; height:46px; stroke-width:1.85 }
-.chevron { width:14px; height:20px; stroke-width:2.1; margin-left:-4px; color:#60727c }
+.place { display:block; font-size:.918rem; line-height:1.5; color:var(--quiet); margin-top:2px; letter-spacing:-.022em }
+.art { width:42px; height:42px; stroke-width:1.85 }
+.tail { width:42px; flex:none; display:flex; justify-content:end; gap:2px; align-items:center }
+.chevron { width:13px; height:20px; stroke-width:2.1; color:#60727c }
 .row.saved { border-color:#429875; background:#f2fff7 }
-.flag { display:flex; flex-direction:column; align-items:center; font-size:.86rem; font-weight:750; min-width:46px; color:var(--green); letter-spacing:-.02em; gap:.16em }
-.flag svg { width:24px; height:24px; stroke-width:1.9 }
-.status { text-align:center; color:var(--quiet); font-weight:500; font-size:.855rem; line-height:1.6; margin:17px 0 0; letter-spacing:-.025em }
-.status.set { color:var(--green); font-weight:650 }
+.flag { font-size:.86rem; font-weight:750; color:#195a9a; white-space:nowrap; letter-spacing:-.02em }
+.saved .flag,.status.set .count { color:var(--green) }
+.status { display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 8px; margin:0 4px 14px; color:var(--quiet); font-weight:650; font-size:.895rem; line-height:1.55; letter-spacing:-.025em }
+.storage { flex-basis:100%; color:#a53626 }
 @media (max-width:22.5em) {
   main { padding-inline:12px }
-  .row { padding-inline:11px 9px; gap:10px }
+  .row { padding-inline:10px 7px; gap:7px }
   .times { padding-right:10px }
-  .art { width:40px; height:40px }
+  .art { width:34px; height:34px }
   .chevron { width:12px }
-  .flag { min-width:40px }
+  .tail { width:40px }
   h1 { font-size:1.88rem }
   .summary { font-size:.875rem }
+}
+@media (max-height:39em) and (max-width:33em) {
+  main { padding-top:max(12px,env(safe-area-inset-top)) }
+  h1 { margin-block:5px }
+  header { padding-bottom:8px }
+  .status { margin-bottom:9px }
+  .van { bottom:8px; max-width:min(100%,138px) }
 }
 @media (max-width:18em) { .row .art,.van { display:none } }
 @media (max-height:31em) and (min-width:33em) {
@@ -70,17 +80,18 @@ li+li { margin-block-start:18px }
   main { padding-block:14px }
   h1 { margin-block:3px; font-size:1.72rem }
 }
+:root[data-large] header { display:block }
 :root[data-large] .van { display:none }
 :root[data-large] .summary .num { order:3; flex-basis:100% }
 :root[data-large] .row { position:relative; display:grid; grid-template-columns:minmax(0,1fr) 18px; gap:8px; padding:15px }
 :root[data-large] .times { grid-column:1; padding:0; display:flex; align-items:baseline; flex-wrap:wrap; border:none; column-gap:.35em; text-align:left }
 :root[data-large] .times time+time::before { content:"–"; margin-right:.35em }
 :root[data-large] .show { grid-column:1 }
-:root[data-large] .chevron { grid-column:2; grid-row:1/3; margin:0 }
+:root[data-large] .tail { display:contents }
+:root[data-large] .chevron { grid-column:2; grid-row:1/4; margin:0 }
 :root[data-large] .row .art { display:none }
-:root[data-large] .flag { grid-column:2; grid-row:1/3; min-width:0 }
-:root[data-large] .flag span,:root[data-large] .saved .chevron { display:none }
-:root[data-large] .status { min-height:3.2em }
+:root[data-large] .flag { grid-column:1; white-space:normal }
+:root[data-large] .flag::before { content:"45분 대기 " }
 html:has(dialog[open]) { overflow:hidden }
 dialog { background:var(--card); color:var(--ink); width:min(100%,540px); max-width:100%; margin:auto auto 0; inset:auto 0 0;
   max-height:calc(100% - 10px); max-height:calc(100dvh - 10px); padding:0;
@@ -226,8 +237,8 @@ h2 { font-size:1.56rem; line-height:1.35; font-weight:850; letter-spacing:-.048e
     <p class="summary"><b>토요일</b><span class="num" id="day"></span><span class="total"></span></p>
     <svg aria-hidden="true" class="van" viewBox="0 0 160 116"><use href="#van"/></svg>
   </header>
+  <p class="status" role="status"><span>중계 종료 후 45분 대기</span><span class="count"></span><span class="storage" hidden>이 화면에서만 유지됩니다</span></p>
   <ol aria-label="토요일 야외 중계" id="lineup" role="list"></ol>
-  <p class="status" role="status"></p>
 </main>
 <dialog aria-labelledby="title" aria-describedby="details">
   <div class="sheet">
@@ -265,12 +276,13 @@ const clock = value => [Math.floor(value/60), value%60].map(n=>String(n).padStar
 const range = (a,b) => clock(a)+'–'+clock(b);
 const vector = (name, cls='') => '<svg class="'+cls+'" aria-hidden="true"><use href="#'+name+'"/></svg>';
 const gap = i => stops[i+1] ? stops[i+1].start - stops[i].end : null;
+const eligible = i => gap(i)!==null && gap(i)>=hold;
 const key = 'yeoul.saturday.'+stops.map(stop=>stop.start).join('.');
 let saved = new Set();
 let disk = true;
 try {
   const data = JSON.parse(localStorage.getItem(key) || '[]');
-  if (Array.isArray(data)) saved = new Set(data.filter(i=>Number.isInteger(i) && stops[i] && gap(i)>=hold));
+  if (Array.isArray(data)) saved = new Set(data.filter(i=>Number.isInteger(i) && stops[i] && eligible(i)));
 } catch { disk = false }
 function spacing() {
   document.documentElement.dataset.spacing = location.hash === '#time' ? 'time' : 'even';
@@ -294,7 +306,7 @@ const rows = stops.map((show,i) => {
   row.setAttribute('aria-haspopup','dialog');
   row.innerHTML = '<span class="times num"><time>'+clock(show.start)+'</time><time>'+clock(show.end)+'</time></span>'
     +'<span class="show"><strong>'+show.title+'</strong><span class="place">'+show.place+'</span></span>'
-    +vector(show.icon,'art')+'<span hidden class="flag">'+vector('check')+'<span>대기</span></span>'+vector('arrow','chevron');
+    +vector(show.icon,'art')+'<span class="tail"><span class="flag" hidden></span>'+vector('arrow','chevron')+'</span>';
   row.addEventListener('click', event=>{
     if (event.detail && tappedGap) return;
     openDetails(i);
@@ -308,14 +320,15 @@ function render() {
     const show = stops[i];
     const chosen = saved.has(i);
     row.classList.toggle('saved',chosen);
-    row.querySelector('.art').toggleAttribute('hidden',chosen);
-    row.querySelector('.flag').hidden = !chosen;
+    const flag = row.querySelector('.flag');
+    flag.hidden = !eligible(i);
+    flag.textContent = chosen ? '지정' : '가능';
     row.setAttribute('aria-label',range(show.start,show.end)+' '+show.title+' '+show.place
-      +(chosen ? ', 대기 지정됨' : ''));
+      +(chosen ? ', 종료 후 45분 대기 지정됨' : eligible(i) ? ', 종료 후 45분 대기 가능' : ''));
   });
   $('.status').classList.toggle('set',saved.size>0);
-  $('.status').textContent = (saved.size?'대기 '+saved.size+'건 지정됨':'중계를 눌러 종료 후 45분 대기가 가능한지 확인하세요')
-    +(disk?'':' · 이 화면에서만 유지됩니다');
+  $('.count').textContent = '지정 '+saved.size+'건';
+  $('.storage').hidden = disk;
 }
 render();
 const modal = $('dialog');
@@ -324,7 +337,7 @@ let active = null;
 function openDetails(i) {
   active = i;
   const show = stops[i], next = stops[i+1], minutes = gap(i);
-  const canSave = minutes>=hold, marked = saved.has(i);
+  const canSave = eligible(i), marked = saved.has(i);
   $('#title').textContent = show.title;
   $('.where').innerHTML = show.place+' · <span class="num">'+range(show.start,show.end)+'</span>';
   $('.identity use').setAttribute('href','#'+show.icon);
@@ -346,7 +359,7 @@ function openDetails(i) {
 }
 $('.close').addEventListener('click',()=>modal.close());
 action.addEventListener('click',()=>{
-  if (active!==null && gap(active)>=hold) {
+  if (active!==null && eligible(active)) {
     if (saved.has(active)) saved.delete(active); else saved.add(active);
     try { localStorage.setItem(key,JSON.stringify([...saved])); disk = true } catch { disk = false }
     render();
