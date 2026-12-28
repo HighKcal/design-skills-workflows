@@ -132,6 +132,7 @@ python3 exports/0002/scripts/inspect_deck.py runs/0003/after/out/deck.pptx --jso
 | 위성사진을 이용한 과학 강연 | [섬의 위치를 유지하는 안](runs/0004/before/out/deck.pptx) · [빈틈을 확대하는 안](runs/0004/after/out/deck.pptx) · [비교 결과](runs/0004/decision.md) · 각각 4장. 사진에 남은 물길과 관측 기록에서 구한 수면 높이 차를 구별한다. |
 | 혼자 읽는 운영 제안 | [이동 수선소](examples/이동-수선소.pptx) · [데이터 수정 안내](examples/repair.md) · 4장. 표와 차트를 나란히 읽고 승인 조건을 확인한다. 한 건을 더 완료하면 추천 장소가 바뀌는 재집계 실험을 포함한다. |
 | 새 그림으로 배우는 순서 | [다음 그림을 짚는 수업](runs/0005/before/out/deck.pptx) · [그림 아래에 순서를 적은 수업](runs/0005/after/out/deck.pptx) · [게시판 한 장으로 푼 결과](runs/0005/decision.md) · 두 벌 각 5장. 방금 본 그림과 가장 오래전에 본 그림을 구별한다. |
+| 영화제 프로그램을 닮은 영문 제안서 | [한 단어만 움직일 때](runs/0013/after/out/deck.pptx) · [50%가 화면을 채울 때](runs/0014/before/out/deck.pptx) · [같은 의뢰를 두 번씩 만든 결과](runs/0014/decision.md). 어떤 대목을 보여 주고 싶었는지와 어느 파일을 실제로 보낼지 구분했다. |
 | 영어 이사회 자료 | [연간·계절 순위 비교](runs/0006/before/out/deck.pptx) · [일정 변경 예시](runs/0006/after/out/deck.pptx) · [검토와 집계](runs/0006/decision.md) · 두 벌 각 5장. 공원 방문 기록 2년치를 차트에서 편집하고 마지막 장으로만 다른 공원과 날짜를 고를 수 있다. |
 
 한글 예제는 Noto Sans CJK KR 또는 Noto Serif CJK KR로 제작했다. Ubuntu에서 저작 미리보기, 재개봉, LibreOffice Impress·Poppler의 실제 저장본 렌더 및 수정 사본을 확인했다. **실제 현장과 Microsoft PowerPoint에서의 실행, 화면 낭독기, 새 자료에 대한 사람의 선호는 확인하지 않았다.** 위 비교의 독립 검토자는 AI다. [실제 공연과 시청자 반응 조사](research/audience.md)는 별도 기록이다.

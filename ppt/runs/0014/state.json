@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0014",
+  "inputs": {
+    "brief": "73137372e7525b70bea3ffa9240beef0d9c1456fd150bc981244baa0ac4e8d04",
+    "bench": "7287dbdd296378c88ca30d75ad6c87577ac60c0b83b2d35648045d90acb20328",
+    "draft": "7340ed0717f9aa6c3422d81faaee9684310c026f9ae004a60643190256d0d149",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-28T01:27:29.051387+00:00",
+  "preview": "a23f8e182cb36f11f5c85349e2b079b500d1cbcd25ccc4b0a0127f5be41e8e14",
+  "outputs": {
+    "before/out": "f59188d3a7aca602222a5ba5d0e5ae3a785bc083f687582690915e5e177723e5",
+    "before/views": "d1fa2802d4c1b288c4ab8c9c11990052ea641404ea1de8117d4bfab01ca24ce0",
+    "after/out": "4fe35964703f6eb1d6d149b013bd0234ada7da8d54d1e85cc1dc812c69e4e46c",
+    "after/views": "04b737f2200ae08ca936a9528316ff9ad0f6bfe6528752a0316fed3c239335d5",
+    "pair": "38868af5e24ebc339a3816e32ef31546d07d5dcd01376c93cbdaf82bb6e95437"
+  },
+  "order": [
+    "before",
+    "after"
+  ],
+  "review": "84c0074a633511cbc8588a9f8bdf1199e3c017e28937ef07932f8fbec4802f9e",
+  "decision": "hold",
+  "reason": "후보 네 편이 필수와 단독 사용을 통과했다. 독창성 일치 세 번이지만 실사용을 겸한 우세는 0011 한 번이다. 0013은 기준 발송이 일치했고 0014는 갈렸다. · runs/0014/decision.md",
+  "next": "0002를 배포본으로 둔다. 본문에서 숫자의 뜻이 바뀌는 지점을 직접 연출하고 새로운 소재로 첫 오독을 시험한다.",
+  "ended": "2026-12-28T01:40:10.480332+00:00"
+}
