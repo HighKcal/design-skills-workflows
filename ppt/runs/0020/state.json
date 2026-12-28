@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0020",
+  "inputs": {
+    "brief": "06ce1cfd2bf87c25adbf75b9a908b9ad4c6a21788eeaf9af0f036d11ee864abd",
+    "bench": "50de5f21a027ba3b58d2127e47b532760949c2a4e1b910fba58fad0a8d6cfee4",
+    "draft": "2eeaa471870f0babb2d91d9917ede0e0896c581fe47c56537d05066872014f00",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-28T05:06:26.802197+00:00",
+  "preview": "cca057f82ebb5cac3388c794e60e9a87b264bb1cdb57da58c9aeb8b5b1880a2b",
+  "outputs": {
+    "before/out": "f4d192fef6588c0aa86268aa2f83aaa3a022cf78ed3a7f0d0b5aa325890dabf3",
+    "before/views": "1db3ba4e36b2e30b90f56452cbdecdf4e5f8c0103b50cbd8858bf50d55358f38",
+    "after/out": "60b18de0300c951513504f78a7788cf01921c13c3d4f33a5a7bd47c5ed83773b",
+    "after/views": "b359b1bfebda7f41a2075f3796d7a1258f7b71dda49a96b47a3b84799e5e4260",
+    "pair": "add38e88d813a0b193ca2b5ff7e7276c55e83f2c84313a282244a7766f23715c"
+  },
+  "order": [
+    "before",
+    "after"
+  ],
+  "review": "55f36a4a004ee37c61b201905f281043eb4fdd9bac409d38043f086bf3df6e85",
+  "decision": "hold",
+  "reason": "두 비교자 모두 색을 교대한 기준에 독창성을, 물음표 자리에 답을 준 후보에 화면만 본 상영 선호를 줬다. 대사를 읽고 한 명이 옮겨 최종 상영은 갈렸다. · runs/0020/decision.md",
+  "next": "고정한 Low Season으로 0021과 0022를 독립 제작하고 읽는다. 기준은 0002다.",
+  "ended": "2026-12-28T05:21:13.765136+00:00"
+}
