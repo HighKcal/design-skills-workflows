@@ -24,6 +24,17 @@ python3 lab.py status
 
 ## 비교할 때
 
+[화면 제시와 근거 문단](position/results.md)은 두 안을 보고 난 뒤에야 글을 쓸 순서를 지정한 실험이다. [64건의 표](position/ballots.md)에서 제시한 순서와 실제 지지한 안을 다시 계산할 수 있다.
+
+검토자가 **작성을 마쳤다는 확인을 받은 파일만** 목록에 넣는다. 예를 들어 첫 두 응답이 끝났다면 아래처럼 별도 로컬 사본을 만든다. 폴더와 원문은 먼저 준비한다. 실제 64건은 Bash에서 `work/position/read/r{01..64}/answer.md`를 사용했다.
+
+```sh
+./with-env python3 -m research.confirmed take work/position/two.json work/position/read/r01/answer.md work/position/read/r02/answer.md
+./with-env python3 -m research.confirmed check work/position/two.json work/position/read/r01/answer.md work/position/read/r02/answer.md
+```
+
+`take`는 기존 사본을 덮어쓰지 않는다. `check`는 받은 목록과 모든 UTF-8 텍스트의 바이트를 다시 대조한다. 두 명령이 출력한 건수와 해시를 함께 비교한다. 기록 중인지, 작성자가 누구인지까지 검출하지는 못한다. 요약과 대조하기 전에 내용이 바뀌면 두 판본을 남기고 어느 쪽이 완료본인지 확인한다. 원답과 사본은 `work/`에만 보관한다. 개인정보는 이 실험에서 수집하지 않는다.
+
 [무엇을 알아본 것일까](identity/reading.md)에서는 지도의 색과 재생 위치, 긴 목차, 글자의 모양을 근거로 첫 호감과 제품을 구별하는 단서, 실제 행동을 나눠 본다. 새 제품 사이의 연결을 묻는 절차는 연구 제안이다.
 
 1. `python3 lab.py begin` 전 반례와 수용 조건을 확정한다. 제작자는 각각 새 대화, 별도 `work/` 하위 경로, 동일 요청, 독립 브라우저를 쓴다. 검사 코드와 예상 답을 전달하지 않는다.
