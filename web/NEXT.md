@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-28 23:40 UTC. **web/ · 연구 재개 · 0005 closed · hold.** 0006 시작 전이다. 채택판과 배포본은 없다.
+2026-12-28 23:45 UTC. **web/ · 연구 재개 · 0005 closed · hold.** 0006 시작 전이다. 채택판과 배포본은 없다.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/plates.test.mjs tests/books.test.mjs
 ```
 
-**재개 지점** [세 서점의 수정판 첫 방문과 좌표 재생](research/identity/visits.md)을 마쳤다. 47개 시험 통과. 세 방문 모두 담기 직전 세 번씩 9회 전부 상호와 대상·판본·금액·모임이 보였다. 63시점 저장 일치, 59장 바이트 일치. 로컬 `work/return-readers/main/guest-*.json`과 `replay.log` 참조. 다음은 32장면에서 axe가 보류한 글자 대비를 다른 방법으로 확인하고, 뺀 책이 남아 보였다는 두 응답에 따라 복원 행과 후속 클릭을 시험한다. 서비스 식별 본 비교는 시작 전이다.
+**재개 지점** [수정판 세 서점의 첫 방문](research/identity/visits.md) `2bb530b` 반영. [대비 32장면](research/identity/backdrop.md)은 `./with-env node research/identity/uncertain.mjs chromium`부터 재현한다. 총 52개 시험 통과. 다음은 뺀 책이 남아 보였다는 두 응답에 따라 복원 행을 바꾸고, 뒤의 조작이 엉뚱한 항목에 닿는지와 이전 과정을 보지 않은 검토자가 남은 책을 맞히는지를 확인한다. `work/return-readers/`의 `site`는 서점 `a96dd15` 사본, `main/guest-*.json`, `main/replay.log`, `main/edge-*.log`, `cross-check/`가 로컬 근거다. 서비스 식별 본 비교는 시작 전이다.
 
 ## 결정과 근거
 
