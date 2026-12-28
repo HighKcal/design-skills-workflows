@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-28 02:17 UTC. **web/ 재개. 0004 closed · keep. 0005 준비 중.** 기존 채택본·배포본 없음. 재개 시 web/ 변경과 스테이징이 없었고 원격과 로컬이 48178cf에서 일치했다. 네 회차 공개 이력이 모두 맞았다.
+2026-12-28 02:18 UTC. **web/ 재개. 0004 closed · keep. 0005 준비 중.** 기존 채택본·배포본 없음. 재개 시 web/ 변경과 스테이징이 없었고 원격과 로컬이 48178cf에서 일치했다. 네 회차 공개 이력이 모두 맞았다.
 
 ## 결정과 근거
 
@@ -30,14 +30,15 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - 7f3567f 원격 확인. work/0005/main/alpha 아래 지침 초안으로 work/0005/{moss,pine}에서 목적만 달리한 책갈피 웹 두 가지를 제작했다. 정식 평가 전 탐색이다. work/0005/readonly에 읽기 전용이라는 말이 붙는 요청을 따로 준비했다. [수령증 검사와 배정](research/at-use/benchmark.md) 18종은 두 폭에서 받은 파일 184개를 대조했다. work/0005/main/m-18.log와 m-18b.log가 일치했다. `python3 research/at-use/order.py`에 검산이 있다. 검사와 워크플로우 c86df48 원격 확인.
 - [설명문 2개와 의뢰 64건](research/routing/README.md)을 검토했다. 이전 단계에서 고른 규격을 확인하는 읽기 전용 페이지에서 한 판독자가 제외했다. 그 과정을 명시한 work/0005/main/dispatch/entry2.txt는 두 순서에서 모두 기대와 일치했다. work/0005/route1부터 route12까지 분리된 응답이 있다. 6e954cd 원격 확인.
 - [산잠 공방 두 곳](research/at-use/sanjam/README.md)과 [단독 검토 도구](research/first-use.mjs) 제작. work/0005/g1~g8, h1~h8은 독립 판독 16건으로 화면 58장, 답 52개, 파일 8개. work/0005/main/check-san.py로 확인. 첫 화면 1장의 선택선 6픽셀 차이, 자동 스크롤 27px를 대조했다. 원본·변형 검사 8건과 TXT 102개, 검토 도구 8건 통과. 작업대에서 위치와 용도를 따로 드러냈다.
-- work/0005/inspect-use의 초기 반례를 반영해 준비 중 경고와 늦은 파일의 노출을 보완했다. main/first-test3.log, san-final.log, redo.log에 검증 기록. lens/note.md, falsify/critique.md의 독립 반론을 읽고 제작용 지침을 먼저 확정할 차례다.
+- work/0005/inspect-use의 초기 반례를 반영해 준비 중 경고와 늦은 파일의 노출을 보완했다. main/first-test3.log, san-final.log, redo.log에 검증 기록. 80300fa 원격 확인. lens/note.md, falsify/critique.md에서 결정 전 확인할 단서와 판단 기준의 반례를 검토했다.
+- [제작 지침 선확정](research/REGISTRY.md) 0005. `draft/web-craft/SKILL.md` 형식과 서명을 확인했다. 새 의뢰는 다음 단계에서 독립 편집자에게 의뢰한다. 과제와 정답을 본 뒤 지침을 바꾸지 않는다.
 
 ## 재개 절차
 
 1. 루트에서 `track=web`으로 지정한 뒤 AGENTS.md의 세 Git 조회를 실행한다. 이후 명령은 web/에서 실행한다. [실행 지시문](Web_Design_Workflow.txt)과 이 기록을 읽고 `python3 lab.py status` 및 `./with-env python3 -m research.history`의 결과를 대조한다. 네 회차 모두 닫혔으며 새 회차는 시작하지 않았다.
 2. [W4 제작 결과](runs/0004/results.md)와 [방법 검산](runs/0004/checks/reading_order.py)을 먼저 본다. 두 답을 각각 3/4 이상 확인해도 같은 대화에서 두 답을 모두 확인한 수는 2/4일 수 있다. 새 비교에서는 두 답을 함께 얻은 수와 미확인을 구분하고, 한쪽을 먼저 보는 경우와 배정 자리도 함께 균형을 맞출 방법을 시험한다. 기존 판정은 수정하지 않는다.
 3. 새 연구에서는 **선택하는 순간과 선택을 바꿔 다시 확인하는 순간에 필요한 정보가 같은가**를 검토한다. 독자와 목적만 바꾼 때, 운영자와 허용된 행동만 바꾼 때를 따로 대조할 수 있다. 비교에 쓸 새 의뢰와 판정 정답은 아직 없다. 지침과 검사 반례부터 검토하고 최종 시험용 과제는 별도 편집자가 새로 만든다.
-4. `work/staging-0004`는 이전 입력 사본이다. 채택본과 seed가 없고 brief, bench, draft도 비워 두었다. 원본을 다음 회차의 기준으로 복사하지 않는다. 새 자료가 준비된 뒤에만 `lab.py begin`으로 시작한다.
+4. `work/staging-0004`는 이전 입력 사본이다. 채택본과 seed가 없다. draft는 [등록한 서명](research/REGISTRY.md)과 대조하고, 아직 로컬에 없다면 공개 후 해당 회차의 동결본을 참조한다. 원본을 다음 회차의 기준으로 복사하지 않는다. 새 자료가 준비된 뒤에만 `lab.py begin`으로 시작한다.
 
 ### 남겨 둔 선행 자료
 
