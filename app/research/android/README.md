@@ -58,7 +58,7 @@ bash research/env.sh python3 -B -m research.android.play finish .local/iris --wh
 - 준비 명령은 두 출발점과 확인 결과를 각각 새 JVM에서 재생해 원본과 대조한 뒤에 배정한다. `--public-api`는 준비와 실제 검토에서 모두 [공개 API](#공개-api와-호스트-전용-참조)로 앱을 컴파일한다. 두 옵션은 독립적으로 쓸 수 있다.
 - 검토자는 위와 동일하게 `start`로 열고 다음 행동을 선택한다. 진행자의 확인 조작과 답은 검토자 앞에서 실행되지 않는다. 매번 처음 경로와 지금까지 본 화면을 모두 대조한다. 확인한 다음 행동 한 가지의 결과가 같아도 파일·외부 상태와 다른 행동까지 일치한다는 보장은 없다.
 
-[그림책 경로 생성](../cases/moon_history.py)은 아래처럼 쓴다. 처음 준비한 앱에서 네 장을 직접 열어 시작·확인·계속 쓰기·버린 뒤의 대사와 그림을 대조하고 나서 배정한다. 같은 과거를 두 구현에서 비교하려면 `--stories words words --second-source 두번째폴더/MainActivity.java`를 지정한다. 예제 기본값은 한 구현과 두 과거를 대조하는 것이다.
+[그림책 경로 생성](../cases/moon_history.py)은 아래처럼 쓴다. 처음 준비한 앱에서 네 장을 직접 열어 시작·확인·계속 쓰기·버린 뒤의 대사와 그림을 대조하고 나서 배정한다. 같은 과거를 두 구현에서 비교하려면 `--stories words words --second-source 두번째폴더/MainActivity.java`를 지정한다. 예제 기본값은 한 구현과 두 과거를 대조하는 것이다. [첫 실험 당시](https://github.com/HighKcal/design-skills-workflows/tree/a515305/app)와 달리 [지금 구현](again.md)은 공간이 있으면 첫 장의 왼쪽 단추에도 지난 그림을 싣는다.
 
 ```bash
 bash research/env.sh python3 -B -m research.android.package examples/moonbook .local/story.apk
@@ -67,7 +67,7 @@ bash research/env.sh python3 -B -m research.cases.moon_history examples/moonbook
 bash research/env.sh python3 -B -m research.android.play prepare .local/stories .local/fern .local/laurel .local/story.apk --size 360 564 --mid-task --public-api
 ```
 
-[단위 검사](../../tests/test_android_play.py)는 출발점만 같은 다른 이력, 배정 뒤 화면 변경, 준비용 동작과 검토자의 동작 분리, 숨은 경로에 캡처가 들어간 경우를 포함한다. 실제 Android 15 호스트에서도 위 두 장의 이력을 바꿔 주자 출발 그림이 같아도 확인 그림에서 배정 전에 멈췄다. 올바른 이력의 두 순서는 각각 출발과 확인 화면 네 장 모두가 먼저 검토한 파일과 같았다. 이 자동 재생은 독립 사용자의 선택에 포함하지 않는다.
+[단위 검사](../../tests/test_android_play.py)는 출발점만 같은 다른 이력, 배정 뒤 화면 변경, 준비용 동작과 검토자의 동작 분리, 숨은 경로에 캡처가 들어간 경우를 포함한다. 첫 실험의 Android 15 호스트에서도 위 두 장의 이력을 바꿔 주자 출발 그림이 같아도 확인 그림에서 배정 전에 멈췄다. 올바른 이력의 두 순서는 각각 출발과 확인 화면 네 장 모두가 먼저 검토한 파일과 같았다. 이 자동 재생은 독립 사용자의 선택에 포함하지 않는다.
 
 ## Activity가 가로채는 터치와 화면에서 보이는 범위
 

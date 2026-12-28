@@ -1,6 +1,6 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-28 06:55 UTC · `app/` · 0009와 0010 closed / hold · 기준은 제작 스킬 미사용
+2026-12-28 07:26 UTC · `app/` · 0009와 0010 closed / hold · 기준은 제작 스킬 미사용
 
 **사용자 요청으로 연구를 재개했다.** [다섯 번째 후보](draft/design-app-flows/SKILL.md) `91cf041` 지문 `cb8dd9448a0e0ccefeef35f565af43dc6fac4ca93d45f1fc95a94cb22ca7e93a`. [비교 계획](research/iterations.md#새-의뢰를-열기-전의-비교-계획)의 두 의뢰 모두 끝났다. 후보를 현재 기준으로 승격하거나 내보내지 않는다.
 
@@ -12,7 +12,10 @@
 4. `64c21c1` [그림책 작은 창](research/android/moon.md) 정리 완료. `3681ae9` 화면 키보드 검증과 JUnit 실행기. `.local/gold-leaf/` 시안 4개 중 질문 하나와 두 개를 비교한 AI 4명은 모두 뒤에 본 화면을 골랐다. 질문 두 개를 유지했다. 164개 상태, 새 JUnit 7개, 360×564 첫 장 재현, APK와 공개 API 시험 8개 통과. `moonrise`·`palebook`·`inkbook` 종료.
 5. `.local/turnpage/`와 `.local/dew-*/` 독립 AI 9명. 오른쪽 단추만 함께 보기·한 장 완성·이 장 펴기로 바꿨다. 이전 장면에서 뜰 그림의 첫 예상은 8/9 일치, 9명 모두 다른 가능성도 열어 뒀다. 한 번만 고쳤더니 단일 취소와 직전 완성본 복귀가 같은 그림이다. 이후 대사와 동물과 선물을 차례로 바꾸어 단일 취소와 복귀를 구분했다.
 6. `.local/backleaf/`에서 6가지 구현과 네 경로를 실행했다. `.local/reed-*/` 첫 예상 12회, `.local/milk-{iris,clover}/`에서 반대 순서로 조작 두 건 모두 종료. 두 리뷰에서 총 14장 지문 대조. 기본부터 본 한 명은 ‘함께 보기’에서 지난 장을 교체한 뒤 찾지 못했다. ‘아까 본 장’은 두 순서 모두 확인하고 계속 쓸 수 있었다. 과제 문구와 학습 효과에 주의. `a515305` [중간에서 시작하는 검토 도구](research/android/README.md#같은-화면-다른-이전-장면에서-시작하기)는 첫 장과 대조 경로를 따로 확인한다. 경로 오배정 대조, 양방향 8장 확인, 148개 단위 시험 통과.
-7. [무엇을 예상했고 무엇이 남았나](research/android/return.md)와 [원문 근거](research/evidence.md#22-잠시-비교할-때와-돌아갈-때)를 대조해 지시문 v2.10에 반영했다. `.local/{kind-moss,ink-kite,aspen-map,frost-etch,marble-tint}/notes.md` 독립 조사 종료. 확인 화면에서 ‘버리고 돌아가기’가 먼저 눈에 띈다는 반응을 고려해 확인만 하는 경우와 실제로 폐기하려는 경우를 나눠 새 과제와 구현을 시험한다. 후속 결과가 앞선 관찰을 대체하지 않게 한다.
+7. `94f241f` [무엇을 예상했고 무엇이 남았나](research/android/return.md)와 [원문 근거](research/evidence.md#22-잠시-비교할-때와-돌아갈-때)를 대조해 지시문 v2.10에 반영했다. `.local/{kind-moss,ink-kite,aspen-map,frost-etch,marble-tint}/notes.md` 독립 조사 종료. 이전 검토나 판정은 그대로 둔다.
+8. `.local/blossom/` 시안 4개 및 단어가 다른 두 이야기 교차 배정. `.local/lace-*/` 새 독립 AI 8건, 16회 조작 과제 46장 대조 완료. 대사만 읽고 계속할 때는 짧은 인용과 계속 쓰기 강조 쪽을 4/4 선택. 버릴 때는 범위를 묻는 기존 쪽을 3/4 선택. `book/`, `aligned/`, `beside/`는 중간 시안. 과거 그림을 다시 보여 주고 말만 다르면 한 줄을 인용하는 방식을 시험했다. `flash.py`에서 길이와 실제 글꼴로 조건을 확인했다.
+9. [같은 자리 두 번째 탭과 의도적인 버리기](research/android/again.md) 대조 완료. `.local/blossom/`의 `leaflet/`과 `spread/`을 써 본 `.local/wisp-*/` 네 명은 모두 두 장을 고름. 8회 16장 대조. `moon_repeat.py`로 36장 확인. 320×568과 760×640에서 `64c21c1`만 수정을 버림. 21조건 중 18개 겹침을 0개로 줄였다. 수정 후 164개 상태, 단위 149개, Android 통합 9개 통과. 720×1280 160dpi 안드로이드 17 가상 기기 `pinepad`와 `plumtree`에서 반복·계속·버리기 3간격 18개 결과 확인 후 종료했다. `padtouch.py`와 `padreview.py`에 재현 순서가 있다.
+10. 다음은 `.local/ink-robin/notes.md`의 긴 대사에서 복귀 후 꽃이 밀린 경우와 640×320 큰 글자·키보드·옆에 있는 시스템 버튼을 재현한다. `.local/{lake-willow,flax-tree,maple-corn}` 독립 조사와 실제 적용 범위를 대조한다. `.local/ember-pear/notes.md`의 연속 탭 자료도 3번에 합쳐 원문을 확인한다. 아직 제작 스킬과 회차는 바꾸지 않았다.
 
 ```bash
 python3 -B lab.py status

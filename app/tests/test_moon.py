@@ -2,7 +2,7 @@
 from itertools import product
 import unittest
 
-from research.cases.moon import LAYOUTS, PATH, TEA, grid, page_mode, rewrite
+from research.cases.moon import LAYOUTS, PATH, TEA, below_picture, grid, page_mode, rewrite
 from research.cases.moon_history import DRAFT, STORIES, plan
 from research.cases.panels import find_phrase
 
@@ -38,11 +38,26 @@ class Moon(unittest.TestCase):
 
     def test_resume_and_late_edit(self):
         back = button("버리고 돌아가기")
+        simple = button("수정만 버리기")
         self.assertEqual(page_mode(caption(button("계속 쓰기"), back)), "confirm")
+        self.assertEqual(page_mode(caption(button("계속 쓰기"), simple)), "confirm")
+        self.assertIsNone(page_mode(caption(button("계속 쓰기"), simple, back)))
         self.assertIsNone(page_mode(caption(button("계속 쓰기"), button("계속 고치기"), back)))
         self.assertIsNone(page_mode(caption(button("계속 쓰기"), button("장면 고치기"))))
         steps = rewrite(LAYOUTS["book"][0], "꽃🌙", "찻잔")
         self.assertEqual(steps[1], {"select": [0, 3]})
+
+    def test_draft_and_heading_are_not_the_caption_under_the_picture(self):
+        art = dict(rect=[0, 58, 410, 524])
+        spoken = dict(text=TEA, rect=[0, 582, 410, 58])
+        alternatives = [
+            dict(text=TEA, rect=[0, 0, 410, 58]),
+            dict(text=TEA, rect=[426, 508, 318, 47]),
+            dict(text=TEA, rect=[410, 582, 350, 58]),
+            dict(text=TEA, rect=[16, 582, 160, 52]),
+        ]
+        self.assertEqual(below_picture([*alternatives, spoken], art), [spoken])
+        self.assertFalse(below_picture(alternatives, art))
 
     def test_independent_edits_distinguish_previous_page_from_one_undo(self):
         for story, (friend, gift, text) in STORIES.items():

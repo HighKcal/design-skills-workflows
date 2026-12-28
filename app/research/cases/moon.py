@@ -48,7 +48,7 @@ LAYOUTS = {
 }
 LAYOUTS["book"] = (
     replace(LAYOUTS["bubble"][0], discard=(260, 680)),
-    replace(LAYOUTS["bubble"][1], discard=(560, 590)),
+    replace(LAYOUTS["bubble"][1], discard=(662, 590)),
 )
 
 
@@ -134,7 +134,7 @@ def page_mode(data):
     edit = "함께 보기" in actions
     read = bool({"다른 장면 만들기", "장면 고치기"} & actions)
     resumes = {"계속 쓰기", "계속 고치기"} & actions
-    discard = "버리고 돌아가기" in actions
+    discard = {"버리고 돌아가기", "수정만 버리기"} & actions
     asking = bool(resumes or discard)
     if sum((edit, read, asking)) != 1:
         return None
@@ -143,9 +143,15 @@ def page_mode(data):
     if not fields:
         if read:
             return "read"
-        if discard and len(resumes) == 1:
+        if len(discard) == len(resumes) == 1:
             return "confirm"
     return None
+
+
+def below_picture(matches, picture):
+    """The Moonbook confirmation can show the same words on both pages."""
+    x, y, w, h = picture["rect"]
+    return [label for label in matches if label["rect"][:3] == [x, y + h, w]]
 
 
 def expect(folder, name, a, b, words, *, edit, size=SMALL, confirming=False):
@@ -162,6 +168,8 @@ def expect(folder, name, a, b, words, *, edit, size=SMALL, confirming=False):
         selected = {n.get("label") for n in nodes if n["selected"] and n["clickable"]}
         check(selected == {FRIENDS[a], GIFTS[b]}, f"Selection • {context}")
     labels = find_phrase(data, words, editing=edit)
+    if confirming and any(n.get("label") == "수정만 버리기" for n in nodes):
+        labels = below_picture(labels, descriptions[0])
     check(len(labels) == 1, f"Expected caption • {context}")
     check(lines_in_view(labels[0]) is True, f"Inspect line visibility • {context}")
     return labels[0]

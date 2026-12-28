@@ -192,7 +192,7 @@ public class MoonTest {
             assertTrue(get("부엉이").isSelected());
             assertTrue(get("찻잔").isSelected());
             tap("꽃 한 송이");
-            tap("이전 장면");
+            tap("아까 본 장");
             buttons(0);
             checkBars(false, false);
             assertEquals(SKY, draw().getPixel(134, 620));
@@ -268,8 +268,8 @@ public class MoonTest {
                 for (int ime : new int[]{0, 160, 180, 200, 220, 0}) {
                     buttons(ime);
                     draw();
-                    assertTrue(get("이전 장면").isEnabled());
-                    readable("이전 장면");
+                    assertTrue(get("처음 대사").isEnabled());
+                    readable("처음 대사");
                     readable("함께 보기");
                 }
                 assertEquals("고슴도치", 1, caption("고슴도치").getLineCount());
@@ -306,6 +306,122 @@ public class MoonTest {
             for (String label : CHOICES) visible(get(label));
             assertTrue(get("고슴도치").isSelected());
             assertTrue(get("꽃 한 송이").isSelected());
+        }
+    }
+
+    private long touch(int x, int y) {
+        long t = SystemClock.uptimeMillis();
+        dispatch(t, MotionEvent.ACTION_DOWN, x, y);
+        dispatch(t, MotionEvent.ACTION_UP, x, y);
+        return t;
+    }
+
+    private void write(String content) {
+        EditText input = (EditText) get("친구가 달에게 하는 말");
+        input.requestFocusFromTouch();
+        var keyboard = input.onCreateInputConnection(new EditorInfo());
+        assertTrue(keyboard.setSelection(0, input.length()));
+        assertTrue(keyboard.commitText(content, 1));
+        idle();
+    }
+
+    @Test public void repeatedOpeningAndDeliberateDiscardRemainDifferent() {
+        int[] widths = {320, 354, 355, 360, 679, 680, 760};
+        for (int w : widths) {
+            int h = w < 680 ? 568 : 640;
+            for (float scale : new float[]{1f, 1.3f, 2f}) {
+                RuntimeEnvironment.setQualifiers("ko-rKR-w" + w + "dp-h" + h + "dp-mdpi");
+                RuntimeEnvironment.setFontScale(scale);
+                try (var controller = Robolectric.buildActivity(MainActivity.class).setup()) {
+                    attach(controller.get(), w, h);
+                    Insets nav = Insets.of(0, 0, w > 680 ? 48 : 0, w > 680 ? 0 : 24);
+                    edges(24, nav, nav, 0);
+                    write("다음에 또 만나.");
+                    Rect open = visible(get("처음 대사"));
+                    int x = open.centerX(), y = open.centerY();
+                    long first = touch(x, y);
+                    Rect keep = visible(get("계속 쓰기"));
+                    Rect drop = visible(get("수정만 버리기"));
+                    assertFalse(w + "dp at " + scale, Rect.intersects(open, drop));
+                    assertTrue(keep.contains(x, y));
+                    long second = touch(x, y);
+                    assertTrue(second - first < 120);
+                    idle();
+                    assertEquals("다음에 또 만나.", ((EditText) get("친구가 달에게 하는 말")).getText().toString());
+                    assertEquals(open, visible(get("처음 대사")));
+
+                    // The input method may close while the page is changing.
+                    edges(24, nav, nav, 192);
+                    Rect raised = visible(get("처음 대사"));
+                    touch(raised.centerX(), raised.centerY());
+                    edges(24, nav, nav, 0);
+                    assertFalse(Rect.intersects(raised, visible(get("수정만 버리기"))));
+                    tap("계속 쓰기");
+                    // A deliberate second tap elsewhere must work just as quickly.
+                    first = touch(x, y);
+                    assertEquals(drop, visible(get("수정만 버리기")));
+                    second = touch(drop.centerX(), drop.centerY());
+                    assertTrue(second - first < 120);
+                    idle();
+                    visible(get("장면 고치기"));
+                    tap("장면 고치기");
+                    assertEquals("내 꿈을 반 나눠 줄게.",
+                            ((EditText) get("친구가 달에게 하는 말")).getText().toString());
+                    assertFalse(get("아까 본 장").isEnabled());
+                }
+            }
+        }
+    }
+
+    @Test public void summaryHasOneTargetAndNeverQuotesOnlyPartOfALine() {
+        try (var controller = Robolectric.buildActivity(MainActivity.class).setup()) {
+            attach(controller.get());
+            buttons(0);
+            assertFalse(get("처음 장면").isEnabled());
+            tap("부엉이");
+            tap("찻잔");
+            write("좋은 꿈을 꾸렴.");
+            assertEquals("토끼, 줄무늬 베개", get("처음 장면").getStateDescription());
+            tap("함께 보기");
+            tap("장면 고치기");
+            Rect place = visible(get("아까 본 장"));
+            write("내일 또 만나.");
+            assertEquals(place, visible(get("아까 한 말")));
+            assertEquals("아까 한 말\n“좋은 꿈을 꾸렴.”", caption("아까 한 말").getText().toString());
+            assertEquals(2, caption("아까 한 말").getLineCount());
+            var info = get("아까 한 말").createAccessibilityNodeInfo();
+            assertEquals("아까 한 말", info.getContentDescription());
+            assertEquals("좋은 꿈을 꾸렴.", info.getStateDescription());
+            assertTrue(info.isClickable());
+            tap("고슴도치");
+            ViewGroup prior = (ViewGroup) get("아까 본 장");
+            View miniature = prior.getChildAt(0);
+            assertTrue(miniature.isShown());
+            assertFalse(miniature.isFocusable() || miniature.isClickable() || miniature.isImportantForAccessibility());
+            assertEquals("부엉이, 찻잔", prior.createAccessibilityNodeInfo().getStateDescription());
+            tap("부엉이");
+            tap("아까 한 말");
+            controller.recreate();
+            attach(controller.get());
+            buttons(0);
+            tap("계속 쓰기");
+            assertEquals(place, visible(get("아까 한 말")));
+            assertEquals("좋은 꿈을 꾸렴.", get("아까 한 말").getStateDescription());
+            EditText input = (EditText) get("친구가 달에게 하는 말");
+            assertTrue(input.isFocused());
+            assertTrue(input.onCreateInputConnection(new EditorInfo()).commitText("🌙", 1));
+            assertEquals("내일 또 만나.🌙", input.getText().toString());
+
+            for (String text : new String[]{"오늘 너에게 들려줄 이야기가 정말 많이 있어.", "안녕\n또 만나.",
+                    "내일\t보자.", "새벽\u2028녘", "별 "}) {
+                write(text);
+                tap("함께 보기");
+                tap("장면 고치기");
+                write("별이야.");
+                assertEquals(place, visible(get("아까 한 말")));
+                assertEquals("아까 한 말", caption("아까 한 말").getText().toString());
+                assertEquals("대사만 바뀌었어요.", get("아까 한 말").getStateDescription());
+            }
         }
     }
 

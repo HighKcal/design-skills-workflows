@@ -79,7 +79,7 @@ def keyboard(folder, *, resources=None):
     ]
     run(SOURCE, folder, *SMALL, actions, resources=resources)
     for name, label in [("first", "토끼"), ("second", "부엉이"), ("fifth", "찻잔"),
-                        ("previous", "이전 장면"), ("show", "함께 보기")]:
+                        ("previous", "처음 장면"), ("show", "함께 보기")]:
         check(button(folder, name, label)["focus"], f"Tab missed {label}")
     expect(folder, "owl", 1, 0, ORIGINAL, edit=True)
     expect(folder, "cup", 1, 1, ORIGINAL, edit=True)

@@ -21,7 +21,7 @@ public class MainActivity extends Activity {
     private static final int SKY = 0xff191e4b, PAPER = 0xfffff6e4, INK = 0xff302846,
             BERRY = 0xff504386, MELON = 0xffdb5922, BUTTER = 0xffffd97a;
     private static final int FULL = ViewGroup.LayoutParams.MATCH_PARENT, AUTO = ViewGroup.LayoutParams.WRAP_CONTENT;
-    private static final int BOOK = 0, PENCIL = 1, REWIND = 2, QUOTE = 3;
+    private static final int BOOK = 0, PENCIL = 1, QUOTE = 2;
     private enum Mode { EDIT, READ, RETURN }
 
     private record Page(int friend, int gift, String words) {
@@ -56,7 +56,9 @@ public class MainActivity extends Activity {
     private LinearLayout tray;
     private Story story;
     private Words words;
-    private View previous, complete;
+    private Earlier previous;
+    private View complete;
+    private boolean shared;
     private int start = draft.words.length(), end = start, composing = -1, until = -1;
     private int focus = -1, pageY, trayY, editorY, readY;
 
@@ -152,6 +154,7 @@ public class MainActivity extends Activity {
         setContentView(frame);
         if (saved != null) {
             last = new Page(saved.getBundle("last"));
+            shared = saved.getBoolean("shared");
             draft = new Page(saved.getBundle("draft"));
             mode = Mode.valueOf(saved.getString("mode"));
             focus = saved.getInt("focus");
@@ -188,6 +191,7 @@ public class MainActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle out) {
         remember();
         out.putBundle("last", last.pack());
+        out.putBoolean("shared", shared);
         out.putBundle("draft", draft.pack());
         out.putString("mode", mode.name());
         out.putBoolean("wide", wide);
@@ -204,6 +208,7 @@ public class MainActivity extends Activity {
     }
 
     private void openPage(Mode next) {
+        if (next == Mode.READ) shared = true;
         draft = last;
         focus = composing = until = -1;
         start = end = last.words.length();
@@ -267,7 +272,8 @@ public class MainActivity extends Activity {
         tray = null;
         fitted = -1;
         words = null;
-        previous = complete = null;
+        previous = null;
+        complete = null;
         trayScroll = null;
         boolean editing = mode == Mode.EDIT;
         boolean dark = mode == Mode.READ;
@@ -321,8 +327,14 @@ public class MainActivity extends Activity {
         } else {
             story = new Story(last);
             paperScroll = scroll(story);
-            book.addView(paperScroll, flex(FULL, 0, 1));
-            book.addView(dark ? readActions() : confirmActions(), FULL, AUTO);
+            if (wide && !dark) {
+                book.setOrientation(LinearLayout.HORIZONTAL);
+                book.addView(paperScroll, flex(0, FULL, 54));
+                book.addView(confirmActions(), flex(0, FULL, 46));
+            } else {
+                book.addView(paperScroll, flex(FULL, 0, 1));
+                book.addView(dark ? readActions() : confirmActions(), FULL, AUTO);
+            }
         }
         book.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
             @Override public boolean onPreDraw() {
@@ -364,9 +376,8 @@ public class MainActivity extends Activity {
         refreshActions();
     }
     private void refreshActions() {
-        previous.setEnabled(!last.equals(draft));
+        previous.refresh();
         complete.setEnabled(!draft.words.isBlank());
-        previous.setAlpha(previous.isEnabled() ? 1f : .64f);
         complete.setAlpha(complete.isEnabled() ? 1f : .59f);
     }
     // Compress the single column over the last 60dp of room. Keep both read-aloud
@@ -506,32 +517,101 @@ public class MainActivity extends Activity {
         }
         @Override public CharSequence getAccessibilityClassName() { return Button.class.getName(); }
     }
-    private LinearLayout pair(View secondary, View primary, boolean stacked) {
-        LinearLayout row = stack(stacked ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
-        boolean close = wide && large && mode == Mode.EDIT;
-        row.setPadding(dp(16), dp(close ? 4 : wide ? 14 : 9), dp(16), dp(close ? 4 : 13));
-        if (stacked) {
-            row.addView(secondary, FULL, AUTO);
-            LinearLayout.LayoutParams lp = flex(FULL, AUTO, 0);
-            lp.topMargin = dp(6);
-            row.addView(primary, lp);
-        } else {
-            int share = compact && mode == Mode.EDIT ? 46 : 44;
-            row.addView(secondary, flex(0, FULL, share));
-            LinearLayout.LayoutParams lp = flex(0, FULL, 100 - share);
-            lp.leftMargin = dp(10);
-            row.addView(primary, lp);
+    // The starting page is available even before anyone has read a page together.
+    // Keep one focus target, with a visual clue only when it fits at the user's size.
+    private class Earlier extends Action {
+        private final View preview;
+        private final String pageName = shared ? "아까 본 장" : "처음 장면";
+        private final String speechName = shared ? "아까 한 말" : "처음 대사";
+        private final String quote;
+        private final int quoteWidth;
+        private boolean speechOnly;
+
+        Earlier() {
+            super("", -1, false, false, v -> ask());
+            // Measure the whole two-line label once, including actual font padding.
+            // An abbreviated quote might be mistaken for the other child's exact words.
+            String line = last.words;
+            boolean simple = line.length() <= 60 && line.equals(line.strip()) && line.codePoints()
+                .noneMatch(c -> Character.isISOControl(c) || c == 0x2028 || c == 0x2029);
+            quote = simple ? speechName + "\n“" + line + "”" : null;
+            if (simple) {
+                caption.setText(quote);
+                int free = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED);
+                caption.measure(free, free);
+            }
+            quoteWidth = simple && caption.getLineCount() == 2 && caption.getMeasuredHeight() <= dp(46)
+                ? caption.getMeasuredWidth() : Integer.MAX_VALUE;
+            preview = new View(MainActivity.this) {
+                private final Paint sky = new Paint(Paint.ANTI_ALIAS_FLAG);
+                @Override protected void onDraw(Canvas c) {
+                    sky.setColor(0xff292853);
+                    c.drawRoundRect(0, 0, getWidth(), getHeight(), dp(8), dp(8), sky);
+                    c.save();
+                    c.translate(dp(1), dp(2));
+                    art.icon(c, dp(29), dp(26), last.friend);
+                    c.translate(dp(21), dp(6));
+                    art.icon(c, dp(25), dp(24), last.gift + 3);
+                    c.restore();
+                }
+            };
+            preview.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+            addView(preview, 0, new LinearLayout.LayoutParams(dp(49), dp(33)));
         }
+
+        void refresh() {
+            boolean edited = !last.equals(draft);
+            boolean samePicture = last.friend == draft.friend && last.gift == draft.gift;
+            boolean wordsOnly = edited && samePicture;
+            if (!TextUtils.isEmpty(getContentDescription()) && edited == isEnabled() && speechOnly == wordsOnly) return;
+            setEnabled(edited);
+            setAlpha(edited ? 1f : .64f);
+            speechOnly = wordsOnly;
+            setContentDescription(wordsOnly ? speechName : pageName);
+            requestLayout();
+        }
+
+        @Override protected void onMeasure(int widthSpec, int heightSpec) {
+            int room = MeasureSpec.getSize(widthSpec) - getPaddingLeft() - getPaddingRight();
+            String label = speechOnly ? speechName : pageName;
+            int width = (int) Math.ceil(Layout.getDesiredWidth(label, caption.getPaint()));
+            boolean available = MeasureSpec.getMode(widthSpec) != MeasureSpec.UNSPECIFIED;
+            boolean picture = available && isEnabled() && !speechOnly && room >= dp(49) + dp(3) + width;
+            boolean inline = available && speechOnly && room >= quoteWidth;
+            int pad = dp(inline ? 3 : 9);
+            setPadding(dp(7), pad, dp(7), pad);
+            preview.setVisibility(picture ? VISIBLE : GONE);
+            caption.setPadding(picture ? dp(3) : 0, 0, 0, 0);
+            if (available && width > room && shared && speechOnly) label = "아까\n한 말";
+            String value = inline ? quote : label;
+            if (!TextUtils.equals(value, caption.getText())) caption.setText(value);
+            String hint = speechOnly ? (inline ? last.words : "대사만 바뀌었어요.")
+                                     : NAMES[last.friend] + ", " + NAMES[last.gift + 3];
+            if (!TextUtils.equals(hint, getStateDescription())) setStateDescription(hint);
+            super.onMeasure(widthSpec, heightSpec);
+        }
+    }
+    // Keep the destructive action out of the opening button's column, even
+    // when a larger font needs several lines or the keyboard is moving away.
+    private LinearLayout pair(View left, View right) {
+        LinearLayout row = stack(LinearLayout.HORIZONTAL);
+        boolean close = wide && large;
+        row.setPadding(dp(16), dp(close ? 4 : wide ? 14 : 9), dp(16), dp(close ? 4 : 13));
+        int share = compact ? 46 : 44;
+        row.addView(left, flex(0, FULL, share));
+        LinearLayout.LayoutParams lp = flex(0, FULL, 100 - share);
+        lp.leftMargin = dp(10);
+        row.addView(right, lp);
         return row;
     }
     private LinearLayout editActions() {
-        previous = new Action("이전 장면", REWIND, false, false, v -> ask());
+        previous = new Earlier();
         complete = new Action("함께 보기", BOOK, true, false, v -> {
             if (draft.words.isBlank()) return;
             last = draft;
             openPage(Mode.READ);
         });
-        return pair(previous, complete, false);
+        return pair(previous, complete);
     }
     private LinearLayout readActions() {
         LinearLayout row = new LinearLayout(this) {
@@ -572,14 +652,44 @@ public class MainActivity extends Activity {
         page.addOnLayoutChangeListener((v, l, t, r, b, l0, t0, r0, b0) -> page.post(describe));
         return row;
     }
+    private LinearLayout workingCopy() {
+        LinearLayout panel = stack(LinearLayout.VERTICAL);
+        panel.setPadding(dp(16), dp(16), dp(16), dp(6));
+        panel.addView(text("지금 쓰던 장면", 22, INK, true), FULL, AUTO);
+        View artView = new View(this) {
+            @Override public void onDraw(Canvas c) {
+                int size = Math.min(dp(136), Math.min(getWidth() / 2, getHeight()));
+                c.save();
+                c.translate(getWidth() / 2f - size, (getHeight() - size) / 2f);
+                art.icon(c, size, size, draft.friend);
+                c.translate(size, 0);
+                art.icon(c, size, size, draft.gift + 3);
+                c.restore();
+            }
+        };
+        artView.setContentDescription(NAMES[draft.friend] + ", " + NAMES[draft.gift + 3]);
+        panel.addView(artView, flex(FULL, dp(46), 1));
+        TextView notes = text(draft.words.isBlank() ? "아직 대사가 없어요." : draft.words, 18, BERRY, true);
+        notes.setBackground(paper(0xfffffcf4, 0xffe6c8a9, 16, 1));
+        notes.setPadding(dp(10), dp(10), dp(10), dp(10));
+        panel.addView(notes, FULL, AUTO);
+        return panel;
+    }
     private LinearLayout confirmActions() {
         LinearLayout column = stack(LinearLayout.VERTICAL);
-        TextView question = text("이번에 고친 내용만 버릴까요?", 17, INK, true);
-        question.setPadding(dp(12), dp(13), dp(12), 0);
-        column.addView(question, FULL, AUTO);
-        View cancel = new Action("계속 쓰기", -1, false, false, v -> resumeDraft());
-        View discard = new Action("버리고 돌아가기", -1, true, false, v -> openPage(Mode.READ));
-        column.addView(pair(cancel, discard, compact && !wide), FULL, AUTO);
+        if (wide) {
+            column.addView(scroll(workingCopy()), flex(FULL, 0, 1));
+        } else {
+            TextView notice = text("지금 고친 내용은 그대로 있어요.", 17, INK, true);
+            notice.setPadding(dp(12), dp(13), dp(12), 0);
+            column.addView(notice, FULL, AUTO);
+        }
+        View cancel = new Action("계속 쓰기", -1, true, false, v -> resumeDraft());
+        Action discard = new Action("수정만 버리기", -1, false, false, v -> openPage(Mode.READ));
+        discard.caption.setTextColor(0xff883429);
+        discard.caption.setBreakStrategy(Layout.BREAK_STRATEGY_BALANCED);
+        discard.setBackground(tactile(PAPER, 0xffce9577, 0xffffded1, 18, 1));
+        column.addView(pair(cancel, discard), FULL, AUTO);
         return column;
     }
 
@@ -694,7 +804,8 @@ public class MainActivity extends Activity {
             setOrientation(VERTICAL);
             setGravity(Gravity.CENTER_HORIZONTAL);
             setWillNotDraw(false);
-            title = text(confirm ? "직전에 함께 본 장면" : "달아, 아직 안 자?",
+            String previousTitle = shared ? "직전에 함께 본 장면" : "처음 장면";
+            title = text(confirm ? previousTitle : "달아, 아직 안 자?",
                 !editing ? 24 : wide ? 25 : 22, PAPER, true);
             title.setLetterSpacing(.02f);
             title.setPadding(dp(8), dp(wide || !editing ? 18 : 9), dp(8), dp(4));
@@ -702,7 +813,7 @@ public class MainActivity extends Activity {
             picture = new View(MainActivity.this);
             picture.setContentDescription(page.description());
             picture.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
-            int minimum = editing ? (wide ? 204 : 156) : confirm ? 157 : 212;
+            int minimum = editing ? (wide ? 204 : 156) : confirm ? (wide ? 108 : 157) : 212;
             addView(picture, flex(FULL, dp(minimum), 1));
             if (editing) {
                 LinearLayout.LayoutParams lp = flex(FULL, AUTO, 0);
@@ -718,7 +829,7 @@ public class MainActivity extends Activity {
                 line.setBreakStrategy(Layout.BREAK_STRATEGY_BALANCED);
                 line.setTextLocale(java.util.Locale.KOREA);
                 line.setLineBreakWordStyle(android.graphics.text.LineBreakConfig.LINE_BREAK_WORD_STYLE_PHRASE);
-                line.setPadding(dp(wide ? 46 : 18), dp(10), dp(wide ? 46 : 18), dp(confirm ? 17 : 21));
+                line.setPadding(dp(wide && !confirm ? 46 : 18), dp(10), dp(wide && !confirm ? 46 : 18), dp(confirm ? 17 : 21));
                 addView(line, FULL, AUTO);
             }
         }
@@ -798,10 +909,6 @@ public class MainActivity extends Activity {
         void mark(Canvas canvas,float x,float y,float scale,int i,int color) {
             c=canvas;at(x,y,scale,0);
             switch(i) {
-                case REWIND -> {
-                    stroke(new Curve(-3,-9).l(-9,-3).l(-3,3),2,color);
-                    stroke(new Curve(-8,-3).l(3,-3).b(11,-3,11,8,4,8).l(-1,8),2,color);
-                }
                 case BOOK -> {
                     stroke(new Curve(-11,-7).q(-5,-9,0,-5).q(6,-9,11,-7).l(11,7).q(6,5,0,9)
                             .q(-5,5,-11,7).closeShape(),1.8f,color);
