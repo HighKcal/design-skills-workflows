@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0013",
+  "inputs": {
+    "brief": "73137372e7525b70bea3ffa9240beef0d9c1456fd150bc981244baa0ac4e8d04",
+    "bench": "7287dbdd296378c88ca30d75ad6c87577ac60c0b83b2d35648045d90acb20328",
+    "draft": "7340ed0717f9aa6c3422d81faaee9684310c026f9ae004a60643190256d0d149",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-28T01:11:04.558378+00:00",
+  "preview": "3a0c1274f722b2cf21f148a5cf7defffbd8b519e09aaf203ba28abd6a0169a48",
+  "outputs": {
+    "after/out": "bf0700877e654bc31c9018f728fce089c05a4af4acb97aac9e807e0fa5d0d989",
+    "after/views": "a3282bb46cdffb4944dc4ea5c8733e953f646459f52de6810b18cb41ceee0957",
+    "before/out": "0b5de27c4b7d55a438909c86806776fddcbb59fd0d4ecf242680ed8493de8b87",
+    "before/views": "abd57af16c29df7aa7cad25c5b56016dc8b31e76d6baeb36afd476b259b5935e",
+    "pair": "4d4303debb98242a53e13e792bc67a349f4b58dcb928a5b6f5949977ab5c8f2b"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "a1839038ff4e592339288f67ffb8940e840000c1010351d2482b4f6cf5ea86d1",
+  "decision": "hold",
+  "reason": "두 비교자 모두 when만 움직인 후보를 독창성에서, 49.9% 아래 사례까지 둔 기준을 발송에서 골랐다. 둘 다 필수와 단독 사용은 통과했다. 회차 우세 없음. · runs/0013/decision.md",
+  "next": "같은 자료와 조건을 고정해 0014를 새로 제작하고 0011~0014를 종합한다.",
+  "ended": "2026-12-28T01:26:48.395942+00:00"
+}

@@ -1,0 +1,5 @@
+setting,device,viewers,correct
+Flow,Phone,100,80
+Flow,TV,400,384
+Cue,Phone,400,344
+Cue,TV,100,94

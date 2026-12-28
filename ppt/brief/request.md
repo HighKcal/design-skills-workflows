@@ -1,9 +1,9 @@
-# 주말 가족 판화실의 첫 2분
+# Second Line • product council
 
-초등학교 고학년 아이와 보호자가 함께 오는 미술관 수업입니다. 선생님이 화면 앞에서 아이들과 대화한 뒤 각자 색을 정해 찍어 볼 거예요. 한국어로 표지 포함 6장, 16:9 편집용 PowerPoint를 만들어 주세요.
+Our streaming service has one English subtitle setting for the next pilot. Should we stay with Flow or change to Cue?
 
-1785년 〈마을 결혼식〉을 보며 **네 번째 색으로 무엇이 달라지는지** 직접 찾게 하고 싶어요. 설명을 외우기 전에, 아이가 먼저 그림 속 한 군데를 가리킬 수 있으면 좋겠습니다. 다 보고 나면 자기가 찍을 색도 골라 보고 싶어지는 도입부면 좋겠어요.
+Make five editable 16:9 PowerPoint slides in English. We’ll read them on our laptops before the meeting, without a presenter. The council includes designers, engineers and our distribution lead. Give this the visual character of a film festival programme. I want to see the actual subtitle change in the first two slides and know which setting you would put in the build.
 
-첨부한 소장품 사진만 사용해 주세요. 네 번째 색만 찍은 종이와 세 색으로 찍은 판화, 네 색으로 찍은 판화, 완성본을 모두 보여 주세요. 뒷자리 아이도 달라진 곳을 찾아볼 수 있으면 좋겠습니다. 세부 확대, 순서, 제목과 분위기는 자유롭게 정하세요. 마지막 검정의 역할도 짧게 들려주세요.
+Our distribution lead thinks the topline numbers settle it. Show the evidence for both devices, what the forecast mix means for the pilot, and exactly when a change in that mix would change Rin’s decision at build lock. Tell us what the results can and cannot support, and leave a decision our release lead can use.
 
-글과 사진은 개별 편집할 수 있게 두고, 진행할 말과 기다릴 때, 장마다 쓸 시간, 사용한 사진의 소장번호와 출처를 해당 슬라이드 노트에 적어 주세요. 손으로 넘기는 자료입니다.
+Use the supplied material only. Make the words, including both subtitle examples, editable. Give us a real PowerPoint table where we can check the counts and a meaningful native chart with its data. Cite the internal sources on the relevant slides or in their notes. The reasoning must work on screen.
