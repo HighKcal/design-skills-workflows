@@ -18,7 +18,7 @@ export const pauses=[0,600]
 export const length=121
 export const wanted=(site,initial)=>initial.with(0,guides[site]?'F18':'물장구')
 
-async function stress(context,delay) {
+export async function stress(context,delay) {
   const {page,ui,site}=context
   const target=wanted(site,ui.initial)
   await listen(page)

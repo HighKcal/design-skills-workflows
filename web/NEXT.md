@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-28 06:28 UTC. **web/ · 0005 closed · hold.** 이번 재개 시점은 2026-12-28 01:04 UTC다. 기존 채택판·배포본은 없고 이번 후보도 보류했다. 다음 회차를 시작하지 않았다.
+2026-12-28 06:37 UTC. **web/ · 0005 closed · hold.** 이번 재개 시점은 2026-12-28 01:04 UTC다. 기존 채택판·배포본은 없고 이번 후보도 보류했다. 다음 회차를 시작하지 않았다.
 
 ## 결정과 근거
 
@@ -47,12 +47,13 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - 즉시 기록하는 대안도 WebKit의 빠른 입력에서 16경로 모두 101번째에 처음 어긋났다. 총 144경로에서 17,424번 변경하고 TXT 144개를 받았다. work/0005/main/check-{return,burst}-last.jsonl은 15개 조건의 결과를 다시 읽은 기록이다. repair-latest.log의 초점과 복귀 테스트 19건 통과. 도중에 바꾼 두 작업을 세 엔진에서 저장한 여섯 건은 위 합계 밖이다.
 - 독립 대조 work/0005/{back-independent,cache-independent}/report.md와 메모리 복귀의 화면 근거를 확인했다. work/0005/main/cache-check.json에 후자의 보고서·판독·표를 보존했다. 로컬 원본을 재사용할 경우 `work/0005/main/{c,w,f}{paused1,normal1,file1,burst1}.log`, `c{enabled1,disabled1,loop3}.log` 첫 줄의 폴더명으로 verify-return.mjs를 실행한다. 중단한 WebKit 대기·긴 이동의 초기 시도는 별도다.
 - work/0005/return-check의 독립 검산 완료본 14개를 work/0005/main/return-check.json에 보존했다. 처음의 집계기는 repeat와 changed도 첫 출발과 대조했다. 각 단계 요청 기준으로 고친 뒤 `./with-env python3 work/0005/main/match-return.py`에서 단계별 120개와 빠른 입력 144건 일치. 첫 복귀·도해·파일 수와 W5 판정 유지. 화면 276장 중 선택과 도해 불일치 28장에 스위치와 선 불일치 15장이 포함됐다. 별도 반례 세 가지는 정규 표와 합치지 않는다.
+- 180af83 원격 확인. [직전 작업이 남은 복귀](runs/0005/repair/previous.md)에서 세 엔진의 51경로를 두 번 대조했다. 매 실행 TXT 60개와 화면 파일 63개. 로드 뒤에는 51건 모두 현재 값과 도해·파일 일치, 13건은 떠났던 값 손실. Firefox에서는 첫 프레임에 직전 문서뿐 아니라 떠날 때의 그림도 나왔다. 첫 프레임, 시간, 프레임 수를 제외한 검산 결과가 두 번 모두 같았다. work/0005/main/previous{3,4}.jsonl과 double-previous.py, repair-final.log의 24건 통과 기록이 있다. WebKit의 조기 PNG 촬영과 첫 프레임만 읽은 시행은 본 표에서 제외했다.
 
 ## 재개 절차
 
 1. 루트에서 `track=web`으로 지정해 AGENTS.md의 세 Git 조회를 실행한다. 이후 명령은 web/에서 실행한다. [실행 지시문](Web_Design_Workflow.txt)과 이 기록을 읽고 `python3 lab.py status`와 `./with-env python3 -m research.history`를 대조한다. W5는 닫혔고 seed나 다음 회차의 입력은 없다.
 2. `./with-env python3 runs/0005/checks/ledger.py --revealed`로 판정과 서명을 대조한다. `./with-env python3 runs/0005/checks/slots.py`에서 같은 순서 31/32쌍, 반대 순서 9/32쌍의 같은 안 선택을 확인한다. 생성한 원본과 검토서는 수정하지 않는다.
-3. 초점과 복귀 실험은 종료 후의 대조다. 회차 원본에 이 수리를 덮지 않는다. work/0005/return-check/report.md의 추가 가설을 복사본에서 재현한다. 직전 작업이 이미 기록된 경우, 로드 전에 완성되지 않은 그림, 오류 보고와 실제 기록 실패 수를 나눠 본다.
+3. 초점과 복귀 실험은 종료 후의 대조다. 회차 원본에 이 수리를 덮지 않는다. 직전 작업 관련 가설의 대조를 마쳤다. 새 의뢰에서도 저장이 중요한 경우 실제 파일과 저장 직전 화면을 대조한다.
 4. [첫인상과 식별](research/identity/reading.md) d0304de의 후속으로 다른 페이지의 시각 단서가 이동과 내용 식별에 주는 도움을 탐색한다. work/continuity/{praise,native,ms,live,method,skills}의 findings.md는 각각 완료 후 work/continuity/이름-check.json에 보존했다. work/continuity/main/direct.mjs에서 카카오페이 기술 블로그의 두 검색을 주소와 홈에서 다시 확인했다. 같은 책을 다루는 세 가상 서점과 판본·서가 식별 실험을 준비한다. work/continuity/art/{leaves,pool}에서 독립 표지 시안, work/continuity/book-practice에서 실서비스를 조사 중이다. 새 회차 판정은 별도로 등록한다.
 
 ### 남겨 둔 선행 자료
