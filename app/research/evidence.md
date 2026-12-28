@@ -191,3 +191,38 @@ iPhone에서 [미리 알림 목록](https://support.apple.com/ko-kr/guide/iphone
 - [Todoist를 쓰는 Android 이용자](https://www.reddit.com/r/todoist/comments/1bwiol2/comment/ky7hq53/)는 잠시 남는 실행 취소를 반겼다. [같은 대화의 다른 이용자](https://www.reddit.com/r/todoist/comments/1bwiol2/comment/ky7ju2s/)는 다음 작업을 가리는 팝업을 치우기 어려웠다고 했다. [iPad에서의 별도 경험](https://www.reddit.com/r/todoist/comments/131sxlb/comment/p6thmx7/)에서는 같은 곳을 다시 누르는 사이 다음 항목까지 완료되어 첫 항목을 기록에서 찾아야 했다. [도움말의 반복 날짜 항목](https://www.todoist.com/ko/help/todoist/features/introduction-to-tasks-080OAXric)은 취소할 수 있는 시간이 짧다고 명시한다. 그 iPad의 항목이 반복 작업인지는 불명이다. 완료 직후 같은 자리를 연달아 누를 때와 나중에 정정할 때를 따로 시험한다.
 - [Tasks.org 15.15를 실행한 대조](checklist/README.md)에서 현재 체크와 완료 문구가 같아도 돌아갈 두 목록은 달랐다. 목록을 비우는 목적이라면 실수 직전으로 되돌리는 것이 도움이 되지 않는다. 복원해야 하는 상태는 화면이나 값 하나로 대신하지 않고 대상별로 확인한다.
 - 예고 자체가 응답을 바꿀 수도 있다. [Anki의 답변 버튼 설정](https://docs.ankiweb.net/manual/preferences)에는 다음 복습 간격을 보여 주는 선택지가 있다. [한 사용자의 경험](https://www.reddit.com/r/Anki/comments/18gkvpm/comment/kd1ectn/)에서 긴 간격을 보고 더 낮은 기억 평가를 고르기도 했고, 예고를 숨기면 내일 다시 볼 카드를 가늠하기 어려웠다. **어떤 결과가 날지를 알고 선택하는 일**과 **자기 상태를 먼저 답하는 일**에서 예고의 효용이 다르다. 답을 유도할 때는 선택 뒤에 결과를 알려 주는 안도 대조한다. 개인 경험을 오답률이나 학습 성과로 환산하지 않는다.
+
+## 16. 한 곳을 알아보는 그림과 그중 한 건을 고르는 글
+
+[Apple의 독서 모임 시안 탐색](https://developer.apple.com/videos/play/wwdc2026/227/?time=615)에서 발표자는 실제 책을 넣고 긴 설명이 표지와 겹치는 상황을 확인했다. 표지와 중복되는 제목도 덜어 냈다. 다음 예에서는 순위표가 토론을 밀어내자 내 위치부터 보고 더 펼치도록 바꿨다. 시안을 내용에 맞춰 다듬는 과정이다. 다른 제품에서 그림으로 글을 대체해도 된다는 근거로 쓸 수는 없다.
+
+- **제품 동작.** [Apple의 Mail 소개 중 발신자별 요약](https://www.apple.com/newsroom/2024/06/ios-18-makes-iphone-more-personal-capable-and-intelligent-than-ever/)은 한 업체의 메시지를 모아 볼 수 있다고 설명한다. [iPhone 설명서의 연락처 사진 설정](https://support.apple.com/ko-kr/guide/iphone/iph461684497/26/ios/26)은 받은 편지함에서 그림 표시를 켜고 끄는 방법을 설명한다. 담당 팀이 어떤 시안을 서로 비교했는지는 알 수 없다.
+- **실제 화면.** [Ankur Thakur의 첫 번째 방법 아래 전후 화면](https://www.idownloadblog.com/2025/08/18/how-to-hide-contact-photos-from-mail-inbox/)을 원래 크기로 대조했다. 첫 두 행의 보라색 상점 그림은 같다. 넷째 행에서는 그림을 보일 때 제목 끝이 202까지, 가릴 때는 2025/2026까지 보인다. 읽지 않음을 뜻하는 파란 점은 둘 다 남는다. 한 화면에서 확인한 글자 차이다. 몇 통을 더 보거나 얼마나 빨리 찾는지 알 수 없다.
+- **반응.** [iOS 18.2 이용자의 원글](https://www.reddit.com/r/ios/comments/1hf8zo7/)은 읽지 않은 표시를 찾기 불편해졌다고 했다. [같은 글에 답한 다른 이용자](https://www.reddit.com/r/ios/comments/1hf8zo7/comment/m2acqzy/)는 중요한 메일을 골라내기 쉬워졌다고 했다. 두 사람이 같은 종류의 메일을 받았는지 알 수 없다.
+
+[인화용 파일명](names/README.md)에서는 가운데 생략과 두 줄 끝 생략이 각각 27쌍 중 9쌍의 행을 똑같이 만들었지만 사라진 단어가 달랐다. 그래서 [인화 봉투](../examples/printroom/README.md)는 어떤 사진인지 알아볼 그림을 남기고 한 쌍을 가르는 글자를 먼저 보여 준다. [중계표](airtime.md)에서는 장소 그림을 유지한 채 1분 차이가 판단을 바꾸는 행에 글을 보탰다. 만약 인화 규격이나 중계 장소를 고르는 일이라면 먼저 남겨야 할 글이 달라진다.
+
+그림과 글이 겹쳐 보일 때는 **다른 행에도 같은 그림을 넣고** 한 건을 찾는다. 반대로 그림 자체가 달라야 하는 경우에는 작은 크기에서 한눈에 구분되는지 살핀다. [캠핑 그림과 글자](paint.md)의 겹침처럼 문제를 발견했을 때는 그림을 없애기 전 위치나 줄바꿈을 바꿔 본다. iPhone 메일 동작을 기기에서 재현한 결과는 아니다.
+
+## 17. 무엇을 되돌렸으며 어디에 남았는가
+
+[iPhone 사진의 편집 내용 실행 취소와 원본 복귀](https://support.apple.com/ko-kr/guide/iphone/iph2413db0ab/27/ios/27)는 편집 중 원본과 비교해 보기, 한 단계 실행 취소와 복귀, 저장 후 원본으로 복귀를 구별한다. 겉으로 원본이 보인다는 사실만으로 편집 결과가 사라졌는지 알 수 없다.
+
+[메시지를 삭제하면](https://support.apple.com/ko-kr/guide/iphone/iph2c9c4bfcb/27/ios/27) 받는 쪽의 기록은 그대로다. [iMessage 전송 취소](https://support.apple.com/ko-kr/guide/iphone/iphe67195653/27/ios/27)는 호환 기기와 시간 조건이 있고 이전 운영체제에서는 원문이 남을 수 있다. [Ask Different의 한 질문](https://apple.stackexchange.com/questions/457535/does-deleting-messages-in-a-group-chat-delete-them-for-everyone-else)에서는 잘못 보낸 뒤 전송 취소를 찾지 못해 삭제했고, 상대가 여전히 볼 수 있을지 물었다. 이 제보로는 전송 방식이나 경과 시간을 알 수 없다. 실험에서 실제 메시지를 보내지 않았다.
+
+[Microsoft의 Inclusive activity cards](https://inclusive.microsoft.design/articles/inclusive-activity-cards)의 Mismatch to Solution은 구체적인 불편을 한 가지 질문으로 바꾸고 여러 해법을 탐색한다. 같은 자료의 상황적 제약 검토에서는 수행 순서를 적고 조건을 바꿔 본다. 여기서는 다음 두 질문과 실제 비교로 응용했다.
+
+- **같은 점수에 처음 도착했을 때와 한 점을 무르고 돌아왔을 때 심판이 다시 지시할 일은 같은가?** [자리 교대 대조](action-reading.md)에서 선수·점수의 복원, 한 차례 필요한 교대 안내, 다음 취소의 예고를 각각 봤다. 처음부터 안내를 지우면 정상 교대를 놓친다.
+- **화면 아래에서 취소한 일이 다시 열어도 남는지 그 자리에서 알 수 있는가?** [여울라디오의 취소 저장 실패](../examples/yeoul/README.md)에서 원래 오류 안내는 화면 위로 밀렸다. 같은 자리에서 실패와 이전 기록을 함께 보고 필요하면 재시도하도록 했다. 임시 변경은 사용자가 선택한 경우에 분리한다.
+
+복귀 대상이 값인지, 위치인지, 이미 실행된 일인지 정한다. 그 상태에 이르는 다른 경로를 만들어 끝난 사건의 안내만 반복되는지 확인한다. 다시 필요한 행동까지 숨기면 안 된다. 수신 측, 다른 창이나 재실행까지 결과가 이어지는 제품이면 각 위치에서 따로 대조한다.
+
+## 18. 구조를 정한 뒤에도 표현을 고를 수 있는가
+
+[Emil Kowalski의 prototype](https://github.com/emilkowalski/skills/blob/3ee2f065beba5b627beba0217d79d17b9c2a8423/skills/prototype/SKILL.md)은 무엇을 달리할지 정하고 제품 주변부와 실제 동작이 남아 있는 시안을 만든다. [dnesdan의 prototype-ui-with-imagegen](https://github.com/dnesdan/Skills/blob/e4766663872e1fc68b5a015af258f555df1ae1ad/prototype-ui-with-imagegen/SKILL.md)은 실제 앱의 상태와 창을 기록하고 선택안을 구현한 뒤 같은 조건으로 다시 살핀다. 두 문서 모두 공개 제작 제안이다. 별도 설치, 제작물 복제나 우월성의 인과 추정은 하지 않았다.
+
+[0007](../runs/0007/result.md)과 [0008](../runs/0008/result.md)에서는 두 조건 모두 조작법이나 구도를 비교했다. 자주 보는 한 화면에서 표현만 다르게 놓았을 때 무엇이 더 매력적인지 판단한 흔적은 적었다. 그래서 대안을 만드는 목적을 나눴다.
+
+- 움직이는 대상이나 작업 순서가 갈리는 경우에는 각 방법으로 다음 동작까지 해 본다.
+- 표현을 정할 때는 동작과 내용을 고정하고 실제 크기에서 한 곳을 바꿔 본다. [중계표](airtime.md)에서 여백의 분배만 바꾸자 대기할 시간을 찾는 일과 화면이 고르게 보이는 일의 평가가 달라졌다. [캠핑 그림](paint.md)은 위쪽 그림만 잘라 보면 하단 버튼의 손실을 놓칠 수 있었다.
+- 작은 고침에서 시안 수를 강제하거나 한 앱의 그림체를 다른 제품의 목표로 삼지 않는다. 표현을 고른 뒤에는 다른 값과 폭에서 다시 열어 본다.

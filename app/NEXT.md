@@ -1,33 +1,33 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-28 01:49 UTC · `app/` · 연구 재개 · 0008 closed · hold · 비교 기준은 제작 스킬 미사용
+2026-12-28 01:51 UTC · `app/` · 0008 closed · hold · 기준은 제작 스킬 미사용
 
-**사용자 요청으로 재개했다.** 이전 인수인계 `6578b2c`에서 앱 변경 없음, 아래 네 검사 통과. 아직 다섯 번째 후보를 고정하지 않았다. 다음 의뢰 두 개를 미열람으로 유지한다. 아래 과거 기록의 ‘다음’은 당시 계획이다.
+**사용자 요청으로 연구를 재개했다.** [다섯 번째 후보](draft/design-app-flows/SKILL.md) 지문 `cb8dd9448a0e0ccefeef35f565af43dc6fac4ca93d45f1fc95a94cb22ca7e93a`. [변경 근거와 새 비교 계획](research/iterations.md#다섯-번째-후보)을 고정했다. 아직 채택하지 않았다.
 
-독립 조사 자료는 `.local/mango-return/`(돌아온 상태), `.local/birch-quality/`(표현 선택), `.local/rain-camp/`(색과 초점)에 있다. [캠핑 앱](examples/overnight/README.md)에서 탁구처럼 손을 뗄 때 이미 다른 대상에 작동했다. 누름 중 가방 이동과 초점만 이동한 경우를 분리했다. 수정 `e983fcc` 뒤 `bash research/env.sh node --test tests/overnight.test.mjs` 17건과 두 엔진의 기존 오프라인·복귀 경로가 통과했다. 초기 자료는 `.local/on-release/`에 있다.
+## 다음 행동
 
-[그림 위의 글자 검사](research/paint.md) `20e0bd4`로 원본에서 26/112개 화면의 진행 문구에 대비 문제가 생겼고, 글자와 그림을 재배치해 0개로 줄였다. 하단 조작부가 밀리는 대안을 기록했다. 두 엔진 실측과 기존 앱의 오프라인·복귀 경로, Node 92건 통과. 원본·대안은 `.local/ink6-{before,apart}`, 최종은 `.local/ink7-final`이다.
-
-[여울라디오](examples/yeoul/README.md) 첫 구현 `e8f47a0`의 [여백·문구 검사](research/airtime.md)는 12조건, 반대 순서 3쌍, 여섯 PNG 재현과 첫 탭 대조를 마쳤다. 공백에서 잘못 열린 상세 63/72→0/72. 후속 `06305a7`의 `.local/cove5/`에서 44·45·46분에 ‘가능’을 붙인 쪽을 두 AI 검토자가 선택했다. 상세에서 저장 전후를 확인했다. 작은 창 5건 회복, 글자 1.25배와 중계차 겹침 수정. 두 엔진 12조건, 252개 화면 대조, 회귀 6건 통과.
-
-중계표 `37ec6ca`에서 취소 저장을 실패시켰을 때 두 엔진 모두 안내가 화면 위 83px에 숨고 이전 지정이 다시 나타났다. [상세에서 재시도](examples/yeoul/README.md)하도록 바꿨다. `.local/radio-reading/`에 원래 실패와 재현이 있다. Node 102건, 두 엔진 12조건과 변경 편성 대조 통과. `air-reading.mjs`는 첫 구현을 Git에서 복원한다.
-
-[반복 검산](research/repeat.md) `ad32892`로 한 작품을 빼거나 상대를 바꾸면 달라질 수 있는 판정을 분리했다. 두 조건과 두 작품씩의 비교에 같은 우선순위를 적용하며, 두 항목 65,536개 조합을 전수 대조했다. 독립 반례는 `.local/juniper-repeat/`·`.local/myrtle-repeat/`에 있다.
-
-[네 작품 분리](research/repeat.md#네-작품을-나눠-검토하기)에서 네 전달본의 지문, 대응하는 화면 이름·크기, 네 익명 조합과 첫 관찰 전달을 합성 자료로 확인했다. 실제 장면 의미와 코드 안 표식은 수동 점검한다. 다음은 `.local/fennel-iphone/`과 앞의 독립 조사 자료를 함께 반영한 다섯 번째 후보를 검증하는 일이다.
-
-## 재개 지점
-
-1. 다시 들어오면 루트 `AGENTS.md`와 앱 전용 변경·스테이징을 확인한다. `app/`에서 [지시문 v2.7](App_Design_Workflow.txt)을 읽고 아래 명령으로 대조한다. 기본 검사 81건 통과. 0008 직후 비교한 동결본과 공개 원본·익명 순서·검토 기록은 일치했다.
-2. [0008 판정](runs/0008/result.md)은 끝났다. [네 번째 후보](draft/design-app-flows/SKILL.md) `acaf0e1`에는 채택 근거가 부족했다. 기준은 여전히 스킬 미사용이다. 0008을 다시 열거나 후보를 채택본으로 내보내지 않는다.
-3. 다음 연구는 [우선순위](research/priorities.md) `cacc2ce`, [복귀 시 안내](research/action-reading.md), 아래 세 결과와 로컬 `.local/fox-transfer/notes.md`, `.local/elm-crit/notes.md`를 함께 검토하는 데서 시작한다. 복원할 값과 반복할 필요 없는 안내, 선택 전에 보여야 할 차이를 구분해 다음 후보에 넣을 행동을 결정한다. 새 후보를 검증해 고정하기 전에는 맨 아래 두 의뢰와 메모를 열지 않는다.
+1. 재개 시 루트 `AGENTS.md`, 앱 변경과 스테이징, [지시문 v2.7](App_Design_Workflow.txt)을 먼저 확인한다. 아래 명령으로 진행 중인 회차와 지문을 대조한다. [0008](runs/0008/result.md)은 닫혔다. 직전 동결본은 네 번째 후보이므로 새 후보와 다르다.
+2. 새 후보가 커밋·푸시된 뒤 아래 `pearl-letter`의 지문과 대조해 그 의뢰만 연다. `pine-letter`는 다음 독립 비교까지 열지 않는다. 두 의뢰 모두 같은 후보와 미사용을 비교할 계획이다. 대화·작업·앱 기록을 나누고 [두 작품씩 제작](research/repeat.md)한다.
+3. 0009부터는 실제 의뢰를 읽은 뒤 목적과 필수조건, 상대를 바꿔 볼 범위와 생략 조건을 제작 전에 보존한다. [검산기](research/repeat.py)에 넣을 기준을 결과를 보고 바꾸지 않는다. 새 요구가 도착하면 우선한다.
 
 ```bash
 python3 -B lab.py status
-python3 -B -m research.checkpoint --frozen 0008
+python3 -B -m research.checkpoint
 python3 -B -m research.archive 0008
 python3 -B -m unittest discover -s tests
 ```
+
+## 이번 재개에서 완료한 작업
+
+- [캠핑 앱](examples/overnight/README.md) `e983fcc`·`20e0bd4`. 도중에 대상이 바뀐 누름을 거르고 초점과 선택을 구별했다. [그림 위 글자](research/paint.md) 진행 문구 대비 문제 26/112→0/112. 원본과 대안은 `.local/ink6-{before,apart}`, 선택안은 `.local/ink7-final`이다.
+- [여울라디오](examples/yeoul/README.md) `e8f47a0`·`06305a7`·`37ec6ca`. [네 번의 독립 대조](research/airtime.md)에서 여백과 글의 효과를 분리했다. 빈칸 터치 오작동 63/72→0/72. 기록이 남지 않을 때 상세에서 재시도한다. 두 엔진 12조건, 252개 화면 크기·배율, Node 102건 통과. `.local/radio-reading/`에 실패와 재현이 있다.
+- [반복 검산과 네 작품의 대응](research/repeat.md) `ad32892`·`12044f5`. 두 항목 65,536개 조합, Python 81건 통과. 최초 제출과 최종 전달을 분리한다. 화면과 코드 속 표식, 장면 의미는 직접 확인한다.
+- 재개 전 인수인계는 `6578b2c`다. 아래의 과거 계획은 작성 당시 기준이다.
+
+## 다음 새 의뢰
+
+내용은 미열람이다. 스킬을 고정하고 별도 과제를 시작할 때만 연다. `.local/pearl-letter/` 의뢰 `e58353168ddcd617d405609b0e7bfac3f247a71803f4cac050ab99a55d9809a7`, 별도 메모 `027c9c8160b93f979ec04046af15d9c1710b078f8ed201773373538a2fb7dc52`를 확인했다.
+두 번째 미열람 의뢰는 `.local/pine-letter/`에 있다. 의뢰 `cb5d8acbf60d86a6ee5ad843c9cc3f0d8a429c165e3a86fd6973a28ea99b1a68`, 별도 메모 `75a2887b5368e9e1161bb2ee0e05a16f9ae4bee6651bb94860cff18407949fb5`.
 
 ## 지난 실행에서 완료한 세 작업
 
@@ -39,7 +39,7 @@ python3 -B -m unittest discover -s tests
 
 재개 시 루트 공통 규칙, [실행 지시문](App_Design_Workflow.txt), 앱 Git 변경, `python3 -B lab.py status`와 최근 회차를 대조한다. 모든 실행은 `app/`에서 한다. 앞 회차의 동결본과 공개한 검토를 변경하지 않는다. 설치와 검증은 [연구 환경](research/README.md)을 따른다.
 
-## 현재 판단
+## 0008까지의 판단
 
 - [첫 후보](runs/0001/result.md)와 [GTK](runs/0002/result.md), [두 번째 후보](runs/0003/result.md)와 [모바일 사전](runs/0004/result.md)에서 각기 선호가 갈렸다. 네 번째 회차 뒤 [순서를 바꾼 독립 검토](research/order.md)를 도입했다. [후보별 변경 이유](research/iterations.md)와 [원문 근거](research/evidence.md)를 이어 쓴다. 실제 사용자의 선호, 스킬 자동 호출, 실기기 반응은 미검증이다.
 - [세 번째 후보](runs/0005/frozen/draft/design-app-flows/SKILL.md) `5873ac0` 지문 `f862667f2d32774efcc61d3c6ca8faeb0aae852d9deaf502b48c9098d373445d`. [그림책](runs/0005/result.md) `851cb20`에서 초안 보호와 손·선물의 맞닿음, [산란](runs/0006/result.md)에서 구간 유지와 저장 예고가 갈렸다. 후보를 쓴 안이 두 번 모두 직접 사용에서, 미사용 안이 두 번 모두 정지 검토에서 선택됐다. 같은 모델의 AI 검토다. 미채택 후보를 기준으로 올리지 않는다.
@@ -55,7 +55,7 @@ python3 -B -m unittest discover -s tests
 - [v2.5 순차 검토](research/firstlook.md) `c543aae`는 사전 목표 제공과 첫 관찰 뒤 제공을 새 AI 둘씩으로 시험했다. 알려진 0006에서 이웃을 본 뒤 고른 첫 동작은 한쪽은 구간 선택, 다른 쪽은 저장이었다. 두 차례 재실행해 같은 네 장에서 이를 검산했다. 마우스만 옮겨도 구간의 색이 바뀌었다. 안별 두 장을 쓸 때 `python3 -B -m research.firstlook prepare`의 `--goal`로 두 번째 장의 질문을 분리할 수 있다. Python 기본 37건 통과.
 - [일정의 끝과 시작](research/evidence.md#12-시각을-읽을-수-있어도-간격이-다르게-보일-때)을 FullCalendar 6.1.15 두 엔진 36개 장면에서 확인했다(`4bf77a1`). 72개 탭이 정확히 전달돼도 1분 빈틈·맞닿음·겹침의 세 화면이 완전히 같을 수 있었다. [틈](examples/teum/README.md) `7e67fca`에서 시간축과 조작부를 나눴다. 제목 줄바꿈·스크롤에 따른 고정 위치 재탭 실패 9/18을 0/18로 고치고 파일 실행 시 두 엔진에서 각 1,521개 상태를 대조했다. [소리섬](examples/soriseom/README.md) `2856850`의 [구도 대조](research/lineup.md)에서 시간표와 포스터 모두 대상은 맞혔다. 여백과 고리를 어디까지 읽었는지, 목표별 선호는 달랐다. 검토 뒤 추가한 간격·복귀·확대 보정은 당시 4장과 같은지 대조했다. Node 검사 68건 통과.
 
-## [네 번째 후보](draft/design-app-flows/SKILL.md) 고정 `acaf0e1`
+## [네 번째 후보](runs/0008/frozen/draft/design-app-flows/SKILL.md) 고정 `acaf0e1`
 
 - [근거와 검사](research/iterations.md#네-번째-후보). 함께 볼 대상의 면적과 정렬, 판단이 바뀌는 경계와 같은 위치 재탭을 추가했다. 지문 `7c7d41d72669213dca37920a16c17da9ca4bef3ba4bac52a882a495f7e5c322b`. 설명은 유지했다. 자동 호출은 미검증이다. 두 브라우저에서 중심과 직전 위치의 차이를 재현했다. WebKit 초점 직후에 스크롤이 끝나지 않은 2/96을 확인해 검사 시점을 고쳤다. 스킬 형식 및 Node 70건 통과.
 - [그림자극 의뢰](runs/0007/frozen/brief/request.md)와 앞서 보관한 지문을 대조했다. [마우스·터치 구별](research/compose/README.md) `5378c4e`는 6건, 두 JVM 각 31장과 상태 일치. [투영과 가림의 반례](research/shadows.md) `c074726` 9건. [두 문서 지문 확인](research/iterations.md#네-번째-후보) `b6f1107`로 기록 맨 앞의 불필요한 0을 고쳤다. `acaf0e1`과 세 파일 일치. Python 기본 48건 통과.
@@ -78,8 +78,3 @@ python3 -B -m unittest discover -s tests
 |---|---|---|
 | `.local/mesa-task/` | `e60cbbb0615f1848aaccb188bfd878d1aa15bf10bce44197d62ca9b38b8a4023` | `d1a8e60aadbb0536d927e579ae41533de16081c465a76d21e68623d4afe4a12c` |
 | `.local/flax-materials/` | `4adae7b0123f79d2178dbe04688278dfc308c993211b69bd97765b70fa4ec654` | `230994b55ebeefae48faa3a01c11d689ce2f1d12f61083d076544afaad6f7105` |
-
-## 다음 새 의뢰
-
-내용은 미열람이다. 스킬을 고정하고 별도 과제를 시작할 때만 연다. `.local/pearl-letter/` 의뢰 `e58353168ddcd617d405609b0e7bfac3f247a71803f4cac050ab99a55d9809a7`, 별도 메모 `027c9c8160b93f979ec04046af15d9c1710b078f8ed201773373538a2fb7dc52`를 확인했다.
-두 번째 미열람 의뢰는 `.local/pine-letter/`에 있다. 의뢰 `cb5d8acbf60d86a6ee5ad843c9cc3f0d8a429c165e3a86fd6973a28ea99b1a68`, 별도 메모 `75a2887b5368e9e1161bb2ee0e05a16f9ae4bee6651bb94860cff18407949fb5`.

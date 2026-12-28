@@ -16,12 +16,12 @@
 
 파일로 연 브라우저의 저장 방식은 환경마다 다를 수 있다. [같은 내용을 쓴 직후와 다시 열었을 때의 차이](research/README.md#파일을-다시-열-때-저장값이-사라질-경우)를 재현했다.
 
-## 짐을 챙기고 사진을 고르기
+## 중계표, 캠핑 짐과 인화 사진
 
-| [산 너머 한 밤](examples/overnight/index.html) · 모바일 웹 | [인화 봉투](examples/printroom/README.md) · Android View |
-|---|---|
-| [![텐트 본체와 말뚝을 챙겼다](examples/overnight/pack.png)](examples/overnight/README.md) | [![같은 사진에서 이름의 방향과 번호를 보고 고른다](examples/printroom/three.png)](examples/printroom/README.md) |
-| 남은 두 물건을 한 번에 체크하고 다른 가방에 다녀온다. [일괄 취소 뒤 일요일에 남는 짐](examples/overnight/README.md)을 확인한다. | 골목 사진 중 남쪽을 고른다. 세 장을 채운 뒤 한 장을 바꾼다. [두 줄로 늘려도 사라진 번호](research/names/README.md)를 살펴본다. |
+| [여울라디오](examples/yeoul/index.html) · 모바일 웹 | [산 너머 한 밤](examples/overnight/index.html) · 모바일 웹 | [인화 봉투](examples/printroom/README.md) · Android View |
+|---|---|---|
+| [![중계 종료 후 45분이 비는 세 행](examples/yeoul/even.png)](examples/yeoul/README.md) | [![텐트 본체와 말뚝을 챙겼다](examples/overnight/pack.png)](examples/overnight/README.md) | [![같은 사진에서 이름의 방향과 번호를 보고 고른다](examples/printroom/three.png)](examples/printroom/README.md) |
+| 포구 사람들과 장날 라디오를 차례로 연다. [44분과 45분을 구분하게 한 단서](research/airtime.md)도 비교해 본다. | 남은 두 물건을 한 번에 체크하고 다른 가방에 다녀온다. [일괄 취소](examples/overnight/README.md)와 [그림에 겹친 글자](research/paint.md)를 확인한다. | 골목 사진 중 남쪽을 고른다. 세 장을 채운 뒤 한 장을 바꾼다. [두 줄로 늘려도 사라진 번호](research/names/README.md)를 살펴본다. |
 
 ## 앱으로 조작하기
 
@@ -63,6 +63,7 @@
 
 - [공개 제품과 제작 과정](research/evidence.md)에서 iPhone 기본 앱의 맥락, Apple과 Microsoft의 공개 방법, 실제 이용자의 호평과 이견, 오픈소스 구현을 대조했다.
 - [정지 검토의 순서](research/order.md), [조작 결과를 미리 알려 주는 문제](research/firstlook.md), [어떤 일을 먼저 볼 때 결론이 달라지는지](research/priorities.md)를 따로 시험했다. 검토자는 한 안씩 보고 첫 기록을 남긴다. 직접 사용과 코드를 확인하는 사람도 분리한다. 여기 기록한 익명 비교는 AI 검토다.
+- [반복 제작](research/repeat.md)에서는 같은 의뢰의 상대를 바꾸거나 한 작품을 빼도 남는 장점을 찾는다.
 - 비교 원본과 검토, 선택 이유는 [0001 산책](runs/0001/result.md) · [0002 퀼트](runs/0002/result.md) · [0003 교정쇄](runs/0003/result.md) · [0004 사전](runs/0004/result.md) · [0005 그림책](runs/0005/result.md) · [0006 측정](runs/0006/result.md) · [0007 그림자극](runs/0007/result.md) · [0008 탁구](runs/0008/result.md)에서 살펴볼 수 있다.
 
 ## 검증을 다시 실행하기
