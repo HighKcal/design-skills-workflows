@@ -4,6 +4,16 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## 마지막 차 · 야간 출고 회의
+
+[3분 발표](examples/dispatch/마지막-차.pptx) · [마지막 200개 · 한 장으로 검토](examples/dispatch/마지막-200개.pptx) · [인쇄용](examples/dispatch/출고표.pptx) · [IBM Plex Sans KR](examples/dispatch/IBM-Plex-Sans-KR.zip) · [시각별 계산과 전체 화면](examples/dispatch/README.md)
+
+| 23시 40분에 마지막 차가 떠나면 | 두 자리가 남는다 |
+| --- | --- |
+| [![흰 트럭 옆으로 출발 시각이 보이고 40만 주황색이다](examples/dispatch/night-1.jpg)](examples/dispatch/마지막-차.pptx) | [![떠난 트럭 자리 옆에 40개가 남았다](examples/dispatch/night-2.jpg)](examples/dispatch/README.md) |
+
+한 시간에 들어온 상자도, 실을 수 있는 수도 480개다. [주황색 포장 테이프가 오른쪽으로 갈 때](examples/dispatch/night-6.jpg) [기다리는 상자 20개는 반대로 왼쪽으로 간다.](examples/dispatch/night-7.jpg) [포장 테이프가 어디까지 내려오면 읽기 좋은지](examples/dispatch/studio.md)를 두 순서로 비교했다.
+
 ## Parcel · 막차에 들고 탈 꽃 한 다발
 
 [발주 제안서 · 영문 다섯 장](examples/parcel/Parcel.pptx) · [금요일 입고대](examples/parcel/Friday-Count.pptx) · [양귀비 22송이](examples/parcel/22-Poppies.pptx) · [서체와 전체 화면](examples/parcel/README.md)
