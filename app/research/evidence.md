@@ -284,3 +284,28 @@ iPhone에서 [미리 알림 목록](https://support.apple.com/ko-kr/guide/iphone
 2. 방금 한 일이 펼쳐 보기라면 취소는 펼치기를 되돌렸다. 여기서는 펼쳐 보는 게 작업 명령이 될 수 있다. 반면 낭독회 의뢰는 같은 종이를 꺼내 보고 계속 손보려는 용도다. 중간에 펼쳐 보고 다시 접었을 때 무엇이 남는지와 그 뒤 손질 한 번을 되돌릴 수 있는지를 직접 시험한다. 무효한 선을 그은 뒤에도 복구가 되는지는 따로 기록한다.
 
 [합성 원판 대조](folds.md)는 경계에 닿지 않은 절단과 다른 접힌 선을 중심으로 놓인 절단을 구별한다. 이 관찰은 다음 비교의 질문과 진단에 쓴다. 고정한 제작 스킬이나 의뢰에는 넣지 않는다.
+
+## 22. 잠시 비교할 때와 돌아갈 때
+
+2026-12-28 원문과 구현을 대조했다. [그림책 실험](android/return.md)의 진행자는 새 말을 그대로 두고 지난 대사를 읽어 주려 했다. 다른 날에는 이번 수정을 모두 버리고 싶을 수도 있다. 첫 질문을 “돌아가나요?”로 줄이면 서로 반대되는 두 일을 구별할 수 없다.
+
+### 다시 볼 때 보존할 것
+
+- [iPhone 사진의 실행 취소와 복귀](https://support.apple.com/ko-kr/guide/iphone/iph2413db0ab/27/ios/27)에서 편집 중 여러 단계의 취소·복귀, 사진을 탭해 원본과 비교하는 팁, 저장 뒤 원본으로 복귀하는 설명은 각각 다르다. [필터 적용 3~5단계](https://support.apple.com/ko-kr/guide/iphone/iphb08064d57/27/ios/27)에서도 필터 목록의 원본 선택은 촬영 때의 필터를 제거하고 사진 자체를 탭하면 비교한다. 폐기에는 취소 뒤 선택이 더 있다. 누른 채로 있어야 하는지는 이 안내에서 정하지 않는다.
+- [iOS 26 글쓰기 도구](https://support.apple.com/ko-kr/guide/iphone/iph6f08da1d2/26/ios/26)의 교정과 재작성 각 3단계에 따르면 원문 전환과 원문 사용은 결과가 다르다. 재작성에서도 한 단계 이전으로 움직이는 일과 미편집본으로 돌아가는 일을 나눈다. 따라서 **원문·직전 작업·현재 편집이 다르게 보이는 내용**을 넣는다. 그림책에서는 앞서 함께 읽은 장과 바로 앞서 고른 물건을 따로 남겼다.
+- [자른 영상에서 원본을 보니 맨 앞으로 갔다는 글](https://www.reddit.com/r/iOS27/comments/1x7lwpt/ios27_comparing_original_video_jumps_to_beginning/)의 작성자는 1분 근처에서 색을 조절하며 비교하려다 위치를 잃었다고 한다. 한 사람의 보고로, 편집값이 사라졌다는 뜻은 아니다. 그래서 그림책에서도 대사가 같아도 커서와 고른 범위가 달라지면 다른 결과로 보며, 복귀 뒤 한 번 더 써 본다. iPhone은 직접 실행하지 않았다.
+- Android Image Toolbox에서 [원본 단추](https://github.com/T8RIN/ImageToolbox/blob/a78603310988108dc205bfa6f707db18a42fe546/core/ui/src/main/kotlin/com/t8rin/imagetoolbox/core/ui/widget/buttons/ShowOriginalButton.kt#L46-L92)의 `onPress`는 표시 가능할 때 값을 켜고 `tryAwaitRelease`의 결과에 관계없이 다음 문장에서 끈다. [편집기](https://github.com/T8RIN/ImageToolbox/blob/a78603310988108dc205bfa6f707db18a42fe546/feature/single-edit/src/main/java/com/t8rin/imagetoolbox/feature/single_edit/presentation/SingleEditContent.kt#L219-L265)는 그 값을 전달하고 [그림 영역](https://github.com/T8RIN/ImageToolbox/blob/a78603310988108dc205bfa6f707db18a42fe546/core/ui/src/main/kotlin/com/t8rin/imagetoolbox/core/ui/widget/image/ImageContainer.kt#L53-L97)은 원본과 미리보기 중 보여 줄 그림을 바꾼다. 길게 비교하는 [분할 화면의 확대 불편](https://github.com/T8RIN/ImageToolbox/issues/3245)도 보고됐다. [경계를 움직이는 구현](https://github.com/T8RIN/ImageToolbox/blob/a78603310988108dc205bfa6f707db18a42fe546/feature/compare/src/main/java/com/t8rin/imagetoolbox/feature/compare/presentation/components/beforeafter/BeforeAfterLayoutImpl.kt#L108-L181)은 확대율에 따라 접촉 범위를 바꾸고 확대 중에는 손잡이 근처인지를 검사한다. 소스에서 읽은 분기다. 책을 가리키는 모든 접촉을 전환으로 쓰지 않기로 했다.
+
+### ‘보기’라는 말과 실제 변경
+
+[Obsidian iOS 1.12.7 사용자의 재현](https://forum.obsidian.md/t/properties-panel-numeric-field-does-not-save-when-switching-to-reading-view-on-ios/112783)에서는 숫자를 고친 직후 읽기로 넘어가면 새 수치가 보여도 파일에는 이전 값이 있었다. 먼저 제목 쪽을 탭하면 기록됐다는 대조가 있다. 반대로 [WordPress 6.6.1의 한 사용자](https://wordpress.org/support/topic/issue-with-preview-feature-in-wordpress-6-6-1-and-block-editor/)는 미리 볼 때 초안이 바뀌어 당황했다. 별도로 확인한 [Gutenberg v18.5.0의 버튼](https://github.com/WordPress/gutenberg/blob/v18.5.0/packages/editor/src/components/post-preview-button/index.js#L136-L177)은 [미리보기 동작](https://github.com/WordPress/gutenberg/blob/v18.5.0/packages/editor/src/store/actions.js#L317-L334)을 부른다. 저장 가능 조건과 잠금 검사를 통과하면 글 상태에 따라 초안 저장 또는 자동 저장을 요청한다. 이 태그가 제보자의 배포판이었다고 단정하지 않는다.
+
+[삼성 노트 편집 방법의 두 번째 항목](https://www.samsungsvc.co.kr/solution/38425)도 자동 저장 중 뒤로 나가서 저장한 경우와, 그전에 실행 취소로 문자를 복구하는 경우를 나눈다. 파일이 없는 그림책에서는 한 장 펼친 직후 다음 편집에서 꺼낼 수 있는 내용이 바뀐다. 그래서 **보여 준 장, 남은 편집, 다음에 꺼낼 수 있는 장**을 각각 확인한다. 보관이 필요한 앱에서는 파일이나 저장소를 다시 읽는다.
+
+### 사용하는 모습을 묻는 질문도 단서가 된다
+
+[ContextQ의 공동 읽기 연구 §3.2.1과 §5](https://arxiv.org/html/2405.03889v1)에서는 가족이 페이지를 가리키며 대화할 수 있게 넘기기를 별도 동작으로 옮겼다. 72번 표시한 질문 중 그대로 읽은 경우와 넘어간 경우가 각각 23번이었다. 넘어간 경우 중 다섯 번은 다른 질문을 했다. 읽기 모임과 같다고 보기는 어렵지만 진행자가 대화를 따라가는 중에 편집까지 한다는 조건을 택했다. 글을 놓치지 않고 잠시 확인할 수 있는지 본 이유다.
+
+[NN/g의 검색어 관찰과 질문 예시](https://www.nngroup.com/articles/priming/)는 익숙하지 않은 검색어도 지시문에서 주면 그대로 쓰고, 특정 단추를 짚는 질문 자체가 조작 가능하다는 힌트가 된다고 지적한다. [과제 작성 2·3절](https://www.nngroup.com/articles/task-scenarios-usability-testing/)은 실제 의사 이름과 예약 시각처럼 필요한 조건은 유지한다. [UXbeam의 트리 테스트 그림 2와 방법](https://www.uxbeam.com/blog/leading-terms-in-tree-testing)에서 47개 버전의 최상위 용어가 겹친 과제는 평균 첫 정답률이 11.0%p 높았다. 다른 과제끼리 비교한 관찰값이라 차이 전체를 용어 탓으로 볼 수 없다. 앱의 예상 효과 크기로 옮기지 않는다.
+
+따라서 단추를 지정한 예상 질문은 의미 해석에만 사용한다. 어디를 눌러야 할지 스스로 찾는 과제는 처음 보는 별도 검토에 맡기고, 실물 이름과 필요한 값은 보존하되 한쪽 표현만 따라 한 부분을 먼저 확인한다. 앞선 검토에서 지시문의 말과 ‘아까 본 장’이 겹쳤으므로 두 순서의 성공만으로 우월하다고 결론 내리지 않았다.
