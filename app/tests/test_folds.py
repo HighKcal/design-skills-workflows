@@ -4,7 +4,7 @@ import random
 import unittest
 from PIL import Image, ImageDraw
 
-from research.cases.folds import Sheet, _components, coverage, holes, intervals, profile
+from research.cases.folds import Sheet, _components, coverage, disc_region, holes, intervals, profile
 
 
 def specimen(*, angle=17, radius=144, center=.55, outward=9.5, shape='V',
@@ -62,6 +62,43 @@ def reference(mask, conn):
         if all(0<x<w-1 and 0<y<h-1 for x,y in group):
             kept.append([len(group),sum(x+.5 for x,y in group),sum(y+.5 for x,y in group)])
     return sorted(kept)
+
+
+class DiscRegion(unittest.TestCase):
+    def test_background_decoration_and_paper_pinhole(self):
+        mask = Image.new('L', (91, 91))
+        draw = ImageDraw.Draw(mask)
+        draw.ellipse((10, 10, 80, 80), fill=255)
+        draw.rectangle((11, 11, 15, 15), fill=255)
+        for p in ((13, 13), (45, 11)):
+            mask.putpixel(p, 0)
+        sheet = Sheet(mask, (45.5, 45.5), 35)
+        for adjacent in (4, 8):
+            raw = holes(sheet, adjacent=adjacent)
+            self.assertEqual([h["area"] for h in raw], [1, 1])
+            region = disc_region(sheet, margin=4)
+            self.assertEqual(holes(region, adjacent=adjacent), [h for h in raw if h["radius"] < 1])
+            self.assertEqual(mask.getpixel((11, 11)), 255)
+            self.assertEqual(region.paper.getpixel((11, 11)), 0)
+
+    def test_fractional_centre_and_exact_boundary(self):
+        for center in ((9.5, 8.5), (8.25, 8.125), (6, 6)):
+            sheet = Sheet(Image.new('L', (21, 18), 199), center, 6)
+            for margin in (0, .75, 1, 45):
+                area = disc_region(sheet, margin=margin)
+                self.assertIsNot(area.paper, sheet.paper)
+                for j in range(18):
+                    for i in range(21):
+                        keep = math.dist((i+.5, j+.5), center) <= 6+margin
+                        self.assertEqual(area.paper.getpixel((i, j)), 199 if keep else 0)
+        for bad in (-.1, math.nan, math.inf):
+            with self.assertRaises(ValueError):
+                disc_region(sheet, margin=bad)
+
+    def test_enclosed_rim_holes_and_reflections_survive(self):
+        for settings in ({}, {"bridge": 2.5}, {"flipped": (0,)}):
+            sheet = specimen(**settings)
+            self.assertEqual(profile(sheet), profile(disc_region(sheet, margin=3)))
 
 
 class FoldControls(unittest.TestCase):

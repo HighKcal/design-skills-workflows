@@ -39,6 +39,29 @@ class Sheet:
                 fy * ((1-fx)*at(i,j+1) + fx*at(i+1,j+1))) / 255
 
 
+def disc_region(sheet, *, margin):
+    """Copy a mask with pixels beyond radius + margin cleared, using pixel centres.
+
+    Use only as a diagnostic when the disc was registered independently. Compare
+    with the full mask and an uncut view. A bad registration can open a hole.
+    """
+    if not isfinite(margin) or margin < 0:
+        raise ValueError("Choose a finite non-negative margin in pixels")
+    x, y = sheet.center
+    r = sheet.radius + margin
+    w, h = sheet.paper.size
+    if r >= hypot(w, h):
+        return Sheet(sheet.paper.copy(), sheet.center, sheet.radius)
+    out = Image.new("L", (w, h))
+    for j in range(max(0, ceil(y-r-.5)), min(h, floor(y+r-.5)+1)):
+        dx = max(0, r*r - (j+.5-y)**2)**.5
+        lo = max(0, ceil(x-dx-.5))
+        hi = min(w, floor(x+dx-.5)+1)
+        if lo < hi:
+            out.paste(sheet.paper.crop((lo, j, hi, j+1)), (lo, j))
+    return Sheet(out, sheet.center, sheet.radius)
+
+
 def coverage(image, paper, background):
     """Approximate coverage along the line joining two reviewed RGB samples, no luminance assumption."""
     if image.mode not in ('RGB', 'RGBA') or (image.mode == 'RGBA' and image.getextrema()[3] != (255, 255)):
