@@ -7,6 +7,7 @@ import android.os.Build;
 import android.os.Looper;
 import android.os.SystemClock;
 import android.text.Layout;
+import android.view.InputDevice;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
@@ -49,13 +50,23 @@ public class Probe {
     private Path output;
     private final Set<String> snapshots = new HashSet<>();
     private int width, height;
-    private int generation;
+    private int generation, preDraws;
+    private boolean archiveContent;
+    private long startedAt;
     private float fontScale = 1f;
     private EditText editor;
     private InputConnection input;
 
     private View root() {
         return controller.get().findViewById(android.R.id.content);
+    }
+
+    private void observe() {
+        preDraws = 0;
+        root().getViewTreeObserver().addOnPreDrawListener(() -> {
+            preDraws++;
+            return true;
+        });
     }
 
     private void idle(int ms) {
@@ -77,9 +88,32 @@ public class Probe {
     }
 
     private void event(long down, int action, float x, float y) {
-        MotionEvent e = MotionEvent.obtain(down, SystemClock.uptimeMillis(), action, x, y, 0);
+        if (archiveContent) {
+            // Replay the picture-book study exactly, including its limited input path.
+            MotionEvent e = MotionEvent.obtain(down, SystemClock.uptimeMillis(), action, x, y, 0);
+            try {
+                root().dispatchTouchEvent(e);
+            } finally {
+                e.recycle();
+            }
+            return;
+        }
+        // The script and PNG share content coordinates. Activity dispatch uses the window.
+        int[] offset = new int[2];
+        root().getLocationInWindow(offset);
+        MotionEvent.PointerProperties pointer = new MotionEvent.PointerProperties();
+        pointer.id = 0;
+        pointer.toolType = MotionEvent.TOOL_TYPE_FINGER;
+        MotionEvent.PointerCoords point = new MotionEvent.PointerCoords();
+        point.x = x + offset[0];
+        point.y = y + offset[1];
+        point.pressure = action == MotionEvent.ACTION_UP ? 0f : 1f;
+        point.size = 1f;
+        MotionEvent e = MotionEvent.obtain(down, SystemClock.uptimeMillis(), action, 1,
+                new MotionEvent.PointerProperties[]{pointer}, new MotionEvent.PointerCoords[]{point},
+                0, 0, 1f, 1f, 0, 0, InputDevice.SOURCE_TOUCHSCREEN, 0);
         try {
-            root().dispatchTouchEvent(e);
+            controller.get().dispatchTouchEvent(e);
         } finally {
             e.recycle();
         }
@@ -177,20 +211,31 @@ public class Probe {
         View v = root();
         assertEquals("content width", width, v.getWidth());
         assertEquals("content height", height, v.getHeight());
+        int[] offset = new int[2];
+        v.getLocationInWindow(offset);
+        View decor = controller.get().getWindow().getDecorView();
+        assertTrue("Content outside window", offset[0] >= 0 && offset[1] >= 0
+                && offset[0] + width <= decor.getWidth() && offset[1] + height <= decor.getHeight());
         Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
         try (OutputStream stream = Files.newOutputStream(output.resolve(name + ".png"))) {
-            v.draw(new Canvas(bitmap));
+            Canvas canvas = new Canvas(bitmap);
+            if (archiveContent) {
+                v.draw(canvas);
+            } else {
+                canvas.translate(-offset[0], -offset[1]);
+                decor.draw(canvas);
+            }
             assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream));
         } finally {
             bitmap.recycle();
         }
         JSONArray nodes = new JSONArray();
-        int[] offset = new int[2];
-        v.getLocationInWindow(offset);
         walk(v, nodes, offset);
         var activity = controller.get();
         var info = activity.getApplicationInfo();
         var host = new JSONObject().put("package", activity.getPackageName())
+            .put("archiveContent", archiveContent).put("startUptimeMs", startedAt)
+            .put("contentOffset", new JSONArray(offset)).put("preDraws", preDraws)
             .put("theme", info.theme).put("minSdk", info.minSdkVersion)
             .put("actionBar", activity.getWindow().hasFeature(Window.FEATURE_ACTION_BAR));
         var insets = v.getRootWindowInsets();
@@ -250,6 +295,7 @@ public class Probe {
                 controller.recreate();
                 assertNotSame(prior, controller.get());
                 generation++;
+                observe();
                 editor = null;
                 input = null;
             }
@@ -261,10 +307,15 @@ public class Probe {
     @Test public void runScenario() throws Exception {
         JSONObject job = new JSONObject(Files.readString(Path.of(System.getProperty("studio.job"))));
         output = Path.of(job.getString("output"));
+        archiveContent = job.optBoolean("archiveContent", false);
         dimensions(job.getInt("width"), job.getInt("height"));
         controller = Robolectric.buildActivity(MainActivity.class);
         try {
+            // A zero cut/copy timestamp still looks recent during the first 15s of uptime.
+            if (!archiveContent && !job.optBoolean("freshBoot", false)) idle(15000);
+            startedAt = SystemClock.uptimeMillis();
             controller.setup();
+            observe();
             idle(250);
             assertEquals(35, Build.VERSION.SDK_INT);
             assertEquals(35, controller.get().getApplicationInfo().targetSdkVersion);

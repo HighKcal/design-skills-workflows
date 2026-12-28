@@ -35,6 +35,81 @@ class AndroidTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "app/"):
                 run(FIXTURE / "MainActivity.java", target)
 
+    def test_activity_interception_touch_source_and_window(self):
+        actions = [
+            {"shot": "start"}, {"tap": [45, 100]}, {"shot": "left"},
+            {"tap": [135, 100]}, {"shot": "blocked"}, {"tap": [225, 100]},
+            {"shot": "touch"}, {"swipe": [230, 100, 320, 480]}, {"shot": "swipe"},
+            {"recreate": True}, {"shot": "again"},
+        ]
+        with TemporaryDirectory(dir=".local") as directory:
+            dest = Path(directory)
+            run(FIXTURE.parent / "window/MainActivity.java", dest, 360, 640, actions)
+            for frame, counts, changed in [
+                ("start", "0/0/0/0/0/0", False), ("left", "1/0/0/0/0/0", False),
+                ("blocked", "1/1/0/0/0/0", False), ("touch", "1/1/0/1/0/1", True),
+                ("swipe", "1/1/0/2/16/2", True), ("again", "0/0/0/0/0/0", False),
+            ]:
+                data = json.loads((dest / (frame + ".json")).read_text())
+                with self.subTest(frame=frame, area="event"):
+                    self.assertEqual(data["views"][-1]["label"], counts)
+                with self.subTest(frame=frame, area="window"):
+                    with Image.open(dest / (frame + ".png")) as image:
+                        self.assertEqual(image.size, (360, 640))
+                        self.assertEqual(image.convert("RGBA").getpixel((180, 320)),
+                                         (7, 73, 105, 255) if changed else (105, 65, 85, 255))
+
+    def test_capture_can_repaint_without_invalidation_and_resize_changes_metrics_early(self):
+        actions = [
+            {"shot": "start"}, {"tap": [54, 120]}, {"shot": "omit"},
+            {"wait": 500}, {"shot": "still"}, {"tap": [270, 180]}, {"shot": "actual"},
+            {"recreate": True}, {"shot": "again"}, {"resize": [412, 892]}, {"shot": "up"},
+            {"resize": [360, 640]}, {"shot": "down"},
+        ]
+        with TemporaryDirectory(dir=".local") as directory:
+            dest = Path(directory)
+            run(FIXTURE.parent / "redraw/MainActivity.java", dest, 360, 640, actions)
+            data = {p.stem: json.loads(p.read_text()) for p in dest.glob("*.json")}
+            start = data["start"]["host"]["preDraws"]
+            for name in ("omit", "still"):
+                self.assertEqual(data[name]["host"]["preDraws"], start)
+            self.assertGreater(data["actual"]["host"]["preDraws"], start)
+            for name in ("start", "omit", "still", "actual"):
+                with Image.open(dest / (name + ".png")) as image:
+                    self.assertEqual(image.getpixel((200, 200))[:3],
+                                     (20, 81, 129) if name in ("omit", "still") else (129, 33, 43))
+            for name, value in [("again", "360x640 360x640"), ("up", "360x640 412x892"),
+                                ("down", "412x892 360x640")]:
+                self.assertEqual(data[name]["views"][-1]["label"], value)
+
+    def test_old_picture_book_replay_and_current_selection_timing(self):
+        # Reproduce an actual failure after a touchscreen tap. Waiting longer for the
+        # first selection and replaying the historical input are distinct controls.
+        from research.cases.moon import run as archived
+        source = Path("runs/0005/before/out/MainActivity.java")
+        original = "내 꿈을 반 나눠 줄게."
+        for runner, fresh, delay, expected in (
+            (run, True, 0, 0), (run, True, 400, 13), (run, False, 0, 13), (archived, False, 0, 13)
+        ):
+            with self.subTest(fresh=fresh, delay=delay, archived=runner is archived), \
+                    TemporaryDirectory(dir=".local") as directory:
+                dest = Path(directory)
+                actions = [
+                    {"tap": [181, 460]}, {"tap": [181, 591]}, {"tap": [176, 338]},
+                    {"wait": delay}, {"select": [0, 13]}, {"shot": "selection"},
+                    {"commit": "고친 글"}, {"shot": "result"},
+                ]
+                runner(source, dest, actions=actions, fresh_boot=fresh)
+                for name in ("selection", "result"):
+                    data = json.loads((dest / (name + ".json")).read_text())
+                    self.assertEqual(data["host"]["archiveContent"], runner is archived)
+                    self.assertEqual(data["host"]["startUptimeMs"] < 15000, fresh or runner is archived)
+                    field, = [v for v in data["views"] if "selection" in v]
+                    if name == "selection":
+                        self.assertEqual(field["selection"], [0, expected])
+                    else:
+                        self.assertEqual(field["text"], "고친 글" + original[expected:])
+
     def test_invalid_selection_fails_even_if_the_input_connection_would_accept_it(self):
         with TemporaryDirectory(dir=".local") as directory:
             dest = Path(directory)
@@ -131,7 +206,10 @@ class AndroidTest(unittest.TestCase):
                         self.assertEqual(view["lastBaselineInView"], view is left)
                     with Image.open(dest / (name + ".png")) as image:
                         self.assertEqual(image.size, (width, height))
-                        self.assertEqual(image.getpixel((11, 20))[:3],
+                        # The default host's action bar covers the top 56 pixels.
+                        self.assertTrue(data["host"]["actionBar"])
+                        self.assertEqual(image.getpixel((11, 20))[:3], (26, 27, 32))
+                        self.assertEqual(image.getpixel((11, 64))[:3],
                                          (36, 88, 171) if i < 2 else (176, 55, 36))
                         self.assertEqual(image.getpixel((width//2+52, height//2))[:3], (34, 34, 34))
                         for view, expected in [(left, True), (right, False)]:

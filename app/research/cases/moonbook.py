@@ -4,9 +4,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from lab import check
-from research.android.run import run
 from research.cases.moon import (LAYOUTS, ORIGINAL, SMALL, WIDE, diagnose, expect, page_mode,
-                                 rewrite, same, scene, shot, tap, utf16)
+                                 rewrite, run, same, scene, shot, tap, utf16)
 from research.cases.panels import find_phrase, line_parts, lines_in_view
 
 

@@ -1,13 +1,13 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-28 01:51 UTC · `app/` · 0008 closed · hold · 기준은 제작 스킬 미사용
+2026-12-28 02:05 UTC · `app/` · 0009 제작 전 교정 중 · 마지막 0008 closed · 기준은 제작 스킬 미사용
 
-**사용자 요청으로 연구를 재개했다.** [다섯 번째 후보](draft/design-app-flows/SKILL.md) 지문 `cb8dd9448a0e0ccefeef35f565af43dc6fac4ca93d45f1fc95a94cb22ca7e93a`. [변경 근거와 새 비교 계획](research/iterations.md#다섯-번째-후보)을 고정했다. 아직 채택하지 않았다.
+**사용자 요청으로 연구를 재개했다.** [다섯 번째 후보](draft/design-app-flows/SKILL.md) `91cf041` 지문 `cb8dd9448a0e0ccefeef35f565af43dc6fac4ca93d45f1fc95a94cb22ca7e93a`. [변경 근거와 새 비교 계획](research/iterations.md#다섯-번째-후보)을 고정했다. 아직 채택하지 않았다.
 
 ## 다음 행동
 
 1. 재개 시 루트 `AGENTS.md`, 앱 변경과 스테이징, [지시문 v2.7](App_Design_Workflow.txt)을 먼저 확인한다. 아래 명령으로 진행 중인 회차와 지문을 대조한다. [0008](runs/0008/result.md)은 닫혔다. 직전 동결본은 네 번째 후보이므로 새 후보와 다르다.
-2. 새 후보가 커밋·푸시된 뒤 아래 `pearl-letter`의 지문과 대조해 그 의뢰만 연다. `pine-letter`는 다음 독립 비교까지 열지 않는다. 두 의뢰 모두 같은 후보와 미사용을 비교할 계획이다. 대화·작업·앱 기록을 나누고 [두 작품씩 제작](research/repeat.md)한다.
+2. 첫 의뢰 `pearl-letter`를 확인했다. 야시장 두 색 엽서 앱이다. `.local/pearl-lab/`에서 시험 호스트와 입력을 교정했다. 두 폰을 별도 JVM에서 열어 같은 크기의 재생성을 보고, 크기 전환은 분리한다. `.local/{pumice-host,glaze-control,flute-criteria}/notes.md`에 독립 교정 기록이 있다. `pine-letter`는 다음 독립 비교까지 열지 않는다. 두 의뢰 모두 같은 후보와 미사용을 [두 작품씩 제작](research/repeat.md)해 비교한다.
 3. 0009부터는 실제 의뢰를 읽은 뒤 목적과 필수조건, 상대를 바꿔 볼 범위와 생략 조건을 제작 전에 보존한다. [검산기](research/repeat.py)에 넣을 기준을 결과를 보고 바꾸지 않는다. 새 요구가 도착하면 우선한다.
 
 ```bash
@@ -22,11 +22,12 @@ python3 -B -m unittest discover -s tests
 - [캠핑 앱](examples/overnight/README.md) `e983fcc`·`20e0bd4`. 도중에 대상이 바뀐 누름을 거르고 초점과 선택을 구별했다. [그림 위 글자](research/paint.md) 진행 문구 대비 문제 26/112→0/112. 원본과 대안은 `.local/ink6-{before,apart}`, 선택안은 `.local/ink7-final`이다.
 - [여울라디오](examples/yeoul/README.md) `e8f47a0`·`06305a7`·`37ec6ca`. [네 번의 독립 대조](research/airtime.md)에서 여백과 글의 효과를 분리했다. 빈칸 터치 오작동 63/72→0/72. 기록이 남지 않을 때 상세에서 재시도한다. 두 엔진 12조건, 252개 화면 크기·배율, Node 102건 통과. `.local/radio-reading/`에 실패와 재현이 있다.
 - [반복 검산과 네 작품의 대응](research/repeat.md) `ad32892`·`12044f5`. 두 항목 65,536개 조합, Python 81건 통과. 최초 제출과 최종 전달을 분리한다. 화면과 코드 속 표식, 장면 의미는 직접 확인한다.
+- [Android 호스트](research/android/README.md#activity가-가로채는-터치와-화면에서-보이는-범위) 교정. Activity 차단, 창 배경, 그리기 요청, 재생성 시점과 빠른 글 선택을 나누어 14건 통과. 그림책 기존 입력 경로의 110장은 이전 파일과 같고 새 공통 테마와 입력에서도 110개 상태를 따로 확인했다. [익명 PNG 검사](research/repeat.md#android-원본-png) `097037e`, 136장 확인. Python 82건 통과.
 - 재개 전 인수인계는 `6578b2c`다. 아래의 과거 계획은 작성 당시 기준이다.
 
 ## 다음 새 의뢰
 
-내용은 미열람이다. 스킬을 고정하고 별도 과제를 시작할 때만 연다. `.local/pearl-letter/` 의뢰 `e58353168ddcd617d405609b0e7bfac3f247a71803f4cac050ab99a55d9809a7`, 별도 메모 `027c9c8160b93f979ec04046af15d9c1710b078f8ed201773373538a2fb7dc52`를 확인했다.
+첫 번째는 스킬을 고정하고 원격에 반영한 뒤 열었다. `.local/pearl-letter/` 의뢰 `e58353168ddcd617d405609b0e7bfac3f247a71803f4cac050ab99a55d9809a7`, 별도 메모 `027c9c8160b93f979ec04046af15d9c1710b078f8ed201773373538a2fb7dc52`를 확인했다.
 두 번째 미열람 의뢰는 `.local/pine-letter/`에 있다. 의뢰 `cb5d8acbf60d86a6ee5ad843c9cc3f0d8a429c165e3a86fd6973a28ea99b1a68`, 별도 메모 `75a2887b5368e9e1161bb2ee0e05a16f9ae4bee6651bb94860cff18407949fb5`.
 
 ## 지난 실행에서 완료한 세 작업

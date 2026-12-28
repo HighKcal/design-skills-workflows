@@ -16,15 +16,34 @@ bash research/env.sh android tests/fixtures/android/MainActivity.java .local/and
 
 - Java 17 소스로 작성한 `package studio.app`의 `public class MainActivity extends Activity`를 `MainActivity.java`에 둔다. [시험용 매니페스트](TestManifest.xml)에서는 minSdk 24, targetSdk 35, 시스템의 밝은 NoActionBar 테마를 선언한다. 텍스트만 주면 실제 테마와 minSdk가 기본값이 된다. [같은 XML의 컴파일 대조와 입력 방법](package.md#같은-테마-선언에서-제목이-56픽셀-움직인-이유)을 참고한다. 루트는 한 개의 창 안에 둔다.
 - `bash research/env.sh android 파일명 .local/전용폴더 --size 760 640`에서 처음 폭과 높이를 바꿀 수 있다. 기본은 360×720, 한글 로캘, mdpi다. 명령에 같은 출력 이름을 재사용하면 해당 파일이 갱신된다. 이전 경로와 혼동하지 않도록 전용 폴더를 나눈다.
-- 조작 파일은 [예시](../../tests/fixtures/android/actions.json)처럼 한 항목에 한 조작씩 순서대로 쓴 JSON 배열이다. `--actions` 없이 실행하면 최초 화면을 기록한다. 각 이름의 PNG는 내용 뷰를 그린 이미지, JSON은 노드의 글·위치·활성·선택·입력 초점이다. 저장은 실행이 성공한 뒤에 한다. 코드 컴파일·실행 오류가 나면 실패한 명령과 로그를 확인한다.
+- 조작 파일은 [예시](../../tests/fixtures/android/actions.json)처럼 한 항목에 한 조작씩 순서대로 쓴 JSON 배열이다. `--actions` 없이 실행하면 최초 화면을 기록한다. 각 PNG는 창을 그려 내용 뷰 범위만 기록한다. JSON은 내용 뷰 아래의 글·위치·활성·선택·입력 초점과 호스트 설정이다. 저장은 실행이 성공한 뒤에 한다. 코드 컴파일·실행 오류가 나면 실패한 명령과 로그를 확인한다.
 
 | 예 | 읽는 법 |
 |---|---|
-| `{"tap":[110,360]}` · `{"swipe":[180,570,180,140]}` | 내용 뷰 안 좌표에 DOWN, 필요한 MOVE, UP을 보낸다. 좌표를 건드린 뒤 앱의 실제 변화까지 본다. |
+| `{"tap":[110,360]}` · `{"swipe":[180,570,180,140]}` | 내용 뷰 안 좌표를 창에 맞춰 Activity로 DOWN, 필요한 MOVE, UP을 보낸다. 좌표를 건드린 뒤 앱의 실제 변화까지 본다. |
 | `{"compose":"바"}` · `{"commit":"밤"}` · `{"select":[0,1]}` | 실제 눌러서 초점을 얻은 EditText에만 [InputConnection](https://developer.android.com/reference/android/view/inputmethod/InputConnection#setComposingText(java.lang.CharSequence,int))을 사용한다. 조합 중인 글자와 확정한 글을 나눠 읽는다. 운영체제 키보드의 후보창, 가림, 자동 교정은 포함되지 않는다. |
 | `{"key":"TAB"}` · `{"wait":420}` | 키 이벤트를 전달하거나 메인 루퍼의 시간을 진행한다. 일반 동작 직후 기본 대기는 200 ms다. 긴 지연·전환이 있으면 결과를 별도로 확인한다. |
 | `{"recreate":true}` · `{"resize":[760,640]}` | [ActivityController.recreate](https://github.com/robolectric/robolectric/blob/robolectric-4.18.1/shadows/framework/src/main/java/org/robolectric/android/controller/ActivityController.java#L527-L592)를 사용한다. 크기 변경은 먼저 화면 설정을 바꾸고 재생성한다. 기존 객체와 다른지 확인하고 generation을 올린다. 살아 있는 프로세스 안의 재생성이다. |
 | `{"shot":"after"}` | 유일한 이름으로 기록한다. 실제 크기와 요청 크기가 다르면 멈춘다. 노드가 화면 영역과 교차해도 다른 요소가 그 위를 가릴 수 있다. |
+
+## Activity가 가로채는 터치와 화면에서 보이는 범위
+
+[두 칸을 막는 대조 앱](../../tests/fixtures/window/MainActivity.java)에서 x=45, 135, 225를 차례로 눌렀다. 45는 Activity에서 처리하고 135는 차단한다. 내용 뷰에 직접 입력을 줄 때는 세 번 다 자식에 도착했다. 자식은 손가락으로 판별한 입력이 없었고, 창 배경을 바꿔도 여섯 장의 가운데 픽셀이 모두 투명했다.
+
+- 지금은 [Activity.dispatchTouchEvent](https://developer.android.com/reference/android/app/Activity#dispatchTouchEvent(android.view.MotionEvent))를 거친다. [터치스크린 출처](https://developer.android.com/reference/android/view/InputDevice#SOURCE_TOUCHSCREEN)와 [손가락](https://developer.android.com/reference/android/view/MotionEvent#TOOL_TYPE_FINGER)을 지정한다. 225 탭과 오른쪽 쓸기만 자식이 받았다. 두 입력 모두 손가락으로 읽혔다.
+- [창의 최상위 뷰](https://developer.android.com/reference/android/view/Window#getDecorView())를 그리니 첫 두 탭까지 자주색, 세 번째부터 파란색, 재생성 후 다시 자주색이었다. JSON의 `host.contentOffset`은 내용 원점의 창 좌표다. 뷰와 입력의 기준은 계속 내용 원점이다. [기존 글과 가림 대조](../../tests/fixtures/android/MainActivity.java)는 미컴파일 테마에서 제목 막대가 위 56px를 덮어 숫자가 사라졌다. 아홉 장에서 y=20은 막대, y=64는 앱 배경이었다. 앱 이름을 숨겨야 하는 검토라면 컴파일된 공통 테마에서 다시 확인한다.
+- [다시 그리기 대조](../../tests/fixtures/redraw/MainActivity.java)에서 두 탭 모두 화면 색을 바꿨지만 왼쪽은 [invalidate](https://developer.android.com/reference/android/view/View#invalidate())를 생략했다. 이때도 캡처는 강제로 새 색을 그린다. `host.preDraws`는 각 Activity의 설정 또는 복원 뒤 관찰을 시작한 [그리기 직전 콜백](https://developer.android.com/reference/android/view/ViewTreeObserver.OnPreDrawListener#onPreDraw()) 수다. 왼쪽은 500ms 뒤에도 변화가 없고 오른쪽에서만 증가했다. 같은 generation 안에서 비교한다. 콜백은 어느 내용이 실제 기기에 표시됐는지 확정하지 않는다. 애니메이션·가림·갱신 요청을 따로 본다.
+- 같은 대조 앱의 이전 Activity가 상태를 저장할 때 360×640→412×892 전환에서는 뷰가 360×640, 리소스가 이미 412×892였다. 반대 방향도 두 값이 달랐다. 같은 크기에서의 재생성, 크기마다 새로 연 앱, 전환 진단을 분리한다.
+
+## 빠른 선택이 사라지는 조건
+
+[그림책 입력란](../../runs/0005/before/out/MainActivity.java)을 탭하고 200ms 뒤 `[0, 13]`을 선택했다. 새로 띄운 JVM의 원래 시계에서는 선택 직후에 범위가 맞아도 다음 200ms 안에 `[0, 0]`이 되었다. ‘고친 글’ 뒤에 예전 문장이 남았다. 타이밍, 출처, Activity 경유를 따로 바꿨다. 터치스크린 출처를 유지하고 선택 전에 400ms를 더 기다리거나 Activity를 열기 전에만 가상 시간을 15초 진행하면 예전 문장을 전부 교체했다.
+
+호스트에서 편집기 호출을 추적했다. 이전 복사 시각이 0일 때도 부팅 후 14,999ms의 탭은 [최근 15초](https://github.com/aosp-mirror/platform_frameworks_base/blob/android-15.0.0_r1/core/java/android/widget/Editor.java#L171-L179) 조건에 들었다. 15,000ms에서는 벗어났다. Android 15의 [삽입 메뉴 지연](https://github.com/aosp-mirror/platform_frameworks_base/blob/android-15.0.0_r1/core/java/android/widget/Editor.java#L6166-L6197)은 이 환경에서 301ms다. 손잡이가 나타나며 [선택 시작점 한 곳을 지정](https://github.com/aosp-mirror/platform_frameworks_base/blob/android-15.0.0_r1/core/java/android/widget/Editor.java#L5542-L5548)했다.
+
+기본 동작은 앱을 열기 **전** 가상 시간을 15초 진행한다. `host.startUptimeMs`에 당시 값을 남긴다. `--fresh-boot`는 이전 시계에서 시작한다. 실제로 방금 복사했다면 같은 현상이 다시 생길 수 있다. 탭과 선택 간격은 임의로 늘리지 않는다. [회귀 검사](../../tests/android_test.py)는 양쪽 시계와 명시적인 기다림을 따로 확인한다.
+
+[그림책 비교](../cases/moon.py)와 [그 후속 재생](../cases/moonbook.py)만 기존 입력과 내용 뷰 그리기를 유지한다. 이때 `host.archiveContent`가 참이다. 0005의 두 원본에서 각각 54장과 56장이 이전 파일과 바이트까지 같았다. 닫힌 실험의 판단은 당시 화면에만 해당한다.
 
 ## 초기 교정에서 확인한 차이
 

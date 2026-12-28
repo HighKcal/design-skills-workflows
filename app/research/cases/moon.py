@@ -1,13 +1,17 @@
 """Replay the five-year-old picture-book workshop with specific Android layouts."""
 import argparse
 from dataclasses import dataclass, replace
+from functools import partial
 import json
 from pathlib import Path
 
 from PIL import Image
 from lab import check
-from research.android.run import run
+from research.android.run import run as run_android
 from research.cases.panels import artwork, find_phrase, lines_in_view
+
+# Keep old content-only coordinates, images and input timings for the 0005 comparisons.
+run = partial(run_android, archive_content=True)
 
 FRIENDS = ("토끼", "부엉이", "고슴도치")
 GIFTS = ("줄무늬 베개", "찻잔", "꽃 한 송이")

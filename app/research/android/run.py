@@ -23,7 +23,8 @@ def local(path):
     return path
 
 
-def run(source, output, width=360, height=720, actions=None, *, resources=None):
+def run(source, output, width=360, height=720, actions=None, *, resources=None, archive_content=False,
+        fresh_boot=False):
     source, output = local(source), local(output)
     check(Path.cwd() == ROOT, "Run in app/")
     check(source.is_file() and source.name == "MainActivity.java", "Expected MainActivity.java")
@@ -54,6 +55,7 @@ def run(source, output, width=360, height=720, actions=None, *, resources=None):
         config.write_text(settings)
         job = work / "job.json"
         job.write_text(json.dumps(dict(width=width, height=height, actions=actions or [],
+                                       archiveContent=archive_content, freshBoot=fresh_boot,
                                        output=str(out)), ensure_ascii=False))
         # Scope user, runtime, cache and JNI extraction paths to this single run.
         env = dict(os.environ)
@@ -93,9 +95,11 @@ def main():
     cli.add_argument("--size", type=int, nargs=2, default=[360, 720])
     cli.add_argument("--actions", type=Path)
     cli.add_argument("--resources", type=Path, help="Use the resources of a local test APK")
+    cli.add_argument("--fresh-boot", action="store_true", help="Keep Robolectric's initial clock")
     args = cli.parse_args()
     actions = json.loads(local(args.actions).read_text()) if args.actions else None
-    run(args.source, args.destination, *args.size, actions, resources=args.resources)
+    run(args.source, args.destination, *args.size, actions, resources=args.resources,
+        fresh_boot=args.fresh_boot)
 
 
 if __name__ == "__main__":

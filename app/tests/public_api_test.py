@@ -13,7 +13,7 @@ class AndroidPublicApi(unittest.TestCase):
     def test_activity(self):
         with android_classpath() as (work, flags):
             for source in ("tests/fixtures/android", "tests/fixtures/selection",
-                           "examples/moonbook"):
+                           "tests/fixtures/window", "tests/fixtures/redraw", "examples/moonbook"):
                 with self.subTest(source=source):
                     total, diagnostic = compile_activity(work, flags, Path(source) / "MainActivity.java")
                     self.assertGreater(total, 0)
