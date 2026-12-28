@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-28 06:43 UTC. **web/ · 0005 closed · hold.** 이번 재개 시점은 2026-12-28 01:04 UTC다. 기존 채택판·배포본은 없고 이번 후보도 보류했다. 다음 회차를 시작하지 않았다.
+2026-12-28 06:58 UTC. **web/ · 0005 closed · hold.** 이번 재개 시점은 2026-12-28 01:04 UTC다. 기존 채택판·배포본은 없고 이번 후보도 보류했다. 다음 회차를 시작하지 않았다.
 
 ## 결정과 근거
 
@@ -53,13 +53,15 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 
 - 직전 작업의 복귀와 프레임 검사 6cce1c0 원격 확인. [첫인상과 식별](research/identity/reading.md) d0304de에서 이어진 [이용자와 제작진](research/identity/practice.md), [국내 매체](research/identity/field.md), [판본](research/identity/books.md)을 대조했다. 독립 조사 work/continuity/{praise,native,ms,live,method,skills,book-practice}/findings.md는 작성 완료 뒤 각각 work/continuity/이름-check.json에 보존하고 검산했다.
 - 총괄은 work/continuity/main에서 direct.mjs의 주소·홈 두 경로를 orig-{direct,search}.log와 direct-{otiY9l,r0lNlz}에, book-links.mjs와 press-check.mjs의 재방문을 books{1,2}.log와 press-{tww8vQ,vD2NrK}에 남겼다. 카카오페이 검색 두 종류가 세 폭 모두 첫 화면에서 같았다. 출판사 검색의 제목·가격 가림도 재현했다. 외부 원본과 화면은 로컬 자료다.
+- 출처 조사 1e2cb91 원격 확인. [표지와 판독 실험](research/identity/plates.md)에서 독립 AI 여섯 대화에 시트를 한 장씩 보여 줬다. 140px에서도 같은 제목의 밤 표지 저자와 출판사가 두 번 다 불확실했다. 1,024회 확대·복귀와 PNG 4,096장을 재검산했다. WebKit 18회에서 종이 결의 픽셀이 달랐다. 첫 촬영의 대기와 다른 방문의 같은 장도 대조한다.
+- 로컬 work/continuity/main의 art-*, mark-*, type-*.json은 작성 종료를 확인한 원문이다. mail.mjs가 해안선 낮·밤의 원본이다. compact.mjs와 type/{a..f}의 화면은 공개 boards.mjs의 재생성본 boards-Z3UbSg와 동일하다. check_plate.py로 plate-*-{2,3}.log, plate-webkit-{4,5}.log가 가리키는 전체 파일을 확인했다. 번호 1은 대기 조합이 달라 별도 보존한다.
 
 ## 재개 절차
 
 1. 루트에서 `track=web`으로 지정해 AGENTS.md의 세 Git 조회를 실행한다. 이후 명령은 web/에서 실행한다. [실행 지시문](Web_Design_Workflow.txt)과 이 기록을 읽고 `python3 lab.py status`와 `./with-env python3 -m research.history`를 대조한다. W5는 닫혔고 seed나 다음 회차의 입력은 없다.
 2. `./with-env python3 runs/0005/checks/ledger.py --revealed`로 판정과 서명을 대조한다. `./with-env python3 runs/0005/checks/slots.py`에서 같은 순서 31/32쌍, 반대 순서 9/32쌍의 같은 안 선택을 확인한다. 생성한 원본과 검토서는 수정하지 않는다.
 3. 초점과 복귀 실험은 종료 후의 대조다. 회차 원본에 이 수리를 덮지 않는다. 직전 작업 관련 가설의 대조를 마쳤다. 새 의뢰에서도 저장이 중요한 경우 실제 파일과 저장 직전 화면을 대조한다.
-4. 같은 책을 다루는 세 가상 서점을 실제로 만들고 판본·서가와 서비스 식별을 나누어 확인한다. work/continuity/art/pool 완료본을 work/continuity/main/art-pool.json에 보존했다. art/leaves는 최종 검증, cue는 표지 가림 대조 중이다. 판독 과제는 새 회차의 지침 효과 판정과 분리해 설계하고 먼저 고정한다.
+4. 가림 대조를 검증하고 같은 책을 다루는 세 가상 서점을 구현한다. 표지 밖에 저자·출판사·판본을 보여 주고 선택한 판본과 서가를 실제 저장 결과와 대조한다. 서비스 식별 실험은 새 회차의 지침 효과 판정과 분리해 설계하고 먼저 고정한다.
 
 ### 남겨 둔 선행 자료
 
