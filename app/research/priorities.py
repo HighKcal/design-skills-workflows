@@ -33,6 +33,14 @@ def possible(differences):
     return found | {"="}
 
 
+def check_orders(orders, evidence):
+    check(isinstance(orders, list) and orders and all(
+          isinstance(order, list) and len(order) == len(evidence)
+          and all(isinstance(v, str) for v in order) and set(order) == evidence.keys()
+          for order in orders), "우선순위별로 모든 비교 항목을 한 번씩 적어야 합니다.")
+    check(len({tuple(order) for order in orders}) == len(orders), "중복된 순서입니다.")
+
+
 def assess(data):
     check(isinstance(data, dict) and {"required", "differences"} <= data.keys()
           <= {"required", "differences", "orders"}, "required, differences, 선택 항목 orders 확인")
@@ -55,11 +63,7 @@ def assess(data):
             choices.add("=")
     else:
         orders = data["orders"]
-        check(isinstance(orders, list) and orders and all(
-              isinstance(order, list) and len(order) == len(evidence)
-              and all(isinstance(v, str) for v in order) and set(order) == evidence.keys()
-              for order in orders), "우선순위별로 모든 비교 항목을 한 번씩 적어야 합니다.")
-        check(len({tuple(order) for order in orders}) == len(orders), "중복된 순서입니다.")
+        check_orders(orders, evidence)
         choices = set().union(*(possible(evidence[key] for key in order) for order in orders))
 
     missing = {key: [name for name, row in required.items() if row[i] == "?"]

@@ -31,6 +31,8 @@ bash research/env.sh node --test tests/*.test.mjs
 
 [순차 화면 검토](firstlook.md)는 정지 자료에서의 첫 독해, 조작 예측과 실제 첫 동작을 대조한다. 검토자에게는 이미 관찰한 장면과 지금 볼 한 장만 제공한다. 제시 순서가 다른 두 기록은 마지막에 진행자가 짝짓는다.
 
+[일의 우선순위](priorities.md)와 [같은 의뢰에서 두 작품씩 만드는 경우](repeat.md)를 대조한다. 개별 관찰과 선호가 어떤 조건에서 비교 전체의 결론을 바꾸는지 검산한다. `python3 -B -m tests.check_repeat`는 두 항목을 전수 대조한다.
+
 ## 종료된 실험 다시 보기
 
 ```bash
