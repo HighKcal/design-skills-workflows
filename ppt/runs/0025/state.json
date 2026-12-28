@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0025",
+  "inputs": {
+    "brief": "00f9a96f5e7ba912b5485c453825a0041af9db48baef764a0f5107256e9dfbdc",
+    "bench": "a847b59c802d4ca02fa3dd1d1494f46f5ab1ca35fb39dd9f5709ea7cdc0d272b",
+    "draft": "2404537b03585821caeaa6ce26f18ae0b4a6f0e5e60a3511fe63a34b94af3daa",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-28T23:44:47.363875+00:00",
+  "preview": "87240f01578ea4a967bf1b058cfb6897a6d3b55db6fe6b33254944ac45085b95",
+  "outputs": {
+    "after/out": "2b0a58b32a35a1ee67e5c44157310b0bc8ada7b26453e58fa17ee7b82388b982",
+    "after/views": "e736a1fb6fcd4aa526bdf64e758e6da14375965deb71122acbf0615de05f0f7b",
+    "before/out": "724d049c06ac918edd7a24c3abe1e1d7bdd5dc904699ac3d3c197ffabf02e4ac",
+    "before/views": "91917698b2345888bee76dc21ca30a6c0b90e664f2c29bbd961f10befb17f102",
+    "pair": "a0a8a0e08c8e8f08ed60aae37eab4183dd5083e90dbd76e1ab4de4667f3e72bf"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "b61b0365e5a036820b18cd1419aa0996c944f8795a5d74f461e2e2663ab06678",
+  "decision": "hold",
+  "reason": "망토 자수와 초과량이 만나는 장은 두 첫 독자가 권했지만 독창성과 실제 전달 선택이 모두 갈렸다. 세 번째 비교 보류 · runs/0025/decision.md",
+  "next": "Sole의 같은 입력으로 0026을 독립 제작한 뒤 0023~0026을 판정한다.",
+  "ended": "2026-12-28T23:58:12.464799+00:00"
+}
