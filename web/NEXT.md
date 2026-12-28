@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-28 03:05 UTC. **web/ 재개. 0004 closed · keep. 0005 making.** 기존 채택본·배포본 없음. 재개 시 web/ 변경과 스테이징이 없었고 원격과 로컬이 48178cf에서 일치했다. 네 회차 공개 이력이 모두 맞았다.
+2026-12-28 03:15 UTC. **web/ 재개. 0004 closed · keep. 0005 making.** 기존 채택본·배포본 없음. 재개 시 web/ 변경과 스테이징이 없었고 원격과 로컬이 48178cf에서 일치했다. 네 회차 공개 이력이 모두 맞았다.
 
 ## 결정과 근거
 
@@ -20,13 +20,13 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - 최종 Node 공통 192건, Python 2건 통과. 로컬 work/0004/main/core4-final.log와 python4-final.log에 있다. 원본 504경로에서 실행 오류 0건, 정상 파일 444개 일치. WebKit 방향키 초점 경고 4건과 별도 공백 메모 입력·붙여넣기 두 집계도 첫 검사와 같았다. [남은 한계](runs/0004/checks/README.md)를 확인한다.
 - 재실행 중 종료 코드 143으로 중단된 뒤 WebKit 수업지 72건을 다시 실행했다. 앞선 315건 중 이들과 겹친 3건은 결과가 일치했다. 312건과 72건에 추가 순서 120건을 합산했다. 로컬 work/0004/main/verify-resumed.sh와 work/0004/repeat-RpbywFzs에 보존했다. 새 체크아웃에서는 [공개 명령](runs/0004/checks/README.md)만으로 처음부터 실행할 수 있다.
 
-## 5회차 준비
+## 5회차 진행 기록
 
-- 기존 환경에서 Chromium 161.0.8219.4, Firefox 162.0.1, WebKit 27.2의 입력 작동과 4회차의 배정 반례를 재확인했다. 새 평가를 아직 동결하지 않았다. work/0005/reasons, process, measure에 독립 조사 세 건을 보존했다. work/0005/main은 총괄의 현행 서비스 대조와 진단 기록이다.
+- 기존 환경에서 Chromium 161.0.8219.4, Firefox 162.0.1, WebKit 27.2의 입력 작동과 4회차의 배정 반례를 재확인했다. work/0005/reasons, process, measure에 독립 조사 세 건을 보존했다. work/0005/main은 총괄의 현행 서비스 대조와 진단 기록이다.
 - [조리법 두 곳](research/at-use/field.md)의 첫 시도와 다시 누른 시도, [제품과 제작 과정](research/at-use/practice.md)을 대조했다. `python3 work/0005/main/check-field.py`로 로컬 관찰 세 묶음을 확인했다. 배수 버튼을 눌렀다는 사실과 실제 선택, 지금 읽고 있는 양을 나눠야 한다. 외부 화면 원본과 원시 로그는 로컬에만 있다.
 - 관찰 기록 733f980 원격 확인. [한여름 금붕어](research/at-use/beads/index.html) 제작과 검증을 마쳤다. 5회차 판정에는 쓰지 않는다. 도안을 누르거나 줄을 고르고 왕복·왼쪽 고정으로 읽을 수 있다. 독립 검토 네 건은 work/0005/bead-{read,use}-{a,q}/verdict.md, 검토 당시 초기·중간·수정 시안은 work/0005/main/{initial,strand,quiet}에 있다. 선택 상자 좌표 문제는 work/0005/main/native.mjs로 기본 select에서도 재현됐다.
 - [반복 조작 대조](research/at-use/README.md) 384경로를 세 번 실행했다. 첫 실행과 나머지에서 도달한 줄은 전부 같았다. 다른 동작을 추가로 확인한 두 번째와 최종본의 세 번째는 기록별 수치도 전부 같았다. 로컬 work/0005/main/steady{1,2,3}.jsonl, beadtest3.log와 focus4.log. 기능 12건, 실제 TXT 36개와 Python 공통 5건을 검증했다.
-- 새 비교용 과제는 아직 만들지 않았다. work/0005/form, past, judgment의 독립 조사와 [시각 근거](research/at-use/attention.md), work/0005/main/shared-b.log를 바탕으로 다음 지침을 정한다. work/0005/main/dispatch/{entry.txt,requests.json,key.json}에 설명문과 24개 요청을 기록했다. work/0005/route{1,2}/choices.json의 두 독립 분류 모두 일치했다. 별도로 위임한 16건도 정·역순 2회 일치했다. 실제 자동 호출은 미확인이다.
+- work/0005/form, past, judgment의 독립 조사와 [시각 근거](research/at-use/attention.md), work/0005/main/shared-b.log를 바탕으로 다음 지침을 정한다. work/0005/main/dispatch/{entry.txt,requests.json,key.json}에 설명문과 24개 요청을 기록했다. work/0005/route{1,2}/choices.json의 두 독립 분류 모두 일치했다. 별도로 위임한 16건도 정·역순 2회 일치했다. 실제 자동 호출은 미확인이다.
 - 7f3567f 원격 확인. work/0005/main/alpha 아래 지침 초안으로 work/0005/{moss,pine}에서 목적만 달리한 책갈피 웹 두 가지를 제작했다. 정식 평가 전 탐색이다. work/0005/readonly에 읽기 전용이라는 말이 붙는 요청을 따로 준비했다. [수령증 검사와 배정](research/at-use/benchmark.md) 18종은 두 폭에서 받은 파일 184개를 대조했다. work/0005/main/m-18.log와 m-18b.log가 일치했다. `python3 research/at-use/order.py`에 검산이 있다. 검사와 워크플로우 c86df48 원격 확인.
 - [설명문 2개와 의뢰 64건](research/routing/README.md)을 검토했다. 이전 단계에서 고른 규격을 확인하는 읽기 전용 페이지에서 한 판독자가 제외했다. 그 과정을 명시한 work/0005/main/dispatch/entry2.txt는 두 순서에서 모두 기대와 일치했다. work/0005/route1부터 route12까지 분리된 응답이 있다. 6e954cd 원격 확인.
 - [산잠 공방 두 곳](research/at-use/sanjam/README.md)과 [단독 검토 도구](research/first-use.mjs) 제작. work/0005/g1~g8, h1~h8은 독립 판독 16건으로 화면 58장, 답 52개, 파일 8개. work/0005/main/check-san.py로 확인. 첫 화면 1장의 선택선 6픽셀 차이, 자동 스크롤 27px를 대조했다. 원본·변형 검사 8건과 TXT 102개, 검토 도구 8건 통과. 작업대에서 위치와 용도를 따로 드러냈다.
@@ -34,9 +34,11 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - [제작 지침 선확정](research/REGISTRY.md) 0005. `draft/web-craft/SKILL.md` 형식과 서명을 확인했다. 8936cba 원격 확인. 이후 두 편집자가 새 의뢰를 만들었다. 지침의 서명은 같다.
 - 02:35 UTC. 독립 검산한 20개 조합과 질문의 답 일치. work/0005/ready, reference-ready, rule-audit의 반례를 검토하고 검산 8+15개와 배정 144건을 점검했다. 동결 전후 서명과 배정표가 일치한다. 이 회차 결과는 결정 뒤 공개한다. 등록 ad5077b 원격 확인.
 - 02:36 UTC에 첫 제작쌍을 별도 대화에서 시작했다. [단독 검토 기록](research/first-use.mjs)에 좌표와 이동 조작을 추가했다. [검토 경로 재현](research/verify-visit.mjs)은 첫 시험에서 파일을 누른 사건을 처리하지 못했다. 시도와 실제 도착을 따로 대조하여 보완했다. 혼합 화면 크기와 방문 기록 검사 13개 통과. work/0005/main/prepare-test3.log 참고. 9d94034 원격 확인.
-- 첫 쌍은 02:55 UTC 제작 완료, 원본 각 세 파일의 복사 전후 바이트 일치. 두 번째 쌍 제작 중. 0005의 동결 기준과 제작물은 건드리지 않는다. [라디오 초점 검산](research/focus/radio.md)을 별도로 수행해 화살표로 이동한 직후 검토를 지시문에 추가했다. 3개 엔진 × 6가지 구현 × 19단계를 두 번 검사했다.
-- work/0005/main/x1-matrix-*.log와 x1b-access-*.log에 첫 쌍 검사 위치가 있다. 모든 조합 144건과 별도 접근 82경로를 구분한다. Chromium 뒤로 가기에서 조작부와 결과가 달라졌다. work/0005/radio-return에서 별도 재현 중. x1-capture.log는 사전 점검이며 실제 검토용 촬영은 따로 한다. 같은 경로로 다시 잡은 인계 화면 한 장에서 그림 상단 일부 픽셀에 차이가 있었고 선택과 수량이 같았다.
-- 5d9d5d5 원격 확인. [뒤로 가기 복원](research/focus/restore/README.md)에서 B 선택이 복귀하면서 요약과 저장은 A에 남는 경우와 모두 A로 돌아오는 경우를 나눴다. 독립 제작과 재검산 각 374회·1,423개 파일. work/0005/main/rest-{1,2,3}.log. 실제 BFCache 복귀 미관찰. 같은 링크를 빠르게 누른 경우는 rapid1.log와 rapid2.log에서 두 구현과 일반 링크가 모두 같은 양상을 보였다.
+- 첫 쌍은 02:55 UTC 제작 완료, 원본 각 세 파일의 복사 전후 바이트 일치. 0005의 동결 기준과 제작물은 건드리지 않는다. [라디오 초점 검산](research/focus/radio.md)을 별도로 수행해 화살표로 이동한 직후 검토를 지시문에 추가했다. 3개 엔진 × 6가지 구현 × 19단계를 두 번 검사했다.
+- work/0005/main/x1-matrix-*.log와 x1b-access-*.log에 첫 쌍 검사 위치가 있다. 모든 조합 144건과 별도 접근 82경로를 구분한다. Chromium 뒤로 가기에서 조작부와 결과가 달라졌다. work/0005/radio-return에서 별도로 재현했다. x1-capture.log는 사전 점검이며 실제 검토용 촬영은 따로 한다. 같은 경로로 다시 잡은 인계 화면 한 장에서 그림 상단 일부 픽셀에 차이가 있었고 선택과 수량이 같았다.
+- 5d9d5d5와 e41beac 원격 확인. [뒤로 가기 복원](research/focus/restore/README.md)에서 B 선택이 복귀하면서 요약과 저장은 A에 남는 경우와 모두 A로 돌아오는 경우를 나눴다. 독립 제작과 재검산 각 374회·1,423개 파일. work/0005/main/rest-{1,2,3}.log. 실제 BFCache 복귀 미관찰. 같은 링크를 빠르게 누른 경우는 rapid1.log와 rapid2.log에서 두 구현과 일반 링크가 모두 같은 양상을 보였다.
+- 03:10 UTC 두 번째 쌍의 제작을 마치고 x2를 시작했다. y1-matrix-*.log와 y1-access-*.log의 96건과 별도 82경로에서 Chromium 복귀 문제를 확인했다. 치수선 표시 여부를 바꾼 96건은 y1guide-matrix-*.log다. y1-marks.log와 y1guide-marks.log에서 치수선을 켤 때만 어두운 띠의 위치 자동 판독이 크게 빗나갔다. 장애 신호와 제품 결함을 구분한다.
+- 별도 실험인 [같은 문서의 선택 복원](research/focus/restore/README.md)에서 선택이 방문 기록을 따라가는지 검산했다. work/0005/same-doc/check.jsonl과 main/same-{1,2}.jsonl이 일치했다. 36경로와 파일 144개씩이다. 워크플로우에 기록된 목표를 따로 확인하는 조건을 추가했다.
 
 ## 재개 절차
 

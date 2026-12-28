@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Same-document choice</title>
+<label><input type="radio" name="choice" value="A" checked>A</label>
+<label><input type="radio" name="choice" value="B">B</label>
+<p>Summary <output>A</output></p>
+<button>Save</button>
+<script>
+const {source, mode} = window.spec
+const summary = document.querySelector('output')
+const radio = () => document.querySelector(':checked').value
+const read = () => source === 'state' ? history.state.pick :
+  source === 'query' ? new URLSearchParams(location.search).get('pick') : location.hash.slice(1)
+const write = (pick, initial) => {
+  if (source === 'hash' && !initial) { location.hash = pick; return }
+  const url = source === 'query' ? '?pick=' + pick : source === 'hash' ? '#' + pick : '/'
+  history[initial ? 'replaceState' : 'pushState'](source === 'state' ? {pick} : null, '', url)
+}
+let file = 'A'
+function render(pick, depth = 'full') {
+  document.querySelector('input[value="' + pick + '"]').checked = true
+  if (depth !== 'radio') summary.value = pick
+  if (depth === 'full') file = pick
+}
+write('A', true)
+document.addEventListener('change', () => { write(radio(), false); render(radio()) })
+window.events = []
+window.inspectChoice = () => [read(), radio(), summary.value].join('')
+for (const type of ['pageshow','popstate','hashchange']) addEventListener(type, () => {
+  const before = inspectChoice()
+  if (type === 'pageshow') render(read())
+  else if (mode !== 'show' && type === (source === 'hash' ? 'hashchange' : 'popstate'))
+    render(read(), mode)
+  events.push([type, before, inspectChoice()])
+})
+document.querySelector('button').onclick = () => {
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(new Blob([file], {type:'text/plain'}))
+  link.download = 'pick.txt'
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(link.href), 500)
+}
+</script>
