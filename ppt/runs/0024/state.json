@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0024",
+  "inputs": {
+    "brief": "5900d07141a2425b7d9ce8f0ec23e709d1dc8da0eb9e99cdad73754003c29e42",
+    "bench": "ec55eb3c414f5c54fee339f3ced58addae9e3de57851a173c14016bbe5e7effa",
+    "draft": "2404537b03585821caeaa6ce26f18ae0b4a6f0e5e60a3511fe63a34b94af3daa",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-28T23:30:24.149383+00:00",
+  "preview": "2a1c5d107934ef2e00874213a538bdc012378a501f11af087df0f67368cc1de8",
+  "outputs": {
+    "after/out": "c8499a2b48a443b02222e04701cba9e910d1315340d8b7aace5f67752766fb73",
+    "after/views": "3c9fe19f22c3a210dbc79326e4e0d749268ebad25e87bf380e02d9dd8d8f1381",
+    "before/out": "06e1fbf3b984a480f16f3b4711c605665b67e0ad6aa98d2245b8b4fcbf45c08f",
+    "before/views": "82ab54e3b3971d488773ed55bf45f82870168750cf6c1bf9de7447a53185204f",
+    "pair": "5476a37bf5b72ea7a72040a1ef8c35d8969cf56b61f5866d3205ba953311dc97"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "6129ea1c3d70cb81bf262bdb2d16dd5042a45908a94af0a00044467edd935edc",
+  "decision": "hold",
+  "reason": "상영은 기준, 독창성은 후보에만 모였다. 기다림을 읽으면서 등불에 생명이 깃드는 대목을 함께 추천한 첫 감상은 부족했다. 두 번째 유효 회차 보류 · runs/0024/decision.md",
+  "next": "사전에 정한 Sole 의뢰로 0025와 0026을 새로 제작하고 묶음을 판정한다.",
+  "ended": "2026-12-28T23:43:23.586141+00:00"
+}
