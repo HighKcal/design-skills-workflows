@@ -4,6 +4,16 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## 세 줄기 · 미술관 강연
+
+[**강연 10장**](examples/cyano/세-줄기.pptx) · [고운바탕 글꼴](examples/cyano/GowunBatang.zip) · [전체 화면과 발표법](examples/cyano/README.md) · [두 번의 시안 비교](examples/cyano/studio.md)
+
+| 처음 본 세 줄기 | 제목에 돋은 잔털 |
+| --- | --- |
+| [![파란 물속에 선 듯한 흰 줄기 셋](examples/cyano/book-1.jpg)](examples/cyano/세-줄기.pptx) | [![B의 윗획에서 연한 실처럼 풀리는 가닥](examples/cyano/book-7.jpg)](examples/cyano/README.md) |
+
+애나 앳킨스의 책을 펼친다. 기울어진 B의 왼쪽 끝에 손을 둔 채 넘겨 보자. 다음 장에서 같은 글자의 끝이 풀린다. [글자를 설명하는 강연과 도판의 관람기](research/same_subject.md)에서 어떤 대목을 한 번에 보여 줄지 배웠다.
+
 ## 비 오면 만나 · 여름 기획전
 
 [**발표 6장**](examples/rain/비-오면-만나.pptx) · [견본 제안 한 장](examples/rain/정어리-우산.pptx) · [세 가지 표정](examples/rain/세-가지-표정.pptx) · [글꼴](examples/rain/Diphylleia.zip) · [전체 화면과 발표법](examples/rain/README.md)
