@@ -2,9 +2,9 @@
 
 작업 범위는 `ppt/`다. 재개 시 루트 AGENTS.md와 PPT_Design_Workflow.txt를 읽고 담당 변경·마지막 회차의 실제 파일·`python3 lab.py status`를 대조한다. 다른 담당자의 파일은 건드리지 않는다. 연구 절차와 제작용 스킬을 구분한다.
 
-## 0034 종료 · 편집 평가 예비시험 완료
+## 0035 준비 · 두 편집 의뢰와 판정 확정
 
-2026-12-29. [0034의 결정](runs/0034/decision.md#네-회차를-마치고)은 hold, 기준은 0002다. 다음 비교는 시작 전이다.
+2026-12-29. 0034 closed. 두 조건의 차이는 [0002](exports/0002/SKILL.md)에 [기존 작품 편집](draft/SKILL.md#기존-작품을-다시-편집한다면) 한 절을 더한 것이다. 준비한 자료는 [여기](research/series12/README.md#먼저-기록한-서명)와 일치해야 한다.
 
 ```bash
 source tools/runtime.sh
@@ -13,9 +13,7 @@ python3 tools/audit_run.py 0034
 python3 tools/package_skill.py 0002 --check
 ```
 
-[근거와 두 사례](research/editing.md)에서 출발한다. [후보](draft/SKILL.md)는 기존 작품을 다시 편집할 때만 두 배치를 달리한다. [세 편의 검토](research/bridge/README.md)로 원래 장점과 편집에서 생긴 단서를 분리했다. 비교자에게 처음부터 사용 상황을 알리고 원안도 선택지로 돌려준다.
-
-다음에는 한국어 과학관 무대와 영어 단독 제안에 각각 한 가지 초안을 만든다. 첫 소재는 [Ramos 외, 2023](https://doi.org/10.1038/s41598-023-31358-5)의 그림 1과 표 1이다. 공개 PDF [보관처](https://pmc-oa-opendata.s3.amazonaws.com/PMC10030900.1/PMC10030900.1.pdf). 그림 1의 3·8·10번은 한 마리다. 277일은 뒤의 두 촬영일 차이다. 두 번째는 같은 돈으로 쓸 수 있는 칩이 얼마나 다른지 결정하는 가상 주문이다. 과제·근거·판정은 동결 전이다. 앞선 회차를 다시 열지 않는다.
+0035가 생기지 않았을 때만 `python3 lab.py begin`으로 첫 짝을 연다. [제작과 관람 절차](research/original_choice.md)에 따라 지금 brief의 [날개 사이](research/series12/whales/brief/request.md)를 두 번, 그 뒤 [Chime](research/series12/orders/brief/request.md)을 두 번 만든다. 둘째 의뢰로 바꾸기 전 0036 동결본과 현재 파일을 대조하고 변경이 섞이지 않았는지 확인한다. [재현 안내](research/series12/README.md#재현)의 공통 글꼴 환경을 쓴다. 개별 의견과 자료는 서로 보여 주지 않는다.
 
 ## 환경과 진행 기록
 
@@ -72,6 +70,10 @@ python3 tools/package_skill.py 0002 --check
 
 2026-12-29. CMS 발표 원본, 고어 강연 기록, 국내 반응, Reuters 제작 기록, 사진 앱과 Xbox의 전후, 연구 논문과 두 구현을 대조했다. 제안은 제작 스킬 0002에 기존 작품 편집 절차만 더했다. 후보 서명 bf4e7b5edac87f54fcdb22e59bc6effe84e0f8233c33f70fa94dd77d6b50759c. 이전 사례 네 장과 설명은 0034의 동결본에 보존했다. 기준 압축·후보 구성과 테스트 85개 확인.
 
-### [세 점의 위치와 편집의 공](research/bridge/README.md)
+### [세 점의 위치와 편집의 공](research/bridge/README.md) · `b64a842`
 
 2026-12-29. 세로 4장 × 세 작품의 비교. 독립 AI 두 명 다 한쪽을 선호했지만 세 편을 하나씩 본 세 명은 모두 푸른 흰별을 근거로 위치를 되찾았다. 편집 전·공통·고유의 차이를 판별하고 실제 쓴 단서를 묻는 절차를 추가했다.
+
+### [날개 사이와 Chime의 편집 전 자료](research/series12/README.md)
+
+2026-12-29. 직접 만든 7장과 4장. 알래스카의 꼬리가 기록에 있는 것처럼, 132개의 부족분이 중앙 불량처럼 보였다. 같은 재료·두 시안으로 각각 두 짝, 원본을 포함해 최종 사용 선택. 원본과 고친 사본의 실제 화면·재제작 11장, 검토 절차 등 88개 테스트 확인.

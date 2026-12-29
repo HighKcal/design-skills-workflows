@@ -75,6 +75,70 @@ class ReadingTests(TestCase):
             self.assertIn("Speech", pair[-2])
             self.assertNotIn("New fact", "".join(pair))
 
+    def test_original_appears_only_after_pair_choices_and_before_request(self):
+        from tools.prepare_reading import EARLY
+
+        for talk in (False, True):
+            voices = dict(A="Speak A", B="Speak B") if talk else None
+            for sides in ROLES.values():
+                with self.subTest(talk=talk, sides=sides):
+                    route = steps(Path("runs/0001"), "Introduction", "Real task",
+                                  dict(A="Show A", B="Show B"), sides, voices, later="Correction",
+                                  original=("Show original", "Speak original" if talk else None))
+                    self.assertIn(EARLY, route[0])
+                    self.assertIn(RECOMMEND, route[1])
+                    self.assertNotIn(DELIVERY, route)
+                    if len(sides) == 1:
+                        self.assertNotIn("original", "".join(route))
+                        self.assertIn("Real task", route[-2])
+                        self.assertIn("Correction", route[-1])
+                        self.assertNotIn("request.md", "".join(route))
+                        continue
+                    self.assertIn("Show " + sides[1], route[3])
+                    self.assertNotIn("original", "".join(route[:-4]))
+                    self.assertIn("가장 독창적인", route[-6 if talk else -5])
+                    self.assertIn("Show original", route[-4])
+                    self.assertNotIn("Speak original", route[-4])
+                    if talk:
+                        self.assertIn("Speak " + sides[0], route[-5])
+                        self.assertIn("Speak original", route[-3])
+                    self.assertIn("원본, A, B", route[-3])
+                    self.assertIn("원래도 있던", route[-2])
+                    self.assertIn("request.md", route[-1])
+                    self.assertNotIn("Real task", "".join(route))
+
+    def test_no_midpoint_probe_in_edit_comparison(self):
+        with self.assertRaisesRegex(ValueError, "중단"):
+            steps(Path("runs/0001"), "Intro", "Ask", dict(A="All A"), "A",
+                  original=("Show old", None), turn=2)
+
+    def test_edit_rejects_wrong_original_and_missing_original_voice(self):
+        from tools.prepare_reading import prepare
+        import os
+
+        with TemporaryDirectory(dir=Path.cwd()) as folder:
+            os.chdir(folder)
+            try:
+                Path("PPT_Design_Workflow.txt").touch()
+                base = Path(".work/test")
+                d = base / "source/out"
+                d.mkdir(parents=True)
+                old = Path("runs/0001/frozen/brief")
+                old.mkdir(parents=True)
+                (old / "base.pptx").write_bytes(b"expected")
+                (d / "deck.pptx").write_bytes(b"different")
+                for name in ("context", "ask", "A", "B"):
+                    (base / f"{name}.txt").write_text(name)
+                with patch("tools.prepare_reading.view_range", return_value="one slide"):
+                    with self.assertRaisesRegex(ValueError, "동결"):
+                        prepare("0001", base, talk=True, edit=True)
+                    (d / "deck.pptx").write_bytes(b"expected")
+                    with self.assertRaises(FileNotFoundError):
+                        prepare("0001", base, talk=True, edit=True)
+                    self.assertFalse((base / "steps").exists())
+            finally:
+                os.chdir(Path(folder).parent)
+
     def test_split_requires_both_adjacent_slides(self):
         with TemporaryDirectory(dir=Path.cwd()) as folder, patch("tools.prepare_reading.order") as seq:
             root = Path(folder)
