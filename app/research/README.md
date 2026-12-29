@@ -18,6 +18,7 @@ bash research/env.sh node --test tests/mobile.test.mjs
 - [같은 번호를 두 번 안내했다](milbit.md)는 다른 지점으로 갈지 판단하는 일과 늦게 기록을 고치는 일을 나눠 본다. [밀빛](../examples/milbit/README.md)에서 지점·주문과 안내 순서를 바꾸며 접수표, 복귀 위치와 눌림 표시를 대조한다.
 - [마지막 오림을 메울 때](undo.md)는 같은 두 홈을 낸 순서와 다시 접는 자리를 바꿔 본다. [밤여백 예제](../examples/snowcut/README.md)는 한 파일로 열 수 있다. 조작·낙관의 복원과 캡처가 글자 대비 측정에 미친 영향을 따로 확인했다.
 - [접힌 종이와 펼친 윤곽](folds.md)은 구멍, 바깥까지 열린 파임, 같은 양 끝 사이 손으로 그린 선의 차이를 따로 살핀다. [Cutfold](cutfold/README.md)에서는 화면에 남은 선과 실제 조각, 버리기 직전 1px 차이와 취소 기록을 대조했다.
+- [보이는 칸과 입력을 받은 곳](visible-input.md)에서 제작용 함수가 보여 주는 좌우 표본과 투명도, 누르는 동안의 상태를 대조했다. 입력값은 검토용 합성 자료에서 별도로 확인한다.
 - `inspectLayout`은 가로 넘침, overflow로 잘릴 가능성이 있는 텍스트, 보이는 조작부의 중심 가림과 축이 24 CSS px보다 작은 후보를 찾는다. 겹친 모달 뒤의 배경, 아이콘의 대체 히트 영역, 의도한 말줄임 등은 직접 확인한다. 스크롤 밖 항목, 글자 사이 겹침과 키보드 초점은 별도 조작으로 살핀다.
 - `stressText`는 그 시점의 HTML 글자 크기를 계산해 2배로 덮어쓰는 변형 시험이다. 가로 320 CSS px 재배치와 분리한다. 재렌더링 뒤에는 새 화면에서 다시 적용한다. `inspectAxe`의 incomplete는 미확인으로 기록한다. 검사 결과를 접근성 인증으로 해석하지 않는다.
 - [Playwright 에뮬레이션 문서의 Introduction과 Devices](https://playwright.dev/docs/emulation)는 뷰포트, 터치 등 흉내 낼 수 있는 속성을 설명한다. headless Chromium과 Linux WebKit에서 탭 이벤트가 동작해도 모바일 웹 프로토타입 근거에 한정한다. iOS Safari, 기기 키보드, VoiceOver, 실제 손가락의 오조작을 확인하려면 별도 환경과 사용자가 필요하다.

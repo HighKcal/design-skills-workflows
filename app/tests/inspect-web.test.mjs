@@ -136,3 +136,106 @@ for (const [name, engine] of Object.entries(engines)) {
     assert.deepEqual(issues,[]);
   });
 }
+
+for (const [name, engine] of Object.entries(engines)) {
+  test(name+' · 보이는 칸이 바뀌어도 투명한 이전 창으로 입력이 갈 수 있다', async t => {
+    const browser = await engine.launch();
+    t.after(() => browser.close());
+    const demo = `<!doctype html><meta name="viewport" content="width=device-width">
+      <style>
+        section{position:absolute;top:16px;left:16px;background:white;padding:8px}
+        input{width:220px;height:48px;font-size:18px}
+      </style>
+      <section><input value="바다"></section><section><input value="숲길"></section>`;
+    const {page,issues} = await mobile(browser,demo,{width:320,height:480});
+    const fields = page.locator('input');
+    const read = async () => (await page.evaluate(inspectWeb)).controls;
+    const values = () => fields.evaluateAll(list => list.map(el => el.value));
+    await fields.last().focus();
+    const before = await read();
+    assert.deepEqual(before.map(c => c.opacityZero),[false,false]);
+    await page.locator('section').last().evaluate(el => el.style.opacity = '0');
+    const after = await read();
+    assert.deepEqual(after.map(c => c.opacityZero),[false,true]);
+    assert.deepEqual(after.map(c => ({...c,opacityZero:false})),before);
+    assert.deepEqual(after.map(c => [c.focused,c.center]),[[false,'covered'],[true,'hit']]);
+    assert.doesNotMatch(JSON.stringify(after),/바다|숲길/);
+    await page.keyboard.press('x');
+    await page.touchscreen.tap(110,48);
+    await page.keyboard.press('y');
+    const [,ghost] = await values();
+    assert.match(ghost,/x/);
+    assert.match(ghost,/y/);
+    assert.equal((await values())[0],'바다');
+    await page.locator('section').last().evaluate(el => el.hidden = true);
+    await fields.first().focus();
+    assert.deepEqual((await read()).map(c => [c.focused,c.center]),[[true,'hit'],[false,'hidden']]);
+    await page.keyboard.press('z');
+    await page.touchscreen.tap(110,48);
+    await page.keyboard.press('w');
+    const [current,prior] = await values();
+    assert.match(current,/z/);
+    assert.match(current,/w/);
+    assert.equal(prior,ghost);
+    assert.deepEqual(issues,[]);
+  });
+
+  test(name+' · 양옆을 가리는 덮개와 상위 잘림, 클릭이 통과하는 경우를 대조한다', async t => {
+    const browser = await engine.launch();
+    t.after(() => browser.close());
+    const demo = `<!doctype html><meta name="viewport" content="width=device-width">
+      <style>
+        body{margin:0}
+        section{width:164px;overflow:hidden}
+        button{display:block;border:0;width:244px;height:60px}
+        aside{position:absolute;left:0;width:74px;height:60px;background:white}
+      </style>
+      <section><button>앞</button></section>
+      <button>뒤</button><aside style="top:60px"></aside>
+      <button>아래</button><aside style="top:120px;pointer-events:none"></aside>
+      <script>
+        const choices = [];
+        document.querySelectorAll('button').forEach((b,i) => b.onclick=()=>choices.push(i));
+      </script>`;
+    const {page,issues} = await mobile(browser,demo,{width:320,height:568});
+    const {controls} = await page.evaluate(inspectWeb);
+    assert.ok(controls.every(c => c.withinViewport && !c.clipsX &&
+      [c.top,c.center,c.bottom].every(p => p === 'hit')));
+    assert.deepEqual(controls.map(c=>[c.left,c.right]),
+      [['hit','covered'],['covered','hit'],['hit','hit']]);
+    for (const y of [30,90,150]) for (const x of [24,220]) await page.touchscreen.tap(x,y);
+    assert.deepEqual(await page.evaluate(() => choices),[0,1,2,2]);
+    assert.deepEqual(issues,[]);
+  });
+
+  test(name+' · 박스가 없는 부모, 이름만 투명한 경우와 누르는 동안을 구별한다', async t => {
+    const browser = await engine.launch();
+    t.after(() => browser.close());
+    const demo = `<!doctype html><meta name="viewport" content="width=device-width">
+      <style>
+        div{display:contents;opacity:0}
+        button{width:200px;height:50px;display:block}
+        button:active{color:blue}
+        span{opacity:0}
+        section{visibility:hidden}
+        section button{visibility:visible}
+      </style>
+      <div><button onclick="this.disabled=true">하나</button></div>
+      <button><span>둘</span></button>
+      <section><button>셋</button></section>`;
+    const {page,issues} = await mobile(browser,demo,{isMobile:false,hasTouch:false});
+    const read = async () => (await page.evaluate(inspectWeb,'button,span')).controls;
+    const controls = await read();
+    assert.deepEqual(controls.map(c => c.opacityZero),[false,false,true,false]);
+    assert.ok(controls.every(c => c.center==='hit' && !c.cssActive));
+    const [x,y,w,h] = controls[0].rect;
+    await page.mouse.move(x+w/2,y+h/2);
+    await page.mouse.down();
+    const pressed = (await read())[0];
+    assert.ok(pressed.cssActive && !pressed.disabled);
+    await page.mouse.up();
+    const released = (await read())[0];
+    assert.ok(!released.cssActive && released.disabled);
+    assert.deepEqual(issues,[]);
+  });
+}

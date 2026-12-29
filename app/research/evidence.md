@@ -365,3 +365,23 @@ iPhone에서 [미리 알림 목록](https://support.apple.com/ko-kr/guide/iphone
 ### 긍정적인 반응과 달랐던 사용 경로
 
 [Microsoft의 Outlook iOS 제작 회고](https://blogs.microsoft.com/bayarea/2019/03/05/user-driven-data-informed-an-outlook-mobile-story/)에서 대화 화면에 대한 매체 반응이 좋고 도움 요청이 늘지 않았는데도 답장 수는 감소하고 보조 동작으로 답하는 사람이 많았다. 기획자·디자이너·엔지니어가 문구와 음영을 조정하고 아바타 자리에 답장 방식 선택을 넣었다. 고친 뒤의 효과 크기는 제시하지 않았다. [밀빛의 비교](milbit.md)에서는 외관을 보고 다시 열고 싶은 선택, 실제로 지원 여부를 정할 때의 선택, 어떤 메뉴를 열어 어디로 돌아왔는지에 각각 다른 근거를 요구했다. AI의 선택을 제품 이용 통계로 바꾸어 읽지 않는다.
+
+## 26. 남아야 할 신호와 남아서는 안 될 선택
+
+### 멀리 놓은 시계에 새 소식이 오면
+
+- Apple의 [WWDC23 실시간 현황 1분 18초 이후](https://developer.apple.com/videos/play/wwdc2023/10194/?time=78)에서 잠금 화면 타이머는 이름·남은 시간에 일시 정지와 취소를 곁들인다. 조작부 하나마다 정보를 놓을 공간이 준다고 설명한다. 같은 발표에서 경기 휴식에는 바로 전 경기 진행 내용을 접어 둔다. [6분부터](https://developer.apple.com/videos/play/wwdc2023/10194/?time=360)는 주방이나 침대 옆의 스탠바이와 저조도 색조를, [7분 37초부터](https://developer.apple.com/videos/play/wwdc2023/10194/?time=457)는 다른 일을 하면서 보는 Dynamic Island를 다룬다. 가장 작은 표시에서도 로고만 두면 진행 정보를 잃을 수 있다. 공개 자막에서 설계 의도를 확인했다.
+- [FoxRedYellaJack](https://www.reddit.com/r/iphone/comments/176yypm/comment/k4pv9hq/)은 침대 곁에서 화면을 채운 시간을 읽기 쉽고 다시 알림을 누르기 좋다고 했다. [0000GKP](https://www.reddit.com/r/iphone/comments/176yypm/comment/k4pghlh/)는 밤중에 깼을 때 시간을 알고 싶지 않아 껐다. [AML1987](https://www.reddit.com/r/ios/comments/1hncrts/standby_mode_notification_question/)은 문자가 시계를 가리다가 설정을 바꾸자 이번에는 안 읽은 문자가 있다는 사실까지 사라졌다고 했다. 개인 글 세 편이다. 환경 설정의 실제 원인, 선호 분포와 지금의 동작은 확인하지 않았다.
+- **제작에 반영.** 다시 보고 싶게 만드는 것을 모든 화면의 목표로 두면, 하던 일을 계속하며 곁눈질할 곳까지 주목을 끌게 된다. 인상을 만드는 부분을 어느 거리에서 언제까지 읽을지 정한다. 알림 본문과 미확인 표시가 물러날 때를 달리할 수 있다. 노출을 끈 사람에게 남길 근거는 없다. [밀빛의 지점별 한 줄과 두 줄](milbit.md)에서 평소와 지원 판단 때의 선택이 갈린 결과도 함께 고려했다. 전화기를 쓴 사람들의 선호와 이 연구의 AI 검토는 구분한다.
+
+### 전환을 알아보기와 바로 다음 일을 하기
+
+[Microsoft Research에 공개한 Baudisch 외 Phosphor 174~175쪽, 그림 14~15](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/uist2006-phosphor.pdf#page=6)에서 대학생 12명은 바뀐 설정 여섯 개를 관찰하고 잔상이 사라진 뒤 직접 되돌렸다. 모두 잔상을 선호했고 복구 시간 중앙값은 7.17초와 9.35초였으나 오류율에는 유의차가 없었다. [두 번째 연구 175~178쪽, 그림 16~17](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/uist2006-phosphor.pdf#page=8)은 파일이 목적지로 갔는지 판단하는 일이었다. 한 아이콘을 보는 조건과 방해물이 있는 조건에서 각각 선호 응답 11명 중 7명이 빠른 애니메이션을 골랐다. 잔상이 산만하다는 지적도 있었다.
+
+**검토에 반영.** 어디서 왔는지 짚는 장면과 그 자리를 바로 쓰는 장면을 둘 다 실행한다. 첫 조작의 예상, 실제 도착, 다음 일을 해낸 결과와 선호를 따로 보관한다. [밤여백의 마지막 오림](undo.md)은 이전 자리를 직접 드러내는 방식과 종이에 다음 선을 긋는 일을 대조한 사례다. 원 연구에서 모바일 터치나 한 단계 취소 예측을 시험했다고 보지 않는다.
+
+### 공개 스킬의 달력을 닫을 때
+
+- Android의 [Compose 날짜 선택 예시](https://developer.android.com/develop/ui/compose/components/datepickers)와 [고정한 소스의 즉시 선택 234~288행](https://github.com/android/snippets/blob/ae38cf5602d6e06614a057f9dbf0cefec989d283/compose/snippets/src/main/java/com/example/compose/snippets/components/DatePickers.kt#L234-L288)에서는 바깥 필드와 달력이 같은 상태를 읽는다. 취소 단추가 없고 닫아도 선택이 남는다. [모달 174~200행](https://github.com/android/snippets/blob/ae38cf5602d6e06614a057f9dbf0cefec989d283/compose/snippets/src/main/java/com/example/compose/snippets/components/DatePickers.kt#L174-L200)과 [사용처 290~325행](https://github.com/android/snippets/blob/ae38cf5602d6e06614a057f9dbf0cefec989d283/compose/snippets/src/main/java/com/example/compose/snippets/components/DatePickers.kt#L290-L325)에서는 확인할 때만 바깥값을 바꾼다. 이 사용처에서 기존 선택을 다시 넘기지는 않는다. [AndroidX의 초기값 390~405행](https://github.com/androidx/androidx/blob/c45f20f366029441a162f9a9c5d053c85795ab3e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/DatePicker.kt#L390-L405)은 `null`이다. 필수 날짜를 고치는 데 그대로 쓰면 다시 열어 그대로 확인할 때 빈값이 들어갈 수 있다.
+- [공개 Android 디자인 스킬 83~92행](https://github.com/wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/ui-design/skills/mobile-android-design/SKILL.md#L83-L92)은 재사용과 시험을 위해 상태를 위로 올리라고 한다. 같은 스킬의 [참고 구현 454~504행](https://github.com/wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/ui-design/skills/mobile-android-design/references/compose-components.md#L454-L504)은 바깥에 둔 상태를 양쪽이 읽고 확인·취소·외부 닫기는 모두 창만 닫는다. [날짜 선택 처리 236~245행](https://github.com/androidx/androidx/blob/c45f20f366029441a162f9a9c5d053c85795ab3e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/DatePicker.kt#L236-L245)에서는 선택 즉시 그 상태를 바꾼다. 같은 화면에서 취소해도 후보 날짜가 남을 수 있다. 이 두 위험은 구현을 읽고 추론했다. Compose나 실제 기기로 실행한 결과는 아니다.
+- **제작에 반영.** [확인법](../draft/design-app-flows/references/interaction-checks.md)에 기존값에서 시작해 다른 값을 고르다 취소하고 다시 열어 그대로 확인하는 경로를 추가했다. 이전값·빈값·후보값을 구별한다. 이어서 바꿔 확인하는 경로가 있어야 모든 입력을 무시하는 구현도 걸린다. 바로 반영하기로 한 화면에서는 닫은 뒤 새 값이 남는 쪽을 확인한다.

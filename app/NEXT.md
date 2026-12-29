@@ -1,8 +1,17 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-29 02:35 UTC · `app/` · 사용자 요청으로 재개, 0010 종료 뒤 별도 진단
+2026-12-29 02:50 UTC · `app/` · 사용자 요청으로 재개
 
-이전 종료 기록은 `53ade03`이다. 0009와 0010은 모두 `closed / hold`다. [다섯 번째 후보](draft/design-app-flows/SKILL.md) `91cf041`의 두 의뢰를 끝냈다. 기준은 제작 스킬 미사용으로 유지하며 후보를 승격하거나 내보내지 않았다. 0011은 시작하지 않았다.
+0010 비교를 닫은 뒤 [여섯 번째 후보](draft/design-app-flows/SKILL.md)와 [의뢰 두 건의 비교 원칙](research/iterations.md#여섯-번째-후보)을 정했다. 0011 시작 전이다. 지문은 `d3352b93a3465846bd7d434bf637fce0223982c89d03723eddd49f69a743fc0b`다. 기준은 제작 스킬 미사용으로 유지하며 후보를 승격하거나 내보내지 않았다.
+
+- [캠핑 짐](research/return-taps.md), [밤여백](research/undo.md), [밀빛](research/milbit.md)의 독립 진단과 [공개 근거 26](research/evidence.md#26-남아야-할-신호와-남아서는-안-될-선택)을 대조했다. 시각적 차이와 손짓을 나눠 탐색하고, 작업이 달라지는 순간과 실제 다음 입력을 확인하도록 했다. 취소하고 다시 확인할 때 남는 값, 즉시 반영하는 경우도 분리했다.
+- [보이는 창과 입력](research/visible-input.md)의 좌우·투명도·눌림 추가. 기존 0010 지문 확인 후 별도 사본으로 검증했다. 로컬 `.local/sunken-pond/`의 `old`와 `new` 8줄 화면은 엔진별 PNG 지문이 같다. `base1`은 8/14, 새 `test1`은 14/14. `timed`와 `militime`에서 밀빛의 필터 눌림을 확인했다. `--inspect`와 기존 명령 각각 두 엔진 12회씩, 새 표본 72개 일치. 형식 검사와 기존 설명 분류 기록 재검산 완료. 자동 호출, 사람과 실기기 검증은 미확인이다.
+- 로컬 `.local/{oak-dial,acorn-morning,owl-mist,harp-river,tansy-silk}/`의 독립 반례·공개 원문·상태 코드·겹친 편집창을 대조했다. 추가 검토에서 손짓과 표현을 따로 비교할 경우, 첫 좌표와 의도한 대상을 분리할 경우를 확인했다. 기존 회차 기록은 보존한다.
+- `py6` Python 157개 통과. `suite6` 웹 233/235. [기존 파일 첫 새로고침](research/README.md#파일을-다시-열-때-저장값이-사라질-경우)에서 Chromium이 최초 풀이를 읽었다. `none` 한 건과 부모 시험의 실패다. `split6`에서 사전과 검사 함수를 별도로 실행해 42/42 통과했지만 첫 실패는 유지한다. `fp1`은 행을 감춘 예, `fp2`는 실제 낱말만 감싼 예, `cv1`은 10행 대조다. 사전에서 보이는 글이 탈락한 경우는 저장과 별도로 검토하고 있다.
+
+## 재개 후 별도 진단
+
+이전 종료 기록은 `53ade03`이다. 다섯 번째 후보 `91cf041`의 0009와 0010은 모두 `closed / hold`다.
 
 - 재개 시 `app/` 변경 없음. 0010 동결 지문, 0009·0010 공개 기록, Python 시험 150개를 확인했다. [지시문 v2.12](App_Design_Workflow.txt)에 첫 접촉점의 반복과 의도한 다음 입력, 아직 확정하지 않은 원본과 관찰용 수신기 대조를 넣었다.
 - `512cc11` [캠핑 앱](examples/overnight/README.md)의 [금요일·일요일 해제](research/return-taps.md) 보정 완료. 엔진마다 재탭 96회 중 일요일 기록까지 빠지는 경우 15→0, 직접 해제·취소 각 32회 성공. [배치](research/cases/pack-places.mjs) 833곳, Chromium 확대 120상태, 웹 시험 185개와 기존 조작 시나리오 통과. 이전 파일의 시간 대조 중 Chromium 첫 저장소 누락은 실패로 남겼다. AI 8명의 16회 판단과 실제 입력을 대조했다. iPhone, 실제 사용자와 VoiceOver는 확인하지 않았다.
@@ -13,11 +22,10 @@
 - 로컬 `.local/lamplight/ready2`, `.local/whittling/`의 `original`·`beam4`·`rest`·`join` 이후 시안과 `join14.html`이 남아 있다. 최초 검토와 사전 약속은 `plan.md`·`roster.json`·`points5.json`, `plan-verse.md`·`verse-keys.json`·`verse-result.json`, `plan-stamp.md`·`seal-keys.json`, `.local/{thimble-*,verse-*,signet-*}`의 AI 16·12·6명 기록이다. 중복하지 않는다. `return2original`과 `return14`, `img14chromium`·`img14webkit`, `places14`가 공개 코드의 재생 결과다. `sntry3`의 낙관은 `wktest`로, `v9-key`의 키보드 취소는 `v10-key`로, `raw11`에서 감지한 1/64px 종이 이동은 `raw12m`으로 보정했다. 초기 누름과 취소, 중간 글자 크기, 색 계측의 실패까지 보관했다.
 - 지금은 일상 앱에서 **현재 자리에 더 머물지 판단할 때와 한 건을 옮길 때** 필요한 단서가 달라지는지 검토한다. `.local/{quill-spring,folio-blue,slate-shine,lake-manor,tulip-quartz}/notes.md`의 Pocket Casts·iPhone 위젯·Outlook·VS Code·Clear·Thunderbird를 공개 원문과 코드로 교차 확인했다. `.local/{atlas-spar,spruce-ember,prism-veil,chime-river,bask-moss}/notes.md`의 미적용 사례는 독립 메모다. `.local/range-mica/check.py`의 공통 환경을 칸마다 다르게 가정한 반례와 도움 뒤 개선량의 반례를 재현했다. `e0824b1` [환경별 검산](research/repeat.md#같은-환경에서-얻은-네-작품의-결과)을 [지시문 v2.13](App_Design_Workflow.txt)에 반영했다. 수치로 가능한 51가지 표의 두 환경 조합 2,601건, 기존 두 항목 대조와 Python 시험 157개를 통과했다.
 - `.local/{bellglass,linseed-sonata}`에 빵집 밀빛 세 지점의 오전 픽업 안내 시안 두 가지를 독립 위임했고 양쪽 모두 제작과 자체 검증을 마쳤다. 읽기는 지점별 대기 팀 확인, 조작은 지점이 달라도 같은 번호인 주문을 안내한 뒤 나중에 복구하는 일이다. `.local/bakehouse/`에 각각 `bellglass.html`(e2b01f08), `linseed-sonata.html`(be2424dd)을 보관했다. 시안의 실행 교차 검증을 마쳤다. 이 탐색은 새 의뢰의 제작 스킬 비교에 넣지 않는다. 원래 비교 0010과 동결본은 보존한다.
-- [밀빛](examples/milbit/README.md)과 [지점 간 비교](research/milbit.md), [근거 25](research/evidence.md#25-다른-곳의-상황을-보고-나중에-한-건을-찾기), [지시문 v2.14](App_Design_Workflow.txt) 검증 완료. 최종 `examples/milbit/index.html`은 `ba3cde2c`로 시작하는 SHA-256이다. 지점·번호와 안내 순서를 구분한다. 입력 시연은 서버·고객 연락·실제 저장이 없다. 사용자 및 실기기 검증은 남아 있다.
+- `a34159b` [밀빛](examples/milbit/README.md)과 [지점 간 비교](research/milbit.md), [근거 25](research/evidence.md#25-다른-곳의-상황을-보고-나중에-한-건을-찾기), [지시문 v2.14](App_Design_Workflow.txt) 검증 완료. 최종 `examples/milbit/index.html`은 `ba3cde2c`로 시작하는 SHA-256이다. 지점·번호와 안내 순서를 구분한다. 입력 시연은 서버·고객 연락·실제 저장이 없다. 사용자 및 실기기 검증은 남아 있다.
 - 로컬 `.local/bakehouse/`의 `pilot2`는 2안·6창·2엔진, `hist1`은 먼저 안내한 점포를 판별할 수 없던 14쌍씩이다. `twice1`의 같은 자리 재탭으로 Chromium 9/48회, WebKit 8/48회가 바로 안내 완료됐다. `opposite.html`은 3건씩 취소, `light1`은 24곳씩 질문 유지. `pilot1`은 개행, `q1`은 중복 확인창 검출로 시험을 고쳐 재실행했다. `.local/ume-shell/notes.md`의 독립 검토와 `.local/snowbell-vista/notes.md`의 Mail·미리 알림을 대조했다.
 - `plan-sign.md`, `sign-keys.json`, `.local/wafer-*/` AI 8명 모두 지점별 표시 한 줄은 자주 볼 안, 두 줄은 지원 판단용으로 골랐다. `plan-action.md`와 `task.md`에 따라 `light3`, `.local/{frostledger,dawnledger}`와 `.local/fen-*/`에서 순서·이력을 바꾼 검토 완료. `log1.json`·`log2.json`, `fen1` 4명 8경로 70장 지문 일치. 2명이 이미 한 일을 다시 실행했다. 지점별 탭과 전 지점 기록을 함께 둔다. 검토 프로세스는 모두 종료했다.
 - `light4…8`은 기록 복귀 위치 비교, `forced6`과 `forced8`은 49px 스크롤 재현, `light9…10`은 코드 정리와 지점 표시 보정. `suite10` 웹 229개 통과(밀빛 시험 18개 포함). `touch10` 엔진별 54건, `layout10` 1,628·1,623곳. `time10` 최초 탭 캡처 요청 시 Chromium 10/12건 눌림 유지. `scenes10chromium`, `scenes11chromium`, `img12default`는 정지 파일의 추가 차이로 중단됐다. 두 번째부터 눌림을 기다렸으나 1~5px 차이가 남았다. `img12whole`과 WebKit `scenes11webkit`은 17쌍 중 안내 순서를 보여 준 4쌍만 다르다. 검사 보류와 재생 조건은 [상세 기록](research/milbit.md)에 있다.
-- 다음 작업은 `.local/oak-dial/notes.md`의 반례와 세 앱의 진단을 이용해 실사용 스킬과 검증 도구를 다듬는 것이다. 0010 동결본을 먼저 확인한다. 0011을 시작하거나 여섯 번째 후보를 확정하지 않았다.
 
 ## 다시 시작할 때
 
@@ -36,15 +44,15 @@ git log -5 --oneline -- "$track/"
 ```bash
 cat ../AGENTS.md App_Design_Workflow.txt NEXT.md
 python3 -B lab.py status
-python3 -B -m research.checkpoint --frozen 0010
+python3 -B -m research.checkpoint
 python3 -B -m research.archive 0010
 python3 -B -m research.archive 0009
 python3 -B -m unittest discover -s tests
 ```
 
-기대 결과는 0010 종료·보류, 후보와 동결본 지문 `cb8dd9448a0e0ccefeef35f565af43dc6fac4ca93d45f1fc95a94cb22ca7e93a`, 공개 원본·검토·익명 순서 일치다. 비공개 검토 계획은 이 작업 환경에만 있다. 새 복제본에서는 미검증 표시를 확인한다. [연구 환경](research/README.md)과 [가로 입력 재현](research/android/place.md#다시-확인하기)을 참고한다.
+기대 결과는 0010 종료·보류, 여섯 번째 후보와 인수인계 지문 일치, 공개 원본·검토·익명 순서 일치다. 비공개 검토 계획은 이 작업 환경에만 있다. 새 복제본에서는 미검증 표시를 확인한다. [연구 환경](research/README.md)과 [가로 입력 재현](research/android/place.md#다시-확인하기)을 참고한다.
 
-3. **재개 지점은 0010과 별도 복귀 진단을 마친 뒤다.** [다시 누르는 자리](research/return-taps.md), [마지막 오림](research/undo.md), [안내 순서](research/milbit.md)의 결론을 [제작 지침](draft/design-app-flows/SKILL.md)과 대조한다. 다음 후보와 새 과제는 아직 정하지 않았다. [검토 기회와 교차 짝](research/repeat.md)을 확인한다. 이전 비교와 동결본은 보존한다.
+3. **재개 지점은 여섯 번째 후보의 새 비교 준비다.** [검토 기회와 교차 짝](research/repeat.md)을 확인하고 새 의뢰에서 무엇을 비교할지 미리 정한다. 새 의뢰와 비공개 검토 계획으로 `brief/`와 `bench/`를 교체한 후에만 `python3 -B lab.py begin`으로 0011을 연다. 이전 비교와 동결본은 보존한다.
 
 ## 이전 종료 시점의 검증
 

@@ -1,6 +1,7 @@
 /**
  * Read-only browser helper. Run e.g. await page.evaluate(inspectWeb, '#checkout button').
  * Reports geometry in CSS px and hit samples, never text or field values.
+ * A hit is geometric. A transparent control may still receive input.
  * To check the same viewport position after an update, add point:[x,y].
  * Use {selector:'textarea',selection:true} only with synthetic test input.
  */
@@ -24,11 +25,22 @@ export function inspectWeb(options) {
     elements.push(focus);
   }
 
+  // An ancestor may hide paint while leaving keyboard focus and hits intact.
+  // display:contents generates no box to which group opacity could apply.
+  function opacityZero(el) {
+    for (let node = el; node; node = node.parentElement) {
+      const style = getComputedStyle(node);
+      if (style.opacity === '0' && style.display !== 'contents') return true;
+    }
+    return false;
+  }
+
   const controls = elements.map((el, index) => {
     const rect = el.getBoundingClientRect();
     const css = getComputedStyle(el);
     const midX = rect.left + rect.width / 2;
-    const inset = Math.min(6, rect.height/4);
+    const midY = rect.top + rect.height / 2;
+    const dx = Math.min(6, rect.width/4), dy = Math.min(6, rect.height/4);
     const laidOut = rect.width > 0 && rect.height > 0 && css.visibility === 'visible';
     const sample = (x,y) => {
       if (!laidOut) return 'hidden';
@@ -39,12 +51,13 @@ export function inspectWeb(options) {
     };
     return {
       index, tag:el.tagName.toLowerCase(), focused:el === focus,
+      cssActive:el.matches(':active'), opacityZero:opacityZero(el),
       disabled:el.matches(':disabled,[aria-disabled=true]') || !!el.closest('[inert]'),
       rect:[rect.x, rect.y, rect.width, rect.height],
       withinViewport:laidOut && rect.left >= left && rect.right <= left + width &&
         rect.top >= top && rect.bottom <= top + height,
-      top:sample(midX,rect.top + inset), center:sample(midX,rect.top + rect.height/2),
-      bottom:sample(midX,rect.bottom - inset),
+      top:sample(midX,rect.top+dy), center:sample(midX,midY), bottom:sample(midX,rect.bottom-dy),
+      left:sample(rect.left+dx,midY), right:sample(rect.right-dx,midY),
       ...(point && {point:sample(...point)}),
       clipsX:['hidden','clip'].includes(css.overflowX) && el.scrollWidth > el.clientWidth + 1,
       clipsY:['hidden','clip'].includes(css.overflowY) && el.scrollHeight > el.clientHeight + 1,
