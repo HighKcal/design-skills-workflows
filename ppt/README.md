@@ -4,6 +4,16 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## 새벽 택시 · 한 손으로 넘기는 편집 수업
+
+[**독립영화제 90초 강연**](examples/taxi/새벽-택시.pptx) · [전조등을 먼저 보는 수업](examples/taxi/마주-오는-빛.pptx) · [6장 상영 안내](examples/taxi/README.md) · [같은 손끝에 두 글자를 놓은 과정](examples/taxi/studio.md)
+
+| 첫 컷 | 차를 돌리면 | 터널 안으로 |
+| --- | --- | --- |
+| [![낮은 해를 태운 택시](examples/taxi/fold-1.jpg)](examples/taxi/fold-1.jpg) | [![두 줄의 필름에서 앞문 글자가 달라진다](examples/taxi/fold-4.jpg)](examples/taxi/fold-4.jpg) | [![불빛을 따라 터널로 들어가는 택시](examples/taxi/fold-6.jpg)](examples/taxi/fold-6.jpg) |
+
+3장에서 아래쪽 택시의 마지막 I 바로 밑을 짚는다. 손은 두고 화면을 넘긴다. 4장에서 그 자리에 어떤 글자가 왔나? 5장과 6장을 연달아 넘겨 관객이 고른 편집을 상영한다.
+
 ## 활자 리허설 · 점 하나를 찾는 제작회의
 
 [**발표 8장**](examples/cue/활자-리허설.pptx) · [공연 포스터](examples/cue/Ha-Noi.pptx) · [회의 뒤 기록지](examples/cue/리허설-기록지.pptx) · [글꼴](examples/cyano/GowunBatang.zip) · [상영 순서](examples/cue/README.md) · [두 가지 편집](examples/cue/studio.md)
