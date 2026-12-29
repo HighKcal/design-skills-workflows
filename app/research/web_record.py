@@ -86,6 +86,7 @@ def session(folder):
                 check([v for p in report["path"] if len(p) == 2 for v in p] == values and
                       len(report["path"])*2 == len(values) and intent["at"] <= touch["sent"] <=
                       (held or touch)["at"] <= touch["at"], "입력 이력 확인")
+                check(all(type(e["trusted"]) is bool for e in report["events"]), "이벤트 출처 확인")
                 events = {e["type"] for e in report["events"] if e["trusted"]}
                 if not {"touchstart","touchend"} <= events:
                     count["incompleteTouch"] += 1
@@ -93,8 +94,16 @@ def session(folder):
                     count["cancel"] += 1
                 if report["start"] != report["end"] or "scroll" in events:
                     count["scroll"] += 1
-                if op == "tap" and "click" not in events:
-                    count["tapWithoutClick"] += 1
+                if op == "tap":
+                    clicks = [e["trusted"] for e in report["events"] if e["type"] == "click"]
+                    if len(clicks) > 1:
+                        count["tapMultipleClicks"] += 1
+                    if "click" not in events:
+                        # Retain the original count of taps without a trusted click.
+                        count["tapWithoutClick"] += 1
+                        count["tapOnlyUntrustedClick" if clicks else "tapNoClickEvent"] += 1
+                    elif False in clicks:
+                        count["tapBothClickKinds"] += 1
                 count[op] += 1
             elif op == "wait":
                 check(len(values) == 1 and type(values[0]) is int and 0 <= values[0] <= 60000, "대기 기록 확인")

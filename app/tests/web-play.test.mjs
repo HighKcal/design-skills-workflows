@@ -296,3 +296,76 @@ test('마지막 장이 같아도 입력 전 다른 명령이 나타난 것을 �
   writeFileSync(pref,saved.replace(/[a-f0-9]{64}/,'0'.repeat(64)));
   await assert.rejects(replay(a));
 });
+
+// The same contact can produce the same visible result by different event paths.
+for(const engine of ['chromium','webkit']){
+  test(engine+' · 직접 반영한 탭과 코드로 클릭한 탭, 두 번 처리한 탭을 구분한다',
+       {timeout:30000},async t=>{
+    const pair=packet(t);
+    for(const tag of 'AB'){
+      writeFileSync(join(pair,tag,'out','index.html'),`<!doctype html>
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <style>body{margin:0}button{width:240px;height:120px;font:24px sans-serif}</style>
+        <button>0</button>
+        <script>
+          const button=document.querySelector('button');
+          const count=()=>button.textContent=Number(button.textContent)+1;
+          let n=0;
+          button.onclick=count;
+          button.addEventListener('touchend',event=>{
+            n++;
+            if(n<=2)event.preventDefault();
+            if(n===2)count();
+            if(n===1||n===4)button.click();
+          },{passive:false});
+        </script>`);
+    }
+    const {folders:[a,b],ended}=await launch(t,engine,pair,360,760);
+    for(const f of [a,b]){
+      for(const k of [1,2]){
+        await call('start',f);
+        if(f===a&&k===1){
+          for(let j=0;j<4;j++)await call('tap',f,120,60,'--why','한 번 더');
+        }
+        await call('finish',f,'--why','확인');
+      }
+    }
+    await ended;
+    for(const f of [a,b])review(['prefer',f,'unknown'],'확인');
+    const rows=history(a).filter(r=>r.type==='touch');
+    assert.deepEqual(rows.map(r=>r.report.events.filter(e=>e.type==='click').map(e=>e.trusted)),
+      [[false],[],[true],[false,true]]);
+    const counts=[];
+    const record=await replay(a,{observe:async({page,variant})=>{
+      if(variant===1)counts.push(await page.locator('button').innerText());
+    }});
+    assert.equal(record.ok,true);
+    assert.deepEqual(counts,['0','1','2','3','5']);
+    const result=JSON.parse(review(['compare',pair,a,b])).reviews[0].uses[0];
+    assert.equal(result.tap,4);
+    assert.equal(result.tapWithoutClick,2);
+    assert.equal(result.tapOnlyUntrustedClick,1);
+    assert.equal(result.tapNoClickEvent,1);
+    assert.equal(result.tapBothClickKinds,1);
+    assert.equal(result.tapMultipleClicks,1);
+    // With only trusted event tags the first two gestures are indistinguishable.
+    const plan=JSON.parse(spawnSync('python3',['-B','-m','research.web_replay',a],{encoding:'utf8'}).stdout);
+    const [,first,second,,both]=plan.actions[0];
+    assert.notDeepEqual(first.events,second.events);
+    assert.deepEqual(both.events.filter(([name])=>name.includes('click')),
+      [['click-untrusted','button'],['click','button']]);
+    // A copy with just the first synthetic click missing must fail replay even
+    // though the contact, the tag receiving touch and both PNGs are unchanged.
+    const log=join(privateDir(a),'record.ndjson');
+    const records=history(a);
+    const firstTouch=records.find(r=>r.type==='touch').report;
+    firstTouch.events=firstTouch.events.filter(e=>e.type!=='click');
+    renameSync(join(a,'preference.md'),join(pair,'observed.md'));
+    renameSync(log,join(pair,'observed.ndjson'));
+    writeFileSync(log,records.map(r=>JSON.stringify(r)).join('\n')+'\n');
+    const mismatch=await replay(a);
+    assert.equal(mismatch.ok,false);
+    assert.deepEqual(mismatch.uses[0].checks[1],
+      {op:'tap',before:true,changed:false,events:false,contact:true,after:true});
+  });
+}

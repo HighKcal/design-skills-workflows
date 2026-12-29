@@ -42,7 +42,8 @@ async function apply(page,step,pace) {
       if(i===points.length-1)checks.held=await snapshot(page)===step.held;
     }:undefined;
     const report=await touch(page,points,{onPoint});
-    const actual=report.events.filter(e=>e.trusted&&types.has(e.type)).map(e=>[e.type,e.target]);
+    const actual=report.events.filter(e=>types.has(e.type)&&(e.trusted||e.type==='click'))
+      .map(e=>[e.trusted?e.type:'click-untrusted',e.target]);
     checks.events=JSON.stringify(actual)===JSON.stringify(step.events);
     checks.contact=['touchstart','touchend'].every(type=>actual.some(e=>e[0]===type));
   }

@@ -37,9 +37,12 @@ def plan(folder):
             if stage == "after":
                 previous = row["at"]
         elif kind == "touch":
-            step["events"] = [[e["type"], e.get("target")] for e in row["report"]["events"]
-                              if e["trusted"] and e["type"] in
-                              {"touchstart", "touchend", "touchcancel", "pointercancel", "click"}]
+            step["events"] = [
+                [e["type"] if e["trusted"] else "click-untrusted", e.get("target")]
+                for e in row["report"]["events"]
+                if e["type"] == "click" or (e["trusted"] and e["type"] in
+                                            {"touchstart", "touchend", "touchcancel", "pointercancel"})
+            ]
     return {**{k: meta[k] for k in ("engine", "size", "version", "digests")},
             "actions": actions, "issues": issues}
 
