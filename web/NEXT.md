@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-29 02:15 UTC. **web/ · 0006 making.** 0005 hold, 채택판과 배포본은 없다.
+2026-12-29 02:23 UTC. **web/ · 0006 making.** 0005 hold, 채택판과 배포본은 없다.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition,weekend}.test.mjs
 ```
 
-**재개 지점** 동결본 e31b0c2 원격 확인. `./with-env python3 runs/0006/frozen/bench/test_rule.py`와 `./with-env node --test tests/deliveries.test.mjs`로 시작한다. `work/craft6/main/cast.json`에서 지정한 x1의 rime과 pine에 의뢰했다. 두 대화의 완료 보고와 `work/craft6/build/이름/report.md` 확인 뒤 y1·x2·y2 순으로 배정한다. 쌍마다 같은 시기에 작업하고 이미 맡긴 작업을 중복 시작하지 않는다.
+**재개 지점** 6회차 x1 첫 제작을 병렬로 시작해 rime을 확인했다. pine 완료 보고 뒤 두 원본과 의뢰를 확인하고 y1·x2·y2 순서로 두 제작자를 각자 배정한다. `./with-env python3 runs/0006/checks/test_ledger.py`와 `./with-env python3 runs/0006/frozen/bench/test_rule.py`로 검산한다. `work/craft6/main/cast.json`·`work/craft6/build/이름/report.md`와 진행 중인 대화를 대조해 중복 배정을 피한다.
 
 ## 결정과 근거
 
@@ -59,3 +59,4 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - 제작 지침 선확정 4dd1fca 원격 확인. `work/craft6/{edit-x,edit-y}/cases.json`과 `rebuild/{x,y}.json`의 15개 결과를 대조했다. 관찰 도구 15건·응답 보존 3건·판정 9건 통과. 사용 검토는 AI 대화의 기록이다.
 - `runs/0006/frozen`의 원고·기준·스킬을 잠갔다. 로컬 `brief`, `bench`, `draft`는 종료까지 비교 입력이다. 새 체크아웃에서 이 세 폴더가 없다면 각 폴더를 동결본에서 같은 이름으로 복사하고 `state.json`의 서명과 일치하는지 검증한다. 기존 폴더에 덮어쓰지 않는다. Git에는 동결본만 넣는다. 빈 `{before,after}/{out,views}`는 필요하면 만든다.
 - x1은 02:11:29·02:11:42 UTC에 시작했다. `work/craft6/fliptest`에서는 기존 인쇄소의 키보드 이동을 사본으로 별도 확인 중이다. 수령 대조에서 다음 조작까지 미뤄 둔 두 표와 다른 단추가 잘못 준 두 표가 같은 기록을 남겼다. 받기 생략 대조를 [사용 기록 확인법](research/README.md)에 추가했다. 다운로드·첫 사용·인수표 테스트 17건 통과.
+- 수령 검사 a8bd5f9 원격 확인. [관찰표 검사](runs/0006/checks/ledger.py)의 합성 120행 2건 통과. 화면 검사 3건과 이전 5회차 136쌍 재확인. 첫 구현의 좁은 화면 `work/craft6/main/try-IAlj2Q`에서 실제 TXT 두 장은 맞았다. `try-TRenFm`에서 Chromium 뒤로 가기 직후 선택과 TXT는 20:20 꽃게길, 표시는 19:00 고래길이다. 1440에서 `try-{uNq6hL,r9CB6l,L7Oatu}`는 Chromium만 어긋난 경로다. 비교 원본은 보정하지 않는다.

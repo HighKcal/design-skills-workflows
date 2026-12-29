@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {join} from 'node:path'
 
-// These releases all used the same first four exposures. The list is independent of
+// The first five releases shared the same four openings. The list is independent of
 // browser.mjs so a change in the capture code cannot change both sides of the test.
 const first=[['01-1440',1440,900],['02-390',390,844],['03-768',768,900],['04-320',320,640]]
 const journal=['05-index','06-preview','07-large']
@@ -15,18 +15,27 @@ const match=[
   ['05-390-flow',390,844],['06-390-handoff',390,844],['07-390-end',390,844],
   ['08-1440-flow',1440,900],['09-1440-handoff',1440,900],['10-1440-end',1440,900]
 ]
+const plans=[
+  ['01-390-start',390,844],['02-1440-start',1440,900],
+  ['03-390-use',390,844],['04-1440-use',1440,900]
+]
+function withOpenings(tasks){
+  return Object.fromEntries(Object.entries(tasks).map(([name,extra])=>
+    [name,[...first,...extra.map(code=>typeof code==='string'?[code,390,844]:code)]]))
+}
 const catalog={
-  '0001':{cinema:['05-detail','06-empty','07-saved'],print:['05-stock','06-compare','07-invalid']},
-  '0002':{journal1:journal,journal2:journal,stock1:stock,stock2:stock},
-  '0003':{fair1:fair,fair2:fair,theatre1:theatre,theatre2:theatre},
-  '0004':{objects1:objects,objects2:objects,story1:story,story2:story},
-  '0005':{x1:match,x2:match,y1:match,y2:match},
+  '0001':withOpenings({cinema:['05-detail','06-empty','07-saved'],print:['05-stock','06-compare','07-invalid']}),
+  '0002':withOpenings({journal1:journal,journal2:journal,stock1:stock,stock2:stock}),
+  '0003':withOpenings({fair1:fair,fair2:fair,theatre1:theatre,theatre2:theatre}),
+  '0004':withOpenings({objects1:objects,objects2:objects,story1:story,story2:story}),
+  '0005':withOpenings({x1:match,x2:match,y1:match,y2:match}),
+  '0006':{x1:plans,x2:plans,y1:plans,y2:plans},
 }
 
 export function manifest(id){
   if(!Object.hasOwn(catalog,id))return undefined
-  return Object.entries(catalog[id]).flatMap(([name,extra])=>
-    [...first,...extra.map(code=>typeof code==='string'?[code,390,844]:code)].map(([file,w,h])=>[name+'/'+file+'.png',w,h]))
+  return Object.entries(catalog[id]).flatMap(([name,scenes])=>
+    scenes.map(([file,w,h])=>[name+'/'+file+'.png',w,h]))
 }
 
 // Deliberately limited to the lab's own Chromium captures, after browser decoding.

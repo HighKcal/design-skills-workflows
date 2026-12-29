@@ -26,7 +26,16 @@ test('both galleries can be equally wrong',async()=>{
   }
   const allNarrow=items.map(row=>row[0].includes('1440-handoff')?[row[0],390,844]:row)
   await assert.rejects(checkRegistered('runs/0005',allNarrow),/registered list/)
-  for(const id of ['0001','0002','0003','0004','0005']){
+  const plans=manifest('0006')
+  assert.equal(plans.length,16)
+  for(const name of ['x1','x2','y1','y2']){
+    assert.deepEqual(plans.filter(([path])=>path.startsWith(name+'/')),[
+      [name+'/01-390-start.png',390,844],[name+'/02-1440-start.png',1440,900],
+      [name+'/03-390-use.png',390,844],[name+'/04-1440-use.png',1440,900]
+    ])
+  }
+  await assert.rejects(checkRegistered('runs/0006',items),/registered list/)
+  for(const id of ['0001','0002','0003','0004','0005','0006']){
     const scenes=manifest(id)
     const short=scenes.slice(0,-1)
     const wrong=structuredClone(scenes)
