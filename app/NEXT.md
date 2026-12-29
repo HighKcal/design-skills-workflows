@@ -1,6 +1,6 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-29 07:26 UTC · `app/` · 0012 뒤 별도 대조 중
+2026-12-29 07:50 UTC · `app/` · 0012 뒤 두 창 예시 제작 중
 
 사용자가 이전 종료 후 이 대화에 직접 재개를 요청했다. [0012 한 칸의 도시](runs/0012/result.md)와 [0011 귤등](runs/0011/result.md)은 모두 `closed / hold`다. 비교 기준은 제작 스킬 미사용이다. [여섯 번째 후보](draft/design-app-flows/SKILL.md) `3e4e1a3` 지문 `d3352b93a3465846bd7d434bf637fce0223982c89d03723eddd49f69a743fc0b`은 두 의뢰에 같은 채로 제공했다. [고정 조건과 판단](research/iterations.md#두-의뢰를-마친-뒤)을 확인한다. 자동 호출이나 실제 사람의 선호를 검증한 것은 아니다.
 
@@ -13,7 +13,11 @@ python3 -B -m research.archive 0012 --rebuild
 python3 -B -m unittest tests.test_forum
 ```
 
-**재개 위치.** [두 창 검산](research/forum.md) 뒤의 독립 진단이다. [접수대 실험과 지시문](research/qt-windows.md#문구가-같을-때-실행-취소는-누구의-것일까) `5084311` 원격 반영. [이력 대조](research/forum-history.md) `fafa020` 원격 반영. [사용 순서 점검](research/qt-revisit.md)은 마쳤다. 다음은 두 시제품 대조와 별개 작동 예시다. 진행 중인 배정은 없다.
+**재개 위치.** [두 창 검산](research/forum.md) 뒤의 독립 진단이다. [접수대 실험과 지시문](research/qt-windows.md#문구가-같을-때-실행-취소는-누구의-것일까) `5084311` 원격 반영. [이력 대조](research/forum-history.md) `fafa020` 원격 반영. [사용 순서 점검](research/qt-revisit.md) `11397e0` 원격 반영.
+
+- `.local/bay-rooms/plan.md`와 `.local/ribbon-press/notes.md`, 두 시각 탐색 진행. `t5, r0…10, hr0…5`에서 처음과 재호출 때의 한글 가장자리 차이를 분리했다. 모형 A의 `t7,x7`과 입면 B의 `t13,y7`에서 각 6고유장, 두 환경 총 36교체 확인. `series.py`에서 시각 배정 완료. `research.firstlook compare`로 `.local/rose-casket`·`.local/teal-gable` 첫 장 AA, `.local/whitestone-ash`·`.local/camp-briar` 축소 BB, 네 그림씩 이름·소속 일치. 배정과 원문을 고치거나 되풀이하지 않는다. `navy-pail`·`flax-stone` 전체 인상 AA, 이름과 소속 24장 일치. 검토자 모두 마감했다. 제작 스킬 효과로 세지 않는다.
+- 모형은 `.local/bay-rooms/RoomStudy.qml`이 관찰에 쓴 원본이고 `RoomLarge.qml`이 현재 시안이다. `t8`에 이름과 소속을 키웠고 `t9,x9`에서 그림을 직접 그릴 때 여백을 옮겼다. 12교체, 원래 장 복귀 확인. 복구할 때 `bash research/env.sh qt -m research.qt_stage .local/bay-rooms/RoomLarge.qml .local/bay-rooms/fresh --actions .local/bay-rooms/t9.json`으로 기존 결과를 덮지 않는 새 경로에 실행한다. 다음은 `.local/side-alley/plan.md`의 조작 방법을 실제로 만들어 대조하는 것이다.
+- [복귀 때 달라진 획과 오자](research/qt-windows.md#같은-이름인데-오자보다-많은-픽셀이-달라졌다). `.local/chalk-twig/notes.md`의 이름만 둔 경우, `.local/bay-rooms/colors1…6`, `trtest1`에서 같은 프로세스 안의 새 창으로 시험하자 3조건이 달라진 실패, `trloop1`·`trmix1`과 별도 실행 대조. 기본 조건의 1,474와 오자 536을 구분한다. `qall7`의 Qt 전체 34개와 `ret7`의 세 시험, `doc7`에서 여섯 X11 경로의 관객 장과 52교체 확인. `bash research/env.sh qt -m unittest tests.qt_return_test`로 검산한다.
 
 - `.local/desk-second/flow.md` 후속 탐색용 `.local/pine-satin`·`.local/canal-chalk` 시제품 모두 완성. `flow.py`와 `flowaudit.py`로 `flow0…2`의 기준 장과 176경로를 확인했다. `fa1, fa2`에 자동 준비안의 사회자 개입 뒤 임의 순번 복귀·다시 실행·끝 글자 선택 후 조합 취소 차이 각 8회. 선택 유지안의 교대 수고와 대조하고 결합한 작동 예시를 별도로 만든다. `.local/turnip-deck/notes.md`의 다국어 입력과 한 줄 표시를 점검한다.
 
@@ -22,7 +26,7 @@ python3 -B -m unittest tests.test_forum_history tests.test_forum tests.test_qt_r
 bash research/env.sh qt -m unittest tests.qt_play_test tests.qt_history_test
 ```
 
-- `.local/{mulberry-facade,oak-strip}/notes.md`의 전시·공연 시리즈와 방송 진행 도구 자료를 교차 확인하고, 수정 비교와 다른 차례 준비를 구분해 그린다.
+- `.local/{mulberry-facade,oak-strip}/notes.md`의 전시·공연 시리즈와 방송 진행 도구 문서, 도판, 사용자 경험을 교차 확인했다.
 
 ## 0012 뒤의 별도 진단
 

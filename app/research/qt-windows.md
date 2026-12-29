@@ -85,6 +85,47 @@ bash research/env.sh qt -m research.qt_letters tests/fixtures/TwoWindows.qml \
 
 **검사한 창에서는 행동 시험을 이어가지 않는다.** [QML 속성에 정적 값을 쓰면 기존 연결이 끊길 수 있다](https://doc.qt.io/qt-6/qtqml-syntax-propertybinding.html#creating-property-bindings-from-javascript). `test_equal_pixels_after_probe_do_not_restore_the_binding`에서 검사 후 원래 글자와 픽셀을 복구한 창은 다음 이름으로 바뀌지 않았고, 처음부터 손대지 않은 창에서는 바뀌었다. CLI는 검사에 쓴 창을 닫고 납품 파일과 원래 PNG는 유지한다.
 
+## 같은 이름인데 오자보다 많은 픽셀이 달라졌다
+
+‘이현 → 서도윤 → 이현’을 거쳐 첫 장과 비교했다. [짧은 두 창 예시](../tests/fixtures/ReturnLabel.qml)에서 행사명과 소속은 고정했다. 다시 검게 가렸다가 연 뒤 이번에는 소속만 ‘모퉁이책방 → 모퉁이책상’으로 바꿨다. `Text.text`와 화면을 별도로 비교했다.
+
+| 바꾼 것 | 다른 픽셀 수 | 차이가 난 직사각형 | R·G·B의 채널별 최대 차이 |
+|---|---:|---|---|
+| 원래 이름으로 복귀 | 1,474 | (51,180)부터 (298,321) 미만 | 19·17·16 |
+| 소속 끝 글자의 첫 자음 | 536 | (220,369)부터 (256,414) 미만 | 232·149·133 |
+
+**전체에서 1,474픽셀 차이를 허용하면 소속을 틀린 경우도 통과한다.** 차이가 작은 경우에도 원문과 위치를 읽고 글자를 구분하는 획을 확인한다. 이 표의 밝기 차이를 다른 장면의 허용치로 쓰지도 않는다.
+
+- 같은 프로그램 안에서 창만 닫고 새로 열면 둘째 창의 첫 장이 앞서 돌아온 ‘이현’과 이미 같았다. 둘째 창 안에서는 왕복 차이가 0이었다. 첫 실행에서 생기는 차이를 보려면 프로그램도 새로 연다. 반대로 같은 세션에서 사용자에게 남는 차이를 물을 때는 세션을 유지한다.
+- 원래 모형에서 제목, 소속, 그림, 행사 표식, 진행 창 축소판을 넣고 뺀 32개 조합을 시험했다. 제목을 넣은 16개에서만 위와 같은 차이가 났다. 제목과 이름만 둔 대조에서 ‘한 칸의 도시’를 ‘한칸의도시’로 바꿔도 차이가 사라졌다. 앞 장의 구성과 그리는 순서까지 재현해야 한다. 어떤 내부 상태 때문인지는 확정하지 않았다.
+- [Qt의 텍스트 설정](https://doc.qt.io/qt-6/qml-qtquick-text.html#font.hintingPreference-prop)은 힌팅을 플랫폼별 지원이 다른 요청으로 설명한다. `NativeRendering`과 `PreferFullHinting`을 이 예시에서 함께 지정했다. [별도 레이어](https://doc.qt.io/qt-6/qml-qtquick-item.html#layer-enabled-prop)는 한 항목을 따로 그린다. 출력이 같아도 교체 알림이 늘 수 있다.
+
+| 첫 창 조건 | 복귀 차이 | 관객 창 교체 수 |
+|---|---:|---:|
+| normal · 기본 | 1,474 | 8 |
+| alone · 제목 숨김 | 0 | 8 |
+| later · 제목을 이름보다 나중에 그림 | 0 | 8 |
+| name · 이름만 힌팅 지정 | 1,456 | 8 |
+| both · 이름과 제목에 지정 | 0 | 8 |
+| layer · 이름에 별도 레이어 | 0 | 12 |
+
+Qt 6.12.1 소프트웨어, Noto Sans CJK KR, 배율 1, offscreen과 전용 Xvfb의 xcb에서 각각 새 프로세스로 시험했다. 조건별 아홉 시점이 양쪽에서 같았고 offscreen에서 중간 장 감시를 끄고 실행해도 같았다. 여섯 조건 모두 소속 오자는 536픽셀 차이였다. 레이어를 켠 경우 이름이 바뀐 네 번에 같은 장을 두 번씩 보고했다. 동작 수나 사람이 본 횟수를 교체 수에서 추론하지 않는다. 사람 눈에 어떤 쪽이 나은지는 미확인이다.
+
+[실행 시험](../tests/qt_return_test.py)은 이 환경에서 위의 두 반례가 드러나는지 확인한다. 다른 버전이나 글꼴에서 통과하지 않으면 각각의 결과를 다시 읽는다. 마지막 명령으로 만든 폴더에서 `00-output.png`와 `02-output.png`, `04-output.png`와 `05-output.png`를 대조한다.
+
+```bash
+set -eu
+bash research/env.sh qt -m unittest -v tests.qt_return_test
+bash research/env.sh qt -m tests.qt_return_test normal normal
+d=$(mktemp -d .local/letters-XXXXXXXX)
+printf '%s\n' '[{"key":"B"},{"key":"A"},{"key":"K"},{"key":"K"},{"key":"C"},{"key":"D"},{"key":"B"},{"key":"A"}]' > "$d/keys.json"
+for mode in normal alone later name both layer; do
+    sed "s/mode: \"normal\"/mode: \"$mode\"/" tests/fixtures/ReturnLabel.qml > "$d/$mode.qml"
+    bash research/env.sh qt -m research.qt_stage "$d/$mode.qml" "$d/$mode" --actions "$d/keys.json" --delay 90 --x11
+done
+printf '%s\n' "$d"
+```
+
 ## 같은 자리를 연달아 누르기
 
 빠른 두 클릭으로 다음 일을 할 수도 있고 같은 일을 실수로 두 번 할 수도 있다. 먼저 누른 위치를 고정한다. 첫 클릭 뒤 다른 대상을 명시적으로 고른 경우에는 두 번째 클릭이 그 대상으로 가야 하는지도 따로 본다. 키보드만 쓸 때, 두 번째만 단축키로 바꿀 때, 같은 버튼 안에서 포인터를 옮길 때를 대조한다. 버튼을 누른 채 단축키로 선택을 바꾸거나 버튼 밖에서 놓을 때는 손을 뗀 뒤 실제로 남은 그림을 확인한다.
