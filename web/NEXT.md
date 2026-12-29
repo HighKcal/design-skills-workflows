@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-29 00:09 UTC. **web/ · 연구 재개 · 0005 closed · hold.** 0006 시작 전이다. 채택판과 배포본은 없다.
+2026-12-29 00:22 UTC. **web/ · 연구 재개 · 0005 closed · hold.** 0006 시작 전이다. 채택판과 배포본은 없다.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return}.test.mjs
 ```
 
-**재개 지점** 서점 복원 검증을 마쳤다. 다음에는 첫 화면과 다른 장면을 같은 제품의 것으로 알아보는지 검사할 방법의 반례부터 살핀다. 총괄은 로컬 `work/continuity/method/findings.md`, `work/return-readers/{seen,distinct}/findings.md`를 대조한다. 페이지 순서·표시 기호·보기에 없는 제품을 구분하는 조건을 먼저 고정한다. 아직 식별 실험의 답을 받지 않았다. 0006용 과제와 제작 스킬을 확정하지 않았다.
+**재개 지점** [식별 판독 계획](research/identity/recognition/plan.md)과 32장 배정을 확정했다. 원본 12건 모두 모서리 색만으로 맞힐 수 있었다. `work/recognition/lineup-hgx7eM/`에서 `work/recognition/field/`로 옮긴 사본은 `work/recognition/main/receipts.json`에 대조했다. 새 대화 하나당 `question.txt`와 번호별 `page.png` 한 장만 준다. 시작 전 완료한 번호를 확인하고 이미 받은 답을 다시 받지 않는다. 현시점에는 응답 0건이다. 검토 완료 후 `research.confirmed`로 원문을 보존하고 요약과 대조한다. 세 자동 시험과 W1–W5 공개 이력이 일치했다.
 
 ## 결정과 근거
 
