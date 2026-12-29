@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-29 07:05 UTC. **web/ · 0006 종료 hold.** 채택판과 배포본은 없다.
+2026-12-29 07:18 UTC. **web/ · 0006 종료 hold.** 채택판과 배포본은 없다.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition,weekend}.test.mjs
 ```
 
-**재개 지점** 외부 조사 `work/surface/works`의 Silk, earth, Mechanical Watch 화면을 대조하고 공개 반응과 구분해 기록한다. 도구·연구 문헌은 `work/surface/kit`, 기존 구현과 평가 반례는 `{product,review-design,keys,stage-keys}`. 제본 재설계 room-sort와 초점 조사 leaving-focus를 별도 위임했다. 0006 보류, 채택판 없음.
+**재개 지점** 다섯 팀의 공개 제작 방식 `work/surface/kit/report.md`와 직접 확인한 `work/surface/main/kit-check/`를 대조한다. 색유리 공방의 감상·편집·출력과 창 크기·취소 순서 연구를 시작한다. 제품 질감만 glass-material에 별도로 위임했다. 기존 웹과 평가 반례는 `{product,review-design,keys,stage-keys}`에 있고 room-sort·leaving-focus는 독립 조사 진행 중. 0006 보류, 채택판 없음.
 
 ## 결정과 근거
 
@@ -100,3 +100,4 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - 일요인쇄소의 [이름과 영문 교차](research/surface/lettering.md)를 수정했다. `work/lettering-sjP3fC`의 20장, `work/fit-{tTwHTz,cl8Ksc,yqjkCH}`에서 14,430개 크기 측정의 반복과 최상위 창 대조 일치. 경고가 큰 일곱 장은 획 대조로 재확인했다. `work/postcards-gq0mUK/turn.tsv` 252경로 일치, 관련 테스트 57개 통과. 최소 24에서 영문 생략과 짧은 창에서 큰 종이 위쪽 잘림이 남는다. 이전판은 1bddf36.
 - 6b44734 원격 확인. [검토 중 재개 절차](research/README.md#검토를-다시-배부하지-않으려면)를 보완했다. 전에는 5fd013c·d22c395 모두 공개 단계가 제작이었다. 로컬 배정은 `.review-local/`에 보존하고 상태 검사 뒤 순서가 빠진 검토 단계와 이 문서를 첫 배부 전에 함께 푸시한다. 임시 회차 7건을 포함한 Python 시험 18개 통과. 이전 6회차 이력 일치.
 - 502667c 원격 확인. [우표 점선과 글자, 지워지지 않던 안내](research/surface/lettering.md#겹침을-검사하는-동안-사라진-글자)를 분리했다. `work/surface/main/{edge,pseudo}.mjs`에서 이전판 네 이름의 공통 획과 가상 요소 세 엔진 차이 재현. 독립 재계산 122회 784쌍, `work/lettering-I8AGh1` 197장·수치와 `work/fit-wLrpgf` 자료 전부 6b44734와 동일. `./with-env node --test tests/{layers,lettering,paint,stars,turn,weekend}.test.mjs` 74개 통과.
+- a440753 원격 확인. [같은 그림에서 다시 실행하기](research/surface/canvas.md). 독립 조사 `work/surface/works/`의 세 웹 제품 직접 조작과 공개 반응을 재검산했다. 총괄 사본 `work/surface/main/silk-uNQ7iA`에서 축별 가장자리, `silk-undo-Rto3q9`에서 잔상, `silk-undo-uU9qey`에서 안정된 네 장의 동일 RGB와 다음 클릭의 31,477픽셀 차이. `./with-env python3 work/surface/main/undoChecks.py work/surface/main/silk-undo-uU9qey`로 확인한다. 원본 사이트 그림은 로컬에만 있다.

@@ -16,6 +16,8 @@ python3 lab.py status
 
 [일요인쇄소](continuity/studio.md) 두 안은 같은 일을 서로 다른 위치에서 확인하게 한다. [뒤집고 돌아오는 252경로](continuity/turn.md), [선택표에서 구분되지 않는 별명](surface/stars.md), [브라우저 최소 글자 크기에 따라 겹친 이름](surface/lettering.md)을 각각 검증했다. [실제 웹 제품](surface/field.md)과 [iPhone 사진 편집, Apple·Microsoft·WordPress의 설계 과정](surface/practice.md)에서 출발한 판단을 구분했다.
 
+[그림에서 한 번 더 눌러 보기](surface/canvas.md)는 취소와 창 크기 변경 순서, 시계를 돌리는 손과 다음 문단으로 넘어가는 손, 지도의 메뉴와 지점 정보를 함께 본 조사다.
+
 [구슬 도안과 반복 동작](at-use/README.md)에는 단추가 있던 자리를 다시 누르기 직전에 무엇이 놓이는지 보는 검사와 384경로의 비교가 있다. [시각적 매력과 다음에 볼 곳](at-use/attention.md)에는 움직임, 글자 밝기와 지점 선택에 대한 독립 조사와 관찰을 모았다.
 
 [분량을 다시 찾는 자리](at-use/field.md)에 클릭이 전달돼도 처음 값으로 남은 경우와 값끼리 일치해도 인원 범위가 뒤집힌 경우가 있다. [다시 보는 화면](at-use/practice.md)은 개별 독자와 Apple·Microsoft의 작업을 나눠 읽고, 어떤 정보가 어느 때 필요한지와 실제 과제 성공을 분리한 근거다.
