@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-29 01:14 UTC. **web/ · 연구 재개 · 0005 closed · hold.** 0006 시작 전이다. 채택판과 배포본은 없다.
+2026-12-29 01:25 UTC. **web/ · 연구 재개 · 0005 closed · hold.** 0006 시작 전이다. 채택판과 배포본은 없다.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition,weekend}.test.mjs
 ```
 
-**재개 지점** [첫인상·그림 판독 검산 계획](research/continuity/pilot/plan.md)을 정했다. `./with-env node --test tests/pilot.test.mjs`와 `./with-env python3 -m unittest discover -s tests -p test_show.py`로 확인한다. 다음은 `work/impressions-2VNbrf`의 01~32를 순서대로 독립 검토자에게 각각 한 번 준다. 시작하지 않은 번호만 쓰고 `answers.jsonl`은 해당 검토자의 완료 통보 뒤에만 읽는다. 새 체크아웃에서는 계획의 생성 명령으로 새 배정을 준비한다. 0006은 아직 시작하지 않았다.
+**재개 지점** [단독 노출 검산](research/continuity/pilot/results.md)을 마쳤다. `./with-env node research/continuity/pilot/read.mjs`로 확인한다. 발행 여부로 두 폭의 외관 차이를 판정하지 않는다. 다음에는 두 안을 한 그림 안에 나란히 놓고 좌우를 바꿔 보는 방법을 이전의 순차 노출과 대조한다. 이 시험에서 쓴 엽서는 신규 과제와 분리한다. 0006은 아직 시작하지 않았다.
 
 ## 결정과 근거
 
@@ -47,3 +47,4 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - [현장](research/continuity/field.md)·[방식](research/continuity/practice.md) 4fd33d3 원격 확인. 로컬 `work/craft6/{public,methods,critical,methodology,adversary,reviewtool}`의 독립 조사와 `main/session-ZLJK0f`의 화면이 있다. 선택의 결과를 읽을 때 무엇이 누구에게 속하는지 별도로 검사한다.
 - [인쇄소 검증](research/continuity/weekend.md) 7건 통과. 세 엔진에서 각각 113가지 크기와 아홉 배정, Chromium PDF 아홉 건을 확인했다. 대비 17건은 보류, 선택 후 뒷면 확인에 Shift+Tab 다섯 번이 든다. `./with-env node research/continuity/check.mjs --pdf`에 Poppler가 필요하다. 로컬 `work/craft6/main/visits{1,2,3}.json`은 첫 사용 9건의 완료 원문이다. `main/review-{7PwLSu,OnrXTL}`은 복귀 수정 전후, `main/review-NVNX3r`은 최종 레이아웃과 axe-core 결과다. `work/print-check-c82WEn`에 마지막 PDF가 있다.
 - 일요인쇄소 a6963fa 원격 확인. 로컬 `work/impressions-2VNbrf`의 첫 장면 8종과 선택표 8종을 검토했다. `capture.json` SHA-256은 `9b3f69656183634ab879ecbb552badcbd9e23add9aed720ce8d67400c277c83a`다. 같은 첫 장면을 다시 그린 사례는 `work/craft6/main/review-rZFue9`에 있다.
+- 질문과 배정 사전 확정 5d99c46. 32건 모두 응답과 대조 완료. 로컬 `work/craft6/main/calibration.json` 원문, 같은 폴더의 `cal-verify.json`은 독립 판독이다. 좁은 폭의 발행은 원본과 변경판 모두 8/8, 넓은 폭은 8/8과 0/8이었다. 글과 그림 불일치 8건과 일치 24건은 두 줄 모두 근거를 확인했다.
