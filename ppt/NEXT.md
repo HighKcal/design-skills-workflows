@@ -2,11 +2,11 @@
 
 작업 범위는 `ppt/`다. 재개 시 루트 AGENTS.md와 PPT_Design_Workflow.txt를 읽고 담당 변경·마지막 회차의 실제 파일·`python3 lab.py status`를 대조한다. 다른 담당자의 파일은 건드리지 않는다. 연구 절차와 제작용 스킬을 구분한다.
 
-## 도입을 결정할 때 · 이어서 할 일
+## 제작 방법의 차이 · 이어서 할 일
 
-2026-12-29. [Coppia](examples/coppia/README.md)와 [폴짝!](examples/booth/README.md)을 마쳤다. [열 번째 후보](runs/0030/decision.md)는 보류했고 현재 채택본은 [0002](exports/0002/SKILL.md)다. 새 후보를 만들 때도 여기서 시작한다.
+2026-12-29. 최근 작품은 [활자 리허설](examples/cue/README.md)과 [Coppia](examples/coppia/README.md)다. [열 번째 후보](runs/0030/decision.md)는 보류했고 현재 채택본은 [0002](exports/0002/SKILL.md)다. 비교 실험은 진행 중이 아니다.
 
-다음은 [실제 한 건의 업무를 따라가는 도입 제안](research/ledger.md)이다. 독립 조사에서 Config 2024의 Figma Slides 공개 영상 29초 전후와 Anthony Fu의 2025년 Vite DevTools 원본 498~527행을 찾았다. 실제 화면에서 특정 조작이 드러나는 순서와 사용자가 호평한 대상을 교차 확인한다. 실제 데이터를 넣어 볼 수 있는 로컬 사례와 슬라이드를 함께 만든 뒤 글·근거와 시각 구성을 함께 결정하는 절차를 검토한다. 비교 실험은 아직 시작하지 않았다.
+다음은 최근 여러 후보에서 제작자가 무엇을 실제로 다르게 했는지 대조한다. 목표는 본문에서 시각적 인상과 사용 목적을 함께 충족하는 작품이 반복해서 나오는 것이다. 0002에 한 문장을 더한 지시와 원고·시각 연출을 결정하는 순서 자체를 바꾼 방식 가운데 검토할 범위를 고른다. [제목 한 줄의 사례](research/letterproof.md)는 이미 본 작품이므로 새 검증 의뢰에서 제외한다. 현재 draft는 열 번째 후보로 남아 있다. 다음 변경은 0002에서 출발한다.
 
 ```bash
 source tools/runtime.sh
@@ -231,6 +231,10 @@ PPTX 세 편 8장과 문구·표 편집본을 다시 열고 렌더했다. 시각
 
 2026-12-29. 0027·0028 뒤에 [일곱 장 공연](examples/booth/폴짝.pptx)을 별도 제작했다. 다섯 사진은 그대로 두고 ‘폴’ 두 글자만 빼 손뼉 소리를 남겼다. [두 결말의 검토](examples/booth/studio.md)에서 두 AI가 긴 판을 골랐다. 4장 질문과 5장 대답 시간을 고쳤고 두 새 AI가 화면과 대사를 다른 순서로 읽었다. [신호가 주어지는 때](research/endpaper.md)를 검토 절차에 넣었다. 별개 사본에서 오른쪽 손뼉과 끝의 구호를 바꿔 다시 열었다. 실제 공연과 PowerPoint 앱은 미확인이다.
 
-### [Coppia · 아침 한 상](examples/coppia/README.md)
+### [Coppia · 아침 한 상](examples/coppia/README.md) · `d632581`
 
 2026-12-29. [영문 제안서 다섯 장](examples/coppia/Coppia.pptx)에서 받침 여덟 개가 바깥 원을 닫고 스무 벌이 안쪽에 놓인다. [여섯 AI의 검토](examples/coppia/studio.md)로 별도 주문처럼 보이던 4장과 낱개 48개로 읽히던 5장을 수정했다. 개별 그림 203개, 원본 미디어 3개다. 프리뷰와 실제 렌더를 확인하고 사본에서 주문 열 제목만 바꿔 다시 열었다. 0029·0030의 해시, 테스트 85건과 설치본을 확인했다. PowerPoint와 실제 매니저 평가는 미확인이다.
+
+### [활자 리허설 · 점 하나를 찾는 제작회의](examples/cue/README.md)
+
+2026-12-29. [발표 8장](examples/cue/활자-리허설.pptx), [세로 포스터](examples/cue/Ha-Noi.pptx), [기록지](examples/cue/리허설-기록지.pptx)와 작은 제목 검사기를 제작했다. 세 교정 출력에서 132 pt의 HÀ NỘI와 아래 점을 빼고 입력한 제목을 검산했다. [두 상영안과 네 AI의 독해](examples/cue/studio.md)를 거쳐 전환 다음에 두 표기를 다시 보여 줬다. [실제 한 건을 받았을 때](research/letterproof.md)의 문제를 연구 절차에 반영했다. 사본의 제목·공연장·표를 고쳐 다시 열었다. 별도 AI로 10장과 근거를 확인했다. 테스트 85건, 0002 설치본 확인. 실제 관객과 PowerPoint 상영은 미확인이다.

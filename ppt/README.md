@@ -4,6 +4,16 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## 활자 리허설 · 점 하나를 찾는 제작회의
+
+[**발표 8장**](examples/cue/활자-리허설.pptx) · [공연 포스터](examples/cue/Ha-Noi.pptx) · [회의 뒤 기록지](examples/cue/리허설-기록지.pptx) · [글꼴](examples/cyano/GowunBatang.zip) · [상영 순서](examples/cue/README.md) · [두 가지 편집](examples/cue/studio.md)
+
+| 포스터의 첫인상 | 글꼴 파일에 없는 한 글자 | 교정 뒤 한 번 더 |
+| --- | --- | --- |
+| [![활자 리허설 표지의 무용수와 주름진 천](examples/cue/act-1.jpg)](examples/cue/act-1.jpg) | [![분홍빛 무대 위에 선 Ộ](examples/cue/act-4.jpg)](examples/cue/act-4.jpg) | [![아래 점을 확인할 수 있는 두 글자](examples/cue/act-7.jpg)](examples/cue/act-7.jpg) |
+
+가상의 공연 포스터에서 한 글자만 다른 서체로 나왔다. 글꼴을 바꿔 모두 같은 서체로 찍을 수 있다면 이제 인쇄해도 될까? [실제 교정 출력](examples/cue/studio.md)과 [제목 한 줄을 검사하는 프로그램](examples/cue/audition.py)을 넣었다.
+
 ## Coppia · 아침 한 상
 
 [**영문 제안서 5장**](examples/coppia/Coppia.pptx) · [글꼴](examples/combloux/Barlow-Condensed.zip) · [한 장씩 보기](examples/coppia/README.md) · [두 원에서 한 원으로](examples/coppia/studio.md)
