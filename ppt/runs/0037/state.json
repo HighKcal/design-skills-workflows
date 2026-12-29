@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0037",
+  "inputs": {
+    "brief": "c1bf3134900e9761cd0078c7012594997408ab97b4af62cc9c1baf03fbdac1ce",
+    "bench": "8236d29d6c8e33c05ab5aa8d6c25c282a17a13ceab956d5ac1de17c10b6376b3",
+    "draft": "bf4e7b5edac87f54fcdb22e59bc6effe84e0f8233c33f70fa94dd77d6b50759c",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-29T08:05:39.161377+00:00",
+  "preview": "8db7f64f7fff16d9cbdd4b393978155232aa8d1a69f4c470b6afa0b0f654d023",
+  "outputs": {
+    "before/out": "b0a24e38bc5c4df2ce64b16888e3e739193635a122f995201cc6571c1bb9b264",
+    "before/views": "14a72e38f86d7b9165cc04d2e0be1ffb8bbfe38cf1fd2ef8d09ceec261500db6",
+    "after/out": "0e7dbcd79164e67fa5ad2ea9c7a869717a3beb200606b7b5d7f2ded99b0b9dfb",
+    "after/views": "5694a6e8aace90761620ce535539904ff3163a1adc90966d10dfb07b593316b1",
+    "pair": "d27e78861f296cc3cd9a5c42b9f81ac3af1341bf929ab1aff249949fe34fa459"
+  },
+  "order": [
+    "before",
+    "after"
+  ],
+  "review": "87a33e53e96b445928eae2677362f96deeaf2e96b7559ce72531d51f46a7c313",
+  "decision": "hold",
+  "reason": "구매 제안에서 둘 다 두 안건을 맞혔다. 기준의 열한 묶음을 두 비교자가 더 독창적으로 골랐고 실제 전달은 서로 뒤에 본 쪽으로 한 명씩이다. 원본을 보고도 그대로다. 둘 다 회차 우세 없음. 근거는 runs/0037/decision.md 및 공개 전 검토.",
+  "next": "같은 원본에서 독립 편집자 둘로 마지막 0038을 실행해 묶음을 닫는다.",
+  "ended": "2026-12-29T08:19:09.696183+00:00"
+}

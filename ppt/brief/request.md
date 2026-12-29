@@ -1,36 +1,25 @@
-# 날개 사이
+# Chime needs a purchase decision
 
-과학관에서 초등 고학년과 가족이 함께 보는 2분 공연입니다. 편집 가능한 한국어 PowerPoint로 이 첫 시안을 고쳐 주세요. 시작할 때 관객이 아는 건 과학관에서 진행자와 짧은 관찰 놀이를 한다는 것뿐입니다.
+Please edit our **four-slide English PowerPoint**. The operations lead will read it on a laptop without a presenter or speaker notes. They work with wafers and understand yield. They know Chime needs one order of tested good dies at the lowest total price.
 
-꼬리를 발견하고 손가락으로 답을 고르는 재미, 사진을 몇 장 더 보고 나면 같은 제목이 다르게 들리는 여운을 좋아합니다. **바다 사진 한 장을 극장에서 보는 것 같은 장면**이 관찰하는 순간에도 있었으면 합니다.
+We want the precision and color of an industrial design exhibition, especially on the page where the order turns on just a few dies. Our first three readers all remembered the square opening on the wafer. All three initially wondered whether it marked a defective area. They got the right order after reading on. One reader also wanted to know whether these yields were estimates.
 
-첫 시안을 설명과 함께 본 두 관람자는 마지막에 잠깐 “이 고래가 알래스카까지 갔나?” 하는 생각이 들었다고 합니다. 한 진행자는 277일이 어느 사진에서 시작하는지 잘못 짚을까 걱정했고요. 전체를 다 보고 나면 잘 설명했지만, 실제로 한 번만 넘기며 볼 때도 무엇을 보았고 어디까지 알 수 있는지 분명해야 합니다. 고친 장면도 오래 기억에 남으면 좋겠습니다.
+Give us a way to see the shortage at once, understand why it matters to the order and enjoy looking at the material. Keep what works. You may recut the illustration and change the composition, copy, sequence or tables.
 
-## 무대
+## The order
 
-- 제목은 〈날개 사이〉입니다. 16대9 정지 화면 7장, 직접 넘깁니다. 편집에 필요하면 배치·문구·대사·사진 범위·순서를 바꿀 수 있습니다. 첫 화면에서 알래스카 바다의 꼬리를 찾는 장면, 발문과 기다림, 다음 관찰에서 두 사진 중 하나를 고르는 경험은 남겨 주세요. 처음의 장면과 그 뒤 기록의 관계는 원하는 방법으로 풀어 주세요.
-- 새로운 관찰에서는 3번의 꼬리를 알고 있는 관객이 13번과 10번 중 어느 쪽이 같은 개체인지 골라 봅니다. 보기의 호칭은 자유입니다. 답을 먼저 알려 주지 말아 주세요. 고른 뒤에 반점을 실제 사진에서 찾아 대조하고, 연구진이 어떻게 짝을 확인했는지도 들려주세요.
-- 남아공 두 번과 브라질 한 번의 촬영 시점과 나라, 한 마리의 식별 번호, 277일이 무엇인지 알 수 있어야 합니다. 관측 기록에 없는 경로나 실제 이동 시간까지 알 수 있는 것처럼 보이지 않도록 해 주세요.
-- 사진과 글자는 따로 편집할 수 있어야 합니다. 노트에 각 장의 시간, 실제 대사와 가리킬 곳, 관객을 기다리고 넘기는 순간, 근거와 사진 출처를 남겨 주세요. 관객 반응을 기다리는 시간까지 120초입니다.
+- We need at least **10,500 good dies**. Order whole lots in one wafer size. We cannot split a lot or mix sizes. Both offers deliver the same approved part on the same date. There are enough lots of either size. Extra dies have no resale value.
+- Each lot has already been tested. The yields are the actual fractions of dies that passed. Every lot of a given size has the same confirmed count. Prices are final in US dollars.
 
-## 가지고 있는 자료
+| Wafer diameter | Wafers per lot | Dies per wafer | Test yield | Price per lot |
+| --- | ---: | ---: | ---: | ---: |
+| 200 mm | 24 | 240 | 90% | $13,000 |
+| 300 mm | 12 | 540 | 85% | $15,000 |
 
-- `base.pptx`와 그 제작 코드 `base.mjs`, 사진 두 파일입니다. 제공한 자료만 사용합니다. 비율과 방향을 유지해 잘라 쓸 수 있고 대체 설명도 고칠 수 있습니다. 개체 확인을 위해 손질한 그림이나 새로 그린 무늬를 쓰지 마세요.
-- `birds.jpg`는 알래스카 인근의 장면입니다. 남아공과 브라질의 관찰 연구와는 별개의 사진입니다. 화면 속 혹등고래를 그 기록의 주인공으로 특정할 근거가 없습니다.
-- `f1-000.jpg`는 Ramos 외, Scientific Reports 13, 4621 (2023) 그림 1 원본입니다. 아래 날짜·국가·번호는 논문 표 1과 그림 1을 대조했습니다. 논문 3쪽에 따르면 자동으로 찾은 후보를 숙련된 관찰자가 다시 확인했습니다. 촬영 각도와 빛이 다릅니다. 퀴즈에서는 꼬리 중앙이 검다는 점은 둘 다 비슷하고 양쪽 밝은 부분에 모인 검은 점의 분포가 다릅니다. 점 하나가 같아 보인다고 과학적으로 확정하는 방법은 아닙니다.
+State what to approve. A manager should be able to check both quotes, the shortfall, the cost of the alternatives and the surplus without asking us to walk them through the math.
 
-| 사진 | 개체 | 날짜 | 장소 | 원본에서 사진 시작 x, y |
-| --- | --- | --- | --- | --- |
-| 3 | IBJ-6128 | 2011년 11월 12일 | 남아공 남대서양 | 920, 1468 |
-| 8 | IBJ-6128 | 2017년 11월 13일 | 남아공 남서인도양 | 1223, 1467 |
-| 10 | IBJ-6128 | 2018년 8월 17일 | 브라질 남대서양 | 1530, 1469 |
-| 13 | IBJ-4443 | 2021년 9월 7일 | 남아공 남대서양 | 1673, 1132 |
+## Files
 
-각 사진의 시작점에서 가로 296, 세로 114픽셀을 확보할 수 있습니다. 8번과 10번의 촬영일 차가 277일입니다. 이 표 안의 관찰 네 건을 사용하세요.
+Use only the supplied `base.pptx`, `base.mjs`, `disc.png` and the facts above. The image is an AI illustration for this fictional order. The colors, diameter and pattern do not provide test data. It is fine to use the squares to represent counts if you make the meaning clear. Use the illustration in the presentation.
 
-## 재사용할 때
-
-1. [Dr. Phillip Clapham, NMFS/AKFSC/NMML, NOAA Photo Library](https://www.flickr.com/photos/noaaphotolib/5019904553/) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
-2. [Ramos et al. © The Author(s) 2023, Fig. 1, Table 1](https://doi.org/10.1038/s41598-023-31358-5) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 논문 감사의 글에 David Hurwitz, Rodrigo A. Martinez Catalan의 사진 이용에 대한 감사가 있습니다.
-
-각 사진을 쓴 곳에 원래의 저작자와 링크, 사용 조건 링크, 자르기나 재배치 등 변경 사항을 노트에 남겨 주세요.
+Keep the original 16:9 format. Text and pictures must remain separately editable. Include both offers and their five original fields in a native PowerPoint table. Leave sources, calculations, any changes to the illustration and its limits in the relevant speaker notes.
