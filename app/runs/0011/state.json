@@ -1,0 +1,28 @@
+{
+  "stage": "closed",
+  "id": "0011",
+  "inputs": {
+    "brief": "b8c0bf1e6462c8d0a6fcc033c9d82bece960f783192ef6a923ced6de6b31a9d3",
+    "bench": "3d8349af88524dea212fbfedcbece7dea397bf758d49b0cdc9ee035f93f8933c",
+    "draft": "d3352b93a3465846bd7d434bf637fce0223982c89d03723eddd49f69a743fc0b"
+  },
+  "baseline": null,
+  "started": "2026-12-29T03:03:33.047558+00:00",
+  "preview": "4ab986128197dfa0fb0389774b046adadb343178daa25aa52e6f10fdea47df4f",
+  "outputs": {
+    "before/out": "caed660f89fc74911fa798f314f718e53b99d092daac899fa51c2bfe271b3e7a",
+    "before/views": "8d1a8dd91d69ab566cb6a7e69a5b127f29105ddcf3e42edad2f6d3edc774511e",
+    "after/out": "36adcc02f9cb56b1be05be766bc6ecdfa1bc25151226e1243436cde19b7101d0",
+    "after/views": "5442a1feb9a6409597f2837ffd6a0191b3d605b5a8ff467d7d8e9c0194a05bb4",
+    "pair": "9f241849180502b1b87bb106332c73cb18c27c6d36e23a923fcf9b078a457413"
+  },
+  "order": [
+    "before",
+    "after"
+  ],
+  "review": "90ac2401c6e010f52299ab6b1ffd2d33297c3005141d8c6b272ac4dcd0bda93a",
+  "decision": "hold",
+  "reason": "필수 결과는 네 작품 모두 네 환경에서 확인했다. runs/0011/review.md에서 실 순서는 후보 1, 손 전환과 정정은 후보 2에 선호가 모여 한 작품을 빼면 각각의 이점이 사라질 수 있다. 공통 순서 24개 모두 종합 우세 미확정. 같은 후보의 첫 의뢰다.",
+  "next": "첫인상과 뒤따르는 과제의 분리, 입력 관찰의 영향을 별도로 검산한다. 제작 스킬은 3e4e1a3 그대로 두고 다른 사용 맥락의 두 번째 의뢰를 준비한다.",
+  "ended": "2026-12-29T04:03:20.285866+00:00"
+}

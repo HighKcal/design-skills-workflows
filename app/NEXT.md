@@ -1,15 +1,22 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-29 02:59 UTC · `app/` · 사용자 요청으로 재개
+2026-12-29 04:20 UTC · `app/` · 0011 종료, 검산 방법 보완
 
-0010 비교를 닫은 뒤 [여섯 번째 후보](draft/design-app-flows/SKILL.md)와 [의뢰 두 건의 비교 원칙](research/iterations.md#여섯-번째-후보)을 정했다. 후보 커밋은 `3e4e1a3`이다. 0011 시작 전이다. 지문은 `d3352b93a3465846bd7d434bf637fce0223982c89d03723eddd49f69a743fc0b`다. 기준은 제작 스킬 미사용으로 유지하며 후보를 승격하거나 내보내지 않았다.
+사용자가 앞선 마감 뒤 직접 ‘작업 재개해’라고 요청했다. [귤등 네 작품](runs/0011/result.md) `closed / hold`. 현재 채택본은 없고 기준은 제작 스킬 미사용이다. [여섯 번째 후보](draft/design-app-flows/SKILL.md) `3e4e1a3` 지문 `d3352b93a3465846bd7d434bf637fce0223982c89d03723eddd49f69a743fc0b`을 [두 의뢰](research/iterations.md#여섯-번째-후보)에 유지한다. 다음 의뢰는 아직 시작하지 않았다.
+
+- [조사](research/evidence.md#27-이번에-다-뜬-단과-다음에-잡을-실)와 [재현 경로](research/cuffs.md). [익명 검토](runs/0011/review.md) AI 26명. 실 순서는 후보 1, 손을 바꿔 고칠 때는 후보 2가 상대 양쪽과 비교해 선호가 일치했다. 개별 목적과 종합에서 조건 전체의 반복 우세는 없었다. 공통 순서 24개 확인. `research.archive`, `research.cross check`, `research.checkpoint`, 선택용 페이지와 원본 일치. 재판정하지 않는다.
+- `.local/lowland/{cast,places,roster}.json`에 배정·제출·검토 경로, `python3 -B .local/lowland/collect.py confirm`. `played11,22,12,21` 96탭과 `chosenFinal` 16좌표. `checked0…3`과 `summary.py`에서 기존 1,440상태·대표 24장 일치, 도안 768줄, 별도 128경로와 경계 112경로. `cider-lake`·`weft-coral` 구현 검토, `fog-towel` 계측 반례 보완. `firstHold`, `dialogFirst`와 납품본에서 누르던 중 손 바꾸기와 창을 닫고 다시 누르기를 별도 검산했다.
+- 비공개 `.local/{yarn-wire,ink-hill,lime-stone,ocher-fan}/notes.md`와 `.local/lowland/{client0.md,plan0.md,preflight.py}`가 제작 전 대조다. 재생 `d2f1356`, 클릭 출처 `2af75df`, 경계 관찰 `401a21a`는 원격 반영했다.
+- `unit11` Python 157개 통과, `separate11` 귤등·사전 40개 통과. 웹 전체 `node11` 250/252 통과. Chromium 사전 첫 새로고침 `none`에서 이전 풀이가 나타나 한 건과 상위 시험이 실패했다. `tag11`에서 새 풀이가 저장 직후 확인됐어도 같은 값이 file 첫 조회에서 4/96회 없었고, 다른 탭에 2회 남았다. 가상 오프라인 HTTPS는 0/96회 누락. [기존 현상](research/README.md#파일을-다시-열-때-저장값이-사라질-경우)이며 수업 예시로 다시 열도록 요청된 귤등의 필수 결과와 별개다. 재현 결과를 보존한다.
+- **다음 행동.** `.local/stone-fir/notes.md`와 `.local/lowland/editions.test.mjs`의 실패 진단 추가안을 검증한다. `.local/orbit-cues/plan.md`의 종료점을 확인하고 첫인상 선택 전에 후속 질문이 나오지 않는지 대조한다. `.local/{willow-task,clover-sill}/notes.md`와 [순서 대조](research/positions.md)를 참고한다. WebKit 취소 전 조회 영향은 `.local/stone-heat/notes.md`를 대조한다. 이번 의뢰는 지시문 v2.14에서 닫았다. 다음 의뢰 전에 관찰 도구와 질문 배정을 보완한다.
+
+## 여섯 번째 후보 검산
 
 - [캠핑 짐](research/return-taps.md), [밤여백](research/undo.md), [밀빛](research/milbit.md)의 독립 진단과 [공개 근거 26](research/evidence.md#26-남아야-할-신호와-남아서는-안-될-선택)을 대조했다. 시각적 차이와 손짓을 나눠 탐색하고, 작업이 달라지는 순간과 실제 다음 입력을 확인하도록 했다. 취소하고 다시 확인할 때 남는 값, 즉시 반영하는 경우도 분리했다.
 - [보이는 창과 입력](research/visible-input.md)의 좌우·투명도·눌림 추가. 기존 0010 지문 확인 후 별도 사본으로 검증했다. 로컬 `.local/sunken-pond/`의 `old`와 `new` 8줄 화면은 엔진별 PNG 지문이 같다. `base1`은 8/14, 새 `test1`은 14/14. `timed`와 `militime`에서 밀빛의 필터 눌림을 확인했다. `--inspect`와 기존 명령 각각 두 엔진 12회씩, 새 표본 72개 일치. 형식 검사와 기존 설명 분류 기록 재검산 완료. 자동 호출, 사람과 실기기 검증은 미확인이다.
 - 로컬 `.local/{oak-dial,acorn-morning,owl-mist,harp-river,tansy-silk}/`의 독립 반례·공개 원문·상태 코드·겹친 편집창을 대조했다. 추가 검토에서 손짓과 표현을 따로 비교할 경우, 첫 좌표와 의도한 대상을 분리할 경우를 확인했다. 기존 회차 기록은 보존한다.
-- `py6` Python 157개 통과. `suite6` 웹 233/235. [기존 파일 첫 새로고침](research/README.md#파일을-다시-열-때-저장값이-사라질-경우)에서 Chromium이 최초 풀이를 읽었다. `none` 한 건과 부모 시험의 실패다. `split6`에서 사전과 검사 함수를 별도로 실행해 42/42 통과했지만 첫 실패는 유지한다. `fp1`은 행을 감춘 예, `fp2`는 실제 낱말만 감싼 예, `cv1`은 10행 대조다. [사전의 낱말 검사](research/visible-input.md#칸의-상자와-글자의-모양)를 보정했다.
+- `py6` Python 157개 통과. `suite6` 웹 233/235. [기존 파일 첫 새로고침](research/README.md#파일을-다시-열-때-저장값이-사라질-경우)에서 Chromium이 최초 풀이를 읽었다. `none` 한 건과 부모 시험의 실패다. `split6`에서 사전과 검사 함수를 별도로 실행해 42/42 통과했지만 첫 실패는 유지한다. `fp1`은 행을 감춘 예, `fp2`는 실제 낱말만 감싼 예, `cv1`은 10행 대조다. `4fc3532` [사전의 낱말 검사](research/visible-input.md#칸의-상자와-글자의-모양)를 보정했다.
 - `ft1`은 두 엔진 모두 정상인 글 탈락, `ft2…3`은 부분 가림·숨은 자손 대조, `ft4`는 마지막 글자 크기 0을 놓친 실패, `ft5`는 각 엔진의 23조건 보정 통과, `ft6`은 이전 함수에서 누락을 놓치는 두 경우 재현이다. 사전의 `d1-dictionary`·`-keys`·`-save` 재생, `suite7` 웹 237개 통과. 저장 방식과 첫 재로드 검사는 유지했다.
-- 다음 독립 의뢰를 위한 자료는 `.local/{yarn-wire,ink-hill,lime-stone}/notes.md`다. 새로 그린 도안과 의뢰 초안 `.local/lowland/client0.md`, 독립 검산 `.local/ocher-fan/notes.md`. 원문과 검산을 확인한 뒤 별도 계획으로 비교를 시작한다.
 
 ## 재개 후 별도 진단
 
@@ -46,15 +53,16 @@ git log -5 --oneline -- "$track/"
 ```bash
 cat ../AGENTS.md App_Design_Workflow.txt NEXT.md
 python3 -B lab.py status
-python3 -B -m research.checkpoint
+python3 -B -m research.checkpoint --frozen 0011
+python3 -B -m research.archive 0011
 python3 -B -m research.archive 0010
 python3 -B -m research.archive 0009
 python3 -B -m unittest discover -s tests
 ```
 
-기대 결과는 0010 종료·보류, 여섯 번째 후보와 인수인계 지문 일치, 공개 원본·검토·익명 순서 일치다. 비공개 검토 계획은 이 작업 환경에만 있다. 새 복제본에서는 미검증 표시를 확인한다. [연구 환경](research/README.md)과 [가로 입력 재현](research/android/place.md#다시-확인하기)을 참고한다.
+기대 결과는 0011 종료·보류, 여섯 번째 후보·동결본·인수인계 지문 일치, 공개 원본·검토·익명 순서 일치다. 비공개 검토 계획은 이 작업 환경에만 있다. 새 복제본에서는 미검증 표시를 확인한다. [연구 환경](research/README.md)과 [가로 입력 재현](research/android/place.md#다시-확인하기)을 참고한다.
 
-3. **재개 지점은 여섯 번째 후보의 새 비교 준비다.** [검토 기회와 교차 짝](research/repeat.md)을 확인하고 새 의뢰에서 무엇을 비교할지 미리 정한다. 새 의뢰와 비공개 검토 계획으로 `brief/`와 `bench/`를 교체한 후에만 `python3 -B lab.py begin`으로 0011을 연다. 이전 비교와 동결본은 보존한다.
+3. **0011은 닫았다.** [네 앱](runs/0011/result.md)과 [검산](research/cuffs.md)을 대조한다. 첫 구현과 제출 사본은 편집하지 않는다. 맨 위의 다음 행동과 실제 파일을 대조하고 미완료된 범위에서 재개한다. 다음 비교도 [제작자 분리와 교차 짝](research/repeat.md)을 따른다.
 
 ## 이전 종료 시점의 검증
 

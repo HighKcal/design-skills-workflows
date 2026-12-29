@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#152640">
+<title>귤등 손목토시 · 물목</title>
+<style>
+:root{--paper:#fcf8ef;--ink:#172b49;--soft:#516077;--line:#d9d6cc;--orange:#ed792a;--deep:#aa460b;--side:clamp(16px,5.3vw,25px);font:100%/1.4 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#eae5d9;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{box-sizing:border-box}
+body,h1,h2,p,figure{margin:0}
+body{font-variant-numeric:tabular-nums;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere}
+button{appearance:none;-webkit-appearance:none;min-width:0;min-height:44px;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button:disabled{cursor:default}
+button:focus-visible{outline:3px solid #3273b8;outline-offset:2px}
+button svg{pointer-events:none}
+[hidden]{display:none!important}
+svg{display:block;flex:none}
+.icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.screen{max-width:480px;margin:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--paper)}
+.cover{isolation:isolate;position:relative;display:flex;flex-direction:column;justify-content:center;padding:calc(12px + env(safe-area-inset-top)) var(--side) 11px;min-height:clamp(102px,14.8svh,133px);color:#fff8e8;background:#172944}
+.scene{position:absolute;z-index:-1;inset:0;width:100%;height:100%}
+.brand{display:flex;align-items:center;gap:5px;font-size:.85rem;letter-spacing:.085em;font-weight:650;color:#ffe9be;line-height:1.5}
+.brand svg{width:26px;height:18px}
+h1{max-width:48%;font-size:2.25rem;line-height:1.32;letter-spacing:-.07em;font-weight:790;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 9px;text-shadow:0 1px 5px #0e1c35}
+h1 span{font-size:1rem;font-weight:550;letter-spacing:-.035em}
+.hands{container-type:inline-size;display:grid;grid-template-columns:1fr 1fr;margin:0 var(--side);border-bottom:1px solid var(--line)}
+.hand{position:relative;min-height:clamp(79px,10.7svh,94px);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px 10px;padding:10px 3px;text-align:left}
+.hand[aria-pressed=true]::after{position:absolute;bottom:-1px;left:0;right:0;content:"";height:3px;background:var(--ink);border-radius:3px}
+.hand:active,.utility:active,.close:active{background:#ede8dc}
+.hand svg{width:clamp(39px,11.5vw,48px);height:auto}
+.hand b{display:block;font-size:1.1rem;font-weight:760}
+.hand small{display:block;margin-top:1px;font-size:.852rem;color:var(--soft);font-weight:510}
+.hand[aria-pressed=false] b{color:var(--soft);font-weight:560}
+@container (max-width:12.5em){.hand{flex-direction:column;text-align:center}}
+.hand em{font-style:normal;color:var(--deep);font-weight:720}
+#workspace{display:flex;flex:1;flex-direction:column;padding:0 var(--side)}
+#reading,#finished{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 2px 8px;gap:8px 12px;min-height:clamp(110px,15.4svh,144px)}
+#reading>*,#finished>*{max-width:100%}
+.eyebrow{color:var(--soft);font-size:.88rem;font-weight:610;letter-spacing:-.02em}
+.tally{display:flex;align-items:baseline;flex-wrap:wrap;line-height:1.06;gap:0 4px}
+#round{font-size:clamp(3.45rem,15.6vw,4.2rem);letter-spacing:-.068em;font-weight:780;margin-left:-.035em;font-variant-numeric:proportional-nums}
+.tally .unit{font-size:1.55rem;font-weight:700}
+.tally .max{color:var(--soft);font-size:.96rem;letter-spacing:-.02em;margin-left:1px;font-weight:510}
+.tally .max::before{content:"/";margin-right:5px;color:#7e8792}
+.first{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px}
+#ball{width:clamp(64px,18.3vw,81px);height:auto;color:#243f65;--light:#6b85a5;--shade:#10213e}
+#ball.warm{color:#eb772a;--light:#ffb668;--shade:#af4315}
+.yarn{font-weight:760;font-size:1.28rem;margin-top:3px;letter-spacing:-.04em}
+#firstName.warm{color:var(--deep)}
+#finished h2{font-size:1.65rem;letter-spacing:-.06em;font-weight:780}
+#finishHint{font-size:.92rem;color:var(--soft);font-weight:550;margin-top:5px}
+#pair{display:flex;gap:0;align-items:center}
+#pair svg{width:51px;height:auto}
+#pair svg+svg{margin-left:-5px}
+.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 10px}
+#pattern{flex:1;display:flex;flex-direction:column;justify-content:center}
+.pattern-head{padding-bottom:4px}
+.repeat{font-size:.96rem;font-weight:670;letter-spacing:-.025em}
+.repeat small{font-size:.84rem;font-weight:520;color:var(--soft);margin-left:7px}
+.utility{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:.9rem;font-weight:650;border-radius:7px;padding:0 4px;margin:0 -4px}
+.utility .icon{width:17px;height:17px}
+#mini{display:flex;flex-direction:column;gap:3px;justify-content:center;margin:2px 0 0;--knit:clamp(27px,3.8svh,36px)}
+.course{display:grid;grid-template-columns:1.65em minmax(0,1fr) 1.65em;gap:5px;align-items:center;font-size:.85rem;letter-spacing:0}
+.label{justify-self:start;color:var(--soft);font-weight:550;min-width:1.25em;text-align:center}
+.braid,.runs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}
+.braid svg{width:100%;height:var(--knit);border-radius:4px;color:#97a8ba;--dark:#7489a2;--shine:#c3cfda;background:#a8b6c6}
+.braid svg.citrus{color:#f0b486;--dark:#dc9160;--shine:#ffdbc0;background:#f4c297}
+#mini .current{margin:2px 0;font-size:.85rem}
+.current .label{font-weight:800;color:var(--ink);font-size:1.19em}
+#mini .current .braid svg{height:calc(var(--knit) * 1.25);border-radius:5px 5px 2px 2px}
+#mini .current .braid svg,#full .braid svg{color:#294871;background:#1a3357;--dark:#142c4a;--shine:#5c7698}
+#mini .current .braid svg.citrus,#full .braid svg.citrus{color:#f6933f;background:#e7752e;--dark:#c8591f;--shine:#ffbd71}
+.runs{margin-top:2px}
+.runs span{background:#203e63;color:#fffdf4;text-align:center;border-radius:2px 2px 5px 5px;font-weight:730;font-size:.98rem;line-height:1.5}
+.runs .citrus{background:#f5974c;color:#311904}
+.arr{align-self:start;margin-top:calc(var(--knit)*.625 - 11px);width:23px;height:22px;color:var(--ink);stroke-width:2.35}
+.legend{display:flex;align-items:center;flex-wrap:wrap;gap:3px 13px;font-size:.84rem;color:var(--soft);font-weight:560}
+.legend span,.direction{display:inline-flex;align-items:center;gap:5px}
+.legend span::before{content:"";width:12px;height:12px;border-radius:50%;background:#203e63;flex:none}
+.legend span+span::before{background:#ed792a}
+.direction{color:var(--soft);font-size:.85rem;font-weight:570}
+.direction .icon{width:24px;height:20px}
+.key{padding:12px 0 15px;min-height:clamp(46px,6.7svh,65px)}
+.tools{border-top:1px solid var(--line);padding-top:3px;min-height:clamp(49px,6.8svh,64px)}
+#record{font-size:.925rem;font-weight:550}
+#record b{font-weight:735}
+.actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.94fr);gap:11px;padding:4px 0 calc(clamp(16px,2.55svh,30px) + env(safe-area-inset-bottom))}
+.cmd{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 6px;padding:11px 5px;min-height:clamp(66px,9.4svh,86px);border:1px solid #b9bfc2;border-radius:17px;background:#fffcf5;font-size:.95rem;font-weight:670}
+.cmd.primary{background:var(--ink);color:#fffdf6;border-color:var(--ink);font-size:1.29rem;font-weight:740;box-shadow:0 3px 0 #0a1a30;gap:7px}
+.primary .icon{width:25px;height:25px;stroke-width:2.3}
+.cmd:not(:disabled):active{background:#e2ded3}
+.primary:not(:disabled):active{background:#304f76;box-shadow:none}
+.cmd:disabled{color:#7c8188;border-color:#d5d5ce;background:#f1efe8;box-shadow:none}
+.primary:disabled{background:#e9e8df;color:#46566b;border-color:transparent}
+body:has(dialog[open]){overflow:hidden}
+dialog{max-width:none;max-height:calc(100vh - 18px);max-height:calc(100dvh - 18px);width:min(96%,464px);padding:0;border:0;border-radius:22px;background:var(--paper);color:var(--ink);margin:auto;box-shadow:0 24px 54px #0c172a41;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(10 24 45 / 63%)}
+.dialog-head{display:flex;justify-content:space-between;gap:6px;align-items:center;position:sticky;top:0;background:var(--paper);z-index:1;min-height:60px;padding:9px 10px 5px 19px}
+.dialog-head h2{font-size:1.24rem;font-weight:750;letter-spacing:-.04em}
+.close{display:grid;place-items:center;width:44px;flex:none;border-radius:50%}
+.detail{padding:0 16px 16px}
+#chart .line{padding:4px 2px 12px}
+#full{--knit:clamp(19px,2.63svh,27px);display:flex;flex-direction:column;gap:2px}
+#full .course{grid-template-columns:1.7em minmax(0,1fr) 2.05em;font-size:.8rem;align-items:center}
+#full .course:nth-child(8n+1):not(:first-child){margin-top:6px}
+#full .braid{gap:1px}
+#full .braid svg{border-radius:2px}
+#full .current .braid{outline:2px solid var(--ink);outline-offset:1px;border-radius:3px}
+#full .current{margin:3px 0}
+#full .state{font-weight:740;letter-spacing:-.04em;font-size:.77rem;text-align:center}
+.state .icon{width:16px;height:16px;margin:auto;color:var(--soft)}
+.caption{font-size:.88rem;text-align:center;color:var(--soft);padding:13px 0 1px}
+#edit{width:min(96%,424px)}
+#edit .detail{padding:0 17px 20px}
+#edit p{font-size:.94rem;color:var(--soft)}
+#choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:18px 0}
+#choices button{border-radius:11px;min-height:48px;font-weight:620;font-size:1.08rem;background:#efece3}
+#choices button[aria-pressed=true]{background:var(--ink);color:white}
+#choices button:active{box-shadow:inset 0 0 0 2px var(--orange)}
+#edit #preview{background:#f5e8d7;color:#563315;font-size:.92rem;text-align:center;border-radius:12px;padding:12px 5px;font-weight:580}
+#edit .actions{padding:17px 0 3px}
+#edit .cmd{min-height:55px;font-size:1.02rem;border-radius:13px}
+.sr{position:absolute;height:1px;width:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+@media (max-height:720px){
+ .cover{min-height:92px}
+ .hand{min-height:72px}
+ #reading,#finished{min-height:98px;padding-top:10px}
+ #mini{--knit:24px}.cmd{min-height:60px}.key{padding:8px 0}
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4.5 12 5 5.3 10-11"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol>
+<symbol id="loop" viewBox="0 0 36 32" preserveAspectRatio="none">
+<path d="M2 1Q18 3 18 31Q2 24 2 1M34 1Q18 3 18 31Q34 24 34 1" fill="var(--dark)"/>
+<path d="M4 2Q16 6 17 29Q3 20 4 2M32 2Q20 6 19 29Q33 20 32 2" fill="currentColor"/>
+<path d="M6 4Q7 14 14 23M30 4Q29 14 22 23" fill="none" stroke="var(--shine)" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M10 8Q13 11 15 20M26 8Q23 11 21 20" fill="none" stroke="var(--shine)" opacity=".65" stroke-width="1.2" stroke-linecap="round"/>
+</symbol>
+</defs>
+</svg>
+<div class="screen">
+<header class="cover">
+<svg class="scene" viewBox="0 0 400 124" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1">
+  <stop stop-color="#1c2c4a"/><stop offset=".34" stop-color="#374d73"/><stop offset=".65" stop-color="#866f86"/><stop offset=".89" stop-color="#f39561"/><stop offset="1" stop-color="#ffd297"/>
+ </linearGradient>
+ <linearGradient id="sea" x2="0" y2="1">
+  <stop stop-color="#536481"/><stop offset=".42" stop-color="#2e4668"/><stop offset="1" stop-color="#172f50"/>
+ </linearGradient>
+ <linearGradient id="haze">
+  <stop stop-color="#142744"/><stop offset=".26" stop-color="#142744" stop-opacity=".97"/><stop offset=".58" stop-color="#142744" stop-opacity="0"/>
+ </linearGradient>
+ <radialGradient id="glow"><stop stop-color="#ffd074"/><stop offset=".37" stop-color="#ff9136" stop-opacity=".65"/><stop offset="1" stop-color="#ff9136" stop-opacity="0"/></radialGradient>
+ <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".63" numOctaves="3" stitchTiles="stitch"/></filter>
+ <path id="spark" d="M0-4 .85-.9 3.8 0 .85.9 0 4-.85.9-3.8 0-.85-.9Z"/>
+ <path id="fir" d="M0-34-5-21-2-22-8-11-4-12-10-1H10L4-12 8-11 2-22 5-21Z"/>
+ <g id="lit">
+  <ellipse rx="13" ry="14" fill="url(#glow)" opacity=".62"/>
+  <rect x="-4" y="-5" width="8" height="10" rx=".6" fill="#ffb143"/>
+  <path d="M-3 3V-4H0V3Z" fill="#ffe692"/>
+  <path d="M.3-5V5M-4-1H4" stroke="#924119" stroke-width="1.2"/>
+ </g>
+</defs>
+<path fill="url(#sky)" d="M0 0H400V85H0Z"/>
+<path fill="#ffbb8c" opacity=".25" d="m159 56 41-2 14 1 23-1 16 2-58 1Zm41 9 26-2 36 1 23 2-63 1Zm111-30 35-2 22 2-38 1Z"/>
+<path d="M255 12a10.5 10.5 0 1 0 10.5 15C257 29 251 21 255 12Z" fill="#ffe7b9"/>
+<g fill="#fff2c3">
+ <use href="#spark" transform="translate(216 30) scale(.72)"/><use href="#spark" transform="translate(315 14) scale(.72)"/><use href="#spark" transform="translate(354 32) scale(.48)"/><use href="#spark" transform="translate(177 16) scale(.64)"/>
+ <circle cx="286" cy="28" r="1"/><circle cx="273" cy="9" r=".8"/><circle cx="203" cy="9" r=".8"/><circle cx="230" cy="43" r=".7"/><circle cx="189" cy="37" r=".9"/><circle cx="158" cy="45" r=".7"/><circle cx="308" cy="39" r=".8"/><circle cx="337" cy="9" r=".7"/><circle cx="373" cy="14" r="1"/><circle cx="391" cy="35" r=".8"/>
+</g>
+<path fill="#635e79" d="m137 70 35-14 14 1 18 7 19 4 22 7 13-5 28 4 37-19 25 4 29-16 23-5v45H137Z"/>
+<path fill="#384c6b" d="m100 69 52-10 22 3 23 9 18 2 16 6 8 3H100ZM236 82l34-12 13-1 23-11 41 9 31-24 22-4v44Z"/>
+<path fill="url(#sea)" d="M0 82H400V124H0Z"/>
+<g fill="none" stroke-linecap="round">
+ <path d="M135 84h64m5 0h52m-74 4h40m10 1h13m-87 5h23m9 1h27m3-3h20" stroke="#eda26d" opacity=".56" stroke-width="1.1"/>
+ <path d="M177 103h43m-14 4h27m-61 3h26m9 7h35m12-16h23m35 15h34m-44-6h12m-80 1h36m58-1h13m39 5h16m-39-7h16m-232 9h56m5-20h24m10 0h36" stroke="#7990a4" opacity=".43" stroke-width="1.5"/>
+</g>
+<path d="M0 0H400V124H0Z" fill="url(#haze)"/>
+<g fill="#203251">
+ <use href="#fir" transform="translate(282 80) scale(.7 1.15)"/><use href="#fir" transform="translate(290 81) scale(.86 1.3)"/><use href="#fir" transform="translate(341 71) scale(.76 1.3)"/>
+ <use href="#fir" transform="translate(390 68) scale(1.2 1.55)"/><use href="#fir" transform="translate(402 62) scale(.8 1.72)"/>
+</g>
+<path fill="#192e4c" d="M227 87q8-7 23-6l29-6 34-4 39 1 48-13v28l-15 5h-49l-17 3-32-2-21-5Z"/>
+<path fill="#98a8b5" d="m245 81 29-5 13 2 16-4 28 1 35-5 34-6v9l-47 6-24 4-30-1-27-2Z"/>
+<path fill="#243953" d="M244 81V67l10-11 11 11v14Z"/>
+<path fill="#3b506a" d="M265 81V67l-11-11 17 1 9 12v11Z"/>
+<path fill="#182b47" d="m240 69 13-15h18l12 15h-20l-9-11-10 11Z"/>
+<path fill="#fff0d4" d="m239 69 14-16h19l9 11-17-2-10-7-11 13Z"/>
+<use href="#lit" transform="translate(254 73) scale(.7)"/><use href="#lit" transform="translate(272 74) scale(.55)"/>
+<path d="M355 71V48l12-13 11 15v24Z" fill="#3d5069"/>
+<path d="M377 73V49l-10-14 18 1 10 14v22Z" fill="#243751"/>
+<path d="m350 51 16-19 22 1 11 18h-23l-10-15-12 15Z" fill="#192945"/>
+<path d="m350 49 15-18 23 1 10 15-20-2-12-11-13 15Z" fill="#e5e0cf"/>
+<use href="#lit" transform="translate(366 57) scale(.86)"/><use href="#lit" transform="translate(385 58) scale(.7)"/>
+<path d="M289 82V58l17-19 18 19v27Z" fill="#304863"/>
+<path d="M323 85V58l-17-19 30 1 15 18v25Z" fill="#213754"/>
+<path d="M327 45V31h7v15" fill="#192c47"/>
+<path d="M326 31h9" stroke="#e6e4d5" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M331 28q-2-4 2-7t-2-7" stroke="#b5b2b6" stroke-width="2" fill="none" opacity=".36" stroke-linecap="round"/>
+<path d="m282 61 23-27 34 1 20 27h-37l-16-21-19 20Z" fill="#162943"/>
+<path d="m281 60 23-27q8-2 20 0l16 1 17 22q-8-1-13-3l-18 1-21-17-20 23Z" fill="#eee7d9"/>
+<path d="m305 37 19 21 28 1 5-2-22-4-9 1Z" fill="#b3bfcb"/>
+<use href="#lit" transform="translate(306 54) scale(.68)"/><use href="#lit" transform="translate(298 71) scale(.97 1.1)"/><use href="#lit" transform="translate(314 71) scale(1 1.1)"/>
+<use href="#lit" transform="translate(332 71) scale(.87 1)"/><use href="#lit" transform="translate(344 71) scale(.87 1)"/>
+<path d="M233 86q25-7 43-6l19 2 24 2 36-4 20-7 25-3v10l-36 2-28 6-27-1-39-3Z" fill="#d4d5d1"/>
+<g fill="#152840">
+ <use href="#fir" transform="translate(278 87) scale(.85 .85)"/>
+ <use href="#fir" transform="translate(287 88) scale(.55 .63)"/>
+ <use href="#fir" transform="translate(359 87) scale(.9 1.1)"/>
+ <use href="#fir" transform="translate(370 84) scale(.8 .8)"/>
+ <use href="#fir" transform="translate(398 82) scale(1.1 1.4)"/>
+</g>
+<path d="m272 68 6-10 3 7-4-2Zm79-2 8-15 4 10-5-4Zm39-12 8-18 2 8-4-1Z" fill="#bac3cb"/>
+<g stroke-linecap="round" fill="none">
+ <path d="M247 91h12m-16 4h12m-4 4h8m34-2h24m-9 4h12m-29 1h10m5 4h10m10-10h19m-14 4h10m35-5h12m-8 4h7" stroke="#f69244" stroke-width="2.5"/>
+ <path d="M252 92h5m-12 12h7m43-5h7m-7 8h4m10-10h6m-3 14h7m-11 5h5m16-11h7m42-11h8" stroke="#ffcc73" stroke-width="1.6"/>
+ <path d="M236 94h7m-17 8h14m16 2h19m-20 9h17m6-2h16m-7 8h13m17-16h9m16-2h26m-12 17h18" stroke="#8a98a9" opacity=".64" stroke-width="1.2"/>
+</g>
+<path d="m190 91 20 1-4 4h-12Zm9-1V75h1v15Z" fill="#172741"/>
+<path d="m198 89-8-1 8-11Z" fill="#e5c39f"/>
+<rect width="400" height="124" opacity=".135" filter="url(#grain)"/>
+</svg>
+<div class="brand">
+<svg viewBox="0 0 30 19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M1 11q3.5 3 7 0t7 0 7 0 7 0M1 16q3.5 3 7 0t7 0 7 0 7 0M9 7a6 6 0 0 1 12 0"/></svg>
+물목</div>
+<h1>귤등 <span>손목토시</span></h1>
+</header>
+
+<nav class="hands" aria-label="뜨고 있는 손목토시">
+ <button class="hand" id="left"><span><b>왼손</b><small></small></span></button>
+ <button class="hand" id="right"><span><b>오른손</b><small></small></span></button>
+</nav>
+
+<main id="workspace">
+ <div role="status" class="sr" id="announcement"></div>
+ <section id="reading" aria-label="이번 단">
+  <div>
+   <p class="eyebrow">지금 뜰 단</p>
+   <div class="tally"><strong id="round"></strong><span class="unit">단</span><span class="max">24단</span></div>
+  </div>
+  <div class="first">
+   <svg id="ball" viewBox="0 0 80 80" aria-hidden="true">
+    <defs><clipPath id="ballclip"><ellipse cx="40" cy="37" rx="31" ry="30" transform="rotate(-16 40 37)"/></clipPath></defs>
+    <path d="M46 64Q40 69 18 66T5 73q8 5 27 1t26 0q12 3 19-5" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"/>
+    <path d="M6 73q8 4 26 0t26 0q11 3 18-5" fill="none" stroke="var(--light)" stroke-width=".9" stroke-linecap="round"/>
+    <g clip-path="url(#ballclip)">
+     <path fill="var(--shade)" d="M7 4h68v67H7Z"/>
+     <g fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round">
+      <path d="M16 11Q47 9 61 0M10 17Q38 19 64 4M9 23Q44 27 72 6M6 29Q45 35 76 12M5 35Q48 43 79 16"/>
+      <path d="M12 13Q30 14 41 33M8 19Q23 19 37 39M6 25Q25 28 34 46M4 31Q19 33 31 53M3 37Q18 40 27 58M4 44Q17 48 23 64M6 52Q17 58 19 68"/>
+      <path d="M54 5Q75 23 75 49M48 8Q70 26 69 55M43 12Q65 29 63 57M38 16Q59 33 57 60M33 20Q53 35 51 64"/>
+      <path d="M69 17Q27 29 21 67M71 23Q33 33 27 69M74 29Q40 37 33 73M76 35Q46 42 39 77M78 41Q53 46 45 78M78 47Q61 50 52 77M80 53Q69 52 59 76"/>
+     </g>
+     <g fill="none" stroke="var(--light)" stroke-width="1.55" stroke-linecap="round">
+      <path d="M18 10Q42 9 56 1M16 16Q37 17 48 10M10 23Q24 24 36 21"/>
+      <path d="M13 12Q26 13 38 28M9 18Q24 18 35 33M8 24Q20 24 31 38M8 31Q21 34 27 43M11 40Q19 44 24 49M13 49Q17 51 21 56"/>
+      <path d="M54 5Q59 9 64 17M48 7Q56 13 60 19M43 12Q49 15 54 21M38 15Q44 19 48 24M33 19Q39 23 43 27"/>
+      <path d="M64 18Q32 27 22 58M62 25Q37 35 29 58M67 30Q46 37 36 58M65 38Q50 45 44 58M64 45Q56 50 51 58M64 51 59 57"/>
+     </g>
+    </g>
+   </svg>
+   <div><p class="eyebrow">첫 실</p><p class="yarn"><span id="firstName"></span> <span id="firstCount"></span>코</p></div>
+  </div>
+ </section>
+ <section hidden id="finished"><div><h2 id="finishTitle"></h2><p id="finishHint"></p></div><div id="pair" aria-hidden="true"></div></section>
+
+ <section id="pattern" aria-label="배색 도안">
+  <div class="line pattern-head">
+   <p class="repeat">8코 × 5번<small>한 바퀴 40코</small></p>
+   <button class="utility" id="openChart" aria-haspopup="dialog">전체 도안
+    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+   </button>
+  </div>
+  <div id="mini"></div>
+  <div class="line key">
+   <div class="legend"><span>쪽빛</span><span>귤빛</span></div>
+   <div class="direction"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>오른쪽부터</div>
+  </div>
+ </section>
+ <div class="line tools">
+  <p id="record"></p>
+  <button id="openEdit" class="utility" aria-haspopup="dialog">
+   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15 11-11a2.1 2.1 0 0 1 3 0l2 2a2.1 2.1 0 0 1 0 3L9 20l-6 1Z M14 5l5 5"/></svg>단수 수정
+  </button>
+ </div>
+ <div class="actions">
+  <button id="undo" class="cmd"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M3 9h11a5.5 5.5 0 1 1 0 11H9"/></svg><span>한 단 취소</span></button>
+  <button id="done" class="cmd primary"><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span></span></button>
+ </div>
+</main>
+</div>
+
+<dialog id="chart" aria-labelledby="chartTitle">
+ <div class="dialog-head"><h2 id="chartTitle"></h2><button aria-label="도안 닫기" class="close" autofocus><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></button></div>
+ <div class="detail">
+  <div class="line">
+   <div class="legend"><span>쪽빛</span><span>귤빛</span></div>
+   <div class="direction"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>오른쪽부터</div>
+  </div>
+  <div id="full"></div>
+  <p class="caption">아래부터 8단씩 3번 · 매 단 8코씩 5번</p>
+ </div>
+</dialog>
+<dialog id="edit" aria-labelledby="editTitle">
+ <div class="dialog-head"><h2 id="editTitle"></h2><button aria-label="수정 닫기" class="close" autofocus><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></button></div>
+ <div class="detail">
+  <p>다 뜬 단을 고르세요. 처음부터라면 0단이에요.</p>
+  <div id="choices" role="group" aria-label="완료한 단 수"></div>
+  <p id="preview" role="status"></p>
+  <div class="actions"><button id="cancel" class="cmd">취소</button><button class="cmd primary" id="apply"></button></div>
+ </div>
+</dialog>
+
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector);
+const motif=['.XXX...X','X...X.X.','X.X..X..','X...X..X','.XXX..X.','..X..X.X','.X..X...','X..X..X.'];
+const names=['왼손','오른손'], yarns=['쪽빛','귤빛'];
+const handButtons=[$('#left'),$('#right')], complete=[7,15];
+const editor=$('#edit'), chart=$('#chart'), advance=$('#done'), undo=$('#undo');
+let hand=0, draft, revision=0;
+
+// Store rows as seen from the outside. Only the reading order is reversed.
+function row(n,side=hand){
+  return Array.from(motif[(n-1)%8],mark=>Number(mark==='X') ^ side);
+}
+function groups(n){
+  const parts=[];
+  for(const color of row(n).reverse()){
+    const previous=parts[parts.length-1];
+    if(previous && previous.color===color)previous.count++;
+    else parts.push({color,count:1});
+  }
+  return parts;
+}
+function sequence(n){
+  return groups(n).map(({color,count})=>yarns[color]+' '+count+'코').join(', ');
+}
+function icon(name,cls=''){
+  return '<svg class="icon '+cls+'" aria-hidden="true"><use href="#'+name+'"/></svg>';
+}
+
+function cuff(side){
+  const base=side?'#e97b32':'#203d62', shadow=side?'#b54a19':'#122a4a', light=side?'#ffbc70':'#527299';
+  let ribs='',stitches='';
+  for(let i=0;i<7;i++){
+    let x=6+i*4;
+    ribs+='<path d="M'+x+' 5v6m0 32v9" stroke="'+light+'" stroke-width="2.1" stroke-linecap="round"/>';
+  }
+  for(let n=8;n>0;n--){
+    const visible=row(n,side);
+    if(side)visible.reverse(); // Mirror the thumb only.
+    visible.forEach((bit,i)=>{
+      stitches+='<path d="M'+(5.4+i*3.58)+' '+(14.3+(8-n)*3.42)+'l1 1.9 1.05-1.9" fill="none" stroke="'+(bit?'#ffa451':'#25446b')+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>';
+    });
+  }
+  return '<svg viewBox="0 0 48 60" aria-hidden="true"><g transform="'+(side?'translate(48) scale(-1 1) ':'')+'rotate(-7 22 30)">'+
+    '<path d="M28 30q5-3 9-15l7 4q-1 15-14 19Z" fill="'+base+'" stroke="'+shadow+'" stroke-width="1"/>'+
+    '<path d="m38 15 6 4m-8-1 6 4" stroke="'+light+'" stroke-linecap="round" stroke-width="2"/>'+
+    '<path d="M4 4Q18 1 32 4L33 40 31 54Q17 57 4 54L3 39Z" fill="'+base+'" stroke="'+shadow+'" stroke-width="1"/>'+
+    ribs+'<path d="M4 13H32V41H4Z" fill="'+(side?'#ef833c':'#1c3659')+'"/>'+stitches+
+    '<path d="M4 12H32M4 41H32" stroke="'+shadow+'" stroke-width="1.2"/></g></svg>';
+}
+function course(n,full){
+  const count=complete[hand], finished=count===24;
+  const current=n===Math.min(count+1,24);
+  let state='',bars='',description=n+'단';
+  if(n<=count)description+=' 완료';
+  else if(current)description+=' 지금 뜰 단';
+  if(current&&!full){
+    bars='<div class="runs">'+groups(n).reverse().map(({color,count})=>
+      '<span class="'+(color?'citrus':'')+'" style="grid-column:span '+count+'">'+count+'</span>'
+    ).join('')+'</div>';
+    if(!finished)state=icon('arrow','arr');
+  }
+  if(full){
+    if(n<=count)state=icon('check');
+    else if(current)state='지금';
+  }
+  const cells=row(n).map(color=>'<svg class="'+(color?'citrus':'')+'" aria-hidden="true"><use href="#loop"/></svg>').join('');
+  return '<div role="img" aria-label="'+description+', 오른쪽부터 '+sequence(n)+'" class="course'+(current?' current':'')+'">'+
+    '<span class="label">'+n+'</span><div><div class="braid">'+cells+'</div>'+bars+'</div>'+
+    (full?'<span class="state">'+state+'</span>':state)+'</div>';
+}
+function render(){
+  revision++;
+  const count=complete[hand],n=Math.min(24,count+1),isFinished=count===24,both=isFinished&&complete[1-hand]===24;
+  const name=names[hand], first=groups(n)[0];
+  handButtons.forEach((button,i)=>{
+    button.setAttribute('aria-pressed',String(i===hand));
+    button.querySelector('small').innerHTML=complete[i]===24?'<em>24단 완성</em>':complete[i]+' / 24단';
+    button.setAttribute('aria-label',names[i]+', 24단 중 '+complete[i]+'단 완료');
+  });
+  $('#reading').hidden=isFinished;
+  $('#finished').hidden=!isFinished;
+  if(!isFinished){
+    $('#round').textContent=n;
+    $('#firstName').textContent=yarns[first.color];
+    $('#firstCount').textContent=first.count;
+    $('#ball').classList.toggle('warm',first.color===1);
+    $('#firstName').classList.toggle('warm',first.color===1);
+  }else{
+    $('#finishTitle').textContent=both?'두 짝 완성!':name+' 완성!';
+    $('#finishHint').textContent=both?'양손 모두 24단씩 떴어요.':names[1-hand]+'은 '+(complete[1-hand]+1)+'단부터 떠요.';
+    $('#pair').innerHTML=both?cuff(0)+cuff(1):cuff(hand);
+  }
+  const top=Math.max(5,Math.min(n+2,24));
+  $('#mini').innerHTML=Array.from({length:5},(_,i)=>course(top-i,false)).join('');
+  $('#record').innerHTML='<b>'+name+'</b> '+(count?count+'단까지 완료':'첫 단을 뜰 차례');
+  advance.querySelector('span').textContent=isFinished?(both?'두 짝 완성':name+' 완성'):n+'단 완료';
+  advance.disabled=isFinished;
+  undo.disabled=count===0;
+  $('#announcement').textContent=isFinished?$('#finishTitle').textContent+' '+$('#finishHint').textContent:
+    name+' '+count+'단 완료. 지금 뜰 '+n+'단, '+sequence(n)+'. 다섯 번 반복.';
+}
+function write(value){
+  const focus=document.activeElement;
+  complete[hand]=Math.max(0,Math.min(24,value));
+  render();
+  if(focus===advance && advance.disabled)handButtons[complete[1-hand]===24?hand:1-hand].focus({preventScroll:true});
+  if(focus===undo && undo.disabled)advance.focus({preventScroll:true});
+}
+function showChart(){
+  revision++;
+  $('#chartTitle').textContent=names[hand]+' 전체 도안';
+  $('#full').innerHTML=Array.from({length:24},(_,i)=>course(24-i,true)).join('');
+  chart.showModal();
+  chart.scrollTop=0;
+}
+function choose(number){
+  revision++;
+  draft=number;
+  const now=complete[hand];
+  Array.from($('#choices').children).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===number)));
+  let preview;
+  if(number===24)preview=complete[1-hand]===24?'두 짝 완성':names[hand]+' 완성';
+  else{
+    const {color,count}=groups(number+1)[0];
+    preview=(number+1)+'단부터 '+yarns[color]+' '+count+'코로 시작';
+  }
+  $('#preview').textContent=number+'단 완료 · '+preview;
+  $('#apply').disabled=number===now;
+  $('#apply').textContent=number===now?'변경 없음':now+'단 → '+number+'단 적용';
+}
+function editCount(){
+  $('#editTitle').textContent=names[hand]+' 단수 수정';
+  choose(complete[hand]);
+  editor.showModal();
+  editor.scrollTop=0;
+}
+// A contact that started before a change of hand or count must not edit a new row.
+function bind(button,action){
+  let started=null;
+  button.addEventListener('pointerdown',()=>{started=revision});
+  button.addEventListener('pointercancel',()=>{started=-1});
+  button.addEventListener('pointerup',event=>{
+    const box=button.getBoundingClientRect();
+    if(event.clientX<box.left||event.clientY<box.top||event.clientX>=box.right||event.clientY>=box.bottom)started=-1;
+  });
+  button.addEventListener('keydown',event=>{
+    if(event.repeat&&(event.key==='Enter'||event.key===' '))event.preventDefault();
+  });
+  button.addEventListener('click',event=>{
+    const accepted=event.detail===0||started===null||started===revision;
+    started=null;
+    if(accepted&&!button.disabled)action();
+  });
+}
+handButtons.forEach((el,i)=>{
+  el.insertAdjacentHTML('afterbegin',cuff(i));
+  bind(el,()=>{if(hand!==i){hand=i;render()}});
+});
+bind(advance,()=>write(complete[hand]+1));
+bind(undo,()=>write(complete[hand]-1));
+bind($('#openChart'),showChart);
+bind($('#openEdit'),editCount);
+bind($('#cancel'),()=>editor.close());
+bind($('#apply'),()=>{write(draft);editor.close()});
+for(let i=0;i<=24;i++){
+  const button=document.createElement('button');
+  button.textContent=i;
+  button.setAttribute('aria-label',i+'단 완료');
+  bind(button,()=>choose(i));
+  $('#choices').append(button);
+}
+for(const pane of [editor,chart]){
+  bind(pane.querySelector('.close'),()=>pane.close());
+}
+render();
+</script>
+</body>
+</html>

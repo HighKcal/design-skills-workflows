@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1a2c48">
+<title>귤등 손목토시 · 물목</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  color-scheme:light;
+  --paper:#faf6ec;--ink:#1c324c;--slate:#566272;--line:#d9d4c7;--peel:#ff9946;--burnt:#a84416;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
+  font-synthesis:none;letter-spacing:-.035em;font-variant-numeric:tabular-nums;
+  color:var(--ink);background:var(--ink);-webkit-text-size-adjust:100%;text-size-adjust:100%
+}
+body,h1,h2,p{margin:0}
+button{border:0;appearance:none;-webkit-appearance:none;background:none;font:inherit;letter-spacing:inherit;color:inherit;padding:0;cursor:pointer;white-space:nowrap;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+button:focus-visible{outline:3px solid var(--burnt);outline-offset:2px}
+button:active:not(:disabled){opacity:.82}
+button:disabled{cursor:default;color:#8c8d8e}
+button svg{pointer-events:none}
+body.touching button:focus-visible{outline:none}
+b,strong{font-weight:750}
+[hidden]{display:none!important}
+svg{display:block;flex-shrink:0}
+.sr{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap;margin:-1px}
+#kit{max-width:480px;margin:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--paper)}
+header{height:calc(clamp(164px,23svh,220px) + env(safe-area-inset-top));position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;background:#162943}
+.haven{position:absolute;inset:0;z-index:-1;height:100%;width:100%}
+.brand{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;color:#fff5db;padding:env(safe-area-inset-top) 0 0 6%}
+.shop{display:flex;align-items:center;gap:6px;font-size:13px;letter-spacing:.04em}
+.shop .rule{width:16px;height:1px;background:#ffedcc;opacity:.65;margin:0 2px}
+.shop span:last-child{font-size:12px;letter-spacing:.07em}
+h1{display:flex;align-items:flex-end;gap:9px;font-size:18px;font-weight:560;line-height:1.25;letter-spacing:-.045em}
+h1 svg{height:clamp(38px,5.5svh,50px);width:auto}
+.hands{display:flex;gap:4px;padding:0 3.6%;align-items:flex-end}
+.hand{padding:5px 3px;flex:1;display:flex;align-items:center;justify-content:center;gap:8%;min-height:clamp(61px,8.4svh,75px);border-radius:17px 17px 0 0;background:#344964;color:#fff8eb;box-shadow:inset 0 1px #ffffff26}
+.hand[aria-pressed=true]{background:var(--paper);color:var(--ink);position:relative;box-shadow:none;min-height:clamp(67px,9svh,80px)}
+.hand[aria-pressed=true]::after{position:absolute;content:"";bottom:-2px;left:0;right:0;height:4px;background:var(--paper)}
+.hand>svg{width:clamp(31px,9.6vw,43px);height:auto;transform:rotate(-8deg)}
+.hand:last-child>svg{transform:rotate(8deg)}
+.hand span{display:block;text-align:left}
+.hand b{display:block;font-size:17px;margin-bottom:2px;line-height:1.35}
+.hand small{display:block;font-size:13px;opacity:.9;line-height:1.4;letter-spacing:-.02em}
+.hand:focus-visible{outline-offset:-4px;outline-color:#e97027}
+main{display:flex;flex-direction:column;flex:1;padding:0 5.6% max(12px,env(safe-area-inset-bottom))}
+.headline{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:clamp(84px,12svh,109px);flex:1;padding:11px 1px 7px}
+.step{flex-shrink:0}
+.step span{font-size:13px;display:block;color:var(--slate);font-weight:600}
+.step strong{font-size:clamp(48px,14vw,62px);letter-spacing:-.055em;line-height:1.06;font-family:ui-rounded,-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+.step em{font-size:24px;font-weight:750;font-style:normal;margin-left:4px}
+.first{display:flex;align-items:center;font-size:clamp(18px,5.2vw,23px);letter-spacing:-.045em;white-space:nowrap;gap:8px;font-weight:560;padding-top:9px}
+.first b{font-size:1.2em;letter-spacing:-.05em;margin-right:5px}
+.first svg{width:clamp(55px,16vw,74px);height:auto}
+.first.orange b{color:var(--burnt)}
+.finish{display:flex;align-items:center;gap:14px}
+.finish svg{width:60px}
+.pairArt{display:flex;align-items:center}
+.pairArt svg{width:44px;transform:rotate(-8deg)}
+.pairArt svg:last-child{margin-left:-3px;transform:rotate(8deg)}
+.finish h2:focus{outline:none}
+.finish h2{font-size:23px}
+.finish p{font-size:14px;margin-bottom:3px;color:var(--slate)}
+.tools{display:flex;justify-content:space-between;align-items:center;min-height:46px;border-top:1px solid var(--line);gap:6px}
+.direction,.expand{font-size:14px;display:flex;align-items:center;font-weight:550;gap:7px;min-height:44px}
+.expand{margin-right:-4px;padding:0 4px;font-weight:700}
+#swatch{height:clamp(211px,30.5svh,285px);display:flex;flex-direction:column;isolation:isolate}
+.row{flex:1;min-height:0;display:grid;grid-template-columns:1fr 30px;align-items:stretch;position:relative}
+.row .knit{position:relative}
+.knit>svg{position:absolute;inset:0;width:100%;height:100%}
+.row:not(.current) .knit{opacity:.52}
+.row.near .knit{opacity:.65}
+.row:first-child .knit{overflow:hidden;border-radius:10px 10px 0 0}
+.row:last-child .knit{overflow:hidden;border-radius:0 0 10px 10px}
+.row .no{display:flex;align-items:center;justify-content:flex-end;padding-right:3px;font-weight:560;font-size:14px;letter-spacing:-.02em;color:var(--slate)}
+.row.current{z-index:1;flex:0 0 29%;padding:4px 0;position:relative}
+.current .knit{height:100%;border-radius:7px;overflow:hidden;box-shadow:0 0 0 2px var(--paper),0 2px 5px #1b2c4355}
+.current .knit>svg{height:55%}
+.current .no{font-size:17px;font-weight:750;padding:0 0 0 8px;justify-content:center;color:var(--paper);position:relative;z-index:1}
+.current .no::before{content:"";position:absolute;top:50%;left:5px;transform:translateY(-50%);width:29px;height:30px;z-index:-1;border-radius:5px;background:var(--ink)}
+.current .no::after{content:"";position:absolute;left:1px;top:50%;transform:translateY(-50%) rotate(45deg);width:11px;height:11px;background:var(--ink);z-index:-1}
+.grouped{position:absolute;bottom:0;left:0;right:0;height:46%;display:flex}
+.grouped span{display:flex;gap:1px;justify-content:center;align-items:center;font-size:12px;font-weight:600;padding-bottom:1px;background:#223d5d;color:white;line-height:1}
+.grouped b{font-size:16px}
+.grouped span.orange{background:#ff9c4c;color:#321f16}
+#swatch.finished .row .knit{opacity:1}
+.repeat{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--slate);font-size:15px;min-height:clamp(45px,6.8svh,62px);flex:.5}
+.repeat b{color:var(--ink)}
+.repeat i{width:3px;height:3px;border-radius:100%;background:#988d7d}
+.actions{margin-top:auto;padding-top:5px}
+.primary,.celebrate{display:flex;align-items:center;justify-content:center;position:relative;gap:10px;width:100%;min-height:clamp(65px,9svh,79px);border-radius:17px;background:var(--ink);color:#fff8e9;font-size:22px;font-weight:720;box-shadow:0 3px #102239;letter-spacing:-.035em;line-height:1.4}
+.primary::after{content:"";border:1.5px dashed #e4dbbb78;border-radius:12px;inset:6px;position:absolute;pointer-events:none}
+.primary:active:not(:disabled){transform:translateY(2px);opacity:1;box-shadow:0 1px #102239}
+.primary svg,.celebrate svg{color:#ffa856}
+.celebrate{background:transparent;color:var(--ink);box-shadow:none;font-size:17px;font-weight:600;gap:9px;border:1px dashed #beb6a5;border-width:1px 0;border-radius:0}
+.celebrate svg{color:var(--burnt)}
+.celebrate svg:last-child{transform:scaleX(-1)}
+.celebrate span{white-space:nowrap}
+.pairActions{display:flex;align-items:center;margin-top:9px}
+.pairActions button{display:flex;flex:1;align-items:center;justify-content:center;gap:7px;font-size:15px;min-height:50px;font-weight:600}
+.pairActions:after{content:"";height:16px;width:1px;background:var(--line);order:1}
+#adjust{order:2}
+dialog{box-sizing:border-box;border:0;padding:0;color:var(--ink);background:var(--paper);max-width:480px;width:100%;max-height:100%;margin:auto auto 0;overscroll-behavior:contain;overflow-y:auto}
+dialog::backdrop{background:#0c192c99}
+body:has(dialog[open]){overflow:hidden}
+#editor{border-radius:24px 24px 0 0;padding:10px 5.6vw max(22px,env(safe-area-inset-bottom));padding-inline:min(5.6vw,26px)}
+.modalTitle{display:flex;align-items:center;justify-content:space-between;min-height:58px}
+.modalTitle h2{font-size:22px;letter-spacing:-.045em}
+.close{display:grid;place-items:center;width:47px;height:47px;margin-right:-9px;border-radius:50%}
+#editor>p{font-size:15px;color:var(--slate);line-height:1.55}
+#numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:18px 0}
+#numbers button{background:#ede8dc;font-size:19px;min-height:clamp(44px,6.5svh,56px);border-radius:11px;font-weight:580}
+#numbers button[aria-pressed=true]{background:var(--ink);color:white}
+#editor #preview{min-height:34px;text-align:center;color:var(--ink);font-size:16px;font-weight:620}
+.modalActions{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-top:9px}
+.modalActions button{min-height:56px;font-size:17px;font-weight:700;border-radius:14px;background:#eae4d6}
+.modalActions #save{background:var(--ink);color:white}
+#atlas{height:100%;margin:auto}
+.chartBody{display:flex;flex-direction:column;min-height:100%;padding:max(6px,env(safe-area-inset-top)) min(5.6vw,26px) max(16px,env(safe-area-inset-bottom))}
+.chartIntro{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--slate);padding:3px 0 14px}
+.legend{display:flex;gap:5px;align-items:center;color:var(--ink)}
+.legend span{font-size:13px;margin-right:5px}
+.mark{width:19px;height:19px;border-radius:4px}
+#atlasRows,.chartNum{display:grid;grid-template-columns:repeat(8,1fr) 31px;text-align:center}
+.chartNum{font-size:13px;color:var(--slate);line-height:25px}
+.chartNum span:last-child{text-align:right;padding-right:3px}
+#atlasRows{flex:1;grid-template-rows:repeat(8,minmax(19px,1fr)) 7px repeat(8,minmax(19px,1fr)) 7px repeat(8,minmax(19px,1fr));grid-template-columns:1fr}
+#atlasRows .line{display:grid;grid-template-columns:repeat(8,1fr) 31px;position:relative}
+.cell{display:flex;align-items:center;justify-content:center;box-shadow:inset -1px -1px #faf6ec55}
+.dot,.cross{position:relative;display:inline-grid;place-items:center}
+.dot::before{content:"";height:4px;width:4px;border-radius:50%;background:currentColor}
+.cross::before,.cross::after{height:13px;width:2px;content:"";background:currentColor;border-radius:1px;position:absolute;transform:rotate(45deg)}
+.cross::after{transform:rotate(-45deg)}
+.peel{background:#ffa04f;color:#452614}
+.blue{background:#294569;color:white}
+.chartY{font-size:13px;padding-right:3px;line-height:1;display:flex;align-items:center;justify-content:flex-end;color:var(--slate)}
+.now .chartY{border-radius:0 3px 3px 0;background:var(--ink);color:white;font-weight:750}
+#atlasRows .now::after{content:"";position:absolute;pointer-events:none;inset:0;border-radius:2px;outline:2px solid var(--ink);box-shadow:inset 0 0 0 1.5px var(--paper);z-index:2}
+#atlasStatus{font-size:15px;font-weight:680;min-height:42px;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px}
+#atlasBack{background:var(--ink);color:white;border-radius:14px;font-size:16px;font-weight:650;min-height:48px}
+@media(max-width:350px){
+  .hand{gap:6px}.hand b{font-size:15px}.hand small{font-size:12px}
+  .first{gap:3px;font-size:17px}.first svg{width:43px}.first b{margin-right:3px}
+  .step strong{font-size:43px}.grouped span{font-size:11px}
+  .row{grid-template-columns:1fr 26px}.current .no::before{width:25px}
+}
+</style>
+</head>
+<body>
+<div id="kit">
+<header>
+  <svg class="haven" viewBox="0 0 420 195" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="dusk" x2="0" y2="1">
+        <stop stop-color="#192b4b"/><stop offset=".34" stop-color="#415b7c"/><stop offset=".51" stop-color="#c38970"/><stop offset=".66" stop-color="#2b435f"/>
+      </linearGradient>
+      <linearGradient id="shade"><stop stop-color="#152943"/><stop offset=".29" stop-color="#182b47" stop-opacity=".96"/><stop offset=".6" stop-color="#182b47" stop-opacity="0"/></linearGradient>
+      <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#506787"/><stop offset=".57" stop-color="#1c3655"/><stop offset="1" stop-color="#12263f"/></linearGradient>
+      <radialGradient id="light"><stop stop-color="#ffb453" stop-opacity=".8"/><stop offset="1" stop-color="#ff9551" stop-opacity="0"/></radialGradient>
+      <g id="star"><path d="M0 -4 Q0 0 3.4 0 Q0 0 0 4 Q0 0 -3.4 0 Q0 0 0 -4" fill="#fff2c0"/></g>
+      <g id="pine" fill="#112640"><path d="M0 0L-4 11l2 -1 -4 9 2 -1 -4 9h16l-4 -9 2 1 -4 -9 2 1z"/><path d="M-1 23h2v8h-2z"/></g>
+      <g id="cabin">
+        <path fill="#344660" d="M0 10L11 0l11 10v19H0z"/>
+        <path fill="#20324d" d="M22 10h26v19H22z"/>
+        <path fill="#122640" d="M-3 11L10 -2h27l14 13H21L10 1 -1 12z"/>
+        <path d="M11 -1.5h26l7 6 -10 -2 -7 1 -6 -2h-6z" fill="#a8b9cd"/>
+        <path fill="#ffc171" d="M5 13h10v10H5zM28 15h5v6h-5zM37 15h5v6h-5z"/>
+        <path fill="#ff9046" d="M6 13h8v3H6zM28 15h5v2h-5zM37 15h5v2h-5z"/>
+        <circle fill="url(#light)" cx="10" cy="18" r="13"/>
+        <path stroke="#633e38" stroke-width="1" d="M10 13v10M5 18h10"/>
+        <path d="M23 11h27M1 28h45" stroke="#0e263f" stroke-width="1.3"/>
+      </g>
+      <pattern id="grain" width="17" height="19" patternUnits="userSpaceOnUse">
+        <path d="M1 7h2M7 1h1M4 16h1M13 9h1M10 13h1M16 18h1" stroke="#fff4d9" stroke-width=".65" opacity=".32"/>
+      </pattern>
+    </defs>
+    <path fill="url(#dusk)" d="M0 0h420v195H0z"/>
+    <circle cx="273" cy="35" r="33" fill="url(#light)" opacity=".31"/>
+    <circle cx="273" cy="35" r="12" fill="#ffcd83"/>
+    <path d="M265 40c4 0 6 2 11 1l7-2q-10 15-20 0z" fill="#ffc074"/>
+    <g opacity=".95">
+      <use href="#star" x="196" y="31"/><use href="#star" x="235" y="14"/><use href="#star" x="318" y="25"/>
+      <use href="#star" x="376" y="11"/><use href="#star" x="348" y="38"/><use href="#star" x="242" y="49"/>
+      <path stroke="#ffe7ba" stroke-width="1.45" stroke-linecap="round" d="M184 13h.1M208 50h.1M225 33h.1M284 11h.1M314 47h.1M346 12h.1M402 27h.1M392 43h.1M294 41h.1M258 22h.1M217 16h.1M320 10h.1M369 24h.1M254 59h.1"/>
+    </g>
+    <g fill="none" stroke-linecap="round">
+      <path stroke="#e89f70" opacity=".48" stroke-width="1.5" d="M178 76h46m8 0h19m-32-7h10m47-14h27m-6 4h14m28-6h44"/>
+      <path stroke="#fdb078" opacity=".65" d="M224 80h65m30-13h32m-90 5h12m-26-9h11"/>
+    </g>
+    <path d="M144 89l32-12 15 2 23 7 12-3 11 2 17 6 16-2 6 1 35-11 14 3 31-15 43-7 21 4v47H144z" fill="#43536e"/>
+    <path d="M0 90l168-3 19-4 20 1 20 6 24 4 91-1 78-4v61H0z" fill="#253c57"/>
+    <path d="M0 95h420v100H0z" fill="url(#sea)"/>
+    <path stroke="#ffd18c" stroke-width="1.7" d="M213 92h2m7 0h2m4 0h1m39 4h10m-13 4h18m-13 4h7m-18 4h10m5 0h13m-26 6h18m-5 5h9"/>
+    <path stroke="#88a2bb" stroke-linecap="round" d="M117 111h84m11 5h15m-7-14h31m-1 9h-5m45-13h19m-23 6h38m-90 17h17m32-2h23m-88 8h32m-34-18h15m-62-13h34m27 1h13m47 29h40"/>
+    <path d="M416 49l-23-1-21 10-10 8-23 6-32 24 113 14z" fill="#1c3651"/>
+    <use href="#pine" transform="translate(394,25) scale(1.1)"/>
+    <use href="#pine" transform="translate(406,12) scale(1.65)"/>
+    <use href="#pine" transform="translate(381,36) scale(.8)"/>
+    <use href="#cabin" transform="translate(359 52) scale(.75)"/>
+    <use href="#cabin" transform="translate(393 49) scale(.9)"/>
+    <use href="#pine" transform="translate(348 46) scale(.95)"/>
+    <use href="#pine" transform="translate(342 58) scale(.75)"/>
+    <path d="M420 72l-23-3-35 4-23-1-21 12-8 8-24 3 134 9z" fill="#152b47"/>
+    <use href="#cabin" transform="translate(306 77) scale(.54)"/>
+    <use href="#cabin" transform="translate(334 68) scale(.98)"/>
+    <use href="#cabin" transform="translate(388 73) scale(1.1)"/>
+    <path d="M0 150l259-4 32-17 32-9 10-7 43-6 4-6 40-6v100H0z" fill="#112640"/>
+    <path d="M300 95l17-3 43 1 48 3v9l-71-5-41-3z" fill="#122842"/>
+    <path stroke="#ffad63" stroke-width="1.9" d="M310 100h6m-10 4h11m-6 4h5m23-7h11m-16 4h9m3 0h5m-16 4h8m-18 5h14m22-12h5m-10 4h8"/>
+    <path stroke="#f3c47d" d="M308 113h5m-12 5h12m-5 5h4m11-3h11m-3-10h10m14-6h10"/>
+    <use href="#pine" transform="translate(372 64) scale(1.5)"/>
+    <use href="#pine" transform="translate(382 71) scale(1.1)"/>
+    <use href="#pine" transform="translate(418 51) scale(1.9)"/>
+    <path fill="url(#shade)" d="M0 0h420v195H0z"/>
+    <path fill="url(#grain)" d="M0 0h420v195H0z"/>
+  </svg>
+  <div class="brand">
+    <div class="shop">
+      <svg width="23" height="17" viewBox="0 0 23 17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true">
+        <path d="M1 9q3-4 7-1 3 3 7 0 3-3 7 0M1 14q3-4 7-1 3 3 7 0 3-3 7 0"/>
+        <path d="M7 4q4-6 9 0" stroke="#feb45a"/>
+      </svg><b>물목</b><span class="rule"></span><span>겨울 키트</span>
+    </div>
+    <h1><span class="sr">귤등 </span><svg viewBox="0 0 84 45" width="84" height="45" fill="none" stroke="currentColor" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M7 4l25-1-1 8M3 15l34-1M14 15v5M25 15v5M8 25l23-1v8H9l.3 9 23-1"/>
+      <path d="M74 3L51 4l.3 9 23.7-.7M45 20l35-1M74 33c0-10-22-10-22 1 0 10 22 10 22-1Z"/>
+    </svg>손목토시</h1>
+  </div>
+  <div class="hands" role="group" aria-label="뜨는 손">
+    <button class="hand" id="left" aria-pressed="true"><span><b>왼손</b><small></small></span></button>
+    <button class="hand" id="right" aria-pressed="false"><span><b>오른손</b><small></small></span></button>
+  </div>
+</header>
+<main>
+  <div class="headline" id="info"></div>
+  <div class="tools">
+    <div class="direction">
+      <svg width="26" height="17" viewBox="0 0 26 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M24 8.5H2m6-6-6 6 6 6"/></svg>
+      <span>오른쪽부터 뜨기</span>
+    </div>
+    <button id="showChart" class="expand" aria-haspopup="dialog">
+      <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="1.5" width="15" height="15" rx="2"/><path d="M6.5 2v14M11.5 2v14M2 6.5h14M2 11.5h14"/></svg>
+      전체 도안
+    </button>
+  </div>
+  <div id="swatch" role="img"></div>
+  <div class="repeat"><b>8코씩 5번</b><i></i>한 바퀴 40코</div>
+  <div class="actions">
+    <button id="complete" class="primary">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l6 6L22 6"/></svg>
+      <span></span>
+    </button>
+    <button class="primary" id="other" hidden></button>
+    <div id="pair" class="celebrate" hidden>
+      <svg viewBox="0 0 26 26" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M10 3q.5 10 9 10-9 0-9 10 0-10-9-10 9 0 9-10m10-2q.5 6 6 6-6 .5-6 6 0-6-6-6 6 0 6-6"/></svg>
+      <span>창마다 귤빛이 켜졌어요</span>
+      <svg viewBox="0 0 26 26" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M10 3q.5 10 9 10-9 0-9 10 0-10-9-10 9 0 9-10m10-2q.5 6 6 6-6 .5-6 6 0-6-6-6 6 0 6-6"/></svg>
+    </div>
+    <div class="pairActions">
+      <button id="undo">
+        <svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 3 8l5 5M3 8h10c8 0 8 11 0 11H9"/></svg>
+        한 단 취소
+      </button>
+      <button id="adjust" aria-haspopup="dialog">
+        <svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14 15 3q1-1 2 0l2 2q1 1 0 2L8 18l-5 1zM13 5l4 4M13 19h6"/></svg>
+        단수 수정
+      </button>
+    </div>
+  </div>
+  <div class="sr" id="live" aria-live="polite" aria-atomic="true"></div>
+</main>
+</div>
+<dialog id="editor" aria-labelledby="editName" aria-describedby="editNote">
+  <div class="modalTitle"><h2 id="editName"></h2>
+    <button class="close" aria-label="단수 수정 닫기">
+      <svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m4 4 14 14M18 4 4 18"/></svg>
+    </button>
+  </div>
+  <p id="editNote">마지막으로 다 뜬 단을 골라 주세요.<br>아직 뜬 단이 없으면 0을 고르세요.</p>
+  <div id="numbers" role="group" aria-label="완료한 단수"></div>
+  <p id="preview" aria-live="polite"></p>
+  <div class="modalActions"><button id="cancel">취소</button><button id="save"></button></div>
+</dialog>
+<dialog id="atlas" aria-labelledby="chartName">
+  <div class="chartBody">
+    <div class="modalTitle"><h2 id="chartName"></h2>
+      <button class="close" aria-label="전체 도안 닫기">
+        <svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m4 4 14 14M18 4 4 18"/></svg>
+      </button>
+    </div>
+    <div class="chartIntro"><div id="key" class="legend"></div><div>← 8코씩 5번</div></div>
+    <div class="chartNum" aria-hidden="true"><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span><span>단</span></div>
+    <div id="atlasRows" role="group" aria-label="24단 원통뜨기 도안"></div>
+    <p id="atlasStatus"></p>
+    <button id="atlasBack">뜨기 화면으로</button>
+  </div>
+</dialog>
+<script>
+"use strict";
+const pattern=[".XXX...X","X...X.X.","X.X..X..","X...X..X",".XXX..X.","..X..X.X",".X..X...","X..X..X."];
+const hands=["왼손","오른손"], count=[7,15], $=id=>document.getElementById(id);
+let side=0,draft=0;
+const isPeel=(symbol,which=side)=>(symbol==="X")!==(which===1);
+const yarn=peel=>peel?"귤빛":"쪽빛";
+const readRow=n=>pattern[(n-1)%8];
+const palette=[
+  ["#172d48","#28476c","#395b85","#6382a2","#97adc4"],
+  ["#a33c14","#d96120","#f48931","#ffb758","#ffda91"]
+];
+function groups(n){
+  const result=[];
+  for(const symbol of Array.from(readRow(n)).reverse()){
+    const orange=isPeel(symbol);
+    if(result.length&&result[result.length-1].orange===orange) result[result.length-1].size++;
+    else result.push({orange,size:1});
+  }
+  return result;
+}
+const spoken=n=>groups(n).map(g=>yarn(g.orange)+" "+g.size+"코").join(", ");
+const start=n=>{const g=groups(n)[0];return yarn(g.orange)+" "+g.size+"코부터"};
+function mitten(which){
+  const ground=palette[which],light=palette[1-which];
+  let textile="";
+  for(let k=0;k<8;k++) for(let c=0;c<8;c++){
+    const a=isPeel(pattern[7-k][which?7-c:c],which);
+    textile+='<path d="M'+(4+c*3.34)+' '+(17+k*2.35)+'l1.55 1.94 1.45-1.94" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke="'+palette[+a][3]+'"/>';
+  }
+  let edge="";
+  for(let i=0;i<7;i++) edge+='<path d="M'+(6.4+i*3.54)+' 3v6m0 31v8" stroke="'+ground[3]+'" stroke-width="1.5" stroke-linecap="round"/>';
+  return '<svg viewBox="0 0 41 52" aria-hidden="true"><g transform="'+(which?'translate(41 0) scale(-1 1)':'translate(0 0)')+'">'+
+    '<path d="M4 4q13-3 26 0l1 11 4-4q2-2 4 0t1 4l-5 11q-5 5-5 11v11q-13 3-25 0L3 27Z" fill="'+ground[1]+'" stroke="#fff0c9" stroke-width="1.25"/>'+
+    '<path d="M5 11h25m-25 3h25M5 37h25" stroke="'+light[3]+'" stroke-width="1.6"/>'+
+    '<path d="m34 15 4 2m-5 1 4 2" stroke="'+ground[3]+'" stroke-width="1.7"/>'+textile+edge+'</g></svg>';
+}
+function ball(peel){
+  const [lo,mid,base,hi,shine]=palette[+peel];
+  return '<svg viewBox="0 0 76 65" aria-hidden="true">'+
+   '<path d="M42 52C54 63 66 44 72 54S50 65 33 55" stroke="'+mid+'" stroke-width="3.2" fill="none" stroke-linecap="round"/>'+
+   '<circle cx="31" cy="31" r="27" fill="'+lo+'"/>'+
+   '<path d="M6 38Q27 20 25 5Q3 10 6 38M42 7Q16 21 12 47C21 60 47 61 56 41Q62 18 42 7Z" fill="'+base+'"/>'+
+   '<g fill="none" stroke-linecap="round">'+
+   '<path stroke="'+mid+'" stroke-width="4.2" d="M7 40Q17 11 34 6M12 48Q17 21 41 9M20 53Q18 31 48 13M23 54Q24 30 53 19M32 55Q31 37 53 29"/>'+
+   '<path stroke="'+hi+'" stroke-width="2.7" d="M7 30Q16 10 27 7M10 40Q19 14 36 7M15 46Q21 22 43 11M21 51Q25 28 49 16M27 53Q31 35 54 23"/>'+
+   '<path stroke="'+lo+'" stroke-width="1.3" d="M7 32Q17 11 29 6M11 43Q20 15 39 7M17 47Q22 24 45 12M22 53Q28 29 51 17"/>'+
+   '<path stroke="'+shine+'" stroke-width="1.7" d="M11 22q3-6 8-9M17 24q3-6 9-10M26 23q3-4 7-6"/>'+
+   '<path stroke="'+lo+'" stroke-width="8" d="M29 5Q33 25 58 32M8 43Q25 23 53 20"/>'+
+   '<path stroke="'+base+'" stroke-width="4.3" d="M30 6Q38 26 56 30M35 7Q43 20 56 23M9 42Q23 26 51 20M15 47Q26 34 55 28M22 53Q42 38 56 37M32 55Q42 45 53 45"/>'+
+   '<path stroke="'+hi+'" stroke-width="2.1" d="M31 6Q37 19 44 21M37 7Q45 17 53 19M10 40Q26 24 51 20M16 46Q34 32 55 29M23 52Q39 40 55 38M32 54Q40 47 51 46"/>'+
+   '<path stroke="'+lo+'" stroke-width="1.5" d="M11 44Q31 26 54 24M18 49Q36 35 56 33M26 54Q43 42 55 41"/>'+
+   '<path stroke="'+shine+'" stroke-width="1.3" d="M18 33l5-3m5-3 6-2M20 42l6-3m5-3 5-2"/>'+
+   '</g></svg>';
+}
+function loop(id,orange){
+  const [lo,mid,base,hi,shine]=palette[+orange];
+  const strand='<path d="M0 -3Q10 -2 15 7C19 14 18 24 18 31C8 29 0 13 0 -3Z" fill="'+mid+'"/>'+
+    '<path d="M1 -3C14 0 18 10 16.7 27C7 20 2 8 1 -3Z" fill="'+base+'"/>'+
+    '<g fill="none" stroke-linecap="round">'+
+    '<path d="M2 0Q6 17 16 27M4 0Q9 6 11 14T16 26M8 1Q15 9 16 19" stroke="'+hi+'" stroke-width="1.8" opacity=".74"/>'+
+    '<path d="M3 5q2 6 5 10m0-10q4 5 5 12m0 3 2 3" stroke="'+shine+'" stroke-width="1.2" opacity=".59"/>'+
+    '<path d="M3 8q7 4 11 1M8 19q5 2 9-1M8 0q-3 1-5-1" stroke="'+lo+'" stroke-width="1.4" opacity=".26"/>'+
+    '<path d="M1 3Q4 23 16 30M10 1Q18 9 18 18" stroke="'+lo+'" stroke-width="1.2" opacity=".53"/></g>';
+  return '<g id="'+id+'"><rect width="36" height="30" fill="'+lo+'"/><path d="M9 0q7 3 9 10Q20 3 27 0" fill="'+mid+'"/>'+strand+'<g transform="translate(36 0) scale(-1 1)">'+strand+'</g></g>';
+}
+function fabric(n){
+  const id='s'+n+'-';
+  let result='<svg viewBox="0 0 288 30" preserveAspectRatio="none" aria-hidden="true"><defs>'+loop(id+'0',0)+loop(id+'1',1)+'</defs>';
+  [...readRow(n)].forEach((ch,k)=>result+='<use x="'+k*36+'" href="#'+id+(+isPeel(ch))+'"/>');
+  return result+'</svg>';
+}
+function paintSwatch(done){
+  const full=done===24,active=done+1;
+  const top=full?24:Math.min(24,Math.max(7,active+3));
+  const swatch=$('swatch');
+  swatch.classList.toggle('finished',full);
+  let html="";
+  for(let n=top;n>top-(full?8:7);n--){
+    const now=!full&&n===active;
+    let counts="";
+    if(now){
+      counts='<div class="grouped">'+groups(n).reverse().map(g=>'<span class="'+(g.orange?'orange':'')+'" style="flex:'+g.size+'"><b>'+g.size+'</b>코</span>').join('')+'</div>';
+    }
+    html+='<div class="row '+(now?'current':Math.abs(n-active)===1?'near':'')+'" data-row="'+n+'"><div class="knit">'+fabric(n)+counts+'</div><div class="no">'+n+'</div></div>';
+  }
+  swatch.innerHTML=html;
+  swatch.setAttribute('aria-label',full?hands[side]+' 마지막 여덟 단을 다 떴어요.':active+'단, 오른쪽부터 '+spoken(active)+'. 8코를 총 다섯 번 뜨세요.');
+}
+function paint(){
+  const done=count[side],now=done+1,other=1-side,finished=done===24,both=finished&&count[other]===24;
+  ['left','right'].forEach((id,i)=>{
+    $(id).setAttribute('aria-pressed',String(side===i));
+    $(id).querySelector('small').textContent=count[i]+' / 24단 완료';
+    $(id).setAttribute('aria-label',hands[i]+', 24단 중 '+count[i]+'단 완료');
+  });
+  $('info').innerHTML=finished?
+    '<div class="finish">'+(both?'<div class="pairArt">'+mitten(0)+mitten(1)+'</div>':mitten(side))+
+    '<div><p>'+(both?'두 짝 모두':hands[side])+' 배색 24단 완료</p><h2 tabindex="-1">'+(both?'귤등 한 쌍 완성!':'한 짝을 다 떴어요!')+'</h2></div></div>':
+    '<div class="step"><span>지금 뜰 단</span><strong>'+now+'</strong><em>단</em></div>'+
+    '<div class="first'+(groups(now)[0].orange?' orange':'')+'">'+ball(groups(now)[0].orange)+'<div><b>'+yarn(groups(now)[0].orange)+'</b>'+groups(now)[0].size+'코부터</div></div>';
+  document.querySelector('.direction path').setAttribute('d',finished?'M5 9l5 5L22 3':'M24 8.5H2m6-6-6 6 6 6');
+  document.querySelector('.direction span').textContent=finished?hands[side]+' 마지막 8단':'오른쪽부터 뜨기';
+  document.querySelector('.repeat').innerHTML=both?'<b>한 짝 960코</b><i></i>두 짝 1,920코':finished?'<b>40코씩 24단</b><i></i>한 짝 960코':'<b>8코씩 5번</b><i></i>한 바퀴 40코';
+  paintSwatch(done);
+  $('complete').hidden=finished;
+  $('complete').querySelector('span').textContent=finished?'':now+'단 완료';
+  $('other').hidden=!finished||both;
+  $('other').textContent=both?'':hands[other]+' '+(count[other]+1)+'단 이어 뜨기';
+  $('pair').hidden=!both;
+  $('undo').disabled=done===0;
+  $('live').textContent=hands[side]+' '+done+'단 완료. '+(both?'귤등 한 쌍 완성.':finished?hands[other]+'은 '+(count[other]+1)+'단부터 이어 뜨세요.':'지금 뜰 단은 '+now+'단. '+start(now)+'.');
+}
+function switchTo(i){side=i;paint()}
+let press=null;
+document.addEventListener('keydown',()=>document.body.classList.remove('touching'));
+document.addEventListener('touchstart',event=>{
+  document.body.classList.add('touching');
+  const button=event.target.closest('button'),t=event.touches[0];
+  press=button&&!button.disabled&&event.touches.length===1?
+    {button,id:t.identifier,x:t.clientX,y:t.clientY,valid:true}:null;
+},{passive:true});
+function closeToStart(t,p){
+  return t.identifier===p.id&&Math.hypot(t.clientX-p.x,t.clientY-p.y)<=12;
+}
+document.addEventListener('touchmove',event=>{
+  if(press&&(event.touches.length!==1||!closeToStart(event.touches[0],press)))press.valid=false;
+},{passive:true});
+document.addEventListener('touchcancel',()=>{press=null},{passive:true});
+document.addEventListener('touchend',event=>{
+  const p=press;
+  press=null;
+  if(!p||!event.cancelable)return;
+  event.preventDefault();
+  const t=event.changedTouches[0];
+  if(p.valid&&event.touches.length===0&&closeToStart(t,p)&&
+     p.button.contains(document.elementFromPoint(t.clientX,t.clientY)))p.button.click();
+},{passive:false});
+['left','right'].forEach((id,i)=>{
+  $(id).insertAdjacentHTML('afterbegin',mitten(i));
+  $(id).onclick=()=>switchTo(i);
+});
+$('complete').onclick=()=>{
+  if(count[side]===24) return;
+  count[side]++;paint();
+  if(count[side]===24) $('info').querySelector('h2').focus({preventScroll:true});
+};
+$('undo').onclick=()=>{if(count[side]>0){count[side]--;paint()}};
+$('other').onclick=()=>{switchTo(1-side);$(side?'right':'left').focus({preventScroll:true})};
+function choose(n){
+  draft=n;
+  [...$('numbers').children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===n)));
+  $('preview').textContent=n===24?hands[side]+' 배색 완성':'다음은 '+(n+1)+'단 · '+start(n+1);
+  $('save').textContent=n>0?n+'단까지 완료로 저장':'0단으로 저장';
+}
+for(let i=0;i<=24;i++){
+  const button=document.createElement('button');
+  button.textContent=i;
+  button.setAttribute('aria-label',i+'단 완료');
+  button.onclick=()=>choose(i);
+  $('numbers').append(button);
+}
+$('adjust').onclick=()=>{
+  $('editName').textContent=hands[side]+' 단수 수정';
+  choose(count[side]);
+  $('editor').showModal();
+};
+$('cancel').onclick=()=>$('editor').close();
+$('save').onclick=()=>{count[side]=draft;$('editor').close();paint()};
+document.querySelectorAll('dialog .close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+const markClass=c=>(isPeel(c)?'peel ':'blue ')+(c==='X'?'cross':'dot');
+$('showChart').onclick=()=>{
+  const now=count[side]+1;
+  $('chartName').textContent=hands[side]+' 전체 도안';
+  $('key').innerHTML=['.','X'].map(c=>'<i class="mark '+markClass(c)+'" role="img" aria-label="'+(c==='X'?'엑스':'점')+'"></i><span>'+yarn(isPeel(c))+'</span>').join('');
+  let html="";
+  for(let n=24;n>0;n--){
+    const current=n===now;
+    if(n===16||n===8) html+='<div aria-hidden="true"></div>';
+    html+='<div class="line'+(current?' now':'')+'" data-row="'+n+'" role="img" aria-label="'+(current?'지금 뜰 ':'')+n+'단. 오른쪽부터 '+spoken(n)+'">'+
+      [...readRow(n)].map(c=>'<i class="cell '+markClass(c)+'"></i>').join('')+'<span class="chartY">'+n+'</span></div>';
+  }
+  $('atlasRows').innerHTML=html;
+  $('atlasStatus').textContent=now>24?'24단 배색을 다 떴어요.':'지금 뜰 '+now+'단 · '+start(now);
+  $('atlas').showModal();
+  $('atlas').scrollTop=0;
+};
+$('atlasBack').onclick=()=>$('atlas').close();
+paint();
+</script>
+</body>
+</html>

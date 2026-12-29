@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#152e50">
+<title>귤등 손목토시 · 물목</title>
+<style>
+:root {
+  --night:#172f50; --blue:#244873; --orange:#ed722a; --rust:#a53d0d;
+  --paper:#fbf8ef; --milk:#fffef8; --thread:#d3cec1; --muted:#526278;
+  --edge:clamp(17px,5.35vw,27px);
+  --line:clamp(23px,3.38svh,34px);
+  --stripe:clamp(56px,7.7svh,72px);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR",system-ui,sans-serif;
+  color:var(--night); background:#e4e0d5;
+  font-synthesis:none; font-variant-numeric:tabular-nums;
+  -webkit-text-size-adjust:100%;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body,h1,h2,p,figure {margin:0}
+body {line-height:1.35;letter-spacing:-.035em;word-break:keep-all;overflow-wrap:anywhere}
+button {
+  color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;background:none;
+  border:0;padding:0;touch-action:manipulation;min-height:46px;
+  -webkit-tap-highlight-color:transparent; -webkit-user-select:none;user-select:none
+}
+button:disabled {cursor:default}
+button:focus-visible {outline:3px solid #ad480d;outline-offset:3px}
+button:not(#advance,#undoOne):active:not(:disabled),button[data-held] {filter:brightness(.92)}
+.action:focus-visible {outline-offset:-4px;border-radius:12px}
+svg {display:block; flex:none; pointer-events:none}
+.icon {width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.small {font-size:.875rem; font-weight:600; color:var(--muted)}
+.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#app {
+  container:kit / inline-size;background:var(--paper);max-width:500px;margin:0 auto;
+  min-height:100vh;min-height:100svh;display:flex;flex-direction:column
+}
+
+/* 바다와 마을 */
+.harbour {
+  position:relative;isolation:isolate;min-height:clamp(106px,15.4svh,150px);
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  padding:calc(12px + env(safe-area-inset-top)) var(--edge) 21px;
+  background:#172f50;color:#fff5d9
+}
+.coast {position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.shop {display:flex;align-items:center;gap:7px;font-size:.91rem;font-weight:700;letter-spacing:.12em}
+.shop svg {width:25px;height:24px;color:#ffab5b}
+h1 {display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;margin-top:4px;font-size:1rem}
+h1 strong {font-size:clamp(2.12rem,10.2vw,2.8rem);line-height:1.3;letter-spacing:-.07em;font-weight:800}
+h1 span {font-size:1rem;font-weight:600;letter-spacing:-.035em}
+main {flex:1;display:flex;flex-direction:column;padding:0 var(--edge)}
+.hands {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:clamp(10px,1.8svh,18px)}
+.hand {
+  position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);
+  align-items:center;column-gap:clamp(6px,2.2vw,12px);
+  padding:8px clamp(7px,2.8vw,14px);text-align:left;
+  min-height:clamp(75px,10.35svh,92px);
+  border-radius:15px;background:#eeeae0;box-shadow:inset 0 0 0 1px #dbd6ca
+}
+.hand[aria-pressed=true] {background:var(--milk);box-shadow:inset 0 0 0 2.5px var(--night)}
+.hand[aria-pressed=true]::after {
+  content:"";position:absolute;bottom:-7px;left:calc(50% - 8px);
+  border:solid transparent;border-width:8px 8px 0;border-top-color:var(--night)
+}
+.sleeve {width:clamp(43px,12vw,57px);height:auto}
+.hand-name {display:block;font-weight:800;font-size:1.075rem}
+.record {display:block;margin-top:3px;font-size:.84rem;color:var(--muted);font-weight:500;letter-spacing:-.02em}
+.record b {font-size:1rem;color:var(--night);font-weight:750}
+.track {position:relative;display:block;height:4px;background:#d6d3c9;border-radius:4px;margin-top:6px}
+.track i {display:block;height:100%;background:var(--blue);border-radius:4px}
+.track::after {
+  position:absolute;inset:0;content:"";background:linear-gradient(90deg,transparent 32.5%,var(--paper) 32.5% 34%,transparent 34% 66%,var(--paper) 66% 67.5%,transparent 67.5%)
+}
+.hand[data-done=true] .track i {background:var(--orange)}
+#working,#finished {flex:1;display:flex;flex-direction:column}
+#working {justify-content:space-evenly;gap:6px;padding:clamp(16px,2.5svh,25px) 0 9px}
+.cue {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 4px}
+#roundLabel {font-weight:700}
+#round {display:flex;align-items:baseline;gap:3px;font-weight:750;font-size:1.58rem;line-height:1.11}
+#round b {font-size:clamp(3rem,14.3vw,4.3rem);letter-spacing:-.057em;line-height:1.12;font-weight:800}
+.yarn {display:flex;align-items:center;gap:7px}
+.yarn .ball {color:var(--blue);width:clamp(54px,15.6vw,75px);height:auto}
+.yarn.tangerine .ball {color:var(--orange)}
+#start {font-size:clamp(1.35rem,6.1vw,1.8rem);font-weight:750;letter-spacing:-.055em}
+#start b {color:var(--blue);font-weight:800}
+.tangerine #start b {color:var(--rust)}
+#following {margin-top:4px;font-weight:500}
+#motif {display:block}
+.chart-title {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.chart-title p,.expand,.legend,.action,.row-key,.formula {display:flex;align-items:center;justify-content:center;gap:6px}
+.chart-title p {color:var(--muted);font-size:.91rem;font-weight:600}
+.chart-title p svg {width:23px}
+.expand {font-size:.92rem;font-weight:700;min-height:46px;padding:0 2px;gap:5px}
+.expand:active,#adjust:active,.action[data-held],.dismiss:active {background:#e6e3d8;border-radius:9px}
+.axis,.band {
+  display:grid;align-items:center;text-align:center;
+  grid-template-columns:clamp(29px,max(8.75vw,1.55em),54px) repeat(8,minmax(0,1fr))
+}
+.axis {min-height:24px;font-weight:600;color:var(--muted);letter-spacing:0}
+.axis span {font-size:.79rem}
+.axis span:last-child {color:var(--night);font-weight:800}
+.band {min-height:var(--line)}
+.band .index {font-size:.82rem;font-weight:600;color:var(--muted);letter-spacing:0;white-space:nowrap}
+.band .loop {color:var(--blue);width:100%;height:var(--line)}
+.band .ochre .loop {color:var(--orange)}
+#strip .band:not(.here) .loop {opacity:.62}
+#strip .here {
+  min-height:var(--stripe);background:var(--milk);box-shadow:0 0 0 2px var(--night);
+  border-radius:9px;margin:5px 0;position:relative
+}
+#strip .here .index {
+  display:grid;place-items:center;align-self:stretch;background:var(--night);color:var(--milk);
+  border-radius:7px 0 0 7px;font-size:1.05rem;font-weight:800
+}
+#strip .here .stitch {
+  align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1px;background:var(--blue);color:var(--milk);margin:3px 1.5px;
+  padding:3px 0 4px;border-radius:6px;font-size:.91rem;font-weight:750;line-height:1.28
+}
+#strip .here .ochre {background:#ff9c50;color:#562408}
+#strip .here .loop {width:85%;color:#ccd9e6;opacity:.92;height:calc(var(--stripe)*.42)}
+#strip .here .ochre .loop {color:#ad460d}
+.formula {min-height:33px;gap:6px;font-size:.94rem;color:var(--muted);flex-wrap:wrap}
+.formula b {font-weight:750;color:var(--night)}
+.formula .icon {color:var(--rust);width:20px;height:20px}
+.formula i {height:4px;width:4px;border-radius:50%;background:#aaa79e;margin:0 3px}
+
+/* 한 바퀴마다 같은 자리에서 */
+footer {padding:0 var(--edge) max(15px,env(safe-area-inset-bottom),2.45svh)}
+.edits {display:grid;grid-template-columns:1fr 1fr;align-items:center;position:relative;border-top:1px solid var(--thread);margin-bottom:9px}
+.edits::after {content:"";height:19px;width:1px;position:absolute;left:50%;background:var(--thread)}
+.action {font-weight:650;font-size:.96rem;min-height:clamp(50px,7svh,60px);padding:6px 2px}
+.action:disabled {color:#888d90}
+.primary {
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  position:relative;border-radius:17px;min-height:clamp(64px,8.85svh,82px);
+  background:var(--night);color:var(--milk);font-size:1.26rem;font-weight:750;padding:14px;width:100%
+}
+.primary::after {
+  content:"";position:absolute;inset:5px;border:1px dashed #92a0b0;border-radius:13px;pointer-events:none
+}
+.primary .icon {width:27px;height:27px;stroke:#ffac5e;stroke-width:2.4}
+.primary[data-held],#confirm:active:not(:disabled) {background:#0c2038;box-shadow:inset 0 3px 5px #061426}
+#advance[data-held] .icon {stroke:#ffd198}
+.primary:disabled {background:#e4e5dd;color:var(--muted)}
+.primary:disabled .icon {stroke:currentColor}
+.primary:disabled::after {border-color:#a4aaa3}
+#finished {text-align:center;align-items:center;justify-content:center;padding:12px 0;gap:10px}
+#finished h2 {font-size:1.6rem;letter-spacing:-.05em}
+#finishText {font-size:.98rem;color:var(--muted)}
+.award {width:min(86%,29svh);height:auto}
+#continue {min-height:48px;font-weight:750;background:#ffe2c3;border-radius:25px;padding:8px 22px;display:flex;align-items:center;gap:6px}
+
+/* 도안과 단수 선택 */
+dialog {
+  margin:auto;padding:0;border:none;background:var(--paper);color:var(--night);
+  width:min(100%,500px);max-width:100%;max-height:100%;max-height:100dvh;overscroll-behavior:contain
+}
+dialog::backdrop {background:rgb(12 29 47 / .54)}
+body:has(dialog[open]) {overflow:hidden}
+.sheet {padding:12px var(--edge) max(20px,env(safe-area-inset-bottom))}
+.sheet-title {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sheet h2 {font-weight:750;font-size:1.34rem;letter-spacing:-.05em}
+.dismiss {display:grid;place-items:center;width:48px;min-height:48px;flex:none}
+.dismiss .icon {width:25px;height:25px}
+#map {height:100%;height:100dvh;--orange:#d95b19}
+#map .sheet-title {position:sticky;top:0;z-index:2;background:var(--paper)}
+#map .sheet {min-height:100%;display:flex;flex-direction:column;gap:7px;justify-content:space-evenly;padding-top:max(10px,env(safe-area-inset-top))}
+.legend {justify-content:space-between;flex-wrap:wrap;font-size:.91rem;font-weight:650}
+.row-key {gap:3px}
+.row-key .loop {width:21px;height:21px;color:var(--blue)}
+.row-key .ochre {color:var(--orange)}
+#mapStatus {color:var(--rust)}
+#allRows {--line:clamp(19px,calc((100svh - 235px) / 24),32px)}
+#allRows .band {position:relative}
+#allRows .loop {max-width:34px;margin:auto}
+#allRows .here {background:#ffead4;outline:2px solid var(--night);border-radius:5px;z-index:1}
+#allRows .here .index {background:var(--night);align-self:stretch;display:grid;place-items:center;border-radius:4px 0 0 4px;color:white}
+#allRows .band:nth-child(8n+9) {margin-top:9px}
+#allRows .band:nth-child(8n+9)::before {content:"";position:absolute;top:-5px;left:0;right:0;border-top:1px dashed #afa794}
+#map .guide {text-align:center;font-size:.9rem;color:var(--muted);line-height:1.7}
+/* 창을 닫은 뒤 같은 자리를 눌러도 단이 넘어가지 않도록 기록 버튼과 어긋나게 놓는다. */
+#edit {
+  margin:auto;inset:0 0 15svh;width:min(calc(100% - 24px),456px);
+  max-height:85svh;border-radius:22px
+}
+#edit .small {line-height:1.65}
+#choices {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:20px 0}
+.choice {border:1px solid var(--thread);background:var(--milk);border-radius:11px;font-size:1.065rem;font-weight:600;padding:8px 0}
+.choice[aria-current=true] {border:2px solid var(--night)}
+.choice[aria-pressed=true] {background:var(--night);color:var(--milk);border-color:var(--night)}
+#preview {display:block;text-align:center;padding:13px 7px;background:#f0ebdf;border-radius:13px;line-height:1.55}
+#preview strong {font-size:1.06rem}
+#preview span {display:block;color:var(--muted);font-size:.93rem;margin-top:3px}
+.decision {display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:18px}
+.decision button {min-height:58px;font-size:1.05rem;font-weight:700}
+#cancel {border:1px solid #bcb8ab;border-radius:15px}
+@container kit (max-width:17em) {
+  .hand {grid-template-columns:minmax(0,1fr);text-align:center;padding:10px 7px}
+  .hand .sleeve {display:none}
+  .record {line-height:1.4}
+  .hand-name {white-space:nowrap}
+  .action {flex-direction:column;line-height:1.3;padding:10px 3px;gap:4px}
+  h1 {display:block;text-shadow:0 1px 4px #10233b}
+  h1 span {display:block}
+}
+@media (max-width:335px) {
+  .hand {grid-template-columns:1fr;text-align:center}
+  .hand .sleeve {display:none}
+  .yarn .ball {width:42px}
+  #start {font-size:1.18rem}
+  .edits {gap:6px}
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+  <symbol id="ply" viewBox="0 0 32 30" preserveAspectRatio="none">
+    <path d="M1 1C10 -1 14 6 15 17C15 22 16 25 16 29C4 26 3 15 1 1M31 1C22 -1 18 6 17 17C17 22 16 25 16 29C28 26 29 15 31 1" fill="currentColor"/>
+    <path d="M1 1C5 11 4 23 16 29C6 28 3 22 2 14ZM31 1C27 11 28 23 16 29C26 28 29 22 30 14Z" fill="#160d10" opacity=".18"/>
+    <path d="M3 2C9 8 6 17 14 25M9 4Q12 10 13 19M29 2C23 8 26 17 18 25M23 4Q20 10 19 19" stroke="#fff9ee" fill="none" stroke-linecap="round" stroke-width="1.5" opacity=".35"/>
+    <path d="M2 10Q6 9 9 5M4 17Q11 14 13 10M7 24Q14 21 15 18M30 10Q26 9 23 5M28 17Q21 14 19 10M25 24Q18 21 17 18" stroke="#fff4ea" fill="none" stroke-linecap="round" stroke-width="1" opacity=".32"/>
+  </symbol>
+  <symbol id="orb" viewBox="0 0 75 74">
+    <path d="M48 53C46 60 36 62 25 61C9 60 9 69 21 68C30 68 32 61 42 61C50 61 55 68 66 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+    <circle cx="35" cy="32" r="28.5" fill="currentColor"/>
+    <g fill="none" stroke="#fff8e9" stroke-linecap="round">
+      <path d="M8 39Q19 10 49 9M10 44Q24 16 54 13M13 48Q32 21 57 17M20 53Q20 40 15 36M26 56Q25 41 18 32M32 58Q33 42 22 28M39 58Q40 40 27 25M37 33Q50 40 60 34M39 39Q53 44 59 40M41 45Q52 48 56 46M39 29Q53 35 60 28M44 25Q54 29 59 23M13 20L25 8M9 29Q16 15 33 7" stroke-width="2.25" opacity=".8"/>
+      <path d="M42 52L50 52M23 16L29 10" stroke-width="1.8" opacity=".6"/>
+    </g>
+  </symbol>
+  <symbol id="spark" viewBox="0 0 12 16"><path fill="currentColor" d="M6 0Q6 7 12 8Q6 9 6 16Q5 9 0 8Q5 7 6 0"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9H21M3 15H21M9 3V21M15 3V21"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M22 12H2M9 5L2 12L9 19"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="M4 12L10 18L21 6"/></symbol>
+  <symbol id="undo" viewBox="0 0 24 24"><path d="M4 10A8.5 8.5 0 1 1 6 18M4 4V10H10"/></symbol>
+  <symbol id="pencil" viewBox="0 0 24 24"><path d="M4 15L16 3Q17 2 18 3L21 6Q22 7 21 8L9 20L3 21ZM14 5L19 10M4 15L9 20"/></symbol>
+  <symbol id="repeat" viewBox="0 0 24 24"><path d="M3 10V9Q3 6 6 6H20L17 3M20 6L17 9M21 14V15Q21 18 18 18H4L7 21M4 18L7 15"/></symbol>
+</defs>
+</svg>
+<div id="app">
+  <header class="harbour">
+    <svg class="coast" aria-hidden="true" viewBox="0 0 390 124" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+          <stop stop-color="#122944"/><stop offset="1" stop-color="#24486e"/>
+        </linearGradient>
+        <linearGradient id="water" x2="0" y2="1">
+          <stop stop-color="#335a7e"/><stop offset="1" stop-color="#132d4c"/>
+        </linearGradient>
+        <radialGradient id="glow">
+          <stop stop-color="#ffc777" stop-opacity=".5"/><stop offset="1" stop-color="#ed9240" stop-opacity="0"/>
+        </radialGradient>
+        <g id="pine">
+          <path d="M1 26L5 18H2L6 11H4L9 0L14 12H12L17 19H14L18 26Z" fill="#0e243d"/>
+          <path d="M6 11L9 3L12 11L9 9L7 12M4 17L8 12L7 16L10 16L6 18" fill="#9eb4c3"/>
+        </g>
+      </defs>
+      <path fill="url(#sky)" d="M0 0H390V124H0Z"/>
+      <g fill="#efddbc">
+        <circle cx="102" cy="13" r=".8"/><circle cx="135" cy="32" r=".9"/><circle cx="171" cy="12" r=".65"/>
+        <circle cx="198" cy="46" r=".8"/><circle cx="221" cy="7" r=".85"/><circle cx="257" cy="32" r="1"/>
+        <circle cx="279" cy="20" r=".7"/><circle cx="313" cy="12" r="1"/><circle cx="370" cy="28" r="1"/>
+        <circle cx="240" cy="39" r=".6"/><circle cx="160" cy="45" r=".6"/><circle cx="391" cy="13" r="1.5"/>
+      </g>
+      <g color="#ffcf8b">
+        <use href="#spark" x="145" y="15" width="6" height="8"/>
+        <use href="#spark" x="179" y="33" width="4" height="6"/>
+        <use href="#spark" x="243" y="13" width="5" height="7"/>
+        <use href="#spark" x="293" y="25" width="7" height="10"/>
+        <use href="#spark" x="355" y="8" width="5" height="7"/>
+      </g>
+      <circle cx="213" cy="30" r="28" fill="url(#glow)" opacity=".55"/>
+      <path d="M221 17A14 14 0 1 0 227 38A13 13 0 0 1 221 17Z" fill="#ffcc82"/>
+      <path d="M166 77L195 61L205 63L214 60L228 67L254 50L281 56L297 50L323 59L345 53L377 41L390 43V88H165Z" fill="#365477"/>
+      <path d="M169 81L194 74Q218 69 238 77L280 70L330 81V89H169Z" fill="#203c5c"/>
+      <path d="M0 92L55 96L105 93L135 88L169 86L213 83L390 83V124H0Z" fill="url(#water)"/>
+      <g stroke-linecap="round" fill="none" stroke="#7290a7" opacity=".65">
+        <path d="M13 100H27M32 100H55M60 103H79M114 99H131M142 94H166M157 99H164M175 90H200M189 94H194M217 87H242M222 105H237M274 99H296M310 105H343M354 111H374"/>
+        <path d="M0 109H14M83 106H105M111 109H119M145 107H173M197 109H215M230 99H255M303 110H310M383 105H390" stroke-width="1.6"/>
+      </g>
+      <g fill="#0e2138">
+        <path d="M228 85Q238 78 257 76L281 69L295 70L312 61L329 61L348 64L366 57L391 64V94L356 90L332 92L314 89L292 91L271 87L243 88Z"/>
+      </g>
+      <path d="M234 82Q249 72 265 76Q284 63 300 68L334 58L359 63L390 55V67L348 69L337 64L310 70L286 71L272 79Z" fill="#b5c6d3"/>
+      <use href="#pine" transform="translate(366 32) scale(1.15)"/>
+      <use href="#pine" transform="translate(380 38) scale(1.35)"/>
+      <use href="#pine" transform="translate(354 46) scale(.83)"/>
+      <use href="#pine" transform="translate(304 45) scale(.82)"/>
+      <path d="M333 31L279 35L290 50L334 35" fill="#ffde9d" opacity=".15"/>
+      <g>
+        <path d="M329 40L344 40L349 72L325 72Z" fill="#f4e7cb"/>
+        <path d="M340 41L344 40L349 72H342Z" fill="#96a7ad"/>
+        <path d="M328 48H345L346 56H327Z" fill="#dc602a"/>
+        <path d="M342 48H345L346 56H343Z" fill="#b74420"/>
+        <path d="M327 37H347L345 42H329Z" fill="#102743"/>
+        <path d="M330 27H344V38H330Z" fill="#192941"/>
+        <path d="M332 29H337V36H332ZM338 29H342V36H338Z" fill="#ffbf55"/>
+        <path d="M326 27L337 19L348 27Z" fill="#f07736"/>
+        <path d="M337 20V15" stroke="#ffe8c0" stroke-width="1.4"/>
+        <circle cx="337" cy="32" r="16" fill="url(#glow)"/>
+        <path d="M334 70V64A2.4 2.4 0 0 1 339 64V70Z" fill="#1b3351"/>
+      </g>
+      <g>
+        <path d="M245 67L257 58L271 68V83H245Z" fill="#ba5930"/>
+        <path d="M257 58H269L282 68V83H271V68Z" fill="#854535"/>
+        <path d="M241 69L256 56L269 55L284 68L271 69L257 60L245 69Z" fill="#e3e3d7"/>
+        <path d="M249 71H254V77H249ZM258 70H263V77H258ZM274 72H278V77H274Z" fill="#ffd780"/>
+        <path d="M284 58L297 48L311 58V82H284Z" fill="#eddbb8"/>
+        <path d="M297 49H311L322 59V81H310V59Z" fill="#957866"/>
+        <path d="M281 59L296 45L311 46L325 59L310 60L297 49L284 61Z" fill="#cb5f2a"/>
+        <path d="M282 58L296 44L311 45L317 50L297 48L284 60Z" fill="#ede6cf"/>
+        <path d="M287 62H292V70H287ZM294 62H299V70H294ZM313 62H318V69H313Z" fill="#ffae47"/>
+        <path d="M302 75V63H307V75" fill="#633f37"/>
+        <path d="M268 66L282 56L294 66V83H268Z" fill="#334760"/>
+        <path d="M282 57H290L303 67V82H294V67Z" fill="#24364b"/>
+        <path d="M265 67L281 54L290 55L304 67H293L282 58L269 68Z" fill="#dce3de"/>
+        <path d="M272 70H277V76H272ZM285 70H290V76H285ZM296 70H300V76H296Z" fill="#ffbf63"/>
+        <circle cx="274" cy="73" r="11" fill="url(#glow)"/>
+        <circle cx="287" cy="73" r="11" fill="url(#glow)"/>
+      </g>
+      <use href="#pine" transform="translate(236 61) scale(.83)"/>
+      <use href="#pine" transform="translate(311 56) scale(.88)"/>
+      <use href="#pine" transform="translate(352 49) scale(1.28)"/>
+      <use href="#pine" transform="translate(372 54) scale(1.44)"/>
+      <path d="M230 84L251 79L270 81L284 78L300 80L331 71L348 74L360 82L389 80V89L358 88L348 83L327 81L315 86L287 84L272 86L254 83Z" fill="#172b42"/>
+      <path d="M235 83L252 79L262 80L269 82L253 81ZM274 80L286 77L302 78L308 76L305 80L288 79ZM319 74L335 69L348 71L354 75L339 72L328 74Z" fill="#c1d2dc"/>
+      <g stroke="#ffbc69" stroke-linecap="round" fill="none">
+        <path d="M202 86H216M199 89H210M214 89H219M206 92H216M201 96H221M206 100H211M212 103H216"/>
+        <path d="M252 90H260M249 93H257M255 96H262M276 92H291M280 95H288M272 98H282M285 102H290M282 106H285M332 95H341M329 98H336M336 101H344" opacity=".83" stroke-width="1.4"/>
+      </g>
+      <path d="M0 116Q31 111 64 116T131 116T195 116T260 116T325 116T390 116V124H0Z" fill="#fbf8ef"/>
+    </svg>
+    <div class="shop">
+      <svg aria-hidden="true" viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2">
+        <path d="M4 10A10 10 0 0 1 24 10M7 10Q10 5 17 3M13 10Q15 7 21 6M18 10L22 9"/>
+        <path d="M1 14Q4 11 7 14T13 14T20 14T27 14M1 19Q4 16 7 19T13 19T20 19T27 19"/>
+      </svg>물목
+    </div>
+    <h1><strong>귤등</strong><span>손목토시</span></h1>
+  </header>
+
+  <main>
+    <nav class="hands" aria-label="이어서 뜰 손">
+      <button class="hand" aria-pressed="true" type="button">
+        <svg class="sleeve" aria-hidden="true" viewBox="0 0 60 72"><use href="#leftCuff"/></svg>
+        <span><span class="hand-name">왼손</span><span class="record"></span><span class="track"><i></i></span></span>
+      </button>
+      <button class="hand" aria-pressed="false" type="button">
+        <svg class="sleeve" aria-hidden="true" viewBox="0 0 60 72"><use href="#rightCuff"/></svg>
+        <span><span class="hand-name">오른손</span><span class="record"></span><span class="track"><i></i></span></span>
+      </button>
+    </nav>
+    <section id="working" aria-labelledby="roundLabel">
+      <div class="cue">
+        <div>
+          <p class="small" id="roundLabel"></p>
+          <h2 id="round"><b id="num"></b>단</h2>
+        </div>
+        <div class="yarn">
+          <svg aria-hidden="true" class="ball" viewBox="0 0 75 74"><use href="#orb"/></svg>
+          <div><p id="start"></p><p class="small" id="following"></p></div>
+        </div>
+      </div>
+      <figure id="motif" aria-label="지금 뜰 단과 앞뒤 도안">
+        <figcaption class="chart-title">
+          <p><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>오른쪽부터 왼쪽으로</p>
+          <button class="expand" aria-haspopup="dialog" type="button"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg>전체 도안</button>
+        </figcaption>
+        <div class="axis" aria-hidden="true"></div>
+        <div id="strip"></div>
+      </figure>
+      <p class="formula">
+        <svg class="icon" aria-hidden="true"><use href="#repeat"/></svg>
+        <b>8코씩 5번</b><i></i>한 바퀴 40코
+      </p>
+    </section>
+    <section id="finished" hidden aria-labelledby="finishTitle">
+      <svg class="award" aria-hidden="true" viewBox="0 0 238 125">
+        <ellipse cx="119" cy="114" rx="82" ry="6" fill="#e8e3d6"/>
+        <g color="#eb752e">
+          <use href="#spark" x="17" y="57" width="16" height="22"/>
+          <use href="#spark" x="34" y="40" width="9" height="13"/>
+          <use href="#spark" x="112" y="0" width="15" height="20"/>
+          <use href="#spark" x="201" y="23" width="15" height="21"/>
+          <use href="#spark" x="192" y="68" width="12" height="18"/>
+        </g>
+        <g id="pairArt"></g>
+      </svg>
+      <h2 id="finishTitle"></h2>
+      <p id="finishText"></p>
+      <button id="continue" type="button"><span></span><svg class="icon" aria-hidden="true" style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+      <button class="expand" aria-haspopup="dialog" type="button"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg><span></span></button>
+    </section>
+  </main>
+
+  <footer>
+    <div class="edits">
+      <button id="undoOne" class="action" type="button"><svg class="icon" aria-hidden="true"><use href="#undo"/></svg>한 단 되돌리기</button>
+      <button id="adjust" class="action" aria-haspopup="dialog" type="button"><svg class="icon" aria-hidden="true"><use href="#pencil"/></svg>단수 수정</button>
+    </div>
+    <button type="button" class="primary" id="advance"><svg class="icon" aria-hidden="true"><use href="#tick"/></svg><span></span></button>
+  </footer>
+  <p class="sr" id="status" role="status" aria-atomic="true"></p>
+</div>
+
+<dialog id="map" aria-labelledby="mapTitle">
+  <div class="sheet">
+    <div class="sheet-title">
+      <h2 id="mapTitle"></h2>
+      <button type="button" class="dismiss" aria-label="전체 도안 닫기" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="legend">
+      <span class="row-key"><svg class="loop" aria-hidden="true"><use href="#ply"/></svg>쪽빛</span>
+      <span class="row-key"><svg class="loop ochre" aria-hidden="true"><use href="#ply"/></svg>귤빛</span>
+      <strong id="mapStatus"></strong>
+    </div>
+    <figure aria-label="아래에서 위로 24단 배색 도안">
+      <div class="axis" aria-hidden="true"></div>
+      <div id="allRows"></div>
+    </figure>
+    <p class="guide">아래에서 위로 8단씩 3번<br>매 단 오른쪽부터 8코씩 5번 · 총 40코</p>
+  </div>
+</dialog>
+
+<dialog id="edit" aria-labelledby="editTitle" aria-describedby="editGuide">
+  <div class="sheet">
+    <div class="sheet-title">
+      <h2 id="editTitle"></h2>
+      <button type="button" class="dismiss" aria-label="수정 취소하고 닫기" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <p id="editGuide" class="small">마지막으로 다 뜬 단을 고르세요.<br>처음부터 뜨려면 0을 고르세요.</p>
+    <div id="choices" role="group" aria-label="완료한 단수"></div>
+    <output id="preview" aria-live="polite"></output>
+    <div class="decision">
+      <button type="button" id="cancel">취소</button>
+      <button type="button" class="primary" id="confirm" disabled>단수 변경</button>
+    </div>
+  </div>
+</dialog>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const hands = Array.from(document.querySelectorAll('.hand'));
+const names = ['왼손','오른손'];
+const colors = ['쪽빛','귤빛'];
+const motif = [
+  '.XXX...X',
+  'X...X.X.',
+  'X.X..X..',
+  'X...X..X',
+  '.XXX..X.',
+  '..X..X.X',
+  '.X..X...',
+  'X..X..X.'
+];
+const last = motif.length * 3;
+const done = [7,15];
+let side = 0;
+let draft = 0;
+
+// 겉면에서 본 코의 순서. 바늘로 뜰 때는 맨 오른쪽부터 읽는다.
+function stitches(hand, round) {
+  return Array.from(motif[(round-1) % motif.length], ch => Number((ch === 'X') !== (hand === 1)));
+}
+function sequence(hand, round) {
+  const runs = [];
+  for (const color of stitches(hand,round).reverse()) {
+    const previous = runs[runs.length-1];
+    if (previous && previous.color === color) previous.n++;
+    else runs.push({color,n:1});
+  }
+  return runs;
+}
+function describe(run) {
+  return colors[run.color] + ' ' + run.n + '코';
+}
+
+function cuff(hand) {
+  const id = hand ? 'rightCuff' : 'leftCuff';
+  const base = hand ? '#ea732d' : '#23456e';
+  const shade = hand ? '#ae471b' : '#112b4b';
+  const rib = hand ? '#ffc181' : '#7198bb';
+  const shape = hand ? 'translate(60 0) scale(-1 1)' : '';
+  let rows = '';
+  for (let r=8;r>=1;r--) {
+    stitches(hand,r).forEach((color,col) => {
+      const c = color ? '#ff9c44' : '#193a62';
+      rows += '<path d="M' + ((hand?16.2:9.2)+4.35*col) + ' ' + (16.6+(8-r)*4.82) +
+        'l1.13 3.15l1.12 -3.15" stroke="' + c + '" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none"/>';
+    });
+  }
+  let ribbing = '';
+  for (let k=0;k<9;k++) {
+    const x=10+4*k;
+    ribbing += '<path d="M' + x + ' 7v6M' + x + ' 57v7" stroke="' + rib + '" stroke-width="2" stroke-linecap="round"/>';
+  }
+  return '<symbol id="' + id + '" viewBox="0 0 60 72">' +
+    '<g transform="rotate(' + (hand?9:-9) + ' 30 36)"><g transform="' + shape + '">' +
+    '<path d="M7 7Q7 4 10 4H43Q46 4 46 7L45 26L50 20Q52 18 54 21L58 27Q59 29 57 32L45 46L46 64Q46 67 43 67H9Q6 67 6 64L7 47L6 26Z" fill="' + base + '" stroke="' + shade + '" stroke-width="1.6"/>' +
+    '<path d="M47 26L54 32M46 32L51 37M8 15H44M8 55H44" fill="none" stroke="' + shade + '" stroke-width="1.5"/>' +
+    ribbing + '</g>' + rows + '</g></symbol>';
+}
+$('svg defs').insertAdjacentHTML('beforeend',cuff(0)+cuff(1));
+
+document.querySelectorAll('.axis').forEach(axis=>{
+  axis.innerHTML = '<span>단</span>' + [8,7,6,5,4,3,2,1].map(n=>'<span>' + n + '</span>').join('');
+});
+function band(r, full=false) {
+  const here = r===done[side]+1;
+  const pending = here ? '지금 뜰 ' : '';
+  const label = pending + r + '단, 오른쪽부터 ' + sequence(side,r).map(describe).join(', ') + '를 다섯 번';
+  const cells = stitches(side,r).map(color => {
+    const text = here && !full ? colors[color][0] : '';
+    return '<span class="stitch' + (color?' ochre':'') + '"><svg class="loop" aria-hidden="true"><use href="#ply"/></svg>' + text + '</span>';
+  }).join('');
+  return '<div role="img" aria-label="' + label + '" class="band' + (here?' here':'') +
+    '"><span class="index">' + r + '</span>' + cells + '</div>';
+}
+
+function showWork(round) {
+  const [start,following] = sequence(side,round);
+  $('#roundLabel').textContent = names[side] + ' · 지금 뜰 단';
+  $('#num').textContent = round;
+  $('.yarn').classList.toggle('tangerine',!!start.color);
+  $('#start').innerHTML = '<b>' + colors[start.color] + '</b> ' + start.n + '코부터';
+  $('#following').textContent = '이어서 ' + describe(following);
+  const top = Math.max(5, Math.min(round+2,last));
+  $('#strip').innerHTML = Array.from({length:5},(_,i)=>band(top-i)).join('');
+  $('#advance span').textContent = round + '단 완료';
+  $('#advance').setAttribute('aria-label',names[side] + ' ' + round + '단 완료');
+  $('#status').textContent = names[side] + ' ' + done[side] + '단까지 완료. ' +
+    round + '단은 ' + describe(start) + '부터, 이어서 ' + describe(following);
+}
+function showFinish() {
+  const other = 1-side;
+  const pair = done[other]===last;
+  $('#pairArt').innerHTML = pair
+    ? '<use href="#leftCuff" x="40" y="13" width="89" height="107"/><use href="#rightCuff" x="109" y="13" width="89" height="107"/>'
+    : '<use href="' + (side?'#rightCuff':'#leftCuff') + '" x="75" y="13" width="89" height="107"/>';
+  $('#finishTitle').textContent = pair ? '귤등 한 쌍 완성!' : names[side] + ' 배색 완성!';
+  $('#finishText').textContent = pair ? '양손 모두 배색 24단을 떴어요.' : names[side] + ' 배색 24단을 모두 떴어요.';
+  $('#continue').hidden = pair;
+  $('#continue span').textContent = pair ? '' : names[other] + ' ' + (done[other]+1) + '단 이어 뜨기';
+  $('#finished .expand span').textContent = names[side] + ' 전체 도안';
+  $('#advance span').textContent = names[side] + ' 24단 완료';
+  $('#advance').removeAttribute('aria-label');
+  $('#status').textContent = $('#finishTitle').textContent + ' ' + $('#finishText').textContent;
+}
+let revision = 0;
+function render() {
+  revision++;
+  document.querySelectorAll('[data-held]').forEach(b=>b.removeAttribute('data-held'));
+  hands.forEach((button,h)=>{
+    const complete = done[h]===last;
+    button.setAttribute('aria-pressed',String(side===h));
+    button.setAttribute('aria-label',names[h] + ' ' + done[h] + '단 완료, 총 24단');
+    button.dataset.done = String(complete);
+    button.querySelector('.record').innerHTML = '<b>' + done[h] + '</b>' + (complete?'단 완료':'/24단 완료');
+    button.querySelector('.track i').style.width = (100*done[h]/last) + '%';
+  });
+  const complete = done[side]===last;
+  $('#working').hidden = complete;
+  $('#finished').hidden = !complete;
+  $('#advance').disabled = complete;
+  $('#undoOne').disabled = done[side]===0;
+  $('#undoOne').setAttribute('aria-label',names[side] + ' 한 단 되돌리기');
+  $('#adjust').setAttribute('aria-label',names[side] + ' 단수 수정');
+  if (complete) showFinish();
+  else showWork(done[side]+1);
+}
+hands.forEach((button,h)=>button.addEventListener('click',()=>{
+  side=h;
+  render();
+}));
+// 값은 기본 클릭으로만 반영한다. 누르는 중 손이나 단수가 바뀐 경우 그 입력은 폐기한다.
+for (const button of [$('#advance'),$('#undoOne')]) {
+  let press;
+  const clear = () => button.removeAttribute('data-held');
+  button.addEventListener('pointerdown',event=>{
+    if (!event.isPrimary || event.button!==0 || button.disabled) return;
+    press = {id:event.pointerId,revision};
+    button.setAttribute('data-held','');
+  });
+  button.addEventListener('pointerleave',clear);
+  document.addEventListener('pointerup',event=>{
+    if (press && event.pointerId===press.id) clear();
+  });
+  document.addEventListener('pointercancel',event=>{
+    if (press && event.pointerId===press.id) {
+      clear();
+      press = null;
+    }
+  });
+  window.addEventListener('blur',clear);
+  button.addEventListener('click',event=>{
+    if (event.detail===0 || !press) return;
+    if (press.revision!==revision) event.stopImmediatePropagation();
+    press=null;
+    clear();
+  },true);
+}
+$('#advance').addEventListener('click',()=>{
+  if (done[side]>=last) return;
+  const focus = $('#advance').matches(':focus-visible');
+  done[side]++;
+  render();
+  if (focus && done[side]===last) {
+    const target = $('#continue').hidden ? hands[side] : $('#continue');
+    target.focus({preventScroll:true});
+  }
+});
+$('#undoOne').addEventListener('click',()=>{
+  if (done[side]===0) return;
+  const focus = $('#undoOne').matches(':focus-visible');
+  done[side]--;
+  render();
+  if (focus && done[side]===0) $('#adjust').focus({preventScroll:true});
+});
+$('#continue').addEventListener('click',()=>{
+  side=1-side;
+  render();
+  hands[side].focus({preventScroll:true});
+});
+
+const map=$('#map'), edit=$('#edit');
+document.querySelectorAll('.expand').forEach(button=>button.addEventListener('click',()=>{
+  $('#mapTitle').textContent = names[side] + ' 전체 도안';
+  $('#mapStatus').textContent = done[side]===last ? '24단 완료' : '지금 뜰 단 · ' + (done[side]+1) + '단';
+  $('#allRows').innerHTML = Array.from({length:last},(_,i)=>band(last-i,true)).join('');
+  map.showModal();
+  map.scrollTop=0;
+}));
+document.querySelectorAll('.dismiss').forEach(button=>button.addEventListener('click',()=>button.closest('dialog').close()));
+function updatePreview() {
+  const changed = draft!==done[side];
+  const summary = changed ? done[side] + '단 → ' + draft + '단 완료' : '현재 ' + draft + '단 완료';
+  const resume = draft===last
+    ? (done[1-side]===last?'두 짝 모두 배색 완성':'이 손의 배색 완성')
+    : (draft+1) + '단부터 · ' + describe(sequence(side,draft+1)[0]) + '로 시작';
+  $('#preview').innerHTML = '<strong>' + summary + '</strong><span>' + resume + '</span>';
+  $('#confirm').disabled = !changed;
+  $('#confirm').textContent = changed ? draft + '단으로 변경' : '단수 변경';
+  Array.from($('#choices').children).forEach((button,n)=>{
+    button.setAttribute('aria-pressed',String(n===draft));
+    button.setAttribute('aria-current',String(n===done[side]));
+  });
+}
+for(let n=0;n<=last;n++) {
+  const button = document.createElement('button');
+  button.type='button';
+  button.className='choice';
+  button.textContent=n;
+  button.setAttribute('aria-label',n + '단 완료');
+  button.addEventListener('click',()=>{draft=n;updatePreview()});
+  $('#choices').append(button);
+}
+$('#adjust').addEventListener('click',()=>{
+  draft=done[side];
+  $('#editTitle').textContent=names[side] + ' 단수 수정';
+  updatePreview();
+  edit.showModal();
+  edit.scrollTop=0;
+});
+$('#cancel').addEventListener('click',()=>edit.close());
+$('#confirm').addEventListener('click',()=>{
+  if (!edit.open) return;
+  done[side]=draft;
+  edit.close();
+  render();
+});
+document.addEventListener('keydown',event=>{
+  if (event.repeat && (event.key==='Enter' || event.key===' ') && event.target.closest('button')) event.preventDefault();
+});
+render();
+</script>
+</body>
+</html>
