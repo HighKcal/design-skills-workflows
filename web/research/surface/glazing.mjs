@@ -72,7 +72,7 @@ export function assertStudio(got,colors,part,bench) {
   assert.ok(got.art.every(x=>x[3]===255))
 }
 
-export async function takeSheet(page,watch,colors,{list=false,viaKey=false,opened=false}={}) {
+export async function receive(page,watch,colors,{list=false,viaKey=false,opened=false}={}) {
   if(!opened)await page.locator('#view').click()
   await settle(page)
   const picture=page.locator('#picture')
@@ -103,9 +103,14 @@ export async function takeSheet(page,watch,colors,{list=false,viaKey=false,opene
   assert.ok(bytes.equals(Buffer.from(source.split(',')[1],'base64')))
   const file=await inspect(page,bytes)
   assert.deepEqual([file.width,file.height],[1080,1540])
-  assert.deepEqual(file.chips,colors.map(i=>[...rgb[i],255]))
   await page.keyboard.press('Escape')
   await settle(page)
   assert.equal(await page.evaluate(()=>document.activeElement.id),'view')
   return {bytes,file}
+}
+
+export async function takeSheet(page,watch,colors,options) {
+  const received=await receive(page,watch,colors,options)
+  assert.deepEqual(received.file.chips,colors.map(i=>[...rgb[i],255]))
+  return received
 }

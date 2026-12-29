@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-29 08:05 UTC. **web/ · 0006 종료 hold.** 채택판과 배포본은 없다.
+2026-12-29 08:17 UTC. **web/ · 0006 종료 hold.** 채택판과 배포본은 없다.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition,weekend}.test.mjs
 ```
 
-**재개 지점** `./with-env node --test tests/afterglow.test.mjs` 후 `./with-env node work/surface/main/fitInk.mjs`. PNG 칩과 그림을 나눠 검증할 실험 및 잘못된 배정·문구 대조 검증을 작성한다. 손·키와 두 햇살, 소재, 배부표, 시각 검토 방법을 재현해 다음 후보에 반영한다. 0006 보류, 채택판 없음.
+**재개 지점** `work/surface/glass-material/sample` 및 `work/surface/main/fishMeasure.mjs`를 확인한다. 단색과 질감 모두 실제 페이지로 열어 두 기준의 한계를 교차 확인한다. `work/surface/{key-probe,review-design,editorial-entry}`의 결과를 따로 검산해 다음 제작 스킬과 평가 방법에 적용한다. 회차 0006 보류, 채택판 없음.
 
 ## 결정과 근거
 
@@ -106,3 +106,5 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - `work/surface/main/afterglow/` 창가·작업대·PNG 첫 시연. `preview-{ZI4gBj,PSlKNi,x1s7uD}`는 수정 전. `preview-{ClDEQq,hhsulF,4DVwOA}`는 모바일 취소 위치와 유리 선, 확대 배경과 저장표 크기를 수정한 뒤. 독립 사본 afterglow-moves, editorial-entry와 glass-material 작업 중. room-sort 도착.
 - `work/surface/main/{shape1,cast2}` 고정. 첫 견본에서 여섯 칸 이동해 같은 색으로 맞춘 `glassKeys-{0MrVac,GLvP5X,988QX8}` 900장면 각각 이름·선 잘림 75→14→0건. `glassFree-mIimPN` 키보드 뒤 직접 이동. `reentry-Am8rdm` 새 문서 36회 돌아왔고 색 유지. `glassInk-GwNJjK` PNG 24개 일치, 단순 색 거리 288중 36칸 오인. `glassChart-wyZPkA` 재검산 중.
 - [볕그림](research/surface/afterglow.md)의 게시 대상 코드는 `research/surface/afterglow/`다. `work/surface/afterglow-moves` 사본의 두 햇살 문제를 창가에서 `preview-{M88FV3,ZCA8I7}`로 재현했다. `roomFit-{8VQpmC,0AmKvF,CnoT92,02YHlO,6hkBXL,LsIbum}`에서 초기 확대·가림 경고 126/612, 조건을 추가한 현재 소스의 창·조합표 검사 경고 0/666. `./with-env node --test tests/afterglow.test.mjs` 13개 통과, 수신 PNG 30개. glass-material과 afterglow-moves 완료. editorial-entry와 key-probe 진행.
+- d5fba03 원격 반영. `research/surface/tints.mjs`는 받은 PNG에서 두 기준과 견본 12색, 표 글자 획을 따로 대조한다. 초기 원배정의 오류 주입 다섯 가지는 `work/surface/main/crossInk-Yjc2Oq`. `./with-env node --test tests/tints.test.mjs tests/afterglow.test.mjs` 18개 통과. 폭·프로토콜 두 쌍의 전체 배정은 `work/tints-yaKv2G` 생성 중. `work/surface/glass-material/sample` 독립 금붕어 도안의 다른 광학에도 같은 기준을 시험한다.
+- `work/tints-{yaKv2G,DHFs0V}` 두 번 각 120장. 검사 2,592행 중 오류를 파일 열에만 넣도록 고친 표시 60개 외 동일. [측정과 한계](research/surface/tints.md) 및 웹 절차에 반영. 회귀 18개 재통과. `work/surface/main/scaleFish-zLqXBP`에서 다른 유리의 10색 중 상당수를 판단할 수 없었다. 처음 단색 대조에서 280px만 축소 단계가 달라 재시험할 것. editorial-entry 독립 보고서 도착.
