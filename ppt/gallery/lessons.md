@@ -4,7 +4,21 @@
 
 진행자의 손끝에 맞춰 장면을 바꾸거나 청중에게 직접 계산하고 교정해 볼 시간을 줍니다.
 
-[새벽 택시 · 컷 연결](#새벽-택시) · [한낮의 일몰 · 전력망](#한낮의-일몰) · [활자 리허설 · 인쇄 교정](#활자-리허설) · [달과 달 사이 · 원반](#달과-달-사이) · [탑 속의 탑 · 에펠탑](#탑-속의-탑) · [열차를 기다리는 두 가지 방법](#열차를-기다리는-두-가지-방법)
+[별이 쓴 두 획 · 우주 절벽](#별이-쓴-두-획) · [새벽 택시 · 컷 연결](#새벽-택시) · [한낮의 일몰 · 전력망](#한낮의-일몰) · [활자 리허설 · 인쇄 교정](#활자-리허설) · [달과 달 사이 · 원반](#달과-달-사이) · [탑 속의 탑 · 에펠탑](#탑-속의-탑) · [열차를 기다리는 두 가지 방법](#열차를-기다리는-두-가지-방법)
+
+## 별이 쓴 두 획
+
+**강연에서 본 두 활 옆에 숨은 또 한 줄기**
+
+[**3분 강연**](../examples/bows/별이-쓴-두-획.pptx) · [혼자 읽는 세로 자료](../examples/bows/한-줄-더.pptx) · [글꼴](../examples/rain/Diphylleia.zip) · [각 장을 작게 보기](../examples/bows/README.md) · [저마다 짚은 자리](../examples/bows/studio.md)
+
+| 노랑으로 표시한 빛 | 같은 파장에 빨강을 입히면 |
+| --- | --- |
+| [![금빛 숫자와 흐릿한 두 활](../examples/bows/show-4.jpg)](../examples/bows/show-4.jpg) | [![같은 자리에 두 활이 붉은빛으로 드러나는 순간](../examples/bows/show-5.jpg)](../examples/bows/show-5.jpg) |
+
+웹 우주망원경의 사진에서 두 활을 짚는다. 마지막에 같은 풍경을 보면 처음엔 놓쳤던 자리가 보일까? 강연이 끝나면 [세로 관찰 자료](../examples/bows/README.md#한-줄-더)에서 구름 속에 숨은 세 매듭도 찾아본다.
+
+사진은 [NASA, ESA, CSA, and STScI](https://esawebb.org/images/weic2205a/) 및 [NASA, ESA, CSA, and STScI, J. DePasquale (STScI)](https://esawebb.org/images/carinanebula3/)의 두 합성 사진을 확대했다. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## 새벽 택시
 
