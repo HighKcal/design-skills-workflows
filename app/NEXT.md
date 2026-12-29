@@ -1,26 +1,30 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-29 08:43 UTC · `app/` · 0012 뒤 두 창 예시 완료
+2026-12-29 08:59 UTC · `app/` · 햇조각 시제품 탐색 중
 
-사용자 요청에 따라 연구를 재개했다. [0011 귤등](runs/0011/result.md)과 [0012 한 칸의 도시](runs/0012/result.md) 모두 `closed / hold`다. [여섯 번째 후보의 판정](research/iterations.md#두-의뢰를-마친-뒤)은 보류, 현재 기준은 제작 스킬 미사용이다. 자동 호출과 실제 사용자 선호는 미검증이다. 새 실험을 시작하기 전까지 `lab.py status`의 다음 행동은 이미 끝낸 진단을 가리킨다.
+[0012](runs/0012/result.md)와 [0011](runs/0011/result.md) 모두 `closed / hold`. [현재 제작 후보](draft/design-app-flows/SKILL.md)는 여섯 번째, 지문 `d3352b93a3465846bd7d434bf637fce0223982c89d03723eddd49f69a743fc0b`이다. [채택은 보류](research/iterations.md#두-의뢰를-마친-뒤)해 비교 기준은 여전히 제작 스킬 미사용이다. 자동 호출과 실제 사용자는 미검증이다. `lab.py status`가 가리키는 0012의 후속 진단은 완료했다.
 
-[현재 후보](draft/design-app-flows/SKILL.md)의 지문은 `d3352b93a3465846bd7d434bf637fce0223982c89d03723eddd49f69a743fc0b`이다. `c877209`의 예시는 원격 반영했다. 인수인계 머리말을 줄이면서 빠뜨린 후보 지문을 복구했다. `.local/side-alley/checkheader`에서 실제 문서를 쓰는 회귀 시험을 추가해 Python 188개와 두 회차 동결본 대조를 통과했다.
-
-**첫 실행.** 루트 공통 규칙·담당 변경과 [지시문 v2.22](App_Design_Workflow.txt)을 확인한 뒤 `app/`에서 실행한다. 동결 회차와 마감한 배정은 그대로 둔다.
+루트 공통 규칙·담당 경로의 기존 변경과 [지시문 v2.23](App_Design_Workflow.txt)을 확인한 뒤 `app/`에서 시작한다. 처음이라면 [실행 환경](research/README.md)을 준비한다.
 
 ```bash
 python3 -B lab.py status
 python3 -B -m research.checkpoint --frozen 0012
 python3 -B -m unittest tests.test_checkpoint
-bash research/env.sh qt -m unittest tests.qt_hankan_test
+bash research/env.sh node --test tests/canvas-lines.test.mjs
 ```
+
+- [작은 그림의 금속선](research/canvas-lines.md)을 검산했다. `.local/sea-halo/lines.md`·`l0…3`에서 첫 시험의 빈 열만 봐서는 차이가 드러나지 않았다. 열별 농도·간격·위치를 나누고 시작점을 바꿨다. 64조건에 그린 448개 측정은 설명을 붙이기 전후 일치했다. `edge1,edge2` 표본과 공개 그림 재현도 확인했다. 관련 시험 3개 통과.
+- `web0`의 웹 전체 258/260 통과. [파일 첫 재로드](research/README.md#파일을-다시-열-때-저장값이-사라질-경우)에서 합성 사전 `none`과 상위 단위가 실패했다. Chromium에서 화면은 원래 뜻, 저장값은 비었다. 캔버스 없는 `onlyEdition`에서도 저장 직후 정상인 파일의 29·51번째는 누락됐다. 51번째만 다른 탭에 새 풀이가 있었다. 오프라인 가상 HTTPS는 96/96 정상. 앞선 간헐 실패와 함께 보존한다. 실제 사전 예시의 누락 후 마지막 판 표시와 발행 방지 시험은 두 엔진 모두 통과.
+- 이어서 `.local/sea-halo/{plan.md,client.md,art0.js}`의 유리 장식 큰 표본과 작은 표본, `.local/{fan-mint,lyre-petal}/index.html` 두 흐름, `.local/sea-gauge/check.py`의 선택 수와 변경 수 반례를 직접 대조한다. 배정은 마감했다. `.local/{chalk-hat,cardamom-box,cobalt-comb,cassia-loom,flint-sea,birch-oar}/notes.md`에서 선택 속성과 대상, 완성품과 손댈 때의 표식을 분리한 근거를 교차 확인 중이다. 아직 새 동결 비교는 없다.
+
+## 완성 예시와 검산 기록
 
 [환경 준비](research/README.md#linux-qt-quick-앱-조작) · [직접 조작](examples/han-kan/README.md) · [실내·입면 비교, 정정과 복귀, 재현](research/han-kan.md)
 
 - 0012 뒤 [이력](research/forum-history.md) `fafa020`, [제시 순서](research/qt-revisit.md) `11397e0`, [한글 획과 입력](research/qt-windows.md) `4f51eee`·`41b8345`까지 원격 반영했다. 완성본은 원래 비교와 분리한 추가 예시다. 두 그래픽 환경과 두 크기에서 28회, 328시점, 92교체. Python 187개와 Qt 45개, 예시 재현 명령 및 0012 지문 일치.
 - `.local/side-alley/`의 `play.md`·`use0,1`은 두 진행안의 마감 기록이고 `imeA,imeB`는 합성 입력 35경로씩, `carry0…3`은 완성본의 7경로씩이다. `.local/bay-rooms/`의 `plan.md`·`series.py`는 별도 시각 비교. `.local/linden-press/notes.md`·`.local/tin-fir/notes.md`의 독립 반례는 모두 대조했다.
 - `gl5` 이후 `isol1`·`isol2`에서 시험 이름 중복과 새 창의 획 차이를 확인했다. `diaggl01,diaggl10`에서 처음은 처음끼리, 두 번째는 두 번째끼리 일치했다. `sole1`에서 새 창의 획을 별도로 측정했다. `isol3name,isol3office`의 양 순서 832회는 같은 순서끼리 키와 클릭의 문구·송출·화면 일치. 새 창 104개에서 보낸 줄의 획을 따로 확인했다. 재현은 `bash research/env.sh qt -m research.cases.han_kan.glyphs name`과 마지막 인자 `office`다. 글꼴 대체·조형은 미확인이다.
-- 다음 주제는 일부와 전체에 적용할 때의 선택 범위 및 서로 다른 내용에서도 남는 시각적 장점이다. `.local/{chalk-hat,cardamom-box,cobalt-comb,cassia-loom,flint-sea,birch-oar}/notes.md`를 대조해 새 제작 후보의 가설과 반례를 정한다. 아직 새 비교는 시작하지 않았다.
+- [한 칸의 도시](examples/han-kan/README.md) `c877209`와 인수인계 문서 검산 `ec70640` 원격 반영. Python 188개와 0011·0012 동결본 검산 통과.
 
 ## 0012 뒤의 별도 진단
 
