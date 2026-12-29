@@ -2,30 +2,17 @@
 
 작업 범위는 `ppt/`다. 재개 시 루트 AGENTS.md와 PPT_Design_Workflow.txt를 읽고 담당 변경·마지막 회차의 실제 파일·`python3 lab.py status`를 대조한다. 다른 담당자의 파일은 건드리지 않는다. 연구 절차와 제작용 스킬을 구분한다.
 
-## 열 번째 후보 · 다음은 0027
+## 0027 종료 · 열 번째 후보
 
-2026-12-29. [폴짝!](brief/request.md)부터 시작한다. 아직 실행 중인 비교는 없다. 기준 0002와 [전환 문단 하나를 더한 후보](research/turn_cue.md)로 0027·0028은 폴짝!, 0029·0030은 [Coppia](research/series10-next/brief/request.md)를 비교한다. 0028이 닫힌 뒤에만 다음 의뢰를 옮긴다. [사전 대조값과 전용 서체 설정](research/series10.md) 및 [관람 절차](research/turn_pairs.md)를 사용한다.
-
-```bash
-source tools/runtime.sh
-python3 lab.py status
-python3 tools/audit_run.py 0026
-```
-
-0026 closed이고 사전 대조값이 같으면 `python3 lab.py begin` 후 두 제작자를 독립 배정한다. 다른 단계라면 해당 단계부터 이어간다.
-
-## 0026 종료 · 아홉 번째 후보 보류
-
-2026-12-29. [네 쌍의 판정](runs/0026/decision.md)을 마쳤다. 제작에 쓸 기준은 [0002](exports/0002/SKILL.md)이며 [설치본](releases/audience-pptx-0002.zip)은 바뀌지 않았다. 0023부터 0026까지 보존 해시 각 11건과 설치본을 다시 확인했다. 실행 중인 비교는 없다.
+2026-12-29. 폴짝! 두 작품에서 첫 독자들이 셔터 세 번에 점프 한 번을 읽었다. 무대를 어둡게 바꾼 기준 B에 전환과 독창성, 대사 뒤 상영 선택이 모였다. 첫 회차 보류다. 현재 기준은 [0002](exports/0002/SKILL.md)다. [사전 설계와 전용 서체](research/series10.md), [판정](research/turn_pairs.md)을 유지한다.
 
 ```bash
 source tools/runtime.sh
 python3 lab.py status
-python3 tools/audit_run.py 0026
-python3 tools/package_skill.py 0002 --check
+python3 tools/audit_run.py 0027
 ```
 
-새 사례를 제작해 얻은 가설은 확인에 쓰지 않은 의뢰에서 별도로 검증한다.
+0027 closed이고 대조값이 일치하면 `python3 lab.py begin`으로 0028을 시작한다. 고정한 같은 의뢰의 입력을 대조하고 두 새 제작자에게 폴짝!을 다시 맡긴다. 선행 작품과 판정은 가린다. 0028 뒤에만 영어 의뢰를 옮긴다. 0030을 마친 뒤 공개용 가족 무대에서는 마지막 사진 다섯 장의 몸통 크기를 비교해 본다.
 
 ## 환경과 진행 기록
 
@@ -213,6 +200,10 @@ PPTX 세 편 8장과 문구·표 편집본을 다시 열고 렌더했다. 시각
 
 2026-12-29. [한 장만 달리한 예비 독해](research/turn_reading.md)에서 첫 짐작의 근거와 마지막 감탄을 나눴다. 연구용 검사 네 개를 이전 동결본과 동일한 내용으로 tools/inspection에 두었다. 후보는 0002의 제작 문단 한 곳만 추가했다. 전체 테스트 83건, 일식 강연의 구조·차트·발화 자료 일치, 0026과 설치본을 확인했다.
 
-### [폴짝!과 Coppia의 사전 설계](research/series10.md)
+### [폴짝!과 Coppia의 사전 설계](research/series10.md) · `b45a46f`
 
 2026-12-29. 가상의 의뢰 두 건 모두 1·2·4장을 직접 제작했다. 3장만 바꿨을 때 고정 화면이 그대로임을 확인했다. 독립 검토에서 확인한 손뼉 시점과 세트 조달량의 모호함을 바로잡고, 같은 두 의뢰를 두 차례씩 독립 제작할 [조건과 판정](research/turn_pairs.md)을 고정했다. 질문 도구와 기존 회차, 설치본을 확인했다. 테스트 85건 통과.
+
+### [0027 · 사진관 불을 껐더니](runs/0027/decision.md)
+
+2026-12-29. 폴짝! 두 작품에서 첫 독자들이 셔터 세 번에 점프 한 번을 읽었다. 무대를 어둡게 바꾼 기준 B에 전환과 독창성, 대사 뒤 상영 선택이 모였다. 첫 회차 보류다. [독립 기록](runs/0027/review.md)과 원본 둘을 보존하고 11건의 해시와 재제작·렌더링 대조 7건을 확인했다.

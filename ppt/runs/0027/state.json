@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0027",
+  "inputs": {
+    "brief": "8bd1077913f8179b81046ee995af592595a9058ddd3b8b3e4f25397ff1c0afb0",
+    "bench": "68e4ff25f6808cac1fff1c21b74c32e76e4794f30efd9e6d1ed74fd961c2d791",
+    "draft": "102fca32f67487ae5f4c3a746e33a3723b3a2919cd34452439ee27ff798169eb",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-29T02:32:51.262616+00:00",
+  "preview": "1d0d127de7a34346d813aebab548588c69f2089564978cb5a960e7b60edfb052",
+  "outputs": {
+    "after/out": "56148b82f8ed46535182b81b01480c510526ab4f88191c277b86b8506e30eafe",
+    "after/views": "ff8348c99bd7ce91ee06c6c7ced29bd508754d48eaad9708093240a420ca6a4e",
+    "before/out": "68728111b81eef2ab68421834ec4b32c49b8fbb5e720f1f0ba3dac9e2e5f2e32",
+    "before/views": "dcc321994d1b81dfccbe4e55703a6959086a06274870b8fc25e9244ae244cfee",
+    "pair": "0f642b124dbcf214073c1b360d8dfb78a161ccdb5e4ca193f2de4302df4206d8"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "4c04a21601a11b8bd7503d52330d96b63f420c3e74511de1c4fe1ee5c180b4eb",
+  "decision": "hold",
+  "reason": "기준 B에서 무대의 불이 꺼지고 셔터가 번쩍였다. 두 비교자가 전환과 독창성, 대사를 더한 상영까지 B만 골랐다. 첫 회차 보류 · runs/0027/decision.md",
+  "next": "고정한 같은 의뢰의 입력을 대조하고 두 새 제작자에게 폴짝!을 다시 맡긴다. 선행 작품과 판정은 가린다.",
+  "ended": "2026-12-29T02:42:13.341020+00:00"
+}
