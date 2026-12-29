@@ -4,6 +4,16 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## Night Ferry · 한 장 더 팔았더니
+
+[**회의용 8장**](examples/cutoff/Night-Ferry.pptx) · [**휴대폰용 1장**](examples/cutoff/Press-or-Refund.pptx) · [글꼴](examples/combloux/Barlow-Condensed.zip) · [전체 화면](examples/cutoff/README.md) · [승인할 조건](examples/cutoff/sources.md) · [재킷을 남긴 이유](examples/cutoff/studio.md)
+
+| 400장이 결제되면 | 401장이 결제되면 | 420장이 결제되면 |
+| --- | --- | --- |
+| [![재킷에서 반쯤 나온 검은 음반](examples/cutoff/press-4.jpg)](examples/cutoff/press-4.jpg) | [![주홍 바탕에 남은 빈 재킷](examples/cutoff/press-5.jpg)](examples/cutoff/press-5.jpg) | [![다시 나온 검은 음반과 600장 발주](examples/cutoff/press-6.jpg)](examples/cutoff/press-6.jpg) |
+
+가상의 음반사에서 두 번째 제작을 논의한다. 회의 때는 주문이 늘자 전액 환불을 해야 하는 순간을 세 장으로 보여 준다. 실제로 발주할 때는 [휴대폰 한 화면](examples/cutoff/rule-1.jpg)에서 최신 원장의 숫자에 맞는 행만 읽는다. 영문 두 파일 모두 재킷과 글자, 표를 편집할 수 있다.
+
 ## 두 선 사이의 일식 · 편집국에 건넬 한 장
 
 [**시간별 추이**](examples/news/두-선-사이의-일식.pptx) · [**두 발전원의 증감**](examples/news/두-발전원의-증감.pptx) · [글꼴](examples/dispatch/IBM-Plex-Sans-KR.zip) · [방송 문장과 검산](examples/news/README.md) · [사진이 들어갈 자리](examples/news/studio.md)

@@ -16,8 +16,10 @@ const { makeSpeakerNotesParagraphs, finalizePresentation, applyPresentationChart
 export const box = (left, top, width, height) => ({ left, top, width, height });
 export const quiet = { style: 'solid', fill: 'none', width: 0 };
 
-export function createDeck(family) {
-  const presentation = Presentation.create({ slideSize: { width: 1280, height: 720 } });
+export function createDeck(family, {portrait=false} = {}) {
+  const size = portrait ? {width:720, height:1280} : {width:1280, height:720};
+  const slideSizeEmu = [size.width, size.height].map(x => x * 9525).join(',');
+  const presentation = Presentation.create({ slideSize: size });
   const fontPolicy = { basis: 'design', families: [family] };
   const master = presentation.masters.add('Content');
   const style = (pt, color, options = {}) => ({
@@ -52,7 +54,7 @@ export function createDeck(family) {
     const object = slide.charts.add(kind, config);
     return applyPresentationChartFont(object, { fontFamily: family });
   }
-  return { presentation, fontPolicy, layout, text, style, chart, notes };
+  return { presentation, fontPolicy, slideSizeEmu, layout, text, style, chart, notes };
 }
 
 export async function preview(presentation, dir) {
@@ -65,7 +67,7 @@ export async function preview(presentation, dir) {
 }
 
 // The destination is a new local directory. Validation receipts and previews stay private.
-export async function finish({ presentation, fontPolicy }, dest, requirements) {
+export async function finish({ presentation, fontPolicy, slideSizeEmu = '12192000,6858000' }, dest, requirements) {
   const workspaceDir = path.resolve(dest);
   const root = process.cwd();
   if (!workspaceDir.startsWith(root + path.sep) || !(await fs.stat('PPT_Design_Workflow.txt')).isFile())
@@ -87,7 +89,7 @@ export async function finish({ presentation, fontPolicy }, dest, requirements) {
     pythonExecutable: RUNTIME_PYTHON,
     integrityValidatorPath: helper('inspect_presentation_package_integrity.py'),
     layoutValidatorPath: helper('inspect_presentation_layout_geometry.py'),
-    layoutArgs: ['--expected-slide-size-emu', '12192000,6858000', '--validate-bullet-geometry',
+    layoutArgs: ['--expected-slide-size-emu', slideSizeEmu, '--validate-bullet-geometry',
       ...(requirements.layoutArgs ?? []),
       ...owners.flatMap(n => ['--require-native-table-slide', String(n)])],
     requiredNativeTableOwnerSlides: owners, verifyArtifactToolImport: true,

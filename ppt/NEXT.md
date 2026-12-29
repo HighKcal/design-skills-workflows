@@ -2,21 +2,18 @@
 
 작업 범위는 `ppt/`다. 재개 시 루트 AGENTS.md와 PPT_Design_Workflow.txt를 읽고 담당 변경·마지막 회차의 실제 파일·`python3 lab.py status`를 대조한다. 다른 담당자의 파일은 건드리지 않는다. 연구 절차와 제작용 스킬을 구분한다.
 
-## 0030 종료 · 열 번째 후보
+## 공개 제작 · 이어서 할 일
 
-2026-12-29. Coppia의 받침 빠진 두 번째 원이 전환과 독창성에서 앞섰다. 주문까지 같은 줄에서 검산하기 좋은 안과 전달 선택이 갈렸다. 열 번째 후보는 기준·후보 각 1회 우세로 보류한다. 현재 기준은 [0002](exports/0002/SKILL.md)다. [사전 설계와 전용 서체](research/series10.md), [판정](research/turn_pairs.md)을 유지한다.
+2026-12-29. 최근 [Night Ferry와 휴대폰 발주표](examples/cutoff/README.md), [관람과 수정](examples/cutoff/studio.md)이 준비됐다. 마감 표는 가상의 수량별 규칙이다. PPTX가 현재 원장과 연결되지는 않는다. 전달 파일에는 내장 시트와 그림 설명이 있다. 특정 저작 도구로 전체 재수출한 사본에서는 이 둘이 사라졌다. 실제 PowerPoint와 현장은 미확인이다.
+
+[열 번째 스킬 후보](runs/0030/decision.md)는 보류다. 채택본은 [0002](exports/0002/SKILL.md)다. 다음은 ‘폴짝!’과 ‘Coppia’를 실험과 구별해 끝까지 편집한다. 첫 작업은 [남색 극장](runs/0027/before/out/deck.pptx)의 세 사진과 공중 사진이 다시 나오는 마지막 장을 이어 보고 [다른 독해](runs/0028/review.md)와 대조하는 것이다. 글꼴은 [재현 준비](research/series10.md#재현-준비)에서 확인한다. ‘Coppia’는 [3장](runs/0029/decision.md)에서 주문할 때까지 20의 뜻과 품목이 뒤집히는 곳을 고친다. 원본과 판정은 그대로 둔다. 이후 새 제작 후보는 0002에서 출발한다.
 
 ```bash
 source tools/runtime.sh
 python3 lab.py status
 python3 tools/audit_run.py 0030
+python3 tools/check_chart_data.py examples/cutoff/Night-Ferry.pptx
 ```
-
-다음은 아래 영문 발주서의 원장 안내 위치를 확인하고 최종 제작 파일을 공개할 차례다. 이후 ‘폴짝!’과 ‘Coppia’는 동결본과 구분해 마지막 장까지 다시 편집한다. 다음 실험을 시작할 때는 기준판 0002에서 새 후보를 분리한다.
-
-## 별도 제작 · Night Ferry
-
-[이전 음반 발주 메모](runs/0010/frozen/brief/memo.md)에서 회의실 8장과 휴대폰 1장을 편집 중이다. `.work/visual-library/`의 `board.mjs`, `pocket.mjs`, `ledger.mjs`, `wake.png`, `disc.png`, `probe/`, `brief.md`, `editorial.md`를 확인한다. 공통 도구를 바꾸기 전 이곳에서 세로 크기를 시험했다. 가로판의 표 세 개와 차트 한 개, 차트 14셀과 원자료를 확인했다. 세로판의 표 제목을 사본에서 고쳐 다시 열었다. 폭 360픽셀로 다섯 번째 시안을 읽은 독립 AI가 세 사례를 풀었으나 첫눈에 원장 안내가 작았다. 실제 기기와 현장, PowerPoint 앱은 미확인이다.
 
 ## 환경과 진행 기록
 
@@ -220,6 +217,10 @@ PPTX 세 편 8장과 문구·표 편집본을 다시 열고 렌더했다. 시각
 
 2026-12-29. Coppia에서 48인분이 있던 자리에 20인분을 크게 둔 후보 B가 전환과 실제 전달에서 앞섰다. 독창성은 갈렸다. 세 번째 회차 보류다. [독립 기록](runs/0029/review.md)과 원본 둘을 보존하고 11건의 해시와 재제작·렌더링 대조 7건을 확인했다.
 
-### [0030 · 간직할 무늬와 주문할 두 줄](runs/0030/decision.md)
+### [0030 · 간직할 무늬와 주문할 두 줄](runs/0030/decision.md) · `013d6b5`
 
 2026-12-29. Coppia의 받침 빠진 두 번째 원이 전환과 독창성에서 앞섰다. 주문까지 같은 줄에서 검산하기 좋은 안과 전달 선택이 갈렸다. 열 번째 후보는 기준·후보 각 1회 우세로 보류한다. [독립 기록](runs/0030/review.md)과 원본 둘을 보존하고 11건의 해시와 재제작·렌더링 대조 7건을 확인했다.
+
+### [Night Ferry · 음반이 사라지는 한 장](examples/cutoff/README.md)
+
+2026-12-29. [회의용 8장](examples/cutoff/Night-Ferry.pptx)과 [휴대폰용 1장](examples/cutoff/Press-or-Refund.pptx)을 제작했다. 400·401·420장의 사건과 마지막 표를 따로 편집했다. [네 번의 회의용 독해와 폭 360의 세로판](examples/cutoff/studio.md), [원장의 현재 값과 강조](research/ledger.md)를 검토 절차에 반영했다. 실제 기기와 사람의 평가는 없다. 사본의 표 문구를 고쳐 다시 열고 차트 14셀을 확인했다. 세로 선택지를 넣은 뒤 0030 일곱 항목과 테스트 85건이 통과했다.

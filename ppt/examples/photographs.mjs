@@ -7,12 +7,12 @@ import { box, createDeck, finish } from '../tools/engine.mjs';
 
 export { box };
 
-export async function photographicDeck(family, directory) {
+export async function photographicDeck(family, directory, {portrait=false} = {}) {
   const work = path.resolve(directory);
   assert(work.startsWith(path.resolve('.work') + path.sep));
   assert.equal(await fs.realpath(path.dirname(work)), path.dirname(work));
   await fs.mkdir(work);
-  const deck = createDeck(family);
+  const deck = createDeck(family, {portrait});
   const descriptions = new Map();
   const inputs = new Set();
 
@@ -63,7 +63,7 @@ export async function photographicDeck(family, directory) {
       py(script, reduced, '--descriptions', proposal, '--save-as', dest);
     }
     execFileSync(process.execPath, ['tools/refinalize.mjs', work, source, family,
-      '12192000,6858000', String(count), tables.join(',') || '-', charts.join(',') || '-',
+      deck.slideSizeEmu, String(count), tables.join(',') || '-', charts.join(',') || '-',
       '--review'], {stdio:'inherit'});
     const output = path.join(work, 'out/deck.pptx');
     assert.deepEqual(JSON.parse(py(script, output)).pictures, form.pictures);
