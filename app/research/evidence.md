@@ -327,3 +327,21 @@ iPhone에서 [미리 알림 목록](https://support.apple.com/ko-kr/guide/iphone
 ### 확인창의 양쪽
 
 [Apple 경고의 단추 위치와 취소](https://developer.apple.com/design/human-interface-guidelines/alerts.md)에서는 가로로 놓을 때 취소가 흔히 앞쪽에 온다. [Microsoft Windows 대화 상자의 버튼 지침](https://learn.microsoft.com/en-us/windows/apps/design/controls/dialogs-and-flyouts/dialogs)은 안전한 쪽을 오른쪽에 둔다. [W3C 예의 초점 설명](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)은 긴 글의 시작과 쉽게 되돌릴 수 없는 선택을 각각 고려한다. 웹 예제에서는 두 버튼의 좌우 순서를 유지하고 이전에 누른 물건에서 양쪽을 떼어 놓았다. 긴 글을 다 못 보면 설명 첫 부분에, 다 보이면 취소에 초점을 둔다. 접촉 위치에서 무엇을 눌렀는지와 창이 닫힌 뒤 다음 물건까지 이어지는지를 검증한다. 실제 전화·촬영이나 네이티브 시스템 경고는 실행하지 않았다.
+
+## 24. 되돌릴 한 곳과 계속 쓰는 종이
+
+[책방 낭독회의 눈꽃](../examples/snowcut/README.md)은 직전에 오린 곳을 한 번 메울 수 있어야 한다. 같은 종이에서 세모난 홈 두 개를 낸 순서만 서로 바꾸면 마지막 복원 대상이 달라진다. **처음 맡은 사람이 손대기 전에 짚고 싶은 것과, 방금 오린 사람이 다음 획을 그을 때 필요한 것이 같을까?** 이 질문은 0010이 끝난 뒤 따로 다뤘다.
+
+### 되돌리기가 반가울 때와 방해될 때
+
+- [Drwer 미국 App Store](https://apps.apple.com/us/app/drwer-simple-design-drawing/id577993037?platform=ipad&see-all=reviews)에서 inkmuser(2014년 1월 25일)는 가벼운 구성을 유지하면서 취소나 지우개를 원했다. W Ferox(1월 27일)는 두 번 눌러 지우는 방식 탓에 빠르게 스케치하다 그림이 사라진다고 썼다. [Paper 영국 App Store](https://apps.apple.com/gb/app/paper-sketch-draw-create/id506003812?platform=iphone&see-all=reviews)에서 Tudor Anthem(2015년 10월 18일)은 사진 위에 그리기와 되감기 단추를 유용한 변화로 꼽았다. [Procreate를 처음 쓴 사람](https://www.reddit.com/r/ProCreate/comments/1j3bqci/hide_the_do_undo_information_bar/)은 한 획씩 취소할 때마다 뜨는 상단 알림이 거슬린다고 했다. 서로 다른 시기의 개인 경험이다. 같은 기능에 대한 선호 분포나 현재 제품의 동작은 알 수 없다.
+- [Apple의 실행 취소 지침](https://developer.apple.com/design/human-interface-guidelines/undo-and-redo)은 결과를 예상하게 돕는 일과 바뀐 곳을 나중에 알아보게 하는 일을 구별한다. [iPhone 음성 메모의 다듬기 3~4단계](https://support.apple.com/ko-kr/guide/iphone/iphc9bdaee83/26/ios/26)는 같은 노란 선택 범위가 있어도 다듬기로 안쪽을 남기거나 삭제로 안쪽을 버릴 수 있다. 표시만으로 남을 쪽을 결론 내릴 수 없다. [iPhone용 Pages의 실행 복귀](https://support.apple.com/ko-kr/guide/pages-iphone/tana7e101d4c/ios)는 실행 취소를 길게 누른 다음 선택한다. 웹 예제에서는 길게 눌러야 발견하는 명령을 피하고 같은 위치에서 놓을 때 일어날 일을 먼저 보여 줬다.
+- [WWDC18의 계산기 단추](https://developer.apple.com/videos/play/wwdc2018/803/?time=3014)는 닿을 때 강조하고 놓을 때 확정한다. 밖에서 놓거나 안으로 돌아올 수 있고 실수로 벗어나는 경우를 고려해 여유도 둔다. [토스터 시안에서 멈추기](https://developer.apple.com/videos/play/wwdc2018/804/?time=883)는 동작 뒤 비슷한 모양으로 역할을 바꾸는 안을 의심하고 별도 단추를 실제 기기에서 재확인하려 한다. 이 예제는 다음 명령을 분리했다. 두 개의 이력 단추가 붙어 있어 영역을 부풀리지는 않았다. 경계에서 조금 벗어나도 취소되는 비용이 남는다.
+
+### 짧은 이름으로 몇 번째 삭제인지 알 수 있을까
+
+- [Audacity 3.7.3의 삭제](https://github.com/audacity/audacity/blob/Audacity-3.7.3/src/menus/EditMenus.cpp#L348-L369)는 지운 길이와 시작 시각을 담은 설명과 짧은 이름을 함께 기록한다. [메뉴 갱신](https://github.com/audacity/audacity/blob/Audacity-3.7.3/libraries/lib-menus/CommandManager.cpp#L1438-L1460)에서는 현재 칸과 다음 칸의 짧은 이름을 사용한다. 같은 삭제가 이어지면 메뉴의 동사만으로 위치를 구별하기 어렵다. 또 [GIMP 3.0의 표시](https://github.com/GNOME/gimp/blob/GIMP_3_0_0/app/actions/edit-actions.c#L307-L346)와 [실행](https://github.com/GNOME/gimp/blob/GIMP_3_0_0/app/actions/edit-commands.c#L89-L102)은 현재 도구의 취소를 이미지 전체의 취소보다 앞에 둔다. 코드를 읽은 사례다. 사용자가 두 제품을 어려워했다는 근거는 없다.
+- Microsoft Research에 공개된 [Chen 등의 이미지 버전 연구 §7.1](https://www.microsoft.com/en-us/research/wp-content/uploads/2011/08/c96-f96_299-a47-paperfinal-v3.pdf#page=7)에서 초기 시안의 세밀한 이력 그래프에 대한 개발자와 협업 작가의 판단이 갈렸다. 연구팀은 내부 그래프를 숨기고 이미지에 연결한 그래프와 편집 창에서 조작하게 했다. [Aquamarine 연구 7쪽](https://www.cs.cmu.edu/~NatProg/papers/p4227-Myers-Aquamarine.pdf#page=7)의 여덟 명 사용성 평가에서 다수는 작은 이력 그림에서 해당 작업의 결과만 보고, 별도의 미리보기에서 그때까지의 전체 그림을 확인하는 것을 선호했다. 선택적으로 여러 과거 작업을 끄는 도구의 결과를 작은 전화 화면의 선형 기록에 그대로 일반화할 수 없다.
+- [iPad 사진 편집의 양옆 도구](https://developer.apple.com/videos/play/wwdc2020/10206/?time=531)는 손으로 잡은 채 사진을 가리지 않는 데 목적이 있다. [보관함의 사이드바](https://developer.apple.com/videos/play/wwdc2020/10206/?time=1039)는 잠깐 꺼내 쓰거나 숨겨 사진을 크게 볼 수 있다. 이번에는 종이를 누르고 있을 때 무늬가 움직이지 않는 쪽을 우선했다. 가로 창에서 도구를 숨겨도 종이의 크기는 유지하고 글과 낙관만 다시 놓았다.
+
+[실제 대조](undo.md)에서는 별도의 이력 그림, 실제 오린 홈에 놓는 금색 빗금, 누르는 동안만 보이는 완성된 결과를 구별했다. 두 홈의 순서를 바꾼 뒤 꼭 필요한 표시와 그 표시가 계속 작업하는 사람에게 주는 비용을 함께 봤다. 다른 앱에서도 **같은 결과에 이르는 두 과거를 만들고, 한 번 되돌렸을 때 달라질 곳을 먼저 짚게 한다.**

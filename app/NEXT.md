@@ -1,6 +1,6 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-29 00:59 UTC · `app/` · 사용자 요청으로 재개, 0010 종료 뒤 별도 진단
+2026-12-29 01:46 UTC · `app/` · 사용자 요청으로 재개, 0010 종료 뒤 별도 진단
 
 이전 종료 기록은 `53ade03`이다. 0009와 0010은 모두 `closed / hold`다. [다섯 번째 후보](draft/design-app-flows/SKILL.md) `91cf041`의 두 의뢰를 끝냈다. 기준은 제작 스킬 미사용으로 유지하며 후보를 승격하거나 내보내지 않았다. 0011은 시작하지 않았다.
 
@@ -8,11 +8,10 @@
 - `512cc11` [캠핑 앱](examples/overnight/README.md)의 [금요일·일요일 해제](research/return-taps.md) 보정 완료. 엔진마다 재탭 96회 중 일요일 기록까지 빠지는 경우 15→0, 직접 해제·취소 각 32회 성공. [배치](research/cases/pack-places.mjs) 833곳, Chromium 확대 120상태, 웹 시험 185개와 기존 조작 시나리오 통과. 이전 파일의 시간 대조 중 Chromium 첫 저장소 누락은 실패로 남겼다. AI 8명의 16회 판단과 실제 입력을 대조했다. iPhone, 실제 사용자와 VoiceOver는 확인하지 않았다.
 - 로컬 `.local/lamplight/`에 `previous.html`(`20e0bd4`), `bounds`·`slip`·`tag2`·`tag6` 비교, `votes1`·`votes6` 예측 재생, `tag7`의 회귀와 `tag15` 최종 사본(`c9609a74`), `pack-a`·`pack-final`, `rapid-a` 중단과 `rapid-b/e` 대조를 보관했다. `geos1`은 글자 확대 실패로 폐기했다. `.local/{cove-tick,sparrow-cairn,fircape-*}/` 독립 검토를 마쳤다.
 - `d8bd4ff` [획 직후 첫 탭](research/touch.md#선을-그은-직후-다른-단추를-눌렀을-때) 대조 완료. `.local/whittling/after1.jsonl` 96건, `after2.jsonl` 120건은 단순 그림판이다. Chromium의 V 끝·25px 직후에 첫 탭이 도착해도 클릭은 없었다. 이동 중 기본 동작을 막은 조건에서는 있었다. `sweep1` 24건은 0010 B2 사본에 입력 수신기를 달리한 것이다. WebKit에서 두 환경의 정상 종료 경로는 모두 클릭이 왔다. 실제 기기 손가락 속도나 구현 내부 원인은 미확인이다.
-- 현재 과제는 종이 눈꽃의 **되돌릴 위치와 같은 곳의 역할 교체**다. `.local/lamplight/ready2/`에서 0010 B2의 다시 접기를 누른 채 Escape로 접고 마우스를 놓으면 오림이 사라지는 현상을 양쪽 엔진·두 폭·동작 줄이기 두 조건에서 확인했다. 직후 Enter와 Ctrl+Z는 서로 달랐다. 첫 획 직후 Chromium 클릭 누락은 `initial.mjs` 실패와 재시도를 분리했다. `.local/{birch-click,seam-larch,opal-sedge,velvet-frame}/notes.md`를 대조 중이다. 작은 원이 앞의 홈도 가리킨 반례를 재현했다. `.local/{atlas-spar,lake-manor,spruce-ember}/notes.md`에서 일반 설계 근거를 따로 대조한다. 검증 전의 조사 메모다.
-- `.local/whittling/`에 `original.html`과 `gold.html` 사본, `beam`…`beam4` 빗금 표시, `rest`은 누른 채 미리보기 시안이다. `look1`에서 펼침 도구와 확대 글자 겹침을 발견했다. `look2…4`와 `story0`에서 보정했다. `bash research/env.sh node .local/whittling/story.mjs 새영문폴더`로 360×760의 12장면을 재생할 수 있다. 똑같이 오려진 접은 종이와 순서에 따라 다른 복원, 미리 보는 동안 그대로인 기록을 대조했다.
-- `.local/whittling/{plan.md,roster.json,points5.json}` 16명 AI 검토 완료. `start1`에서 최초 결정 32건과 다음 획까지, `votes`에서 누르고 있는 장면 32건과 놓은 뒤를 Chromium으로 대조했다. 앞 장과 누른 장면이 모두 일치했고 목표대로 각각 16건 복원·16건 보존했다. 넘겨받은 종이에서는 빗금 13명(먼저 5명, 나중 8명), 계속 오릴 때는 미리보기 16명이다. `voteswk`에서 별도 WebKit 접촉은 16회 모두 버튼 안에서 떼어도 클릭이 없어 복원이 되지 않았다. `.local/pier-snow/`의 단순 버튼 교정과 분리한다.
-- [정지 접촉과 실제로 실행된 명령](research/touch.md#정지-접촉과-실제로-실행된-명령) 보정 완료. `.local/pier-snow/` 184조건 독립 교정 뒤 `.local/whittling/hold1` 88건과 `hold2` 104건, `cancelr4,m3,mclear,lclear,rcf` 각 16건, `prior1,bp1,bo1` 48·28·32조건을 대조했다. 기본 방식은 이전 16건과 출력까지 같았다. `tests/touch.test.mjs` 16개 통과. 취소 직후 WebKit의 다음 탭은 관찰용 수신기, 먼저 쓴 `locator`와 교체 전 그림판의 처리기 유무에도 의존했다. 기기 결함으로 볼 수 없다.
-- `.local/whittling/join.py`가 별도의 결합 시안 `join.html`을 만든다. `j1c`와 `j1wb`의 정방향·역방향 세 쌍에서 종이와 놓은 뒤 이력이 맞았다. WebKit의 `j1w`는 실제 결과가 맞고도 클릭을 강제하는 이전 검사에서 실패해 보존했다. `j1s`, `j1sw`로 기존 선택과 다음 획까지 엔진별 32건 재생을 통과했다. 새 선호 검토는 별개다. `j1look`과 `pressure1`에서 글자 중간 크기 때 단추가 작아지고 `scenes0`에서 가로 창의 첫 화면 밖으로 작업 도구가 밀렸다. 다음은 `bash research/env.sh node .local/whittling/scenes.mjs 새영문폴더 join chromium 844x390,360x760`으로 기존 배치를 확인한 뒤 가로 시안과 돌아왔을 때의 취소·재실행을 대조하는 일이다. `.local/{far-robin,chime-river}/notes.md`도 교차 확인한다. 기존 비교와 판정은 보존한다.
+- [밤여백](examples/snowcut/README.md)과 [한 번만 메우기](research/undo.md) 완료. 회차 원본은 유지했다. [근거 24](research/evidence.md#24-되돌릴-한-곳과-계속-쓰는-종이)를 포함한다. 같은 모양으로 도달한 과거와 누르는 동안의 판단, 접기 반복과 의도한 빠른 되돌리기를 구별했다. 도구가 사라진 가로 끝 장에는 실제 눈꽃이 찍힌다. 최종 [오프라인 파일](examples/snowcut/index.html)은 `2da47ca1`로 시작하는 SHA-256이다. 두 엔진에서 65장씩, [접기 재생](research/cases/snow-return.mjs) 64건씩 두 버전, [크기 조합](research/cases/snow-layout.mjs) 1,050개와 조작 시험 24개를 대조했다.
+- 최종 `.local/whittling/suite14` 웹 211개와 `py14` Python 150개 통과. `suite13` 209/211은 `tests/editions.test.mjs`의 기존 Chromium 첫 재로드 누락 한 건과 상위 실패였다. 별개로 `ink14-chromium`은 32장 중 4장 측정 중단, 176/200. `ink14-whole`(측정 전용 옵션), `ink14-webkit`은 200/200이다. 원래 실패는 유지했다. [재생](research/undo.md#재생)의 마지막 명령은 미확인 항목이 남으면 1로 끝난다.
+- 로컬 `.local/lamplight/ready2`, `.local/whittling/`의 `original`·`beam4`·`rest`·`join` 이후 시안과 `join14.html`이 남아 있다. 최초 검토와 사전 약속은 `plan.md`·`roster.json`·`points5.json`, `plan-verse.md`·`verse-keys.json`·`verse-result.json`, `plan-stamp.md`·`seal-keys.json`, `.local/{thimble-*,verse-*,signet-*}`의 AI 16·12·6명 기록이다. 중복하지 않는다. `return2original`과 `return14`, `img14chromium`·`img14webkit`, `places14`가 공개 코드의 재생 결과다. `sntry3`의 낙관은 `wktest`로, `v9-key`의 키보드 취소는 `v10-key`로, `raw11`에서 감지한 1/64px 종이 이동은 `raw12m`으로 보정했다. 초기 누름과 취소, 중간 글자 크기, 색 계측의 실패까지 보관했다.
+- 다음은 일상적으로 반복해서 정보를 판단하는 앱에 옮길 절차를 정하는 일이다. `.local/{atlas-spar,lake-manor,spruce-ember,prism-veil,chime-river,quill-spring,folio-blue,slate-shine}/notes.md`의 조사 중 미적용 사례는 독립 메모다. 원문과 구현체를 대조하고 `draft/`의 다음 버전과 새 의뢰를 설계한다. 모두 위임 종료. 외부 의견을 사람의 검증으로 부르지 않는다.
 
 ## 다시 시작할 때
 
@@ -39,7 +38,7 @@ python3 -B -m unittest discover -s tests
 
 기대 결과는 0010 종료·보류, 후보와 동결본 지문 `cb8dd9448a0e0ccefeef35f565af43dc6fac4ca93d45f1fc95a94cb22ca7e93a`, 공개 원본·검토·익명 순서 일치다. 비공개 검토 계획은 이 작업 환경에만 있다. 새 복제본에서는 미검증 표시를 확인한다. [연구 환경](research/README.md)과 [가로 입력 재현](research/android/place.md#다시-확인하기)을 참고한다.
 
-3. **재개 지점은 0010 종료 뒤의 별도 진단이다.** [첫 노출과 재제시](research/positions.md) 검토는 이미 `697d836`에서 끝났다. [오림 두 개](runs/0010/review.md)의 순서만 바꾸면 16쌍 중 14쌍에서 접은 그림이 픽셀까지 같다. [순서 재생](research/cases/paper-order.mjs)과 [그림책의 복귀](research/android/again.md)를 먼저 읽는다. 과거가 다른데 지금 보이는 결과가 같을 때 무엇을 되돌릴지 미리 알 수 있는지, 같은 곳의 반복 입력과 의도적으로 빠른 다른 입력을 어떻게 구별할지 살핀다. 기존 비교·동결본·판정은 수정하지 않는다. 다음 후보와 새 의뢰는 아직 정하지 않았다.
+3. **재개 지점은 0010과 별도 복귀 진단을 마친 뒤다.** [다시 누르는 자리](research/return-taps.md)와 [마지막 오림](research/undo.md)의 결론을 [제작 지침](draft/design-app-flows/SKILL.md)과 대조한다. 다음 후보와 새 과제는 아직 정하지 않았다. [검토 기회와 교차 짝](research/repeat.md)을 확인한다. 이전 비교와 동결본은 보존한다.
 
 ## 이전 종료 시점의 검증
 
