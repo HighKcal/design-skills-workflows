@@ -1,3 +1,4 @@
+import {replay} from '../research/web-replay.mjs';
 import assert from 'node:assert/strict';
 import {execFile, spawn, spawnSync} from 'node:child_process';
 import {createHash, randomUUID} from 'node:crypto';
@@ -205,6 +206,14 @@ for (const engine of ['chromium','webkit']) test(engine+' 두 검토자, 교차 
       assert.equal(entry.uses[1].changedBefore,1);
       assert.equal(entry.issueBatches,1);
     }
+    const check=await replay(a);
+    const [trace,later]=check.uses;
+    assert.ok(trace.checks.some(c=>c.op==='wait' && c.after));
+    assert.ok(trace.checks.some(c=>c.held && c.before && c.after && c.events));
+    assert.ok(later.checks.some(c=>c.changed));
+    assert.equal(check.originalIssueBatches,1);
+    assert.equal(later.issueCount,1);
+    assert.equal(check.ok,false);
     review(['compare',source,b,b],'',true);
     const log = join(privateDir(a),'record.ndjson');
     const original = readFileSync(log);
@@ -234,4 +243,56 @@ test('긴 문서에서 스크롤의 순이동량을 관찰하고 안쪽 콘텐�
   assert.ok(shift[0]===0 && shift[1]>200 && shift[1]<=390);
   assert.ok(answer.includes('('+shift.join(', ')+') CSS px'));
   assert.ok(log.find(r=>r.type==='touch').report.events.some(e=>e.type==='scroll'));
+});
+
+// Same coordinates, same event target, same final PNG, different command.
+test('마지막 장이 같아도 입력 전 다른 명령이 나타난 것을 찾아낸다',{timeout:30000},async t=>{
+  const pair=packet(t);
+  for(const tag of 'AB'){
+    writeFileSync(join(pair,tag,'out','index.html'),`<!doctype html>
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      <style>body{margin:0}button{display:block;width:240px;height:120px;color:black;
+        appearance:none;background:white;border:none;font:24px sans-serif}</style>
+      <button>기록</button>
+      <script>
+        const action=document.querySelector('button');
+        const timer=setTimeout(()=>action.textContent='복구',1700);
+        action.onclick=()=>{
+          clearTimeout(timer);
+          action.dataset.operation=action.textContent;
+          action.textContent='완료';
+        }
+      </script>`);
+  }
+  const {folders:[a,b],ended}=await launch(t,'chromium',pair,360,760);
+  await call('start',a);
+  await delay(2000);
+  await call('tap',a,120,60,'--why','비공개 판단');
+  await call('finish',a,'--why','관찰 1');
+  await call('start',a);
+  await call('finish',a,'--why','관찰 2');
+  await call('start',b);
+  await call('finish',b,'--why','참고 1');
+  await call('start',b);
+  await call('finish',b,'--why','참고 2');
+  await ended;
+  review(['prefer',a,'unknown'],'비공개 선호');
+  const captured=[];
+  const observe=async ({page,index})=>{
+    if(index===1)captured.push(await page.locator('button').getAttribute('data-operation'));
+  };
+  const fast=await replay(a,{observe}), paced=await replay(a,{pace:'gaps',observe});
+  assert.deepEqual(captured,['기록','복구']);
+  assert.deepEqual(fast.uses[0].checks[1],
+    {op:'tap',before:false,changed:true,events:true,contact:true,after:true});
+  assert.equal(fast.ok,false);
+  assert.equal(paced.ok,true);
+  assert.deepEqual(paced.uses[0].checks[1],
+    {op:'tap',before:true,changed:true,events:true,contact:true,after:true});
+  assert.doesNotMatch(JSON.stringify([fast,paced]),/비공개|관찰|참고/);
+  const pref=join(a,'preference.md');
+  const saved=readFileSync(pref,'utf8');
+  renameSync(pref,join(pair,'prior.md'));
+  writeFileSync(pref,saved.replace(/[a-f0-9]{64}/,'0'.repeat(64)));
+  await assert.rejects(replay(a));
 });
