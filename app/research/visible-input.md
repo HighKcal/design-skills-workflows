@@ -41,3 +41,23 @@ for engine in chromium webkit; do
   bash research/env.sh node research/cases/milbit-time.mjs "$engine" --inspect
 done
 ```
+
+## 칸의 상자와 글자의 모양
+
+[사전 검산](cases/editions.mjs)은 두 집이 같은 낱말을 썼을 때 첫 집에서 가려진 부분을 둘째 집의 온전한 제목으로 통과시키지 않아야 한다. 이전에는 필드 상자와 부모들의 계산 속성을 확인했다. 두 브라우저에서 아래 두 경우가 모두 잘못됐다.
+
+| 첫 집의 `동그라미` | 전에는 | 실제 화면 |
+|---|---|---|
+| 바깥에 `display:contents; opacity:0` | 탈락 | 정상과 같은 화면 |
+| 일반 인라인 안팎에 `content-visibility:hidden` | 탈락 | 정상과 같은 화면 |
+| 마지막 한 글자만 `opacity:0` 또는 글자 크기 0 | 통과 | `동그라`까지만 표시 |
+
+[CSS Containment의 크기 격리 조건](https://www.w3.org/TR/css-contain-2/#content-visibility)과 [MDN 적용 대상](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/content-visibility)을 대조했다. 일반 텍스트를 감싼 인라인과 박스가 없는 부모는 블록처럼 걸러서는 안 된다. 똑같이 `content-visibility:hidden`을 준 블록에서는 바탕이 남아도 글은 사라졌다. 텍스트의 영역을 읽은 결과까지 양수인 경우도 있었다.
+
+이제 비어 있지 않은 각 텍스트 부분의 위치와 크기, 글자 크기, 가시성, 박스가 있는 조상과 해당 글자를 포함한 요소의 불투명도를 본다. 일반 인라인을 분리하고 `innerText`도 대조한다. [두 줄 시험](../tests/editions.test.mjs)은 오프라인 가상 주소에서 각 조건을 같은 엔진의 정상 화면과 먼저 비교한다. 두 엔진 각각 23개 변형으로 정상·누락 판정을 확인했다. CSS 합성 전반이나 낱글자의 읽기 쉬움을 보장하지 않는다. `displayed`는 여전히 초안 문자열 노출을 넓게 찾는 경보다.
+
+```bash
+bash research/env.sh node --test tests/editions.test.mjs tests/housewords.test.mjs
+```
+
+[사전 예제의 세 실행](../examples/housewords/README.md#재현)도 확인했다. 두 엔진에서 파일과 가상 주소 네 경로 각각 10단계, 선택 방향을 유지한 채 두 글자에서 세 글자로 연장, 저장 실패 후 재시도하고 새로고침한 결과를 대조했다. 기존 [Chromium 파일 첫 재로드의 간헐 누락](README.md#파일을-다시-열-때-저장값이-사라질-경우)은 별도 현상이다. 저장 구현과 그 검사 조건은 유지한다.

@@ -125,3 +125,53 @@ for (const [name,engine] of Object.entries(engines)) {
     });
   }
 }
+
+for (const [name,engine] of Object.entries(engines)) {
+  test(name+' · 같은 낱말이 두 줄에 있어도 첫 줄에 실제로 찍힌 글을 구별한다',async t=>{
+    const browser=await engine.launch();
+    t.after(()=>browser.close());
+    const source=`<!doctype html><meta name="viewport" content="width=device-width">
+      <style>
+        article{height:44px;font:20px/32px sans-serif}span{width:152px;height:32px}
+      </style>
+      <article><span id="layer"><span id="field">동그라미</span></span></article>
+      <article>동그라미</article>`;
+    const {page,issues} = await mobile(browser,source,{width:320,height:480});
+    const node=page.locator('#field');
+    const baseline=await page.screenshot();
+    const sample=async (layer,field,printed,inside='동그라미')=>{
+      await node.evaluate((el,[layer,field,inside])=>{
+        el.parentElement.style.cssText=layer;
+        el.style.cssText=field;
+        el.innerHTML=inside;
+      },[layer,field,inside]);
+      const same=baseline.equals(await page.screenshot());
+      assert.equal(same,printed,'unexpected render '+[layer,field,inside]);
+      assert.ok((await displayed(page)).includes('동그라미'));
+      if (printed) assert.equal(await fieldText(node),'동그라미');
+      else await assert.rejects(fieldText(node),/unrendered publication field/);
+    };
+    // The neighbouring copy keeps the correct spelling available even when
+    // an entire field or its last syllable disappears.
+    await sample('opacity:0','',false);
+    await sample('display:contents;opacity:0','',true);
+    await sample('display:contents;opacity:0','opacity:0',false);
+    await sample('visibility:hidden','visibility:visible',true);
+    for(const type of ['inline','inline-block','block','flex','contents']){
+      const css='display:'+type+';content-visibility:hidden';
+      const printed=type==='inline'||type==='contents';
+      await sample(css,'',printed);
+      await sample('',css,printed);
+    }
+    await sample('','',false,'동그라<span style="opacity:0">미</span>');
+    await sample('','',true,'동그라<span style="display:contents;opacity:0">미</span>');
+    await sample('','',true,'동그라미<span hidden>다른 풀이</span>');
+    await sample('','display:contents',true,'동그라미<span hidden>다른 풀이</span>');
+    await sample('','display:contents',true,'동그라미<span style="visibility:hidden">문</span>');
+    await sample('','display:contents',false,'<b style="opacity:0">동그라미</b>');
+    await sample('','display:contents',false,'<i hidden>동그라미</i>');
+    await sample('','',false,'동그라<span style="font-size:0">미</span>');
+    await sample('','',true,'동그라미<span style="font-size:0" hidden>두 번째</span>');
+    assert.deepEqual(issues,[]);
+  });
+}

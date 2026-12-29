@@ -28,17 +28,33 @@ export async function displayed(page) {
 /**
  * Read each field where it belongs. A hidden heading's own innerText can
  * return the right word while a second row contributes it to body.innerText.
- * Supports the HTML fields in these readers, not arbitrary visual occlusion.
+ * Tests simple HTML labels in these readers. Clipping, masks and overlays
+ * still need to be checked against the rendered screen.
  */
 export async function fieldText(locator) {
   const text=await locator.evaluate(el=>{
-    if (getComputedStyle(el).visibility!=='visible' ||
-        ![...el.getClientRects()].some(r=>r.width>0 && r.height>0)) return null;
-    for (let parent=el; parent; parent=parent.parentElement) {
-      const style=getComputedStyle(parent);
-      if (Number(style.opacity)===0 || style.contentVisibility==='hidden') return null;
+    // A box on the field can be absent (display:contents) or empty
+    // (content-visibility:hidden). Inspect its nonblank text runs.
+    const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+    const range=document.createRange();
+    let printed=false;
+    for (let part=walker.nextNode(); part; part=walker.nextNode()) {
+      const own=getComputedStyle(part.parentElement);
+      if (!part.data.trim() || own.visibility!=='visible') continue;
+      range.selectNodeContents(part);
+      const fragments=range.getClientRects();
+      if (!fragments.length) continue;
+      if (own.fontSize==='0px') return null;
+      if (![...fragments].some(r=>r.width>0 && r.height>0)) continue;
+      for (let parent=part.parentElement; parent; parent=parent.parentElement) {
+        const style=getComputedStyle(parent);
+        if (style.display==='contents') continue;
+        if (style.opacity==='0') return null;
+        if (style.display!=='inline' && style.contentVisibility==='hidden') return null;
+      }
+      printed=true;
     }
-    return el.innerText;
+    return printed ? el.innerText : null;
   });
   assert.ok(text?.trim(), 'unrendered publication field');
   return text;
