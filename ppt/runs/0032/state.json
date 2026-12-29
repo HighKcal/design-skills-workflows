@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0032",
+  "inputs": {
+    "brief": "2ac8dd68858fd9dbcb9d08764faa791d8446b8e83e89a31ff249a3505f4cfdc1",
+    "bench": "970077590e939705737372c25e563cf33a113cfe714e153d41233b7c935f39e9",
+    "draft": "868aecf325e38655089fcde7aea05b6da28cd25fb57cda8e4f4d4a607c9c770c",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-29T05:12:39.256445+00:00",
+  "preview": "6092fa559ed2ec83cf875c9606f41fb65ad2e15ddfc152465fbc3e1c75f8318b",
+  "outputs": {
+    "after/out": "b5b77a8373555aa63341fa1faedc4ecc5aa67d5007f1b0f91b354da8077c51ff",
+    "after/views": "54dbcde997cd7a6d6a07979f41b97a23436286ba0f0a28f5a1d19de3bc2bf828",
+    "before/out": "eb7221ee5682cf07a0b19c42c3959df0b50c4a5f29378bdf295f8e29311f45be",
+    "before/views": "bef260d490bc6f49b4443d5519e040bda856f02a077e66e375e1a8b4e1f43c91",
+    "pair": "24f85e6b20482630eef9ce59d363a11bbfb11545f23fbd20bbdf2efb4c512506"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "dfbc552988dbb642ed3330c4efd0f590dd00ab427786f7a1c4d834d132a8665e",
+  "decision": "hold",
+  "reason": "관객이 마주칠 두 지점을 가까이 놓은 같은 발상이 반복됐고 양쪽의 반전 설명이 모두 막혔다 · runs/0032/decision.md",
+  "next": "미리 정한 Riva 의뢰와 검토 계획을 확인하고 영문 제안을 비교한다",
+  "ended": "2026-12-29T05:23:01.468080+00:00"
+}
