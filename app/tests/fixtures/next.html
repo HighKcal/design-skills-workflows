@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>버튼과 처음 누른 자리</title>
+<style>
+  #next {
+    position:absolute; box-sizing:border-box; touch-action:manipulation;
+    left:164.875px; top:680.21875px; width:174.25px; height:63.453125px;
+  }
+</style>
+<output id="row">8</output>
+<button id="next" type="button">한 단</button>
+<script>
+  const row=document.getElementById('row');
+  document.getElementById('next').onclick=()=>row.textContent=String(Number(row.textContent)+1);
+</script>
+</html>

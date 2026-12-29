@@ -3,6 +3,7 @@ import {describe, test, before, after} from 'node:test';
 import {fileApp} from '../research/file-app.mjs';
 import {engines} from '../research/mobile.mjs';
 import {touch} from '../research/touch.mjs';
+import {lookupTrial} from '../research/cases/lookup.mjs';
 
 const fixture = 'tests/fixtures/gesture.html';
 const moves = [[110,410],[149,361],[224,358],[325,349],[319,302],[182,235]];
@@ -73,6 +74,14 @@ for (const [name,engine] of Object.entries(engines)) {
       for (const type of ['pointercancel','touchcancel']) assert.equal(rows(stop,type).length,1);
       for (const type of ['pointerup','touchend','click']) assert.equal(rows(stop,type).length,0);
       assert.equal(await value(),before+1);
+    });
+    test('취소 전 빈 조회와 취소 뒤 위치 확인이 다음 두 탭에 미치는 영향을 구분한다',async()=>{
+      await lookupTrial(browser,'button','calibrate');
+      for(const mode of ['tap-box','bare','missing','box-after']){
+        const {before,once,later,twice}=await lookupTrial(browser,'button',mode);
+        const stalled=name==='webkit'&&mode==='missing';
+        assert.deepEqual([before,once,later,twice],stalled?[8,8,8,8]:[8,9,9,10],mode);
+      }
     });
     test('중단된 선을 남기지 않고 다음 선을 끝까지 받는다',async t=>{
       const page = await open(t);

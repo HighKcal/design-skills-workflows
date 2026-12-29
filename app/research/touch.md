@@ -239,3 +239,31 @@ bash research/env.sh node --test tests/touch.test.mjs
 
 - `basic`은 단추·간격·처리기와 마우스, `listeners`는 수신기 종류, `reach`는 40점, `tools`는 선택한 두 점에서 도구를 달리한다. 전체 620회에서 같은 조건의 두 관찰이 일치했다. 앞의 두 묶음은 독립 시험에서 얻은 220회와도 일치했다.
 - `hit`은 전송하려는 위치의 요소, `events`는 창의 수신 기록, `captured`는 `touch` 도구의 수신 기록이다. 관찰을 끄면 `null`이다. `actions`에는 단추에 걸린 처리기에서 읽은 이벤트, 대상, 좌표, 신뢰 여부와 적용 직후 숫자가 든다. `final`은 실제 화면에서 읽은 마지막 숫자다. [짧은 회귀 시험](../tests/touch.test.mjs)은 두 엔진의 위치 보정이 달라지면 이전 관찰의 적용 범위를 다시 확인하기 위해 둔다.
+
+## 취소하기 전에 한 번 읽은 위치
+
+[단추의 위치](#측정-도중-결과를-바꾼-경우)를 읽으면 Chromium에서 틈을 누른 결과가 바뀌었다. 그렇다면 **단추 한가운데**를 누를 때에도 같은가? 2026-12-29 같은 환경에서 WebKit의 취소 뒤 첫 탭과 두 번째 탭을 따로 봤다. [귤등 단수 단추](../runs/0011/before/out/02/index.html)와, 같은 자리에 클릭 처리기 하나만 둔 [단순 단추](../tests/fixtures/next.html)를 사용했다.
+
+각 엔진과 문서에서 위치를 재는 창을 따로 열었다. 창은 360×760, 단추 왼쪽 위는 (164.875, 680.21875), 크기는 174.25×63.453125였다. 새 문서에서 반올림한 중심 (252,712)에 정지 접촉을 보내 110ms 뒤 취소했다. 90ms를 기다려 8이 그대로인지 읽고 같은 좌표에 공개 탭을 보냈다. 그 뒤 90ms와 440ms에 수를 읽고 같은 점에 다시 탭했다. 마지막 수는 추가로 440ms를 기다려 읽었다. 두 번 모두 기록을 끈 것이 기본이다. 시간은 대기 요청값이다.
+
+|실행한 조건|Chromium 첫째 → 둘째|WebKit 첫째 → 둘째|
+|---|---|---|
+|취소 없이 탭 두 번. 앞서 위치를 조회해도 같음|9 → 10|9 → 10|
+|취소 전 추가 검사 없음, `locator` 객체만 만듦, `page.evaluate`로 위치를 읽음, 화면 촬영 각각|9 → 10|9 → 10|
+|취소 전 `boundingBox()`, `count()`, 없는 요소의 `count()`, `waitForFunction(()=>true)` 각각|9 → 10|8 → 8|
+|취소할 때만 접촉 기록|9 → 10|8 → 8|
+|취소 뒤에 처음 `boundingBox()`를 쓰거나 첫 탭만 기록|9 → 10|9 → 10|
+
+조건 13개 × 문서 2개 × 엔진 2개를 정순·역순으로 실행한 104개 문서다. 두 종류의 결과와 앞뒤 실행이 일치했다. 첫 탭 90ms와 440ms의 수가 달랐던 경우도 없었다. WebKit 52건 중 20건이 두 탭 모두 8에 머물렀다. 별도 조사에서는 WebKit 문서 108개로 취소 시점과 탭 시점의 기록 여부를 나눠 봤다. 양쪽 조사에 공통으로 들어간 조건에서 첫 탭 결과가 같았다. 위의 104개에서는 두 번째 탭까지 확인했다. 이 수를 사용 중 실수할 확률로 해석하지 않는다.
+
+첫 검산은 모든 시점에 위치가 정확히 같아야 한다고 가정해 중단됐다. 앱은 [누를 때의 동작](../runs/0011/before/out/02/index.html#L120-L122)으로 90ms에 걸쳐 아래로 2px 움직인다. 시간을 나눠 검사하자 Chromium에서 이동 도중 높이가 63.453125에서 63.45318603515625가 되어 다시 한 번 중단됐다. 새 검사는 취소와 첫 탭 직후의 앱에서만 수직 이동 `dy` 0~2px와 관찰된 높이 차이 `dh` ±1/16384px까지를 허용하고 함께 출력한다. 누른 좌표는 그대로다. 조회 때마다 같은 단추가 그 점을 포함하고 늦게 읽을 때에는 처음 좌표로 돌아오는지 확인한다.
+
+**해석 범위.** 조회가 없는 조건에서 앱의 값은 읽었어도 취소 이벤트 도착 자체는 관찰하지 않았다. [Playwright 1.66.1의 개수 조회](https://github.com/microsoft/playwright/blob/v1.66.1/packages/playwright-core/src/server/frameSelectors.ts#L79-L82)와 [선택자 처리](https://github.com/microsoft/playwright/blob/v1.66.1/packages/playwright-core/src/server/frameSelectors.ts#L233-L251), [조건 대기](https://github.com/microsoft/playwright/blob/v1.66.1/packages/playwright-core/src/server/frames.ts#L1609-L1620)는 문서에서 실행하는 도구를 부른다. [앞서 확인한 수신기](#기록-자체가-다음-탭을-바꿨다)도 참고한다. 빈 조회만으로도 결과가 달라져 대상의 크기를 읽은 것만으로 설명할 수 없다. 내부 원인과 iPhone에서의 동작은 미확인이다.
+
+[실행 코드](cases/lookup.mjs)는 두 번째 실행에서 같은 조건의 버튼 값이 달라지면 오류로 종료한다. `before`는 첫 탭 직전, `once`·`later`는 첫 탭 후 두 수, `twice`는 둘째 탭 후다. `down`과 `first`는 각각 취소 접촉과 첫 탭의 이벤트이며 `null`은 미관찰이다.
+
+```bash
+bash research/env.sh node research/cases/lookup.mjs webkit
+bash research/env.sh node research/cases/lookup.mjs chromium
+bash research/env.sh node --test tests/touch.test.mjs
+```
