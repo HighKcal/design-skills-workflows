@@ -1,6 +1,6 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-29 02:00 UTC · `app/` · 사용자 요청으로 재개, 0010 종료 뒤 별도 진단
+2026-12-29 02:35 UTC · `app/` · 사용자 요청으로 재개, 0010 종료 뒤 별도 진단
 
 이전 종료 기록은 `53ade03`이다. 0009와 0010은 모두 `closed / hold`다. [다섯 번째 후보](draft/design-app-flows/SKILL.md) `91cf041`의 두 의뢰를 끝냈다. 기준은 제작 스킬 미사용으로 유지하며 후보를 승격하거나 내보내지 않았다. 0011은 시작하지 않았다.
 
@@ -11,8 +11,13 @@
 - `18e7e9e` [밤여백](examples/snowcut/README.md)과 [한 번만 메우기](research/undo.md) 완료. 회차 원본은 유지했다. [근거 24](research/evidence.md#24-되돌릴-한-곳과-계속-쓰는-종이)를 포함한다. 같은 모양으로 도달한 과거와 누르는 동안의 판단, 접기 반복과 의도한 빠른 되돌리기를 구별했다. 도구가 사라진 가로 끝 장에는 실제 눈꽃이 찍힌다. 최종 [오프라인 파일](examples/snowcut/index.html)은 `2da47ca1`로 시작하는 SHA-256이다. 두 엔진에서 65장씩, [접기 재생](research/cases/snow-return.mjs) 64건씩 두 버전, [크기 조합](research/cases/snow-layout.mjs) 1,050개와 조작 시험 24개를 대조했다.
 - 최종 `.local/whittling/suite14` 웹 211개와 `py14` Python 150개 통과. `suite13` 209/211은 `tests/editions.test.mjs`의 기존 Chromium 첫 재로드 누락 한 건과 상위 실패였다. 별개로 `ink14-chromium`은 32장 중 4장 측정 중단, 176/200. `ink14-whole`(측정 전용 옵션), `ink14-webkit`은 200/200이다. 원래 실패는 유지했다. [재생](research/undo.md#재생)의 마지막 명령은 미확인 항목이 남으면 1로 끝난다.
 - 로컬 `.local/lamplight/ready2`, `.local/whittling/`의 `original`·`beam4`·`rest`·`join` 이후 시안과 `join14.html`이 남아 있다. 최초 검토와 사전 약속은 `plan.md`·`roster.json`·`points5.json`, `plan-verse.md`·`verse-keys.json`·`verse-result.json`, `plan-stamp.md`·`seal-keys.json`, `.local/{thimble-*,verse-*,signet-*}`의 AI 16·12·6명 기록이다. 중복하지 않는다. `return2original`과 `return14`, `img14chromium`·`img14webkit`, `places14`가 공개 코드의 재생 결과다. `sntry3`의 낙관은 `wktest`로, `v9-key`의 키보드 취소는 `v10-key`로, `raw11`에서 감지한 1/64px 종이 이동은 `raw12m`으로 보정했다. 초기 누름과 취소, 중간 글자 크기, 색 계측의 실패까지 보관했다.
-- 지금은 일상 앱에서 **현재 자리에 더 머물지 판단할 때와 한 건을 옮길 때** 필요한 단서가 달라지는지 검토한다. `.local/{quill-spring,folio-blue,slate-shine,lake-manor,tulip-quartz}/notes.md`의 Pocket Casts·iPhone 위젯·Outlook·VS Code·Clear·Thunderbird를 공개 원문과 코드로 교차 확인했다. `.local/{atlas-spar,spruce-ember,prism-veil,chime-river,bask-moss}/notes.md`의 미적용 사례는 독립 메모다. `.local/range-mica/check.py`의 공통 환경을 칸마다 다르게 가정한 반례와 도움 뒤 개선량의 반례를 재현했다. [환경별 검산](research/repeat.md#같은-환경에서-얻은-네-작품의-결과)을 [지시문 v2.13](App_Design_Workflow.txt)에 반영했다. 수치로 가능한 51가지 표의 두 환경 조합 2,601건, 기존 두 항목 대조와 Python 시험 157개를 통과했다.
-- `.local/{bellglass,linseed-sonata}`에 빵집 밀빛 세 지점의 오전 픽업 안내 시안 두 가지를 독립 위임했고 양쪽 모두 제작과 자체 검증을 마쳤다. 읽기는 지점별 대기 팀 확인, 조작은 지점이 달라도 같은 번호인 주문을 안내한 뒤 나중에 복구하는 일이다. `.local/bakehouse/`에 각각 `bellglass.html`(e2b01f08), `linseed-sonata.html`(be2424dd)을 보관했다. 다음 작업은 두 시안의 실행 교차 검증이다. 이 탐색은 새 의뢰의 제작 스킬 비교에 넣지 않는다. 원래 비교 0010과 동결본은 보존한다.
+- 지금은 일상 앱에서 **현재 자리에 더 머물지 판단할 때와 한 건을 옮길 때** 필요한 단서가 달라지는지 검토한다. `.local/{quill-spring,folio-blue,slate-shine,lake-manor,tulip-quartz}/notes.md`의 Pocket Casts·iPhone 위젯·Outlook·VS Code·Clear·Thunderbird를 공개 원문과 코드로 교차 확인했다. `.local/{atlas-spar,spruce-ember,prism-veil,chime-river,bask-moss}/notes.md`의 미적용 사례는 독립 메모다. `.local/range-mica/check.py`의 공통 환경을 칸마다 다르게 가정한 반례와 도움 뒤 개선량의 반례를 재현했다. `e0824b1` [환경별 검산](research/repeat.md#같은-환경에서-얻은-네-작품의-결과)을 [지시문 v2.13](App_Design_Workflow.txt)에 반영했다. 수치로 가능한 51가지 표의 두 환경 조합 2,601건, 기존 두 항목 대조와 Python 시험 157개를 통과했다.
+- `.local/{bellglass,linseed-sonata}`에 빵집 밀빛 세 지점의 오전 픽업 안내 시안 두 가지를 독립 위임했고 양쪽 모두 제작과 자체 검증을 마쳤다. 읽기는 지점별 대기 팀 확인, 조작은 지점이 달라도 같은 번호인 주문을 안내한 뒤 나중에 복구하는 일이다. `.local/bakehouse/`에 각각 `bellglass.html`(e2b01f08), `linseed-sonata.html`(be2424dd)을 보관했다. 시안의 실행 교차 검증을 마쳤다. 이 탐색은 새 의뢰의 제작 스킬 비교에 넣지 않는다. 원래 비교 0010과 동결본은 보존한다.
+- [밀빛](examples/milbit/README.md)과 [지점 간 비교](research/milbit.md), [근거 25](research/evidence.md#25-다른-곳의-상황을-보고-나중에-한-건을-찾기), [지시문 v2.14](App_Design_Workflow.txt) 검증 완료. 최종 `examples/milbit/index.html`은 `ba3cde2c`로 시작하는 SHA-256이다. 지점·번호와 안내 순서를 구분한다. 입력 시연은 서버·고객 연락·실제 저장이 없다. 사용자 및 실기기 검증은 남아 있다.
+- 로컬 `.local/bakehouse/`의 `pilot2`는 2안·6창·2엔진, `hist1`은 먼저 안내한 점포를 판별할 수 없던 14쌍씩이다. `twice1`의 같은 자리 재탭으로 Chromium 9/48회, WebKit 8/48회가 바로 안내 완료됐다. `opposite.html`은 3건씩 취소, `light1`은 24곳씩 질문 유지. `pilot1`은 개행, `q1`은 중복 확인창 검출로 시험을 고쳐 재실행했다. `.local/ume-shell/notes.md`의 독립 검토와 `.local/snowbell-vista/notes.md`의 Mail·미리 알림을 대조했다.
+- `plan-sign.md`, `sign-keys.json`, `.local/wafer-*/` AI 8명 모두 지점별 표시 한 줄은 자주 볼 안, 두 줄은 지원 판단용으로 골랐다. `plan-action.md`와 `task.md`에 따라 `light3`, `.local/{frostledger,dawnledger}`와 `.local/fen-*/`에서 순서·이력을 바꾼 검토 완료. `log1.json`·`log2.json`, `fen1` 4명 8경로 70장 지문 일치. 2명이 이미 한 일을 다시 실행했다. 지점별 탭과 전 지점 기록을 함께 둔다. 검토 프로세스는 모두 종료했다.
+- `light4…8`은 기록 복귀 위치 비교, `forced6`과 `forced8`은 49px 스크롤 재현, `light9…10`은 코드 정리와 지점 표시 보정. `suite10` 웹 229개 통과(밀빛 시험 18개 포함). `touch10` 엔진별 54건, `layout10` 1,628·1,623곳. `time10` 최초 탭 캡처 요청 시 Chromium 10/12건 눌림 유지. `scenes10chromium`, `scenes11chromium`, `img12default`는 정지 파일의 추가 차이로 중단됐다. 두 번째부터 눌림을 기다렸으나 1~5px 차이가 남았다. `img12whole`과 WebKit `scenes11webkit`은 17쌍 중 안내 순서를 보여 준 4쌍만 다르다. 검사 보류와 재생 조건은 [상세 기록](research/milbit.md)에 있다.
+- 다음 작업은 `.local/oak-dial/notes.md`의 반례와 세 앱의 진단을 이용해 실사용 스킬과 검증 도구를 다듬는 것이다. 0010 동결본을 먼저 확인한다. 0011을 시작하거나 여섯 번째 후보를 확정하지 않았다.
 
 ## 다시 시작할 때
 
@@ -39,7 +44,7 @@ python3 -B -m unittest discover -s tests
 
 기대 결과는 0010 종료·보류, 후보와 동결본 지문 `cb8dd9448a0e0ccefeef35f565af43dc6fac4ca93d45f1fc95a94cb22ca7e93a`, 공개 원본·검토·익명 순서 일치다. 비공개 검토 계획은 이 작업 환경에만 있다. 새 복제본에서는 미검증 표시를 확인한다. [연구 환경](research/README.md)과 [가로 입력 재현](research/android/place.md#다시-확인하기)을 참고한다.
 
-3. **재개 지점은 0010과 별도 복귀 진단을 마친 뒤다.** [다시 누르는 자리](research/return-taps.md)와 [마지막 오림](research/undo.md)의 결론을 [제작 지침](draft/design-app-flows/SKILL.md)과 대조한다. 다음 후보와 새 과제는 아직 정하지 않았다. [검토 기회와 교차 짝](research/repeat.md)을 확인한다. 이전 비교와 동결본은 보존한다.
+3. **재개 지점은 0010과 별도 복귀 진단을 마친 뒤다.** [다시 누르는 자리](research/return-taps.md), [마지막 오림](research/undo.md), [안내 순서](research/milbit.md)의 결론을 [제작 지침](draft/design-app-flows/SKILL.md)과 대조한다. 다음 후보와 새 과제는 아직 정하지 않았다. [검토 기회와 교차 짝](research/repeat.md)을 확인한다. 이전 비교와 동결본은 보존한다.
 
 ## 이전 종료 시점의 검증
 

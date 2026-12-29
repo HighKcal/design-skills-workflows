@@ -16,6 +16,13 @@
 
 파일로 연 브라우저의 저장 방식은 환경마다 다를 수 있다. [같은 내용을 쓴 직후와 다시 열었을 때의 차이](research/README.md#파일을-다시-열-때-저장값이-사라질-경우)를 재현했다.
 
+## 먼저 처리한 주문과 마지막으로 오린 무늬
+
+| [밀빛](examples/milbit/index.html) · 모바일 웹 | [밤여백](examples/snowcut/index.html) · 모바일 웹 |
+| --- | --- |
+| [![점포마다 대기 중인 팀과 그중 안내할 수 있는 팀](examples/milbit/wide.png)](examples/milbit/README.md) | [![손으로 오린 종이와 그 무늬로 찍은 작은 낙관](examples/snowcut/wide.png)](examples/snowcut/README.md) |
+| 두 점포의 12번을 안내하고 숲점 15번까지 기록한다. [먼저 처리한 12번만 되돌린다.](research/milbit.md) | 접은 종이 두 곳을 오린 뒤 펼친다. [한 곳만 메우기 전에](research/undo.md) 어디까지 돌아갈지 눌러 본다. |
+
 ## 중계표, 캠핑 짐과 인화 사진
 
 | [여울라디오](examples/yeoul/index.html) · 모바일 웹 | [산 너머 한 밤](examples/overnight/index.html) · 모바일 웹 | [인화 봉투](examples/printroom/README.md) · Android View |

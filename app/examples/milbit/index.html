@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fffaf0">
+<title>밀빛 · 오전 픽업</title>
+<style>
+:root {
+  --ink:#392b21; --muted:#6e5a48; --line:#e3d4bf; --paper:#fffefa;
+  --pine:#205542; --wheat:#f8d289; --clay:#a14423; --flour:#fffaf1;
+  --cloth:#f6efdf; --hair:#dac8af;
+  font:100%/1.4 "Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  font-variant-numeric:tabular-nums; letter-spacing:-.025em;
+  color:var(--ink); background:#e6dcc9;
+  -webkit-text-size-adjust:100%; text-size-adjust:100%;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul{margin:0}
+body{word-break:keep-all;overflow-wrap:anywhere}
+button{
+  border:0; padding:0; background:none; color:inherit; font:inherit; letter-spacing:inherit;
+  cursor:pointer; min-width:0; min-height:44px; touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent
+}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #aa5023;outline-offset:-3px}
+button:active{filter:brightness(.9)}
+svg{display:block;flex:none}
+.frame{
+  max-width:1120px;margin:auto;background:var(--cloth);height:100vh;height:100dvh;
+  display:grid;grid-template-rows:auto minmax(48dvh,1fr);grid-template-columns:minmax(0,1fr);
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)
+}
+aside{container:rail / inline-size;background:var(--flour);border-bottom:1px solid var(--line)}
+.mast,.brand,#records,.branch,.overview,.ticket-top,.time,.goods,.ticket-foot,.state,.actions,.receipt{
+  display:flex;align-items:center
+}
+.mast,.overview,.ticket-top,.ticket-foot,.receipt{justify-content:space-between;gap:6px;flex-wrap:wrap}
+.mast{padding:7px 15px 12px}
+.brand{gap:7px}
+.brand svg{width:42px;height:36px}
+.brand strong{
+  white-space:nowrap; font:900 1.55rem/1 "Nanum Myeongjo","Noto Serif CJK KR",serif;
+  color:#402c19;letter-spacing:-.09em
+}
+h1{font-size:.94rem;font-weight:650;letter-spacing:-.035em;margin-left:3px}
+#records{margin-left:auto;font-size:.89rem;color:var(--pine);gap:5px;font-weight:700;padding:0 5px}
+#records svg{width:21px;height:21px}
+.branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 12px 10px}
+.branch{
+  flex-direction:column;padding:6px 2px 9px;border-radius:14px;
+  font-size:1rem;letter-spacing:-.03em;font-weight:750
+}
+.place{width:70px;max-width:100%;height:39px;margin-bottom:3px}
+.branch span{min-width:0}
+.word{font-style:normal}
+.branch small{display:block;font-size:.82rem;color:var(--muted);font-weight:550;letter-spacing:-.02em}
+.branch small b{font-weight:800}
+.branch .available{font-weight:650;color:var(--pine);margin-top:1px}
+.branch[aria-pressed=true],.primary{background:var(--pine);color:white}
+.branch[aria-pressed=true] small{color:#f1f4dd}
+.branch[aria-pressed=true] .available{color:#ffdf9e}
+.branch[aria-pressed=true] .shop{stroke:#30291f}
+.branch[aria-pressed=true]:focus-visible,.primary:focus-visible{outline-color:var(--wheat)}
+main{container:desk / inline-size;display:grid;grid-template-rows:auto minmax(38dvh,1fr);min-height:0;min-width:0}
+.filters{
+  display:flex;flex-wrap:wrap;gap:1px;padding:0 8px;
+  background:var(--flour);border-bottom:1px solid var(--line)
+}
+.filters button{
+  flex:1 0 auto;font-size:.91rem;letter-spacing:-.04em;font-weight:550;
+  min-height:48px;padding:6px 4px;position:relative;color:var(--muted)
+}
+.filters button span{font-size:.84rem;font-weight:600;margin-left:4px}
+.filters [aria-pressed=true]{color:var(--pine);font-weight:800}
+.filters [aria-pressed=true]::after{
+  content:"";position:absolute;bottom:0;left:5px;right:5px;height:3px;background:currentColor;border-radius:4px
+}
+#queue{
+  padding:0 13px calc(16px + env(safe-area-inset-bottom));
+  overflow:auto;scroll-padding-block:12px
+}
+.overview{padding:12px 3px 10px}
+h2{font-size:1.08rem;letter-spacing:-.04em}
+#summary{font-size:.875rem;color:var(--pine);font-weight:650}
+#feedback,#corrected{
+  font-size:.92rem;line-height:1.5;padding:10px 13px;
+  color:var(--pine);background:var(--paper);border-left:4px solid var(--pine);margin-bottom:12px
+}
+#feedback:empty,#corrected:empty{display:none}
+#tickets,#recent{display:grid;gap:11px}
+.sample{text-align:center;font-size:.81rem;color:var(--muted);padding-top:18px}
+.ticket{
+  position:relative;background:var(--paper);border:1px solid #dfd2bd;border-radius:15px;min-width:0;
+  display:flex;flex-direction:column;box-shadow:0 2px 0 #6a43130b
+}
+.ticket-top{padding:9px 0 8px;margin:0 15px;border-bottom:1px dashed var(--hair)}
+.ticket h3{font-size:.94rem;line-height:1.2;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.number{display:inline-flex;align-items:baseline;gap:2px}
+.number b{font:750 1.58rem/1.15 Arial,sans-serif;letter-spacing:-.035em}
+.time{font-size:.85rem;font-weight:550;color:var(--muted);gap:5px}
+.time svg{width:15px;height:15px}
+.goods{padding:8px 15px;gap:12px;flex:1}
+.bread{width:46px;height:42px}
+ul{padding:0;list-style:none;font-weight:550;flex:1;font-size:.97rem;line-height:1.5}
+li{display:flex;justify-content:space-between;gap:.3em;flex-wrap:wrap}
+ul b{font-weight:600;color:#664f3c;font-size:.96em}
+.ticket-foot{padding:0 13px 11px 15px;gap:8px}
+.state,.hint{font-size:.84rem;letter-spacing:-.025em;color:var(--muted)}
+.state{gap:5px;font-weight:650;min-height:28px}
+.state svg{width:18px;height:18px}
+.ready,.told{color:var(--pine)}
+.packing{color:var(--clay)}
+.action,#back{border-radius:11px;padding:9px 15px;font-size:.95rem;font-weight:700;letter-spacing:-.025em}
+.secondary,#back{background:#faf3e4;box-shadow:inset 0 0 0 1px var(--line)}
+.empty{padding:38px 4px;text-align:center;color:var(--muted);font-size:.94rem}
+.empty svg{margin:0 auto 12px}
+.receipt{padding:8px 15px;background:#fff1ce;font-size:.84rem;font-weight:650;color:#704720;border-radius:15px 15px 0 0}
+.receipt svg{width:37px;height:25px}
+
+dialog{
+  padding:0;border:0;border-radius:20px;color:inherit;background:var(--paper);
+  box-shadow:0 14px 85px #27160148;width:min(416px,calc(100% - 28px));
+  max-width:none;max-height:calc(100dvh - 28px);overscroll-behavior:contain
+}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(32,26,19,.52)}
+dialog h2{font-size:1.18rem}
+#history{
+  background:var(--cloth);width:min(490px,100%);height:100vh;height:100dvh;max-height:100dvh;
+  margin:0 auto 0 0;border-radius:0;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
+}
+.bar{display:grid;align-items:center;grid-template-columns:44px minmax(0,1fr);gap:13px;padding:6px 10px;background:var(--flour);border-bottom:1px solid var(--line);flex:none}
+#back{
+  order:-1;align-self:start;display:grid;place-items:center;
+  padding:0;border-radius:50%;color:var(--pine)
+}
+#back svg{width:22px;height:22px}
+.pages,.paper{overflow:auto;overscroll-behavior:contain;scroll-padding-block:10px}
+.pages{padding:0 14px 16px}
+.caption{color:var(--muted);font-size:.93rem;padding:14px 2px}
+.paper{padding:18px 18px 14px}
+#review{margin:12px 0}
+#review .ticket{box-shadow:none;background:var(--flour)}
+#review .state{padding:0 15px 9px}
+#explanation{font-size:.93rem;color:var(--muted);line-height:1.55}
+.actions{padding:10px 16px 12px;gap:10px;flex:none;border-top:1px solid var(--line)}
+.actions button{min-height:48px;padding:9px}
+#cancel{flex:1}
+#confirm{flex:2}
+
+#recent .receipt{padding:4px 13px}
+#recent .receipt svg{height:24px}
+#recent .ticket-top{padding-block:6px}
+#recent .goods{flex:1;min-width:min(156px,100%);padding:0}
+#recent .bread{display:none}
+#recent .ticket-foot{padding-top:8px;gap:13px}
+
+@media (max-width:355px){
+  .mast{padding-inline:10px}.brand{gap:4px}.brand svg{width:36px}.brand strong{font-size:1.35rem}
+  h1,#records{font-size:.87rem}
+  .branches{padding-inline:7px;gap:3px}.branch{font-size:.93rem}
+  .filters{padding-inline:4px}.filters button{font-size:.84rem}.filters button span{margin-left:2px}
+  .ticket-foot{padding-inline:11px}.state{font-size:.81rem}.action{padding-inline:11px}
+  #queue{padding-inline:9px}
+}
+@media (min-width:620px),(min-width:480px) and (max-height:430px){
+  .frame{grid-template-columns:clamp(184px,12.125rem,37%) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  aside{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;border-bottom:none;border-right:1px solid var(--line)}
+  main{grid-template-rows:auto minmax(0,1fr)}
+  .brand{min-height:41px}
+  #records{margin:auto}
+  .mast{padding:14px 6px 6px;flex-direction:column;gap:0;justify-content:center}
+  .branches{overflow:auto;align-content:start;grid-auto-rows:max-content;grid-template-columns:minmax(0,1fr);padding:0 10px 10px}
+  .branch{flex-direction:row;gap:4px;justify-content:center;padding:14px 4px}
+  .place{width:68px;height:52px;margin:0}
+  .filters{padding-inline:14px}.filters button{font-size:.98rem}
+  #queue{padding-inline:16px}
+  .overview{padding-block:12px}
+}
+@media (min-width:812px){
+  #tickets{grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
+  .empty{grid-column:1/-1}
+}
+@media (max-height:700px) and (max-width:619px){
+  .place{height:29px;margin-bottom:0}.branch{padding-block:4px}
+  .mast{padding-top:3px}.branches{padding-bottom:6px}
+  .overview{padding-block:9px}.filters button{min-height:44px}
+}
+@media (max-height:540px) and (max-width:479px){
+  .branch .place{display:none}
+  .mast{padding-top:0}.brand svg{height:28px}
+}
+@media (max-height:440px){
+  .paper{padding:12px 16px}
+  #review{margin:8px 0}
+  #review .ticket-top{padding-block:6px}
+  #review .goods{padding-block:5px}
+  #review .state{padding-bottom:6px}
+  .actions{padding-block:7px}
+  .mast{padding-top:3px}.brand svg{width:34px;height:30px}.brand{gap:5px}.brand strong{font-size:1.38rem}
+  .branch{padding-block:clamp(3px,calc((100dvh - 315px)/6),16px)}
+  .overview{padding-block:8px}
+}
+@media (forced-colors:active){
+  [aria-pressed=true]{outline:3px solid ButtonText;outline-offset:-4px}
+  .action{border:1px solid ButtonText}
+}
+
+@container rail (width < 19rem){
+  .branch small{font-size:.81rem}
+  .branch{font-size:.94rem}
+  .place{display:none}
+  .brand svg{width:33px}
+  .mast{padding-inline:9px}
+}
+@container rail (width < 15.5rem){
+  .branches{gap:4px;padding-inline:5px}
+  .branch .available{padding:0 .15em}
+  .mast{gap:2px}
+  .branch{align-items:center}
+  .branch small b{white-space:nowrap}
+}
+@container rail (width < 12rem){
+  .branch small{font-size:.86rem}
+  .branch{padding:6px 2px}
+}
+
+@media (min-width:620px),(min-width:480px) and (max-height:430px){
+  @container rail (width >= 12rem){
+    .place{display:block}
+  }
+  @container rail (width < 11rem){
+    .brand{flex-wrap:wrap;justify-content:center}
+  }
+  @container rail (width < 9rem){
+    .brand h1{
+      position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden
+    }
+  }
+}
+@media (max-height:340px){
+  .place{display:none}
+  .branch{padding-block:3px}
+}
+
+@container desk (max-width:18.25rem){
+  .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filters button{min-height:44px}
+  .ticket-foot{padding-inline:11px}
+  .ticket-top{margin-inline:11px}
+  #queue{padding-inline:9px}
+}
+@media (max-width:619px) and (min-height:431px),(max-width:479px){
+  @container rail (width < 16rem){
+    .branch{font-size:.89rem}
+    .branch .available{padding:0}
+    .branch small{font-size:.77rem}
+    .branch .available b{display:block}
+    .branch{letter-spacing:-.04em}
+  }
+  @container rail (width < 11.6rem){
+    .branches{grid-template-columns:minmax(0,1fr);padding-block:1px 5px;gap:2px}
+    .branch{padding:5px 3px;border-radius:9px}
+    .branch span{
+      display:grid;gap:4px;align-items:center;width:100%;
+      grid-template-columns:1.14fr 1fr 1fr
+    }
+    .branch .available b{display:inline}
+    .branch .available{margin:0}
+    .branch small{font-size:.73rem}
+    .branch .word{display:none}
+  }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <symbol id="mark" viewBox="0 0 54 46">
+      <g fill="none" stroke="#a85429" stroke-width="2.5" stroke-linecap="round">
+        <path d="M27 1.8v5M14.5 5l2.2 4.3M5 14.2l4.6 2M39.5 5l-2.2 4.3M49 14.2l-4.6 2"/>
+        <path fill="#f6b348" d="M13 26a14 14 0 1 1 28 0"/>
+      </g>
+      <g stroke="#513126" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+        <path fill="#d9893c" d="M5 34C1 27 9 18 17 19c6-7 15-7 21 0 9-1 16 10 11 17-4 6-37 9-44-2Z"/>
+        <path fill="#f3bc69" d="M4 31c0-8 6-13 13-12 5-6 15-7 21 0 6 0 12 4 12 11-7 8-40 9-46 1Z"/>
+        <path fill="none" d="M17 19c-3 2-5 5-5 8M26 15c-3 3-4 6-4 9M37 19c-2 2-3 5-3 8"/>
+      </g>
+    </symbol>
+    <symbol id="clock" viewBox="0 0 24 24">
+      <g stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.6v5.7l4 2"/></g>
+    </symbol>
+    <symbol id="check" viewBox="0 0 24 24">
+      <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9.5"/><path d="m7.6 12.1 3.1 3.2 5.9-6.6"/></g>
+    </symbol>
+    <symbol id="bag" viewBox="0 0 24 24">
+      <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 7h14l1 14H4L5 7Zm3.5 2V6a3.5 3.5 0 1 1 7 0v3"/><path d="m9 15 2 2 4.5-5"/></g>
+    </symbol>
+    <symbol id="station" viewBox="0 0 90 56">
+      <g class="shop" fill="none" stroke="#4e362a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path fill="#ffefcc" d="M14 19h61v33H14z"/>
+        <path fill="#d36a45" d="m7 26 12-14h52l12 14z"/>
+        <path fill="#ffe3b1" d="M22 13 15 26h8l5-13zm11 0-3 13h9l1-13zm17 0 1 13h9l-3-13zm12 0 5 13h8l-7-13z" stroke="none"/>
+        <path fill="#ffd089" d="M34 26V11L45 3l11 8v15z"/>
+        <path d="M30 13 45 2l15 11" stroke-width="3"/>
+        <circle fill="#fffaf0" cx="45" cy="16" r="6.6"/><path d="M45 12v4l3 1.5"/>
+        <path fill="#a5c0ba" d="M20 32h12v10H20zm38 0h12v10H58zm-20 5a7 7 0 0 1 14 0v15H38z"/>
+        <path d="M26 32v10m38-10v10m-19-4v14m-26-7h14m24 0h14M8 52h74"/>
+      </g>
+    </symbol>
+    <symbol id="forest" viewBox="0 0 90 56">
+      <g class="shop" fill="none" stroke="#4e362a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path fill="#88a884" d="M20 45C4 48 3 39 10 30H6l10-13h-4L23 2l10 15h-3l9 14h-5c6 10 1 15-14 14Zm55-5c-18 2-14-12-12-16l7-15c3-5 6-3 9 2l6 16c3 10-1 13-10 13Z"/>
+        <path d="M22 23v29m51-25v25m0-19 5-5"/>
+        <path fill="#d38d51" d="M55 7h7v16h-7z"/>
+        <path fill="#ffedbf" d="M27 52V26l18-15 20 15v26z"/>
+        <path fill="#649373" d="m19 30 25-23 29 23h-9L44 15 28 30z"/>
+        <path fill="#b8d6cc" d="M33 37h10v9H33zm15 15V39a5 5 0 0 1 10 0v13z"/>
+        <circle fill="#fac16c" cx="45" cy="27" r="4"/>
+        <path d="M38 37v9M9 52h73"/>
+        <path fill="#9cb76b" d="M5 52q-1-8 6-8t6 8zm61 0q0-8 8-7 7-9 12 7Z"/>
+      </g>
+    </symbol>
+    <symbol id="sea" viewBox="0 0 90 56">
+      <g class="shop" stroke="#4e362a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <circle fill="#f8b748" cx="66" cy="16" r="11"/>
+        <path fill="#ffefd3" d="M17 47l5-28h14l4 28z"/>
+        <path fill="#d46c4c" d="M17 10 29 2l11 8zm4 15 15-5 1 8-18 6zm-2 15 19-7 1 7-21 7Z"/>
+        <path fill="#f9cd82" d="M21 10h15v9H21z"/>
+        <path d="M17 19h23m-11-9v9"/>
+        <path fill="#ffedc3" d="M39 48V33h31v15z"/>
+        <path fill="#6f9b9e" d="m34 34 10-11h21l11 11z"/>
+        <path fill="#b8d6cc" d="M44 38h7v9h-7zm13 0h9v6h-9z"/>
+        <path fill="#91b9bc" d="M7 45q7 7 15 0 8 7 16 0 8 7 16 0 8 7 16 0 8 7 14 0v6H7z"/>
+        <path d="M42 9q4-1 6 4 2-5 6-4"/>
+      </g>
+    </symbol>
+    <symbol id="loaf" viewBox="0 0 62 54">
+      <g stroke="#623b24" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+        <path fill="#cb7639" d="M9 44V27Q-2 16 12 10l15-5q11-5 15 1c11-2 18 7 13 15v20l-18 9Z"/>
+        <path fill="#e9a958" d="M8 26C1 20 4 11 12 10l15-5q11-5 15 1c10-2 16 5 14 13l-18 8-29-1Z"/>
+        <path fill="#ffdc94" d="M9 44V27C-3 13 16 5 23 12c9-3 22 7 15 17v21Z"/>
+        <path fill="#fff1ce" stroke="none" d="M13 41V25C4 14 17 12 22 16c10-3 15 5 12 11v18Z"/>
+        <path d="M24 12Q36 5 42 6M44 28l8-4M19 23h1m8 9h1m-11 4h1" fill="none" stroke="#aa6029"/>
+      </g>
+    </symbol>
+    <symbol id="roll" viewBox="0 0 62 54">
+      <g stroke="#60371f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+        <path fill="#d88838" d="M21 16q-10-2-14 12C3 35 4 48 13 41l12-11 14 1 13 10c7 3 6-7 2-13q-4-13-15-13Z"/>
+        <path fill="#ecac55" d="M10 30Q8 17 20 13l12 13-10 10q-10 0-12-6Zm41 1q1-15-11-18L29 27l11 9q9 0 11-5Z"/>
+        <path fill="#f7c26c" d="M16 14q13-11 28 0-2 24-15 21-8-1-13-21Z"/>
+        <path fill="none" d="M23 18q7-6 15-2M28 25l3-1m-17 1 1-3m29 1 2 4" stroke="#fff4c0" stroke-width="3"/>
+      </g>
+    </symbol>
+    <symbol id="baguette" viewBox="0 0 62 54">
+      <g transform="rotate(-33 31 27)" stroke="#623b24" stroke-width="1.8" stroke-linecap="round">
+        <path fill="#e59943" d="M0 28q1-11 28-12 30-2 34 10 1 11-30 12T0 28Z"/>
+        <path fill="#f9c170" stroke="none" d="M2 28q1-10 26-11 29-2 32 9-8 7-31 7Q7 34 2 28"/>
+        <path d="M14 21q6 2 7 9m3-11q6 2 7 9m4-10q6 2 7 9m3-7q5 2 6 7" stroke="#a56027" stroke-width="3.5"/>
+        <path d="M13 22q5 2 6 8m4-10q5 2 6 8m5-9q5 2 6 8m4-6q4 2 5 6" stroke="#fff0b8" stroke-width="2.6"/>
+      </g>
+    </symbol>
+    <symbol id="salt" viewBox="0 0 62 54">
+      <g transform="rotate(-15 31 27)" stroke="#60371f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+        <path fill="#cd7930" d="M5 29q2-15 26-15 25 0 27 15-1 11-26 11T5 29Z"/>
+        <path fill="#e79b43" d="M19 11q10-4 21 0 15 13 10 26-13 6-37 0-2-14 6-26Z"/>
+        <path fill="#f5bd65" d="M19 11q10-6 21 0 1 15-9 25-11-10-12-25Z"/>
+        <path d="m24 16 2-1m5 7 2-1m1-6 1 1m-19 6 1-1m26 3 1 1" stroke="#fffad9" stroke-width="3"/>
+      </g>
+    </symbol>
+    <symbol id="bun" viewBox="0 0 62 54">
+      <g stroke="#643c23" stroke-width="1.8" stroke-linecap="round">
+        <path fill="#cd7732" d="M5 32q0-21 26-21 25 0 26 21-2 12-26 12T5 32Z"/>
+        <path fill="#f2b65c" d="M6 29q3-18 25-18 23 0 25 18-3 9-25 9Q9 38 6 29Z"/>
+        <path fill="none" d="M13 25q2-6 10-8" stroke="#ffedb2" stroke-width="3"/>
+        <path d="m26 21 2 1m8-5-2 1m-2 6 2-1m5-1 2-2m-11-4 1 1"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+<div class="frame">
+  <aside aria-label="점포 선택">
+    <header class="mast">
+      <div class="brand">
+        <svg aria-hidden="true"><use href="#mark"/></svg>
+        <strong>밀빛</strong>
+        <h1>오전 픽업</h1>
+      </div>
+      <button id="records" aria-haspopup="dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 19V5a2 2 0 0 1 2-2h12v14H7a2 2 0 0 0 0 4h12M18 17v4M9 7h6m-6 4h4"/>
+        </svg>전 지점 기록
+      </button>
+    </header>
+    <nav class="branches" aria-label="점포별 대기와 안내 가능 팀"></nav>
+  </aside>
+  <main>
+    <nav class="filters" aria-label="현재 점포의 접수 상태"></nav>
+    <section id="queue" tabindex="0" aria-labelledby="current">
+      <header class="overview">
+        <h2 id="current"></h2>
+        <p id="summary"></p>
+      </header>
+      <p id="feedback" role="status"></p>
+      <div id="tickets"></div>
+      <p class="sample">09:40 기준 시연용 주문 · 새로고침하면 초기화돼요.</p>
+    </section>
+  </main>
+</div>
+<dialog id="history" aria-labelledby="heading">
+  <header class="bar">
+    <h2 id="heading">전 지점 안내 기록</h2>
+    <button id="back" aria-label="기록 닫기">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2">
+        <path d="M5 5 19 19M5 19 19 5"/>
+      </svg>
+    </button>
+  </header>
+  <div class="pages" tabindex="0" aria-label="아직 픽업 전인 안내 기록" role="region">
+    <p class="caption">수령 전인 팀만 최신 안내부터 보여요.</p>
+    <p id="corrected" role="status"></p>
+    <div id="recent"></div>
+  </div>
+</dialog>
+<dialog id="decision" aria-labelledby="question" aria-describedby="review explanation">
+  <div class="paper" tabindex="0" role="region" aria-labelledby="question">
+    <h2 id="question"></h2>
+    <div id="review"></div>
+    <p id="explanation"></p>
+  </div>
+  <div class="actions">
+    <button class="action secondary" id="cancel" autofocus>취소</button>
+    <button class="action primary" id="confirm"></button>
+  </div>
+</dialog>
+<script>
+'use strict';
+const shops = [
+  {name:'서림역점', icon:'station', orders:[
+    [12,'09:15','ready','밤식빵',1,'소금빵',2],
+    [14,'09:25','ready','크루아상',3],
+    [18,'09:35','packing','통밀 바게트',1,'단팥빵',2],
+    [21,'10:00','packed','소금빵',4],
+    [25,'10:30','booked','우유식빵',1,'단팥빵',2],
+    [10,'09:05','told','크림빵',2],
+    [7,'08:50','picked','호두 바게트',1]
+  ]},
+  {name:'서림숲점', icon:'forest', orders:[
+    [12,'09:10','ready','소금빵',4],
+    [15,'09:20','ready','통밀 바게트',2,'크루아상',3],
+    [16,'09:25','ready','우유식빵',1],
+    [17,'09:30','packing','단팥빵',3],
+    [19,'09:40','packing','밤식빵',2],
+    [23,'10:10','booked','호두 바게트',1],
+    [26,'11:00','booked','소금빵',3],
+    [9,'09:00','told','크림빵',2],
+    [4,'08:40','picked','소금빵',2],
+    [6,'08:45','picked','통밀 바게트',1]
+  ]},
+  {name:'해솔점', icon:'sea', orders:[
+    [12,'09:30','ready','단팥빵',2,'크림빵',1],
+    [14,'09:55','booked','밤식빵',1],
+    [18,'10:20','booked','크루아상',2],
+    [22,'10:45','booked','소금빵',2,'크림빵',1],
+    [3,'08:45','picked','우유식빵',1]
+  ]}
+];
+const filters = {waiting:'대기',booked:'예약',told:'안내 완료',picked:'픽업 완료'};
+const statuses = {
+  ready:['bag','도착 · 포장 완료'],packing:['clock','도착 · 포장 중'],
+  booked:['clock','도착 전'],packed:['bag','도착 전 · 포장 완료'],
+  told:['check','안내 완료 · 수령 전'],picked:['check','픽업 완료']
+};
+// The sample contains four earlier pickups and two more teams already notified.
+// Arrival and packaging are independent. A packed reservation can still be ineligible.
+const orders=shops.flatMap((shop,site)=>shop.orders.map(([no,at,status,...items])=>({
+  site,no,at,items,key:site+'-'+no,
+  arrived:!['booked','packed'].includes(status),
+  packed:!['packing','booked'].includes(status),
+  picked:status==='picked',seq:status==='told'?(site===1?5:6):0
+})));
+const byKey=new Map(orders.map(row=>[row.key,row]));
+function state(row){
+  if(row.picked)return 'picked';
+  if(row.seq)return 'told';
+  if(!row.arrived)return row.packed?'packed':'booked';
+  return row.packed?'ready':'packing';
+}
+function section(row){
+  const s=state(row);
+  return s==='packing'||s==='ready'?'waiting':s==='packed'?'booked':s;
+}
+const get=selector=>document.querySelector(selector);
+const icon=(id,cls='')=>'<svg class="'+cls+'" aria-hidden="true"><use href="#'+id+'"/></svg>';
+const branches=get('.branches'),filtersNav=get('.filters'),queue=get('#queue'),list=get('#tickets');
+const decision=get('#decision'),historyPanel=get('#history'),recent=get('#recent');
+const views=shops.map(()=>({filter:'waiting',scroll:{}}));
+let site=0, sequence=orders.filter(row=>row.picked||row.seq).length, pending=null;
+function breadIcon(title){
+  if(title.includes('식빵'))return 'loaf';
+  if(title.includes('바게트'))return 'baguette';
+  if(title==='소금빵')return 'salt';
+  if(title==='크루아상')return 'roll';
+  return 'bun';
+}
+function ticket(row,review=false,compact=false){
+  const {no,at,items,key}=row,shop=shops[row.site],status=state(row);
+  const [symbol,label]=statuses[status];
+  const action=status==='ready'?'안내 기록':status==='told'?'되돌리기':'';
+  const goods=items.map((title,i)=>i%2?'':'<li>'+title+'<b>'+items[i+1]+'개</b></li>').join('');
+  const stamp=row.seq?'<div class="receipt">'+icon(shop.icon)+'전 지점 '+row.seq+'번째 안내</div>':'';
+  const top='<div class="ticket-top"><h3>'+shop.name+' <span class="number"><b>'+no+'</b>번</span></h3><span class="time">'+icon('clock')+'예약 '+at+'</span></div>';
+  const food='<div class="goods">'+icon(breadIcon(items[0]),'bread')+'<ul>'+goods+'</ul></div>';
+  const tag='<span class="state '+status+'">'+icon(symbol)+label+'</span>';
+  const name=shop.name+' '+no+'번';
+  const button=action?'<button class="action '+(status==='ready'?'primary':'secondary')+'" data-key="'+key+'" aria-haspopup="dialog" aria-label="'+name+' '+(row.seq?'안내 ':'')+action+'">'+action+'</button>':'';
+  const hint=status==='packing'?'<span class="hint">포장 완료 후 안내</span>':'';
+  const footer=review?tag:'<div class="ticket-foot">'+(compact?food:tag)+button+hint+'</div>';
+  return '<article class="ticket" aria-label="'+name+'">'+stamp+top+(compact?'':food)+footer+'</article>';
+}
+
+branches.innerHTML=shops.map((shop,i)=>
+  '<button class="branch" data-site="'+i+'">'+icon(shop.icon,'place')+
+  '<span>'+shop.name+'<small class="count"></small><small class="available"></small></span></button>').join('');
+filtersNav.innerHTML=Object.entries(filters).map(([key,label])=>
+  '<button data-filter="'+key+'">'+label+'<span></span></button>').join('');
+
+function newest(a,b){return b.seq-a.seq}
+function totals(){
+  for(const [i,button] of [...branches.children].entries()){
+    const group=orders.filter(r=>r.site===i);
+    const count=group.filter(r=>section(r)==='waiting').length;
+    const ready=group.filter(r=>state(r)==='ready').length;
+    button.setAttribute('aria-pressed',i===site);
+    button.querySelector('.count').innerHTML='대기 <b>'+count+'</b>팀'+(count?'<i class="word"> 중</i>':'');
+    button.querySelector('.available').innerHTML='<i class="word">안내 </i>가능 <b>'+ready+'팀</b>';
+    button.setAttribute('aria-label',shops[i].name+' 대기 '+count+'팀'+(count?' 중':'')+', 안내 가능 '+ready+'팀');
+  }
+  const local=orders.filter(r=>r.site===site);
+  for(const button of filtersNav.children){
+    const k=button.dataset.filter;
+    const count=local.filter(r=>section(r)===k).length;
+    button.setAttribute('aria-pressed',k===views[site].filter);
+    button.querySelector('span').textContent=count;
+    button.setAttribute('aria-label',filters[k]+' '+count+'팀');
+  }
+}
+function render(message=''){
+  const view=views[site],f=view.filter;
+  const rows=orders.filter(r=>r.site===site && section(r)===f);
+  if(f==='told')rows.sort(newest);
+  else rows.sort((a,b)=>Number(state(a)==='packing')-Number(state(b)==='packing')||a.at.localeCompare(b.at));
+  totals();
+  get('#current').textContent=shops[site].name+' '+filters[f];
+  get('#summary').textContent={
+    waiting:'안내 가능 '+rows.filter(r=>state(r)==='ready').length+'팀',
+    told:'최근 안내부터',booked:'아직 도착 전',picked:'수령한 팀'
+  }[f];
+  get('#feedback').textContent=message;
+  const empty={waiting:'지금 기다리는 팀이 없어요.',booked:'남은 예약이 없어요.',
+    told:'아직 안내한 팀이 없어요.',picked:'아직 픽업한 팀이 없어요.'};
+  list.innerHTML=rows.map(row=>ticket(row)).join('')||'<p class="empty">'+icon('mark','place')+empty[f]+'</p>';
+  queue.scrollTop=message?0:(view.scroll[f]||0);
+}
+function navigate(next,filter){
+  const view=views[site];
+  if(next===site && view.filter===filter)return;
+  view.scroll[view.filter]=queue.scrollTop;
+  site=next;
+  views[site].filter=filter;
+  render();
+}
+branches.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(!button)return;
+  const target=Number(button.dataset.site);
+  navigate(target,views[target].filter);
+});
+filtersNav.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(button)navigate(site,button.dataset.filter);
+});
+function renderHistory(message=''){
+  const rows=orders.filter(row=>state(row)==='told').sort(newest);
+  get('#corrected').textContent=message;
+  recent.innerHTML=rows.map(row=>ticket(row,false,true)).join('')||'<p class="empty">수령 전인 기록이 없어요.</p>';
+  get('.pages').scrollTop=0;
+}
+get('#records').addEventListener('click',()=>{
+  renderHistory();
+  historyPanel.showModal();
+  get('#back').focus({preventScroll:true});
+});
+get('#back').addEventListener('click',()=>historyPanel.close());
+
+function ask(event){
+  const button=event.target.closest('button[data-key]');
+  if(!button||decision.open)return;
+  const row=byKey.get(button.dataset.key),global=event.currentTarget===recent;
+  if(!row)return;
+  const undo=state(row)==='told';
+  if(!undo&&state(row)!=='ready')return;
+  if(global){
+    if(!undo||!historyPanel.open)return;
+  }else if(row.site!==site||views[site].filter!==section(row))return;
+  pending={row,undo,global,button};
+  get('#question').textContent=undo?'안내를 되돌릴까요?':'안내 완료로 기록할까요?';
+  get('#review').innerHTML=ticket(row,true);
+  get('#explanation').textContent=undo?
+    shops[row.site].name+' 대기에 이 팀만 다시 표시해요. 다른 안내는 그대로 남아요.':
+    '연락을 받은 이 팀만 안내 완료로 옮겨요. 빵은 아직 수령 전이에요.';
+  get('#confirm').textContent=row.no+'번 '+(undo?'되돌리기':'안내 완료');
+  decision.showModal();
+  get('.paper').scrollTop=0;
+  place();
+}
+list.addEventListener('click',ask);
+recent.addEventListener('click',ask);
+get('#cancel').addEventListener('click',()=>decision.close());
+decision.addEventListener('close',()=>{if(!decision.open){pending=null;get('#review').replaceChildren()}});
+get('#confirm').addEventListener('click',()=>{
+  if(!pending||!decision.open)return;
+  const {row,undo,global}=pending;
+  pending=null;
+  decision.close();
+  if(state(row)!==(undo?'told':'ready'))return;
+  row.seq=undo?0:++sequence;
+  const view=views[row.site];
+  // The correcting employee may still be reading a different branch's reservations.
+  view.scroll[section(row)]=0;
+  const message=shops[row.site].name+' '+row.no+'번을 '+(undo?'대기로 되돌렸어요.':'안내 완료로 기록했어요.');
+  if(global){
+    if(row.site===site&&['told','waiting'].includes(view.filter))render();
+    else totals();
+    renderHistory(message);
+    get('#back').focus({preventScroll:true});
+  }else{
+    render(message);
+    filtersNav.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+  }
+});
+
+// Keep a repeated tap on the original ticket away from both new choices.
+function place(){
+  if(!decision.open||!pending)return;
+  const r=pending.button.getBoundingClientRect(),actions=get('.actions');
+  decision.style.transform='';
+  actions.style.order='';
+  const box=decision.getBoundingClientRect(),b=actions.getBoundingClientRect();
+  const gap=22;
+  if(r.right+gap<=b.left||r.left-gap>=b.right||r.bottom+gap<=b.top||r.top-gap>=b.bottom)return;
+  const down=r.bottom+gap-b.top,up=b.bottom+gap-r.top;
+  if(down<=innerHeight-box.bottom-10){
+    decision.style.transform='translateY('+down+'px)';
+  }else if(up<=box.top-10){
+    decision.style.transform='translateY(-'+up+'px)';
+  }else{
+    actions.style.order='-1';
+    decision.style.transform='translateY('+(10-box.top)+'px)';
+  }
+}
+window.addEventListener('resize',place);
+if('ResizeObserver' in window)new ResizeObserver(place).observe(decision);
+render();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # 앱에서 사람이 하려던 일을 지키는 설계
 
-2026-12-27~28에 공개 원문을 확인했다. 관찰한 **제품 판단**과 **제작 방식**, 팀이 시험할 **가설**을 구분했다. 공개 후기와 코드의 저자가 각자 보고한 내용을 이 프로젝트의 관찰 결과로 합산하지 않는다. 외부 원본은 저장하지 않는다.
+2026-12-27~29에 공개 원문을 확인했다. 관찰한 **제품 판단**과 **제작 방식**, 팀이 시험할 **가설**을 구분했다. 공개 후기와 코드의 저자가 각자 보고한 내용을 이 프로젝트의 관찰 결과로 합산하지 않는다. 외부 원본은 저장하지 않는다.
 
 ## 1. 제품을 쓰는 사람이 말한 가치
 
@@ -345,3 +345,23 @@ iPhone에서 [미리 알림 목록](https://support.apple.com/ko-kr/guide/iphone
 - [iPad 사진 편집의 양옆 도구](https://developer.apple.com/videos/play/wwdc2020/10206/?time=531)는 손으로 잡은 채 사진을 가리지 않는 데 목적이 있다. [보관함의 사이드바](https://developer.apple.com/videos/play/wwdc2020/10206/?time=1039)는 잠깐 꺼내 쓰거나 숨겨 사진을 크게 볼 수 있다. 이번에는 종이를 누르고 있을 때 무늬가 움직이지 않는 쪽을 우선했다. 가로 창에서 도구를 숨겨도 종이의 크기는 유지하고 글과 낙관만 다시 놓았다.
 
 [실제 대조](undo.md)에서는 별도의 이력 그림, 실제 오린 홈에 놓는 금색 빗금, 누르는 동안만 보이는 완성된 결과를 구별했다. 두 홈의 순서를 바꾼 뒤 꼭 필요한 표시와 그 표시가 계속 작업하는 사람에게 주는 비용을 함께 봤다. 다른 앱에서도 **같은 결과에 이르는 두 과거를 만들고, 한 번 되돌렸을 때 달라질 곳을 먼저 짚게 한다.**
+
+## 25. 다른 곳의 상황을 보고 나중에 한 건을 찾기
+
+[밀빛](../examples/milbit/README.md)에서 직원은 서림역점의 예약을 보다가 서림숲점으로 가기도 하고, 계속 자리에 남기도 한다. 나중에는 두 점포에서 안내한 12번 중 한 건만 바로잡아야 한다.
+
+### 옮겨야 할지 먼저 보기
+
+- [Thunderbird Android 팀의 2025년 1~2월 보고](https://blog.thunderbird.net/2025/03/thunderbird-for-android-january-february-2025-progress-report/) 중 Account Drawer Improvements는 이름이 비슷하거나 도메인이 같은 계정을 두 글자로 구별하기 어려웠다고 적었다. [옆에 계정 열을 표시한 구현](https://github.com/thunderbird/thunderbird-android/blob/a8079a9871e68dbd156c897a0a360f6a975af2fa/feature/navigation/drawer/dropdown/src/main/kotlin/net/thunderbird/feature/navigation/drawer/siderail/ui/SideRailDrawerContent.kt#L52-L77)에서는 [아바타와 안 읽은 수](https://github.com/thunderbird/thunderbird-android/blob/a8079a9871e68dbd156c897a0a360f6a975af2fa/feature/navigation/drawer/dropdown/src/main/kotlin/net/thunderbird/feature/navigation/drawer/dropdown/ui/account/AccountAvatar.kt#L36-L55)가 폴더 옆에 함께 있다. [드롭다운 구현](https://github.com/thunderbird/thunderbird-android/blob/d3207a515e0715b81a7be21014977c01a29bf7f0/feature/navigation/drawer/dropdown/src/main/kotlin/net/thunderbird/feature/navigation/drawer/dropdown/ui/DrawerContent.kt#L57-L111)에서는 계정 목록을 열면 폴더 대신 [이름·주소와 배지](https://github.com/thunderbird/thunderbird-android/blob/d3207a515e0715b81a7be21014977c01a29bf7f0/feature/navigation/drawer/dropdown/src/main/kotlin/net/thunderbird/feature/navigation/drawer/dropdown/ui/account/AccountListItem.kt#L39-L99)를 볼 수 있다. 두 커밋의 표시 조건을 읽은 결과다.
+- [한 사용자의 보고](https://github.com/thunderbird/thunderbird-android/issues/9568#issuecomment-3589252424)는 다른 계정의 새 메일을 보기 위한 수고를 지적한다. [개발자의 답변](https://github.com/thunderbird/thunderbird-android/issues/9568#issuecomment-3633083517)에서는 여러 채널의 전체 반응은 조금 더 나았다고 한다. 표본별 수행 시간과 선호도는 모른다. 그래서 이름이 헷갈리는 두 점포에 서로 다른 간판을 그리면서도 **다른 점포를 열 필요가 없는 상황**을 별도 시험으로 남겼다. 세 곳만 비교할 때의 선택이다. 수십 곳을 한 줄에 늘어놓을 이유는 없다.
+- [WWDC20 작은 위젯의 연결 위치](https://developer.apple.com/videos/play/wwdc2020/10103/?time=563)에서 Apple은 일정을 누르면 하루 보기로 이동해 주변 일정도 보이게 했고, News에서는 미리 본 기사로 바로 들어가게 했다. 여기서는 이미 아는 한 건을 정정할 때와 여러 점포를 대조할 때의 도착점을 나눴다. 점포마다 마지막에 보던 탭을 기억하는 동작은 밀빛의 가설이다. 이 발표가 그 동작을 제안한 것은 아니다.
+
+### 실수를 알아차린 시점
+
+- [Pocket Casts에서 제스처를 논의하던 사용자](https://www.reddit.com/r/pocketcasts/comments/15omgnh/comment/jvuniu6/)는 보관 아이콘을 미리 볼 수 있다고 설명했다. [같은 계정의 나중 글](https://www.reddit.com/r/pocketcasts/comments/1buf4hk/comment/kxwner7/)은 가끔 방향을 잘못 밀었을 때 무슨 방송의 몇 화였는지 기억하기 힘들어 보관 이력을 원했다고 한다. 이 두 경험은 양립한다. [지원 문서의 개별 보관과 보관한 회차 찾기](https://support.pocketcasts.com/knowledge-base/archiving-episodes/)는 재생목록의 한 행에서 빼는 일과 회차 자체를 보관하는 일을 구분한다. [동작 배정](https://github.com/Automattic/pocket-casts-android/blob/583d4151ed33b4a5d43a3b0d4e5a7c28a5538f0d/modules/services/views/src/main/java/au/com/shiftyjelly/pocketcasts/views/swipe/SwipeRowActions.kt#L49-L76)과 [처리 대상](https://github.com/Automattic/pocket-casts-android/blob/583d4151ed33b4a5d43a3b0d4e5a7c28a5538f0d/modules/services/views/src/main/java/au/com/shiftyjelly/pocketcasts/views/swipe/SwipeActionViewModel.kt#L85-L123)을 대조했다. 같은 회차라도 목록에서만 뺄 때는 목록 식별자가 더 필요하다. 지금 공개된 코드가 과거 사용자 환경과 같았는지는 알 수 없다.
+- [iPhone Mail의 삭제 복구 설명](https://support.apple.com/en-ca/guide/iphone/iphb02be90ba/27/ios/27)에서는 계정별로 찾거나 여러 계정의 휴지통을 모아 볼 수 있다. [미리 알림에서 완료한 항목 표시](https://support.apple.com/en-gb/guide/iphone/iph3fb74d597/27/ios/27)와 [스마트 목록의 완료 항목](https://support.apple.com/en-gb/guide/iphone/iphe882772ed/27/ios/27)도 범위가 다르다. 설정이나 계정 종류에 따라 쓸 수 있는 기능이 달라진다. 이를 시간순으로 모든 입력을 보관하는 기능으로 간주할 수는 없다.
+- [미리 알림 위젯 사용자](https://www.reddit.com/r/AppleReminders/comments/1xfg3d9/is_anyone_else_super_frustrated_with_how_easy_it/)는 앱에 대한 애정과 함께 훑다가 뜻하지 않게 완료해도 당시에는 모를 때가 많다고 답했다. 늘 완료 항목을 보이게 뒀을 때의 복잡함도 적었다. 반면 [장보기 목록을 재사용한다는 댓글](https://www.reddit.com/r/ios/comments/tbchmp/i_love_the_reminders_app_but_i_dont_get_why_it/)에서는 같은 목록에서 필요한 것만 다시 꺼내는 일이 편하다. 통합 화면 자체의 대중적 호평이나 오조작 비율은 미확인이다. 밀빛에서는 **위치를 알아야 쓸 수 있는 지점별 복구**와 **위치를 찾을 수 있는 기록**을 구분해 두었다. 수령이 끝난 주문은 두 방법 모두 바꾸지 않는다.
+
+### 긍정적인 반응과 달랐던 사용 경로
+
+[Microsoft의 Outlook iOS 제작 회고](https://blogs.microsoft.com/bayarea/2019/03/05/user-driven-data-informed-an-outlook-mobile-story/)에서 대화 화면에 대한 매체 반응이 좋고 도움 요청이 늘지 않았는데도 답장 수는 감소하고 보조 동작으로 답하는 사람이 많았다. 기획자·디자이너·엔지니어가 문구와 음영을 조정하고 아바타 자리에 답장 방식 선택을 넣었다. 고친 뒤의 효과 크기는 제시하지 않았다. [밀빛의 비교](milbit.md)에서는 외관을 보고 다시 열고 싶은 선택, 실제로 지원 여부를 정할 때의 선택, 어떤 메뉴를 열어 어디로 돌아왔는지에 각각 다른 근거를 요구했다. AI의 선택을 제품 이용 통계로 바꾸어 읽지 않는다.
