@@ -232,5 +232,5 @@ def compare(pair, left, right):
     if common != reviews[1]["choice"] or apps["A"] == apps["B"] or any(
             r["sameRoute"] and r["sameViews"] for r in reviews):
         common = "unknown"
-    return dict(goal=a["goal"], qt=a["qt"], editor=a["editor"], output=a["output"],
+    return dict(goal=a["goal"], qt=a["qt"], editor=a["editor"], output=a["output"], delay=a["delay"],
                 reviews=reviews, sharedPreference=common)

@@ -131,6 +131,7 @@ class ReviewerTests(unittest.TestCase):
             list(group.map(use, (self.left, self.right), ("first", "second")))
         report = compare(self.pair, self.left, self.right)
         self.assertEqual(report["sharedPreference"], "B")
+        self.assertEqual(report["delay"], 260)
         for review in report["reviews"]:
             for result in review["uses"]:
                 self.assertEqual(result["noInputTarget"], 1)
