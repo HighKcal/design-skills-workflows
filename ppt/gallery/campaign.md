@@ -4,7 +4,19 @@
 
 한 가지 제품을 고르는 제안서에서 출발해 같은 물건의 매장 광고와 상영물을 봅니다.
 
-[Riva · 시식 행사](#riva) · [비 오면 만나 · 우산](#비-오면-만나) · [넘김 · 독서등](#넘김) · [두 번의 자몽 · 음료](#두-번의-자몽) · [Low Season · 영화](#low-season)
+[토마토트 · 장바구니](#토마토트) · [Riva · 시식 행사](#riva) · [비 오면 만나 · 우산](#비-오면-만나) · [넘김 · 독서등](#넘김) · [두 번의 자몽 · 음료](#두-번의-자몽) · [Low Season · 영화](#low-season)
+
+## 토마토트
+
+**빨간 주머니를 열어 보는 1분**
+
+[**상영 8장**](../examples/market/토마토트.pptx) · [진행과 대사](../examples/market/README.md) · [주머니를 비운 장면과 이름을 읽는 두 방법](../examples/market/studio.md) · [글꼴](../examples/post/BagelFatOne.zip)
+
+| 시장에서 찾아보세요 | 어떻게 걸까요? | 집으로 돌아올 때 |
+| --- | --- | --- |
+| [![토마토 사이 지퍼](../examples/market/market-1.jpg)](../examples/market/market-1.jpg) | [![분홍빛 바탕에 빈 주머니와 쇠고리](../examples/market/market-5.jpg)](../examples/market/market-5.jpg) | [![손에 든 가방에 매단 한 알](../examples/market/market-8.jpg)](../examples/market/market-8.jpg) |
+
+가상의 야시장에서 접이식 장바구니를 소개한다. 관객이 왼쪽의 쇠고리를 가리키면 바로 그 자리에 빨간 주머니가 매달린다. 세로 포스터는 통로에 [여름 시장](../examples/market/여름-시장.pptx), 진열대에 [한 알로](../examples/market/한-알로.pptx), 물건 옆에 [한 알 한가득](../examples/market/한-알-한가득.pptx)을 둔다.
 
 ## Riva
 

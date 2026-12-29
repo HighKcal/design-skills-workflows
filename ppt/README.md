@@ -10,9 +10,9 @@
 
 | [브랜드와 상품 제안](gallery/campaign.md) | [실적과 스포츠 해설](gallery/charts.md) | [강연과 실습](gallery/lessons.md) |
 | :---: | :---: | :---: |
-| [![파라솔 옆 수영장에 떠 있는 피스타치오](examples/riva/green-1.jpg)](gallery/campaign.md) | [![태양광과 천연가스의 차이를 벌린 일식](examples/news/curves-1.jpg)](gallery/charts.md) | [![분홍빛 아침에 옆에서 본 택시](examples/taxi/fold-1.jpg)](gallery/lessons.md) |
-| [**Riva**](examples/riva/Riva.pptx) | [**두 선 사이의 일식**](examples/news/두-선-사이의-일식.pptx) | [**새벽 택시**](examples/taxi/새벽-택시.pptx) |
-| 영문 제안서 5장 | 보도 그래픽 1장 | 영화 편집 수업 6장 |
+| [![진짜 토마토들 사이에 하나뿐인 지퍼](examples/market/market-1.jpg)](gallery/campaign.md) | [![태양광과 천연가스의 차이를 벌린 일식](examples/news/curves-1.jpg)](gallery/charts.md) | [![분홍빛 아침에 옆에서 본 택시](examples/taxi/fold-1.jpg)](gallery/lessons.md) |
+| [**토마토트**](examples/market/토마토트.pptx) | [**두 선 사이의 일식**](examples/news/두-선-사이의-일식.pptx) | [**새벽 택시**](examples/taxi/새벽-택시.pptx) |
+| 신제품 시연 8장 | 보도 그래픽 1장 | 영화 편집 수업 6장 |
 
 | [발주와 운영회의](gallery/decisions.md) | [가족과 관객 참여](gallery/participation.md) | [전시와 무성 상영](gallery/exhibits.md) |
 | :---: | :---: | :---: |
@@ -20,7 +20,7 @@
 | [**Night Ferry**](examples/cutoff/Night-Ferry.pptx) | [**폴짝!**](examples/booth/폴짝.pptx) | [**지구가 뜨는 쪽**](examples/earthrise/지구가-뜨는-쪽.pptx) |
 | 영문 발주 회의 8장 | 가족 공연 7장 | 사진전 개막 5장 |
 
-[**전체 94개 파일**](gallery/README.md)에서 장수와 표·차트 유무를 확인하세요. [휴대폰용 발주표](examples/cutoff/Press-or-Refund.pptx)나 [공연 포스터](examples/cue/Ha-Noi.pptx)처럼 세로로 보는 한 장도 있습니다.
+[**전체 98개 파일**](gallery/README.md)에서 장수와 표·차트 유무를 확인하세요. [휴대폰용 발주표](examples/cutoff/Press-or-Refund.pptx)나 [공연 포스터](examples/cue/Ha-Noi.pptx)처럼 세로로 보는 한 장도 있습니다.
 
 [일식은 NASA의 키건 바버](examples/news/README.md), [지구돋이는 아폴로 8호의 윌리엄 앤더스](examples/earthrise/README.md)가 촬영했습니다. Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center.
 
@@ -43,6 +43,7 @@ python3 exports/0002/scripts/inspect_deck.py runs/0003/after/out/deck.pptx --jso
 
 | 상황 | 파일과 검토 결과 |
 | --- | --- |
+| 아이스바 시식 행사 | [Riva](examples/riva/Riva.pptx) · [판매 수 정정](examples/riva/Riva-Updated.pptx) · [제작 기록](examples/riva/studio.md). 판매량은 블러드오렌지가 앞서도 두 매장 각각의 구매율은 피스타치오가 높다. 숫자 한 곳을 고치면 제안의 주인공이 바뀐다. |
 | 가족과 나누는 미술 이야기 | [후지산을 찾아서](examples/후지산을-찾아서.pptx) · [진행 안내](examples/gallery.md) · 5장. 물거품과 산의 앞뒤 관계를 배를 따라가며 찾는다. 청중 참여 시간과 그림 설명을 보완한 배포용 예제다. |
 | 행사 운영진 수정 의뢰 | [한밤의 인쇄소](runs/0003/after/out/deck.pptx) · [수정 검증](runs/0003/decision.md) · 4장. 체험 담당의 집결 장소만 바꿨다. 손님이 글자를 고르는 곳과 입장 기록·내장 시트는 그대로 남겼다. |
 | 위성사진을 이용한 과학 강연 | [섬의 위치를 유지하는 안](runs/0004/before/out/deck.pptx) · [빈틈을 확대하는 안](runs/0004/after/out/deck.pptx) · [비교 결과](runs/0004/decision.md) · 각각 4장. 사진에 남은 물길과 관측 기록에서 구한 수면 높이 차를 구별한다. |
