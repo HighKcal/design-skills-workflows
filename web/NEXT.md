@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-29 04:19 UTC. **web/ · 0006 reviewing.** 0005 hold, 채택판과 배포본은 없다.
+2026-12-29 04:25 UTC. **web/ · 0006 종료 hold.** 채택판과 배포본은 없다.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition,weekend}.test.mjs
 ```
 
-**재개 지점** `work/0006/readers-xzxfv1ri`의 u32·n16·v64·기술 4건 모두 완료 통지 후 봉인. operator.json과 grading.json에 목록·112개 판단. 추가 기술 검토에서 초점·가림·대비·이름을 대조해 8행 더 적고 checks/ledger.py로 검산한다. 짝과 촬영을 다시 만들지 않는다. 관찰표·review.md 확정 전 순서와 state.json은 열지 않는다.
+**재개 지점** `./with-env python3 runs/0006/checks/ledger.py --revealed`로 6회차 확인. 공개용 회차 안내, 재촬영과 갤러리에 x·y 각 두 쌍을 연결한다. 원본·짝·review.md는 보존한다. 다음 연구는 작업 위치와 제시 위치를 분리한다.
 
 ## 결정과 근거
 
@@ -79,3 +79,4 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - 전환 192건 두 번의 경로·위치·표시·TXT 일치. `width-xg9xXf`, `width-sUJdWp`, `jump-Tq9p7O` 확인. 조작 영역 전체 30건·글자 전체 34건이 창 밖으로 밀렸다. 24건은 안 보이는 채로 실수령. y1 모바일 전용 링크 6건은 폭을 넓히면 body로 초점이 갔다. 회차 Node 테스트 20개 통과. 대비 정밀 대조 `ink-xJ6g8x`, 이름 `names-kCJ81V` 검토 중.
 - d22c395 원격 확인. `access-NqD1os` 80장면·48회 axe, 앞선 분석과 공통 기록 일치. `names-kCJ81V` y1 두 안 여덟 폭에서 받기 문구와 이름을 대조했다. 원본·사본·복원 13·0·13건 경고, 16건의 단추 그림과 수령물 확인. 글자 검사에 자간 반례를 추가해 `ink-8e6LgN`과 종전 서점에서 재검토 중.
 - 이름 7e042ff 원격 확인. 대조·글자·이름 테스트 10개 통과. 자간 반례 세 엔진 모두 558픽셀이 범위 밖에 있었다. [글자별 재검사](research/identity/backdrop.md) 세 서점 `work/continuity/strokes-{x8uXw6,AUM4uS,U6YvFu}` 108장면 중 314개 대상, 126건 수치 일치·188건 보류. 축제 `ink-8e6LgN` 716건 중 단서 26곳의 문구를 다시 검사해 10건에서 별을 뺀 대조와 차이를 확인했다. 글자별 범위와 문구 전체의 차이를 `work/continuity/whole-proof/` 독립 조사에 맡겼다.
+- c0d7207 원격 확인. [관찰표](runs/0006/observations.tsv) 120행과 [익명 검토](runs/0006/review.md) 확정 뒤 A 기준, B 후보 공개. 후보 네 안 모두 키 요건 실패, 확인 장면 제본 1440 근거 부족과 사용 우위 미달로 hold. 규칙 9건·기록 검사 2건·회차 Node 20건 통과, 이력 6회 일치. 동결본과 같은 준비 파일 13개만 work/staging-0006으로 옮겼다.

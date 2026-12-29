@@ -1,5 +1,5 @@
 {
-  "stage": "making",
+  "stage": "closed",
   "id": "0006",
   "inputs": {
     "brief": "4a79168a053c24a004cbcced07795d807bec759d11dec823aa46be72ba3265ed",
@@ -7,5 +7,22 @@
     "draft": "d7493a14a9e4fa75e5c132105296683c67a090f8a5e91151e615f8143dfa1d71"
   },
   "baseline": null,
-  "started": "2026-12-29T02:10:28.084645+00:00"
+  "started": "2026-12-29T02:10:28.084645+00:00",
+  "preview": "7d2fba8eb43d5110f6ca31c1a2f7d4e9a15f1fee6a008cbce40868a626623e92",
+  "outputs": {
+    "before/out": "004eff913239e444b0b62bffc1ee8943a18f5867766f621dea0a1b7990290390",
+    "before/views": "ec58660df7382983b6648b3648790cca1992608158f126bbec04771cc01f942e",
+    "after/out": "825e3f001fff6d4427d773e4eccdbae1af969a87340264b6abefe26845f58553",
+    "after/views": "e34c7c6c381b7919fb1e55e53774d0e27181bbbca1725a050fa2df70a61c1775",
+    "pair": "28856e5b96e54ef211daf754a976c9b04f883a64f78274d51ca3f1c31aadb464"
+  },
+  "order": [
+    "before",
+    "after"
+  ],
+  "review": "b49301153ecbc1dbc74459a8136b35886d9b8c607e75f197087fe64b51286d19",
+  "decision": "hold",
+  "reason": "review.md와 observations.tsv의 120행을 checks/ledger.py로 검산했다. B가 후보. 32건 모두 두 계획을 만들고 파일을 받았고 B에서 복귀 불일치는 없었다. 후보 네 구현 모두 키보드 요건에 미달했다. 제본 1440의 전달 전 비교 여덟 건이 모두 오른쪽이었고 사용 장면의 넓은 우위도 없었다.",
+  "next": "손과 키로 작업 중인 위치를 지키는 설계를 대조한다. 비교 위치와 설명 순서에 따라 선택이 얼마나 바뀌는지 분리하고 한 안을 보고 필요한 관계를 찾는 과제와 함께 검증한다.",
+  "ended": "2026-12-29T04:24:39.599540+00:00"
 }
