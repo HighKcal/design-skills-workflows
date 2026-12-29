@@ -84,3 +84,69 @@ bash research/env.sh qt -m research.qt_letters tests/fixtures/TwoWindows.qml \
 이 예시의 `pixels`는 창 전체에서 1,668, 바뀐 범위는 좌상단 (349, 152)부터 우하단 (407, 215) 미만이다. `sameGeometry`는 수집한 Text 항목들의 사각형 일치만 가리킨다. 같은 값이 다른 그림에도 연결되거나 배치가 바뀌면 한 글자만의 차이로 해석할 수 없다. 애니메이션·입력 커서가 움직이거나 Canvas로 직접 그린 글자는 이 검사만으로 확인할 수 없다.
 
 **검사한 창에서는 행동 시험을 이어가지 않는다.** [QML 속성에 정적 값을 쓰면 기존 연결이 끊길 수 있다](https://doc.qt.io/qt-6/qtqml-syntax-propertybinding.html#creating-property-bindings-from-javascript). `test_equal_pixels_after_probe_do_not_restore_the_binding`에서 검사 후 원래 글자와 픽셀을 복구한 창은 다음 이름으로 바뀌지 않았고, 처음부터 손대지 않은 창에서는 바뀌었다. CLI는 검사에 쓴 창을 닫고 납품 파일과 원래 PNG는 유지한다.
+
+## 같은 자리를 연달아 누르기
+
+빠른 두 클릭으로 다음 일을 할 수도 있고 같은 일을 실수로 두 번 할 수도 있다. 먼저 누른 위치를 고정한다. 첫 클릭 뒤 다른 대상을 명시적으로 고른 경우에는 두 번째 클릭이 그 대상으로 가야 하는지도 따로 본다. 키보드만 쓸 때, 두 번째만 단축키로 바꿀 때, 같은 버튼 안에서 포인터를 옮길 때를 대조한다. 버튼을 누른 채 단축키로 선택을 바꾸거나 버튼 밖에서 놓을 때는 손을 뗀 뒤 실제로 남은 그림을 확인한다.
+
+[입력 재생](qt_cadence.py)은 두 클릭 사이에 정지 PNG를 저장하지 않는다. `--gap`은 조작을 보낸 뒤 이벤트 루프에서 기다릴 시간이다. `dispatch`는 실행 함수가 조작을 시작하기 직전의 경과 시간이다. `--events`에서 `ms`는 진행 창에서 관찰한 시각, `stamp`는 그 이벤트가 가진 시간표시다. 각각 첫 항목과의 차이를 본다. 키는 창까지 전달된 단축키 검사·눌림·해제만 보인다. `--watch`에서는 관객 창의 중간 교체도 읽는다. 기본 실행은 둘 다 끈다. 두 종류 관찰을 켠 상태에서 결과가 달라지는지 새 창과 비교한다. `--stamp-gap`은 offscreen 클릭 두 개에서만 첫 눌림과 다음 눌림의 시간표시 차이를 지정한다.
+
+[세 칸짜리 창](../tests/fixtures/ClickCounter.qml)의 가운데를 두 번 눌러 보자. 좌표는 진행 창의 좌상단 기준이다. 반복할 때마다 새 폴더를 쓴다.
+
+```bash
+d=$(mktemp -d .local/input-XXXXXXXX)
+printf '%s\n' '[{"click":[450,310]},{"click":[450,310]}]' > "$d/two.json"
+run_click_pair() {
+  local trial=$1
+  shift
+  bash research/env.sh qt -m research.qt_cadence tests/fixtures/ClickCounter.qml \
+    "$d/$trial" "$d/two.json" --size 900 620 "$@"
+}
+run_click_pair quiet
+run_click_pair default --events --watch
+run_click_pair timed --events --watch --stamp-gap 50
+run_click_pair x11 --events --watch --x11
+run_click_pair slower --events --watch --x11 --gap 585
+bash research/env.sh qt -m unittest tests.qt_cadence_test
+```
+
+### 두 종류의 시간
+
+아래 값은 Qt 6.12.1, 1배율 소프트웨어, 같은 클릭 처리기를 둔 초기 시험 창에서 각 한 번 관찰했다. [더블클릭 한계](https://doc.qt.io/qt-6/qstylehints.html#mouseDoubleClickInterval-prop)는 두 환경 모두 400ms였다. 두 번째로 누른 순간까지의 간격을 반올림했다.
+
+| 입력 | 요청 대기 | 관찰 간격 | 이벤트 간격 | 창에서 더블클릭 | 일반 클릭 처리 수 |
+| --- | ---: | ---: | ---: | --- | ---: |
+| QTest 기본 | 50 | 53 | 502 | 없음 | 2 |
+| 전용 X11 | 50 | 53 | 54 | 있음 | 1 |
+| QTest 시간표시 50 | 50 | 53 | 50 | 있음 | 1 |
+| QTest 시간표시 585 | 50 | 49 | 585 | 없음 | 2 |
+| QTest 시간표시 50 | 585 | 597 | 50 | 있음 | 1 |
+
+[QTest의 QWindow 구현](https://github.com/qt/qtbase/blob/v6.12.1/src/testlib/qtestmouse.h#L44-L63)은 합성 시계를 쓴다. 기본 입력은 [버튼 해제 뒤 500ms를 더한다](https://github.com/qt/qtbase/blob/v6.12.1/src/testlib/qtestmouse.h#L103-L119). 실제로 잠깐 기다렸다가 두 번째를 누르는 것만으로 더블클릭 조건을 재현하기 어렵다. [각각의 누름과 해제에서 시간을 지정](https://doc.qt.io/qt-6/qtest.html#mouseRelease-1)하고 같은 좌표와 창에서 전용 X11 결과도 확인한다. 앱의 타이머와 이벤트 시간표시는 별개로 움직일 수 있다.
+
+### 두 번째 클릭이 빠지는 경우
+
+입력 파일의 두 X좌표를 150, 450, 750으로 함께 바꾸어 [시험](../tests/qt_cadence_test.py)했다. 각 칸에서 같은 자리를 두 번 누른다. 시간표시 50ms인 QTest와 전용 X11에서 모두 창에는 더블클릭이 한 번 왔다. 그림에 표시한 값은 일반 클릭 처리 수와 더블클릭 처리 수다.
+
+| MouseArea 연결 | 일반 클릭 | 더블클릭 |
+| --- | ---: | ---: |
+| 왼쪽, 일반 클릭만 | 2 | 0 |
+| 가운데, 더블클릭 수락 | 1 | 1 |
+| 오른쪽, 더블클릭 거부 | 1 | 1 |
+
+[MouseArea 설명](https://doc.qt.io/qt-6/qml-qtquick-mousearea.html#doubleClicked-signal)을 읽으면 오른쪽에서 두 번째 일반 클릭이 올 것으로 기대할 수 있다. 이 버전의 [더블클릭 처리](https://github.com/qt/qtdeclarative/blob/v6.12.1/src/quick/items/qquickmousearea.cpp#L795-L815)는 버튼이 눌린 상태에서 연결된 처리기 유무도 본다. [놓을 때 일반 클릭 신호를 내는 조건](https://github.com/qt/qtdeclarative/blob/v6.12.1/src/quick/items/qquickmousearea.cpp#L1284-L1297)에서 그 결과를 쓴다. `accepted = false`만으로 새 요청을 받았다고 판단하지 않는다. 이 예는 같은 자리에서의 MouseArea 한 개에 한정한다. 다른 컨트롤이나 앱의 시간 제한, 실제 기기의 입력은 다시 검증한다.
+
+조작 파일은 `click`, `move`, `key`, `wait`에 더해 짝지은 `press`와 `release`를 받는다. 예를 들어 `[{"press":[90,54]},{"key":"F8"},{"release":[90,54]}]`는 [두 창 시험](../tests/fixtures/TwoWindows.qml)에서 눌러 둔 상태와 단축키의 교차를 본다. `wait`는 지정한 시간만 기다린다. 마지막 조작 뒤에는 정지 장을 더 기다린다. 시간이 더 걸리는 앱이라면 마지막에 별도 대기를 넣는다. 조작 사이의 수고나 사람이 의도한 반복인지 여부는 이 도구로 확인할 수 없다.
+
+### 같은 좌표에서 달라진 수신자
+
+두 번째 눌림이 같은 대상에 도착했는지와 창에 더블클릭 이벤트가 왔는지는 다르다. 위 세 칸의 y를 310으로 고정하고 이 환경의 `distance` 5, `interval` 400을 기록했다. QTest 시간표시 50ms에서 x 299→300과 300→299 모두 창에는 더블클릭이 왔다. 299에서 300으로 넘어가면 일반 1회·더블 1회였고, 역순은 일반 2회였다. 297→302의 5px에서는 창 더블클릭이 있었고 296→302의 6px에서는 없었다. 같은 점 399ms에는 있었고 400ms에는 없었다. 다른 환경의 경계는 그 환경에서 다시 잰다.
+
+[겹친 두 대상](../tests/fixtures/ClickSwap.qml)은 첫 클릭 직후 같은 자리에 다른 버튼을 놓는다. F4를 먼저 누를 때만 이 동작을 켠다. 마지막 F6에서 누가 어떤 신호를 받았는지 공개한다. A와 B는 각 버튼, 1은 일반 클릭, 2는 더블클릭이다. 두 번 누르는 사이에 앱 내부 상태나 버튼을 조회하지 않았다.
+
+| 첫 클릭 후 | 두 번째까지 관객이 본 변화 | F6 결과 |
+| --- | --- | --- |
+| A 유지 | 1 → 12 | A1A2 |
+| B로 교체 | 1 → 12 | A1B2 |
+
+독립 모형은 offscreen에서 같은 두 좌표, 상대 시간표시와 창 이벤트 순서, 두 창의 전후와 교체 도중 PNG 6장이 모두 같았다. [재현 검사](../tests/qt_cadence_test.py)는 이를 QTest와 전용 X11에서 다시 대조한다. X11에서는 창에 들어온 두 번의 누름과 더블클릭을 확인하고, 원래와 교체한 경우의 두 관객 장이 각각 일치한 뒤 마지막 한 장만 달라지는지 확인했다. 실제 제품에서는 수신자별 결과를 구별하는 후속 동작을 고르거나 별도 실행에서 해당 동작을 기록한다. 어떤 명령을 받은 것인지 끝까지 구분하지 못하면 미확인으로 남긴다.
