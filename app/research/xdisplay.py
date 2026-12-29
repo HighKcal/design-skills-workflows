@@ -84,7 +84,8 @@ class Display:
         self.events = events
         self.shots, self.target, self.gtk, self.atspi = shots, target, gtk, atspi
 
-    def command(self, app, assets):
+    def python_command(self, assets):
+        """Start Python in this profile's private desktop without a shared display."""
         profile = self.profile
         cmd = ["/usr/bin/bwrap", "--die-with-parent", "--unshare-pid", "--unshare-net",
                "--unshare-ipc", "--new-session", "--clearenv"]
@@ -108,7 +109,10 @@ class Display:
                     "--server-args=" + args])
         if self.gtk:
             cmd.extend(accessibility(profile))
-        return [*cmd, "/usr/bin/python3", "-B", profile / "virtual.py", *app, profile / "ready"]
+        return [*cmd, "/usr/bin/python3", "-B"]
+
+    def command(self, app, assets):
+        return [*self.python_command(assets), self.profile / "virtual.py", *app, self.profile / "ready"]
 
     def exercise(self, app, assets):
         check(not self.target.exists(), "Use a fresh display output")
