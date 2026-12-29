@@ -14,7 +14,7 @@ if __name__ == "__main__":
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from draft.scripts.inspect_deck import inspect_deck
+from tools.inspection.inspect_deck import inspect_deck
 from tools.render import local
 
 CLOCK = re.compile(r"\[(\d+):([0-5]\d)\s*[~–-]\s*(\d+):([0-5]\d)\]")

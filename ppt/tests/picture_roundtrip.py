@@ -13,7 +13,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import lab
-from draft.scripts.picture_text import descriptions, inventory
+from tools.inspection.picture_text import descriptions, inventory
 from tools.audit_run import audit
 from tools.compact_media import compact
 from tools.render import local, render

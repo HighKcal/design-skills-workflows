@@ -4,7 +4,7 @@ import io
 import unittest
 from zipfile import ZipFile
 
-from draft.scripts.inspect_deck import inspect_deck
+from tools.inspection.inspect_deck import inspect_deck
 
 NS = (
     'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" '

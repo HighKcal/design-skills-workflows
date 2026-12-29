@@ -4,8 +4,8 @@ from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
 
-from draft.scripts.change_text import change_text
-from draft.scripts.inspect_deck import NS, inspect_deck
+from tools.inspection.change_text import change_text
+from tools.inspection.inspect_deck import NS, inspect_deck
 
 
 XMLNS = " ".join(f'xmlns:{k}="{v}"' for k, v in NS.items())

@@ -11,7 +11,7 @@ set -e
 source tools/runtime.sh
 python3 -m unittest discover -s tests -v
 "$RUNTIME_PYTHON" tests/calibrate.py .work/cal-01
-python3 draft/scripts/inspect_deck.py .work/cal-01/intact/out/deck.pptx --json
+python3 tools/inspection/inspect_deck.py .work/cal-01/intact/out/deck.pptx --json
 ```
 
 기존 결과를 보존하므로 재실행할 때 마지막 두 명령의 경로를 새 번호로 바꾼다. `preview/`는 저작 도구가 PPTX를 내보내기 전에 만든 화면이고 `actual/views/`는 내보낸 파일을 Impress로 다시 연 결과다. 두 결과에 쓰인 폰트·표 경계선·차트 축의 차이를 실제 크기로 본다.

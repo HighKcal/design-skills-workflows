@@ -57,7 +57,7 @@
 source tools/runtime.sh
 mkdir -p .work
 "$RUNTIME_NODE" examples/second.mjs .work/second
-python3 draft/scripts/check_chart_data.py .work/second/out/deck.pptx
+python3 tools/inspection/check_chart_data.py .work/second/out/deck.pptx
 ```
 
 Ubuntu에서 Artifact Tool로 다시 열고 LibreOfficeDev 26.8과 Poppler로 렌더링했다. 미리보기와 다섯 장을 대조했다. 막대의 시작 위치와 축 글자 간격에 작은 차이가 있다. 실제 렌더에서 Nimbus Sans Narrow의 굵은 글씨와 보통 글씨를 확인했다. 1~2장에서 ‘bridge’의 위치 차이는 가로 0.003pt 이내다. 사본에서 3장 표의 Overall을 All viewers로 바꾸고 다시 열었을 때 해당 장만 바뀌었고 차트 두 개의 연결 셀도 모두 일치했다. Microsoft PowerPoint 실기와 실제 위원회 열람은 확인하지 않았다.

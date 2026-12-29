@@ -12,7 +12,7 @@
 
 ## 저장된 원본과 화면을 보존할 수 있는가
 
-[동일 그림 정리](../tools/compact_media.py)는 JPEG 파일 내용이 완전히 같을 때 그림 개체와 각 잘라내기 영역을 유지한 채 같은 원본을 가리키게 한다. 원본 세 개의 그림 바이트와 관계별 대상을 검증한 뒤 [설명 도구](../draft/scripts/picture_text.py)로 검토 문구를 넣었다. 최종화·재개봉·독립 렌더를 거쳤다.
+[동일 그림 정리](../tools/compact_media.py)는 JPEG 파일 내용이 완전히 같을 때 그림 개체와 각 잘라내기 영역을 유지한 채 같은 원본을 가리키게 한다. 원본 세 개의 그림 바이트와 관계별 대상을 검증한 뒤 [설명 도구](../tools/inspection/picture_text.py)로 검토 문구를 넣었다. 최종화·재개봉·독립 렌더를 거쳤다.
 
 | 측정값 | 기존안 | 개선안 |
 | --- | ---: | ---: |
@@ -27,7 +27,7 @@
 
 ## 범위를 좁힌 편집
 
-[단일 문구 도구](../draft/scripts/change_text.py)로 0001 개선안 4장의 표 머리 ‘장소’를 ‘장소명’으로 고쳤다. 차트와 내장 XLSX를 포함해 압축 해제한 53개 부품 중 52개가 같았다. 다른 시험에서는 위 설명을 넣은 0002 개선안 2장의 제목을 ‘산꼭대기는 어디일까요?’로 바꿨다. 63개 중 62개가 같았고 그림 8개의 설명이 그대로였다. 지정한 장의 텍스트 한 곳만 바뀌었고 두 사본의 전체 9장 중 해당 2장만 화면이 달라졌다. 수정한 표와 제목은 줄이 잘리지 않았다. 이는 연동 수치나 노트의 수정, 복수 서식 편집을 검증한 결과가 아니다.
+[단일 문구 도구](../tools/inspection/change_text.py)로 0001 개선안 4장의 표 머리 ‘장소’를 ‘장소명’으로 고쳤다. 차트와 내장 XLSX를 포함해 압축 해제한 53개 부품 중 52개가 같았다. 다른 시험에서는 위 설명을 넣은 0002 개선안 2장의 제목을 ‘산꼭대기는 어디일까요?’로 바꿨다. 63개 중 62개가 같았고 그림 8개의 설명이 그대로였다. 지정한 장의 텍스트 한 곳만 바뀌었고 두 사본의 전체 9장 중 해당 2장만 화면이 달라졌다. 수정한 표와 제목은 줄이 잘리지 않았다. 이는 연동 수치나 노트의 수정, 복수 서식 편집을 검증한 결과가 아니다.
 
 ## 재현
 
@@ -36,8 +36,8 @@
 ```bash
 source tools/runtime.sh
 python3 tests/picture_roundtrip.py .work/prints-replay
-python3 draft/scripts/change_text.py runs/0001/after/out/deck.pptx .work/prints-replay/cell.pptx --slide 4 --old 장소 --new 장소명
-python3 draft/scripts/change_text.py .work/prints-replay/after/out/deck.pptx .work/prints-replay/title.pptx --slide 2 --old '어디가 산꼭대기일까요?' --new '산꼭대기는 어디일까요?'
+python3 tools/inspection/change_text.py runs/0001/after/out/deck.pptx .work/prints-replay/cell.pptx --slide 4 --old 장소 --new 장소명
+python3 tools/inspection/change_text.py .work/prints-replay/after/out/deck.pptx .work/prints-replay/title.pptx --slide 2 --old '어디가 산꼭대기일까요?' --new '산꼭대기는 어디일까요?'
 python3 tools/render.py .work/prints-replay/cell.pptx .work/prints-replay/cell
 python3 tools/render.py .work/prints-replay/title.pptx .work/prints-replay/title
 ```

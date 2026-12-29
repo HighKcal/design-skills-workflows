@@ -40,7 +40,7 @@
 ```bash
 source tools/runtime.sh
 "$RUNTIME_PYTHON" tests/radio_probe.py .work/radio-new
-python3 draft/scripts/inspect_deck.py .work/radio-new/reverse/out/deck.pptx
+python3 tools/inspection/inspect_deck.py .work/radio-new/reverse/out/deck.pptx
 ```
 
 [실험 원본 생성기](../tests/fixtures/radio.mjs)와 [대조 검사](../tests/radio_probe.py)는 조작한 대조군을 포함한다. 수업에 그대로 사용하지 않는다. [단위 검사](../tests/test_read_connections.py) 외에 새 폴더에서 네 조건을 다시 내보내 공통 두 화면, 방향 전환, 수정 사본 두 종류를 재확인했다. PNG가 같다는 말은 동일 런타임에서의 비교다.

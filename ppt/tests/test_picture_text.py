@@ -9,8 +9,8 @@ from unittest import TestCase
 from unittest.mock import patch
 from zipfile import ZipFile
 
-from draft.scripts.inspect_deck import inspect_deck
-from draft.scripts.picture_text import descriptions, inventory, main
+from tools.inspection.inspect_deck import inspect_deck
+from tools.inspection.picture_text import descriptions, inventory, main
 from tests.test_inspect_deck import archive, fixture as base_fixture, slide
 
 

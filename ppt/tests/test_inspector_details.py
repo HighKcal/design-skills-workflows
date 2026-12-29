@@ -7,7 +7,7 @@ import unittest
 from contextlib import redirect_stdout
 from unittest.mock import patch
 
-from draft.scripts.inspect_deck import inspect_deck, main
+from tools.inspection.inspect_deck import inspect_deck, main
 from tests.test_inspect_deck import NS, archive, fixture, rels, slide
 
 
@@ -132,7 +132,7 @@ class InspectorDetailsTests(unittest.TestCase):
         for args in ([], ["--json"]):
             output = io.StringIO()
             with patch.object(sys, "argv", ["inspect_deck.py", "sample.pptx", *args]), \
-                    patch("draft.scripts.inspect_deck.inspect_deck", return_value=result), \
+                    patch("tools.inspection.inspect_deck.inspect_deck", return_value=result), \
                     redirect_stdout(output):
                 main()
             if args:

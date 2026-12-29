@@ -8,7 +8,7 @@ if __name__ == "__main__":
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from draft.scripts.check_chart_data import C, X, Workbook, addresses, main, points, same_value, verify
+from tools.inspection.check_chart_data import C, X, Workbook, addresses, main, points, same_value, verify
 
 __all__ = ["C", "X", "Workbook", "addresses", "main", "points", "same_value", "verify"]
 
