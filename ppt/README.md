@@ -66,7 +66,7 @@
 
 ## 밤숲 우체국 · 누가 보낸 불빛일까
 
-[**동화 무대 6장**](examples/post/밤숲-우체국.pptx) · [숫자 놀이 6장](examples/post/빛의-짝.pptx) · [전체 화면과 글꼴](examples/post/README.md) · [두 번의 관람](examples/post/studio.md)
+[**동화 무대 6장**](examples/post/밤숲-우체국.pptx) · [숫자 놀이 6장](examples/post/빛의-짝.pptx) · [전체 화면과 글꼴](examples/post/README.md) · [두 번의 관람](examples/post/studio.md) · [포인터로 짚는 무대](research/pointing/README.md)
 
 | 편지가 왔어요 | 누가 함께 읽을까? |
 | --- | --- |
