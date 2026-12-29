@@ -56,9 +56,17 @@
 
 줄자를 당겨 귀가 보일 때 `M`을 누른다. `Home`으로 돌아갔다가 민트색 깃발을 짚어 1mm까지 같은 위치가 되는지 본다.
 
+### [한 칸의 도시](examples/han-kan/README.md) · Qt Quick
+
+| [진행 창](examples/han-kan/console.png) | [모퉁이책방을 소개하는 무대](examples/han-kan/stage.png) |
+|---|---|
+| [![다음 발표자의 핀 마이크를 확인하는 진행석](examples/han-kan/console.png)](examples/han-kan/README.md) | [![책방 모형과 사회자 이현](examples/han-kan/stage.png)](examples/han-kan/README.md) |
+
+`Ctrl+4`로 원격 발표자를 준비하고 `F8`로 가린다. `F2`로 사회자의 이름을 고친 뒤 `F8`과 `F5`에서 각각 어느 문구가 나오는지 본다. [단일 파일 실행과 정정 연습](examples/han-kan/README.md) · [두 시안과 진행석을 고른 근거](research/han-kan.md)
+
 후속 앱은 비교가 끝난 뒤 다시 다듬었다. 추가 제작 기회가 있었으므로 스킬의 효과를 판정할 때는 아래의 동결 원본만 쓴다.
 
-### [한 칸의 도시](runs/0012/result.md) · Qt Quick
+### [한 칸의 도시 · 첫 비교](runs/0012/result.md) · Qt Quick
 
 | [진행석에서 보이는 것](runs/0012/after/views/02/06.png) | [마이크가 넘어간 뒤의 무대](runs/0012/after/views/02/07.png) |
 | --- | --- |

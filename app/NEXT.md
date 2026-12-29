@@ -1,36 +1,23 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-29 08:12 UTC · `app/` · 0012 뒤 두 창 예시 제작 중
+2026-12-29 08:42 UTC · `app/` · 0012 뒤 두 창 예시 완료
 
-사용자가 이전 종료 후 이 대화에 직접 재개를 요청했다. [0012 한 칸의 도시](runs/0012/result.md)와 [0011 귤등](runs/0011/result.md)은 모두 `closed / hold`다. 비교 기준은 제작 스킬 미사용이다. [여섯 번째 후보](draft/design-app-flows/SKILL.md) `3e4e1a3` 지문 `d3352b93a3465846bd7d434bf637fce0223982c89d03723eddd49f69a743fc0b`은 두 의뢰에 같은 채로 제공했다. [고정 조건과 판단](research/iterations.md#두-의뢰를-마친-뒤)을 확인한다. 자동 호출이나 실제 사람의 선호를 검증한 것은 아니다.
+사용자 요청에 따라 연구를 재개했다. [0011 귤등](runs/0011/result.md)과 [0012 한 칸의 도시](runs/0012/result.md) 모두 `closed / hold`다. [여섯 번째 후보의 판정](research/iterations.md#두-의뢰를-마친-뒤)은 보류, 현재 기준은 제작 스킬 미사용이다. 자동 호출과 실제 사용자 선호는 미검증이다. 새 실험을 시작하기 전까지 `lab.py status`의 다음 행동은 이미 끝낸 진단을 가리킨다.
 
-**첫 실행.** 저장소의 공통 규칙과 `app/App_Design_Workflow.txt`, 기존 변경을 확인하고 `app/`에서 다음을 실행한다. 원래 회차의 제출물과 검토를 바꾸거나 재배정하지 않는다.
+**첫 실행.** 루트 공통 규칙·담당 변경과 [지시문 v2.21](App_Design_Workflow.txt)을 확인한 뒤 `app/`에서 실행한다. 동결 회차와 마감한 배정은 그대로 둔다.
 
 ```bash
 python3 -B lab.py status
 python3 -B -m research.checkpoint --frozen 0012
-python3 -B -m research.archive 0012 --rebuild
-python3 -B -m unittest tests.test_forum
+bash research/env.sh qt -m unittest tests.qt_hankan_test
 ```
 
-**재개 위치.** [두 창 검산](research/forum.md) 뒤의 독립 진단이다. [접수대 실험과 지시문](research/qt-windows.md#문구가-같을-때-실행-취소는-누구의-것일까) `5084311` 원격 반영. [이력 대조](research/forum-history.md) `fafa020` 원격 반영. [사용 순서 점검](research/qt-revisit.md) `11397e0` 원격 반영.
+[환경 준비](research/README.md#linux-qt-quick-앱-조작) · [직접 조작](examples/han-kan/README.md) · [실내·입면 비교, 정정과 복귀, 재현](research/han-kan.md)
 
-- `.local/bay-rooms/plan.md`와 `.local/ribbon-press/notes.md`, 두 시각 탐색 진행. `t5, r0…10, hr0…5`에서 처음과 재호출 때의 한글 가장자리 차이를 분리했다. 모형 A의 `t7,x7`과 입면 B의 `t13,y7`에서 각 6고유장, 두 환경 총 36교체 확인. `series.py`에서 시각 배정 완료. `research.firstlook compare`로 `.local/rose-casket`·`.local/teal-gable` 첫 장 AA, `.local/whitestone-ash`·`.local/camp-briar` 축소 BB, 네 그림씩 이름·소속 일치. 배정과 원문을 고치거나 되풀이하지 않는다. `navy-pail`·`flax-stone` 전체 인상 AA, 이름과 소속 24장 일치. 검토자 모두 마감했다. 제작 스킬 효과로 세지 않는다.
-- 모형은 `.local/bay-rooms/RoomStudy.qml`이 관찰에 쓴 원본이고 `RoomLarge.qml`이 현재 시안이다. `t8`에 이름과 소속을 키웠고 `t9,x9`에서 그림을 직접 그릴 때 여백을 옮겼다. 12교체, 원래 장 복귀 확인. 복구할 때 `bash research/env.sh qt -m research.qt_stage .local/bay-rooms/RoomLarge.qml .local/bay-rooms/fresh --actions .local/bay-rooms/t9.json`으로 기존 결과를 덮지 않는 새 경로에 실행한다. [한글 획 대조](research/qt-windows.md#같은-이름인데-오자보다-많은-픽셀이-달라졌다) `4f51eee` 원격 반영.
-- [복귀 때 달라진 획과 오자](research/qt-windows.md#같은-이름인데-오자보다-많은-픽셀이-달라졌다). `.local/chalk-twig/notes.md`의 이름만 둔 경우, `.local/bay-rooms/colors1…6`, `trtest1`에서 같은 프로세스 안의 새 창으로 시험하자 3조건이 달라진 실패, `trloop1`·`trmix1`과 별도 실행 대조. 기본 조건의 1,474와 오자 536을 구분한다. `qall7`의 Qt 전체 34개와 `ret7`의 세 시험, `doc7`에서 여섯 X11 경로의 관객 장과 52교체 확인. `bash research/env.sh qt -m unittest tests.qt_return_test`로 검산한다.
-- `.local/side-alley/plan.md` 진행 창 시제품. `d1`에서 가리는 동안 복귀 문구 표시 폭 경고, 하단 이름과 복귀할 이름 혼동. `d3`에 복원할 원문과 초고 구분. `.local/tin-fir/notes.md` 독립 검토에서 편집 두 칸을 연달아 고치고 조합을 끝내면 35경로 중 21경로에서 입력칸과 미리보기가 달랐다. 두 크기. `di1,di2` 입력 신호 관찰. `d4`부터 임시로 지워진 선택과 이미 확정한 글자를 구분한다.
-- `.local/side-alley/play.md`의 비교를 지킨다. A는 `.local/potters-pair/A/out/Main.qml`(c3), B는 `.local/potters-pair/B/out/Main.qml`(c4). `imeA,imeB`에서 원래 합성 입력을 두 안에 다시 실행. 두 크기 각 35경로의 마지막 입력과 미리보기 일치, 송출 전 관객 장은 안마다 610시점 유지. `use0`의 `fern-wheel`·`lichen-nook` 가림 뒤 정정은 BA(둘 다 두 번째), `use1`의 `cafe-spoon`·`shell-seat` 준비 인물 정정과 한 번 취소는 BB. 모두 마감했다. `python3 -B -m research.qt_play compare .local/potters-pair .local/fern-wheel .local/lichen-nook`처럼 기존 기록만 검산한다. 두 번째 과제에서 네 마감 기록 모두 ‘건축사무소’로 오기. `sa1/orig,solo,undo`에서 ‘건축사사무소’인 원문과 대조. 재등장도 일치, 한 글자 부족한 그림은 2,955픽셀 차이.
-- [확정과 다음 조합을 한 번에](research/qt-windows.md#한-음절을-넣으면서-다음-글자를-시작할-때). `cpr1,2`의 최소 재현에서 입력칸과 상위 값의 시점 차이, `combo1`에서 두 환경의 클릭과 단축키 확인. `pair5`의 검토 도구 시험이 글자를 보낼 수 있는 칸에서도 실패 안내만 기대한 문제를 수정했다. `pyall8` Python 187개, `qall8` Qt 37개 모두 통과. [지시문 v2.21](App_Design_Workflow.txt)에 직전 안내와 입력 경로 점검 추가.
-- 이어서 `.local/side-alley/Main.qml`(c5) 평소 메모와 정정할 때의 나란한 문구를 조합한 예시를 검산한다. `bash research/env.sh qt -m research.qt_stage .local/side-alley/Main.qml .local/side-alley/check-new --actions .local/side-alley/c5.json`으로 두 창을 연다. `.local/linden-press/`는 `c5/Main.qml` 고정본의 연속 조작 점검 중이다. 사라지는 글자와 실제 획, 빠른 전환과 두 크기의 최종 검산은 남았다. 예시와 그 근거를 마친 뒤에 새 후보를 만든다.
-
-- `.local/desk-second/flow.md` 후속 탐색용 `.local/pine-satin`·`.local/canal-chalk` 시제품 모두 완성. `flow.py`와 `flowaudit.py`로 `flow0…2`의 기준 장과 176경로를 확인했다. `fa1, fa2`에 자동 준비안의 사회자 개입 뒤 임의 순번 복귀·다시 실행·끝 글자 선택 후 조합 취소 차이 각 8회. 선택 유지안의 교대 수고와 대조하고 결합한 작동 예시를 별도로 만든다. `.local/turnip-deck/notes.md`의 다국어 입력과 한 줄 표시를 점검한다.
-
-```bash
-python3 -B -m unittest tests.test_forum_history tests.test_forum tests.test_qt_revisit
-bash research/env.sh qt -m unittest tests.qt_play_test tests.qt_history_test
-```
-
-- `.local/{mulberry-facade,oak-strip}/notes.md`의 전시·공연 시리즈와 방송 진행 도구 문서, 도판, 사용자 경험을 교차 확인했다.
+- 0012 뒤 [이력](research/forum-history.md) `fafa020`, [제시 순서](research/qt-revisit.md) `11397e0`, [한글 획과 입력](research/qt-windows.md) `4f51eee`·`41b8345`까지 원격 반영했다. 완성본은 원래 비교와 분리한 추가 예시다. 두 그래픽 환경과 두 크기에서 28회, 328시점, 92교체. Python 187개와 Qt 45개, 예시 재현 명령 및 0012 지문 일치.
+- `.local/side-alley/`의 `play.md`·`use0,1`은 두 진행안의 마감 기록이고 `imeA,imeB`는 합성 입력 35경로씩, `carry0…3`은 완성본의 7경로씩이다. `.local/bay-rooms/`의 `plan.md`·`series.py`는 별도 시각 비교. `.local/linden-press/notes.md`·`.local/tin-fir/notes.md`의 독립 반례는 모두 대조했다.
+- `gl5` 이후 `isol1`·`isol2`에서 시험 이름 중복과 새 창의 획 차이를 확인했다. `diaggl01,diaggl10`에서 처음은 처음끼리, 두 번째는 두 번째끼리 일치했다. `sole1`에서 새 창의 획을 별도로 측정했다. `isol3name,isol3office`의 양 순서 832회는 같은 순서끼리 키와 클릭의 문구·송출·화면 일치. 새 창 104개에서 보낸 줄의 획을 따로 확인했다. 재현은 `bash research/env.sh qt -m research.cases.han_kan.glyphs name`과 마지막 인자 `office`다. 글꼴 대체·조형은 미확인이다.
+- 다음 주제는 일부와 전체에 적용할 때의 선택 범위 및 서로 다른 내용에서도 남는 시각적 장점이다. `.local/{chalk-hat,cardamom-box,cobalt-comb,cassia-loom,flint-sea,birch-oar}/notes.md`를 대조해 새 제작 후보의 가설과 반례를 정한다. 아직 새 비교는 시작하지 않았다.
 
 ## 0012 뒤의 별도 진단
 

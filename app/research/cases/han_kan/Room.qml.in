@@ -1,0 +1,105 @@
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Window
+
+ApplicationWindow {
+    id: desk
+    visible: true
+    width: 1120
+    height: 720
+    color: "#182b2b"
+
+    readonly property var records: [
+        ["이현", "모퉁이책방"], ["서도윤", "낮은담 건축사사무소"], ["문가람", "돌계단 극장"],
+        ["서도연", "골목문화연구소"], ["한여름", "사이정원"], ["이현우", "모퉁이 독립책방"]
+    ]
+    property int control: 0
+    Repeater {
+        model: 6
+        Item {
+            id: single
+            required property int index
+            Shortcut {
+                sequence: "F" + (single.index + 1)
+                onActivated: desk.control = single.index
+            }
+        }
+    }
+
+@@EMBLEM@@
+
+    component Poster: Rectangle {
+        id: poster
+        required property int story
+        required property string person
+        required property string office
+        property int namePx: 148
+        property int orgPx: 47
+        width: 960
+        height: 540
+        color: "#faf6e9"
+        clip: true
+        Interior { x: 460; story: poster.story }
+        Emblem { x: 53; y: 54; width: 48; height: 48 }
+        Text {
+            x: 118; y: 43; height: 68
+            text: "한 칸의 도시"
+            font.family: "Noto Sans CJK KR"
+            font.hintingPreference: Font.PreferFullHinting
+            renderType: Text.NativeRendering
+            font.pixelSize: 40
+            font.weight: Font.Black
+            font.letterSpacing: -2
+            color: "#0f393b"
+            verticalAlignment: Text.AlignVCenter
+        }
+        Text {
+            x: 43; y: 135; width: 447; height: 213
+            text: poster.person
+            textFormat: Text.PlainText
+            color: "#102d31"
+            font.family: "Noto Sans CJK KR"
+            font.hintingPreference: Font.PreferFullHinting
+            renderType: Text.NativeRendering
+            font.pixelSize: poster.namePx
+            font.weight: Font.Black
+            font.letterSpacing: -poster.namePx*0.047
+            verticalAlignment: Text.AlignVCenter
+        }
+        Text {
+            x: 51; y: 344; width: 436; height: 90
+            text: poster.office
+            textFormat: Text.PlainText
+            color: "#126164"
+            font.family: "Noto Sans CJK KR"
+            font.hintingPreference: Font.PreferFullHinting
+            renderType: Text.NativeRendering
+            font.pixelSize: poster.orgPx
+            font.weight: Font.Bold
+            font.letterSpacing: -1.15
+            verticalAlignment: Text.AlignVCenter
+        }
+    }
+
+    // Five rooms share one prepainted sheet. A handoff moves the existing sheet
+    // in the same frame as the text. Typing never repaints the drawing.
+@@INTERIOR@@
+
+    Poster {
+        x: 28; y: 52; scale: 0.48
+        transformOrigin: Item.TopLeft
+        story: stage.posterIndex
+        person: desk.records[desk.control][0]; office: desk.records[desk.control][1]
+    }
+    Window {
+        id: stage
+        width: 960; height: 540
+        visible: true
+        transientParent: null
+        readonly property int posterIndex: desk.control % 5
+        Poster {
+            story: stage.posterIndex
+            person: desk.records[desk.control][0]; office: desk.records[desk.control][1]
+        }
+    }
+}
