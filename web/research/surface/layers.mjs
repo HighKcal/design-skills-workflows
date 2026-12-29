@@ -69,13 +69,29 @@ async function inspect({frames,labels,targets}) {
 export async function compareLayers(page,layers,targets,save) {
   const labels=Object.keys(layers)
   assert.ok(labels.length>=2&&targets.length)
+  assert.ok(!labels.some(k=>['original','blank','blank-again','restored'].includes(k)),'Reserved label')
   for(const [a,b] of targets){
     assert.ok(a!==b&&labels.includes(a)&&labels.includes(b))
   }
   await settle(page)
-  function geometry(selectors){
-    const nodes=selectors.map(s=>[...document.querySelectorAll(s)])
-    if(nodes.some(group=>!group.length))throw Error('Missing layer')
+  function geometry({layers,hidden}){
+    const nodes=Object.entries(layers).map(([key,s])=>{
+      const group=[...document.querySelectorAll(s)]
+      if(!group.length)throw Error('Missing layer')
+      // A child or generated label can explicitly opt out of inherited visibility.
+      // When we cannot isolate a layer, do not report an empty intersection.
+      if(hidden.includes(key))for(const root of group){
+        for(const el of [root,...root.querySelectorAll('*')]){
+          if(getComputedStyle(el).visibility==='visible')throw Error('Visible element in hidden layer '+s)
+          for(const part of ['::before','::after']){
+            const style=getComputedStyle(el,part)
+            if(!['none','normal',''].includes(style.content)&&style.visibility==='visible')
+              throw Error('Visible '+part+' in hidden layer '+s)
+          }
+        }
+      }
+      return group
+    })
     const all=nodes.flat()
     if(all.some((a,i)=>all.some((b,j)=>i!==j&&a.contains(b))))throw Error('Overlapping selectors')
     return [innerWidth,innerHeight,scrollX,scrollY,...all.map(e=>{
@@ -83,15 +99,19 @@ export async function compareLayers(page,layers,targets,save) {
       return [x,y,width,height]
     })]
   }
-  const measure=()=>page.evaluate(geometry,Object.values(layers))
+  const measure=(hidden=[])=>page.evaluate(geometry,{layers,hidden})
   const initial=await measure()
   const frames=[]
   async function take(label,hidden=[]){
-    const css=hidden.map(k=>`:is(${layers[k]}), :is(${layers[k]}) *{visibility:hidden!important}`).join('\n')
+    const css=hidden.map(k=>{
+      const root=':is('+layers[k]+')'
+      const selectors=[root,root+' *'].flatMap(s=>[s,s+'::before',s+'::after'])
+      return selectors.join(',')+'{visibility:hidden!important}'
+    }).join('\n')
     const style=css?await page.addStyleTag({content:css}):null
     try{
       await settle(page)
-      assert.deepEqual(await measure(),initial,'Layout changed')
+      assert.deepEqual(await measure(hidden),initial,'Layout changed')
       const shot=await page.screenshot({caret:'hide'})
       frames.push(shot.toString('base64'))
       if(save)await save(label,shot)
