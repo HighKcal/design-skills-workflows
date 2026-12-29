@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-29 00:22 UTC. **web/ · 연구 재개 · 0005 closed · hold.** 0006 시작 전이다. 채택판과 배포본은 없다.
+2026-12-29 00:33 UTC. **web/ · 연구 재개 · 0005 closed · hold.** 0006 시작 전이다. 채택판과 배포본은 없다.
 
 ## 다시 시작할 때
 
@@ -18,10 +18,10 @@ git diff --cached -- "$track/"
 ```bash
 python3 lab.py status
 ./with-env python3 -m research.history
-./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return}.test.mjs
+./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition}.test.mjs
 ```
 
-**재개 지점** [식별 판독 계획](research/identity/recognition/plan.md)과 32장 배정을 확정했다. 원본 12건 모두 모서리 색만으로 맞힐 수 있었다. `work/recognition/lineup-hgx7eM/`에서 `work/recognition/field/`로 옮긴 사본은 `work/recognition/main/receipts.json`에 대조했다. 새 대화 하나당 `question.txt`와 번호별 `page.png` 한 장만 준다. 시작 전 완료한 번호를 확인하고 이미 받은 답을 다시 받지 않는다. 현시점에는 응답 0건이다. 검토 완료 후 `research.confirmed`로 원문을 보존하고 요약과 대조한다. 세 자동 시험과 W1–W5 공개 이력이 일치했다.
+**재개 지점** 서점 식별 실험을 마쳤다. 대중의 구체적인 호평·반례, iPhone 및 Apple·Microsoft의 제작 결정, 공개 웹 제작 스킬의 한계를 독립 조사 중이다. 로컬 `work/craft6/{public,methods,critical}/findings.md`의 완료 상태를 확인하고 원문 및 실제 동작과 대조한다. 다음에 0006 제작 지침을 다듬고 평가의 반례부터 검증한다. 아직 새 과제의 원고나 답을 받지 않았다.
 
 ## 결정과 근거
 
@@ -38,5 +38,6 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - [독립 첫 방문](research/identity/visits.md) `2bb530b`, [글자 대비](research/identity/backdrop.md) `9a90c99` 원격 확인. [세 서점](research/identity/shelf/index.html)에서 이름·판본·모임 표시를 고친 뒤 담기 직전 9회에서 모두 상호를 읽었다. 같은 좌표 재생에서 저장 내역 63시점 일치. 대비 보류 314건의 실제 글자 자리에서 최저 6.0119를 관찰했다. 보류는 통과로 세지 않는다.
 - [뺀 책과 복원](research/identity/return.md)에서 네 정보가 함께 보인 경로는 이전판 279, 수정판 408, 자동 스크롤 대조 567이었다. 마지막 방식에서 두 번째 클릭이 의도하지 않은 동작을 111번 실행했다. 수정판은 0번, 키보드로 이어간 159경로 모두 복원 전후 대상과 판본이 보였다. 표지·대비·서점·복원 관련 시험 61건 통과. WebKit에서 복원 직후 1px 차이가 일시적으로 관찰됐다.
 - 로컬 `work/return-readers/`에서 `site`는 `a96dd15` 사본이다. `main/guest-*.json`, `handoff/{run,sealed-*}.json`은 완료 후 보존한 기록이다. `main/final-{old,bound,blindscroll,tab}-*.log`와 `main/test-bound.log`에 브라우저 실행 결과가 있다. 초기 서점들은 `work/continuity/walk/`에 있다. 실험용 파일은 배포하지 않는다.
+- [식별 판독](research/identity/recognition/results.md)은 a35ae9a에서 배정·계획을 먼저 고정했다. 새 대화 32개가 응답했다. 보기에 없는 세 번째 서점은 네 번 중 세 번 구별했다. 공통 본문은 네 번 모두 같은 곳을 골랐다. 원문은 로컬 `work/recognition/main/all.json`에 봉인했다. 같은 곳의 `receipts.json`은 `lineup-hgx7eM` 배포본 대조용이다. `work/recognition/verification/findings.md`는 별도 검산, `work/recognition/source-5DsD64`는 총괄의 재촬영이다. 노출 96곳과 다른 출처 본문 네 곳의 RGB가 맞았다.
 - 앞서 [제시 순서를 살핀 결과](research/position/results.md)에서 앞뒤를 바꾸면 답이 달라졌다. [식별 단서와 첫 호감](research/identity/reading.md), [실제 제작자의 선택](research/identity/practice.md), [국내 사례](research/identity/field.md)를 함께 본다. 식별 여부를 미적 선호나 기억의 증거로 쓰지 않는다.
 - [연구·검증 안내](research/README.md), [기존 구현 갤러리](gallery/index.html), [비교 전 확정 기록](research/REGISTRY.md)을 먼저 찾는다. W5의 [복귀](runs/0005/repair/return.md)와 [키보드 검증](runs/0005/repair/README.md)은 닫힌 회차 밖의 수리다. [직전 인수인계 전문](https://github.com/HighKcal/design-skills-workflows/blob/b3c9a29d8c6e504030b9b3fb1cb0eec9062c83ea/web/NEXT.md)에 W1–W5 검증·선행 연구와 작업 사본 경로를 보존했다.

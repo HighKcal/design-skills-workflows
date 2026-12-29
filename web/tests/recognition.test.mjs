@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import {readFile} from 'node:fs/promises'
 import {withBrowser} from '../research/browser.mjs'
 import {choice,draw,lineup,corner} from '../research/identity/recognition/lineup.mjs'
 import {compare,decode,readTable} from '../research/identity/recognition/responses.mjs'
@@ -84,4 +85,24 @@ test('one pixel can answer all twelve natural cases but follows the wrong surfac
     for(const wrong of [[q,p,x],[p,p,x],[p,q,images['Q-book']],[p,q,p]])
       await assert.rejects(checkPixels(page,frame,wrong,labels),/panel/)
   })
+})
+
+test('published observations preserve the exception and the ambiguous case',async()=>{
+  const text=await readFile(new URL('../research/identity/recognition/observations.tsv',import.meta.url),'utf8')
+  const rows=await draw(),answers=readTable(text)
+  const groups=compare(rows,answers)
+  const r=groups.find(x=>x.group==='realR')
+  assert.deepEqual(r,{group:'realR',answers:'NMNN',shops:'NPNN',order:['N','mixed'],mark:['mixed','N']})
+  const odd=decode(rows.find(x=>x.key==='realR2'),answers.get('23'))
+  assert.deepEqual([odd.origin,odd.selected,odd.position],['R','P',1])
+  const shared=rows.filter(x=>x.group==='shared')
+  assert.equal(shared.length,4)
+  for(const row of shared) {
+    assert.equal(row.origin,null)
+    assert.equal(decode(row,answers.get(row.id)).selected,'P')
+  }
+  for (const r of groups.filter(r=>!['realR','shared'].includes(r.group))) {
+    assert.equal(r.shops,r.group.at(-1).repeat(4))
+    assert.deepEqual([...r.order,...r.mark],Array(4).fill('same shop'))
+  }
 })
