@@ -1,6 +1,6 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-29 07:18 UTC · `app/` · 0012 뒤 별도 대조 중
+2026-12-29 07:26 UTC · `app/` · 0012 뒤 별도 대조 중
 
 사용자가 이전 종료 후 이 대화에 직접 재개를 요청했다. [0012 한 칸의 도시](runs/0012/result.md)와 [0011 귤등](runs/0011/result.md)은 모두 `closed / hold`다. 비교 기준은 제작 스킬 미사용이다. [여섯 번째 후보](draft/design-app-flows/SKILL.md) `3e4e1a3` 지문 `d3352b93a3465846bd7d434bf637fce0223982c89d03723eddd49f69a743fc0b`은 두 의뢰에 같은 채로 제공했다. [고정 조건과 판단](research/iterations.md#두-의뢰를-마친-뒤)을 확인한다. 자동 호출이나 실제 사람의 선호를 검증한 것은 아니다.
 
@@ -13,15 +13,16 @@ python3 -B -m research.archive 0012 --rebuild
 python3 -B -m unittest tests.test_forum
 ```
 
-**재개 위치.** [두 창 검산](research/forum.md) 뒤의 독립 진단이다. [접수대 실험과 지시문](research/qt-windows.md#문구가-같을-때-실행-취소는-누구의-것일까) `5084311` 원격 반영. [이력 대조](research/forum-history.md)는 마쳤다. 원본 11R 사용·재제시와 별도 시제품 탐색은 연구용이다. 진행 중인 배정은 없다.
+**재개 위치.** [두 창 검산](research/forum.md) 뒤의 독립 진단이다. [접수대 실험과 지시문](research/qt-windows.md#문구가-같을-때-실행-취소는-누구의-것일까) `5084311` 원격 반영. [이력 대조](research/forum-history.md) `fafa020` 원격 반영. [사용 순서 점검](research/qt-revisit.md)은 마쳤다. 다음은 두 시제품 대조와 별개 작동 예시다. 진행 중인 배정은 없다.
 
-- `.local/lintel-view/{plan.md,names.json,invite/}`의 `use0…3` 8명 완료. 같은 이름으로 새로 시작하지 않는다. `blind.py`·`readA.txt`와 `.local/larch-port/notes.md`가 12211221로 일치했다. `answers.json`에서 순서 복구, `check.py` 재생 `replay1` 32회 320시점·96교체 일치. `BBAA` 2회로 모두 나중에 직접 쓴 쪽을 골랐다. `again1` Qt 검토 6개, `again2` Python 검산 2개 통과. 재제시 첫 파일을 찾을 때 `umber-slate`·`quartz-loft`·`fog-linen`에서 기존 조작 폴더와 새 경로가 섞였다. 원래 공개한 파일을 다시 입력 없이 열었다. 기록과 재생은 보존하고 로컬 `research/qt_revisit.py`의 이후 재제시는 조작 그림과 같은 폴더를 쓰도록 보완한다.
 - `.local/desk-second/flow.md` 후속 탐색용 `.local/pine-satin`·`.local/canal-chalk` 시제품 모두 완성. `flow.py`와 `flowaudit.py`로 `flow0…2`의 기준 장과 176경로를 확인했다. `fa1, fa2`에 자동 준비안의 사회자 개입 뒤 임의 순번 복귀·다시 실행·끝 글자 선택 후 조합 취소 차이 각 8회. 선택 유지안의 교대 수고와 대조하고 결합한 작동 예시를 별도로 만든다. `.local/turnip-deck/notes.md`의 다국어 입력과 한 줄 표시를 점검한다.
 
 ```bash
-python3 -B -m unittest tests.test_forum_history tests.test_forum
+python3 -B -m unittest tests.test_forum_history tests.test_forum tests.test_qt_revisit
 bash research/env.sh qt -m unittest tests.qt_play_test tests.qt_history_test
 ```
+
+- `.local/{mulberry-facade,oak-strip}/notes.md`의 전시·공연 시리즈와 방송 진행 도구 자료를 교차 확인하고, 수정 비교와 다른 차례 준비를 구분해 그린다.
 
 ## 0012 뒤의 별도 진단
 
@@ -29,6 +30,7 @@ bash research/env.sh qt -m unittest tests.qt_play_test tests.qt_history_test
 - [접수대](research/qt-windows.md#문구가-같을-때-실행-취소는-누구의-것일까)와 [지시문 v2.18](App_Design_Workflow.txt). `.local/walnut-arc/notes.md`·`evidence/`의 48경로·중간 관찰 없는 32회와 `.local/desk-second/independent1` 재검산 완료. `deskvisual`·`fixture/`에서 새 접수대의 248이 2와 24로 각각 돌아가는 두 창을 확인했다. `f1` 세 시험과 `qfull1` Qt 전체 29개 통과.
 - 포럼 사전 진단 `.local/desk-second/`의 `plan.md`·`p0…2` 48회. `hist.md`와 `series.py`로 `h1` 160건씩, `addendum.md`의 32건 추가는 `away.py`와 `mix.py`가 각각 두 작품을 맡는다. `original.py`가 당시 코드다. A1에서 04를 띄운 채 같은 사람으로 돌아오면 다음 순서가 다르고 A2 큰 창 클릭 한 쌍에서는 2×28px 커서가 달랐다. `.local/river-stone/notes.md`의 반례 때문에 기존 녹화는 보존하고 종료 상태·지문·화면 차이 판독과 대기 경로를 보강했다. `t3` 단위 시험 21개 통과.
 - [근거 29](research/evidence.md#29-같은-문구와-다른-사람의-편집-기록)와 `.local/{rattan-clip,hazel-mill}/` 대조. `.local/desk-second/h2.md`·`h2/{a1,a2,b1,b2}/runs.jsonl`은 각각 after 01,02와 before 01,02의 256건씩이다. `h2이름audit.jsonl`에서 1,024경로 16,512시점·4,416교체 검산. A1·B1·B2는 직행과 추가 대기에서만 04의 값이 바뀌었다. A2는 관객 장 유지, 한 쌍은 소속 칸 커서 2×28px 차이로 판독 결과 확인 필요 표시. `focus1`에서 별도 128건, `docH` 공개 예시, `hall` Python 전체 187개 통과. 0012 동결본 일치.
+- `.local/lintel-view/{plan.md,names.json,invite/}`의 `use0…3` 8명 완료. 같은 이름으로 새로 시작하지 않는다. `blind.py`·`readA.txt`와 `.local/larch-port/notes.md`가 12211221로 일치했다. `answers.json`에서 순서 복구, `check.py` 재생 `replay1` 32회 320시점·96교체 일치. `BBAA` 2회로 모두 나중에 직접 쓴 쪽을 골랐다. `old3`·`oldc3` 기존 방식 검산, `loop3…4` 새 폴더 방식의 전체 통신 점검, `doc3` 두 경로 재생, `pall3` Python 187개·`qall3` Qt 31개 통과. [지시문 v2.19](App_Design_Workflow.txt)에 처음 쓴 안의 사전 예상과 재제시 분리 반영.
 
 ## 완료한 0012
 

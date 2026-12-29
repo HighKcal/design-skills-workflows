@@ -96,6 +96,61 @@ class ReviewerTests(unittest.TestCase):
             finally:
                 listener.shutdown(socket.SHUT_RDWR)
 
+    def test_revisit_only_after_both_uses(self):
+        from research.qt_revisit import examine, reply, show
+
+        with self.assertRaises(ValueError):
+            assign(self.pair, self.left, self.right, [920, 500], [640, 360], 260, qVersion(),
+                   GOAL, revisit="unspecified")
+        self.apps["B"].write_text(self.apps["B"].read_text().replace("#e8edf0", "#f5edcc"))
+        assign(self.pair, self.left, self.right, [920, 500], [640, 360], 260, qVersion(),
+               GOAL, revisit="reverse")
+        for folder in (self.left, self.right):
+            with self.assertRaises(ValueError):
+                show(folder, 1)
+            actions = [({"key": "F8"}, "한 번 올린다")]
+            self.exercise(folder, [actions, actions])
+            with self.assertRaises(ValueError):
+                prefer(folder, "second", "순번 응답 우회")
+            with self.assertRaises(ValueError):
+                show(folder, 2)
+            stray = folder / "revisit-02.png"
+            stray.write_bytes((folder / "1-00-editor.png").read_bytes())
+            with self.assertRaisesRegex(ValueError, "목록"):
+                show(folder, 1)
+            stray.unlink()
+            first = show(folder, 1)
+            self.assertEqual(first.resolve(), folder / "revisit-01.png")
+            self.assertEqual(first.read_bytes(), (folder / "2-00-editor.png").read_bytes())
+            with self.assertRaises(OSError):
+                show(folder, 1)
+            with self.assertRaises(ValueError):
+                reply(folder, "one", "한 장으로 선택")
+            last = show(folder, 2)
+            self.assertEqual(last.resolve(), folder / "revisit-02.png")
+            self.assertEqual(last.read_bytes(), (folder / "1-00-editor.png").read_bytes())
+            reply(folder, "one", "노란 배경에서 키를 누르고 결과를 읽었다.")
+            with self.assertRaises(OSError):
+                reply(folder, "tie", "선택 바꾸기")
+            result = examine(self.pair, folder)
+            self.assertEqual(result["order"], result["replay"][::-1])
+            self.assertEqual(result["kind"], "one")
+            self.assertEqual(result["conditions"]["delay"], 260)
+            last.unlink()
+            last.write_bytes(first.read_bytes())
+            with self.assertRaisesRegex(ValueError, "내용"):
+                examine(self.pair, folder)
+
+    def test_same_start_editor_cannot_identify_views(self):
+        from research.qt_revisit import show
+
+        assign(self.pair, self.left, self.right, [920, 500], [640, 360], 260, qVersion(),
+               GOAL, revisit="same")
+        actions = [({"key": "F8"}, "한 번 올린다")]
+        self.exercise(self.left, [actions, actions])
+        with self.assertRaisesRegex(ValueError, "첫 진행"):
+            show(self.left, 1)
+
     def test_no_action_is_not_a_use_preference(self):
         self.deal()
         self.exercise(self.left, [[], [({"wait": 5}, "기다리기"), ({"text": "비"}, "비를 쓴다")]])

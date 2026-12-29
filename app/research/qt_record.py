@@ -46,7 +46,8 @@ def sources(pair):
     return apps
 
 
-def assign(pair, left, right, editor, output, delay, qt, goal):
+def assign(pair, left, right, editor, output, delay, qt, goal, *, revisit=None):
+    check(revisit in (None, "same", "reverse"), "재제시 조건 확인")
     check(type(goal) is str and 0 < len(goal.strip()) <= 4096, "같은 과제 문구 필요")
     size(editor)
     size(output)
@@ -63,6 +64,9 @@ def assign(pair, left, right, editor, output, delay, qt, goal):
         folder.mkdir()
         info = dict(group=group, order=tags, editor=editor, output=output, delay=delay, qt=qt, goal=goal.strip(),
                     digests=[stamp(apps[k]) for k in tags])
+        if revisit:
+            info["revisit"] = revisit
+            info["revisitInFolder"] = True
         keep(target / "assignment.json", encoded(info))
         for variant, tag in enumerate(tags, 1):
             place = target / str(variant)
@@ -196,13 +200,26 @@ def inspect(folder):
         check(next(rows, None) is None, "마감 뒤 추가 이력")
         results.append(dict(tag=info["order"][variant-1], views=seq, route=stamp(encoded(route)),
                             visible=stamp(encoded(shown)), **count))
-    check({p.name for p in folder.iterdir()} in (files, files | {"preference.md"}), "공개 목록 확인")
+    public = {p.name for p in folder.iterdir()}
+    if info.get("revisitInFolder"):
+        check(info["revisit"] in ("same", "reverse"), "재제시 조건 확인")
+        order = (1, 2) if info["revisit"] == "same" else (2, 1)
+        for index, variant in enumerate(order, 1):
+            name = f"revisit-{index:02}.png"
+            if name not in public:
+                break
+            check(read(folder / name) == read(folder / f"{variant}-00-editor.png"), "재제시 화면 내용 확인")
+            files.add(name)
+        check(public == files, "재제시 공개 목록 확인")
+    else:
+        check(public in (files, files | {"preference.md"}), "공개 목록 확인")
     return info, results, stamp(encoded(receipts))
 
 
 def prefer(folder, choice, why):
     check(choice in CHOICES and why.strip(), "근거와 선택 필요")
-    _, uses, proof = inspect(folder)
+    info, uses, proof = inspect(folder)
+    check("revisit" not in info, "재제시 후 qt_revisit로 기록하세요.")
     check(choice == "unknown" or all(u.get("controls") for u in uses),
           "양쪽에 조작을 전달하기 전에는 unknown만 가능합니다.")
     keep(directory(folder) / "preference.md", f"{choice}\n{proof}\n{why.strip()}\n".encode())
@@ -213,6 +230,7 @@ def compare(pair, left, right):
     info, reviews = [], []
     for folder in (left, right):
         meta, uses, proof = inspect(folder)
+        check("revisit" not in meta, "재제시 결과는 별도로 비교하세요.")
         order = meta["order"]
         check(meta["digests"] == [stamp(apps[tag]) for tag in order], "작품 지문 확인")
         choice, saved, why = read(directory(folder) / "preference.md").decode().split("\n", 2)

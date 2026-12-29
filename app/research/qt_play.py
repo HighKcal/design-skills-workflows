@@ -168,10 +168,10 @@ def worker(folder, listener):
                            stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
 
 
-def prepare(pair, left, right, editor, output, delay, goal):
+def prepare(pair, left, right, editor, output, delay, goal, *, revisit=None):
     from PySide6.QtCore import qVersion
     check(os.environ.get("QT_QPA_PLATFORM") == "offscreen", "전용 환경 필요")
-    assign(pair, left, right, editor, output, delay, qVersion(), goal)
+    assign(pair, left, right, editor, output, delay, qVersion(), goal, revisit=revisit)
     with ExitStack() as stack:
         listeners = []
         for folder in (left, right):
@@ -215,6 +215,7 @@ def main():
     p.add_argument("--output", nargs=2, type=int, default=[960, 540])
     p.add_argument("--delay", type=int, default=240)
     p.add_argument("--goal", required=True)
+    p.add_argument("--revisit", choices=("same", "reverse"))
     for op in ("start", "click", "move", "key", "text", "preedit", "wait", "finish", "prefer"):
         parser = cmd.add_parser(op)
         parser.add_argument("folder", type=Path)
@@ -226,7 +227,8 @@ def main():
     args = cli.parse_args()
     try:
         if args.op == "prepare":
-            prepare(args.pair, args.left, args.right, args.size, args.output, args.delay, args.goal)
+            prepare(args.pair, args.left, args.right, args.size, args.output, args.delay, args.goal,
+                    revisit=args.revisit)
         elif args.op == "compare":
             print(json.dumps(compare(args.pair, args.left, args.right), ensure_ascii=False))
         elif args.op == "prefer":
