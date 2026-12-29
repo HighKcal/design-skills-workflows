@@ -59,7 +59,7 @@ class PairTests(unittest.TestCase):
     def test_composition_selection_and_submit(self):
         with session(APP, SIZE) as p:
             with self.assertRaisesRegex(ValueError, "Focus"):
-                p.input("한")
+                p.act({"text": "한"})
             p.act({"click": [585, 55]})
             field = QGuiApplication.focusObject()
             self.assertEqual(field.objectName(), "phrase")

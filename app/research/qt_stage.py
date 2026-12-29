@@ -8,6 +8,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from lab import ROOT, check
+from research.qt_input import size as valid_size, validate
 
 
 def run(source, target, size, actions, observe=True, delay=200):
@@ -55,11 +56,18 @@ def private_job():
 
 def record(source, target, size, actions, *, x11=False, observe=True, delay=200):
     from research.xdisplay import new_destination, prepare
-    from research.compose.run import local, viewport
+    from research.compose.run import local
 
     source, target = local(source), new_destination(target)
     check(source.suffix == ".qml" and source.is_file(), "Choose one reviewed local QML file")
-    viewport(size)
+    valid_size(size)
+    check(type(actions) is list and len(actions) <= 100, "Use at most 100 actions")
+    check(type(delay) is int and 1 <= delay <= 5000, "Check wait after input")
+    bounds = size
+    for action in actions:
+        op, arg = validate(action, bounds)
+        if op == "resize":
+            bounds = arg
     if not x11:
         run(source, target, size, actions, observe, delay)
         return
@@ -69,7 +77,8 @@ def record(source, target, size, actions, *, x11=False, observe=True, delay=200)
         args = dict(source=str(source), size=size, actions=actions, observe=observe, delay=delay)
         (job.profile / "qt.json").write_text(json.dumps(args))
         assets = [ROOT / ".local/qt", ROOT / "lab.py", Path(__file__),
-                  ROOT / "research/qt_pair.py", ROOT / "research/quick.py", source]
+                  ROOT / "research/qt_pair.py", ROOT / "research/qt_input.py",
+                  ROOT / "research/quick.py", source]
         cmd = [*job.python_command(assets), "-m", "research.qt_stage", "_private"]
         subprocess.run(cmd, cwd=ROOT, timeout=620, check=True)
         check(not target.exists(), "Check private display output")

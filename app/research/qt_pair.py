@@ -12,13 +12,8 @@ from PySide6.QtQuick import QQuickWindow, QSGRendererInterface
 from PySide6.QtTest import QTest
 
 from lab import ROOT, check
+from research.qt_input import KEYS, size, validate
 from research.quick import application, load_engine
-
-KEYS = {"SPACE": "space", "ENTER": "Return", "ESC": "Escape", "TAB": "Tab",
-        "BACKSPACE": "BackSpace", "DELETE": "Delete", "UP": "Up", "DOWN": "Down",
-        "HOME": "Home", "END": "End", "LEFT": "Left", "RIGHT": "Right",
-        "PAGEUP": "Prior", "PAGEDOWN": "Next"}
-KEY = re.compile(r"(?:CTRL\+)?(?:SHIFT\+)?(?:[A-Z0-9]|F[1-9]|F1[012]|" + "|".join(KEYS) + ")")
 
 
 def wait(ms):
@@ -174,8 +169,7 @@ class Pair:
             check(int(desktop("xdotool", "getwindowfocus")) == self.editor.winId(),
                   "Unexpected X keyboard target")
 
-    def key(self, chord):
-        check(type(chord) is str and KEY.fullmatch(chord), "Unsupported key")
+    def _key(self, chord):
         self.check_focus()
         parts = chord.split("+")
         if self.x11:
@@ -192,25 +186,21 @@ class Pair:
         name = qt.get(key, key.capitalize() if key in KEYS else key)
         QTest.keyClick(self.editor, getattr(Qt, "Key_" + name), mods)
 
-    def input(self, value, composing=False):
-        check(type(value) is str and len(value) <= 512 and all(c.isprintable() for c in value),
-              "Use a short single line of synthetic text")
+    def accepts_text(self):
         self.check_focus()
         focus = QGuiApplication.focusObject()
-        check(focus and hasattr(focus, "inputMethodQuery") and
-              focus.inputMethodQuery(Qt.ImEnabled), "Focus an input first")
+        return bool(focus and hasattr(focus, "inputMethodQuery") and focus.inputMethodQuery(Qt.ImEnabled))
+
+    def _input(self, value, composing=False):
+        check(self.accepts_text(), "Focus an input first")
         event = QInputMethodEvent(value if composing else "", [])
         if not composing:
-            check(value, "Use preedit with an empty value to cancel composition")
             event.setCommitString(value)
         QGuiApplication.sendEvent(self.editor, event)
         check(event.isAccepted(), "Input event was ignored")
 
-    def point(self, xy, click):
+    def _point(self, xy, click):
         self.check_views()
-        check(type(xy) is list and len(xy) == 2 and all(type(v) is int for v in xy)
-              and xy != [0, 0] and 0 <= xy[0] < self.editor.width()
-              and 0 <= xy[1] < self.editor.height(), "Use a non-null point inside the editor")
         if self.x11:
             after = ["mousedown", 1, "mouseup", 1] if click else []
             desktop("xdotool", "mousemove", "--window", self.editor.winId(), *xy, *after)
@@ -220,22 +210,18 @@ class Pair:
             QTest.mouseMove(self.editor, QPoint(*xy))
 
     def act(self, action, ms=180):
-        check(type(action) is dict and len(action) == 1, "One action per step")
-        op, arg = next(iter(action.items()))
+        op, arg = validate(action, dimensions(self.editor))
         if op == "wait":
             wait(arg)
         else:
             if op in ("click", "move"):
-                self.point(arg, op == "click")
+                self._point(arg, op == "click")
             elif op == "key":
-                self.key(arg)
+                self._key(arg)
             elif op in ("text", "preedit"):
-                self.input(arg, op == "preedit")
+                self._input(arg, op == "preedit")
             elif op == "resize":
-                size(arg)
                 self.editor.resize(*arg)
-            else:
-                raise ValueError("Unsupported editor action")
             wait(ms)
         self.check_views()
         if op == "resize":
@@ -249,11 +235,6 @@ class Pair:
         records, frames = self.watch.take() if self.watch else (None, {})
         report["frames"] = records
         return report, pictures, frames
-
-
-def size(value):
-    check(type(value) is list and len(value) == 2 and all(type(n) is int for n in value)
-          and 100 <= value[0] <= 2048 and 100 <= value[1] <= 1080, "Check editor size")
 
 
 def dimensions(win):

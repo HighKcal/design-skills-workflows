@@ -1,8 +1,14 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-29 05:01 UTC · `app/` · 0011 종료, 0012 준비
+2026-12-29 05:14 UTC · `app/` · 0012 준비
 
-사용자가 앞선 마감 뒤 직접 ‘작업 재개해’라고 요청했다. [귤등 네 작품](runs/0011/result.md) `closed / hold`. 현재 채택본은 없고 기준은 제작 스킬 미사용이다. [여섯 번째 후보](draft/design-app-flows/SKILL.md) `3e4e1a3` 지문 `d3352b93a3465846bd7d434bf637fce0223982c89d03723eddd49f69a743fc0b`을 [두 의뢰](research/iterations.md#여섯-번째-후보)에 유지한다. 다음 의뢰는 아직 시작하지 않았다.
+사용자가 이전 종료 후 직접 작업 재개를 요청했다. [0011](runs/0011/result.md)은 `closed / hold`다. 현재 기준은 개발 중인 제작 스킬 미사용이다. [여섯 번째 후보](draft/design-app-flows/SKILL.md) `3e4e1a3` 지문 `d3352b93a3465846bd7d434bf637fce0223982c89d03723eddd49f69a743fc0b`을 두 의뢰에 유지한다. 0011 동결본·공개 기록 일치. 두 번째 의뢰는 아직 동결하지 않았다.
+
+- `82a1ce0` 원격 반영. [진행 창과 관객 창](research/qt-windows.md)에서 한글 조합과 입력 전후, 별도 창, 교체 중 누락, 가상 데스크톱을 대조했다. 아래 상세 조건을 참고한다.
+- [두 창 익명 검토](research/qt-play.md)를 추가했다. `.local/console-lab/duoa`와 `.local/mica-falcon/notes.md`의 모의 입력 37건에서 중간 장과 검토자가 본 장의 차이, 입력칸 없는 시도, 과제 미배정 문제를 확인했다. `cm-iris-a`, `cm-birch-a`는 과제 추가 전 기록이다. `deskall1` Qt 14개, Python 164개 통과. `duob`는 같은 질문과 32동작, 두 순서에서 첫 안을 골라 공동 선호 미확인이다. 사람의 평가가 아니다.
+- **다음 행동.** `.local/city-desk/brief1.md` 동네 건축 포럼을 `.local/{roof-bird,sash-pool}/notes.md`의 반례와 대조한다. `.local/{pebble-screen,lemon-ivy,velvet-kite,rill-corner}/notes.md`와 공개 원문, OBS 29.0.2 코드 `0fb8bb4`를 반영한 근거 28 초안을 확인한다. 같은 이름 정정과 영상 가림, 판독과 선호를 구별할 비공개 검토 계획을 먼저 확정한 뒤 `lab.py begin`을 실행한다.
+
+## 완료한 0011과 두 창 대조
 
 - [조사](research/evidence.md#27-이번에-다-뜬-단과-다음에-잡을-실)와 [재현 경로](research/cuffs.md). [익명 검토](runs/0011/review.md) AI 26명. 실 순서는 후보 1, 손을 바꿔 고칠 때는 후보 2가 상대 양쪽과 비교해 선호가 일치했다. 개별 목적과 종합에서 조건 전체의 반복 우세는 없었다. 공통 순서 24개 확인. `research.archive`, `research.cross check`, `research.checkpoint`, 선택용 페이지와 원본 일치. 재판정하지 않는다.
 - `.local/lowland/{cast,places,roster}.json`에 배정·제출·검토 경로, `python3 -B .local/lowland/collect.py confirm`. `played11,22,12,21` 96탭과 `chosenFinal` 16좌표. `checked0…3`과 `summary.py`에서 기존 1,440상태·대표 24장 일치, 도안 768줄, 별도 128경로와 경계 112경로. `cider-lake`·`weft-coral` 구현 검토, `fog-towel` 계측 반례 보완. `firstHold`, `dialogFirst`와 납품본에서 누르던 중 손 바꾸기와 창을 닫고 다시 누르기를 별도 검산했다.
@@ -13,7 +19,6 @@
 - `6a951fb` 원격 반영. [지시문 v2.16](App_Design_Workflow.txt)에 [취소 전 위치 조회](research/touch.md#취소하기-전에-한-번-읽은-위치)를 반영했다. `.local/stone-heat/notes.md`와 `.local/green-comet/verify.py` 대조. 후자의 엔진별 `1`은 움직일 때 위치, `chromium3`은 높이 차이로 중단했다. `2`와 최종 `4`의 104건씩 결과 일치. WebKit 20/52건은 같은 곳을 두 번 눌러도 8, 나머지와 Chromium 52건은 9→10. `touch4` 20개 통과.
 - `6d5545c` 원격 반영. `.local/green-comet/all4.jsonl` 웹 257개 통과. 0011 동결본 일치.
 - [지시문 v2.17](App_Design_Workflow.txt)과 [두 창 시험](research/qt-windows.md)을 검산했다. `.local/{sunlit-brook,lichen-hall,cream-inlet,pier-veil}/notes.md`와 `.local/console-lab/`의 `keys2`에서 F8에 Alt가 섞인 현상, `audit1{o,x}`의 Escape 숫자 9와 보조키 해제 순서 차이를 보관했다. `audit2{o,x}` 66건 일치. `pairset3` Qt 시험 10개 통과, `desktop1` Compose·Flutter 별도 창 시험 4개 통과. `stage3-{o,x,no,nx}` 17시점, 매번 두 창의 모든 픽셀 일치. 강제로 두 번 그린 첫 장은 미확인으로 잡고, 별도 창이 잠깐 나타난 경우 중단한다. 한글은 합성 입력이며 물리 키보드·프로젝터·일반 사용자는 확인하지 않았다.
-- **다음 행동.** `.local/city-desk/brief0.md` 동네 건축 포럼 자막 앱에 `.local/{roof-bird,sash-pool}/notes.md`의 독립 반례를 대조한다. `.local/{pebble-screen,lemon-ivy,velvet-kite}/notes.md`와 OBS 29.0.2 공개 코드 `0fb8bb4`, 사용자 후기와 공식 지침을 공개 근거에 남긴다. 두 창 익명 조작과 평가가 가능한지 먼저 점검한다. 0012 동결 전이다.
 
 ## 여섯 번째 후보 검산
 

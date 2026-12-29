@@ -1,0 +1,174 @@
+"""Exercise the local Qt host, blind hand-off and independent file checks."""
+from concurrent.futures import ThreadPoolExecutor
+import json
+from pathlib import Path
+import shutil
+import socket
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from PySide6.QtCore import qVersion
+
+from research.firstlook import LOCAL
+from research.qt_input import validate
+from research.qt_play import address, parse_action, request, worker
+from research.qt_record import assign, command, compare, inspect, prefer, private, read, sources
+
+GOAL = "메시지를 한 번 바꿔 보세요."
+
+
+class ReviewerTests(unittest.TestCase):
+    def setUp(self):
+        pair = tempfile.TemporaryDirectory(dir=LOCAL)
+        self.addCleanup(pair.cleanup)
+        self.pair = Path(pair.name)
+        self.apps = {}
+        for tag, color in zip("AB", ("#0c7078", "#662c79")):
+            out = self.pair / tag / "out"
+            out.mkdir(parents=True)
+            app = out / "Main.qml"
+            template = Path("tests/fixtures/TwoWindows.qml").read_text()
+            app.write_text(template.replace("#0c7078", color))
+            self.apps[tag] = app
+        self.left, self.right = [LOCAL / (self.pair.name + s) for s in "lr"]
+        for reader in (self.left, self.right):
+            for place in (reader, private(reader)):
+                self.assertFalse(place.exists())
+                self.addCleanup(shutil.rmtree, place, ignore_errors=True)
+
+    def deal(self):
+        with patch("research.qt_record.secrets.choice", return_value="BA"):
+            assign(self.pair, self.left, self.right, [920, 500], [640, 360], 260, qVersion(), GOAL)
+
+    def test_input_and_paths(self):
+        self.assertEqual(parse_action("click", ["42", "100"]), {"click": [42, 100]})
+        self.assertEqual(parse_action("preedit", [""]), {"preedit": ""})
+        for op, args in (("click", ["1"]), ("wait", ["x"]), ("start", ["x"])):
+            with self.assertRaises(ValueError):
+                parse_action(op, args)
+        for action in ({"move": [5, 500]}, {"click": [-1, 9]}, {"click": [True, 9]},
+                       {"preedit": "a\n"}, {"key": "ALT+F4"}, {"text": ""}, {"wait": 0}):
+            with self.assertRaises(ValueError):
+                validate(action, [920, 500])
+        for started, action, why in [(True, "start", ""), (False, "finish", "done"),
+                                      (False, "start", "go"), (True, {"click": [1, 2]}, " "),
+                                      (True, {"resize": [300, 200]}, "resize")]:
+            with self.assertRaises(ValueError):
+                command(action, why, started, [920, 500])
+        extra = self.apps["A"].parent / "name.txt"
+        extra.touch()
+        with self.assertRaises(ValueError):
+            self.deal()
+        extra.unlink()
+        with self.assertRaises(ValueError):
+            private(self.pair / "nested")
+        self.deal()
+        self.assertEqual([], list(self.left.iterdir()))
+        self.assertEqual(read(private(self.left) / "1/Main.qml"), sources(self.pair)["B"])
+        with self.assertRaises(ValueError):
+            self.deal()
+        with self.assertRaises(ValueError):
+            inspect(self.left)
+
+    def exercise(self, folder, trials):
+        with socket.socket(socket.AF_UNIX) as listener, ThreadPoolExecutor(max_workers=1) as pool:
+            listener.bind(address(folder))
+            listener.listen(1)
+            serve = pool.submit(worker, folder, listener)
+            try:
+                for v, actions in enumerate(trials, 1):
+                    with self.assertRaises(ValueError):
+                        request(folder, {"click": [85, 50]}, "조작부터")
+                    first = request(folder, "start")
+                    self.assertIn(GOAL, first)
+                    self.assertIn(f"관찰 {v}-00-editor.png {v}-00-output.png", first)
+                    with self.assertRaises(ValueError):
+                        request(folder, "start")
+                    with self.assertRaises(ValueError):
+                        request(folder, {"key": "F8"}, "")
+                    for action, why in actions:
+                        reply = request(folder, action, why)
+                        if "text" in action:
+                            self.assertIn("전달할 곳", reply)
+                    request(folder, "finish", f"{v}번째 관찰")
+                serve.result(timeout=15)
+            finally:
+                listener.shutdown(socket.SHUT_RDWR)
+
+    def test_no_action_is_not_a_use_preference(self):
+        self.deal()
+        self.exercise(self.left, [[], [({"wait": 5}, "기다리기"), ({"text": "비"}, "비를 쓴다")]])
+        with self.assertRaises(ValueError):
+            prefer(self.left, "first", "조작 없이 고르기")
+        prefer(self.left, "unknown", "둘 다 조작하지 못했다.")
+
+    def test_source_only_changes_do_not_count_as_different_experiences(self):
+        self.apps["B"].write_bytes(read(self.apps["A"]) + b"\n")
+        self.deal()
+        actions = [({"key": "F8"}, "한 번 올린다")]
+        for folder, choice in ((self.left, "first"), (self.right, "second")):
+            self.exercise(folder, [actions, actions])
+            prefer(folder, choice, "첫 장의 인상")
+        report = compare(self.pair, self.left, self.right)
+        self.assertEqual(report["sharedPreference"], "unknown")
+        for review in report["reviews"]:
+            self.assertEqual(review["choice"], "B")
+            self.assertTrue(review["sameRoute"] and review["sameViews"])
+
+    def test_pair_and_receipts(self):
+        self.deal()
+        with self.assertRaises(ValueError):
+            prefer(self.left, "first", "too soon")
+        actions = [({"text": "비"}, "비를 쓴다"), ({"click": [410, 50]}, "노랑을 볼 것이다"),
+                   ({"key": "F8"}, "오른다")]
+
+        def use(folder, choice):
+            self.exercise(folder, [actions, actions])
+            prefer(folder, choice, "표시가 잘 보인다")
+
+        with ThreadPoolExecutor(max_workers=2) as group:
+            list(group.map(use, (self.left, self.right), ("first", "second")))
+        report = compare(self.pair, self.left, self.right)
+        self.assertEqual(report["sharedPreference"], "B")
+        for review in report["reviews"]:
+            for result in review["uses"]:
+                self.assertEqual(result["noInputTarget"], 1)
+                self.assertEqual(result["attempts"], 3)
+                self.assertEqual(result["controls"], 2)
+                self.assertEqual(result["swaps"], 3)
+                self.assertEqual(result["intermediate"], 1)
+                self.assertNotIn("missed", result)
+        with self.assertRaises(FileExistsError):
+            prefer(self.left, "second", "사후 변경")
+        with self.assertRaises(ValueError):
+            compare(self.pair, self.left, self.left)
+        for name in ("1.md", "2-00-output.png", "preference.md"):
+            self.assertTrue((self.left / name).exists())
+        self.assertFalse(any(p.suffix == ".qml" for p in self.left.iterdir()))
+        other = self.apps["A"].read_bytes()
+        self.apps["A"].write_text("changed")
+        with self.assertRaises(ValueError):
+            compare(self.pair, self.left, self.right)
+        self.apps["A"].write_bytes(other)
+        hidden = private(self.left)
+        stream = hidden / "1.jsonl"
+        original = read(stream)
+        rows = [json.loads(line) for line in original.splitlines()]
+        intent = next(row for row in rows if row["type"] == "intent" and row["previous"])
+        intent["previous"] = None
+        stream.write_bytes(b"".join((json.dumps(r) + "\n").encode() for r in rows))
+        with self.assertRaises(ValueError):
+            inspect(self.left)
+        stream.write_bytes(original.replace("오른다".encode(), "내린다".encode()))
+        with self.assertRaises(ValueError):
+            compare(self.pair, self.left, self.right)
+        stream.write_bytes(original)
+        for file in (self.left / "1.md", self.left / "2-00-output.png", hidden / "1/Main.qml",
+                     next(hidden.glob("frame-*.png"))):
+            temp = file.with_suffix(".saved")
+            file.rename(temp)
+            with self.subTest(file=file.name), self.assertRaises(ValueError):
+                inspect(self.left)
+            temp.rename(file)
+        self.assertEqual(compare(self.pair, self.left, self.right), report)
