@@ -2,17 +2,11 @@
 
 작업 범위는 `ppt/`다. 재개 시 루트 AGENTS.md와 PPT_Design_Workflow.txt를 읽고 담당 변경·마지막 회차의 실제 파일·`python3 lab.py status`를 대조한다. 다른 담당자의 파일은 건드리지 않는다. 연구 절차와 제작용 스킬을 구분한다.
 
-## 한낮의 일몰 완료 · 다음은 같은 한 시간을 편집국에서 읽을 때
+## 편집국의 한 장 완료 · 다음은 스킬의 열 번째 가설 설계
 
-2026-12-29. 다음 제작에서는 [같은 날의 두 발전원](examples/total/april.csv)을 함께 놓는다. 방송에 내보낼 한 문장을 고르는 독자가 출력 변화와 무엇을 얼마나 대체했다는 주장을 어디까지 가려낼 수 있을지, 설명자 없이도 인상적인 한 장을 설계한다. [EIA의 당시 기사](https://www.eia.gov/TodayinEnergy/detail.php?id=61824)와 집계 기간을 먼저 대조한다. 근거를 찾는 데 쓴 개발 사례는 스킬 검증용 새 과제에서 제외한다.
+2026-12-29. [두 발전원의 차이](examples/news/README.md)와 [일식 강연](examples/total/README.md), [가족 무대](examples/post/README.md)를 설계 근거로만 쓴다. 눈을 붙드는 형태가 오해도 낳을 때, 기존판의 ‘오독 예상과 내보낸 뒤 확인’에서 놓친 행동을 찾아본다. 화면을 보고 구체적으로 한 곳만 바꿨을 때 기억에 남은 본문과 처음 읽은 뜻이 모두 나아지는지 시험할 수 있어야 한다. 먼저 [이전 제작 기준](exports/0002/SKILL.md)과 [직전 묶음](research/series9.md), [이전 반복의 한계](research/replication.md)를 대조한다.
 
-```bash
-source tools/runtime.sh
-python3 tools/check_chart_data.py examples/total/한낮의-일몰.pptx
-cat examples/total/april.csv
-```
-
-스킬 변경 전에는 조사자가 찾은 [Apple의 두 차트 제작 시연](https://developer.apple.com/videos/play/wwdc2022/110342/?time=679), [Microsoft의 모바일 비교](https://www.microsoft.com/en-us/research/uploads/prod/2020/02/TrendVisOnMobilePhones-InfoVis2019.pdf), [축척 자료를 읽은 사람들의 기록](https://www.metafilter.com/186826/So-wealthy-that-it-is-quite-literally-unimaginable)을 원문과 대조한다.
+스킬 변경 전에는 조사자가 찾은 [Apple의 두 차트 제작 시연](https://developer.apple.com/videos/play/wwdc2022/110342/?time=679), [Microsoft의 모바일 비교](https://www.microsoft.com/en-us/research/uploads/prod/2020/02/TrendVisOnMobilePhones-InfoVis2019.pdf), [축척 자료를 읽은 사람들의 기록](https://www.metafilter.com/186826/So-wealthy-that-it-is-quite-literally-unimaginable)을 원문과 대조한다. 새 의뢰와 반례, 가설을 확정하기 전까지는 실험 번호를 열지 않는다.
 
 ## 0026 종료 · 아홉 번째 후보 보류
 
@@ -201,6 +195,10 @@ PPTX 세 편 8장과 문구·표 편집본을 다시 열고 렌더했다. 시각
 
 2026-12-29. [동화 무대](examples/post/밤숲-우체국.pptx)와 [숫자 놀이](examples/post/빛의-짝.pptx)는 각각 여섯 장에 120초 원고다. [두 차례 비교](examples/post/studio.md)에서 진행 대사를 읽은 AI 비교자 넷 모두 귀와 꼬리로 여는 동화를 골랐다. 한 편씩 본 독자 셋은 다른 순간에 출발한 기록도 풀었다. 실제 가족 관람과 PowerPoint는 미확인이다. 두 글꼴과 코드를 넣었고 두 편 모두 마지막 인사만 고친 사본에서 글과 그림, 노트의 보존을 확인했다. 저작기 전체 재수출 시험 사본에서만 그림 설명이 빠졌다.
 
-### [한낮의 일몰 · 식물원과 전력망](examples/total/README.md)
+### [한낮의 일몰 · 식물원과 전력망](examples/total/README.md) · `0f3e217`
 
 2026-12-29. [강연 7장](examples/total/한낮의-일몰.pptx)에 NASA/Keegan Barber 원사진 5점과 EIA의 시간별 값, 편집 가능한 차트 두 개와 3분 원고를 담았다. [화면 비교](examples/total/studio.md) 뒤 정각처럼 보이던 눈금을 구간으로 고쳤다. 완성본만 본 AI 둘 다 해설과 함께 상영하고 싶어 했고, 처음과 같은 구도로 여러 순간을 담은 7장을 골랐다. [내장 시트 32셀과 편집 사본](examples/total/sources.md#재현과-편집)을 확인했다. 별도 전체 재수출 시험에서만 시트와 연결, 그림 설명이 사라졌다. 실제 관객과 PowerPoint는 미확인이다.
+
+### [편집국의 한 장 · 두 선 사이의 일식](examples/news/README.md)
+
+2026-12-29. [일곱 시간의 추이](examples/news/두-선-사이의-일식.pptx)와 [두 발전원의 증감](examples/news/두-발전원의-증감.pptx)을 따로 만들었다. [관람 순서를 바꾼 비교](examples/news/studio.md)에서 세 AI가 모두 두 선 사이에 일식 사진을 둔 편을 골랐다. 세 첫 독해 모두 가스가 얼마나 메웠는지 짐작하다가 하단 설명에서 멈췄다. 공개본에서 고친 중앙 시간대와 기준 문구는 다시 렌더링했다. 내장 시트 28셀과 4셀, 두 사본의 글 수정과 보존을 확인했다. 전체 재수출 시험 사본에서만 내장 자료와 사진 설명이 사라졌다. 실사용과 PowerPoint는 미확인이다.

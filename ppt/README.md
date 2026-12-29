@@ -4,6 +4,16 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## 두 선 사이의 일식 · 편집국에 건넬 한 장
+
+[**시간별 추이**](examples/news/두-선-사이의-일식.pptx) · [**두 발전원의 증감**](examples/news/두-발전원의-증감.pptx) · [글꼴](examples/dispatch/IBM-Plex-Sans-KR.zip) · [방송 문장과 검산](examples/news/README.md) · [사진이 들어갈 자리](examples/news/studio.md)
+
+| 일곱 시간의 추세 | 직전 한 시간과의 차이 |
+| --- | --- |
+| [![노란 바탕에 위아래로 갈라진 선과 일식 사진](examples/news/curves-1.jpg)](examples/news/curves-1.jpg) | [![태양광과 천연가스의 증감을 같은 영점에서 비교한 두 막대](examples/news/letter-1.jpg)](examples/news/letter-1.jpg) |
+
+같은 날을 해설 없이 읽는 두 장이다. 첫 장은 두 선이 벌어진 틈에 NASA 키건 바버의 일식 사진을 넣었다. 둘째 장은 두 발전원의 증감을 부호와 길이로 비교한다. 두 파일 모두 이름과 큰 숫자, 내장 시트와 차트를 편집할 수 있다.
+
 ## 한낮의 일몰 · 텍사스 전력망을 읽는 3분
 
 [**강연 7장**](examples/total/한낮의-일몰.pptx) · [글꼴](examples/dispatch/IBM-Plex-Sans-KR.zip) · [전 장과 발표법](examples/total/README.md) · [자료와 계산](examples/total/sources.md) · [두 가지 출발](examples/total/studio.md)
