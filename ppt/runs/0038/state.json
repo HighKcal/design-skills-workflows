@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0038",
+  "inputs": {
+    "brief": "c1bf3134900e9761cd0078c7012594997408ab97b4af62cc9c1baf03fbdac1ce",
+    "bench": "8236d29d6c8e33c05ab5aa8d6c25c282a17a13ceab956d5ac1de17c10b6376b3",
+    "draft": "bf4e7b5edac87f54fcdb22e59bc6effe84e0f8233c33f70fa94dd77d6b50759c",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-29T08:20:23.604394+00:00",
+  "preview": "db94a74d3341d6c30aec1de316c912b2fd30ab7c12ff854eea4889fc369be78e",
+  "outputs": {
+    "after/out": "182ca82a1e8a23f56501dfc8304e7727a258f875651be8ac2a7ce675d0bc4b8b",
+    "after/views": "b61eeb304a96b7aa62ae9476fbf917adf2c83d614df25fce28f74385122f4f1a",
+    "before/out": "bfc6eece5c0edcd64eb6ed01a95fa9a34f42939242510f7728effc0100dc8992",
+    "before/views": "4f00e0a0746e70b21acb80d96566b413bdedc9f4ab0650c8634cfe8f82595898",
+    "pair": "107e777131b04d482fe5171005d5a0bce50236b492fb4c05cfc8921a334cca8d"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "0943d8a71215e5a6de8b16de716470af7fc6f083eb66ce82a94b6bb260ae0889",
+  "decision": "hold",
+  "reason": "편집 네 회차에서 기준과 후보 모두 완전한 우세 없음. 0038의 세 폭을 잠시 세 로트로 본 세 독자와 열한 묶음을 더 독창적으로 고른 두 비교자가 있었다. 두 번의 구매안 다 실제 사용은 한 명씩이다. 필수와 단독 사용은 모두 충족했다. 편집 문단은 보류하고 0002를 배포한다. 근거는 runs/0038/decision.md 및 공개 전 검토.",
+  "next": "원본에서 잘 보이지 않은 조건과 동작을 실제 편집본에서 검증한다. 토마토트의 제목과 주머니를 검토하고, 웨이퍼와 꼬리 사진의 공개 작품을 다시 편집한다.",
+  "ended": "2026-12-29T08:31:36.583671+00:00"
+}
