@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-29 08:17 UTC. **web/ · 0006 종료 hold.** 채택판과 배포본은 없다.
+2026-12-29 08:25 UTC. **web/ · 0006 종료 hold.** 채택판과 배포본은 없다.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition,weekend}.test.mjs
 ```
 
-**재개 지점** `work/surface/glass-material/sample` 및 `work/surface/main/fishMeasure.mjs`를 확인한다. 단색과 질감 모두 실제 페이지로 열어 두 기준의 한계를 교차 확인한다. `work/surface/{key-probe,review-design,editorial-entry}`의 결과를 따로 검산해 다음 제작 스킬과 평가 방법에 적용한다. 회차 0006 보류, 채택판 없음.
+**재개 지점** `./with-env node --test tests/refraction.test.mjs`로 금빛 소매 원판 확인. `work/surface/editorial-entry/report.md` 원문 조사와 독립 재현을 대조한 뒤 작은 조각 설명과 주변 그림을 연결하는 실제 웹을 만든다. 키보드와 검토 방법 대조도 남았다. 0006 보류, 채택판 없음.
 
 ## 결정과 근거
 
@@ -108,3 +108,4 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - [볕그림](research/surface/afterglow.md)의 게시 대상 코드는 `research/surface/afterglow/`다. `work/surface/afterglow-moves` 사본의 두 햇살 문제를 창가에서 `preview-{M88FV3,ZCA8I7}`로 재현했다. `roomFit-{8VQpmC,0AmKvF,CnoT92,02YHlO,6hkBXL,LsIbum}`에서 초기 확대·가림 경고 126/612, 조건을 추가한 현재 소스의 창·조합표 검사 경고 0/666. `./with-env node --test tests/afterglow.test.mjs` 13개 통과, 수신 PNG 30개. glass-material과 afterglow-moves 완료. editorial-entry와 key-probe 진행.
 - d5fba03 원격 반영. `research/surface/tints.mjs`는 받은 PNG에서 두 기준과 견본 12색, 표 글자 획을 따로 대조한다. 초기 원배정의 오류 주입 다섯 가지는 `work/surface/main/crossInk-Yjc2Oq`. `./with-env node --test tests/tints.test.mjs tests/afterglow.test.mjs` 18개 통과. 폭·프로토콜 두 쌍의 전체 배정은 `work/tints-yaKv2G` 생성 중. `work/surface/glass-material/sample` 독립 금붕어 도안의 다른 광학에도 같은 기준을 시험한다.
 - `work/tints-{yaKv2G,DHFs0V}` 두 번 각 120장. 검사 2,592행 중 오류를 파일 열에만 넣도록 고친 표시 60개 외 동일. [측정과 한계](research/surface/tints.md) 및 웹 절차에 반영. 회귀 18개 재통과. `work/surface/main/scaleFish-zLqXBP`에서 다른 유리의 10색 중 상당수를 판단할 수 없었다. 처음 단색 대조에서 280px만 축소 단계가 달라 재시험할 것. editorial-entry 독립 보고서 도착.
+- 65e91ad 원격 확인. [금빛 소매](research/surface/refraction.md) 원판을 독립 시안에서 옮겨 `./with-env node research/surface/refraction.mjs` 재실행. `work/fins-{rx36uk,AFyeTv}`에서 측정값 일치. 기존 두 색으로 미판정 983/1680, 전체 견본에서 한 채널을 1씩 바꿨을 때 반올림값 충돌 347/2016, 합계 일치 0. 회귀 8개 통과. `work/surface/main/fishLook-lx5nLS`에서 단색, 네 곳, 투영과 배색 검토. reading-plates와 material-critique 별도 진행 중.
