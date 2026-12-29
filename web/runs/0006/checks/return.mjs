@@ -5,7 +5,7 @@ import { isDeepStrictEqual as equal } from 'node:util'
 import { pathToFileURL } from 'node:url'
 import { settle } from '../../../research/browser.mjs'
 import { digest } from '../../../research/observe.mjs'
-import { activate, lines, select } from './journey.mjs'
+import { activate, choose, lines, select } from './journey.mjs'
 import { expected, series } from './plans.mjs'
 import { probes } from './probe.mjs'
 
@@ -46,11 +46,8 @@ export async function history({page, ui, goals, capture, files, row}) {
   // A second click on the checked item need not dispatch change. Observe it, then
   // leave the unchanged controls alone until another return to the document.
   const group = order[1]
-  const control = ui.control(group, row.seen.key)
-  if (!ui.combo?.[group]) {
-    await activate(control)
-    row.rechecked = await ui.describe()
-  }
+  row.repeat = await choose(ui, group, row.seen.key)
+  row.rechecked = await ui.describe()
   await page.goto('about:blank')
   await page.goBack()
   assert.equal(page.url(), url)

@@ -5,18 +5,26 @@ import { settle } from '../../../research/browser.mjs'
 import { digest } from '../../../research/observe.mjs'
 import { conditions, expected, series } from './plans.mjs'
 import { festival } from './festival.mjs'
+import { paper } from './paper.mjs'
 
 export async function connect(page, pair) {
-  assert.equal(pair, 'x1')
-  const ui = await festival(page)
+  assert.ok(['x1','y1'].includes(pair))
+  const ui = pair === 'y1' ? await paper(page) : await festival(page)
   const axes = conditions(pair)
   const controls = axes.map((vs, group) => vs.map(value => ui.radio(group, value)))
   const checked = async () => Promise.all(controls.map(async (items, group) => {
+    const box = ui.combo?.[group]
+    if (box) {
+      const names = await box.evaluate(el => [...el.selectedOptions].map(o => o.text.trim()))
+      assert.equal(names.length, 1)
+      assert.ok(axes[group].includes(names[0]))
+      return names[0]
+    }
     const indexes = await Promise.all(items.map(item => item.isChecked()))
     assert.equal(indexes.filter(Boolean).length, 1, 'one choice per group')
     return axes[group][indexes.indexOf(true)]
   }))
-  const control = (i, key) => controls[i][axes[i].indexOf(key[i])]
+  const control = (i, key) => ui.combo?.[i] ?? controls[i][axes[i].indexOf(key[i])]
   const samples = series(pair).map(key => ({key, panel:ui.panelFacts(expected(pair, key))}))
   const describe = async () => {
     const key = await checked()
@@ -35,7 +43,7 @@ export async function connect(page, pair) {
 
 // Move only when necessary. Act on the visible label even when the radio is visually hidden.
 function point(el, scroll) {
-  const label = el.labels?.[0] || el
+  const label = el.localName === 'select' ? el : el.labels?.[0] || el
   const inside = r => r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight
   if (scroll && !inside(label.getBoundingClientRect())) {
     label.scrollIntoView({block:'nearest', inline:'nearest', behavior:'instant'})
@@ -69,13 +77,25 @@ export async function activate(item, touch = false) {
   return [x, y]
 }
 
+export async function choose(ui, i, key, touch = false) {
+  const xy = await activate(ui.control(i, key), touch)
+  if (!ui.combo?.[i]) return {xy}
+  const index = ui.axes[i].indexOf(key[i])
+  assert.ok(index >= 0)
+  const keys = index === ui.axes[i].length - 1 ? ['End'] : ['Home', ...Array(index).fill('ArrowDown')]
+  keys.push('Enter')
+  for (const k of keys) await ui.page.keyboard.press(k)
+  await settle(ui.page)
+  return {xy, keys}
+}
+
 export async function select(ui, goal, {order = [0,1], repeat = false, touch = false} = {}) {
   const key = await ui.checked()
   const actions = []
   for (const i of order) {
     if (!repeat && key[i] === goal[i]) continue
     key[i] = goal[i]
-    actions.push({group:i, value:key[i], xy:await activate(ui.control(i, key), touch)})
+    actions.push({group:i, value:key[i], ...await choose(ui, i, key, touch)})
     await ui.verify(key)
   }
   assert.deepEqual(key, goal)

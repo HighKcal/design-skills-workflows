@@ -68,18 +68,17 @@ export async function keys({page, ui, goals, capture, files, row}) {
   }
   // Match only the scroll offset. Do not fabricate two selection states or force focus.
   const shots = []
-  let offset
+  await ui.control(0, key).evaluate(el => {
+    const parent = el.localName === 'select' ? el : el.labels?.[0] || el
+    parent.scrollIntoView({block:'center', behavior:'instant'})
+  })
+  await settle(page)
+  const offset = await page.evaluate(() => scrollY)
+  const idle = await page.evaluate(() => document.activeElement === document.body)
+    ? await capture('idle') : null
   for (const i of [0,1]) {
     const item = ui.control(i, key)
     const steps = [await arrive(item)]
-    if (!i) {
-      await item.evaluate(el => {
-        const parent = el.localName === 'select' ? el : el.labels?.[0] || el
-        parent.scrollIntoView({block:'center', behavior:'instant'})
-      })
-      await settle(page)
-      offset = await page.evaluate(() => scrollY)
-    }
     for (const delta of [1,-1]) steps.push(await move(ui, key, i, delta))
     await page.evaluate(top => scrollTo({top, behavior:'instant'}), offset)
     await settle(page)
@@ -93,6 +92,8 @@ export async function keys({page, ui, goals, capture, files, row}) {
   const [a,,b] = row.steps
   row.aligned = a.inside && b.inside && a.y === b.y
   row.identical = shots[0].equals(shots[1])
+  row.sameAsIdle = [a,b].map((step,i) => idle && step.y === offset && step.inside
+    ? shots[i].equals(idle.bytes) : null)
   // A resize can leave a focused control offscreen. Test the next key as well.
   const size = screens[Number(row.width === screens[0].width)]
   await page.setViewportSize(size)

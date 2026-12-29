@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-29 02:40 UTC. **web/ · 0006 making.** 0005 hold, 채택판과 배포본은 없다.
+2026-12-29 02:45 UTC. **web/ · 0006 making.** 0005 hold, 채택판과 배포본은 없다.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition,weekend}.test.mjs
 ```
 
-**재개 지점** x2 iris·elk 완료 통지와 y2 배정 여부를 먼저 확인한다. y1 브라우저 화면과 받은 예시에서 프로젝트·수업, 무늬, 강사, 수량을 읽는 검사기를 작성한다. `./with-env node --test runs/0006/checks/*.test.mjs`와 [점검법](runs/0006/checks/README.md) 참조.
+**재개 지점** elk 02:43 제출, iris 완료 통지와 y2 배정 여부를 먼저 확인한다. x2 원본 수령과 브라우저 탐색 뒤 [점검법](runs/0006/checks/README.md)을 확장한다. 촬영·장면 대조는 [사전 등록](runs/0006/frozen/bench/scenes.md)을 따른다.
 
 ## 결정과 근거
 
@@ -62,3 +62,4 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - 수령 검사 a8bd5f9 원격 확인. [관찰표 검사](runs/0006/checks/ledger.py)의 합성 120행 2건 통과. 화면 검사 3건과 이전 5회차 136쌍 재확인. 첫 구현의 좁은 화면 `work/craft6/main/try-IAlj2Q`에서 실제 TXT 두 장은 맞았다. `try-TRenFm`에서 Chromium 뒤로 가기 직후 선택과 TXT는 20:20 꽃게길, 표시는 19:00 고래길이다. 1440에서 `try-{uNq6hL,r9CB6l,L7Oatu}`는 Chromium만 어긋난 경로다. 비교 원본은 보정하지 않는다.
 - 관찰표 b9e8e6d 원격 확인. pine 02:24 완료. x1 두 구현의 기본·추가 검사 `work/0006/matrix-{RW3JNa,R70wKI}` 수령 72·44건, 폭 경고 0. [점검법](runs/0006/checks/README.md)의 테스트 7건 통과. y1은 02:24에 시작해 02:32에 두 제작이 모두 끝났고 원본을 받았다.
 - x1 원본과 반복 검사 bb56b80 원격 확인. [복귀·키보드](runs/0006/making.md) 재현, `work/0006/return-Mk2xzN`과 `keys-QbpUIJ`에 총 48회 복귀와 12회 키 수령, 폭 전환 12회가 있다. 테스트 9개 통과. y1 첫 직접 조작 사본은 `work/craft6/main/try-{CPG1b5,zjOnzF}`다.
+- 복귀 도구 4cb6c23 원격 확인. y1 9조합 108개, 추가 44개 `work/0006/matrix-{nNBqLN,yrWXlT}`와 `return-2aLpb9` 24경로 검산. y1에서 초점 두 장만 비교하면 빠지는 문제를 [제작 기록](runs/0006/making.md)에 남겼다. x1·y1의 `keys-gYyUi4` 48방문 재검사. 조작 11개, 관찰표 2개, 판정 9개 테스트 통과.
