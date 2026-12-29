@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>노을 진 바다 · 볕그림 색유리 공방</title>
+  <link rel="stylesheet" href="room.css">
+  <link rel="stylesheet" href="studio.css">
+  <script src="pattern.js" defer></script>
+  <script src="glass.js" defer></script>
+  <script src="room.js" defer></script>
+  <script src="recipe.js" defer></script>
+  <script src="sheet.js" defer></script>
+  <script src="studio.js" defer></script>
+  <script src="focus.js" defer></script>
+</head>
+<body>
+  <svg class="library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mark" viewBox="0 0 40 40">
+      <path fill="#bc4925" d="M2 21a18 18 0 0 1 36 0Z"/>
+      <path fill="#21564d" d="M2 23c12 4 25-4 36 0v5c-12-5-23 5-36 0Zm0 7c10 6 24-4 36 0v6c-12-6-23 5-36 0Z"/>
+      <path d="M5 12l15 9 15-9M15 3l5 18 5-18" fill="none" stroke="#fff9ed" stroke-width="1.7"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="undoIcon" viewBox="0 0 24 24"><path d="M4 9h10a6 6 0 0 1 0 12h-4M9 3 3 9l6 6"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+    <symbol id="tiles" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-2-2-6-2-10-2v15c3 0 7 0 10 2 2-2 5-2 10-2V4c-4 0-8 0-10 2Zm0 0v15"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 .5 6"/></symbol>
+    <symbol id="enlarge" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>볕그림</div>
+    <div class="views" role="group" aria-label="보는 방식">
+      <button id="window" aria-pressed="true"><svg aria-hidden="true"><use href="#sun"/></svg>창가</button>
+      <button id="bench" aria-pressed="false"><svg aria-hidden="true"><use href="#tiles"/></svg>작업대</button>
+    </div>
+    <button id="help" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#book"/></svg>사용법</button>
+  </header>
+  <main>
+    <section class="room" aria-label="작품">
+      <div class="wall">
+        <div class="mount">
+          <canvas width="648" height="1104" class="cast" aria-hidden="true"></canvas>
+          <canvas width="1296" height="2208" class="ornament" aria-hidden="true"></canvas>
+          <svg id="pieces" aria-hidden="true" viewBox="0 0 400 460"></svg>
+          <span class="sr" id="summary"></span>
+        </div>
+        <div class="history">
+          <button id="undo" aria-disabled="true" aria-label="실행 취소" title="실행 취소"><svg aria-hidden="true"><use href="#undoIcon"/></svg></button>
+          <button id="redo" aria-disabled="true" aria-label="다시 실행" title="다시 실행"><svg aria-hidden="true"><use href="#undoIcon"/></svg></button>
+        </div>
+        <button id="zoom" aria-label="작품 크게 보기" title="크게 보기" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#enlarge"/></svg></button>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="title">
+      <div class="chooser">
+        <div class="heading">
+          <div class="series" lang="en">Suncatcher <i></i> N° 01</div>
+          <h1 id="title">노을 진 바다</h1>
+          <p class="size">가로 20 × 세로 23 cm <span>·</span> 유리 12조각</p>
+        </div>
+        <p id="hint">작품에서 조각을 누르고 원하는 색을 입혀 보세요.</p>
+        <div class="current">
+          <button id="pick" aria-haspopup="dialog">
+            <svg id="small" aria-hidden="true" viewBox="-5 -5 410 470"></svg>
+            <span id="named"><small id="number"></small><strong id="part"></strong></span>
+            <svg aria-hidden="true"><use href="#down"/></svg>
+          </button>
+          <div class="step">
+            <button id="prev" title="이전 조각" aria-label="이전 조각"><svg aria-hidden="true"><use href="#down"/></svg></button>
+            <button id="next" title="다음 조각" aria-label="다음 조각"><svg aria-hidden="true"><use href="#down"/></svg></button>
+          </div>
+        </div>
+        <div id="all" class="parts" role="group" aria-label="바꿀 조각" hidden></div>
+        <fieldset id="colors" aria-describedby="color">
+          <legend>유리 색</legend>
+          <p id="color"></p>
+          <div class="paints"></div>
+        </fieldset>
+        <div class="actions">
+          <button class="solid" id="view" aria-haspopup="dialog">색 조합표 보기<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button id="reset" aria-disabled="true"><svg aria-hidden="true"><use href="#again"/></svg>처음 색으로</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <p class="sr" role="status" id="news"></p>
+  <dialog id="list" aria-labelledby="pickTitle">
+    <form method="dialog" class="dialogTitle">
+      <h2 id="pickTitle">바꿀 조각</h2>
+      <button aria-label="목록 닫기" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </form>
+    <div class="parts" id="names"></div>
+  </dialog>
+  <dialog id="notes" aria-labelledby="helpTitle">
+    <form method="dialog" class="dialogTitle">
+      <h2 id="helpTitle">색유리 작업 방법</h2>
+      <button aria-label="사용법 닫기" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </form>
+    <h3>창가에서 색 입히기</h3>
+    <p>바꾸고 싶은 곳을 누르면 흰 고리가 옮겨 가요. 조각의 이름이나 양옆 화살표로도 고를 수 있어요. 아래 유리 색을 누르면 그 조각에만 색이 들어갑니다.</p>
+    <h3>작업대에서 확인하기</h3>
+    <p>작품에 표시된 번호와 목록을 맞춰 보세요. 창가와 작업대를 오가도 색은 그대로입니다. 잘못 칠했다면 작품 아래 굽은 화살표로 되돌리세요.</p>
+    <h3>나의 조합 간직하기</h3>
+    <p>색 조합표를 열면 조각마다 고른 색과 이름이 담긴 그림을 받을 수 있어요. 색은 빛과 유리의 결에 따라 다르게 보일 수 있어요.</p>
+    <p>이 페이지에서만 만드는 가상 작품입니다. 실제 주문이나 전송은 없어요.</p>
+  </dialog>
+  <dialog id="large" aria-label="작품 크게 보기">
+    <form method="dialog"><button aria-label="크게 보기 닫기" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+    <div class="pan" tabindex="0" role="region" aria-label="큰 그림">
+      <div class="room"><div class="mount">
+        <canvas width="648" height="1104" class="cast" aria-hidden="true"></canvas>
+        <canvas width="1296" height="2208" class="ornament" aria-hidden="true"></canvas>
+      </div></div>
+    </div>
+  </dialog>
+  <dialog id="proof" aria-labelledby="proofTitle">
+    <form method="dialog" class="dialogTitle">
+      <h2 id="proofTitle">색 조합표</h2>
+      <button id="words" type="button" aria-controls="paper">목록 보기</button>
+      <button aria-label="조합표 닫기" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </form>
+    <div class="sheet" id="paper" tabindex="0" role="region" aria-label="조합표 미리 보기">
+      <img id="picture" alt="">
+      <section id="record" hidden>
+        <h3>노을 진 바다</h3>
+        <p>가로 20 × 세로 23 cm</p>
+        <ol id="dyes"></ol>
+      </section>
+    </div>
+    <a id="save" class="solid" download="볕그림-노을진바다.png">PNG로 저장<svg aria-hidden="true"><use href="#download"/></svg></a>
+  </dialog>
+</body>
+</html>

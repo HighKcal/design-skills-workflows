@@ -14,6 +14,8 @@ python3 lab.py status
 
 ## 선택과 결과를 대조할 때
 
+[볕그림 색유리 공방](surface/afterglow.md)에서 열두 조각과 견본을 직접 눌러 본다. [창가](surface/afterglow/index.html)와 [작업대](surface/afterglow/index.html#desk)의 도안을 같은 색으로 놓고 왼쪽과 오른쪽 햇살을 따로 골라 보면, 다음 키로 무엇을 바꿀지 확인하는 데 왜 색 이름만으로는 부족한지 알 수 있다.
+
 [일요인쇄소](continuity/studio.md) 두 안은 같은 일을 서로 다른 위치에서 확인하게 한다. [뒤집고 돌아오는 252경로](continuity/turn.md), [선택표에서 구분되지 않는 별명](surface/stars.md), [브라우저 최소 글자 크기에 따라 겹친 이름](surface/lettering.md)을 각각 검증했다. [실제 웹 제품](surface/field.md)과 [iPhone 사진 편집, Apple·Microsoft·WordPress의 설계 과정](surface/practice.md)에서 출발한 판단을 구분했다.
 
 [같은 자료로 다른 질문에 답하기](surface/choices.md)는 제작 스킬, 공개 예시와 통제한 비교의 차이를 살피고 감상과 편집이 한 화면에 있을 때의 연구 방향을 정한다.

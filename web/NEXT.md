@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-29 07:21 UTC. **web/ · 0006 종료 hold.** 채택판과 배포본은 없다.
+2026-12-29 08:05 UTC. **web/ · 0006 종료 hold.** 채택판과 배포본은 없다.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition,weekend}.test.mjs
 ```
 
-**재개 지점** 색유리 공방의 두 시안은 먼저 전체 장식과 색의 연결을 보여 주는 안, 전체 조각과 배정을 맞대기 쉬운 안이다. `work/surface/main/`에서 별도 시안 작성 후 실제 편집, 복귀·취소 후 다시 실행, 출력물과 작은 창의 동작을 확인한다. 소재 표현은 glass-material에 별도 위임. `{product,review-design,keys,stage-keys}` 검산, room-sort·leaving-focus 위임이 남아 있다. 0006 보류, 채택판 없음.
+**재개 지점** `./with-env node --test tests/afterglow.test.mjs` 후 `./with-env node work/surface/main/fitInk.mjs`. PNG 칩과 그림을 나눠 검증할 실험 및 잘못된 배정·문구 대조 검증을 작성한다. 손·키와 두 햇살, 소재, 배부표, 시각 검토 방법을 재현해 다음 후보에 반영한다. 0006 보류, 채택판 없음.
 
 ## 결정과 근거
 
@@ -102,3 +102,7 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - 502667c 원격 확인. [우표 점선과 글자, 지워지지 않던 안내](research/surface/lettering.md#겹침을-검사하는-동안-사라진-글자)를 분리했다. `work/surface/main/{edge,pseudo}.mjs`에서 이전판 네 이름의 공통 획과 가상 요소 세 엔진 차이 재현. 독립 재계산 122회 784쌍, `work/lettering-I8AGh1` 197장·수치와 `work/fit-wLrpgf` 자료 전부 6b44734와 동일. `./with-env node --test tests/{layers,lettering,paint,stars,turn,weekend}.test.mjs` 74개 통과.
 - a440753 원격 확인. [같은 그림에서 다시 실행하기](research/surface/canvas.md). 독립 조사 `work/surface/works/`의 세 웹 제품 직접 조작과 공개 반응을 재검산했다. 총괄 사본 `work/surface/main/silk-uNQ7iA`에서 축별 가장자리, `silk-undo-Rto3q9`에서 잔상, `silk-undo-uU9qey`에서 안정된 네 장의 동일 RGB와 다음 클릭의 31,477픽셀 차이. `./with-env python3 work/surface/main/undoChecks.py work/surface/main/silk-undo-uU9qey`로 확인한다. 원본 사이트 그림은 로컬에만 있다.
 - 9d82adf 원격 확인. [공개 스킬과 웹 디자인 절차](research/surface/choices.md)에서 Impeccable·OpenAI·Anthropic의 원문과 그림 아홉 장, GOV.UK 사용자 연구, Design Creativity Bench 표 2·3의 비교 대상을 대조했다. 사이트에서 실제로 사용한 근거와 정지 화면을 구분한다.
+- d8a2389 원격 확인. `work/surface/main/afterglow`에 아치 도안 12조각과 세 질감, `preview-8jNVX6/window.png`에 사슬 각도와 반사광을 조정한 그림. `leaving-focus` 독립 조사 도착, room-sort·glass-material 진행.
+- `work/surface/main/afterglow/` 창가·작업대·PNG 첫 시연. `preview-{ZI4gBj,PSlKNi,x1s7uD}`는 수정 전. `preview-{ClDEQq,hhsulF,4DVwOA}`는 모바일 취소 위치와 유리 선, 확대 배경과 저장표 크기를 수정한 뒤. 독립 사본 afterglow-moves, editorial-entry와 glass-material 작업 중. room-sort 도착.
+- `work/surface/main/{shape1,cast2}` 고정. 첫 견본에서 여섯 칸 이동해 같은 색으로 맞춘 `glassKeys-{0MrVac,GLvP5X,988QX8}` 900장면 각각 이름·선 잘림 75→14→0건. `glassFree-mIimPN` 키보드 뒤 직접 이동. `reentry-Am8rdm` 새 문서 36회 돌아왔고 색 유지. `glassInk-GwNJjK` PNG 24개 일치, 단순 색 거리 288중 36칸 오인. `glassChart-wyZPkA` 재검산 중.
+- [볕그림](research/surface/afterglow.md)의 게시 대상 코드는 `research/surface/afterglow/`다. `work/surface/afterglow-moves` 사본의 두 햇살 문제를 창가에서 `preview-{M88FV3,ZCA8I7}`로 재현했다. `roomFit-{8VQpmC,0AmKvF,CnoT92,02YHlO,6hkBXL,LsIbum}`에서 초기 확대·가림 경고 126/612, 조건을 추가한 현재 소스의 창·조합표 검사 경고 0/666. `./with-env node --test tests/afterglow.test.mjs` 13개 통과, 수신 PNG 30개. glass-material과 afterglow-moves 완료. editorial-entry와 key-probe 진행.
