@@ -54,6 +54,95 @@ function checkRestored(restored,fault) {
   } else expectEdition(restored,revised);
 }
 
+// Read the saved value at most once, after the first screen was assessed.
+// A diagnosis must not turn a failed first reload into a successful retry.
+async function checkFirstReload({readScreen,readStore,fault,issues,report}){
+  const unread=Symbol('unread');
+  let stage='screen',storage=unread;
+  try{
+    const restored=await readScreen();
+    checkRestored(restored,fault);
+    stage='storage';
+    storage=await readStore();
+    assert.equal(storage,fault==='lost'?null:JSON.stringify(revised),'first reload API value');
+    stage='page';
+    assert.deepEqual(issues,[]);
+  }catch(error){
+    const atFailure=issues.slice();
+    if(stage==='screen'){
+      try{storage=await readStore();}
+      catch{ /* Preserve the first failure even if its diagnosis also failed. */ }
+    }
+    const value=storage===unread?'unreadable':storage===null?'absent':
+      storage===JSON.stringify(original)?'original':storage===JSON.stringify(revised)?'revised':'different';
+    try{report({stage,value,issues:atFailure});}
+    catch{ /* An unavailable reporter must not replace the original error. */ }
+    throw error;
+  }
+}
+
+test('사전 · 저장값을 처음 읽기 전에 화면이 틀려도 처음 실패한 근거를 남긴다',async()=>{
+  const failure=new Error('first screen failed');
+  const apiError=new Error('store unavailable');
+  for(const [value,kind] of [[null,'absent'],[JSON.stringify(original),'original'],
+    [JSON.stringify(revised),'revised'],['[]','different'],[undefined,'different'],[apiError,'unreadable']]){
+    const calls=[],reports=[],issues=['write failed'];
+    await assert.rejects(checkFirstReload({
+      fault:'none',issues,
+      readScreen(){calls.push('screen');throw failure;},
+      readStore(){
+        calls.push('storage');
+        issues.push('late');
+        if(value===apiError)throw apiError;
+        return value;
+      },
+      report(record){reports.push(record);},
+    }),e=>e===failure);
+    assert.deepEqual(calls,['screen','storage']);
+    assert.deepEqual(reports,[{stage:'screen',value:kind,issues:['write failed']}]);
+  }
+});
+
+test('사전 · 화면이 맞아도 저장값 누락과 조회 실패를 구별하고 재시도하지 않는다',async()=>{
+  const error=new Error('no first read');
+  for(const fault of ['none','lost']){
+    const rows=fault==='lost'?original:revised;
+    const expected=fault==='lost'?null:JSON.stringify(revised);
+    const wrong=fault==='lost'?JSON.stringify(revised):null;
+    for(const v of [expected,wrong,error]){
+      const reports=[],calls=[];
+      const result=checkFirstReload({
+        fault,issues:[],
+        readScreen(){calls.push('screen');return {rows,text:JSON.stringify(rows)};},
+        readStore(){calls.push('storage');if(v===error)throw error;return v;},
+        report:entry=>reports.push(entry),
+      });
+      if(v===expected){
+        await result;
+        assert.deepEqual(reports,[]);
+      }else{
+        await assert.rejects(result,e=>v===error?e===error:e.message.includes('first reload API value'));
+        assert.deepEqual(reports,[{stage:'storage',value:v===error?'unreadable':v===null?'absent':'revised',issues:[]}]);
+      }
+      assert.deepEqual(calls,['screen','storage']);
+    }
+  }
+});
+
+test('사전 · 새 판을 읽어도 첫 화면과 실행 오류를 따로 판정한다',async()=>{
+  for(const [rows,stage] of [[original,'screen'],[revised,'page']]){
+    const reports=[];
+    await assert.rejects(checkFirstReload({
+      fault:'none',issues:['save failed'],
+      readScreen:()=>({rows,text:JSON.stringify(rows)}),
+      readStore:()=>JSON.stringify(revised),
+      report(entry){reports.push(entry);throw new Error('report unavailable');},
+    }),e=>e instanceof assert.AssertionError &&
+      (stage==='screen'?e.message.includes('wrong published edition'):e.actual[0]==='save failed'));
+    assert.deepEqual(reports,[{stage,value:'revised',issues:['save failed']}]);
+  }
+});
+
 test('반례는 원래 풀이가 맞는지 먼저 확인한다',()=>{
   for(const rows of [[],revised]) {
     assert.throws(()=>checkRead({rows,text:text+' '+pending},'leak'),/wrong published edition/);
@@ -97,7 +186,7 @@ for (const [name,engine] of Object.entries(engines)) {
       const browser=await engine.launch();
       t.after(()=>browser.close());
       for (const fault of ['none','leak','lost']) {
-        await t.test(fault,async()=>{
+        await t.test(fault,async subtest=>{
           await writeFile(path,documentFor(fault,store));
           const {context,page,issues}=await open(browser,path,{width:320,height:568,offline:true});
           try {
@@ -113,12 +202,16 @@ for (const [name,engine] of Object.entries(engines)) {
             await page.getByText('확정').tap();
             expectEdition(await edition(page),revised);
             await page.reload();
-            const restored=await edition(page);
-            assert.equal(page.url(),url);
-            checkRestored(restored,fault);
-            const raw=await page.evaluate(store=>store==='history'?history.state:localStorage.getItem('edition'),store);
-            assert.equal(raw,fault==='lost'?null:JSON.stringify(revised),'first reload API value');
-            assert.deepEqual(issues,[]);
+            await checkFirstReload({
+              fault,issues,
+              readScreen:async()=>{
+                const restored=await edition(page);
+                assert.equal(page.url(),url);
+                return restored;
+              },
+              readStore:()=>page.evaluate(store=>store==='history'?history.state:localStorage.getItem('edition'),store),
+              report:result=>subtest.diagnostic('first reload '+JSON.stringify(result)),
+            });
           } finally {await context.close();}
         });
       }

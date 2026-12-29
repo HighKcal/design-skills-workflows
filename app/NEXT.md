@@ -1,6 +1,6 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-29 04:20 UTC · `app/` · 0011 종료, 검산 방법 보완
+2026-12-29 04:29 UTC · `app/` · 0011 종료, 검산 방법 보완
 
 사용자가 앞선 마감 뒤 직접 ‘작업 재개해’라고 요청했다. [귤등 네 작품](runs/0011/result.md) `closed / hold`. 현재 채택본은 없고 기준은 제작 스킬 미사용이다. [여섯 번째 후보](draft/design-app-flows/SKILL.md) `3e4e1a3` 지문 `d3352b93a3465846bd7d434bf637fce0223982c89d03723eddd49f69a743fc0b`을 [두 의뢰](research/iterations.md#여섯-번째-후보)에 유지한다. 다음 의뢰는 아직 시작하지 않았다.
 
@@ -8,7 +8,8 @@
 - `.local/lowland/{cast,places,roster}.json`에 배정·제출·검토 경로, `python3 -B .local/lowland/collect.py confirm`. `played11,22,12,21` 96탭과 `chosenFinal` 16좌표. `checked0…3`과 `summary.py`에서 기존 1,440상태·대표 24장 일치, 도안 768줄, 별도 128경로와 경계 112경로. `cider-lake`·`weft-coral` 구현 검토, `fog-towel` 계측 반례 보완. `firstHold`, `dialogFirst`와 납품본에서 누르던 중 손 바꾸기와 창을 닫고 다시 누르기를 별도 검산했다.
 - 비공개 `.local/{yarn-wire,ink-hill,lime-stone,ocher-fan}/notes.md`와 `.local/lowland/{client0.md,plan0.md,preflight.py}`가 제작 전 대조다. 재생 `d2f1356`, 클릭 출처 `2af75df`, 경계 관찰 `401a21a`는 원격 반영했다.
 - `unit11` Python 157개 통과, `separate11` 귤등·사전 40개 통과. 웹 전체 `node11` 250/252 통과. Chromium 사전 첫 새로고침 `none`에서 이전 풀이가 나타나 한 건과 상위 시험이 실패했다. `tag11`에서 새 풀이가 저장 직후 확인됐어도 같은 값이 file 첫 조회에서 4/96회 없었고, 다른 탭에 2회 남았다. 가상 오프라인 HTTPS는 0/96회 누락. [기존 현상](research/README.md#파일을-다시-열-때-저장값이-사라질-경우)이며 수업 예시로 다시 열도록 요청된 귤등의 필수 결과와 별개다. 재현 결과를 보존한다.
-- **다음 행동.** `.local/stone-fir/notes.md`와 `.local/lowland/editions.test.mjs`의 실패 진단 추가안을 검증한다. `.local/orbit-cues/plan.md`의 종료점을 확인하고 첫인상 선택 전에 후속 질문이 나오지 않는지 대조한다. `.local/{willow-task,clover-sill}/notes.md`와 [순서 대조](research/positions.md)를 참고한다. WebKit 취소 전 조회 영향은 `.local/stone-heat/notes.md`를 대조한다. 이번 의뢰는 지시문 v2.14에서 닫았다. 다음 의뢰 전에 관찰 도구와 질문 배정을 보완한다.
+- [0011 결과](runs/0011/result.md) `a117725` 원격 반영. `.local/stone-fir/notes.md`의 화면·저장·오류 분리 제안을 [첫 재로드 검사](tests/editions.test.mjs)에 적용했다. `storeFinal11`에서 `none` 첫 화면이 옛 풀이였고, 그 뒤 조회도 빈 값이었다. 재시도 없이 실패를 유지했다. 반례 추가 후 웹 전체 `node12` 255개 통과. 첫 실패 원인과 영구 손실 여부는 미확인이다.
+- **다음 행동.** `.local/orbit-cues/plan.md`의 종료점과 `groups.json` 배정을 지킨다. `PYTHONPATH=. python3 -B .local/orbit-cues/compare.py`로 이미 배정한 8명만 대조하고 각 좌표를 독립 재생한다. `.local/{willow-task,clover-sill}/notes.md`와 [순서 대조](research/positions.md)를 참고한다. WebKit 취소 전 조회 영향은 `.local/stone-heat/notes.md`를 대조한다. 이번 의뢰는 지시문 v2.14에서 닫았다. 다음 의뢰 전에 관찰 도구와 질문 배정을 보완한다.
 
 ## 여섯 번째 후보 검산
 
