@@ -25,36 +25,146 @@ async function catalogue(page){
   })
 }
 
+const endRows=[['y','x'],['fenloop','festival']]
 const expected={split:[],inside:true,controls:[],overflow:false}
 for(const engine of ['chromium','firefox','webkit']){
+  test(engine+' catalogue fits twelve names on a tall desktop and keeps a readable index',async()=>{
+    await withBrowser(engine,async browser=>{
+      const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce',locale:'ko-KR'})
+      await page.goto(home.href+'?case=festival&round=2')
+      for(const [width,height] of [[1440,900],[1280,900],[768,900],[761,740]]){
+        await page.setViewportSize({width,height})
+        await settle(page)
+        assert.equal(await page.locator('#case-position').innerText(),'11 / 12')
+        const rows=await page.locator('#cases').evaluate(list=>{
+          const bounds=list.getBoundingClientRect()
+          return [...list.children].map(e=>{
+            const r=e.getBoundingClientRect()
+            return {full:r.top>=bounds.top-1&&r.bottom<=bounds.bottom+1&&r.bottom<=innerHeight,
+              height:r.height,overflow:e.scrollWidth>e.clientWidth}
+          })
+        })
+        assert.equal(rows.length,12)
+        assert.ok(rows.every(r=>r.height>=48&&!r.overflow))
+        if(height===900)assert.ok(rows.every(r=>r.full),engine+' '+width+' '+JSON.stringify(rows))
+        assert.deepEqual(await catalogue(page),expected)
+      }
+      await page.locator('[data-id="fenloop"]').click()
+      assert.equal(await page.locator('#case-position').innerText(),'12 / 12')
+      await page.close()
+    })
+  })
+  test(engine+' the visible keyboard row follows resizing until the reader scrolls away',async()=>{
+    await withBrowser(engine,async browser=>{
+      const size={width:761,height:740}
+      const page=await browser.newPage({viewport:{width:1440,height:900},locale:'ko-KR',reducedMotion:'reduce'})
+      const list=page.locator('#cases')
+      const focused=()=>list.evaluate(el=>{
+        const active=document.activeElement
+        const r=active.getBoundingClientRect(),b=el.getBoundingClientRect()
+        return {id:active.dataset.id,y:el.scrollTop,outer:scrollY,
+          whole:r.top>=Math.max(0,b.top)-1&&r.bottom<=Math.min(innerHeight,b.bottom)+1}
+      })
+      await page.goto(home.href+'?case=festival')
+      await page.locator('[data-id="festival"]').focus()
+      await page.keyboard.press('Tab')
+      const before=await focused()
+      assert.equal(before.id,'fenloop')
+      assert.ok(before.whole)
+      await page.setViewportSize(size)
+      await settle(page)
+      const after=await focused()
+      assert.equal(after.id,'fenloop')
+      assert.ok(after.whole)
+      assert.equal(after.outer,before.outer)
+      await page.keyboard.press('Enter')
+      await settle(page)
+      assert.equal(await page.locator('#name').innerText(),'Fenloop')
+      assert.equal(await page.locator('[data-id="fenloop"]').getAttribute('aria-pressed'),'true')
+      for(const action of ['wheel','End']){
+        const key=action==='wheel'?'fenloop':'cinema'
+        await page.setViewportSize({width:1280,height:800})
+        await page.goto(home.href+'?case='+key+'&via='+action)
+        await settle(page)
+        await page.locator('[data-id="'+key+'"]').focus()
+        assert.ok((await focused()).whole)
+        if(action==='End')await page.keyboard.press('End')
+        else {
+          await page.mouse.move(96,410)
+          await page.mouse.wheel(0,-750)
+        }
+        await page.waitForTimeout(500)
+        const read=await focused()
+        assert.equal(read.id,key)
+        assert.ok(!read.whole)
+        await page.setViewportSize(size)
+        await settle(page)
+        const kept=await focused()
+        assert.ok(Math.abs(kept.y-read.y)<=2,JSON.stringify({action,read,kept}))
+        assert.equal(kept.outer,read.outer)
+        assert.ok(!kept.whole)
+        await page.keyboard.press(action==='End'?'Tab':'Shift+Tab')
+        await page.waitForTimeout(500)
+        const next=await focused()
+        assert.equal(next.id,action==='End'?'print':'festival')
+        assert.ok(next.whole)
+      }
+      await page.close()
+    })
+  })
+  test(engine+' a pointer can select a partly visible row without moving it on press',async()=>{
+    await withBrowser(engine,async browser=>{
+      const page=await browser.newPage({viewport:{width:761,height:740},locale:'ko-KR',reducedMotion:'reduce'})
+      await page.goto(home.href+'?case=cinema')
+      await settle(page)
+      const row=page.locator('[data-id="print"]')
+      await page.locator('[data-id="cinema"]').focus()
+      await page.locator('#cases').evaluate(list=>{list.scrollTop=71})
+      await settle(page)
+      const locate=()=>row.evaluate(el=>{
+        const r=el.getBoundingClientRect(), edge=el.parentElement.getBoundingClientRect().top
+        return {x:Math.floor(r.left+40),y:Math.floor(r.bottom-6),cut:r.top<edge&&edge<r.bottom-6}
+      })
+      const point=await locate()
+      assert.ok(point.cut)
+      await page.mouse.move(point.x,point.y)
+      await page.mouse.down()
+      await settle(page)
+      assert.deepEqual(await locate(),point)
+      await page.mouse.up()
+      await settle(page)
+      assert.equal(await page.locator('#name').innerText(),'두겹인쇄소')
+      await page.close()
+    })
+  })
   test(engine+' wide catalogue keeps numbers, selected row and next controls readable', async()=>{
     await withBrowser(engine,async browser=>{
       const page=await browser.newPage({viewport:{width:768,height:900},reducedMotion:'reduce',locale:'ko-KR'})
       page.setDefaultTimeout(5000)
       const item=key=>page.locator('#cases [data-id="'+key+'"]')
-      for(const [width,height] of [[761,740],[768,900],[980,768],[981,760],[1100,800],[1280,800],[1440,900]]){
-        const where=engine+' '+width
+      for(const [current,previous] of endRows)for(const [width,height] of [[761,740],[768,900],[980,768],[981,760],[1100,800],[1280,800],[1440,900]]){
+        const where=engine+' '+current+' '+width
         await page.setViewportSize({width,height})
-        await page.goto(home.href+'?case=y&round=2&from='+width)
+        await page.goto(home.href+'?case='+current+'&round=2&from='+width)
         await settle(page)
         assert.deepEqual(await catalogue(page),expected,where+' direct')
         await item('cinema').click()
-        await item('y').click()
+        await item(current).click()
         await settle(page)
         assert.deepEqual(await catalogue(page),expected,where+' click')
         // Finish the page scroll before starting the keyboard path. Two frames
         // alone do not imply that a native End scroll has finished.
-        await item('y').focus()
+        await item(current).focus()
         await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight))
         await settle(page)
         await page.keyboard.press('Shift+Tab')
-        assert.ok(await item('x').evaluate(el=>document.activeElement===el))
+        assert.ok(await item(previous).evaluate(el=>document.activeElement===el))
         await page.keyboard.press('Enter')
         await settle(page)
         assert.deepEqual(await catalogue(page),expected,where+' enter')
-        assert.ok(await item('x').evaluate(el=>document.activeElement===el))
+        assert.ok(await item(previous).evaluate(el=>document.activeElement===el))
         await page.keyboard.press('Tab')
-        assert.ok(await item('y').evaluate(el=>document.activeElement===el))
+        assert.ok(await item(current).evaluate(el=>document.activeElement===el))
         await page.keyboard.press('Enter')
         await settle(page)
         assert.deepEqual(await catalogue(page),expected,where+' next')
@@ -65,26 +175,42 @@ for(const engine of ['chromium','firefox','webkit']){
   test(engine+' quick keyboard changes finish at the new case and permit further scrolling',async()=>{
     await withBrowser(engine,async browser=>{
       const page=await browser.newPage({viewport:{width:761,height:740},reducedMotion:'reduce',locale:'ko-KR'})
-      await page.goto(home.href+'?case=y&round=2')
-      await settle(page)
       const item=key=>page.locator('#cases [data-id="'+key+'"]')
       // Test activation while a previous native page scroll is still in progress.
-      for(const immediate of [true,false]){
+      for(const [current,previous] of endRows)for(const immediate of [true,false]){
+        await page.goto(home.href+'?case='+current+'&round=2&immediate='+immediate)
+        await settle(page)
         await page.evaluate(()=>window.scrollTo(0,0))
-        await item('y').focus()
+        await item(current).focus()
         await page.keyboard.press('End')
         if(!immediate)await settle(page)
         await page.keyboard.press('Shift+Tab')
         await page.keyboard.press('Enter')
-        assert.ok(await item('x').evaluate(el=>document.activeElement===el&&el.getAttribute('aria-pressed')==='true'))
+        assert.ok(await item(previous).evaluate(el=>document.activeElement===el&&el.getAttribute('aria-pressed')==='true'))
         await page.keyboard.press('Tab')
         await page.keyboard.press('Enter')
         // Observe through the short native End animation in all three engines.
         await page.waitForTimeout(500)
         await settle(page)
-        assert.ok(await item('y').evaluate(el=>document.activeElement===el&&el.getAttribute('aria-pressed')==='true'))
+        assert.ok(await item(current).evaluate(el=>document.activeElement===el&&el.getAttribute('aria-pressed')==='true'))
         assert.deepEqual(await catalogue(page),expected)
+        // An inner scroll can consume End. With no room in the list, the
+        // same key must reach the outer page without reactivating the row.
+        const list=page.locator('#cases')
+        const room=()=>list.evaluate(el=>el.scrollHeight-el.clientHeight-el.scrollTop)
+        const remaining=await room()
         await page.keyboard.press('End')
+        if(remaining>1){
+          await page.waitForFunction(()=>{
+            const el=document.querySelector('#cases')
+            return el.scrollHeight-el.clientHeight-el.scrollTop<=1||document.querySelector('#intro').getBoundingClientRect().top<0
+          },null,{timeout:3000})
+          await page.waitForTimeout(500)
+          if(await page.evaluate(()=>document.querySelector('#intro').getBoundingClientRect().top>=0)){
+            assert.ok(await room()<=1)
+            await page.keyboard.press('End')
+          }
+        }
         await page.waitForFunction(()=>document.querySelector('#intro').getBoundingClientRect().top<0,null,{timeout:3000})
         await page.waitForTimeout(500)
         assert.ok(await page.evaluate(()=>scrollY>140))

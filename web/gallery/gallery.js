@@ -153,6 +153,40 @@ const cases=[
         evidence:'후보는 브라우저가 복원한 선택으로 다시 그려 화면과 파일이 맞았습니다. 다만 두 안 모두 WebKit에서 방향키로 옮긴 뒤에는 다음 키가 단판과 이음 변 중 어느 쪽을 바꿀지 화면으로 구별하기 어려웠습니다.'
       }
     ]
+  },
+  {
+    key:'festival',source:'x',name:'빨랫줄 바다',scope:'그림자 축제',run:'0006',brief:'x/request.txt',
+    purpose:'일행과 만날 종이등을 찾고, 첫 공연과 마지막 공연을 바꿔 두 일정을 비교합니다.',
+    outcome:'채택 보류',
+    rounds:[
+      {
+        versions:['큰 고래를 보고 이동 시간까지 읽기','세 친구를 만나고 번호로 관람 순서 잇기'],
+        comparison:'첫 화면은 두 폭 모두 천 주름과 그림자가 부드럽게 어울린 후보에 네 표씩 모였습니다. 넓은 창에서 고른 뒤에는 보라색 등과 세로로 이은 세 번호가 약속과 차례를 확인할 단서가 됐습니다.',
+        evidence:'기준에서 20:20 꽃게길을 고르고 다른 페이지를 거쳐 뒤로 가 보세요. Chromium에서 고른 값과 TXT는 남았지만 화면은 처음의 19:00 고래길이었습니다.'
+      },
+      {
+        versions:['관객과 무대를 보고 만날 곳을 따로 확인','세 공연의 재료를 확대하고 동선을 따라가기'],
+        comparison:'두 폭 모두 첫 장면과 일정을 고른 장면에서 기준에 네 표씩 모였습니다. 후보의 세 친구를 나란히 보고 꽃게길을 골라 보세요. 위쪽 그림과 실제 관람 순서가 서로 반대가 됩니다.',
+        evidence:'두 안 모두 20:20 꽃게길과 고래길을 연이어 맞추고 받은 두 파일의 첫 공연과 마지막 공연이 정확했습니다. 받기에 초점을 둔 채 1440에서 320으로 줄이면 단추가 화면 아래로 밀릴 수 있습니다.'
+      }
+    ]
+  },
+  {
+    key:'fenloop',source:'y',name:'Fenloop',scope:'제본 실습실 배정',run:'0006',brief:'y/request.txt',
+    purpose:'서랍에서 꺼낼 종이를 세고, 수업 시각에 따라 작업대마다 누가 몇 장을 받을지 살핍니다.',
+    outcome:'채택 보류',
+    rounds:[
+      {
+        versions:['세 견본 아래에서 작업대별 몫 대조','수량을 한 열로 모으고 작업대로 이동'],
+        comparison:'넓은 창의 첫인상은 큰 숫자를 세로로 맞춘 후보에 네 표가 모였습니다. 작은 창에서 Atlas case와 11:40을 고른 뒤에는 A31의 18장과 첫 작업대의 6장을 함께 보여 준 기준에 네 표가 모였습니다.',
+        evidence:'14:10으로 옮겨도 총 54장입니다. French curl 14장을 받는 Rémy가 Skylight에서 Long Oak로 이동합니다. 넓은 창에서 두 안을 비교한 네 답은 모두 오른쪽을 골라 지지가 둘씩 갈렸습니다.'
+      },
+      {
+        versions:['무늬 아래의 이름과 세 작업대 나란히 읽기','견본에 붙인 꼬리표와 작업대 목록 대조'],
+        comparison:'390px의 첫인상은 수량과 무늬를 묶은 후보에 네 표였습니다. 받을 수 있는 위치에서는 기준의 첫 작업대와 강사까지 보였습니다. 후보에서는 아래로 내려 작업대를 읽습니다.',
+        evidence:'조건을 바꾸고 뒤로 돌아왔을 때 기준에서 화면과 받은 파일이 다를 수 있습니다. 후보는 좁은 창에서 받기에 초점을 두고 End를 누른 뒤 창을 넓히면 단추가 화면 위로 사라진 채로 작동할 수 있습니다.'
+      }
+    ]
   }
 ]
 const $=id=>document.getElementById(id)
@@ -170,6 +204,7 @@ function updateCase(item){
   const position=cases.indexOf(item)+1
   const count=position+' / '+cases.length
   $('case-count').textContent=count
+  $('case-position').textContent=count
   $('case-notice').textContent=item.name+' · '+item.scope+' · '+count
   for(const [id,d] of [['case-prev',-1],['case-next',1]]){
     const next=cases[(position-1+d+cases.length)%cases.length]
@@ -248,7 +283,7 @@ function show(){
   const item=selection
   const folder='../runs/'+item.run+'/'
   const trial=repeated(item)?item.rounds[round-1]:item
-  const key=item.key+(repeated(item)?round:'')
+  const key=(item.source??item.key)+(repeated(item)?round:'')
   const path=edition===2?'frozen/brief/'+item.key:(edition?'after':'before')+'/out/'+key
   const file=folder+path+'/index.html'+(item.key==='journal'?start:'')
   const subject=item.name+(repeated(item)&&edition!==2?' '+round+'차':'')+' '+names[edition]
@@ -269,7 +304,7 @@ function show(){
     const frame=document.createElement('iframe')
     frame.tabIndex=-1
     // WebKit can restore the previous unnamed document despite a new iframe.src.
-    frame.name=['preview',key,edition,item.key==='journal'&&start?'list':'main',device].join('-')
+    frame.name=['preview',item.run,key,edition,item.key==='journal'&&start?'list':'main',device].join('-')
     frame.title=subject+' 미리보기'
     frame.setAttribute('scrolling','no')
     frame.dataset.device=device
@@ -326,6 +361,9 @@ function showCurrentRow(){
   const list=$('cases')
   const row=list.querySelector('[aria-pressed="true"]')
   if(!row||list.contains(document.activeElement)&&row!==document.activeElement)return
+  revealRow(list,row)
+}
+function revealRow(list,row){
   // Restore only the list's own scroll position. Moving the window would
   // interfere with #findings and a browser's restored position.
   const rect=row.getBoundingClientRect()
@@ -445,6 +483,38 @@ for(const id of ['cases','editions','devices'])$(id).addEventListener('click',ev
 $('options').addEventListener('change',rememberEntry)
 restoreEntry()
 alignCatalogue()
+// Track the row that was in view before a wide layout changed size. If
+// someone scrolled away to read other rows, leave the list where they put it.
+function trackRows(list){
+  const target=()=>list.contains(document.activeElement)
+    ? document.activeElement.closest('button') : list.querySelector('[aria-pressed=true]')
+  let keep, width, height
+  function remember(){
+    width=innerWidth
+    height=innerHeight
+    const row=target()
+    keep=null
+    if(narrow.matches||!row)return
+    const r=row.getBoundingClientRect(), b=list.getBoundingClientRect()
+    if(r.top>=Math.max(0,b.top)-1&&r.bottom<=Math.min(innerHeight,b.bottom)+1)keep=row
+  }
+  function onScroll(){
+    if(innerWidth===width&&innerHeight===height)remember()
+  }
+  for(const el of [list,window])el.addEventListener('scroll',onScroll,{passive:true})
+  // Firefox can leave the top half of a newly tabbed row behind the edge.
+  // Only adjust for visible keyboard focus. Keep a pointer target still.
+  list.addEventListener('focusin',event=>{
+    if(!narrow.matches&&event.target.matches('button:focus-visible'))revealRow(list,event.target)
+  })
+  for(const name of ['focusin','focusout','click','pageshow'])window.addEventListener(name,remember)
+  window.addEventListener('resize',()=>{
+    if(!narrow.matches&&keep&&keep===target())revealRow(list,keep)
+    remember()
+  })
+  remember()
+}
+trackRows($('cases'))
 // Browsers can restore a select separately after the page's scripts have run.
 window.addEventListener('pageshow',()=>requestAnimationFrame(()=>{alignOptions();showCurrentRow()}))
 // A new #findings entry has no state yet. Back and Forward can also revisit

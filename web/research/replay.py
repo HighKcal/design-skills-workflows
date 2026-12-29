@@ -40,11 +40,20 @@ QUESTIONS = {
         "y1": ("Hushwell Cases · 첫 비교", "무늬목 한 장에서 본 옹이와 띠가 완성한 뚜껑에서 어떻게 보일지 어느 쪽에서 짐작하기 쉽나요?"),
         "y2": ("Hushwell Cases · 두 번째 비교", "맞댈 변을 바꿨을 때 잎의 위치와 치수를 어느 쪽에서 함께 읽기 쉽나요?"),
     },
+    "0006": {
+        "x1": ("빨랫줄 바다 · 첫 비교", "함께 갈 사람이 만날 곳과 관람 순서를 어느 쪽에서 쉽게 짚을 수 있나요?"),
+        "x2": ("빨랫줄 바다 · 두 번째 비교", "축제를 처음 본 뒤 길을 골랐을 때 어느 쪽에서 첫 공연과 마지막 공연을 짚기 쉽나요?"),
+        "y1": ("Fenloop · 첫 비교", "꺼낼 장수와 첫 작업대에 남길 장수를 어느 쪽에서 대조하기 쉽나요?"),
+        "y2": ("Fenloop · 두 번째 비교", "견본과 서랍 번호를 보고 어느 작업대로 갈지 어느 쪽에서 확인하기 쉽나요?"),
+    },
 }
 
 
+SELF_CAPTURE = {"0004", "0005", "0006"}
+
+
 def check_script(identifier: str, task: str) -> tuple[str, ...]:
-    if identifier in {"0004", "0005"}:
+    if identifier in SELF_CAPTURE:
         return "capture.mjs", task
     if identifier in {"0002", "0003"}:
         return task[:-1] + ".mjs", task
@@ -82,7 +91,7 @@ def render(identifier: str) -> Path:
     print("새 렌더링 •", output.relative_to(lab.ROOT), flush=True)
     tasks = QUESTIONS[identifier]
     # Later experiments take all their own views in one pass.
-    if identifier not in {"0004", "0005"}:
+    if identifier not in SELF_CAPTURE:
         for side in ("before", "after"):
             for task in tasks:
                 node("research/capture.mjs", run / side / "out" / task, output / side / "views" / task)

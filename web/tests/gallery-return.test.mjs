@@ -12,7 +12,9 @@ const cases=[
   {key:'story',run:'0004',round:2,start:'',version:1},
   {key:'objects',run:'0004',round:1,start:'',version:0},
   {key:'x',run:'0005',round:2,start:'',version:1},
-  {key:'y',run:'0005',round:1,start:'',version:0}
+  {key:'festival',source:'x',run:'0006',round:2,start:'',version:1},
+  {key:'y',run:'0005',round:1,start:'',version:0},
+  {key:'fenloop',source:'y',run:'0006',round:1,start:'',version:0}
 ]
 for(const engine of ['chromium','firefox','webkit']){
   test(engine+' gallery controls and loaded page agree on return',async()=>{
@@ -22,8 +24,8 @@ for(const engine of ['chromium','firefox','webkit']){
       page.on('pageerror',event=>errors.push(event.message))
       page.setDefaultTimeout(5000)
       await page.goto(home.href)
-      for(const {key,run,round,start,version} of cases){
-        const path=version===2?'frozen/brief/'+key:(version?'after':'before')+'/out/'+key+round
+      for(const {key,source=key,run,round,start,version} of cases){
+        const path=version===2?'frozen/brief/'+key:(version?'after':'before')+'/out/'+source+round
         const expected=new URL('../runs/'+run+'/'+path+'/index.html'+start,home).href
         await selectCase(page,key)
         await page.locator('#round').selectOption(String(round))

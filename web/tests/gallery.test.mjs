@@ -17,13 +17,17 @@ import { connect } from '../runs/0005/checks/sites.mjs'
 import { choose as setOptions } from '../runs/0005/checks/observe.mjs'
 import { goals } from '../runs/0005/checks/facts.mjs'
 
+import { watchDownloads } from '../research/downloads.mjs'
+import { connect as plan, select, save } from '../runs/0006/checks/journey.mjs'
+import { targets as plans } from '../runs/0006/checks/plans.mjs'
+
 const web=fileURLToPath(new URL('../',import.meta.url))
 const gallery=new URL('../gallery/index.html',import.meta.url)
 const devices=[['desktop',1440,900],['mobile',390,844]]
 const tasks=[
   ['cinema','0001',1],['print','0001',1],['journal','0002',2],['stock','0002',2],
   ['theatre','0003',2],['fair','0003',2],['story','0004',2],['objects','0004',2],
-  ['x','0005',2],['y','0005',2]
+  ['x','0005',2],['y','0005',2],['festival','0006',2,'x'],['fenloop','0006',2,'y']
 ]
 
 async function checkLinks(page) {
@@ -75,7 +79,7 @@ for(const engine of ['chromium','firefox','webkit']){
           await page.keyboard.press('Escape')
           assert.ok(await method.evaluate(node=>node===document.activeElement))
           assert.deepEqual(await page.locator('#cases button').evaluateAll(rows=>rows.map(b=>b.dataset.id)),tasks.map(t=>t[0]))
-          for (const [key,id,repeats] of tasks) {
+          for (const [key,id,repeats,source=key] of tasks) {
             const row=await selectCase(page,key)
             assert.equal(await row.getAttribute('aria-pressed'),'true')
             assert.equal(await page.locator('#round').isVisible(),repeats>1)
@@ -91,7 +95,7 @@ for(const engine of ['chromium','firefox','webkit']){
                 assert.equal(await page.locator('#editions button[aria-pressed=true]').count(),1)
                 const version=await button.getAttribute('value')
                 const stem=version==='2'?'frozen/brief/'+key:
-                  (version==='1'?'after':'before')+'/out/'+key+(repeats>1?n:'')
+                  (version==='1'?'after':'before')+'/out/'+source+(repeats>1?n:'')
                 const address=new URL('../runs/'+id+'/'+stem+'/index.html',gallery).href
                 assert.equal(await page.locator('#open').evaluate(link=>link.href),address)
                 paths.add(address)
@@ -159,6 +163,21 @@ for(const engine of ['chromium','firefox','webkit']){
                       const target=goals(pair)[step]
                       assert.deepEqual((await setOptions(real,ui,pair,target)).key,target)
                     }
+                  }
+                  if(id==='0006'){
+                    const pair=source+n
+                    const ui=await plan(real,pair)
+                    const goals=plans(pair)
+                    await ui.verify(goals.initial)
+                    const files=watchDownloads(real)
+                    try {
+                      const receipts=[]
+                      for(const step of ['one','two']){
+                        await select(ui,goals[step])
+                        receipts.push((await save(ui,goals[step],files)).receipt.sha256)
+                      }
+                      assert.notEqual(receipts[0],receipts[1])
+                    } finally { files.close() }
                   }
                   await real.close()
                 }
