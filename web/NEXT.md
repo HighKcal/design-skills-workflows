@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-29 06:03 UTC. **web/ · 0006 종료 hold.** 채택판과 배포본은 없다.
+2026-12-29 06:17 UTC. **web/ · 0006 종료 hold.** 채택판과 배포본은 없다.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition,weekend}.test.mjs
 ```
 
-**재개 지점** 두 시안의 `research/continuity/weekend/{studio,together}.html`과 기존 index.html을 입력 방식별로 재생한다. `work/surface/main`의 turn, stage2, rotate 초기 검사를 정리해 양면 확인, 창 전환, 휠과 키 복귀를 검산한다. surface_names 진행. `work/surface/{kit,public,methods,keys,product,works}`의 조사를 원문과 대조한다.
+**재개 지점** `work/surface/name-study/report.md`에서 Firefox 최소 글자 20 및 별 이름 검산. 별도 type-trial 진행 중. `work/surface/{kit,public,methods,keys,product,works}`를 검산하고 `research/surface`에 남긴다. Bike Insights 768/1366 추가 동작은 `work/surface/main/bike-eVp2LJ`. 0006 보류, 채택판 없음.
 
 ## 결정과 근거
 
@@ -93,3 +93,4 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - `work/surface/main`에서 엽서 인쇄소 시안 검증. sweep-x9l4In → UD3FMW, Chromium 1,674창 중 종이·도장·둘째 표를 한꺼번에 담기 어려운 곳 121→0. 실제 키·터치 3엔진 14크기 press-KXg1wN에서 320×320 앞면 위쪽이 사라져 press-AKFut1에서 키 입력에만 위치를 조절했다. stage-PGFu3I의 입력창 Tab 개수 오류를 수정한 stage-WI7Eoa에서 돌아온 사람 이름 잘림을 발견했다. `work/surface/{keys,product,alternative}` 수령. 원본 회차 불변.
 - `work/surface/main/trial`은 두 시안의 이름창과 인쇄표를 같은 짧은 창 디자인으로 만든 새 사본. stage-xvgL2S 두 안 각 3×14×19 시점에서 단추·입력 초점 실패 0건(선택표 제목은 별도). turn-NWm4h8에서 두 장 안의 닫기 선이 위로 잘려 여백 수정. `dialogs.mjs`에서 입력 중 앞으로 가기 때 양쪽 세 엔진에서 편집창이 남았다. `trace.mjs`로 닫기 시점과 문서 복원을 나눠 순서를 고쳤다.
 - 새 일요인쇄소 [편집대와 두 장 대조](research/continuity/studio.md). 세 안의 25개 시험 통과. `work/print-check-{7AKE64,cCnax9,svZTvo}`의 27건 모두 한 쪽 PDF, 이름·그림·장수·금액 대조. 선택표로 앞으로 가는 순간의 임시 이름과 초점도 검사했다.
+- 3c21141 원격 확인. 엽서 [세 안 252경로](research/continuity/turn.md) 표는 `work/postcards-{RkJom9,OaiyFy}`에서 일치했다. 후자는 1,386장 촬영. Firefox·두 장·320×320·키의 첫 대조 창 뒤 문서만 8px 차이. 회전과 수동 스크롤 포함 14개 시험 통과. 원본의 뒷면 글자와 대조 단추·현재 배정 동시 노출 24/84, 새 두 안은 각 84/84. 다시 큰 앞면 전체는 각 34, 84, 54회. 편집과 확인의 출발점을 워크플로에 반영했다.
