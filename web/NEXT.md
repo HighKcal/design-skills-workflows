@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-29 01:59 UTC. **web/ · 연구 재개 · 0005 closed · hold.** 0006 시작 전이다. 채택판과 배포본은 없다.
+2026-12-29 02:10 UTC. **web/ · 0006 making.** 0005 hold, 채택판과 배포본은 없다.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition,weekend}.test.mjs
 ```
 
-**재개 지점** 시각 검토 검산 e4870fb 원격 확인. [제6판](research/REGISTRY.md) 지침만 선확정했다. `./with-env python3 -c "import lab; print(lab.signature(lab.ROOT / 'work/craft6/edition'))"`로 서명을 대조한다. 그다음 새 편집자가 원고를 작성하고 다른 검토자가 해답을 독립적으로 다시 만든다. 제작을 시작하기 전 두 원고와 검토 계획을 함께 확정한다.
+**재개 지점** 6회차 제작 단계다. `./with-env python3 runs/0006/frozen/bench/test_rule.py`로 시작한다. [계획](runs/0006/frozen/bench/plan.md)에 따라 x1·y1·x2·y2의 기준과 후보를 짝지어 제작한다. 진행 중인 대화와 `work/craft6/build/`의 제작물을 먼저 대조하고 이미 맡긴 작업은 중복 실행하지 않는다. 원본과 뷰가 모두 완성되고 검산된 다음에만 `lab.py pair`를 실행한다.
 
 ## 결정과 근거
 
@@ -53,3 +53,8 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - [나란히 보기](research/continuity/pairs/results.md) 146fb8d 원격 확인. 양쪽 제시 방식 모두 사전 기준 미달이다. 다음 검산의 `work/intent-zIGz7V/ledger.json` SHA-256은 `51a64c967466facc8fbb4c7feb605b7a8fb1e0b6f23ece01dc4b8138cf2b7f36`이다. 엽서 질문은 원래 두 화면, 실제 제품 질문은 앞 시험과 다른 제작쌍이다.
 - dcc9445에서 확정한 관찰 방식은 동일 4/4건, 대조와 첫 만남, 변경 후 각각 4/4쌍을 확인했다. `work/craft6/main/intent.json`의 완료 응답 56개를 공개표와 대조했다. SHA-256은 `7bf9a796823cc8e8d2d23e45d3bce0482bf0b53879da8777e654e2858ddb42dd`다. 첫 만남과 세부를 살필 때 지지가 바뀌었다. 목적·구성·데이터가 함께 달라졌다.
 - 6회차 후보 `work/craft6/edition`에서 SKILL.md와 참조 1개를 작성했다. 새 대화 두 곳에서 조형과 실제 사용에 관해 검토한 뒤 본문과 참조를 각각 30행과 21행으로 정리했다. 새 의뢰용 폴더는 `work/craft6/edit-{x,y}`다.
+
+## 0006 실행
+
+- 제작 지침 선확정 4dd1fca 원격 확인. `work/craft6/{edit-x,edit-y}/cases.json`과 `rebuild/{x,y}.json`의 15개 결과를 대조했다. 관찰 도구 15건·응답 보존 3건·판정 9건 통과. 사용 검토는 AI 대화의 기록이다.
+- `runs/0006/frozen`의 원고·기준·스킬을 잠갔다. 로컬 `brief`, `bench`, `draft`는 종료까지 비교 입력이다. 새 체크아웃에서 이 세 폴더가 없다면 각 폴더를 동결본에서 같은 이름으로 복사하고 `state.json`의 서명과 일치하는지 검증한다. 기존 폴더에 덮어쓰지 않는다. Git에는 동결본만 넣는다. 빈 `{before,after}/{out,views}`는 필요하면 만든다.

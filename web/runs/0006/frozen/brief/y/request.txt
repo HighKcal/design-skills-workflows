@@ -1,0 +1,23 @@
+I manage the cutting room at Fenloop Marbled Papers. For our open studio on 16 May 2027, we're sending hand-marbled endpapers upstairs to three binding benches. The tutors move between benches with their demonstration books. Each teaches a different way to match a pattern across the hinge.
+
+Could you make us a single page that works locally and offline on the cutting room computer and my phone? I need to choose the binding project and the session, check what to pull from each drawer and see exactly what to leave at each bench. Open on Pocket ledger for the 09:20 session. We're only planning here, so nothing should be ordered or sent.
+
+All benches make the same project in a session. Each project uses its own cut size and set of drawers. Drawer codes below run in the order Peacock, Stone, French curl.
+
+Pocket ledger — 120 × 170 mm — P11, P12, P13
+Cloth journal — 160 × 230 mm — J21, J22, J23
+Atlas case — 210 × 290 mm — A31, A32, A33
+
+These are the tutors' standing orders in individual sheets for any project.
+
+Nell — 12 Peacock, 4 Stone
+Ivo — 10 Stone, 8 French curl
+Rémy — 6 Peacock, 14 French curl
+
+The benches are in walking order from the stairs. Each line gives the tutors at Skylight, Long Oak and Window respectively.
+
+09:20 — Nell, Ivo, Rémy
+11:40 — Rémy, Nell, Ivo
+14:10 — Ivo, Rémy, Nell
+
+Let me download the current plan as one UTF-8 TXT file for our runner. They'll have only that file. Include our studio, date, session, project and cut size, then a pull list by drawer with pattern names, sheet counts and a grand total. Give them the drops in walking order with each bench, tutor, drawer codes, patterns, counts and bench subtotal.

@@ -1,0 +1,11 @@
+{
+  "stage": "making",
+  "id": "0006",
+  "inputs": {
+    "brief": "4a79168a053c24a004cbcced07795d807bec759d11dec823aa46be72ba3265ed",
+    "bench": "b87fb2889e574f07040de8c01ecef36420d0b28e1ab0f3aee123b9545547abe9",
+    "draft": "d7493a14a9e4fa75e5c132105296683c67a090f8a5e91151e615f8143dfa1d71"
+  },
+  "baseline": null,
+  "started": "2026-12-29T02:10:28.084645+00:00"
+}
