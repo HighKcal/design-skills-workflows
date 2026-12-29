@@ -4,7 +4,19 @@
 
 혼자 읽는 결재 자료와 회의에서 함께 넘기는 화면을 나란히 봅니다. 숫자를 바꾸면 선택도 달라질까요?
 
-[Night Ferry · 발주 회의](#night-ferry-발주-회의) · [Coppia · 아침 식기](#coppia) · [Sole · 의상 전시 일정](#sole) · [마지막 차 · 출고](#마지막-차) · [Parcel · 꽃집](#parcel) · [Night Ferry · 서면 결재](#night-ferry-서면-결재) · [Second Line · 자막](#second-line) · [이동 수선소 · 방문지](#이동-수선소)
+[Chime · 웨이퍼](#chime) · [Night Ferry · 발주 회의](#night-ferry-발주-회의) · [Coppia · 아침 식기](#coppia) · [Sole · 의상 전시 일정](#sole) · [마지막 차 · 출고](#마지막-차) · [Parcel · 꽃집](#parcel) · [Night Ferry · 서면 결재](#night-ferry-서면-결재) · [Second Line · 자막](#second-line) · [이동 수선소 · 방문지](#이동-수선소)
+
+## Chime
+
+**한 귀퉁이만 사려던 날**
+
+[**영문 결재용 4장**](../examples/chime/Chime.pptx) · [**회의에서 볼 5장**](../examples/chime/132.pptx) · [글꼴](../examples/combloux/Barlow-Condensed.zip) · [전체 화면](../examples/chime/README.md) · [어느 안을 보낼까](../examples/chime/studio.md)
+
+| 먼저 모자란 132개 | 사야 할 5,184개 |
+| --- | --- |
+| [![가로로 펼쳐진 무지갯빛 열한 조각](../examples/chime/strip-3.jpg)](../examples/chime/strip-3.jpg) | [![왼쪽 위로 줄어든 132개 아래 어두운 5,052칸](../examples/chime/strip-4.jpg)](../examples/chime/strip-4.jpg) |
+
+가상 발주서에서 더 비싼 규격으로 사면 9천 달러를 아낀다. 회의 때는 왼쪽을 가득 채운 빛이 오른쪽 사진의 귀퉁이로 들어간다. 혼자 검토할 때는 [한 화면](../examples/chime/order-3.jpg)에서 두 로트 비용과 한 로트를 더 살 때의 비용을 대조한다.
 
 ## Night Ferry 발주 회의
 

@@ -2,11 +2,11 @@
 
 작업 범위는 `ppt/`다. 재개 시 루트 AGENTS.md와 PPT_Design_Workflow.txt를 읽고 담당 변경·마지막 회차의 실제 파일·`python3 lab.py status`를 대조한다. 다른 담당자의 파일은 건드리지 않는다. 연구 절차와 제작용 스킬을 구분한다.
 
-## 토마토트 완료 · 0038 종료 · 배포 0002
+## Chime 완료 · 0038 종료 · 배포 0002
 
-[시장 무대와 세로 포스터](examples/market/README.md) · [사진과 상영 비교](examples/market/studio.md) · [가장 최근 회차](runs/0038/decision.md) · [채택 스킬](exports/0002/SKILL.md) · [42개 주제 98개 PPTX](gallery/README.md)
+[영문 4장과 5장](examples/chime/README.md) · [시안과 비교](examples/chime/studio.md) · [최근 회차](runs/0038/decision.md) · [채택 스킬](exports/0002/SKILL.md) · [43개 주제 100개 PPTX](gallery/README.md)
 
-시각 작업을 계속한다. 0035~0038은 모두 닫았다. 다음은 가상 발주 〈Chime〉이다. [열한 묶음](runs/0038/study/before-3.jpg)과 [단일 규격 조건](runs/0038/study/after-1.jpg)을 같이 보여 줄 때 실제로 달라지는지, 132개 때문에 5,184개를 주문하는 차이를 한 화면에서 보일 수 있는지 직접 편집한다. 이미 끝낸 비교와 분리해 `examples/`에 공개한다. 다음은 [고래 관찰 사진](research/series12/README.md)의 해상도와 277일을 다시 다룬다.
+다음은 [〈날개 사이〉](research/series12/whales/brief/request.md)를 작품으로 다시 편집한다. [0035](runs/0035/decision.md)의 오답이 사라지지 않는 순간, [0036](runs/0036/decision.md)의 277일이 주는 여운을 본다. 연구 사진 한 장은 296 × 114다. 이 작은 크기로도 무대에서 보고 싶은 장면을 만들고, 답을 보기 전과 후에 각각 무엇을 알았는지 대조한다. 연구 사진의 무늬를 바꾸지 않는다.
 
 ```bash
 source tools/runtime.sh
@@ -15,7 +15,7 @@ python3 lab.py status
 python3 tools/audit_run.py 0038
 ```
 
-다른 환경은 [서체 구성](research/series12/README.md#재현)부터 확인한다. 이 기기의 무대 자료는 `.work/market/`에 있다. `show3`에서 8장, `street2`, `booth`, `pair`에서 각 한 장이다. `study.md`는 차기 제품 시연 조사 메모다. 29CM와 맥월드, 갤럭시 사례 및 iOS 14 지도·HoloStudio의 제작 과정에서 어떤 동작을 예측할 수 있는지 구분한다. 다음 비교는 후보와 반례, 새 의뢰와 평가 계획을 먼저 정한 다음 연다.
+다른 환경은 [서체 구성](research/series12/README.md#재현)부터 확인한다. 이 기기에서 원래 상영은 `.work/estuary/file/`, Chime 관람은 `.work/chime/{choice,next,release}`다. 다음 제품 시연 비교는 `.work/market/study.md`와 iOS 14 지도·HoloStudio의 제작 과정 조사에서 출발한다. 기준과 후보, 첫 관람에서 틀릴 수 있는 지점과 선택 방법을 먼저 정한다.
 
 ## 환경과 진행 기록
 
@@ -96,6 +96,10 @@ python3 tools/audit_run.py 0038
 
 2026-12-29. 세 폭(A)과 열한 묶음(B)을 처음 본 사람들 모두 추가 주문과 부족량을 맞혔다. 독창성은 둘 다 기준 B, 실제 사용은 한 명씩이고 원본까지 보고도 같다. 필수·단독 사용은 네 짝 모두 충족했으나 두 안 모두 완전한 우세가 한 번도 없다. 편집 문단을 넣은 후보는 보류한다. 2장 단가 수정 사본과 재개봉·해시 11건·재제작 7건·테스트 88건·0002 배포본 확인.
 
-### [토마토트 · 고리에 걸릴 한 알](examples/market/studio.md)
+### [토마토트 · 고리에 걸릴 한 알](examples/market/studio.md) · `d8dd018`
 
 2026-12-29. 그림 7장으로 1분 시연 8장과 세로 포스터 3종을 제작했다. 처음 네 명 모두 주머니가 고리에 걸리는 부분을 동료에게 권했다. 셋은 꺼낸 뒤에도 둥근 주머니에 의문을 품어 빈 안감을 보여 줬다. 새로 두 명이 시연을, 세 명이 포스터를, 네 명이 이름 배치를 봤다. 모두 독립 AI다. 11장 전체 재개봉·문구 수정·내장 원본에서 재제작·출력 대조, 비교한 가로판 네 벌의 화면 재현과 목록 98개 확인.
+
+### [Chime · 빛을 줄여 남는 양을 보였다](examples/chime/studio.md)
+
+2026-12-29. 가상 발주 결재 4장과 회의 5장. 열한 조각을 붙여 5,184칸의 한 귀퉁이에 놓았다. 세 안을 처음 본 독립 AI 여섯 명 모두 한 개 차이로 더 싼 주문이 바뀌는 문제를 맞혔다. 두 안을 고친 뒤 새로 본 네 명 모두 연출은 다섯 장, 이사에게 보낼 안은 네 장을 골랐다. 결재본 제목에 규격을 붙인 뒤 독립 관람 두 번 더. 공개본 9장과 초기 비교안 4장 재제작·화면 대조, 사본 표와 본문 편집, 설명과 원본 그림·서체 및 목록 100개 확인. 전체 재저장 시험본은 그림 설명을 잃어 제외했다.
