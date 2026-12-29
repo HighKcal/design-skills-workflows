@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-29 04:43 UTC. **web/ · 0006 종료 hold.** 채택판과 배포본은 없다.
+2026-12-29 04:54 UTC. **web/ · 0006 종료 hold.** 채택판과 배포본은 없다.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition,weekend}.test.mjs
 ```
 
-**재개 지점** 새 실험은 W6 판정과 분리한다. `work/pair-alternatives/report.md`의 단독 수량 판독과 좌우·근거·선택지 순서 대조를 설계하고 장면별로 보이는 내용을 먼저 확인한다. `work/continuity/whole-proof/report.md`의 부분 가림 반례, `work/print-context/report.md`의 엽서 배치도 확인한다.
+**재개 지점** 제본 자료는 `D=work/continuity/placement-5kFZOM`. 01~56을 번호순으로 한 대화에 한 건씩 맡긴다. 완료 통지 전 응답을 열지 말고 `./with-env python3 -m research.continuity.placement.record take "$D" 01`처럼 보존한 뒤 check로 대조한다. 유효한 답은 다시 받지 않는다. 다음은 서점에서 가림과 문구 대비, 엽서 양면 대조다.
 
 ## 결정과 근거
 
@@ -83,3 +83,5 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - 44621c4 원격 확인. `work/replays/0006-m1qspvuq`의 새 32장 모두 과거 검토 사진과 바이트 일치. 독립 검산 `work/independent-w6/report.md`와 설계 제안 `work/pair-alternatives/report.md` 도착. 390 방문의 설명 시점과 실제 첫 저장 시점이 10/16 다르며, 등록 장면과 저장 위치도 6/16 다르다. 특히 u18·31에서 하단 받기를 통해 작업대를 보며 받았다. 추가 점검은 공개 후 검토로 분리한다.
 - 재현 7개·전체 [갤러리](gallery/index.html?case=festival) 46개 통과. 12개 과제의 이름·이동·원본·크기·직접 조작·돌아오기 확인. 6회차 실측 자료는 `work/craft6/main/{menu-ZuFFwo,reflow-menu-FqPbqw,reflow-menu-CG8UP6,reflow-menu-tWzgSV,reflow-menu-6tixWL}`이다. Firefox에서 End 뒤 Tab으로 돌아왔을 때 잘렸던 2번 이름도 보인다.
 - 갤러리 b7be594 원격 확인. [첫 저장 시점](research/continuity/at-save/README.md) 대조. `work/continuity/save-JKcavp`와 `save-QjoiQh`의 64장과 위치·범위·수령 해시 일치, 4개 시험 통과. 작은 제본 실습실에서 A33 전체와 Skylight 배정을 함께 확인할 수 있던 방문은 처음 2/8, 설명할 때 8/8, 실제 받을 때 4/8이다.
+- 730cd20 원격 확인. [단독 판독·좌우 비교 설계](research/continuity/placement/plan.md)를 준비했다. `work/continuity/placement-5kFZOM`과 별도 촬영 `placement-oMReQ9`의 그림·질문·목록 113개 파일이 일치한다. `tests/placement.test.mjs`의 합성 대조 4건 통과. 32개 단독과 24개 비교 자료의 11:40 기본 장면 8장을 W6와 대조했다.
+- 독립 검산 `work/placement-check/report.md`에서 질문·순서·두 장을 붙인 24개의 각 면과 단독 축소본의 일치를 확인했다. 응답 수집 전 반복·시간대·판정 해석 한계를 [계획](research/continuity/placement/plan.md)에 반영했다.
