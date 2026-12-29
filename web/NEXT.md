@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-29 00:33 UTC. **web/ · 연구 재개 · 0005 closed · hold.** 0006 시작 전이다. 채택판과 배포본은 없다.
+2026-12-29 00:43 UTC. **web/ · 연구 재개 · 0005 closed · hold.** 0006 시작 전이다. 채택판과 배포본은 없다.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition}.test.mjs
 ```
 
-**재개 지점** 서점 식별 실험을 마쳤다. 대중의 구체적인 호평·반례, iPhone 및 Apple·Microsoft의 제작 결정, 공개 웹 제작 스킬의 한계를 독립 조사 중이다. 로컬 `work/craft6/{public,methods,critical}/findings.md`의 완료 상태를 확인하고 원문 및 실제 동작과 대조한다. 다음에 0006 제작 지침을 다듬고 평가의 반례부터 검증한다. 아직 새 과제의 원고나 답을 받지 않았다.
+**재개 지점** [브라우저 관찰](research/continuity/field.md)과 [제작·평가 방식](research/continuity/practice.md)을 대조했다. 다음으로 인쇄용 엽서의 배정만 바꾼 두 상태에서 검토 방식을 시험한다. 로컬 `work/craft6/` 아래 `public`, `methods`, `critical`, `methodology`, `adversary`, `reviewtool`의 독립 조사를 마쳤다. `main/session-ZLJK0f`에 관찰 화면이 있다. 아직 0006의 지침이나 판정 조건을 고정하지 않았고 새 의뢰 자료는 받지 않았다.
 
 ## 결정과 근거
 
