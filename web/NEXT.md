@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-29 03:11 UTC. **web/ · 0006 making.** 0005 hold, 채택판과 배포본은 없다.
+2026-12-29 03:19 UTC. **web/ · 0006 reviewing.** 0005 hold, 채택판과 배포본은 없다.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition,weekend}.test.mjs
 ```
 
-**재개 지점** `./with-env python3 lab.py status`로 making이면 pair를 한 번 실행한다. reviewing에서 `work/0006/readers-*`가 아직 없을 때 `./with-env python3 runs/0006/checks/packets.py work/0006/pictures-h2uBBU`로 검토 자료를 준비한다. views는 다시 찍지 않는다. 검토 완료 전에는 순서와 진행 중인 응답을 열지 않는다.
+**재개 지점** 검토 작업 폴더 `work/0006/readers-xzxfv1ri`. u01~17 배정. 다음 u18부터 [계획](runs/0006/frozen/bench/plan.md) 순으로 새 대화 하나씩 진행한다. 완료 통지 후에만 응답을 읽는다. 짝과 촬영을 다시 만들지 않고, 관찰표와 검토문 확정 전에는 순서와 state.json을 열지 않는다.
 
 ## 결정과 근거
 
@@ -66,3 +66,6 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - 첫 실습실 5a5e2ff 원격 확인. x2의 Chromium 탐색 `work/craft6/main/try-{IQ2j6T,S9WB9l}`. `work/0006/matrix-{urTdCD,TN7icM}` 72·44건, `return-39Bo98` 24경로 두 번, `keys-FyY5mh` 24방문, `reflow-XIJ6ai` 36방문. 테스트 13개 통과. `pictures-gq0o9L`의 세 쌍 예행 촬영 24장·TXT 24개가 `pictures-{HaC4ox,4Iv6KH}`와 같았다.
 - x2 1c826ae 원격 확인. sage·pearl 02:54·02:57 완료, y2의 세 파일씩 대조한 원본 수령. 제본 네 안 `work/0006/matrix-{c0E9op,OrQsKs}` 216·88개 일치, `keys-gf007J` 24개 키 수령, `return-Fgq9x9` 48경로 중 40 일치. `access-0Fy6On`과 `ink-1Txp3I`는 미결 항목 포함. `revisit.test.mjs`에서 무늬 1px 차이를 관찰해 위치와 범위를 남겼다.
 - y2 원본 두 개와 공통 점검을 마쳤다. 정식 촬영 `work/0006/pictures-h2uBBU`와 예행 두 번에서 화면 32장과 파일 32개가 같았다. 장면 검사 16쌍 정상, 직접 대조 완료. 여덟 구현의 [제작 기록](runs/0006/making.md)을 갱신했다.
+- a03e4c4 원격 확인, pair 한 번 실행. `packets.py work/0006/pictures-h2uBBU` 실행 완료. 독립 사용자 32명분, 쌍 비교 64장, 파일 판독 16개, 기술 검토 4쌍의 사본 준비. 제시 도구가 원본과 반전·반복한 패널의 해시를 검산했다.
+- 실사용 u01~08 완료 통지 뒤 원문과 그림을 `finished.py take`로 봉인했다. u01~06 재현에서 화면별 위치를 기록하고 두 계획의 선택·수령 SHA-256이 각각 맞았다. PNG 바이트 차이가 있어 최초 그림 기준으로 별도 검토한다. 공통 그림·조작 테스트 35개, 배부 2개, 관찰표 2개, 판정 9개 통과.
+- u01~12 봉인 재검·독립 재현. 수령 직전 선택과 두 파일 모두 일치. `work/0006/readers-xzxfv1ri/operator.json`에 완료 확인 뒤 봉인한 번호와 재현 폴더를 적는다. 진행 중인 답을 열지 않는다. [배부·봉인](runs/0006/checks/README.md) 테스트 3개 통과.

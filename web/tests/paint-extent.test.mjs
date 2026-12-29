@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import {withBrowser} from '../research/browser.mjs'
-import {paintExtent} from '../research/paint.mjs'
+import {paintExtent, replayDifference} from '../research/paint.mjs'
 
 const html=`<!doctype html><style>
 body{margin:0}
@@ -56,5 +56,20 @@ for(const engine of ['chromium','firefox','webkit'])test(engine+' keeps faint pa
       {min:200,extent:dark},{min:201,extent:null}])
     assert.equal(await loc.getAttribute('style'),null)
     await page.close()
+  })
+})
+
+test('a single changed pixel, matching pixels and a shape change stay distinct',async()=>{
+  await withBrowser('chromium',async browser=>{
+    const page=await browser.newPage({viewport:{width:160,height:80}})
+    await page.setContent('<style>body{margin:0}div{position:absolute;top:25px;left:70px;height:1px;width:1px}</style><div></div>')
+    const start=await page.screenshot()
+    assert.deepEqual(await replayDifference(page,start,start),{count:0,peak:0})
+    await page.addStyleTag({content:'div{background:rgb(249 255 255)}'})
+    const changed=await page.screenshot()
+    assert.deepEqual(await replayDifference(page,start,changed),
+      {left:70,top:25,width:1,height:1,bottom:26,scaleX:1,scaleY:1,count:1,peak:6})
+    await page.setViewportSize({width:161,height:80})
+    await assert.rejects(replayDifference(page,changed,await page.screenshot()),/dimensions/)
   })
 })

@@ -62,3 +62,32 @@ x2로 실행한다. [두 번째 검사](tickets.mjs)는 정문 종이등에 실�
 ## 제본 실습실 두 번째 제작
 
 [작업대 대조](paper.mjs)와 [반례](paper.test.mjs)는 y1과 y2에서 함께 실행한다. y2는 기본 목록과 라디오 묶음의 역할, 하단 요약의 내용과 링크로 받는 동작을 구분한다. 두 번째 제작의 French curl은 보라색인 경우가 있어 세 견본과 각 작은 표본의 색 차이를 이 두 구현의 실제 팔레트에서 확인한다. 서로 다른 두 견본의 이미지만 맞바꿔도 검사가 실패하는지 확인한다. 색 평균만으로 무늬 모양까지 식별할 수는 없다.
+
+## 익명 배부
+
+한 번만 짝을 만들고 아래처럼 [검토 사본](packets.py)을 준비한다. 정식 촬영 폴더 pictures와 익명 사본이 모두 남아 있는 reviewing 단계에서만 사용한다. D는 출력된 새 폴더다.
+
+```bash
+./with-env python3 runs/0006/checks/packets.py "$pictures"
+```
+
+- 촬영 당시 구현 세 파일과 익명 사본의 해시를 대조한다. 32장이 각 방문에서 얻은 화면과 같은지, 두 시점에 받은 TXT 32개가 그 방문과 맞는지 확인한다.
+- [배정표](../frozen/bench/schedule.py)에 따라 첫 사용자는 한 사이트와 한 폭의 문답, 수령자는 실제 한 파일과 원래 이름, 비교 관찰자는 그림 한 장을 받는다. [제시 검사](present.mjs)는 원본과 제시 화면 양쪽 그림, 좌우를 뒤집거나 반복한 경우의 해시를 확인한다. 기술 검토자는 그 쌍의 의뢰와 익명 코드 두 개만 받는다.
+
+각 번호는 독립 대화다. 운영자는 해당하는 한 명령과 조작법만 전한다. 완료 통지 전에 응답을 열지 않는다.
+
+```bash
+./with-env node research/first-use.mjs "$D/u01"
+./with-env python3 -u -m research.show "$D/v01"
+./with-env python3 -u runs/0006/checks/note.py "$D/n01"
+```
+
+[완료 기록](finished.py)은 통지받은 번호만 명시적으로 적는다. 아래는 u01 한 건의 예다.
+
+```bash
+./with-env python3 runs/0006/checks/finished.py take "$D" u01
+./with-env python3 runs/0006/checks/finished.py check "$D" u01
+./with-env node runs/0006/checks/revisit.mjs "$D"/u01/visit-*
+```
+
+[재현](revisit.mjs)은 첫 사용에만 실행한다. 원래 조작을 별도 방문에서 재생해 단계와 화면, 받기 직전의 선택·표시, 파일을 부른 대상과 두 시점에 실제 도착한 파일을 대조한다. [그림 차이](../../../research/paint.mjs)는 바이트가 다른 PNG의 각 채널 최대 차이, 해당 픽셀 수와 범위를 남긴다. 시험 중 한 장의 무늬에서 한 픽셀이 최대 6만큼 달라진 적도 있다. SHA가 다르면 원래 그림에서 확인한다. 일치나 차이 자체를 응답 점수로 쓰지 않는다.

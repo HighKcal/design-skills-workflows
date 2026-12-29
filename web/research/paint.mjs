@@ -50,7 +50,22 @@ export async function paintExtent(page, locator, levels=[]) {
       n>(i?levels[i-1]:1) && n<=255)) throw Error('Use ascending byte levels in 2..255')
   const {status,normal,hidden}=await sample(page,locator,false)
   if(status!=='pixels-changed')return {status}
-  const data=await page.evaluate(async ({images,levels})=>{
+  const data=await difference(page,normal,hidden,levels)
+  if(!data?.count)return {status:'inconclusive'}
+  const {peak,...area}=data
+  return {status,...area}
+}
+
+// Compare original and replay PNGs with the same decoding and extent calculation.
+// Coordinates are CSS pixels at the page size. Count always refers to decoded pixels.
+export async function replayDifference(page,original,replay){
+  const data=await difference(page,original,replay,[])
+  if(data===null)throw Error('The frame dimensions differ')
+  return data
+}
+
+async function difference(page,normal,hidden,levels){
+  return page.evaluate(async ({images,levels})=>{
     const loaded=await Promise.all(images.map(async source=>{
       const image=new Image()
       image.src='data:image/png;base64,'+source
@@ -69,10 +84,12 @@ export async function paintExtent(page, locator, levels=[]) {
       return context.getImageData(0,0,width,height).data
     })
     const ranges=[1,...levels].map(min=>({min,left:width,right:-1,top:height,bottom:-1,count:0}))
+    let peak=0
     for(let index=0;index<a.length;index+=4){
       const d=Math.max(Math.abs(a[index]-b[index]),Math.abs(a[index+1]-b[index+1]),
         Math.abs(a[index+2]-b[index+2]),Math.abs(a[index+3]-b[index+3]))
       if(!d)continue
+      if(d>peak)peak=d
       const p=index/4,x=p%width,y=Math.floor(p/width)
       for(const r of ranges){
         if(d<r.min)break
@@ -83,14 +100,13 @@ export async function paintExtent(page, locator, levels=[]) {
         r.count++
       }
     }
-    if(!ranges[0].count)return null
+    if(!ranges[0].count)return {count:0,peak:0}
     const scaleX=width/innerWidth,scaleY=height/innerHeight
     const extent=({left,right,top,bottom,count})=>count?{
       left:left/scaleX,top:top/scaleY,width:(right-left+1)/scaleX,
       height:(bottom-top+1)/scaleY,bottom:(bottom+1)/scaleY,count}:null
-    const data={...extent(ranges[0]),scaleX,scaleY}
+    const data={...extent(ranges[0]),scaleX,scaleY,peak}
     if(levels.length)data.levels=ranges.slice(1).map(r=>({min:r.min,extent:extent(r)}))
     return data
   },{images:[normal.toString('base64'),hidden.toString('base64')],levels})
-  return data?{status,...data}:{status:'inconclusive'}
 }
