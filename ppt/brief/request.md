@@ -1,11 +1,19 @@
-# 폴짝!
+# Coppia
 
-동네 장난감 극장에서 가족과 1분 동안 진행할 놀이입니다. 관객은 깡통 개구리 사진관에 왔고, 보이는 대로 먼저 손가락으로 세어 볼 겁니다. 별다른 놀이 규칙은 듣지 않았습니다. 저희가 만든 표지와 두 번째 장, 마지막 장 사이에 **세 번째 장**을 디자인해 주세요. 완성본은 16:9로 총 네 장인 편집 가능한 한국어 PowerPoint입니다.
+We are pitching a breakfast service to the manager of the Pier Pavilion. She knows she has 48 guests. She will open the file on a laptop without a presenter. Please design **the third slide** of a four-slide editable PowerPoint in English. Our cover, the commission on slide two and the order on slide four are already set.
 
-방금 같이 센 손님이 셋이었지요. 가운데 장은 그중 초록이 한 마리가 딱 한 번 뛰는 동안 찍은 사진입니다. 처음 웅크린 모습, 공중에 뜬 모습, 착지해서 다시 웅크린 모습이 차례대로 찍혔습니다. 그 사이에 다른 점프나 다른 손님은 없습니다. 이번엔 사진 세 장입니다.
+Let this page feel like the spread she would tear out of an Italian ceramics catalogue. The way the pieces sit on the page should make our stocktake feel as distinctive as the ware. She needs to be able to check the last order herself.
 
-**그림책 한 장이 무대에서 살아나는 듯한 순간**이 필요합니다. 사진기가 낸 소리와 개구리의 움직임이 정지 화면에서도 느껴졌으면 해요. 아이가 눈으로 먼저 놀이를 알아차릴 여유를 주세요. 이어지는 손뼉 놀이는 진행자가 다섯 사진을 차례로 짚습니다. 마지막까지 한 작품으로 보이면 좋겠습니다.
+The commission is for 48 breakfast settings, all on the table at once. Each takes one cup and one saucer. The storeroom holds 48 individual pieces, comprising 28 cups and 20 saucers. All are usable. Any cup goes with any saucer. The supplier can send any quantity of either item. Buy only the missing pieces.
 
-- 이 장의 주인공은 제공한 `frogs.png`의 초록이입니다. 웅크린 두 순간과 뛰는 한순간을 원본에서 잘라, 각각 따로 편집할 수 있는 사진 세 개로 써 주세요. 처음과 끝은 같은 웅크린 사진을 다시 씁니다. 한 번의 점프를 찍은 순서대로 읽을 수 있어야 합니다. 사진 자르기와 배치, 크기, 기울기는 자유입니다.
-- 3장에 보일 원고는 **‘찰칵’ 세 번과 ‘폴짝!’ 한 번**이 전부입니다. 본문과 독립된 제목은 필요 없습니다. 소리 하나씩 따로 고칠 수 있게 해 주세요. 그림에 글을 굽지 말고 배경, 서체 크기와 색, 위치는 자유롭게 써 주세요. 다른 그림이나 도형, 동작 효과와 음향은 넣지 마세요.
-- 글꼴은 전 장 공통 Bagel Fat One입니다. 공통 코드가 1·2·4장과 대사, 출처를 넣습니다. 다른 장과 발표자 노트, 파일 순서는 유지해 주세요. 장난감과 사건은 이 무대를 위해 만든 가상의 설정입니다.
+Use this approved copy once each on the third slide. Keep all words and numbers editable. You may adjust case, spacing, breaks, placement and grouping. No other text is needed on the page.
+
+- 48 pieces in stock
+- 28 cups
+- 20 saucers
+- 20 settings ready
+- 8 cups left over
+
+Use the supplied porcelain images. Show at least one cup and one saucer. You have a photograph of a setting in `set.png` and the two separate objects in `two.png`. You can repeat, crop, size or tilt these pictures. Each picture must remain editable. Choose the composition and the colours. Use Barlow Condensed, the same family as the rest of the deck. Leave out extra illustrations, drawn shapes, audio and animation.
+
+Our production file supplies slides 1, 2 and 4, as well as all the notes and sources. Keep the other slides, notes and page order intact. This is a fictional commission. Both images are AI illustrations of the proposed product.

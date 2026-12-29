@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0028",
+  "inputs": {
+    "brief": "8bd1077913f8179b81046ee995af592595a9058ddd3b8b3e4f25397ff1c0afb0",
+    "bench": "68e4ff25f6808cac1fff1c21b74c32e76e4794f30efd9e6d1ed74fd961c2d791",
+    "draft": "102fca32f67487ae5f4c3a746e33a3723b3a2919cd34452439ee27ff798169eb",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-29T02:43:12.699696+00:00",
+  "preview": "aa07e737ed2b4f2e2dbd1286f132c319979d5a57c0f1484f8b4fd7b928c9e5a3",
+  "outputs": {
+    "after/out": "ec4e86fa060f504985bacf7df855f72053ffa876862af0be1c1ca88815168db3",
+    "after/views": "17c92494a88a14712dfbbf18a93defc493fd26dfc7dc5e0a86baa5ce2492099b",
+    "before/out": "92aca1fa0d57c603a9e9e856b276f41941fa3063f12ffaa0eee0355b6f84700a",
+    "before/views": "492f284633dc703669433dbf55a92f2d5bcbd2801852c28923f0d5755c47455d",
+    "pair": "ba7a8133661abbdfac2e9ac7dce79be0db7beafe8a50cccb902056de5ac0a1ac"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "825a487dfe545ad510417d7e2a853025642689595d229076cd21799d0a0c32f0",
+  "decision": "hold",
+  "reason": "후보 A의 양끝을 짚는 손짓은 전환 본보기로 함께 꼽혔다. 실제 상영은 두 명이 제각기 첫 작품을 골라 회차 우세 없이 보류 · runs/0028/decision.md",
+  "next": "0028에 보존한 원고를 확인한 다음 사전 고정한 영어 의뢰 Coppia로 전환하고 0029와 0030에 똑같이 적용한다.",
+  "ended": "2026-12-29T02:52:46.737024+00:00"
+}
