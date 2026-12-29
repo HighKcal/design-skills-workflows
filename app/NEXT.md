@@ -1,14 +1,17 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-29 08:42 UTC · `app/` · 0012 뒤 두 창 예시 완료
+2026-12-29 08:43 UTC · `app/` · 0012 뒤 두 창 예시 완료
 
 사용자 요청에 따라 연구를 재개했다. [0011 귤등](runs/0011/result.md)과 [0012 한 칸의 도시](runs/0012/result.md) 모두 `closed / hold`다. [여섯 번째 후보의 판정](research/iterations.md#두-의뢰를-마친-뒤)은 보류, 현재 기준은 제작 스킬 미사용이다. 자동 호출과 실제 사용자 선호는 미검증이다. 새 실험을 시작하기 전까지 `lab.py status`의 다음 행동은 이미 끝낸 진단을 가리킨다.
 
-**첫 실행.** 루트 공통 규칙·담당 변경과 [지시문 v2.21](App_Design_Workflow.txt)을 확인한 뒤 `app/`에서 실행한다. 동결 회차와 마감한 배정은 그대로 둔다.
+[현재 후보](draft/design-app-flows/SKILL.md)의 지문은 `d3352b93a3465846bd7d434bf637fce0223982c89d03723eddd49f69a743fc0b`이다. `c877209`의 예시는 원격 반영했다. 인수인계 머리말을 줄이면서 빠뜨린 후보 지문을 복구했다. `.local/side-alley/checkheader`에서 실제 문서를 쓰는 회귀 시험을 추가해 Python 188개와 두 회차 동결본 대조를 통과했다.
+
+**첫 실행.** 루트 공통 규칙·담당 변경과 [지시문 v2.22](App_Design_Workflow.txt)을 확인한 뒤 `app/`에서 실행한다. 동결 회차와 마감한 배정은 그대로 둔다.
 
 ```bash
 python3 -B lab.py status
 python3 -B -m research.checkpoint --frozen 0012
+python3 -B -m unittest tests.test_checkpoint
 bash research/env.sh qt -m unittest tests.qt_hankan_test
 ```
 
