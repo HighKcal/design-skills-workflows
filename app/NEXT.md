@@ -1,13 +1,15 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-29 00:18 UTC · `app/` · 사용자 요청으로 재개, 0010 종료 뒤 별도 진단
+2026-12-29 00:33 UTC · `app/` · 사용자 요청으로 재개, 0010 종료 뒤 별도 진단
 
 이전 종료 기록은 `53ade03`이다. 0009와 0010은 모두 `closed / hold`다. [다섯 번째 후보](draft/design-app-flows/SKILL.md) `91cf041`의 두 의뢰를 끝냈다. 기준은 제작 스킬 미사용으로 유지하며 후보를 승격하거나 내보내지 않았다. 0011은 시작하지 않았다.
 
 - 재개 시 `app/` 변경 없음. 0010 동결 지문, 0009·0010 공개 기록, Python 시험 150개를 확인했다. [지시문 v2.11](App_Design_Workflow.txt)에 첫 접촉점의 반복과 의도한 다음 입력을 분리해 넣었다.
-- [캠핑 앱](examples/overnight/README.md)의 [금요일·일요일 해제](research/return-taps.md) 보정 완료. 엔진마다 재탭 96회 중 일요일 기록까지 빠지는 경우 15→0, 직접 해제·취소 각 32회 성공. [배치](research/cases/pack-places.mjs) 833곳, Chromium 확대 120상태, 웹 시험 185개와 기존 조작 시나리오 통과. 이전 파일의 시간 대조 중 Chromium 첫 저장소 누락은 실패로 남겼다. AI 8명의 16회 판단과 실제 입력을 대조했다. iPhone, 실제 사용자와 VoiceOver는 확인하지 않았다.
-- 로컬 `.local/lamplight/`에 `previous.html`(`20e0bd4`), `bounds`·`slip`·`tag2`·`tag6` 비교, `votes1`·`votes6` 예측 재생, `tag7`의 회귀와 `tag15` 최종 사본(`c9609a74`), `pack-a`·`pack-final`·`pack-last`, `rapid-a` 중단과 `rapid-b/e` 대조를 보관했다. `geos1`은 글자 확대 실패로 폐기했다. `.local/{cove-tick,sparrow-cairn,fircape-*}/` 독립 검토를 마쳤다.
-- 다음은 종이 눈꽃의 **되돌릴 위치와 같은 곳의 역할 교체**다. `.local/lamplight/ready2/`에서 0010 B2의 다시 접기를 누른 채 Escape로 접고 마우스를 놓으면 오림이 사라지는 현상을 양쪽 엔진·두 폭·동작 줄이기 두 조건에서 확인했다. 직후 Enter와 Ctrl+Z는 서로 달랐다. 첫 획 직후 Chromium 클릭 누락은 `initial.mjs` 실패와 재시도를 분리했다. `.local/{birch-click,seam-larch,opal-sedge,velvet-frame}/notes.md`를 독립 검산한다. 작은 원이 앞의 홈도 가리킨 반례를 포함한다. `.local/{atlas-spar,lake-manor}/notes.md`에서 일반 설계 근거를 따로 대조한다. 검증 전의 조사 메모다.
+- `512cc11` [캠핑 앱](examples/overnight/README.md)의 [금요일·일요일 해제](research/return-taps.md) 보정 완료. 엔진마다 재탭 96회 중 일요일 기록까지 빠지는 경우 15→0, 직접 해제·취소 각 32회 성공. [배치](research/cases/pack-places.mjs) 833곳, Chromium 확대 120상태, 웹 시험 185개와 기존 조작 시나리오 통과. 이전 파일의 시간 대조 중 Chromium 첫 저장소 누락은 실패로 남겼다. AI 8명의 16회 판단과 실제 입력을 대조했다. iPhone, 실제 사용자와 VoiceOver는 확인하지 않았다.
+- 로컬 `.local/lamplight/`에 `previous.html`(`20e0bd4`), `bounds`·`slip`·`tag2`·`tag6` 비교, `votes1`·`votes6` 예측 재생, `tag7`의 회귀와 `tag15` 최종 사본(`c9609a74`), `pack-a`·`pack-final`, `rapid-a` 중단과 `rapid-b/e` 대조를 보관했다. `geos1`은 글자 확대 실패로 폐기했다. `.local/{cove-tick,sparrow-cairn,fircape-*}/` 독립 검토를 마쳤다.
+- [획 직후 첫 탭](research/touch.md#선을-그은-직후-다른-단추를-눌렀을-때) 대조 완료. `.local/whittling/after1.jsonl` 96건, `after2.jsonl` 120건은 단순 그림판이다. Chromium의 V 끝·25px 직후에 첫 탭이 도착해도 클릭은 없었다. 이동 중 기본 동작을 막은 조건에서는 있었다. `sweep1` 24건은 0010 B2 사본에 입력 수신기를 달리한 것이다. WebKit에서 두 환경의 정상 종료 경로는 모두 클릭이 왔다. 실제 기기 손가락 속도나 구현 내부 원인은 미확인이다.
+- 현재 과제는 종이 눈꽃의 **되돌릴 위치와 같은 곳의 역할 교체**다. `.local/lamplight/ready2/`에서 0010 B2의 다시 접기를 누른 채 Escape로 접고 마우스를 놓으면 오림이 사라지는 현상을 양쪽 엔진·두 폭·동작 줄이기 두 조건에서 확인했다. 직후 Enter와 Ctrl+Z는 서로 달랐다. 첫 획 직후 Chromium 클릭 누락은 `initial.mjs` 실패와 재시도를 분리했다. `.local/{birch-click,seam-larch,opal-sedge,velvet-frame}/notes.md`를 대조 중이다. 작은 원이 앞의 홈도 가리킨 반례를 재현했다. `.local/{atlas-spar,lake-manor,spruce-ember}/notes.md`에서 일반 설계 근거를 따로 대조한다. 검증 전의 조사 메모다.
+- `.local/whittling/`에 `original.html`과 `gold.html` 사본, `beam`…`beam4` 빗금 표시, `rest`은 누른 채 미리보기 시안이다. `look1`에서 펼침 도구와 확대 글자 겹침을 발견했다. `look2…4`와 `story0`에서 보정했다. `bash research/env.sh node .local/whittling/story.mjs 새영문폴더`로 360×760의 12장면을 재생할 수 있다. 똑같이 오려진 접은 종이와 순서에 따라 다른 복원, 미리 보는 동안 그대로인 기록을 대조했다. 다음은 첫눈 예측과 계속 작업할 때의 비용을 나눠 검토하고 실제 터치로 확인하는 것이다. 공개 재현은 [기존 사례](research/cases/paper-order.mjs)에서 시작한다.
 
 ## 다시 시작할 때
 
