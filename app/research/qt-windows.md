@@ -150,3 +150,26 @@ bash research/env.sh qt -m unittest tests.qt_cadence_test
 | B로 교체 | 1 → 12 | A1B2 |
 
 독립 모형은 offscreen에서 같은 두 좌표, 상대 시간표시와 창 이벤트 순서, 두 창의 전후와 교체 도중 PNG 6장이 모두 같았다. [재현 검사](../tests/qt_cadence_test.py)는 이를 QTest와 전용 X11에서 다시 대조한다. X11에서는 창에 들어온 두 번의 누름과 더블클릭을 확인하고, 원래와 교체한 경우의 두 관객 장이 각각 일치한 뒤 마지막 한 장만 달라지는지 확인했다. 실제 제품에서는 수신자별 결과를 구별하는 후속 동작을 고르거나 별도 실행에서 해당 동작을 기록한다. 어떤 명령을 받은 것인지 끝까지 구분하지 못하면 미확인으로 남긴다.
+
+## 문구가 같을 때 실행 취소는 누구의 것일까
+
+[작은 접수대](../tests/fixtures/DeskHistory.qml)에서 직원이 좌석을 바꾸면 안내 창에 손님의 이름과 배정이 즉시 반영된다. Mina는 Desk 2, Owen은 Desk 24, Nora는 Desk 2, Leon은 Desk 18이다. Ella는 아직 자리가 없다.
+
+Mina에게 숫자 4를 입력하고 Owen을 누른다. 직원 창도 안내 창도 아래 네 가지 구현이 같은 그림을 보인다. **Owen의 칸에서 Ctrl+Z**를 누른다. 칸을 재사용한 첫 구현만 Mina의 원래 자리인 Desk 2를 Owen에게 적어 버린다. 새 자리 숫자 8까지 입력한 뒤 한 번 취소해도 두 자리 48이 함께 사라졌다. 다시 실행하면 모두 248이어서 마지막 그림만 비교하면 놓친다.
+
+| 손님을 바꿀 때 | Owen에서 취소 | Mina의 값을 지우고 빈 Ella에서 취소 | Mina에 4를 붙이고 Leon을 거쳐 Mina에서 취소 |
+|---|---|---|---|
+| 같은 칸에 새 값 대입 | 2 | 2 | 24 |
+| 빈 값 대입 후 새 값 대입 | 24 | 2 | 24 |
+| 손님이 달라지면 입력칸 재생성 | 24 | 미배정 | 24 |
+| 사람별로 칸 유지 | 24 | 미배정 | 2 |
+
+표의 숫자는 Desk 뒤의 값이다. 새 칸을 만들면 돌아왔을 때 그 사람의 이전 취소 기록도 사라진다. 사람별로 보관한 안은 다섯 칸을 따로 유지했다. 고정 명단이므로 자리 번호로 손님을 구별할 수 있었다. 정렬되는 목록이나 수천 개의 항목에서 수명과 비용은 별도 설계가 필요하다.
+
+[Qt TextInput의 canUndo와 canRedo](https://doc.qt.io/qt-6/qml-qtquick-textinput.html#canUndo-prop)는 가능한 동작을 알려 준다. [Qt 6.12.1의 setText](https://github.com/qt/qtdeclarative/blob/v6.12.1/src/quick/items/qquicktextinput.cpp#L120-L129)는 같은 문자열이면 바로 반환하고, 다른 값에서 호출하는 [internalSetText](https://github.com/qt/qtdeclarative/blob/v6.12.1/src/quick/items/qquicktextinput.cpp#L3601-L3612)는 이력을 지운다. 이 동작을 다른 버전이나 컨트롤에서 보장한다고 가정하지 않는다. 값을 대입한 순간과 사용자의 편집도 [textEdited 신호](https://doc.qt.io/qt-6/qml-qtquick-textinput.html#textEdited-signal)에서 구별한다.
+
+```bash
+bash research/env.sh qt -m unittest -v tests.qt_history_test
+```
+
+[시험](../tests/qt_history_test.py)은 Linux offscreen·Basic에서 QTest 클릭과 키를 보낸다. Mina에게 4를 붙이고 취소한 다음 같은 자리의 Nora에게서 다시 실행하는 순서도 포함한다. 재사용한 첫 구현에서만 Nora가 24로 바뀌었다. 같은 손님의 재선택과 다른 값의 Leon이 유지되는지, 원래 사람과 안내 창이 어떻게 남았는지 대조한다. 248의 첫 취소를 끝점으로 삼은 재실행은 도중에 창을 읽지 않고 관객 창 교체도 관찰하지 않는다. 앞의 실패를 그대로 재현해야 시험을 통과한다. 실제 입력기나 물리 키보드 시험은 아니다.

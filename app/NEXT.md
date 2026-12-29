@@ -1,6 +1,6 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-29 06:38 UTC · `app/` · 0012를 마치고 별도 진단부터
+2026-12-29 07:00 UTC · `app/` · 0012 뒤 별도 대조 중
 
 사용자가 이전 종료 후 이 대화에 직접 재개를 요청했다. [0012 한 칸의 도시](runs/0012/result.md)와 [0011 귤등](runs/0011/result.md)은 모두 `closed / hold`다. 비교 기준은 제작 스킬 미사용이다. [여섯 번째 후보](draft/design-app-flows/SKILL.md) `3e4e1a3` 지문 `d3352b93a3465846bd7d434bf637fce0223982c89d03723eddd49f69a743fc0b`은 두 의뢰에 같은 채로 제공했다. [고정 조건과 판단](research/iterations.md#두-의뢰를-마친-뒤)을 확인한다. 자동 호출이나 실제 사람의 선호를 검증한 것은 아니다.
 
@@ -13,7 +13,21 @@ python3 -B -m research.archive 0012 --rebuild
 python3 -B -m unittest tests.test_forum
 ```
 
-**첫 연구 위치.** [두 창 검산](research/forum.md)과 후보 2의 `.local/brass-arbor/notes.md`·`final-history`. 서로 다른 사람의 이름이나 소속이 같아졌을 때 같은 칸에서 실행 취소하면 어느 사람의 값이 돌아오는지 독립된 모형부터 대조한다. 기존 실행에서는 후보 2가 이력을 분리했다. 다른 작품은 별도 재현이 필요하다. 단독 변형 선택자는 빈 장으로 나갔다. 실제 글자까지 지우지 않고 보이는 내용이 있는지 검증할 방법, 순서대로 보낼 때의 수고와 건너뛸 때의 수고, 제시 위치에 쏠린 선호를 따로 연구한다. 후속 보정과 절차 개정은 원래 비교와 구분한다.
+**재개 위치.** [두 창 검산](research/forum.md) 뒤 별도 실험이다. `.local/desk-second/`의 `h2.md`처럼 기록 절차를 고쳐 네 작품을 새로 검증 중이다. `h2a1`과 `h2a2`가 각각 A1→B1, A2→B2를 순차 녹화한다. `a1,a2,b1,b2`는 `after/out/01,02`와 `before/out/01,02`다. 폴더 안 `runs.jsonl`이 작품당 256건인지, 실행이 끝났는지부터 확인한다. 로컬 작업 중인 `research/cases/forum_history.py`와 `tests/test_forum_history.py`에서 경로와 검산을 확인한다. 아래 예시는 a1이다. 판독에서 다른 사람의 값이 들어가거나 화면 차이가 남으면 종료 코드 1이다.
+
+```bash
+d=.local/desk-second
+wc -l "$d"/h2/*/runs.jsonl
+python3 -B -m research.cases.forum_history audit runs/0012/after/out/01/Main.qml "$d/h2/a1"
+```
+
+**진행 중.** `.local/desk-second/flow.md`로 별도 진행 시제품을 `.local/pine-satin`과 `.local/canal-chalk`에 위임했다. 먼저 두 폴더의 `notes.md` 및 활동 상태부터 확인한다. 새 회차로 다루지 않는다. `.local/{rattan-clip,hazel-mill,turnip-deck}/`에 공개 사례, Microsoft 설계, 다국어 바탕 문자 확인 경로가 있다. 순서대로 교대할 때와 건너뛸 때의 수고, 빈 장과 정상 글자를 구별한다. `.local/glade-lake/notes.md`의 조작 순서와 재제시 순서 대조도 별개다.
+
+## 0012 뒤의 별도 진단
+
+- 0012 공개 코드와 선정 화면 `749fa10` 원격 반영. 원래 판정은 보존한다.
+- [접수대](research/qt-windows.md#문구가-같을-때-실행-취소는-누구의-것일까)와 [지시문 v2.18](App_Design_Workflow.txt). `.local/walnut-arc/notes.md`·`evidence/`의 48경로·중간 관찰 없는 32회와 `.local/desk-second/independent1` 재검산 완료. `deskvisual`·`fixture/`에서 새 접수대의 248이 2와 24로 각각 돌아가는 두 창을 확인했다. `f1` 세 시험과 `qfull1` Qt 전체 29개 통과.
+- 포럼 사전 진단 `.local/desk-second/`의 `plan.md`·`p0…2` 48회. `hist.md`와 `series.py`로 `h1` 160건씩, `addendum.md`의 32건 추가는 `away.py`와 `mix.py`가 각각 두 작품을 맡는다. `original.py`가 당시 코드다. A1에서 04를 띄운 채 같은 사람으로 돌아오면 다음 순서가 다르고 A2 큰 창 클릭 한 쌍에서는 2×28px 커서가 달랐다. `.local/river-stone/notes.md`의 반례 때문에 기존 녹화는 보존하고 종료 상태·지문·화면 차이 판독과 대기 경로를 보강했다. `t3` 단위 시험 21개 통과.
 
 ## 완료한 0012
 
