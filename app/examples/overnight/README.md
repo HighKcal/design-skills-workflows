@@ -29,13 +29,21 @@
 
 선택된 요일의 안쪽 초점선은 양쪽이 종이색인데도 어두운 바탕용 색이 남아 2.21:1이었다. [초점선의 인접 색](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html#relationship-with-focus-visible)에 따라 선택 상태에서 진한 파랑을 쓴다. Chromium 강제 색상 모의 화면은 첫 Tab 전후가 같았다. 선택은 밑줄로, 초점은 점선으로 분리했다. [입력과 초점 검사](../../tests/overnight.test.mjs)로 두 엔진의 실제 체크와 재개 값, 요일의 초점선 안팎 5개 상태, Chromium의 강제 색상 전환을 확인한다.
 
+## 폴대만 빼고 싶을 때
+
+금요일에 네 물건을 모두 챙긴다. 일요일에 본체와 고무망치만 확인한다. 금요일로 돌아와 폴대를 빼면 일요일의 두 기록은 남는다. 고무망치를 빼려면 양쪽 기록을 함께 풀지 먼저 묻는다. 같은 가방에서 **이 가방 모두 해제**를 누르면 아래처럼 물건마다 바뀔 요일이 보인다.
+
+![가로 창에서 텐트 가방의 본체와 고무망치는 금요일과 일요일, 폴대와 말뚝은 금요일만 바뀐다](side.png)
+
+처음 누른 곳에 해제가 뜨면 한 번 더 짚는 것만으로 두 날의 기록이 사라질 수 있다. 넓은 가로 창에서는 확인창을 풍경 위로 옮겼다. 세로에서는 누른 곳에서 떨어진 쪽에 두 선택지를 함께 둔다. 글이 길면 설명 부분을 따로 넘길 수 있다. [다시 누른 자리와 짐별 요일을 비교한 기록](../../research/return-taps.md)에 대안과 한계를 남겼다.
+
 ## 실행과 검사
 
 HTML 하나를 브라우저에 열면 된다. [두 그림과 조작을 재현하는 검사](../../research/cases/overnight.mjs)는 `app/`에서 실행한다. 처음에는 [브라우저 환경](../../research/README.md)을 준비하고 출력은 새 폴더를 쓴다.
 
 ```bash
 bash research/env.sh setup
-bash research/env.sh node --test tests/overnight.test.mjs
+bash research/env.sh node --test tests/overnight.test.mjs tests/packing.test.mjs
 bash research/env.sh node research/cases/overnight.mjs .local/overnight-check
 ```
 

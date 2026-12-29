@@ -107,6 +107,7 @@ body[data-phase="1"] #sky .shade{fill:#923d32}
 #checklist{padding:6px var(--space) calc(env(safe-area-inset-bottom) + 13px)}
 #bagTitle{display:none}
 #items{display:flex;flex-direction:column;min-height:clamp(224px,33vh,294px)}
+#checklist button{scroll-margin-block:6px}
 #items button{
   width:100%;text-align:left;justify-content:start;min-height:clamp(56px,8.25vh,74px);
   display:grid;grid-template-columns:43px minmax(0,1fr) auto 31px;
@@ -146,17 +147,77 @@ body[data-phase="1"] #sky .shade{fill:#923d32}
 #empty h3{font-size:1.1rem}
 #empty p{font-size:.941rem;color:var(--soft);max-width:17em}
 .warning{font-size:.9rem;line-height:1.5;color:#993613;padding:10px}
-dialog{box-sizing:border-box;color:var(--ink);padding:22px;border:none;border-radius:20px;background:var(--paper);max-width:min(92%,390px);max-height:85vh;max-height:85dvh;width:100%;margin:auto}
+dialog{
+  position:fixed;inset:0;margin:auto;padding:0;border:0;width:min(92%,390px);
+  max-width:none;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);
+  color:var(--ink);background:var(--paper);border-radius:18px;box-shadow:0 10px 36px #0c201e38;
+  overflow:auto;overscroll-behavior:contain;
+}
+dialog[open]{display:flex;flex-direction:column}
+dialog.zoom #choices{padding:9px 10px;gap:10px}
+dialog.zoom #receipt{margin:6px 7px;padding:3px 4px}
+dialog.zoom #choices button{min-height:44px;padding:2px}
+dialog.zoom #removing .picture{display:none}
+dialog.zoom #removing.split li{grid-template-columns:minmax(0,1fr) auto}
+dialog.zoom #why.solo{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;
+  border-top:1px dashed #b3baa8;margin-top:7px;padding-top:5px;
+}
+dialog.zoom #why.solo > *{margin:0;padding:0;border:0}
 dialog::backdrop{background:rgba(13,34,28,.62)}
-#question{font-size:1.34rem;font-weight:800;line-height:1.43}
-#why{font-size:1rem;margin:9px auto 10px;color:var(--soft)}
-#removing{list-style:none;display:flex;flex-wrap:wrap;gap:5px 12px;margin-bottom:20px}
-#removing li{font-size:.95rem;font-weight:650}
-#removing li::before{content:"− ";color:#b13512;font-weight:700}
-#choices{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr);gap:10px}
-#choices button{background:#e1e6d6;border-radius:12px;font-weight:700;min-height:52px;padding:6px}
+#receipt{margin:10px 9px 0;padding:8px 11px 0;overflow:auto;overscroll-behavior:contain;border-radius:6px}
+#receipt:focus-visible{outline:3px solid #005fb7;outline-offset:2px}
+#stub{font-weight:700;color:var(--mark);font-size:.875rem;margin-bottom:5px}
+#question{font-size:1.35rem;font-weight:800;line-height:1.3}
+#consequence{margin:9px auto 3px;color:var(--soft);line-height:1.43}
+#removing{
+  list-style:none;display:flex;flex-wrap:wrap;gap:6px 19px;
+  border-top:1px dashed #b3baa8;padding-top:10px;margin-top:12px;
+}
+#removing li{display:flex;align-items:center;gap:7px;font-weight:660;min-width:0}
+#removing .picture{flex:none;width:34px;height:34px}
+#choices{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:17px 19px 19px;flex:none}
+#choices button{background:#e1e6d6;border-radius:12px;font-weight:720;min-height:51px;padding:5px}
 #choices #yes{color:white;background:#a5381a}
 #choices #yes:active{background:#762412}
+dialog.reverse{flex-direction:column-reverse}
+dialog.reverse #choices{padding-bottom:10px}
+dialog.reverse #receipt{margin-block:0 10px;padding-block:6px}
+@media (max-height:460px){
+  #receipt{padding:4px 7px 0}
+  #choices{padding:10px 16px}
+  #choices button{min-height:46px}
+  #removing{margin-top:8px;padding-top:6px}
+  #removing .picture{width:28px;height:28px}
+  dialog.reverse #receipt{padding-block:0 3px}
+}
+#removing.split{display:grid;grid-template-columns:1fr}
+#removing.split li{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.05fr)}
+#removing small{position:relative;font-size:.89rem;font-weight:540;color:var(--soft);text-align:right}
+#removing .both{font-weight:760;color:#92381c}
+#receipt{container-type:inline-size}
+#removing .short{display:none}
+@container (width < 14em) {
+  #removing.split li{grid-template-columns:1fr auto;line-height:1.33}
+  #consequence{line-height:1.33}
+  #removing.split{gap:3px 12px}
+  #question{font-size:1.23rem}
+  #removing.split .picture{display:none}
+  #removing .full{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+  #removing .short{display:inline}
+  #removing.split li+li{padding-top:4px;border-top:1px solid #dedbc9}
+  #removing{gap:4px 12px}
+}
+/* Page zoom can leave room for just one line above the buttons. */
+dialog.zoom{container-type:inline-size}
+@container (width < 7em) {
+  #removing.split li{display:flex;flex-direction:column;align-items:start;gap:0}
+  dialog.zoom #choices{gap:4px;padding:4px}
+  dialog.zoom #choices button{line-height:1.2}
+}
+dialog.zoom.compact #choices{padding-block:2px}
+dialog.zoom.compact #choices button{line-height:1.18}
+dialog.zoom.compact #receipt{margin-block:2px;padding-block:1px}
 html:has(dialog[open]){overflow:hidden}
 @media (max-height:680px){
   #bags button{padding-block:9px}
@@ -462,12 +523,15 @@ html:has(dialog[open]){overflow:hidden}
 <p id="live" role="status" class="sr"></p>
 </section>
 </main>
-<dialog id="confirm" aria-labelledby="question" aria-describedby="why removing">
+<dialog id="confirm" aria-labelledby="stub question" aria-describedby="removing consequence">
+<div id="receipt" tabindex="-1" role="group" aria-labelledby="question">
+<p id="stub"></p>
 <h2 id="question"></h2>
-<p id="why"></p><ul id="removing"></ul>
+<div id="why"><ul id="removing"></ul><p id="consequence"></p></div>
+</div>
 <div id="choices">
-<button id="cancel" autofocus>그대로 두기</button>
-<button id="yes">모두 해제</button>
+<button id="cancel" autofocus>취소</button>
+<button id="yes">해제</button>
 </div>
 </dialog>
 <script>
@@ -608,7 +672,7 @@ const rows = gear[0].map((_,i) => {
     '<span class="name"></span> <span class="qty"></span>'+
     '<span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12L10 18L21 6"/></svg></span>';
   select('#items').append(row);
-  row.addEventListener('click',()=>toggle(i));
+  row.addEventListener('click',event=>toggle(i,event));
   return row;
 });
 function render() {
@@ -671,10 +735,10 @@ function choose(b) {
   state.bag[state.phase] = b;
   commit(bags[b]+' 선택');
 }
-function toggle(i) {
+function toggle(i,event) {
   const p = state.phase, b = activeBag(), bit = 1 << i;
   if (!(scope()[b] & bit)) return;
-  if (current() & bit) return remove('item',bit,rows[i]);
+  if (current() & bit) return remove('item',bit,rows[i],event);
   state.checked[p][b] |= bit;
   state.batch[p][b] &= ~bit;
   commit(gear[b][i][0]+' 체크');
@@ -686,7 +750,17 @@ function checkRest() {
   state.batch[p][b] = added;
   commit(bags[b]+' '+names(b,added).join(', ')+' 일괄 체크');
 }
-function remove(kind,bits,from) {
+function returnTo(button) {
+  button.focus({preventScroll:true});
+  const rect=button.getBoundingClientRect();
+  const v=window.visualViewport;
+  const top=v?.offsetTop||0, left=v?.offsetLeft||0;
+  if (rect.top<top || rect.bottom>top+(v?.height||innerHeight) ||
+      rect.left<left || rect.right>left+(v?.width||innerWidth)) {
+    button.scrollIntoView({block:'nearest',inline:'nearest'});
+  }
+}
+function remove(kind,bits,from,event) {
   const p = state.phase, b = activeBag();
   if (!bits || pending) return;
   const also = !p && (state.checked[1][b] & bits);
@@ -697,68 +771,175 @@ function remove(kind,bits,from) {
       state.batch[leg][b] &= ~bits;
     }
     commit(bags[b]+' '+names(b,bits).join(', ')+' 체크 해제');
-    if (kind==='undo') batch.focus({preventScroll:true});
-    else from.focus({preventScroll:true});
+    returnTo(kind==='undo'?batch:from);
   };
   if (kind!=='all' && !also) return apply();
-  pending = {from,apply};
-  select('#question').textContent = kind==='all' ? label(p)+' '+bags[b]+' 체크를 모두 풀까요?' :
-    kind==='undo' ? '일괄 체크한 '+count(bits)+'개를 취소할까요?' : '금요일 체크를 풀까요?';
-  select('#why').textContent = also ?
-    names(b,also).join(', ')+'의 일요일 확인 기록도 함께 풀려요.' :
-    p?'금요일에 챙긴 짐 기록은 그대로 남아요.':'직접 체크한 물건도 함께 풀려요. 다른 가방은 그대로예요.';
-  select('#removing').replaceChildren(...names(b,bits).map(name=>{
+  const finger=event.detail ? contact(event)[1]-(window.visualViewport?.offsetTop||0) : null;
+  pending={from,apply,finger};
+  const n=count(bits);
+  select('#stub').textContent=label(p)+' · '+bags[b];
+  select('#question').textContent=kind==='all' ? n+'개 모두 해제할까요?' :
+    kind==='undo' ? '일괄 체크 '+n+'개를 풀까요?' : '체크를 풀까요?';
+  const list=select('#removing');
+  list.replaceChildren();
+  const split=also && also!==bits;
+  rows.forEach((row,i)=>{
+    if (!(bits & (1<<i))) return;
     const li=document.createElement('li');
-    li.textContent=name;
-    return li;
-  }));
-  select('#yes').textContent = kind==='all' ? count(bits)+'개 모두 해제' : '체크 해제';
+    const name=document.createElement('span');
+    name.textContent=gear[b][i][0];
+    li.append(row.querySelector('.picture').cloneNode(true),name);
+    if (split) {
+      const days=document.createElement('small');
+      const both=also & (1<<i);
+      const full=document.createElement('span'), short=document.createElement('span');
+      full.className='full';
+      full.textContent=both?'금요일과 일요일':'금요일만';
+      short.className='short';
+      short.setAttribute('aria-hidden','true');
+      short.textContent=both?'금·일':'금';
+      days.append(full,short);
+      if (both) days.className='both';
+      li.append(days);
+    }
+    list.append(li);
+  });
+  const consequence=select('#consequence');
+  consequence.textContent=also ?
+    (split ? '일요일도 '+count(also)+'개 해제' : '일요일 확인도 함께 풀려요.') :
+    p?'금요일에 챙긴 짐 기록은 남아요.':'직접 체크한 물건도 함께 풀려요. 다른 가방은 그대로예요.';
+  list.classList.toggle('split',!!split);
+  select('#why').classList.toggle('solo',n===1);
+  if (n>1) list.before(consequence);
+  else list.after(consequence);
+  windowForQuestion();
   confirmBox.showModal();
-  select('#cancel').focus();
+  placeQuestion();
+  const receipt=select('#receipt');
+  receipt.scrollTop=0;
+  (receipt.tabIndex===0?receipt:select('#cancel')).focus({preventScroll:true});
 }
+// Keep the question inside the part of the page that is actually visible.
+// Browser magnification can pan independently of scrolling and text size.
+function windowForQuestion() {
+  const v=window.visualViewport;
+  const zoom=v && (v.width<innerWidth-1 || v.height<innerHeight-1);
+  const left=zoom?v.offsetLeft:0, top=zoom?v.offsetTop:0;
+  const width=zoom?v.width:innerWidth, height=zoom?v.height:innerHeight;
+  const style=confirmBox.style;
+  const margin=zoom?Math.min(12,height*.04):12;
+  style.inset=zoom?[top,innerWidth-left-width,innerHeight-top-height,left].map(n=>n+'px').join(' '):'';
+  style.maxHeight=zoom?(height-margin*2)+'px':'';
+  style.width=zoom?Math.min(width*.94,390)+'px':'';
+  style.transform='';
+  confirmBox.classList.remove('reverse');
+  confirmBox.classList.toggle('zoom',!!zoom);
+  confirmBox.classList.toggle('compact',height<180);
+  return {top,height,margin,zoom};
+}
+function placeQuestion() {
+  if (!pending) return;
+  const {top,height,margin,zoom}=windowForQuestion();
+  const {style}=confirmBox;
+  const intro=select('#intro').getBoundingClientRect();
+  if (!zoom && intro.right<=select('#checklist').getBoundingClientRect().left+1) {
+    // Keep the checklist in sight in the two-column layout.
+    style.width=Math.min(intro.width-36,390)+'px';
+    const box=confirmBox.getBoundingClientRect();
+    const dx=intro.left+intro.width/2-box.left-box.width/2;
+    style.transform='translateX('+dx+'px)';
+  } else {
+    const r=pending.from.getBoundingClientRect();
+    const gap=26;
+    const y=pending.finger==null ? (r.top+r.bottom)/2 : top+pending.finger;
+    const first=select('#items').getBoundingClientRect().top;
+    const above=Math.min(r.top,y)-gap;
+    const below=Math.max(r.bottom,y)+gap;
+    const before=Math.min(first-gap,above);
+    const box=confirmBox.getBoundingClientRect();
+    const action=select('#yes').getBoundingClientRect();
+    const high=top+margin-box.top;
+    const low=top+height-margin-box.bottom;
+    const flippedEdge=top+margin+action.bottom-select('#choices').getBoundingClientRect().top;
+    let dy;
+    // Prefer a position clear of every row. If the window cannot fit the
+    // choices on either side of the opener, use the end away from the tap.
+    if (high+action.bottom<=Math.min(first,above)) {
+      dy=Math.max(high,Math.min(0,before-action.bottom));
+    } else if (flippedEdge<=before) {
+      confirmBox.classList.add('reverse');
+      const edge=select('#yes').getBoundingClientRect().bottom;
+      const room=top+height-margin-confirmBox.getBoundingClientRect().bottom;
+      dy=Math.min(room,before-edge);
+    } else if (high+action.bottom<=above) dy=Math.min(0,above-action.bottom);
+    else if (low+action.top>=below) dy=Math.max(0,below-action.top);
+    else if (y>top+height/2) {
+      confirmBox.classList.add('reverse');
+      dy=top+margin-confirmBox.getBoundingClientRect().top;
+    } else dy=low;
+    style.transform='translateY('+dy+'px)';
+  }
+  const receipt=select('#receipt');
+  receipt.tabIndex=receipt.scrollHeight>receipt.clientHeight+1 ? 0 : -1;
+}
+window.addEventListener('resize',placeQuestion);
+window.visualViewport?.addEventListener('resize',placeQuestion);
+window.visualViewport?.addEventListener('scroll',placeQuestion);
+if ('ResizeObserver' in window) new ResizeObserver(placeQuestion).observe(select('#checklist'));
 function resolveQuestion(proceed,event) {
   if (!pending) return;
-  const request = pending;
-  pending = null;
+  const request=pending;
+  const face=event.detail>0 ? event.currentTarget.getBoundingClientRect() : null;
+  pending=null;
   confirmBox.close();
   if (proceed) request.apply();
-  else request.from.focus({preventScroll:true});
-  // Do not pass a second physical tap through a newly uncovered dialog position.
+  else returnTo(request.from);
+  // A quick second tap can fall through to another control. The touch end
+  // and the browser's adjusted click can have different coordinates.
+  closedAt=null;
   if (event.detail>0) {
-    closedAt = {x:event.clientX,y:event.clientY,time:performance.now()};
+    const [x,y]=contact(event);
+    closedAt={x,y,time:performance.now(),face};
   }
 }
-// A reused row may show a new item even while the same pointer is still down.
-const presses = new Map();
-let released = null;
-const checklist = select('#checklist');
-checklist.addEventListener('pointerdown',event=>{
-  if (event.button===0) presses.set(event.pointerId,state.revision);
+const presses=new Map();
+let released=null, closedAt=null;
+const controlAt=(x,y)=>document.elementFromPoint(x,y)?.closest('button');
+function matchingPress(e) {
+  return released && (e.pointerId===undefined || released.id===e.pointerId);
+}
+function contact(e) {
+  return matchingPress(e) ? [released.x,released.y] : [e.clientX,e.clientY];
+}
+document.addEventListener('pointerdown',event=>{
+  released=null;
+  if (event.button===0) presses.set(event.pointerId,{revision:state.revision,question:pending});
 },true);
 document.addEventListener('pointercancel',event=>presses.delete(event.pointerId),true);
 document.addEventListener('pointerup',event=>{
-  released = {id:event.pointerId, revision:presses.get(event.pointerId)};
+  const press=presses.get(event.pointerId);
+  released=press && {...press,id:event.pointerId,x:event.clientX,y:event.clientY};
   presses.delete(event.pointerId);
 },true);
-checklist.addEventListener('click',event=>{
+document.addEventListener('click',event=>{
   // Keyboard activation has no pointer sequence and must still be delivered.
-  if (!event.detail || !released || released.revision===undefined) return;
-  if (event.pointerId!==undefined && released.id!==event.pointerId) return;
-  const stale = released.revision!==state.revision;
-  released = null;
-  if (stale) {
+  if (!event.detail) return;
+  const stale=matchingPress(event) && (released.revision!==state.revision || released.question!==pending);
+  if (!stale && closedAt) {
+    const {x,y,time,face}=closedAt;
+    const [u,v]=contact(event);
+    // Crossing the line between two rows can still be a repeat inside
+    // the old choice. Allow a directly tapped, non-overlapping control.
+    const next=controlAt(u,v);
+    const r=next?.getBoundingClientRect();
+    const separate=r && next===event.target.closest('button') &&
+      (r.top>=face.bottom || r.bottom<=face.top || r.left>=face.right || r.right<=face.left);
+    if (performance.now()-time>=360 || Math.hypot(u-x,v-y)>=20 || separate) closedAt=null;
+  }
+  if (stale || closedAt) {
     event.preventDefault();
     event.stopImmediatePropagation();
   }
-},true);
-let closedAt = null;
-document.addEventListener('click',event=>{
-  if (!closedAt || !event.detail) return;
-  const {x,y,time}=closedAt;
-  if (performance.now()-time<360 && Math.hypot(event.clientX-x,event.clientY-y)<20) {
-    event.preventDefault();
-    event.stopImmediatePropagation();
-  } else closedAt=null;
 },true);
 document.addEventListener('keydown',event=>{
   if (event.repeat && (event.key==='Enter'||event.key===' ')) event.preventDefault();
@@ -766,8 +947,8 @@ document.addEventListener('keydown',event=>{
 phases.forEach((button,i)=>button.addEventListener('click',()=>switchTo(i)));
 tabs.forEach((button,i)=>button.addEventListener('click',()=>choose(i)));
 batch.addEventListener('click',checkRest);
-undo.addEventListener('click',()=>remove('undo',changed(),undo));
-clear.addEventListener('click',()=>remove('all',current(),clear));
+undo.addEventListener('click',event=>remove('undo',changed(),undo,event));
+clear.addEventListener('click',event=>remove('all',current(),clear,event));
 select('#yes').addEventListener('click',event=>resolveQuestion(true,event));
 select('#cancel').addEventListener('click',event=>resolveQuestion(false,event));
 confirmBox.addEventListener('cancel',event=>{event.preventDefault();resolveQuestion(false,event)});

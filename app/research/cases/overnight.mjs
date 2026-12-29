@@ -122,7 +122,8 @@ for(const [engine,lib] of Object.entries(engines)) {
     await tap('#batch');await tap(item(1));await tap(item(1));await tap('#undo');
     await checked(local.page,['텐트 폴대','텐트 말뚝']);
     await tap(night);await tap(item(1));await tap(day);await tap(item(1));
-    assert.match(await local.page.locator('#why').innerText(),/텐트 폴대.*일요일/);
+    assert.deepEqual(await local.page.locator('#removing li').allInnerTexts(),['텐트 폴대']);
+    assert.equal(await local.page.locator('#consequence').innerText(),'일요일 확인도 함께 풀려요.');
     await tap('#cancel');await tap(night);await checked(local.page,['텐트 폴대']);
     await tap(day);await tap(item(1));await tap('#yes');await tap(night);
     await checked(local.page,[],['텐트 말뚝']);

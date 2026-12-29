@@ -309,3 +309,21 @@ iPhone에서 [미리 알림 목록](https://support.apple.com/ko-kr/guide/iphone
 [NN/g의 검색어 관찰과 질문 예시](https://www.nngroup.com/articles/priming/)는 익숙하지 않은 검색어도 지시문에서 주면 그대로 쓰고, 특정 단추를 짚는 질문 자체가 조작 가능하다는 힌트가 된다고 지적한다. [과제 작성 2·3절](https://www.nngroup.com/articles/task-scenarios-usability-testing/)은 실제 의사 이름과 예약 시각처럼 필요한 조건은 유지한다. [UXbeam의 트리 테스트 그림 2와 방법](https://www.uxbeam.com/blog/leading-terms-in-tree-testing)에서 47개 버전의 최상위 용어가 겹친 과제는 평균 첫 정답률이 11.0%p 높았다. 다른 과제끼리 비교한 관찰값이라 차이 전체를 용어 탓으로 볼 수 없다. 앱의 예상 효과 크기로 옮기지 않는다.
 
 따라서 단추를 지정한 예상 질문은 의미 해석에만 사용한다. 어디를 눌러야 할지 스스로 찾는 과제는 처음 보는 별도 검토에 맡기고, 실물 이름과 필요한 값은 보존하되 한쪽 표현만 따라 한 부분을 먼저 확인한다. 앞선 검토에서 지시문의 말과 ‘아까 본 장’이 겹쳤으므로 두 순서의 성공만으로 우월하다고 결론 내리지 않았다.
+
+## 23. 다시 누른 자리와 다음에 하려던 일
+
+[캠핑 준비에서 두 날의 체크가 풀린 경우](return-taps.md)와 [접은 뒤의 되돌리기](../runs/0010/review.md#별도로-확인한-경계와-위험)를 별도로 진단했다. 두 경우 모두 화면이 바뀔 때 같은 자리에 다른 일이 온다. **같은 곳을 반복하는 것과 다음에 보이는 동작을 곧바로 쓰는 것**을 함께 시험하게 된 근거다.
+
+### 전화와 카메라에서 한 곳을 다시 누를 때
+
+- [iPhone 사용자 댓글의 네 단계](https://www.reddit.com/r/iphone/comments/1cmd1jk/comment/o6ssz70/)에서는 통화 종료가 안 된 것 같아 같은 곳을 또 눌렀더니 즐겨찾기로 발신했다고 한다. [다른 글의 첫 문단](https://www.reddit.com/r/iphone/comments/11lsugc/)에서는 상대방이 먼저 끊어 종료 자리에 나타난 번호로 발신했다. 두 번째 상황은 이쪽에서 보낸 첫 탭일 수 있다. 실제 접촉 시각과 기기의 배치는 알 수 없다. [Apple의 통합 보기](https://support.apple.com/ko-kr/126076)에서 즐겨찾기는 탭으로 연락하지만 최근 통화의 이름은 정보를 열 수 있다. [iOS 26 사용 설명서](https://support.apple.com/ko-kr/guide/iphone/iph3c993cbc/26/ios/26)의 ‘다시 걸기 또는 최근 통화로 돌아가기’에는 탭으로 바로 발신하는 설정도 있다. 키패드에서는 직전 번호를 불러온 뒤 같은 통화 버튼으로 발신한다. 문서에 적힌 동작과 설정만 확인했다. 이 제보로 설계를 바꿨다고 해석할 근거는 없다.
+- [셔터를 빠르게 여러 번 누른 사람의 비교](https://www.reddit.com/r/iPhone16Pro/comments/1fy011r/)는 기기별 체감이다. [더 빠른 촬영 우선 처리](https://support.apple.com/ko-kr/guide/iphone/iphb362b394e/27/ios/27)는 연속 촬영을 의도한 용례다. [WWDC23의 버튼 상태 시연](https://developer.apple.com/videos/play/wwdc2023/10105/)에서 발표자는 처리 대기가 길어질 때 입력을 받지 않고 준비 상태에 맞춰 표시를 바꾼다. [WWDC26 농구 장면](https://developer.apple.com/videos/play/wwdc2026/304/)의 9분 41초 이후 한 장과 다섯 장은 세 기능을 묶어 바꾼 제작자 시연이다. 빠른 탭을 일괄 차단하면 필요한 결과도 사라진다. 새로 누를 수 있어 보인 시점에 실제로 접수했는지 별도로 확인한다.
+
+### 같은 카드와 다른 카드
+
+- [AnkiDroid #2458](https://github.com/ankidroid/Anki-Android/issues/2458)의 제보자는 손떨림 때문에 답을 보려다 그 자리에 생긴 채점까지 했다. [한 영역에 한 동작만 남긴 경우](https://github.com/ankidroid/Anki-Android/issues/2458#issuecomment-125522584), [버튼을 원하는 사람](https://github.com/ankidroid/Anki-Android/issues/2458#issuecomment-125522594), [오른쪽 아래를 빨리 두 번 눌러 넘기던 사람](https://github.com/ankidroid/Anki-Android/issues/2458#issuecomment-291266509)의 요구는 서로 다르다. 한 사람의 떨림을 모든 사람의 입력 시간으로 환산하지 않는다.
+- [기존 화면의 채점 처리](https://github.com/ankidroid/Anki-Android/blob/9eaf0f7a30feba5c993cfe0e05e418324e9e58b1/AnkiDroid/src/main/java/com/ichi2/anki/AbstractFlashcardViewer.kt#L380-L430)는 손을 댈 때와 누를 때의 카드, 접촉 유무, 직전 실행 시각을 나눠 본다. [새 학습 화면에서의 재시도](https://github.com/ankidroid/Anki-Android/issues/21873)에는 무시한 탭으로 대기 시간이 계속 늘어나는 재현 절차가 있다. [수정과 단위 시험](https://github.com/ankidroid/Anki-Android/pull/21892/files)에서 더블탭 명령을 쓰지 않을 때의 시각 갱신을 바꿨다. 다른 구현이다. 독립된 두 탭, 접촉 중 교체, 외부 변경 후 첫 접촉, 무시된 다음 재시도를 따로 본다.
+
+### 확인창의 양쪽
+
+[Apple 경고의 단추 위치와 취소](https://developer.apple.com/design/human-interface-guidelines/alerts.md)에서는 가로로 놓을 때 취소가 흔히 앞쪽에 온다. [Microsoft Windows 대화 상자의 버튼 지침](https://learn.microsoft.com/en-us/windows/apps/design/controls/dialogs-and-flyouts/dialogs)은 안전한 쪽을 오른쪽에 둔다. [W3C 예의 초점 설명](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)은 긴 글의 시작과 쉽게 되돌릴 수 없는 선택을 각각 고려한다. 웹 예제에서는 두 버튼의 좌우 순서를 유지하고 이전에 누른 물건에서 양쪽을 떼어 놓았다. 긴 글을 다 못 보면 설명 첫 부분에, 다 보이면 취소에 초점을 둔다. 접촉 위치에서 무엇을 눌렀는지와 창이 닫힌 뒤 다음 물건까지 이어지는지를 검증한다. 실제 전화·촬영이나 네이티브 시스템 경고는 실행하지 않았다.

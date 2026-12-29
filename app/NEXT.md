@@ -1,8 +1,13 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-28 07:54 UTC · `app/` · 사용자 요청으로 진행 중이던 작업과 위임분까지 완료하고 종료
+2026-12-29 00:18 UTC · `app/` · 사용자 요청으로 재개, 0010 종료 뒤 별도 진단
 
-**다음 요청 전에는 새 회차를 열지 않는다.** 실행 중인 제작·검토·위임·가상 기기가 없다. 0009와 0010은 모두 `closed / hold`다. [다섯 번째 후보](draft/design-app-flows/SKILL.md) `91cf041`의 두 의뢰를 끝냈다. 기준은 제작 스킬 미사용으로 유지하며 후보를 승격하거나 내보내지 않았다. 0011은 시작하지 않았다.
+이전 종료 기록은 `53ade03`이다. 0009와 0010은 모두 `closed / hold`다. [다섯 번째 후보](draft/design-app-flows/SKILL.md) `91cf041`의 두 의뢰를 끝냈다. 기준은 제작 스킬 미사용으로 유지하며 후보를 승격하거나 내보내지 않았다. 0011은 시작하지 않았다.
+
+- 재개 시 `app/` 변경 없음. 0010 동결 지문, 0009·0010 공개 기록, Python 시험 150개를 확인했다. [지시문 v2.11](App_Design_Workflow.txt)에 첫 접촉점의 반복과 의도한 다음 입력을 분리해 넣었다.
+- [캠핑 앱](examples/overnight/README.md)의 [금요일·일요일 해제](research/return-taps.md) 보정 완료. 엔진마다 재탭 96회 중 일요일 기록까지 빠지는 경우 15→0, 직접 해제·취소 각 32회 성공. [배치](research/cases/pack-places.mjs) 833곳, Chromium 확대 120상태, 웹 시험 185개와 기존 조작 시나리오 통과. 이전 파일의 시간 대조 중 Chromium 첫 저장소 누락은 실패로 남겼다. AI 8명의 16회 판단과 실제 입력을 대조했다. iPhone, 실제 사용자와 VoiceOver는 확인하지 않았다.
+- 로컬 `.local/lamplight/`에 `previous.html`(`20e0bd4`), `bounds`·`slip`·`tag2`·`tag6` 비교, `votes1`·`votes6` 예측 재생, `tag7`의 회귀와 `tag15` 최종 사본(`c9609a74`), `pack-a`·`pack-final`·`pack-last`, `rapid-a` 중단과 `rapid-b/e` 대조를 보관했다. `geos1`은 글자 확대 실패로 폐기했다. `.local/{cove-tick,sparrow-cairn,fircape-*}/` 독립 검토를 마쳤다.
+- 다음은 종이 눈꽃의 **되돌릴 위치와 같은 곳의 역할 교체**다. `.local/lamplight/ready2/`에서 0010 B2의 다시 접기를 누른 채 Escape로 접고 마우스를 놓으면 오림이 사라지는 현상을 양쪽 엔진·두 폭·동작 줄이기 두 조건에서 확인했다. 직후 Enter와 Ctrl+Z는 서로 달랐다. 첫 획 직후 Chromium 클릭 누락은 `initial.mjs` 실패와 재시도를 분리했다. `.local/{birch-click,seam-larch,opal-sedge,velvet-frame}/notes.md`를 독립 검산한다. 작은 원이 앞의 홈도 가리킨 반례를 포함한다. `.local/{atlas-spar,lake-manor}/notes.md`에서 일반 설계 근거를 따로 대조한다. 검증 전의 조사 메모다.
 
 ## 다시 시작할 때
 
@@ -31,7 +36,7 @@ python3 -B -m unittest discover -s tests
 
 3. **재개 지점은 0010 종료 뒤의 별도 진단이다.** [첫 노출과 재제시](research/positions.md) 검토는 이미 `697d836`에서 끝났다. [오림 두 개](runs/0010/review.md)의 순서만 바꾸면 16쌍 중 14쌍에서 접은 그림이 픽셀까지 같다. [순서 재생](research/cases/paper-order.mjs)과 [그림책의 복귀](research/android/again.md)를 먼저 읽는다. 과거가 다른데 지금 보이는 결과가 같을 때 무엇을 되돌릴지 미리 알 수 있는지, 같은 곳의 반복 입력과 의도적으로 빠른 다른 입력을 어떻게 구별할지 살핀다. 기존 비교·동결본·판정은 수정하지 않는다. 다음 후보와 새 의뢰는 아직 정하지 않았다.
 
-## 종료 시점의 검증
+## 이전 종료 시점의 검증
 
 - `449f09b` [그림책](examples/moonbook/README.md)의 [가로 입력과 편집 복귀](research/android/place.md)까지 `origin/main`에 반영했다. 복귀 뒤 꽃의 위치, 현재 쓰는 줄, 비교 화면의 양쪽 위치와 키보드 초점을 보존한다. 줄바꿈 없는 공백만으로 지난 장을 덮는 경우도 막았다. `.local/nest/old`가 이전 앱, `dusk`가 가상 기기 시안, `shade-c`가 최종 보정 사본이다. 재실행 기준은 공개한 소스와 시험이다.
 - 단위 시험 **150개**, Android 통합 시험 **9개** 통과. 후자에 그림책 JUnit **15개**가 포함된다. API 35·Java 17 클래스 20개, DEX 정의 41개, 시험 APK v3 서명 검증. `.local/nest/delivery/`의 `with-res` 164상태, `repeat` 18장, `history` 8장 대조 통과. [예제 명령](examples/moonbook/README.md#android-15-시험용-apk)에 새 출력 경로를 사용한다. 로그·시험 키·APK·검토자 기록은 게시하지 않는다.
@@ -39,12 +44,12 @@ python3 -B -m unittest discover -s tests
 - `e357607` [같은 자리 반복 탭과 실제 버리기](research/android/again.md). `.local/blossom/` 시안, `.local/lace-*/` 8명 16회·46장과 `.local/wisp-*/` 4명 8회·16장 대조. 열기와 버리기가 겹치는 경우가 21개 중 18개에서 0개로 줄었다. 720×1280 `pinepad`·`plumtree`에서 18개 결과를 대조하고 종료했다.
 - `64c21c1` [짧은 창](research/android/moon.md), `a515305` [중간 상태에서 출발](research/android/README.md#같은-화면-다른-이전-장면에서-시작하기), `94f241f` [같은 화면과 다른 과거](research/android/return.md) 및 [지시문 v2.10](App_Design_Workflow.txt). `.local/{turnpage,backleaf}/`의 첫 실험은 새 대화의 AI 9명·12명·2명이 확인했다. 한 번 취소와 직전 완성본 복귀가 실제로 달라지도록 두 곳 이상을 고쳤다.
 
-## 종료한 독립 검토와 아직 적용하지 않은 조사
+## 이전 종료 당시 독립 검토와 아직 적용하지 않은 조사
 
 - `.local/{ink-robin,hazel-wren}/notes.md`의 반례와 `.local/{lake-willow,flax-tree}/notes.md`의 출처를 가로 입력과 복귀 검증에 사용했다. `.local/maple-corn/notes.md`의 작은 확인창에서 원문을 대조할 때의 비용은 미결이다.
 - 독립 조사는 모두 종료했다. 다음 재개 시 `.local/{ember-pear,lapis-route,tide-marks}/notes.md`의 반복 입력·이력, `.local/{cotton-shore,owl-mist}/notes.md`의 그림 사이 이동·문장 강조·Microsoft 연구를 원문과 대조한다. 후자는 위임한 조사 메모이며 총괄의 교차 검증과 제작 스킬 반영은 남았다. 공개 근거와 기존 파일만 있는 환경에서는 위의 재개 지점에서 출발한다.
 
-아래는 각 시점의 실험 이력이다. 당시의 다음 행동보다 위 종료 상태와 최신 사용자 요청을 우선한다.
+아래는 각 시점의 실험 이력이다. 당시의 다음 행동보다 맨 위의 최신 상태와 사용자 요청을 우선한다.
 
 ## 모바일 창과 버튼의 실제 표시
 
