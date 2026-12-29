@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-29 06:54 UTC. **web/ · 0006 종료 hold.** 채택판과 배포본은 없다.
+2026-12-29 06:59 UTC. **web/ · 0006 종료 hold.** 채택판과 배포본은 없다.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition,weekend}.test.mjs
 ```
 
-**재개 지점** 먼저 `./with-env node --test tests/lettering.test.mjs`로 최소 글자 조건을 확인한다. `work/surface/workflow/report.md`의 진행 단계가 다른 사본에서 다르게 보이는 문제를 검증한다. `work/surface/{kit,keys,product,works,stage-keys,review-design}` 검산과 `mask-controls` 독립 반례 검토가 남았다. 0006 보류, 채택판 없음.
+**재개 지점** `./with-env python3 -m unittest discover -s tests` 후 `work/surface/mask-controls/report.md`의 가상 요소와 글자·점선 분리 반례 검산. 6개 시험과 784쌍 산술 재검산은 통과했다. `work/surface/{kit,keys,product,works,stage-keys,review-design}` 검산과 room-sort·leaving-focus의 독립 조사 진행. 0006 보류, 채택판 없음.
 
 ## 결정과 근거
 
@@ -98,3 +98,4 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - 3292319 원격 확인. [같은 별명으로 보이는 경우](research/surface/stars.md). `work/stars-ssRMyB`에서 별 기호에 U+FE0F를 붙인 이름과 기본 이름이 선택표 RGB 9/9쌍에서 같았다. 새 두 안의 공통 입력을 수정해 `work/stars-2ElraL`에서 12번 안내, 별·초승달 대조 12번 통과. PDF 여덟 장의 74dpi 그림과 본문 대조. 기존 39건과 별명 13건 통과, `work/surface/main/words-dbn6RM`에서 84개 경고 위치를 확인했다.
 - 1bddf36 원격 확인. Firefox 최소 크기별 원판은 `work/lettering-fBrTMk`. `work/surface/type-trial` CSS 사본을 확인해 `work/surface/main/type-a1`에서 375×667 대조 닫기 뒤 같은 좌표에 선택표가 온 것을 재현했다. a2·b1·b2로 스크롤과 줄바꿈을 나눴고 b2에서 320×320 대조 닫기 선의 1px 누락. d1의 36행이 3c21141과 같음. e1은 24px에서 한 장이 사라져 f1에서 이름을 남겼다. 아직 공개 구현에 적용하지 않았다. `sweepType.mjs` 실제 창과 `sweepFast.mjs` 프레임 방식의 20px 2,886건이 `glyphs-{2hDdFV,ff1rLz}`에서 일치.
 - 일요인쇄소의 [이름과 영문 교차](research/surface/lettering.md)를 수정했다. `work/lettering-sjP3fC`의 20장, `work/fit-{tTwHTz,cl8Ksc,yqjkCH}`에서 14,430개 크기 측정의 반복과 최상위 창 대조 일치. 경고가 큰 일곱 장은 획 대조로 재확인했다. `work/postcards-gq0mUK/turn.tsv` 252경로 일치, 관련 테스트 57개 통과. 최소 24에서 영문 생략과 짧은 창에서 큰 종이 위쪽 잘림이 남는다. 이전판은 1bddf36.
+- 6b44734 원격 확인. [검토 중 재개 절차](research/README.md#검토를-다시-배부하지-않으려면)를 보완했다. 전에는 5fd013c·d22c395 모두 공개 단계가 제작이었다. 로컬 배정은 `.review-local/`에 보존하고 상태 검사 뒤 순서가 빠진 검토 단계와 이 문서를 첫 배부 전에 함께 푸시한다. 임시 회차 7건을 포함한 Python 시험 18개 통과. 이전 6회차 이력 일치.

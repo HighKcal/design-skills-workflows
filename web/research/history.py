@@ -23,6 +23,7 @@ def verify_closed(run: Path, previous: Path | None) -> Path | None:
         lab.check(lab.signature(run / "frozen" / part) == digest, f"{run} • 입력 변경 {part}")
     if previous:
         lab.check(lab.signature(previous) == state["inputs"]["baseline"], f"{run} • 기준 내용 불일치")
+    lab.check_receipt(state)
     lab.check(sorted(state["order"]) == ["after", "before"], f"{run} • 배정 확인")
     for side in state["order"]:
         part = f"{side}/out"

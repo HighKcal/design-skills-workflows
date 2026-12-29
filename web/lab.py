@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 ROOT = Path(__file__).resolve().parent
 RUNS = ROOT / "runs"
 PARTS = ("brief", "bench", "draft")
+LOCAL = ".review-local"
 
 
 def check(ok, why):
@@ -104,7 +105,57 @@ def begin(history):
     print("같은 brief로 before/out과 after/out을 제작하세요. 비교용 이미지는 양측 views에 보관하세요.")
 
 
+def check_outputs(data):
+    expected = {"before/out", "before/views", "after/out", "after/views", "pair"}
+    check(data.get("order") in (["before", "after"], ["after", "before"])
+          and isinstance(data.get("outputs"), dict) and set(data["outputs"]) == expected,
+          "짝 배정과 검토 원본을 확인하세요.")
+
+
+def receipt(data):
+    """The same order on identical screens still belongs to a particular draw."""
+    fields = ("id", "draw", "order", "outputs", "preview")
+    record = {k: data[k] for k in fields if k in data}
+    packed = json.dumps(record, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(packed.encode()).hexdigest()
+
+
+def check_receipt(state):
+    if "receipt" in state or "draw" in state:
+        check(state.get("draw") and receipt(state) == state.get("receipt"),
+              "검토를 시작할 때와 배정 또는 자료가 다릅니다.")
+
+
+def review_state(r, state):
+    """Keep A/B out of the shared record until review.md is complete."""
+    if "receipt" not in state:  # Earlier, self-contained reviewing records
+        check_outputs(state)
+        return state
+    private = r / LOCAL
+    path = private / "assignment.json"
+    check(not private.is_symlink() and path.is_file() and not path.is_symlink(),
+          f"{r.name} 검토 중 • 로컬 배정 기록이 없습니다. "
+          "pair를 반복하지 말고 처음 배부한 작업 트리와 NEXT.md를 확인하세요.")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    check(isinstance(data, dict) and data.get("id") == state["id"] == r.name
+          and set(data) - {"preview"} == {"id", "draw", "order", "outputs"}
+          and (set(data) - {"id"}).isdisjoint(state), "검토 배정 기록 확인 필요")
+    combined = {**state, **data}
+    check_outputs(combined)
+    check_receipt(combined)
+    return combined
+
+
 def unchanged(r, state):
+    if state["stage"] == "making":
+        check(not any(p.exists() or p.is_symlink() for p in
+                      (r / "pair", r / LOCAL, r / "compare.html")),
+              "이전 검토 자료가 남았습니다. pair를 반복하지 말고 원래 배정과 NEXT.md를 확인하세요.")
+    elif state["stage"] == "reviewing":
+        state = review_state(r, state)
+    elif state["stage"] == "revealed":
+        check_outputs(state)
+        check_receipt(state)
     for k,stamp in state["inputs"].items():
         current = ROOT / (state["baseline"] if k == "baseline" else k)
         for p in (r / "frozen" / k, current):
@@ -114,6 +165,7 @@ def unchanged(r, state):
     optional_preview(r, state)
     if "review" in state:
         check(review_hash(r) == state["review"], "공개 이후 검토 기록이 변경됐습니다. 원본을 보존하세요.")
+    return state
 
 
 def review_hash(r):
@@ -132,6 +184,7 @@ def optional_preview(r, state):
 
 
 def pair(r,state):
+    check(stage(state) == "making", "제작 단계에서만 pair를 실행하세요.")
     unchanged(r,state)
     order = ["before","after"]
     if secrets.randbelow(2):
@@ -142,7 +195,6 @@ def pair(r,state):
             k = f"{side}/{part}"
             stamps[k] = signature(r/k, part=="out")
     dest = r / "pair"
-    check(not dest.exists(), "이전 pair 폴더가 남았습니다. 복구 확인 또는 invalid 처리하세요.")
     with tempfile.TemporaryDirectory(dir=r) as td:
         tmp = Path(td)/"pair"
         for name,side in zip(("A","B"), order):
@@ -152,16 +204,21 @@ def pair(r,state):
                       "복사 중 결과 변경")
         stamps["pair"] = signature(tmp)
         tmp.rename(dest)
+    data = {"id": r.name, "draw": secrets.token_hex(16), "order": order, "outputs": stamps}
     try:
         if all(any((dest/x/"views").rglob("*")) for x in ("A","B")):
             from review_page import build_page
             build_page(dest/"A/views", dest/"B/views", r/"compare.html")
-            state["preview"] = hashlib.sha256((r/"compare.html").read_bytes()).hexdigest()
+            data["preview"] = hashlib.sha256((r/"compare.html").read_bytes()).hexdigest()
             print(f"선택용 HTML • runs/{r.name}/compare.html")
     except (ValueError,OSError,ImportError) as e:
         print("선택용 HTML 생략 •",e)
-    state.update(stage="reviewing", outputs=stamps, order=order)
-    save(r/"state.json",state)
+    private = r / LOCAL
+    private.mkdir(mode=0o700)
+    save(private / "assignment.json", data)
+    state = {**state, "stage": "reviewing", "receipt": receipt(data)}
+    save(r / "state.json", state)
+    print("배부 전 status를 확인하고 reviewing 단계와 NEXT.md를 기록하세요.")
     print("검토자에게는 과제, 필요한 평가 지침과 pair/A 및 pair/B만 전달하세요. 검토 기록은 이 회차 review.md에 저장하세요.")
 
 
@@ -176,14 +233,18 @@ def main(args):
     step = stage(s)
     act = args.command
     if act == "status":
-        print(f"{ROOT.name} • {r.name if r else '시작 전'} • {step}")
         if step not in ("ready","closed"):
             unchanged(r,s)
+        current = approved(history)
+        print(f"{ROOT.name} • {r.name if r else '시작 전'} • {step}")
+        if step == "reviewing":
+            print("기존 배부와 완료 응답을 NEXT.md에서 대조하세요. pair를 반복하지 마세요.")
+            if "receipt" not in s:
+                print("이전 형식입니다. 배정 순서가 든 state.json은 reveal 전까지 공개하지 마세요.")
         if step == "revealed":
             show_order(s)
         if s and s.get("decision"):
             print(s["decision"],s["reason"],"\n다음 행동 •",s["next"])
-        current = approved(history)
         print("현재 기준 •",current.relative_to(ROOT) if current else "개발 중인 스킬 미사용")
         return
     if act == "begin":
@@ -201,11 +262,10 @@ def main(args):
         return
     check(step not in ("ready","closed"), "열린 회차가 없습니다.")
     if act == "pair":
-        check(step=="making","제작 단계에서만 pair를 실행하세요.")
         return pair(r,s)
     if act=="reveal":
         check(step in ("reviewing","revealed"),"먼저 pair를 실행하세요.")
-        unchanged(r,s)
+        s = unchanged(r,s)
         s.update(stage="revealed",review=review_hash(r))
         save(r/"state.json",s)
         return show_order(s)

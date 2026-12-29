@@ -8,3 +8,4 @@ __pycache__/
 /runs/*/after/views/
 /runs/*/pair/
 /runs/*/compare.html
+/runs/*/.review-local/
