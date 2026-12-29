@@ -1,0 +1,28 @@
+{
+  "stage": "closed",
+  "id": "0012",
+  "inputs": {
+    "brief": "20af4f6659bd5959e23f316c3072909a996f3bd7018db6ecfc4ea12b848de650",
+    "bench": "c6138d0c981b424f2b18291297e38acd541d5f4b38482d5671f46d38501c98a1",
+    "draft": "d3352b93a3465846bd7d434bf637fce0223982c89d03723eddd49f69a743fc0b"
+  },
+  "baseline": null,
+  "started": "2026-12-29T05:20:37.007516+00:00",
+  "preview": "46df7aaf89ecbcc839bf88cfc0ddc1881bc3d1a1a821647c67795ff5bc972d88",
+  "outputs": {
+    "after/out": "83747af4dc4ee624544e110357c1c66e3e96375fda784e331a33de5b83847512",
+    "after/views": "9c1a2ac81c5f4b1a3a472d716e087c8d58ccffe0be0b55ca6fd6568fdc1a99c1",
+    "before/out": "671950fb345760932e2b890559ed02c4e913a97a98c9aa0f9b4be445d7a0ece0",
+    "before/views": "33d6ea31bf33963e8b25cdc0761e5ffb04d29193ad323a478fbc41e927109e93",
+    "pair": "871b62e786600e96856673b67f15abca4348290bc7711d73bfb90b7740d370a5"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "6ac731fbd63731a9ebf9a81f11d3b2e37d1326586bb9a88595a66ba52b5793d9",
+  "decision": "hold",
+  "reason": "0012 A는 여섯 번째 후보, B는 미사용이다. 교대는 후보 세 조합에서, 무대 인상과 정정은 미사용 각 두 조합에서 지지가 일치했다. 네 작품 모두 단독 변형 선택자를 확정하면 빈 장을 내보냈다. 통상 입력만 보더라도 공통 우선순위 24개 중 반복 우세가 확정되는 경우가 없고 0011에서도 개선을 반복하지 못했다. runs/0012/review.md와 research/forum.md 참조.",
+  "next": "같은 글자를 가진 다른 사람으로 넘어갈 때 편집 기록이 섞이는지, 보이는 글자가 없을 때만 송출을 막을 수 있는지 독립적인 합성 자료에서 재현한다. 순서 교대와 건너뛰기, 제시 순서에 따른 선호도 분리한다.",
+  "ended": "2026-12-29T06:35:46.185984+00:00"
+}

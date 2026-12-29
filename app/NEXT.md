@@ -1,12 +1,27 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-29 05:14 UTC · `app/` · 0012 준비
+2026-12-29 06:38 UTC · `app/` · 0012를 마치고 별도 진단부터
 
-사용자가 이전 종료 후 직접 작업 재개를 요청했다. [0011](runs/0011/result.md)은 `closed / hold`다. 현재 기준은 개발 중인 제작 스킬 미사용이다. [여섯 번째 후보](draft/design-app-flows/SKILL.md) `3e4e1a3` 지문 `d3352b93a3465846bd7d434bf637fce0223982c89d03723eddd49f69a743fc0b`을 두 의뢰에 유지한다. 0011 동결본·공개 기록 일치. 두 번째 의뢰는 아직 동결하지 않았다.
+사용자가 이전 종료 후 이 대화에 직접 재개를 요청했다. [0012 한 칸의 도시](runs/0012/result.md)와 [0011 귤등](runs/0011/result.md)은 모두 `closed / hold`다. 비교 기준은 제작 스킬 미사용이다. [여섯 번째 후보](draft/design-app-flows/SKILL.md) `3e4e1a3` 지문 `d3352b93a3465846bd7d434bf637fce0223982c89d03723eddd49f69a743fc0b`은 두 의뢰에 같은 채로 제공했다. [고정 조건과 판단](research/iterations.md#두-의뢰를-마친-뒤)을 확인한다. 자동 호출이나 실제 사람의 선호를 검증한 것은 아니다.
 
-- `82a1ce0` 원격 반영. [진행 창과 관객 창](research/qt-windows.md)에서 한글 조합과 입력 전후, 별도 창, 교체 중 누락, 가상 데스크톱을 대조했다. 아래 상세 조건을 참고한다.
-- [두 창 익명 검토](research/qt-play.md)를 추가했다. `.local/console-lab/duoa`와 `.local/mica-falcon/notes.md`의 모의 입력 37건에서 중간 장과 검토자가 본 장의 차이, 입력칸 없는 시도, 과제 미배정 문제를 확인했다. `cm-iris-a`, `cm-birch-a`는 과제 추가 전 기록이다. `deskall1` Qt 14개, Python 164개 통과. `duob`는 같은 질문과 32동작, 두 순서에서 첫 안을 골라 공동 선호 미확인이다. 사람의 평가가 아니다.
-- **다음 행동.** `.local/city-desk/brief1.md` 동네 건축 포럼을 `.local/{roof-bird,sash-pool}/notes.md`의 반례와 대조한다. `.local/{pebble-screen,lemon-ivy,velvet-kite,rill-corner}/notes.md`와 공개 원문, OBS 29.0.2 코드 `0fb8bb4`를 반영한 근거 28 초안을 확인한다. 같은 이름 정정과 영상 가림, 판독과 선호를 구별할 비공개 검토 계획을 먼저 확정한 뒤 `lab.py begin`을 실행한다.
+**첫 실행.** 저장소의 공통 규칙과 `app/App_Design_Workflow.txt`, 기존 변경을 확인하고 `app/`에서 다음을 실행한다. 원래 회차의 제출물과 검토를 바꾸거나 재배정하지 않는다.
+
+```bash
+python3 -B lab.py status
+python3 -B -m research.checkpoint --frozen 0012
+python3 -B -m research.archive 0012 --rebuild
+python3 -B -m unittest tests.test_forum
+```
+
+**첫 연구 위치.** [두 창 검산](research/forum.md)과 후보 2의 `.local/brass-arbor/notes.md`·`final-history`. 서로 다른 사람의 이름이나 소속이 같아졌을 때 같은 칸에서 실행 취소하면 어느 사람의 값이 돌아오는지 독립된 모형부터 대조한다. 기존 실행에서는 후보 2가 이력을 분리했다. 다른 작품은 별도 재현이 필요하다. 단독 변형 선택자는 빈 장으로 나갔다. 실제 글자까지 지우지 않고 보이는 내용이 있는지 검증할 방법, 순서대로 보낼 때의 수고와 건너뛸 때의 수고, 제시 위치에 쏠린 선호를 따로 연구한다. 후속 보정과 절차 개정은 원래 비교와 구분한다.
+
+## 완료한 0012
+
+- [검토](runs/0012/review.md)는 36명과 별도 구현 검토 2명의 AI 기록을 기준으로 했다. A 후보, B 미사용이다. 11·12·21·22 순서 P BB??, O A?A?, F A?AA, R ?B?B, 별도 D 11과 22 BB. 엇갈린 일곱 칸은 모두 각자 나중에 본 안을 골랐다. [재생 목록](runs/0012/visits.json)의 48경로는 환경마다 359시점과 180교체가 일치했다. 특수 문자 하나만 남겨도 비어 보이는 장을 송출할 수 있어 모두 정정 조건 미충족이다. 그 경우를 빼도 공통 순서 24개 전부에서 미확인의 보완에 따라 반복 여부가 달라졌다.
+- [근거 28](research/evidence.md#28-지금-보이는-이름을-고치는-동안)과 제작 전 대조는 `.local/{pebble-screen,lemon-ivy,velvet-kite,rill-corner,roof-bird,sash-pool,tilted-bay}/notes.md` 및 `.local/city-desk/`에 있다. 이 폴더의 `pre0`은 준비까지 전송으로 센 첫 단언 실패, `pre1` 13경로, `pre2` 14경로. 모형 2,071상태 대조. `cast.json`·`maker.template`과 각 `이름.txt`로 배정했다. j·a·o·b는 `jade-balcony`·`alder-dew`·`orchid-slope`·`brass-arbor`다. 각자 `submissions/{first,delivery}/Main.qml`과 `notes.md` 보존. `a1`·`a2`는 첫 구현의 속성 충돌로 로드 실패다. 첫 납품 이후 추가 제작 기회는 없었다.
+- [두 창 시험](research/qt-windows.md) `82a1ce0`·`d1199b7`·`07a3149`, [익명 직접 사용](research/qt-play.md) `75fa528`·`846f2dd` 원격 반영. `.local/city-desk/` 안의 `{j,a,o,b}batch`·각 `audit.jsonl`에서 512실행, 4,704시점·776교체·검정 736번을 대조했다. `extraJO`·`extraA`·`extraB` 조합·길이·크기 112경로. `glyphJO`·`glyphA`·`glyphB` 16회 글자 대조. `fast1`·`fast2`·`fastA`·`offsetA`·`fastB`·`offsetB` 624회 연속 입력. `preview12` 두 엔진, `research.cross check`, `archive`, `checkpoint` 두 동결본 확인.
+- `.local/porch-{11,22,12,21}`와 `.local/city-desk/`의 `roster.json`·`invite/` 및 `follow.py`의 `repeatO1`·`repeatR1`·`repeatF2`·`repeatR2`·`repeatO3`·`repeatF3`·`repeatR3`·`repeatF4`·`repeatR4`를 보존한다. 22O 한 명은 열기 전에 종료해 같은 자리를 `garnet_reed`가 처음 열었고 21O `apricot_paving`는 기존 선택을 그대로 두고 동일 검토자가 후속 03·04를 이어 썼다. `.local/{rail-veranda,indigo-crossing}/notes.md`에서 독립적으로 지적한 반례를 `blank1`에서 448회 대조했다. 첫 집계는 코드와 지문을 직접 대조해 중단돼 등록된 지문으로 바꿔 다시 검산했다.
+- `ledger1`·`reportedDelay0`에 보고서 대기 설정 누락, `ledger2` 전체 선택 검산 성공이다. `visits1` 재생 96회, `docForum1…3` 예시 재현, `pyall12` Python 177개와 `recheckQt` Qt 26개 통과. `research/forum.md`에 시험 경계와 명령을 남겼다.
 
 ## 완료한 0011과 두 창 대조
 
@@ -63,14 +78,14 @@ git log -5 --oneline -- "$track/"
 ```bash
 cat ../AGENTS.md App_Design_Workflow.txt NEXT.md
 python3 -B lab.py status
-python3 -B -m research.checkpoint --frozen 0011
+python3 -B -m research.checkpoint --frozen 0012
 python3 -B -m research.archive 0011
 python3 -B -m research.archive 0010
 python3 -B -m research.archive 0009
 python3 -B -m unittest discover -s tests
 ```
 
-기대 결과는 0011 종료·보류, 여섯 번째 후보·동결본·인수인계 지문 일치, 공개 원본·검토·익명 순서 일치다. 비공개 검토 계획은 이 작업 환경에만 있다. 새 복제본에서는 미검증 표시를 확인한다. [연구 환경](research/README.md)과 [가로 입력 재현](research/android/place.md#다시-확인하기)을 참고한다.
+기대 결과는 0012 진행 단계와 상단 기록 일치, 여섯 번째 후보·동결본·인수인계 지문 일치, 이전 회차 공개 원본·검토·익명 순서 일치다. 비공개 검토 계획은 이 작업 환경에만 있다. 새 복제본에서는 미검증 표시를 확인한다. [연구 환경](research/README.md)과 [가로 입력 재현](research/android/place.md#다시-확인하기)을 참고한다.
 
 3. **0011은 닫았다.** [네 앱](runs/0011/result.md)과 [검산](research/cuffs.md)을 대조한다. 첫 구현과 제출 사본은 편집하지 않는다. 맨 위의 다음 행동과 실제 파일을 대조하고 미완료된 범위에서 재개한다. 다음 비교도 [제작자 분리와 교차 짝](research/repeat.md)을 따른다.
 

@@ -404,3 +404,32 @@ iPhone에서 [미리 알림 목록](https://support.apple.com/ko-kr/guide/iphone
 - [Microsoft Research가 공개한 Bragdon 외 CHI 2011 연구](https://www.microsoft.com/en-us/research/publication/experimental-analysis-touch-screen-gesture-designs-mobile-environments/)에서는 주의를 분산시키는 환경에서 동작 유형별 속도와 주의 부담의 차이를 관찰했다. [장비·과제 5쪽](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/11/Mobile-Touch-Gestures-CHI-2011.pdf#page=5)에서 오른손잡이 15명, 오른손에 든 Motorola DROID, 외부 과제와 시선 분석을 확인했다. 이미 동작을 외운 상태를 모사하려고 다음 동작을 그림으로 알려 줬다. [결론 10쪽](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/11/Mobile-Touch-Gestures-CHI-2011.pdf#page=10)을 처음 보는 화면에서의 발견이나 탁자에 놓은 전화기의 조작 우위에 적용할 수 없다.
 
 **검토에 반영.** 기록할 곳을 처음 찾는 일과 이미 아는 곳을 거듭 짚는 일을 따로 본다. 움직인 자리, 실제로 도착한 명령, 새 무늬와 남은 안내를 대조한다. 자동화에서 잰 이동 거리나 입력 수를 시선과 피로로 바꾸지 않는다.
+
+## 28. 지금 보이는 이름을 고치는 동안
+
+### 무엇이 편했다고 했나
+
+- 교회 직원 [Robert N.의 EasyWorship 후기](https://www.capterra.com/p/101489/EasyWorship/reviews/?page=4)는 준비한 내용이 맞는지 먼저 볼 수 있다는 점을 좋게 평가했다. 2023년 7월 31일 장점란 끝, 보상 없음으로 표시된 개인 후기다. 배경과 주제에 대한 주변 반응은 그가 전한 말이다. [제품 안내의 Preview Area와 Live Area](https://support.easyworship.com/support/solutions/articles/24000020385-quick-start-guide)에는 앞뒤로 넘길 수 있는 두 영역이 있다. 미리보기라도 두 번 누르면 관객에게 간다. 어느 영역에서 다음 장을 짚는지와 그 직후 관객에게 일어난 일을 기록할 이유다.
+- 기술 지원 담당자 [Cory M.의 OBS 후기](https://www.capterra.com/p/164144/OBS/reviews/?page=15)는 2021년 4월 13일 장점란에서 현재 송출을 보며 다음 장면을 잡는 일을 꼽았다. 자원봉사자의 학습 부담도 적었다. 제품 전반에 관한 단점이며 상품권을 받은 후기다. [OBS의 Studio Mode 안내](https://obsproject.com/kb/obs-studio-overview)는 전환한 뒤 직전 장면이 편집 쪽으로 온다고 설명한다. 직전에 보이던 글자가 그때 그대로 남았다는 증거는 없다.
+- [ATEM Mini의 두 조작법](https://www.blackmagicdesign.com/products/atemmini/)은 다른 선택도 보여 준다. 출고 때에는 입력을 고르면 바로 바뀐다. 다른 방식에서는 미리 고르고 전환을 따로 한다. 실수가 적다는 말은 제조사 설명이다. 준비할 때마다 확인창을 열거나 미리보기를 좌우로 놓아야 한다는 결론은 내리지 않는다.
+
+### 화면을 나누어도 고치는 값이 같을 때
+
+[OBS 29.0.2 사용자의 질문과 본인 후속 글](https://obsproject.com/forum/threads/studio-mode-text-source-updates-on-both-preview-and-output.164693/)에 따르면 제목과 날짜가 든 글 요소를 고치는 동안 한 자씩 송출됐다. 사용자는 전환 설정에서 원본들을 복제하는 옵션을 찾아 해결했다고 했다. 이 글을 계기로 [당시 릴리스](https://github.com/obsproject/obs-studio/releases/tag/29.0.2)의 공개 코드를 읽었다.
+
+1. [설정 안내문 284~287행](https://github.com/obsproject/obs-studio/blob/0fb8bb4b1e18ee1c870c48d35ab5b598af3b59e9/UI/data/locale/en-US.ini#L284-L287)은 같은 장면에서 위치와 표시 여부를 고치는 일, 요소의 속성까지 고치는 일을 구별한다. [메뉴 852~858행](https://github.com/obsproject/obs-studio/blob/0fb8bb4b1e18ee1c870c48d35ab5b598af3b59e9/UI/window-basic-main-transitions.cpp#L852-L858)에서 후자는 장면 복제 옵션에 달려 있다.
+2. [전환 312~334행](https://github.com/obsproject/obs-studio/blob/0fb8bb4b1e18ee1c870c48d35ab5b598af3b59e9/UI/window-basic-main-transitions.cpp#L312-L334)은 그 설정에 따라 [참조와 복제](https://github.com/obsproject/obs-studio/blob/0fb8bb4b1e18ee1c870c48d35ab5b598af3b59e9/libobs/obs.h#L1675-L1680)를 선택한다. [장면 처리 1741~1753행](https://github.com/obsproject/obs-studio/blob/0fb8bb4b1e18ee1c870c48d35ab5b598af3b59e9/libobs/obs-scene.c#L1741-L1753)에는 자식을 복제하거나 원본을 다시 참조하는 갈래와 그룹 예외가 있다. [원본 처리 563~572행](https://github.com/obsproject/obs-studio/blob/0fb8bb4b1e18ee1c870c48d35ab5b598af3b59e9/libobs/obs-source.c#L563-L572)에서는 복제를 허용하지 않는 종류가 기존 참조를 돌려준다.
+
+버전과 설정에 따른 구현상의 차이를 확인한 것이다. 해당 사용자의 실행을 재현하거나 모든 글 요소의 동작을 확인하지 않았다. **이미 내보낸 사람의 이름과 소속을 고칠 때** 마지막 장이 어떻게 되는지 시험한다. 다른 사람을 고르는 일만으로는 공유한 값이 있는지 알 수 없다.
+
+### 어디까지 함께 움직여야 하나
+
+- [Apple의 WWDC19 AirPlay 2 시연 29분 15초 이후](https://developer.apple.com/videos/play/wwdc2019/501/?time=1755)에서는 iOS 13의 TV에 긴 영상을 계속 두고 iPhone에서 짧은 영상을 따로 보는 상황을 설명한다. 탐색에서 재생으로 넘어갈 때에야 출력할 곳을 준비하고 결과에 따라 처리한다. [iPhone용 Keynote의 발표 중 이동과 나란히 보기](https://support.apple.com/en-il/guide/keynote-iphone/tana4da2681/ios)에서 탐색기는 폰에만 나타나고 슬라이드를 짚으면 그 장으로 이동한다. 전환 중에는 다음 장이 아직 안 보일 수 있다. 기기에서 실제로 실험하지 않았다. [iPhone FaceTime에서 함께 듣는 경우](https://support.apple.com/guide/iphone/shareplay-watch-listen-play-iphb657eb791/26/ios/26)에는 참가자가 다음 곡 목록에 보태는 일 자체를 공유한다. 대기 중인 정보를 언제나 비공개로 둘 이유는 없다.
+- [Microsoft Research의 Office Social 2쪽](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/05/Office-Social-CHI-2016.pdf#page=2)에는 발표자가 제어를 허용해도 참석자가 직접 전환하기 전에는 휴대폰에서만 자료를 넘기는 방식이 있다. 제어를 넘겨도 발표자 메모는 공개되지 않는다. [3쪽의 Study와 Findings, 그림 2](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/05/Office-Social-CHI-2016.pdf#page=3)에서 한 연구 집단의 휴대폰 9대에 배포해 4주간 회의 4회를 관찰하고 4명을 면담했다. 다음 발표자가 리허설을 하고, 다른 참석자가 자기가 짚을 장을 미리 찾아 두었다가 발언할 때 바꾸는 일도 있었다. 한 명이 행사를 진행할 때의 성능을 잰 연구는 아니다. [Teams 타운홀의 현재 안내](https://support.microsoft.com/en-us/teams/meetings/manage-what-attendees-see-in-microsoft-teams)도 바로 반영하는 경우와 일단 준비했다가 적용하는 경우를 모두 설명한다. 연구에서 제품으로 이어진 과정은 확인하지 않았다.
+
+**의뢰에 반영.** 작은 건축 포럼의 이름 자막은 준비한 것을 마이크가 넘어갈 때 한 번에 보이는 일과 현장 정정, 영상을 끝낸 뒤 같은 장을 되살리는 일이 함께 있다. 가리기 전에 관객이 본 장과 그 뒤에 고쳐 둔 장을 다르게 만든다. 가림을 풀 때와 실제로 교대할 때를 각각 본다. 관객이 맞이하는 한 장의 인상, 스태프가 찾는 정보와 송출 행동도 나눠 본다. [두 창 관찰](qt-windows.md)로 진행용 그림과 실제 관객 창, 가림, 입력 중 상태를 구분한다.
+
+### 한 장에서 읽은 정보와 행사에 어울리는 인상
+
+- [Waller의 공항 표지 연구 8~10쪽](https://flatisbad.com/resources/Waller-InformDesJ07.pdf#page=8)은 영국과 독일의 약 400명에게 서체 인상을 묻고, 뒤에 공항 용도를 밝히고 선택하게 했다. Frutiger Bold에 효율적이고 따분하다는 인상이 함께 있었는데도 공항 표지로는 가장 많이 골랐다. [12~13쪽](https://flatisbad.com/resources/Waller-InformDesJ07.pdf#page=12)에는 브랜드의 개성이 부족할 수 있다는 전문가 의견도 있다. 과제에 맞는 선택과 오래 갖고 싶은 인상을 구분한다. 그 글꼴이나 공항의 배색을 옮기지 않는다.
+- [Seung Kweon Hong의 한글 순간판독 연구 3~4절과 표 4](https://www.jesk.or.kr/archive/detail/119?is_paper=y)에서는 71~88세 15명이 50cm 거리에서 300ms 동안 나타난 한글 세 글자를 읽었다. 기존 서체보다 개선한 일반 서체의 평균 오판율이 낮아도 양쪽에 나온 21개 글자 중 ‘해’의 오판은 9건 줄고 ‘포’는 6건 늘었다. 개별 글자의 관측값이다. 이번에는 명단을 알려 주기 전에 비슷한 두 이름을 가르는 끝 음절과 긴 소속까지 읽은 그대로 기록한다. AI의 스크린 판독에서 객석 거리나 이 실험의 오판율을 추정하지 않는다.

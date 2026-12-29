@@ -58,6 +58,14 @@
 
 후속 앱은 비교가 끝난 뒤 다시 다듬었다. 추가 제작 기회가 있었으므로 스킬의 효과를 판정할 때는 아래의 동결 원본만 쓴다.
 
+### [한 칸의 도시](runs/0012/result.md) · Qt Quick
+
+| [진행석에서 보이는 것](runs/0012/after/views/02/06.png) | [마이크가 넘어간 뒤의 무대](runs/0012/after/views/02/07.png) |
+| --- | --- |
+| ![서도윤을 복원하고 서도연을 준비한 진행 창](runs/0012/after/views/02/06.png) | ![원격 연결할 서도연의 관객 장](runs/0012/after/views/02/07.png) |
+
+[네 비교 원본](runs/0012/result.md#실행) 중 하나다. 무대에서 보는 이름과 진행석에서 고치는 이름을 나눠 확인한다. [특수 입력에서 비어 보이는 문구](research/forum.md#실제로-글자가-비어-보이는가)와 연속 클릭의 차이가 남아 있다.
+
 ## 제작할 때 꺼내 쓰기
 
 [design-app-flows](draft/design-app-flows/SKILL.md)는 현재 시험 중인 제작 스킬이다. 화면 구성과 실제 조작을 함께 다루는 요청에 쓴다. 해당 폴더에는 본문, [상황별 확인법](draft/design-app-flows/references/interaction-checks.md), [브라우저 검사 함수](draft/design-app-flows/scripts/inspect-web.mjs)가 들어 있다. 기존 프로젝트의 실행 환경을 따른다.
@@ -71,7 +79,7 @@
 - [공개 제품과 제작 과정](research/evidence.md)에서 iPhone 기본 앱의 맥락, Apple과 Microsoft의 공개 방법, 실제 이용자의 호평과 이견, 오픈소스 구현을 대조했다.
 - [정지 검토의 순서](research/order.md), [조작 결과를 미리 알려 주는 문제](research/firstlook.md), [어떤 일을 먼저 볼 때 결론이 달라지는지](research/priorities.md)를 따로 시험했다. 검토자는 한 안씩 보고 첫 기록을 남긴다. 직접 사용과 코드를 확인하는 사람도 분리한다. 여기 기록한 익명 비교는 AI 검토다.
 - [반복 제작](research/repeat.md)에서는 같은 의뢰의 상대를 바꾸거나 한 작품을 빼도 남는 장점을 찾는다.
-- 비교 원본과 검토, 선택 이유는 [0001 산책](runs/0001/result.md) · [0002 퀼트](runs/0002/result.md) · [0003 교정쇄](runs/0003/result.md) · [0004 사전](runs/0004/result.md) · [0005 그림책](runs/0005/result.md) · [0006 측정](runs/0006/result.md) · [0007 그림자극](runs/0007/result.md) · [0008 탁구](runs/0008/result.md) · [0009 그림책](runs/0009/result.md) · [0010 종이 오림](runs/0010/result.md)에서 살펴볼 수 있다.
+- 비교 원본과 검토, 선택 이유는 [0001 산책](runs/0001/result.md) · [0002 퀼트](runs/0002/result.md) · [0003 교정쇄](runs/0003/result.md) · [0004 사전](runs/0004/result.md) · [0005 그림책](runs/0005/result.md) · [0006 측정](runs/0006/result.md) · [0007 그림자극](runs/0007/result.md) · [0008 탁구](runs/0008/result.md) · [0009 그림책](runs/0009/result.md) · [0010 종이 오림](runs/0010/result.md) · [0011 손목토시](runs/0011/result.md) · [0012 건축 포럼](runs/0012/result.md)에서 살펴볼 수 있다.
 
 ## 검증을 다시 실행하기
 
