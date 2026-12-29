@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0026",
+  "inputs": {
+    "brief": "00f9a96f5e7ba912b5485c453825a0041af9db48baef764a0f5107256e9dfbdc",
+    "bench": "a847b59c802d4ca02fa3dd1d1494f46f5ab1ca35fb39dd9f5709ea7cdc0d272b",
+    "draft": "2404537b03585821caeaa6ce26f18ae0b4a6f0e5e60a3511fe63a34b94af3daa",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-28T23:59:05.085061+00:00",
+  "preview": "2432d4ef1e8507b82c61fa6c3750b682a56be14da3592bc7e0aa7622c94203de",
+  "outputs": {
+    "before/out": "f534298e8b7aec986ce49d96690c01dbb5eb4aa10fa20378176ac3cc9ecd251d",
+    "before/views": "14f859d70bbbd87995b56ff7c640b6be00cba58c049e457a9b2fca8b9c2b4f3b",
+    "after/out": "ae64d0e131bda8ce8f4980245f24fb8467693b477becdf46d2b54a20c5b7e1bb",
+    "after/views": "7a809c0566b3bc0d59cfe72cd60824572c86787600e4b7bc86c85b4c7cd8cbe2",
+    "pair": "fa86ff7458817dd7cb1f559c8f297be8bb016152b8a04c3576d2230379eb6445"
+  },
+  "order": [
+    "before",
+    "after"
+  ],
+  "review": "cc43b1cd893549d30afe4eac948de7734c970b095e8fe63ca0b293b5678fc4d2",
+  "decision": "hold",
+  "reason": "금실을 사이에 둔 284와 285는 두 비교자가 택했다. 네 쌍 중 후보 우세는 이번 한 번이며 두 가족 무대에서는 모두 기준만 상영하겠다고 했다. 묶음 보류 · runs/0026/decision.md",
+  "next": "두 장 사이에서 주어와 단위가 달라질 때 오독을 줄이면서 가장 기억에 남는 본문을 살릴 수 있는지 독립 작품으로 확인한다.",
+  "ended": "2026-12-29T00:11:37.623501+00:00"
+}
