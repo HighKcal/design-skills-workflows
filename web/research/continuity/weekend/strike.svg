@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 700">
+  <title>스트라이크 · 빨간 볼링공 양옆으로 흩어지는 핀</title>
+  <defs>
+    <pattern id="dot" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <circle cx="4" cy="4" r="2.8" fill="#222048"/>
+    </pattern>
+    <pattern id="grip" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(16)">
+      <circle cx="3.5" cy="3.5" r="2.7" fill="#851e36"/>
+    </pattern>
+    <g id="pin">
+      <path d="M-23 135C-81 14-18-1-18-75C-18-97-49-147 0-147S18-97 18-75C18-1 81 14 23 135Z" fill="#fff4d9" stroke="#242148" stroke-width="5"/>
+      <path d="M-19-81H19V-65H-19ZM-21-57H21L25-41H-25Z" fill="#ef3823"/>
+      <path d="M12-27Q43 81-16 135H21Q70 53 12-27Z" fill="url(#dot)"/>
+    </g>
+    <clipPath id="face"><circle cx="258" cy="399" r="135"/></clipPath>
+  </defs>
+  <path fill="#c5aff7" d="M0 0H500V700H0Z"/>
+  <path d="M22 63H480L383 229H114Z" fill="url(#dot)"/>
+  <path d="M0 607 175 210H325L500 607V700H0Z" fill="#f2cce2"/>
+  <path d="M58 700 205 224M443 700 295 224" stroke="#fff6dc" stroke-width="13"/>
+  <path d="M235 230 129 53 230 155 250 19 280 158 370 72 336 203 512 97 385 246 528 253 363 310 488 463 297 336 75 425 132 319-36 322 116 245-3 104Z" fill="#ffec59"/>
+  <use href="#pin" transform="translate(105 258) rotate(-31) scale(1.07)"/>
+  <use href="#pin" transform="translate(272 208) rotate(10) scale(.89)"/>
+  <use href="#pin" transform="translate(397 270) rotate(43) scale(1.12)"/>
+  <ellipse fill="url(#dot)" cx="237" cy="479" rx="169" ry="45"/>
+  <circle cx="258" cy="399" r="135" fill="#ff4227"/>
+  <g clip-path="url(#face)">
+    <path d="M117 333C215 555 394 442 399 343V582H121Z" fill="url(#grip)"/>
+    <path d="M167 357Q185 322 213 315" fill="none" stroke="#ffbe9c" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <g fill="#242148" transform="translate(271 358) rotate(-21)">
+    <circle cx="-32" cy="-25" r="18"/>
+    <circle cx="26" cy="-24" r="18"/>
+    <circle cx="2" cy="35" r="23"/>
+  </g>
+  <path d="m68 421 4 24 26 10-26 5-8 30-6-30-24-11 23-4ZM432 346l5 19 23 5-23 6-5 23-5-23-23-6 23-5Z" fill="#fff4d9"/>
+  <g fill="#242148" font-family="Nimbus Sans,Arial,sans-serif" font-weight="700">
+    <text x="24" y="39" font-size="17" letter-spacing="2">SUNDAY SPORTS</text>
+    <text x="470" y="667" text-anchor="end" font-size="17" letter-spacing="2">03 / BOWLING</text>
+  </g>
+  <g transform="translate(41 669) rotate(-8) skewX(-9)" fill="none" stroke="#242148" stroke-width="15">
+    <path d="M43-62C43-90 0-93 0-65C0-40 46-52 46-25C46 1 0 4 0-29M56-78H108M82-78V0M126 0V-78H146C175-78 175-39 147-39H126M146-39 168 0M193-86V0M222-86V0M271-82 223-37M247-60 272-3M336-78H292V-8H336M292-43H332M361-86V-22M361-15V0"/>
+  </g>
+</svg>

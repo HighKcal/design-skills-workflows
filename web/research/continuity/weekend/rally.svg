@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 700">
+  <title>랠리 · 줄에 닿기 직전의 연두색 테니스공</title>
+  <defs>
+    <pattern id="threads" width="17" height="17" patternUnits="userSpaceOnUse">
+      <path d="M0 0H17M0 0V17" fill="none" stroke="#fff6da" stroke-width="5"/>
+    </pattern>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <circle cx="4" cy="4" r="2.7" fill="#0b214c"/>
+    </pattern>
+    <pattern id="green" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)">
+      <circle cx="3.5" cy="3.5" r="2.7" fill="#16874d"/>
+    </pattern>
+    <clipPath id="ball"><circle cx="336" cy="202" r="97"/></clipPath>
+  </defs>
+  <path fill="#1543b9" d="M0 0H500V700H0Z"/>
+  <g fill="none" stroke="#597dec" stroke-width="7">
+    <path d="M-30 232 446 -26M396 -28 541 240M-30 655 537 349"/>
+  </g>
+  <path d="M0 0H329L0 176Z" fill="url(#dots)"/>
+  <g transform="translate(191 355) rotate(34)">
+    <path d="M-43 151Q-13 189-15 307V502H16V307Q14 189 44 151L86 128H-84Z" fill="#0b214c"/>
+    <path d="M-42 160 0 246 42 160Z" fill="#1543b9"/>
+    <path d="M-98 116Q-11 191-14 310H14Q11 191 98 116" fill="none" stroke="#ff542d" stroke-width="15"/>
+    <path d="M-17 298H17V500H-17Z" fill="#fff6da" stroke="#0b214c" stroke-width="9"/>
+    <path d="M-17 312 17 299M-17 330 17 317M-17 348 17 335M-17 366 17 353M-17 384 17 371M-17 402 17 389M-17 420 17 407" fill="none" stroke="#0b214c" stroke-width="3"/>
+    <ellipse cy="7" rx="135" ry="179" fill="url(#dots)" stroke="#0b214c" stroke-width="21"/>
+    <ellipse rx="135" ry="179" fill="url(#threads)" stroke="#ff542d" stroke-width="21"/>
+    <ellipse rx="124" ry="168" fill="none" stroke="#0b214c" stroke-width="5"/>
+    <path d="M-125 64C-149-38-101-154-37-169" stroke="#fff6da" stroke-width="7" fill="none"/>
+    <path d="M62 157Q133 97 135 11" fill="none" stroke="#0b214c" stroke-width="4" stroke-dasharray="10 9"/>
+  </g>
+  <path fill="url(#dots)" d="M282 135a103 103 0 1 1-105 177z"/>
+  <g fill="none" stroke="#eaff38" stroke-linecap="round">
+    <path stroke-width="9" d="M370 93 452 -12M425 133 502 31M440 154 513 64"/>
+    <path stroke-width="4" d="M333 89 394 9M466 128 502 82"/>
+  </g>
+  <circle cx="336" cy="202" r="97" fill="#eaff38"/>
+  <g clip-path="url(#ball)">
+    <path d="M201 167Q315 304 434 166L462 277 295 336 202 261Z" fill="url(#green)"/>
+    <path d="M237 170C323 272 409 200 372 84M284 310Q307 238 448 239" stroke="#fffce4" stroke-width="11" fill="none"/>
+  </g>
+  <path fill="#fff6da" d="m164 92 3 36 26-14-19 25 27 10-35 3 2 28-13-25-26 11 20-24-31-9 35-3Z"/>
+  <g fill="#fff6da" font-family="Nimbus Sans,Arial,sans-serif" font-weight="700">
+    <text x="24" y="39" font-size="17" letter-spacing="2">SUNDAY SPORTS</text>
+    <text x="470" y="667" text-anchor="end" font-size="17" letter-spacing="2">01 / TENNIS</text>
+  </g>
+  <g transform="translate(192 623) rotate(-13) skewX(-11) scale(.96 1)" fill="none" stroke="#fff6da" stroke-width="15">
+    <path d="M0 0V-69H21C46-69 46-35 22-35H0M16-35 36-3M57-2 76-69H82L101-2M65-23H93M123-76V-7H153M174-76V-7H203M204-73 226-36V0M226-36 247-73M271-76V-23M271-14V0"/>
+  </g>
+</svg>

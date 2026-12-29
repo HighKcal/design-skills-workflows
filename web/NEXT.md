@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-29 00:43 UTC. **web/ · 연구 재개 · 0005 closed · hold.** 0006 시작 전이다. 채택판과 배포본은 없다.
+2026-12-29 01:09 UTC. **web/ · 연구 재개 · 0005 closed · hold.** 0006 시작 전이다. 채택판과 배포본은 없다.
 
 ## 다시 시작할 때
 
@@ -18,10 +18,10 @@ git diff --cached -- "$track/"
 ```bash
 python3 lab.py status
 ./with-env python3 -m research.history
-./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition}.test.mjs
+./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition,weekend}.test.mjs
 ```
 
-**재개 지점** [브라우저 관찰](research/continuity/field.md)과 [제작·평가 방식](research/continuity/practice.md)을 대조했다. 다음으로 인쇄용 엽서의 배정만 바꾼 두 상태에서 검토 방식을 시험한다. 로컬 `work/craft6/` 아래 `public`, `methods`, `critical`, `methodology`, `adversary`, `reviewtool`의 독립 조사를 마쳤다. `main/session-ZLJK0f`에 관찰 화면이 있다. 아직 0006의 지침이나 판정 조건을 고정하지 않았고 새 의뢰 자료는 받지 않았다.
+**재개 지점** [일요인쇄소](research/continuity/weekend.md)로 배정·인쇄·복귀를 검증했다. 다음에 첫 장면의 구성과 선택표의 그림을 따로 판독할 수 있는지 검증한다. 같은 인쇄소에서 첫 장면의 표현을 달리하고, 배정을 바꾸거나 유지했을 때 그림이 예전 사람에게 남는 대조를 포함한다. `work/craft6/adversary/findings.md`를 보고 절차를 먼저 고정한다. 아직 0006 판정 조건·제작 지침은 확정하지 않았고 새 과제 자료는 받지 않았다.
 
 ## 결정과 근거
 
@@ -41,3 +41,8 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - [식별 판독](research/identity/recognition/results.md)은 a35ae9a에서 배정·계획을 먼저 고정했다. 새 대화 32개가 응답했다. 보기에 없는 세 번째 서점은 네 번 중 세 번 구별했다. 공통 본문은 네 번 모두 같은 곳을 골랐다. 원문은 로컬 `work/recognition/main/all.json`에 봉인했다. 같은 곳의 `receipts.json`은 `lineup-hgx7eM` 배포본 대조용이다. `work/recognition/verification/findings.md`는 별도 검산, `work/recognition/source-5DsD64`는 총괄의 재촬영이다. 노출 96곳과 다른 출처 본문 네 곳의 RGB가 맞았다.
 - 앞서 [제시 순서를 살핀 결과](research/position/results.md)에서 앞뒤를 바꾸면 답이 달라졌다. [식별 단서와 첫 호감](research/identity/reading.md), [실제 제작자의 선택](research/identity/practice.md), [국내 사례](research/identity/field.md)를 함께 본다. 식별 여부를 미적 선호나 기억의 증거로 쓰지 않는다.
 - [연구·검증 안내](research/README.md), [기존 구현 갤러리](gallery/index.html), [비교 전 확정 기록](research/REGISTRY.md)을 먼저 찾는다. W5의 [복귀](runs/0005/repair/return.md)와 [키보드 검증](runs/0005/repair/README.md)은 닫힌 회차 밖의 수리다. [직전 인수인계 전문](https://github.com/HighKcal/design-skills-workflows/blob/b3c9a29d8c6e504030b9b3fb1cb0eec9062c83ea/web/NEXT.md)에 W1–W5 검증·선행 연구와 작업 사본 경로를 보존했다.
+
+## 0006 준비
+
+- [현장](research/continuity/field.md)·[방식](research/continuity/practice.md) 4fd33d3 원격 확인. 로컬 `work/craft6/{public,methods,critical,methodology,adversary,reviewtool}`의 독립 조사와 `main/session-ZLJK0f`의 화면이 있다. 선택의 결과를 읽을 때 무엇이 누구에게 속하는지 별도로 검사한다.
+- [인쇄소 검증](research/continuity/weekend.md) 7건 통과. 세 엔진에서 각각 113가지 크기와 아홉 배정, Chromium PDF 아홉 건을 확인했다. 대비 17건은 보류, 선택 후 뒷면 확인에 Shift+Tab 다섯 번이 든다. `./with-env node research/continuity/check.mjs --pdf`에 Poppler가 필요하다. 로컬 `work/craft6/main/visits{1,2,3}.json`은 첫 사용 9건의 완료 원문이다. `main/review-{7PwLSu,OnrXTL}`은 복귀 수정 전후, `main/review-NVNX3r`은 최종 레이아웃과 axe-core 결과다. `work/print-check-c82WEn`에 마지막 PDF가 있다.
