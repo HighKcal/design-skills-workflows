@@ -4,6 +4,16 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## Coppia · 아침 한 상
+
+[**영문 제안서 5장**](examples/coppia/Coppia.pptx) · [글꼴](examples/combloux/Barlow-Condensed.zip) · [한 장씩 보기](examples/coppia/README.md) · [두 원에서 한 원으로](examples/coppia/studio.md)
+
+| 지금 맞을 수 있는 손님 | 여덟 잔에 받침이 생기면 | 스무 벌을 더 놓을 자리 |
+| --- | --- | --- |
+| [![오른쪽 아래만 가늘어진 파란 원](examples/coppia/pier-3.jpg)](examples/coppia/pier-3.jpg) | [![주홍색 받침으로 닫힌 고리](examples/coppia/pier-4.jpg)](examples/coppia/pier-4.jpg) | [![안쪽으로 스무 벌이 더 들어오고 오른쪽에 주문표가 놓인다](examples/coppia/pier-5.jpg)](examples/coppia/pier-5.jpg) |
+
+내일 아침 손님은 48명, 식기도 48개다. 한 번에 얼마나 더 주문해야 할까? 바깥이 주홍빛으로 다 차는 순간에도 스무 자리가 더 필요하다. 위에서 내려다본 잔과 받침을 하나씩 옮길 수 있다.
+
 ## 폴짝! · 깡통 개구리 사진관
 
 [**1분 가족 공연 7장**](examples/booth/폴짝.pptx) · [글꼴](examples/post/BagelFatOne.zip) · [전 장과 진행 순서](examples/booth/README.md) · [사라지는 한 글자](examples/booth/studio.md)

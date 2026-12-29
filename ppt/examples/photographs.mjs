@@ -3,9 +3,36 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { box, createDeck, finish } from '../tools/engine.mjs';
+import { box, createDeck, finish, Presentation } from '../tools/engine.mjs';
 
 export { box };
+
+// Repeated place settings can exceed the native exporter's memory before ZIP compaction.
+// Reuse embedded bytes in the public presentation model, keeping every picture and crop.
+function sharePictureSources(presentation, descriptions) {
+  const doc = presentation.toProto();
+  const media = new Map(doc.images.map(image => [image.id, image]));
+  const unique = [];
+  const seen = new Set();
+  for (const slide of doc.slides) {
+    for (const item of slide.elements) {
+      if (!item.imageReference) continue;
+      assert(descriptions.has(item.name) && !seen.has(item.name));
+      seen.add(item.name);
+      const image = media.get(item.imageReference.id);
+      assert(image?.data?.length && !image.uri && !image.prompt);
+      const same = unique.find(source => source.contentType === image.contentType &&
+        source.data.length === image.data.length && Buffer.compare(source.data, image.data) === 0);
+      if (same) item.imageReference.id = same.id;
+      else unique.push(image);
+    }
+  }
+  // This opt-in is only for these flat decks of local photos, without other media.
+  assert.equal(seen.size, descriptions.size);
+  assert.equal(doc.images.length, seen.size);
+  doc.images = unique;
+  return Presentation.load(doc);
+}
 
 export async function photographicDeck(family, directory, {portrait=false} = {}) {
   const work = path.resolve(directory);
@@ -37,10 +64,11 @@ export async function photographicDeck(family, directory, {portrait=false} = {})
     return item;
   }
 
-  async function save(count, { tables = [], charts = [], chartSources, coverRole = 'cover' } = {}) {
+  async function save(count, { tables = [], charts = [], chartSources, coverRole = 'cover', shareMedia = false } = {}) {
     assert(['cover', 'none'].includes(coverRole), 'Choose a cover or a standalone exhibit.');
     const author = path.join(work, 'author');
-    await finish(deck, author, {explicitTotalSlideCount:count, layoutArgs:['--cover-role', coverRole],
+    const outputDeck = shareMedia ? {...deck, presentation:sharePictureSources(deck.presentation, descriptions)} : deck;
+    await finish(outputDeck, author, {explicitTotalSlideCount:count, layoutArgs:['--cover-role', coverRole],
       requiredNativeTableOwnerSlides:tables, requiredNativeChartOwnerSlides:charts,
       ...(charts.length ? {materializeLiteralChartWorkbooks:true, chartSources} : {})});
     const source = path.join(author, 'out/deck.pptx');
@@ -48,7 +76,7 @@ export async function photographicDeck(family, directory, {portrait=false} = {})
     const script = 'runs/0006/frozen/draft/scripts/picture_text.py';
     const py = (...args) => execFileSync('python3', ['-B', ...args], {encoding:'utf8'});
     // Single slides and short inserts may use each source only once.
-    if (descriptions.size === inputs.size) await fs.copyFile(source, reduced, fs.constants.COPYFILE_EXCL);
+    if (shareMedia || descriptions.size === inputs.size) await fs.copyFile(source, reduced, fs.constants.COPYFILE_EXCL);
     else py('tools/compact_media.py', source, reduced);
     const form = JSON.parse(py(script, reduced));
     assert.deepEqual(new Set(form.pictures.map(p => p.name)), new Set(descriptions.keys()));

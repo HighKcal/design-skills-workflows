@@ -2,11 +2,11 @@
 
 작업 범위는 `ppt/`다. 재개 시 루트 AGENTS.md와 PPT_Design_Workflow.txt를 읽고 담당 변경·마지막 회차의 실제 파일·`python3 lab.py status`를 대조한다. 다른 담당자의 파일은 건드리지 않는다. 연구 절차와 제작용 스킬을 구분한다.
 
-## 공개 제작 · 이어서 할 일
+## 도입을 결정할 때 · 이어서 할 일
 
-2026-12-29. 최근 작품은 [폴짝!](examples/booth/README.md)과 [Night Ferry](examples/cutoff/README.md)다. [열 번째 후보](runs/0030/decision.md)는 보류했고 현재 채택본은 [0002](exports/0002/SKILL.md)다.
+2026-12-29. [Coppia](examples/coppia/README.md)와 [폴짝!](examples/booth/README.md)을 마쳤다. [열 번째 후보](runs/0030/decision.md)는 보류했고 현재 채택본은 [0002](exports/0002/SKILL.md)다. 새 후보를 만들 때도 여기서 시작한다.
 
-다음은 ‘Coppia’의 3→4장을 고친 별도 작품이다. [0029](runs/0029/decision.md)의 두 원과 [0030](runs/0030/decision.md)의 주문 검산을 나란히 본다. 20인분과 주문할 20잔, 보유·발주 수량이 뒤집히는 곳까지 식기 도록의 개성을 이어 본다. Tognana 2022년 카탈로그 인쇄 210~211쪽과 Ginori 1735의 Catene Scarlatto 2024년 27쪽은 사전 조사에서 찾았다. 직접 원문을 대조할 차례다. 실험 원본과 판정은 그대로 둔다. 별도의 다음 스킬 후보는 0002에서 시작한다.
+다음은 [실제 한 건의 업무를 따라가는 도입 제안](research/ledger.md)이다. 독립 조사에서 Config 2024의 Figma Slides 공개 영상 29초 전후와 Anthony Fu의 2025년 Vite DevTools 원본 498~527행을 찾았다. 실제 화면에서 특정 조작이 드러나는 순서와 사용자가 호평한 대상을 교차 확인한다. 실제 데이터를 넣어 볼 수 있는 로컬 사례와 슬라이드를 함께 만든 뒤 글·근거와 시각 구성을 함께 결정하는 절차를 검토한다. 비교 실험은 아직 시작하지 않았다.
 
 ```bash
 source tools/runtime.sh
@@ -227,6 +227,10 @@ PPTX 세 편 8장과 문구·표 편집본을 다시 열고 렌더했다. 시각
 
 2026-12-29. [회의용 8장](examples/cutoff/Night-Ferry.pptx)과 [휴대폰용 1장](examples/cutoff/Press-or-Refund.pptx)을 제작했다. 400·401·420장의 사건과 마지막 표를 따로 편집했다. [네 번의 회의용 독해와 폭 360의 세로판](examples/cutoff/studio.md), [원장의 현재 값과 강조](research/ledger.md)를 검토 절차에 반영했다. 실제 기기와 사람의 평가는 없다. 사본의 표 문구를 고쳐 다시 열고 차트 14셀을 확인했다. 세로 선택지를 넣은 뒤 0030 일곱 항목과 테스트 85건이 통과했다.
 
-### [폴짝! · 깡통 개구리 사진관](examples/booth/README.md)
+### [폴짝! · 깡통 개구리 사진관](examples/booth/README.md) · `0e636ba`
 
 2026-12-29. 0027·0028 뒤에 [일곱 장 공연](examples/booth/폴짝.pptx)을 별도 제작했다. 다섯 사진은 그대로 두고 ‘폴’ 두 글자만 빼 손뼉 소리를 남겼다. [두 결말의 검토](examples/booth/studio.md)에서 두 AI가 긴 판을 골랐다. 4장 질문과 5장 대답 시간을 고쳤고 두 새 AI가 화면과 대사를 다른 순서로 읽었다. [신호가 주어지는 때](research/endpaper.md)를 검토 절차에 넣었다. 별개 사본에서 오른쪽 손뼉과 끝의 구호를 바꿔 다시 열었다. 실제 공연과 PowerPoint 앱은 미확인이다.
+
+### [Coppia · 아침 한 상](examples/coppia/README.md)
+
+2026-12-29. [영문 제안서 다섯 장](examples/coppia/Coppia.pptx)에서 받침 여덟 개가 바깥 원을 닫고 스무 벌이 안쪽에 놓인다. [여섯 AI의 검토](examples/coppia/studio.md)로 별도 주문처럼 보이던 4장과 낱개 48개로 읽히던 5장을 수정했다. 개별 그림 203개, 원본 미디어 3개다. 프리뷰와 실제 렌더를 확인하고 사본에서 주문 열 제목만 바꿔 다시 열었다. 0029·0030의 해시, 테스트 85건과 설치본을 확인했다. PowerPoint와 실제 매니저 평가는 미확인이다.
