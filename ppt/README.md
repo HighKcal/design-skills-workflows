@@ -4,6 +4,16 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## 밤숲 우체국 · 누가 보낸 불빛일까
+
+[**동화 무대 6장**](examples/post/밤숲-우체국.pptx) · [숫자 놀이 6장](examples/post/빛의-짝.pptx) · [전체 화면과 글꼴](examples/post/README.md) · [두 번의 관람](examples/post/studio.md)
+
+| 편지가 왔어요 | 누가 함께 읽을까? |
+| --- | --- |
+| [![꼬리 하나와 파란 귀 두 가닥](examples/post/echo-1.jpg)](examples/post/밤숲-우체국.pptx) | [![왼쪽과 오른쪽에서 두 코가 들어오고 그 사이에 세 줄이 놓였다](examples/post/echo-5.jpg)](examples/post/README.md) |
+
+두 친구가 한 바퀴 동안 불을 켜는 횟수는 같다. 다음 불빛까지 기다리는 2초, 4초, 6초도 한 번씩이다. 무엇이 다를까? 관객이 한 손이나 두 손을 들면, 진행자가 불빛 사이에 손을 놓고 다음 장을 연다.
+
 ## Sole · 태양을 수놓은 오페라 케이프
 
 [**영문 기획서 5장**](examples/sole/Sole.pptx) · [글꼴 없이 읽는 PDF](output/pdf/Sole.pdf) · [글꼴](examples/sole/InstrumentSerif.zip) · [전 장 보기](examples/sole/README.md) · [네 번의 비교](examples/sole/studio.md)

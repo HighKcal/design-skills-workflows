@@ -2,6 +2,12 @@
 
 작업 범위는 `ppt/`다. 재개 시 루트 AGENTS.md와 PPT_Design_Workflow.txt를 읽고 담당 변경·마지막 회차의 실제 파일·`python3 lab.py status`를 대조한다. 다른 담당자의 파일은 건드리지 않는다. 연구 절차와 제작용 스킬을 구분한다.
 
+## 밤숲 우체국 완료 · 다음은 차트를 넘기며 달라지는 값
+
+2026-12-29. [밤숲 우체국과 빛의 짝](examples/post/README.md)의 원본·상영 화면·대사·두 편의 편집 사본을 확인했다. 재제작은 [Bash 명령](examples/post/studio.md#다시-제작할-때)으로 한다. 진행 중인 제작 또는 관람은 없다.
+
+다음 과제는 앞 장의 값이 다른 단위나 대상의 값으로 이어 보이는 순간이다. [빛의 짝](examples/post/studio.md) 4장의 여우 6초와 5장의 토끼 6초, [Sole](examples/sole/studio.md)의 5,001에서 단서가 나왔다. 화면의 변화를 작품으로 만드는 것이 목표다. 전달할 주제는 실제 데이터와 편집 가능한 차트를 쓰는 새 발표로 잡는다. 먼저 조사자가 찾은 [Apple의 두 차트 제작 시연](https://developer.apple.com/videos/play/wwdc2022/110342/?time=679), [Microsoft의 모바일 비교](https://www.microsoft.com/en-us/research/uploads/prod/2020/02/TrendVisOnMobilePhones-InfoVis2019.pdf), [축척 자료를 읽은 사람들의 기록](https://www.metafilter.com/186826/So-wealthy-that-it-is-quite-literally-unimaginable)을 원문과 대조하고, 관객이 스스로 발견할 장면을 둘 이상 다르게 만들어 본다. 상영용과 읽기용에서 다를 수 있다. 이미 시험한 [두 장씩 설계](research/series5.md)와 [위치와 색](runs/0011/frozen/draft/SKILL.md)도 비교한다.
+
 ## 0026 종료 · 아홉 번째 후보 보류
 
 2026-12-29. [네 쌍의 판정](runs/0026/decision.md)을 마쳤다. 제작에 쓸 기준은 [0002](exports/0002/SKILL.md)이며 [설치본](releases/audience-pptx-0002.zip)은 바뀌지 않았다. 0023부터 0026까지 보존 해시 각 11건과 설치본을 다시 확인했다. 실행 중인 비교는 없다.
@@ -13,9 +19,7 @@ python3 tools/audit_run.py 0026
 python3 tools/package_skill.py 0002 --check
 ```
 
-기존 brief와 bench는 Sole이고 draft는 보류한 후보이므로 이대로 0027을 열지 않는다. 다음 작업은 [밤숲 우체국](runs/0024/frozen/brief/request.md)의 동결 기록을 보존한 채 여섯 장의 새 가족 무대를 만들어 보는 것이다. 첫 단서는 [두 번의 관람](runs/0024/decision.md)과 [Sole의 관람 순서](examples/sole/studio.md)에 있다. 두 시계의 원점과 불빛의 순서를 아이가 어디까지 읽는지, 장면마다 손으로 무엇을 짚을 수 있는지 본다. 색점 비교 강연과 iPhone 시계의 랩·전체 시간도 원문 대조한다. 다음 스킬 시험에는 이 두 과제나 제작을 보며 다듬은 문제를 다시 쓰지 않는다.
-
-[Sole의 전달본](examples/sole/README.md)은 [재현 명령](examples/sole/studio.md#다시-제작할-때)으로 확인할 수 있다. 다음 비교부터는 [연구 절차](research/protocol.md#검토와-판정)의 첫 편 단독 전달 의향을 별도 기록한다. 보존한 과거 평가는 다시 쓰지 않는다.
+현재 brief·bench는 Sole이고 draft는 보류한 아홉 번째 후보이므로 이 상태로 0027을 열지 않는다. 새 사례를 제작해 얻은 가설은 확인에 쓰지 않은 의뢰에서 별도로 검증한다.
 
 ## 환경과 진행 기록
 
@@ -183,6 +187,10 @@ PPTX 세 편 8장과 문구·표 편집본을 다시 열고 렌더했다. 시각
 
 2026-12-29. 애나 앳킨스의 청사진 네 면을 열 장으로 확대했다. [네 관람자와 두 차례 비교](examples/cyano/studio.md)에서 단독 화면은 한 권이 좋았어도 상영에는 두 면이 필요했다. 9장 질문을 좁히고 별도로 원본과 해설을 대조했다. 2분 43초는 원고 기준이다. 글꼴·자료·재현 코드와 편집 가능한 강연을 남겼다. 문구 수정 사본과 전 장 재현을 확인했다. 저작기 전체 재출력 시험에서만 대체 설명이 사라졌다. 원본과 해당 문구만 수정한 파일에는 11개가 있다.
 
-### [Sole · 태양을 수놓은 망토](examples/sole/README.md)
+### [Sole · 태양을 수놓은 망토](examples/sole/README.md) · `8a1f7e6`
 
 2026-12-29. [5장 제안서](examples/sole/Sole.pptx)와 [읽기용 PDF](output/pdf/Sole.pdf)를 공개했다. 네 차례의 AI 비교에서 모두 독창성은 새 안에 줬다. 실제 전달 선택은 여덟 명 중 일곱 명이 두 번째로 본 편이었다. [관람 순서와 다른 선택](examples/sole/studio.md)을 보고 첫 편만으로도 보낼지 별도로 묻도록 연구 절차를 고쳤다. 일부 독자가 3장의 5,001을 어느 일정의 값인지 다시 읽었다. 실제 관람자와 Microsoft PowerPoint는 미확인이다. 원본, 재제작본, PDF의 다섯 장을 대조했고 두 표와 5장 지시문 편집을 확인했다. 그림 설명 다섯 개는 원본과 셀만 수정한 사본에 모두 남아 있다. 별도 전체 재출력 시험에서 사라졌다.
+
+### [밤숲 우체국 · 가족 두 편](examples/post/README.md)
+
+2026-12-29. [동화 무대](examples/post/밤숲-우체국.pptx)와 [숫자 놀이](examples/post/빛의-짝.pptx)는 각각 여섯 장에 120초 원고다. [두 차례 비교](examples/post/studio.md)에서 진행 대사를 읽은 AI 비교자 넷 모두 귀와 꼬리로 여는 동화를 골랐다. 한 편씩 본 독자 셋은 다른 순간에 출발한 기록도 풀었다. 실제 가족 관람과 PowerPoint는 미확인이다. 두 글꼴과 코드를 넣었고 두 편 모두 마지막 인사만 고친 사본에서 글과 그림, 노트의 보존을 확인했다. 저작기 전체 재수출 시험 사본에서만 그림 설명이 빠졌다.
