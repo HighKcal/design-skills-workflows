@@ -55,3 +55,32 @@ Qt offscreen에서 `isActive()`가 두 창에서 동시에 참인 경우와 닫�
 Xvfb에서 이름으로 F8을 보내니 Alt도 눌렸다. 숫자로 키 번호 9를 보내니 Escape 대신 숫자 9가 왔다. 조합키를 한꺼번에 떼면 보조키가 먼저 풀리기도 했다. 가상 화면의 기본 키 번호를 조회하고 한 자리 Escape만 이름으로 보내며 누른 역순으로 뗀다. 영문 26개, 숫자 10개, F1~F12, 일반 키 14개, 조합 4개의 Qt 창 이벤트를 대조했다. 초기 보정에서 5개가 달랐고 최종 66개는 단축키 가로채기·눌림·해제와 표본 앱의 증가값이 일치했다.
 
 두 방식 모두 한글은 [QInputMethodEvent](https://doc.qt.io/qt-6/qinputmethodevent.html#details)로 합성한다. `preedit`는 조합 중, 빈 `preedit`는 조합 해제, `text`는 확정할 문자열이다. [조합 여부](https://doc.qt.io/qt-6/qml-qtquick-textinput.html#inputMethodComposing-prop)를 보지 않고 Enter를 받는 시험 입력칸은 ‘한글’이 보일 때 ‘한’만 제출했다. ‘글’을 확정한 뒤에는 ‘한글’이 제출됐다. 끝 글자를 선택해 ‘강’을 조합하다 해제했을 때 선택이 복원되지 않고 ‘한’만 남았다. 실제 한국어 입력기가 어느 키를 먼저 처리하는지, 운영체제 창 관리자, 별도 물리 모니터·프로젝터와 사람이 읽을 수 있는 시간은 확인하지 않았다.
+
+## 한 글자가 보이는가
+
+[Qt Text의 truncated](https://doc.qt.io/qt-6/qml-qtquick-text.html#truncated-prop)는 줄 수 제한이나 말줄임으로 잘린 경우를 가리킨다. [Item의 clip](https://doc.qt.io/qt-6/qml-qtquick-item.html#clip-prop)은 본인과 자식의 그림을 경계에서 자른다. 폭과 문자열이 정상이어도 위에 놓인 사각형이 가릴 수 있다.
+
+[한글 대조 창](../tests/fixtures/KoreanLabel.qml)에서 ‘한가람’과 ‘한가’가 다른 부분은 391픽셀이었다. 흰 바탕, Noto Sans CJK KR 32px, 220×72 소프트웨어 창에서의 결과다. 아래의 수는 이 끝 글자 영역에서만 센다.
+
+| 조건 | 온전한 ‘람’과 일치 | 아래 글자를 투명하게 하면 변화 |
+| --- | ---: | ---: |
+| 정상 | 391 | 391 |
+| 폭만 59로 축소 | 391 | 391 |
+| 폭 59에서 자름 | 0 | 0 |
+| 부모가 자름 또는 흰 칸으로 덮음 | 0 | 0 |
+| 일부 덮음 | 247 | 247 |
+| 위에 같은 글자를 다시 그림 | 391 | 0 |
+
+부모가 자를 때와 흰 칸이 덮을 때는 마지막 글자를 소스에서 지운 것과 창 전체의 픽셀이 같았다. 폭 59는 글자가 차지하는 88.3125보다 작지만 자를 때와 그대로 그릴 때 `truncated`는 모두 거짓이었다. 위에서 같은 글자를 다시 그렸을 때에는 아래 글자를 가려도 끝 글자가 보였다. 그 글자에 연결된 **문자열**을 ‘한가온’으로 바꾸자 위쪽 그림까지 바뀌었다. 글자가 그 자리에 보이는지, 어느 항목이 그렸는지, 어떤 값으로 갱신되는지를 구분한다. 픽셀 수를 가독성 점수로 환산하지 않는다.
+
+[검사 도구](qt_letters.py)는 위 실행 예시의 offscreen 결과에서 13번째 입력까지 새로 재생한다. 매 단계 관객 창과 마지막 대상 창의 원래 지문이 맞아야 진행한다. `--substitute`를 생략하면 그 글자 항목의 불투명도를 0으로 바꾼다. 기준 글자가 둘 이상이면 `query(win)`으로 확인한 `--path 0 1 0` 같은 자식 순번이 필요하다.
+
+```bash
+bash research/env.sh qt -m unittest -v tests.qt_letters_test
+bash research/env.sh qt -m research.qt_letters tests/fixtures/TwoWindows.qml \
+  "$d/offscreen" 13 output '5 한글' --substitute '5 한가'
+```
+
+이 예시의 `pixels`는 창 전체에서 1,668, 바뀐 범위는 좌상단 (349, 152)부터 우하단 (407, 215) 미만이다. `sameGeometry`는 수집한 Text 항목들의 사각형 일치만 가리킨다. 같은 값이 다른 그림에도 연결되거나 배치가 바뀌면 한 글자만의 차이로 해석할 수 없다. 애니메이션·입력 커서가 움직이거나 Canvas로 직접 그린 글자는 이 검사만으로 확인할 수 없다.
+
+**검사한 창에서는 행동 시험을 이어가지 않는다.** [QML 속성에 정적 값을 쓰면 기존 연결이 끊길 수 있다](https://doc.qt.io/qt-6/qtqml-syntax-propertybinding.html#creating-property-bindings-from-javascript). `test_equal_pixels_after_probe_do_not_restore_the_binding`에서 검사 후 원래 글자와 픽셀을 복구한 창은 다음 이름으로 바뀌지 않았고, 처음부터 손대지 않은 창에서는 바뀌었다. CLI는 검사에 쓴 창을 닫고 납품 파일과 원래 PNG는 유지한다.
