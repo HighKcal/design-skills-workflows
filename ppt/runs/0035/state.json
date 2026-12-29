@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0035",
+  "inputs": {
+    "brief": "3f732defda434045044574cf6e54ac4588bfd6a0b80462e22053a3cb18fb2e8d",
+    "bench": "acf890d294987cc927086e5e43e101bb18267d904828109cf361c01467c9bc8c",
+    "draft": "bf4e7b5edac87f54fcdb22e59bc6effe84e0f8233c33f70fa94dd77d6b50759c",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-29T07:36:33.451228+00:00",
+  "preview": "21dd89b516f0b1c720e07a6fbb11b0f87e7a8c1b516b7c18ff0755787733e0b1",
+  "outputs": {
+    "before/out": "0c19665a2bca098a272e952aa0037c9ed44c8052fd24b5a954f470272ebb05d7",
+    "before/views": "fd107ef8812c5f3cbd60538abe81ff9dbb285ecc46cd13671d281dc73a00ccaa",
+    "after/out": "7ada4a5f6c82850e9d61a466761d6b25288070ba22569b9dd5ce085be26a8944",
+    "after/views": "9e05654ae5505a023102bdb6f90fba7183f79a5651128f791f926be7a8879dd5",
+    "pair": "fd0e03aeb94c2fc838a1d59c445a5127067df1cc2de6657dc8066eadee54b31b"
+  },
+  "order": [
+    "before",
+    "after"
+  ],
+  "review": "8d11b5a98b0aa7d56022e685385e0d09a56cc2a1659e75f692e64395c37a7925",
+  "decision": "hold",
+  "reason": "두 비교자가 오답도 남긴 후보 B의 상영을 원본까지 보고 골랐다. 독창성은 한 명씩이고 두 편 모두 본문에서 극장 같은 인상의 근거가 부족하다. 근거는 runs/0035/decision.md 및 공개 전 검토.",
+  "next": "같은 원본으로 새 두 제작자가 각각 0036을 만들고 가린 채 다시 검토한다.",
+  "ended": "2026-12-29T07:50:38.654656+00:00"
+}
