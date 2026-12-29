@@ -4,6 +4,16 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## 한낮의 일몰 · 텍사스 전력망을 읽는 3분
+
+[**강연 7장**](examples/total/한낮의-일몰.pptx) · [글꼴](examples/dispatch/IBM-Plex-Sans-KR.zip) · [전 장과 발표법](examples/total/README.md) · [자료와 계산](examples/total/sources.md) · [두 가지 출발](examples/total/studio.md)
+
+| 일식 중 태양광 출력이 가장 낮았던 때 | 그 시각을 포함한 한 시간 |
+| --- | --- |
+| [![홍염 옆에 떠오른 분홍빛 시계](examples/total/sky-4.jpg)](examples/total/sky-4.jpg) | [![양옆의 흰 막대 사이에 낮게 뜬 분홍색 한 시간](examples/total/sky-6.jpg)](examples/total/sky-6.jpg) |
+
+달 가장자리의 분홍빛이 전력망 시계와 그래프의 한 막대로 이어진다. 관객이 한 시간 평균을 어림하면 진행자는 막대를 짚은 채 화면을 넘긴다. 열세 시간 가운데 세 시간만 남는다. 마지막에는 처음 해를 찾아낸 식물원으로 돌아온다. 사진은 NASA/Keegan Barber가 촬영했다.
+
 ## 밤숲 우체국 · 누가 보낸 불빛일까
 
 [**동화 무대 6장**](examples/post/밤숲-우체국.pptx) · [숫자 놀이 6장](examples/post/빛의-짝.pptx) · [전체 화면과 글꼴](examples/post/README.md) · [두 번의 관람](examples/post/studio.md)

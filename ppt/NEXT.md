@@ -2,11 +2,17 @@
 
 작업 범위는 `ppt/`다. 재개 시 루트 AGENTS.md와 PPT_Design_Workflow.txt를 읽고 담당 변경·마지막 회차의 실제 파일·`python3 lab.py status`를 대조한다. 다른 담당자의 파일은 건드리지 않는다. 연구 절차와 제작용 스킬을 구분한다.
 
-## 밤숲 우체국 완료 · 다음은 차트를 넘기며 달라지는 값
+## 한낮의 일몰 완료 · 다음은 같은 한 시간을 편집국에서 읽을 때
 
-2026-12-29. [밤숲 우체국과 빛의 짝](examples/post/README.md)의 원본·상영 화면·대사·두 편의 편집 사본을 확인했다. 재제작은 [Bash 명령](examples/post/studio.md#다시-제작할-때)으로 한다. 진행 중인 제작 또는 관람은 없다.
+2026-12-29. 다음 제작에서는 [같은 날의 두 발전원](examples/total/april.csv)을 함께 놓는다. 방송에 내보낼 한 문장을 고르는 독자가 출력 변화와 무엇을 얼마나 대체했다는 주장을 어디까지 가려낼 수 있을지, 설명자 없이도 인상적인 한 장을 설계한다. [EIA의 당시 기사](https://www.eia.gov/TodayinEnergy/detail.php?id=61824)와 집계 기간을 먼저 대조한다. 근거를 찾는 데 쓴 개발 사례는 스킬 검증용 새 과제에서 제외한다.
 
-다음 과제는 앞 장의 값이 다른 단위나 대상의 값으로 이어 보이는 순간이다. [빛의 짝](examples/post/studio.md) 4장의 여우 6초와 5장의 토끼 6초, [Sole](examples/sole/studio.md)의 5,001에서 단서가 나왔다. 화면의 변화를 작품으로 만드는 것이 목표다. 전달할 주제는 실제 데이터와 편집 가능한 차트를 쓰는 새 발표로 잡는다. 먼저 조사자가 찾은 [Apple의 두 차트 제작 시연](https://developer.apple.com/videos/play/wwdc2022/110342/?time=679), [Microsoft의 모바일 비교](https://www.microsoft.com/en-us/research/uploads/prod/2020/02/TrendVisOnMobilePhones-InfoVis2019.pdf), [축척 자료를 읽은 사람들의 기록](https://www.metafilter.com/186826/So-wealthy-that-it-is-quite-literally-unimaginable)을 원문과 대조하고, 관객이 스스로 발견할 장면을 둘 이상 다르게 만들어 본다. 상영용과 읽기용에서 다를 수 있다. 이미 시험한 [두 장씩 설계](research/series5.md)와 [위치와 색](runs/0011/frozen/draft/SKILL.md)도 비교한다.
+```bash
+source tools/runtime.sh
+python3 tools/check_chart_data.py examples/total/한낮의-일몰.pptx
+cat examples/total/april.csv
+```
+
+스킬 변경 전에는 조사자가 찾은 [Apple의 두 차트 제작 시연](https://developer.apple.com/videos/play/wwdc2022/110342/?time=679), [Microsoft의 모바일 비교](https://www.microsoft.com/en-us/research/uploads/prod/2020/02/TrendVisOnMobilePhones-InfoVis2019.pdf), [축척 자료를 읽은 사람들의 기록](https://www.metafilter.com/186826/So-wealthy-that-it-is-quite-literally-unimaginable)을 원문과 대조한다.
 
 ## 0026 종료 · 아홉 번째 후보 보류
 
@@ -191,6 +197,10 @@ PPTX 세 편 8장과 문구·표 편집본을 다시 열고 렌더했다. 시각
 
 2026-12-29. [5장 제안서](examples/sole/Sole.pptx)와 [읽기용 PDF](output/pdf/Sole.pdf)를 공개했다. 네 차례의 AI 비교에서 모두 독창성은 새 안에 줬다. 실제 전달 선택은 여덟 명 중 일곱 명이 두 번째로 본 편이었다. [관람 순서와 다른 선택](examples/sole/studio.md)을 보고 첫 편만으로도 보낼지 별도로 묻도록 연구 절차를 고쳤다. 일부 독자가 3장의 5,001을 어느 일정의 값인지 다시 읽었다. 실제 관람자와 Microsoft PowerPoint는 미확인이다. 원본, 재제작본, PDF의 다섯 장을 대조했고 두 표와 5장 지시문 편집을 확인했다. 그림 설명 다섯 개는 원본과 셀만 수정한 사본에 모두 남아 있다. 별도 전체 재출력 시험에서 사라졌다.
 
-### [밤숲 우체국 · 가족 두 편](examples/post/README.md)
+### [밤숲 우체국 · 가족 두 편](examples/post/README.md) · `dd32879`
 
 2026-12-29. [동화 무대](examples/post/밤숲-우체국.pptx)와 [숫자 놀이](examples/post/빛의-짝.pptx)는 각각 여섯 장에 120초 원고다. [두 차례 비교](examples/post/studio.md)에서 진행 대사를 읽은 AI 비교자 넷 모두 귀와 꼬리로 여는 동화를 골랐다. 한 편씩 본 독자 셋은 다른 순간에 출발한 기록도 풀었다. 실제 가족 관람과 PowerPoint는 미확인이다. 두 글꼴과 코드를 넣었고 두 편 모두 마지막 인사만 고친 사본에서 글과 그림, 노트의 보존을 확인했다. 저작기 전체 재수출 시험 사본에서만 그림 설명이 빠졌다.
+
+### [한낮의 일몰 · 식물원과 전력망](examples/total/README.md)
+
+2026-12-29. [강연 7장](examples/total/한낮의-일몰.pptx)에 NASA/Keegan Barber 원사진 5점과 EIA의 시간별 값, 편집 가능한 차트 두 개와 3분 원고를 담았다. [화면 비교](examples/total/studio.md) 뒤 정각처럼 보이던 눈금을 구간으로 고쳤다. 완성본만 본 AI 둘 다 해설과 함께 상영하고 싶어 했고, 처음과 같은 구도로 여러 순간을 담은 7장을 골랐다. [내장 시트 32셀과 편집 사본](examples/total/sources.md#재현과-편집)을 확인했다. 별도 전체 재수출 시험에서만 시트와 연결, 그림 설명이 사라졌다. 실제 관객과 PowerPoint는 미확인이다.
