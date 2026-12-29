@@ -189,3 +189,53 @@ bash research/env.sh node research/cases/cancel.mjs locator clear
 두 폭에서 같은 결과였다. Chromium과 첫 획을 정상 종료한 WebKit에서는 모두 2였다. 빈 캔버스에서도 누락이 재현되므로 선을 그리는 앱 코드만으로 이 차이를 설명할 수 없다. 도구의 수신기를 끄고 앱의 실제 입력 처리기를 남긴 경우도 따로 보아야 한다.
 
 미리보기의 완료 조건을 정할 때는 눌러 본 모양, 아직 바뀌지 않은 원본, 끝났을 때 바뀐 횟수와 다음 선택을 함께 살핀다. 진단에서 클릭이 없었다는 이유만으로 앱 전체에 클릭을 덧붙이면, 정상적으로 전달되는 경우에 두 번 실행될 수 있다.
+
+## 단추 사이를 누르면 어느 쪽이 실행될까
+
+2026-12-29 UTC · 매번 다른 페이지를 열어 같은 단추를 누른다. 화면은 너비 360, 높이 760, 배율 1이다. [시험 앱](../tests/fixtures/step-pair.html)에는 숫자 8과 왼쪽에 −1, 오른쪽에 +1이 있다. 두 단추는 96×56이며 중앙 y는 373이다.
+
+**한가운데를 누르면 한 단이 늘 수도, 줄 수도 있다.** 10px 간격의 가운데 (180,373)는 `elementFromPoint`로 보면 두 단추를 담은 줄이다. 마우스로 그 점을 클릭하면 둘 다 그대로 8이다.
+
+|공개 탭 한 번과 창의 기록 수신기|처음 닿은 대상|단추의 클릭 좌표|변화|
+|---|---|---|---|
+|Chromium 161.0.8219.4|오른쪽 단추|(187,373)|8 → 9|
+|WebKit 27.2|바깥 줄|(171,364)|8 → 7|
+
+- 단추의 위치만 뒤집었을 때도 두 엔진은 각각 오른쪽과 왼쪽을 눌렀다. 실제 명령은 반대로 바뀌었다. 단추마다 `pointerup`과 `click`에 같은 증가·감소 동작을 모두 걸면 양쪽 단추 한가운데를 짚었을 때 6 또는 10이 남았다. 여백 세 점에서는 Chromium이 두 번, WebKit이 한 번씩 실행했다. `pointerup`만 처리하면 WebKit은 세 점 모두 그대로 8이었다.
+- [Chromium의 포인터 처리](https://github.com/chromium/chromium/blob/161.0.8219.4/third_party/blink/renderer/core/input/pointer_event_manager.cc#L554-L584)는 터치에 응할 요소를 찾는다. [거리와 겹치는 면적](https://github.com/chromium/chromium/blob/161.0.8219.4/third_party/blink/renderer/core/page/touch_adjustment.cc#L397-L457)을 고려하고 [제스처 위치를 조정한 뒤 다시 대상을 찾는 경로](https://github.com/chromium/chromium/blob/161.0.8219.4/third_party/blink/renderer/core/input/event_handler.cc#L2151-L2195)가 있다.
+- Playwright 1.66.1의 [WebKit 탭](https://github.com/microsoft/playwright/blob/v1.66.1/packages/playwright-core/src/server/webkit/wkInput.ts#L175-L189)은 [전용 입력 경로](https://github.com/microsoft/playwright/blob/v1.66.1/browser_patches/webkit/patches/bootstrap.diff#L13465-L13470)를 쓴다. [접촉이 처리되지 않았을 때](https://github.com/microsoft/playwright/blob/v1.66.1/browser_patches/webkit/patches/bootstrap.diff#L18308-L18399) 클릭할 요소를 찾아 조정한 좌표에 마우스 동작을 보낸다. [기준 소스](https://github.com/microsoft/playwright/blob/v1.66.1/browser_patches/webkit/UPSTREAM_CONFIG.sh)의 [주변 후보 탐색](https://github.com/WebKit/WebKit/blob/89ba57fa07876230a8da067603e79e30281af544/Source/WebCore/page/LocalFrame.cpp#L1933-L2097)에는 대각선도 있다. 공개 탭과 저수준 접촉을 구분하고 iPhone에서 같은 좌표로 갈지는 미확인으로 둔다.
+
+### 측정 도중 결과를 바꾼 경우
+
+두 단추 사이를 40px로 벌렸다. y=373에서 x=160…199의 정수 40점을 매번 새 창에서 한 번씩 눌렀다. 모두 CSS 기준으로 단추 밖이다. 원래 앱은 단추의 `click`만 처리했다.
+
+|앱의 클릭에 더한 것|Chromium에서 수가 바뀐 점|WebKit에서 수가 바뀐 점|
+|---|---:|---:|
+|없음|25|30|
+|[접촉 기록](touch.mjs) 사용|19|30|
+
+Chromium에서 기록을 켜면 x=170…172에서 7로 내려가지 않았고 188…190에서 9로 올라가지 않았다. 두 조건에서 명령이 실행된 19점도 클릭 좌표가 달랐다. WebKit은 같은 실험에서 차이가 없었다. 이는 수평 단추 두 개의 한 높이에서 관찰한 값이다. 이를 최소 간격이나 사람의 실수율로 쓰지 않는다.
+
+x=170과 188을 고정하고 하나씩 바꿔 보았다. Chromium에서 `page.evaluate`로 경계를 읽거나 글꼴과 두 프레임을 기다리거나 한 장 촬영한 경우, 창에 빈 클릭 수신기만 둔 경우에는 7과 9였다. `waitForFunction`, `locator().boundingBox()`, 빈 `pointerdown` 또는 `touchstart` 수신기 한 개, 접촉 기록을 각각 적용하면 두 곳에서 모두 8이었다. WebKit은 모두 7과 9였다. 10px 예제의 가운데에서도 Chromium은 수신기 종류에 따라 클릭 x가 189에서 187로 옮겨 갔지만 9로 올라가는 동작은 같았다.
+
+[조건 대기 코드](https://github.com/microsoft/playwright/blob/v1.66.1/packages/playwright-core/src/server/frames.ts#L1609-L1620)는 화면 안에서 실행할 도구를 불러온다. [그 도구의 이벤트 목록](https://github.com/microsoft/playwright/blob/v1.66.1/packages/injected/src/injectedScript.ts#L209-L212)에 포인터와 터치가 들어 있고 [수신기를 창에 등록](https://github.com/microsoft/playwright/blob/v1.66.1/packages/injected/src/injectedScript.ts#L1502-L1509)한다. 빈 수신기만으로도 재현됐으나 내부적으로 같은 경로를 거쳤는지까지 추적하지 않았다.
+
+**다른 앱을 볼 때** 위치는 먼저 별도 창에서 확인한다. 새 창에서는 필요한 위치를 `page.evaluate`로만 대조하고 원래 좌표에 공개 탭을 보낸다. 대기 중에는 앱 자체의 상태나 그림을 본다. 기록을 켰을 때만 문제가 생기거나 사라지는지 확인한다. 레이아웃이 그대로여도 사용자가 보게 되는 결과를 따로 남긴다.
+
+### 재현
+
+[실행 환경](README.md)을 먼저 준비한다. [검산](cases/gap.mjs)은 매번 새 파일 컨텍스트에서 실행한다. 각 조건에서 450ms 대기 후 버튼이 한 일과 화면의 수를 읽는다. 아래 명령은 조건을 앞에서부터 한 번, 뒤에서부터 한 번 실행하고 순서에 따라 결과가 다르면 중단한다.
+
+```bash
+set -eu
+area=$(mktemp -d .local/gap-XXXXXXXX)
+for engine in chromium webkit; do
+  for part in basic listeners reach tools; do
+    bash research/env.sh node research/cases/gap.mjs "$engine" "$part" >"$area/$engine-$part.jsonl"
+  done
+done
+bash research/env.sh node --test tests/touch.test.mjs
+```
+
+- `basic`은 단추·간격·처리기와 마우스, `listeners`는 수신기 종류, `reach`는 40점, `tools`는 선택한 두 점에서 도구를 달리한다. 전체 620회에서 같은 조건의 두 관찰이 일치했다. 앞의 두 묶음은 독립 시험에서 얻은 220회와도 일치했다.
+- `hit`은 전송하려는 위치의 요소, `events`는 창의 수신 기록, `captured`는 `touch` 도구의 수신 기록이다. 관찰을 끄면 `null`이다. `actions`에는 단추에 걸린 처리기에서 읽은 이벤트, 대상, 좌표, 신뢰 여부와 적용 직후 숫자가 든다. `final`은 실제 화면에서 읽은 마지막 숫자다. [짧은 회귀 시험](../tests/touch.test.mjs)은 두 엔진의 위치 보정이 달라지면 이전 관찰의 적용 범위를 다시 확인하기 위해 둔다.

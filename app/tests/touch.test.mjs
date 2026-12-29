@@ -118,6 +118,41 @@ for (const [name,engine] of Object.entries(engines)) {
       assert.deepEqual(coords(rows(trace,'pointermove')),small.slice(1));
       assert.equal(rows(trace,'touchmove').length,name === 'chromium' ? 0 : 2);
     });
+    test('여백을 짚은 탭의 실제 적용과 수신기·위치 조회의 영향을 분리한다',async()=>{
+      async function measure(gap,x,mode){
+        // Start before any locator/waitForFunction has installed listeners.
+        const {page,context,issues}=await fileApp(browser,'tests/fixtures/step-pair.html',
+          {width:360,height:760});
+        try{
+          const hit=await page.evaluate(({gap,x})=>{
+            window.setup(gap,'click',false);
+            return document.elementFromPoint(x,373).id;
+          },{gap,x});
+          assert.equal(hit,'row');
+          if(mode==='locator')assert.equal((await page.locator('#minus').boundingBox()).width,96);
+          if(mode==='condition')await page.waitForFunction(()=>!!document.querySelector('#minus'));
+          if(mode==='picture')await page.screenshot({scale:'css',caret:'initial'});
+          const report=await touch(page,[[x,373]],{recordEvents:mode==='trace',settleMs:450});
+          const state=await page.evaluate(()=>({actions:window.actions,value:Number(document.querySelector('output').innerText)}));
+          assert.deepEqual(issues,[]);
+          if(mode==='trace')assert.deepEqual(coords(rows(report,'touchend')),[[x,373]]);
+          else assert.equal(report.events,null);
+          assert.equal(state.actions.length,Number(state.value!==8));
+          return state;
+        }finally{await context.close();}
+      }
+      const middle=await measure(10,180,'trace');
+      assert.equal(middle.value,name==='chromium'?9:7);
+      assert.deepEqual(middle.actions[0].slice(2,4),name==='chromium'?[187,373]:[171,364]);
+      const raw=await measure(40,170,'plain');
+      assert.equal(raw.value,7);
+      assert.deepEqual(await measure(40,170,'picture'),raw);
+      for(const mode of ['trace','locator','condition']){
+        const value=await measure(40,170,mode);
+        if(name==='chromium')assert.deepEqual(value,{actions:[],value:8});
+        else assert.deepEqual(value,raw);
+      }
+    });
     test('잘못된 입력과 겹친 접촉을 거르고 도중 예외에도 남은 입력을 닫는다',async t=>{
       const page = await open(t);
       for (const bad of [[],[[1.5,5]],[[5,1],[360,200]],[[0,760]],[[1]],[[5,6,7]]]) {

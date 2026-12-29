@@ -1,0 +1,27 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>기록</title>
+<style>
+body{margin:0; background:#fff; color:#132738; font:20px system-ui; text-align:center}
+output{position:absolute; top:260px; left:0; right:0; font-size:36px}
+#row{position:absolute; top:345px; width:360px; display:flex; justify-content:center; gap:10px}
+button{box-sizing:border-box; appearance:none; border:0; border-radius:0; padding:0; width:96px; height:56px; font:inherit; color:white; background:#195744}
+</style></head><body>
+<output id="count">8</output>
+<div id="row"><button type="button" id="minus">−1</button><button type="button" id="plus">+1</button></div>
+<script>
+const output = document.querySelector('output');
+const row = document.getElementById('row');
+window.actions = [];
+window.setup = (gap, mode, reverse) => {
+  row.style.gap = gap + 'px';
+  if(reverse) row.style.flexDirection='row-reverse';
+  for (const button of row.children) {
+    for (const name of mode.split('+')) {
+      button.addEventListener(name, e => {
+        output.value = String(Number(output.value) + (button.id==='plus' ? 1 : -1));
+        actions.push([name, e.target.id, e.clientX, e.clientY, e.isTrusted, Number(output.value)]);
+      });
+    }
+  }
+};
+</script></body></html>
