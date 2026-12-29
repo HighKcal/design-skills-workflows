@@ -5,7 +5,7 @@ import { watchDownloads } from '../../../research/downloads.mjs'
 import { activate, connect, save, select, verifyFile } from './journey.mjs'
 import { run, sides, targets } from './plans.mjs'
 
-for (const side of sides) test(side+' x1 detects an old illustration, swapped text and a stale receipt', () =>
+for (const side of sides) test(side+' x1 checks illustration, schedule, closing note and receipt', () =>
   withBrowser('chromium', browser => visit(browser, run+'/'+side+'/out/x1', screens[1], async (page, errors) => {
     const ui = await connect(page, 'x1')
     const {initial, one, two} = targets('x1')
@@ -35,6 +35,16 @@ for (const side of sides) test(side+' x1 detects an old illustration, swapped te
       await art.evaluate((el, markup) => { el.outerHTML = markup }, latest)
       await ui.verify(two)
       assert.throws(() => verifyFile(ui, two, {name, bytes}))
+      // The independent technical review found a separate sentence after the schedule.
+      // Preserve all three correct rows and alter just this final instruction.
+      const note = page.locator(ui.kind === 'mask' ? '#finish' : '.tips')
+      const original = await note.textContent()
+      assert.ok(original.includes(ui.kind === 'mask' ? '21:00' : '마지막 공연'))
+      const broken = ui.kind === 'mask' ? original.replace('21:00','19:40') : original.replace('마지막 공연','첫 공연')
+      await note.evaluate((el,s) => { el.textContent = s },broken)
+      await assert.rejects(ui.verify(two), /contents of plan/)
+      await note.evaluate((el,s) => { el.textContent = s },original)
+      await ui.verify(two)
       const list = page.locator('#shows,.stops')
       await list.evaluate(el => {
         const start = el.firstElementChild.querySelector('b')

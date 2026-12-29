@@ -64,6 +64,10 @@ export async function history({page, ui, goals, capture, files, row}) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const rows = await probes('return', history, process.argv.slice(2), ['primary','reverse'])
-  console.log(rows.length,'visits', rows.filter(r => r.coherent).length,'coherent',
-    rows.filter(r => r.persisted).length, 'persisted')
+  const count = (name,items) => console.log(name,items.length,'returns',
+    items.filter(r => r.coherent).length,'coherent',items.filter(r => r.persisted).length,'persisted')
+  count('first',rows)
+  count('second',rows.map(r => r.again))
+  console.log('same selection after click',rows.filter(r => equal(r.rechecked.key,r.seen.key)).length,
+    'panel matches selection',rows.filter(r => equal(r.rechecked.matches,[r.rechecked.key])).length)
 }

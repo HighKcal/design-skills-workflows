@@ -13,10 +13,12 @@ const meeting = p => p.meeting.time + ' 정문에서 만나요'
 const lamp = p => p.meeting.color + ' ' + p.meeting.shape + ' 모양 종이등'
 const interval = s => s.start + ' – ' + s.end
 
-export function panelFacts(p) {
+export function panelFacts(p, kind) {
   return {
     title: header(p), meeting: meeting(p), light: lamp(p) + ' 아래',
     color: p.meeting.color, shape: p.meeting.shape,
+    end: kind === 'mask' ? p.shows[2].end + ' 마지막 공연 자리에서 해산해요.'
+      : '한 편에 10분, 다음 자리까지 걸어서 5분이에요. 모래밭에선 두 무리가 함께 보고, 마지막 공연을 본 곳에서 헤어져요.',
     rows: p.shows.map(s => [interval(s), s.title, s.location])
   }
 }
@@ -76,6 +78,7 @@ export async function readPanel(page, kind) {
       title: text(q('.meeting h3')),
       meeting: text(q(mask ? '#gathering' : '.meet-at')),
       light: text(q(mask ? '#marker' : '.lamp-name')),
+      end: text(q(mask ? '#finish' : '.tips')),
       color: colors[paletteIndex] ?? null, shape: shape ?? null, rows
     }
   }, {kind, palette: palettes[kind], colors})
@@ -87,6 +90,6 @@ export async function festival(page) {
     kind, save: page.locator('#save'), start: page.getByRole('link', {name:'내 일정 고르기'}),
     radio: (_, value) => page.getByRole('radio', {name:new RegExp('^' + value)}),
     groupNames: kind === 'mask' ? ['출발 시각', '어느 길로 갈까요?'] : ['출발 시각', '관람할 길'],
-    panel: () => readPanel(page, kind), panelFacts, fileFacts: p => fileFacts(p, kind)
+    panel: () => readPanel(page, kind), panelFacts:p => panelFacts(p, kind), fileFacts: p => fileFacts(p, kind)
   }
 }
