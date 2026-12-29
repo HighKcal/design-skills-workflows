@@ -4,6 +4,16 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## Sole · 태양을 수놓은 오페라 케이프
+
+[**영문 기획서 5장**](examples/sole/Sole.pptx) · [글꼴 없이 읽는 PDF](output/pdf/Sole.pdf) · [글꼴](examples/sole/InstrumentSerif.zip) · [전 장 보기](examples/sole/README.md) · [네 번의 비교](examples/sole/studio.md)
+
+| 제목의 O | 두 가지 촬영 예약 |
+| --- | --- |
+| [![S와 LE 사이로 빛나는 자수](examples/sole/run-1.jpg)](examples/sole/Sole.pptx) | [![284와 285 사이로 쏟아지는 금실](examples/sole/run-3.jpg)](output/pdf/Sole.pdf) |
+
+촬영팀이 1럭스시를 더 쓰면 잡을 수 있는 전시가 바뀐다. 표지에서 글자가 된 태양을 3장에서 다시 두 숫자 사이에 걸었다. 마지막에 남는 건 검은 자락 안쪽의 붉은 안감과 전화가 왔을 때 펼쳐 둘 표다.
+
 ## 세 줄기 · 미술관 강연
 
 [**강연 10장**](examples/cyano/세-줄기.pptx) · [고운바탕 글꼴](examples/cyano/GowunBatang.zip) · [전체 화면과 발표법](examples/cyano/README.md) · [두 번의 시안 비교](examples/cyano/studio.md)
