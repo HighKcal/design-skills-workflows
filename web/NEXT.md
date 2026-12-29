@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-29 06:22 UTC. **web/ · 0006 종료 hold.** 채택판과 배포본은 없다.
+2026-12-29 06:30 UTC. **web/ · 0006 종료 hold.** 채택판과 배포본은 없다.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition,weekend}.test.mjs
 ```
 
-**재개 지점** `work/surface/name-study/report.md`에서 Firefox 최소 글자 20 및 별 이름 검산. type-trial, stage-keys와 workflow 독립 실험 진행 중. `work/surface/{kit,keys,product,works}`를 검산하고 `research/surface/`에 남긴다. 0006 보류, 채택판 없음.
+**재개 지점** `work/surface/name-study/report.md`와 별도 type-trial의 Firefox 최소 글자 20, 엽서 도장과 받는 이름·영문 겹침을 검산한다. 대조 코드 `work/surface/main/counter-old`는 3c21141과 같다. `work/surface/{kit,keys,product,works,workflow}` 검산, stage-keys 진행. 0006 보류, 채택판 없음.
 
 ## 결정과 근거
 
@@ -95,3 +95,4 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - 새 일요인쇄소 [편집대와 두 장 대조](research/continuity/studio.md). 세 안의 25개 시험 통과. `work/print-check-{7AKE64,cCnax9,svZTvo}`의 27건 모두 한 쪽 PDF, 이름·그림·장수·금액 대조. 선택표로 앞으로 가는 순간의 임시 이름과 초점도 검사했다.
 - 3c21141 원격 확인. 엽서 [세 안 252경로](research/continuity/turn.md) 표는 `work/postcards-{RkJom9,OaiyFy}`에서 일치했다. 후자는 1,386장 촬영. Firefox·두 장·320×320·키의 첫 대조 창 뒤 문서만 8px 차이. 회전과 수동 스크롤 포함 14개 시험 통과. 원본의 뒷면 글자와 대조 단추·현재 배정 동시 노출 24/84, 새 두 안은 각 84/84. 다시 큰 앞면 전체는 각 34, 84, 54회. 편집과 확인의 출발점을 워크플로에 반영했다.
 - b301ec7 원격 확인. [도면과 표, 지도, 팔레트](research/surface/field.md)의 읽던 곳과 바뀐 곳을 실제 조작해 기록했다. Bike Insights의 뒤 두 창에서 쿠키 안내를 먼저 닫고 검산했다. [iPhone 사진, Apple·Microsoft·WordPress의 설계 판단](research/surface/practice.md)을 엽서의 출발점과 확인 후 동작에 연결했다. 웹 직접 조작과 타 매체 정지 화면·발표를 구분했다.
+- 3292319 원격 확인. [같은 별명으로 보이는 경우](research/surface/stars.md). `work/stars-ssRMyB`에서 별 기호에 U+FE0F를 붙인 이름과 기본 이름이 선택표 RGB 9/9쌍에서 같았다. 새 두 안의 공통 입력을 수정해 `work/stars-2ElraL`에서 12번 안내, 별·초승달 대조 12번 통과. PDF 여덟 장의 74dpi 그림과 본문 대조. 기존 39건과 별명 13건 통과, `work/surface/main/words-dbn6RM`에서 84개 경고 위치를 확인했다.

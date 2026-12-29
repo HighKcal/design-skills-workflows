@@ -60,6 +60,6 @@
   addEventListener('resize', () => {
     if (keep && keep === current()) reveal(keep)
   })
-  // History can restore its stored scroll after press.js focuses the person.
+  // Respect the selected recipient after returning from the print slip.
   addEventListener('popstate', follow)
 }
