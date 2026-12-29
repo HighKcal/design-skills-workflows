@@ -8,9 +8,11 @@ import {shops,pages} from './scenes.mjs'
 import {inconclusive,controls} from './uncertain.mjs'
 import {inspectBackground} from './backdrop.mjs'
 import {inspectStrokes} from './strokes.mjs'
+import {inspectPhrase} from './phrase.mjs'
 
-export async function recheck(engine) {
-  const out=await mkdtemp(join(await outputFolder('work/continuity'),'strokes-'))
+export async function recheck(engine,phrase=false) {
+  const inspect=phrase?inspectPhrase:inspectStrokes
+  const out=await mkdtemp(join(await outputFolder('work/continuity'),phrase?'phrase-':'strokes-'))
   console.log(relative(process.cwd(),out),engine)
   const rows=[]
   await withBrowser(engine,async browser=>{
@@ -24,13 +26,13 @@ export async function recheck(engine) {
         const [scene,selector,color]=controls[shop]
         if (view===scene) {
           const style=await page.addStyleTag({content:selector+'{color:'+color+'!important}'})
-          try {entry.control=(await inspectStrokes(page,selector)).report}
+          try {entry.control=(await inspect(page,selector)).report}
           finally {await style.evaluate(el=>el.remove());await settle(page)}
         }
         if (pending.length) {
           const {rows:batch}=await inspectBackground(page,pending.map(n=>n.target[0]))
           for(const {selector,minimum,label,fg} of batch) {
-            const {report}=await inspectStrokes(page,selector)
+            const {report}=await inspect(page,selector)
             assert.equal(report.label,label)
             assert.deepEqual(report.fg,fg)
             entry.targets.push({batch:minimum,...report})
@@ -47,8 +49,13 @@ export async function recheck(engine) {
   const both=all.filter(t=>t.batch!==null&&t.local!==null)
   console.log({engine,targets:all.length,both:both.length,changes:both.filter(t=>t.local!==t.batch).length,
     controls:rows.filter(r=>r.control).map(r=>r.control.local)})
+  if(phrase){
+    const samples=all.filter(t=>t.phrase.minimum!==null)
+    console.log({whole:samples.length,recovered:samples.filter(t=>t.local===null).length,
+      controls:rows.filter(r=>r.control).map(r=>r.control.phrase.minimum)})
+  }
   await writeFile(join(out,'summary.json'),JSON.stringify({engine,rows})+'\n',{flag:'wx'})
 }
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)
-  await recheck(process.argv[2]??'chromium')
+  await recheck(process.argv[2]??'chromium',process.argv[3]==='--phrase')
