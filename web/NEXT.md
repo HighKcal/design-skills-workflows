@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-29 02:10 UTC. **web/ · 0006 making.** 0005 hold, 채택판과 배포본은 없다.
+2026-12-29 02:15 UTC. **web/ · 0006 making.** 0005 hold, 채택판과 배포본은 없다.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition,weekend}.test.mjs
 ```
 
-**재개 지점** 6회차 제작 단계다. `./with-env python3 runs/0006/frozen/bench/test_rule.py`로 시작한다. [계획](runs/0006/frozen/bench/plan.md)에 따라 x1·y1·x2·y2의 기준과 후보를 짝지어 제작한다. 진행 중인 대화와 `work/craft6/build/`의 제작물을 먼저 대조하고 이미 맡긴 작업은 중복 실행하지 않는다. 원본과 뷰가 모두 완성되고 검산된 다음에만 `lab.py pair`를 실행한다.
+**재개 지점** 동결본 e31b0c2 원격 확인. `./with-env python3 runs/0006/frozen/bench/test_rule.py`와 `./with-env node --test tests/deliveries.test.mjs`로 시작한다. `work/craft6/main/cast.json`에서 지정한 x1의 rime과 pine에 의뢰했다. 두 대화의 완료 보고와 `work/craft6/build/이름/report.md` 확인 뒤 y1·x2·y2 순으로 배정한다. 쌍마다 같은 시기에 작업하고 이미 맡긴 작업을 중복 시작하지 않는다.
 
 ## 결정과 근거
 
@@ -58,3 +58,4 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 
 - 제작 지침 선확정 4dd1fca 원격 확인. `work/craft6/{edit-x,edit-y}/cases.json`과 `rebuild/{x,y}.json`의 15개 결과를 대조했다. 관찰 도구 15건·응답 보존 3건·판정 9건 통과. 사용 검토는 AI 대화의 기록이다.
 - `runs/0006/frozen`의 원고·기준·스킬을 잠갔다. 로컬 `brief`, `bench`, `draft`는 종료까지 비교 입력이다. 새 체크아웃에서 이 세 폴더가 없다면 각 폴더를 동결본에서 같은 이름으로 복사하고 `state.json`의 서명과 일치하는지 검증한다. 기존 폴더에 덮어쓰지 않는다. Git에는 동결본만 넣는다. 빈 `{before,after}/{out,views}`는 필요하면 만든다.
+- x1은 02:11:29·02:11:42 UTC에 시작했다. `work/craft6/fliptest`에서는 기존 인쇄소의 키보드 이동을 사본으로 별도 확인 중이다. 수령 대조에서 다음 조작까지 미뤄 둔 두 표와 다른 단추가 잘못 준 두 표가 같은 기록을 남겼다. 받기 생략 대조를 [사용 기록 확인법](research/README.md)에 추가했다. 다운로드·첫 사용·인수표 테스트 17건 통과.
