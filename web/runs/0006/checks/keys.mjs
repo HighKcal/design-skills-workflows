@@ -6,14 +6,14 @@ import { tabRoute, containsFocus } from '../../../research/focus/tab.mjs'
 import { save } from './journey.mjs'
 import { probes } from './probe.mjs'
 
-async function arrive(item) {
+export async function arrive(item) {
   const route = await tabRoute(item, {limit:24})
   assert.ok(route.reached, 'tab path ' + JSON.stringify(route))
   await settle(item.page())
   return route
 }
 
-async function focusInfo(item) {
+export async function focusInfo(item) {
   assert.equal(await containsFocus(item), true)
   return item.evaluate(el => {
     const name = el.localName === 'select' ? el : el.labels?.[0] || el
@@ -24,7 +24,7 @@ async function focusInfo(item) {
   })
 }
 
-async function move(ui, key, group, delta) {
+export async function move(ui, key, group, delta) {
   const i = ui.axes[group].indexOf(key[group]) + delta
   assert.ok(i >= 0 && i < ui.axes[group].length)
   const input = ui.combo?.[group] ? (delta > 0 ? 'ArrowDown' : 'ArrowUp')

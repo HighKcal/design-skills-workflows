@@ -6,10 +6,13 @@ import { digest } from '../../../research/observe.mjs'
 import { conditions, expected, series } from './plans.mjs'
 import { festival } from './festival.mjs'
 import { paper } from './paper.mjs'
+import { tickets } from './tickets.mjs'
+
+const sites = {x1:festival, y1:paper, x2:tickets}
 
 export async function connect(page, pair) {
-  assert.ok(['x1','y1'].includes(pair))
-  const ui = pair === 'y1' ? await paper(page) : await festival(page)
+  assert.ok(Object.hasOwn(sites, pair))
+  const ui = await sites[pair](page)
   const axes = conditions(pair)
   const controls = axes.map((vs, group) => vs.map(value => ui.radio(group, value)))
   const checked = async () => Promise.all(controls.map(async (items, group) => {
@@ -63,6 +66,10 @@ export async function expose(item) {
   const page = item.page()
   await item.evaluate(point, true)
   await settle(page)
+  return visiblePoint(item)
+}
+
+export async function visiblePoint(item) {
   const aim = await item.evaluate(point, false)
   assert.ok(aim.visible && aim.hit, 'check visible button and centre ' + JSON.stringify(aim))
   return aim
