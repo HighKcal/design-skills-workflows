@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition,weekend}.test.mjs
 ```
 
-**재개 지점** 6회차 원본·검토 봉인 유지. 추가로 `./with-env node research/continuity/at-save/positions.mjs`의 등록·설명·실제 저장 위치를 대조하고 업무 절차에 반영한다. 단독 수량 판독과 좌우 비교 순서의 영향, 부분 가림과 획 검증, 엽서 뒤집기 설계 대조가 남았다.
+**재개 지점** 새 실험은 W6 판정과 분리한다. `work/pair-alternatives/report.md`의 단독 수량 판독과 좌우·근거·선택지 순서 대조를 설계하고 장면별로 보이는 내용을 먼저 확인한다. `work/continuity/whole-proof/report.md`의 부분 가림 반례, `work/print-context/report.md`의 엽서 배치도 확인한다.
 
 ## 결정과 근거
 
@@ -82,3 +82,4 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - c0d7207 원격 확인. [관찰표](runs/0006/observations.tsv) 120행과 [익명 검토](runs/0006/review.md) 확정 뒤 A 기준, B 후보 공개. 후보 네 안 모두 키 요건 실패, 확인 장면 제본 1440 근거 부족과 사용 우위 미달로 hold. 규칙 9건·기록 검사 2건·회차 Node 20건 통과, 이력 6회 일치. 동결본과 같은 준비 파일 13개만 work/staging-0006으로 옮겼다.
 - 44621c4 원격 확인. `work/replays/0006-m1qspvuq`의 새 32장 모두 과거 검토 사진과 바이트 일치. 독립 검산 `work/independent-w6/report.md`와 설계 제안 `work/pair-alternatives/report.md` 도착. 390 방문의 설명 시점과 실제 첫 저장 시점이 10/16 다르며, 등록 장면과 저장 위치도 6/16 다르다. 특히 u18·31에서 하단 받기를 통해 작업대를 보며 받았다. 추가 점검은 공개 후 검토로 분리한다.
 - 재현 7개·전체 [갤러리](gallery/index.html?case=festival) 46개 통과. 12개 과제의 이름·이동·원본·크기·직접 조작·돌아오기 확인. 6회차 실측 자료는 `work/craft6/main/{menu-ZuFFwo,reflow-menu-FqPbqw,reflow-menu-CG8UP6,reflow-menu-tWzgSV,reflow-menu-6tixWL}`이다. Firefox에서 End 뒤 Tab으로 돌아왔을 때 잘렸던 2번 이름도 보인다.
+- 갤러리 b7be594 원격 확인. [첫 저장 시점](research/continuity/at-save/README.md) 대조. `work/continuity/save-JKcavp`와 `save-QjoiQh`의 64장과 위치·범위·수령 해시 일치, 4개 시험 통과. 작은 제본 실습실에서 A33 전체와 Skylight 배정을 함께 확인할 수 있던 방문은 처음 2/8, 설명할 때 8/8, 실제 받을 때 4/8이다.
