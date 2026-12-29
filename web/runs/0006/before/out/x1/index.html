@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0e2043">
+  <title>빨랫줄 바다 · 다래울 마을 그림자 축제</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./main.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M19.7 10.2C19.7 15 12 22 12 22S4.3 15 4.3 10.2a7.7 7.7 0 1 1 15.4 0Z"/><circle cx="12" cy="10" r="2.9"/>
+      </symbol>
+      <symbol id="calendar" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7.8 2v6M16.2 2v6M3 11h18M8 15h1M12 15h1M16 15h1"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+      <symbol id="spark" viewBox="0 0 22 30"><path d="M11 0Q12 13 22 15Q12 16 11 30Q10 16 0 15Q10 13 11 0" fill="currentColor" stroke="none"/></symbol>
+      <radialGradient id="light" cx="51%" cy="49%" r="68%">
+        <stop stop-color="#fffeda"/><stop offset=".47" stop-color="#fff2bf"/><stop offset=".77" stop-color="#f6d69a"/><stop offset="1" stop-color="#d6a465"/>
+      </radialGradient>
+      <linearGradient id="wood" x1="0" x2="1">
+        <stop stop-color="#bd7947"/><stop offset=".55" stop-color="#f6be78"/><stop offset=".78" stop-color="#f9d497"/><stop offset="1" stop-color="#ac633b"/>
+      </linearGradient>
+      <radialGradient id="moonlight"><stop stop-color="#ffe9a5" stop-opacity=".35"/><stop offset="1" stop-color="#f7c96b" stop-opacity="0"/></radialGradient>
+      <path id="sheet" d="M39 2L51 0Q98 5 128 5T202 7Q232 9 279 5Q315 5 367 0L381 2Q378 15 381 46T380 99Q377 116 380 132T380 185L383 209Q362 205 350 209T311 212Q291 210 262 214T200 216Q181 215 141 217Q130 217 98 212Q78 210 65 212T38 207L41 187L38 131Q42 111 40 93L38 64L41 33Z"/>
+      <clipPath id="fabric"><use href="#sheet"/></clipPath>
+      <g id="seam">
+        <use href="#sheet" fill="url(#light)" stroke="#e8bd85" stroke-width="1.5"/>
+        <path d="M51 0L60 35L52 16L48 68ZM56 1L98 33L72 10L107 16ZM368 0L318 42L349 13L321 17ZM368 3L363 77L362 27L353 36ZM38 206L74 169L46 204L66 210ZM382 209L370 155L373 204L319 209L359 207ZM41 63L55 90L40 80ZM380 99L362 135L380 92Z" fill="#946333" opacity=".19"/>
+        <path d="M42 3L45 201Q106 210 147 208T225 209Q305 207 375 201L372 5Q270 13 210 14Q103 13 42 7Z" fill="none" stroke="#a37647" stroke-dasharray="3 2.7" stroke-width="1.1" opacity=".58"/>
+        <path d="M45 3Q209 20 375 3M42 204Q196 222 378 205" fill="none" stroke="#fffce4" opacity=".5" stroke-width="1.8"/>
+      </g>
+      <g id="peg" stroke-linejoin="round">
+        <path d="M-4-20H5V-4L4 15L-3 16L-5-4Z" transform="translate(1 1)" fill="#3b2a25" opacity=".5"/>
+        <path d="M-5-20H4L5-4L4 15H-4L-5 0Z" fill="url(#wood)" stroke="#764628" stroke-width="1.1"/>
+        <path d="M-4-4H4M-4-1H3" stroke="#654226" stroke-width="1.6"/>
+        <path d="M-2-17V-8M-2 4V12" stroke="#ffe4a9" stroke-width="1.2"/>
+      </g>
+      <g id="pins"><use href="#peg" transform="translate(52 1) rotate(9)"/><use href="#peg" transform="translate(367 2) rotate(-10)"/></g>
+      <g id="seaweed">
+        <path d="M0 0Q-4-20-15-26T-19-41Q-8-42 0-14Q-7-57 8-58Q17-58 8-35Q2-17 5-11Q10-43 19-39Q27-36 14-25Q8-14 8 0Z"/>
+      </g>
+      <g id="waves">
+        <path d="M33 186Q50 178 65 186T97 188Q117 177 135 185T176 185T214 185T255 188T297 186T331 187T369 184L392 175V230H30Z" fill="#8a623d" opacity=".23"/>
+        <path d="M25 184Q59 200 93 193Q125 186 154 195Q179 200 214 193T261 194T310 193T364 192L390 190" fill="none" stroke="#68472e" stroke-width="2.2" opacity=".45"/>
+        <path d="M28 203Q42 191 67 198T112 202T158 201T198 205T247 201T303 202T350 201T401 201V230H20Z" fill="#594436" opacity=".4"/>
+      </g>
+      <g id="whale">
+        <path d="M219 116Q268 146 299 99Q300 85 288 78Q275 69 272 52Q294 52 305 65Q315 47 343 47Q346 73 312 84Q307 92 306 108Q295 163 216 169L156 168Q99 168 93 133Z"/>
+        <path d="M90 134Q92 96 144 85Q176 76 212 88Q250 102 261 134Z"/>
+        <path d="M162 86L165 78Q151 72 164 68L183 68Q191 73 181 78L183 87Z"/>
+        <path d="M86 132H262Q270 132 266 139Q254 143 217 141H86Q79 138 86 132Z"/>
+        <g fill="none" stroke="#fff2c2" stroke-linecap="round">
+          <path d="M89 130Q167 127 251 130" stroke-width="2.3" opacity=".87"/>
+          <path d="M97 145Q115 158 131 144" stroke-width="3"/>
+          <path d="M142 153Q148 158 150 163M153 153Q161 159 162 165M164 153Q169 156 172 163" stroke-width="1.8"/>
+          <path d="M117 107Q131 94 155 92" stroke-width="2.7" opacity=".68"/>
+        </g>
+        <circle cx="134" cy="118" r="6.9" fill="#fff2c2"/><circle cx="132" cy="119" r="3.4"/>
+        <path d="M178 148Q187 181 218 176Q216 163 204 150" stroke="#fff2c2" stroke-width="2.5"/>
+        <g fill="none" stroke="currentColor" stroke-linecap="round">
+          <path d="M172 62Q162 19 138 28Q129 32 130 44M176 62Q180 33 189 27Q208 11 217 32M165 61Q148 37 145 51M181 61Q210 32 213 50" stroke-width="4.1"/>
+          <path d="M171 52Q168 23 154 21M173 52Q176 18 190 17M186 61Q209 41 207 57M163 62Q138 31 135 53" stroke-width="2.7"/>
+        </g>
+        <path d="M115 35Q104 40 108 46T115 35M229 31Q245 35 241 41T229 31M225 58Q235 58 235 64T225 58M122 56Q108 61 116 65T122 56"/>
+      </g>
+      <g id="octopus">
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M167 112Q135 126 111 110Q89 96 103 81" stroke-width="16"/>
+          <path d="M164 120Q140 123 122 139T80 139" stroke-width="16.5"/>
+          <path d="M171 126Q146 148 143 160Q137 181 118 168" stroke-width="17"/>
+          <path d="M183 137Q164 175 182 176" stroke-width="17"/>
+          <path d="M202 137Q220 173 208 177" stroke-width="17"/>
+          <path d="M221 130Q240 132 252 157Q257 176 272 168" stroke-width="17"/>
+          <path d="M231 116Q262 117 270 131T302 127" stroke-width="16"/>
+          <path d="M231 107Q260 103 268 83Q276 69 289 75" stroke-width="16"/>
+          <path d="M172 66L169 42M211 62L215 40" stroke-width="24"/>
+        </g>
+        <path d="M137 107Q131 48 191 45Q253 44 247 108Q248 142 190 150Q137 145 137 107"/>
+        <g fill="#fff2c1">
+          <circle cx="169" cy="42" r="8.1"/><circle cx="215" cy="40" r="8.1"/>
+          <circle cx="195" cy="104" r="9.8"/>
+          <path d="M147 83Q152 65 166 62Q161 64 155 81Z" opacity=".7"/>
+        </g>
+        <circle cx="172.5" cy="44.5" r="4.5"/><circle cx="218.5" cy="42.5" r="4.5"/><circle cx="193" cy="109" r="5.7"/>
+        <g fill="none" stroke="#fff0be" stroke-width="2" stroke-linecap="round">
+          <path d="M157 122L192 130L228 119M155 128L192 136L230 125M191 48L192 80M192 116V131" opacity=".68"/>
+          <path d="M151 100H161M154 105H163M222 96H232M224 101H230"/>
+        </g>
+        <g transform="translate(312 151) rotate(21)">
+          <circle r="25" fill="#fffde1" stroke="currentColor" stroke-width="4"/>
+          <circle r="19.6" stroke="currentColor" stroke-width="1.7" fill="none"/>
+          <circle cx="-6" cy="-6" r="3.3"/><circle cx="6" cy="-6" r="3.3"/><circle cx="-6" cy="6" r="3.3"/><circle cx="6" cy="6" r="3.3"/>
+        </g>
+      </g>
+      <g id="pincer">
+        <path d="M-12 10L-17-26L-11-29L0-9L11-29L17-26L11 10L7 30L-7 30Z"/>
+        <circle cy="1" r="4.8" fill="#fff2bc"/><circle cy="1" r="2"/>
+        <path d="M0 29V10" stroke="#fff2bc" stroke-width="2.6"/>
+      </g>
+      <g id="crab">
+        <g stroke="currentColor" stroke-linejoin="round" fill="none" stroke-linecap="round">
+          <path d="M150 125L120 120L106 100M265 122L289 116L297 95" stroke-width="10"/>
+          <path d="M151 130L125 138L111 166M161 141L138 151L140 175M184 148L171 159L181 181M267 132L287 143L300 167M249 147L266 154L272 177M227 151L241 163L238 181" stroke-width="8"/>
+          <path d="M185 106L178 77M224 104L229 76" stroke-width="9"/>
+        </g>
+        <path d="M135 119L145 114L141 101L154 103Q201 75 254 102L267 99L266 111L277 118Q269 162 204 161Q144 159 135 119"/>
+        <use href="#pincer" transform="translate(98 82) rotate(-32)"/>
+        <use href="#pincer" transform="translate(299 83) rotate(17)"/>
+        <path d="M308 18Q287 44 325 52Q315 66 297 61Q280 56 280 40Q280 21 308 18Z"/>
+        <circle cx="178" cy="76" r="14"/><circle cx="229" cy="75" r="14"/>
+        <g fill="#fff4c3"><circle cx="178" cy="76" r="9.3"/><circle cx="229" cy="75" r="9.3"/>
+          <path d="M193 119Q207 124 221 117Q211 140 193 119Z"/>
+          <path d="M157 132Q204 158 255 130Q216 166 157 132Z" opacity=".76"/>
+          <circle cx="172" cy="122" r="2"/><circle cx="179" cy="119" r="2"/><circle cx="234" cy="118" r="2"/><circle cx="242" cy="119" r="2"/>
+        </g>
+        <circle cx="181" cy="73" r="5.4"/><circle cx="232" cy="72" r="5.4"/>
+      </g>
+      <g id="bubbles" fill="none" stroke="currentColor">
+        <circle r="7" stroke-width="2.4"/><circle cx="9" cy="-17" r="3.5" stroke-width="1.7"/><circle cx="-4" cy="-28" r="2.1" stroke-width="1.8"/>
+      </g>
+      <g id="pine"><path d="M0 0L-11 30L-5 28L-16 46L-8 44L-21 64L-8 61L-24 81L-3 76V90H4V76L23 80L10 61L20 64L7 44L16 46L6 27L11 30Z"/></g>
+      <g id="cottage">
+        <path fill="#102344" d="M1 2L15-9L37-8L47 3L43 4V17H4V4L0 5Z"/>
+        <path fill="#ffdb84" d="M8 6H15V11H8ZM25 5H29V10H25ZM32 5H36V10H32Z"/>
+      </g>
+    </defs>
+  </svg>
+  <main>
+    <section class="festival" aria-labelledby="festival-name">
+      <div class="sky" aria-hidden="true">
+        <svg class="stars" preserveAspectRatio="none" viewBox="0 0 1440 600"></svg>
+        <svg class="moon" viewBox="0 0 180 180">
+          <circle cx="90" cy="90" r="88" fill="url(#moonlight)"/>
+          <path fill="#ffe292" d="M103 53A40 40 0 1 0 127 105A36 36 0 0 1 103 53Z" transform="rotate(-24 90 90)"/>
+          <g fill="#dca35e" opacity=".46"><circle cx="68" cy="102" r="3"/><circle cx="80" cy="114" r="4"/><circle cx="73" cy="110" r="1.9"/></g>
+        </svg>
+        <svg class="hills" viewBox="0 0 1440 560" preserveAspectRatio="none">
+          <path fill="#264e78" d="M0 60L50 82L89 69L159 116L193 121L207 133L258 145L330 182L369 177L438 211L485 204L592 220L698 206L810 200L890 212L993 168L1020 178L1150 123L1173 130L1224 109L1254 101L1321 62L1375 76L1440 51V560H0Z"/>
+          <path fill="#1a395e" d="M0 133L44 110L102 126L169 172L217 179L335 229L444 210L523 260L567 239L719 299L993 213L1050 238L1157 182L1274 148L1303 152L1386 114L1440 118V560H0Z"/>
+          <path fill="#132e51" d="M0 180L192 221L255 208L370 293L470 307L752 361L1120 282L1339 207L1440 186V560H0Z"/>
+          <g transform="translate(8 179)"><use href="#cottage" transform="translate(0 0) scale(.94)"/><use href="#cottage" transform="translate(61 8) scale(.79)"/><use href="#cottage" transform="translate(95 -8) scale(.65)"/><use href="#cottage" transform="translate(152 19) scale(.72)"/></g>
+          <g transform="translate(1310 208)"><use href="#cottage" transform="translate(0 0) scale(.65)"/><use href="#cottage" transform="translate(41 -22) scale(.82)"/><use href="#cottage" transform="translate(87 -28) scale(.92)"/></g>
+          <path fill="#0c2343" d="M0 242L171 311L255 316L455 360L770 416L1031 363L1247 322L1440 240V560H0Z"/>
+          <g class="forest"></g>
+          <path fill="#0a1e39" d="M0 354Q406 437 775 434T1440 337V560H0Z"/>
+        </svg>
+      </div>
+      <header class="mast">
+        <span class="village">
+          <svg viewBox="0 0 47 36" width="44" height="34" aria-hidden="true">
+            <path d="M2 9Q23 17 45 4M8 13V23L19 25V14M26 13L28 26L40 23L38 10" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M4 31Q9 27 14 31T24 31T34 31T44 31" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+            <use href="#spark" width="8" height="10" x="20"/>
+          </svg>
+          다래울 마을 그림자 축제
+        </span>
+        <a class="skip" href="#plan">내 일정 고르기 <svg class="ico"><use href="#arrow"/></svg></a>
+      </header>
+      <div class="intro">
+        <h1 id="festival-name">
+          <span class="reader">빨랫줄 바다</span>
+          <svg class="lettering" viewBox="0 0 565 136" aria-hidden="true">
+            <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <g stroke-width="11.2" transform="translate(34 14) rotate(-5 43 55)">
+                <path d="M7 14V51H47V12M27 13V49M8 31H47M66 7V55M66 29L81 27M14 67H67L66 83H14V100H72"/>
+              </g>
+              <g transform="translate(126 10) rotate(2 43 55)" stroke-width="11.5">
+                <path d="M4 15H41L40 33H5L6 52L41 51M57 10L58 56M58 31H79M79 7L80 59M44 67Q42 88 15 102M41 80Q50 93 73 101"/>
+              </g>
+              <g transform="translate(224 13) rotate(-3 43 55)" stroke-width="10.8">
+                <path d="M11 8H73M42 8Q39 25 14 31M40 18Q53 29 71 31M4 45L81 44M43 46V60M15 65H70L69 82H15L16 99L73 99"/>
+              </g>
+              <g color="#ffdc82" stroke-width="13.3">
+                <g transform="translate(349 12) rotate(3 43 55)">
+                  <path d="M6 17L9 84H51L49 17M9 50H50M72 6V101M72 48L90 46"/>
+                </g>
+                <g transform="translate(453 10) rotate(-4 43 55)">
+                  <path d="M48 21L5 22V84L53 82M72 7V101M73 49L89 48"/>
+                </g>
+                <path stroke-width="4" d="M345 129Q372 120 395 126T440 125T483 125T525 125"/>
+              </g>
+            </g>
+            <g color="#ffdf86"><use href="#spark" width="16" height="24" x="10" y="47"/><use href="#spark" width="11" height="16" x="544" y="12"/></g>
+          </svg>
+        </h1>
+        <p class="details">
+          <span><svg class="ico"><use href="#calendar"/></svg>2027년 9월 18일 토요일</span>
+          <span><svg class="ico"><use href="#pin"/></svg>다래울 옛 분교 운동장</span>
+          <span>입장 무료 · 예약 없이</span>
+        </p>
+        <p class="story"><q>우리 마을에도 바다가 오면 좋겠다.</q><br>산골 아이의 소원에 어른들이 홑청 세 장을 널었어요.<br class="narrow"> 해가 지면 부엌 살림이 바다 친구들로 변해요.</p>
+      </div>
+      <div class="theatre" role="group" aria-label="세 공연 미리 보기">
+        <svg class="line" viewBox="0 0 1260 90" aria-hidden="true"><path d="M-1260-88L-200-15Q630 111 1460-15L2520-88" fill="none" stroke="#b6865c" stroke-width="4.6"/><path d="M-1260-90L-200-17Q630 109 1460-17L2520-90" fill="none" stroke="#f6d4a4" stroke-width="1.8"/></svg>
+        <div class="acts">
+          <article class="act current">
+            <svg class="screen" viewBox="0 0 420 278" role="img" aria-label="둥근 가마솥 뚜껑 고래의 손잡이 위로 국수 가락이 솟구치는 그림자">
+              <g class="rig"><use href="#seam"/>
+                <g clip-path="url(#fabric)">
+                  <use href="#waves"/>
+                  <g fill="currentColor">
+                    <use href="#seaweed" transform="translate(59 201) scale(.85)"/><use href="#seaweed" transform="translate(356 200) scale(.93)"/>
+                    <use href="#bubbles" transform="translate(81 96) scale(.85)"/><use href="#bubbles" transform="translate(332 142) scale(.69)"/>
+                    <use href="#whale"/>
+                  </g>
+                </g>
+                <use href="#pins"/>
+              </g>
+            </svg>
+            <h2>재채기 고래 <span><svg class="ico"><use href="#pin"/></svg>우물가</span></h2>
+            <p>가마솥 뚜껑 고래가 에취!<br>손잡이 위로 국수 분수가 솟구쳐요.</p>
+          </article>
+          <article class="act">
+            <svg class="screen" viewBox="0 0 420 278" role="img" aria-label="고무장갑 두 짝이 눈을 뜨고 여덟 팔로 흰 단추를 굴리는 문어 그림자">
+              <g class="rig"><use href="#seam"/>
+                <g clip-path="url(#fabric)">
+                  <use href="#waves"/>
+                  <g fill="currentColor">
+                    <use href="#seaweed" transform="translate(61 206) scale(.76)"/><use href="#seaweed" transform="translate(363 202) scale(.74)"/>
+                    <use href="#bubbles" transform="translate(76 80) scale(.76)"/><use href="#bubbles" transform="translate(333 103) scale(1.05)"/>
+                    <use href="#octopus"/>
+                  </g>
+                </g>
+                <use href="#pins"/>
+              </g>
+            </svg>
+            <h2>단추 문어 <span><svg class="ico"><use href="#pin"/></svg>모래밭</span></h2>
+            <p>고무장갑 두 짝이 두 눈을 번쩍!<br>여덟 팔로 흰 단추를 데굴데굴 굴려요.</p>
+          </article>
+          <article class="act">
+            <svg class="screen" viewBox="0 0 420 278" role="img" aria-label="빨래집게 발로 초승달을 집어 옆으로 걷는 꽃게 그림자">
+              <g class="rig"><use href="#seam"/>
+                <g clip-path="url(#fabric)">
+                  <use href="#waves"/>
+                  <g fill="currentColor">
+                    <use href="#seaweed" transform="translate(61 205) scale(.9)"/><use href="#seaweed" transform="translate(351 205) scale(1.02)"/>
+                    <use href="#bubbles" transform="translate(130 60) scale(.73)"/><use href="#bubbles" transform="translate(342 117) scale(.86)"/>
+                    <use href="#crab"/>
+                  </g>
+                </g>
+                <use href="#pins"/>
+              </g>
+            </svg>
+            <h2>옆걸음 꽃게 <span><svg class="ico"><use href="#pin"/></svg>버드나무 아래</span></h2>
+            <p>빨래집게로 달을 꼭 집고<br>슬금슬금, 옆으로 옮겨 가요.</p>
+          </article>
+        </div>
+        <div class="gallery-nav">
+          <button type="button" aria-label="이전 공연" id="previous"><svg class="ico"><use href="#arrow"/></svg></button>
+          <span class="reader" role="status" id="gallery-status"></span>
+          <div class="bullets" aria-hidden="true"><i class="active"></i><i></i><i></i></div>
+          <button type="button" aria-label="다음 공연" id="next"><svg class="ico"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="plan" aria-labelledby="planner" tabindex="-1">
+      <div class="planning">
+        <div class="choices">
+          <h2 id="planner">내 일정 고르기<svg viewBox="0 0 36 38" aria-hidden="true"><path d="M4 14L10 2M13 21L28 11M18 31L32 30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></h2>
+          <fieldset>
+            <legend>출발 시각</legend>
+            <div class="times">
+              <label><input type="radio" name="departure" value="1140" checked><span>19:00</span></label>
+              <label><input type="radio" name="departure" value="1180"><span>19:40</span></label>
+              <label><input type="radio" name="departure" value="1220"><span>20:20</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>어느 길로 갈까요?</legend>
+            <div class="routes">
+              <label><input type="radio" name="route" value="whale" checked><span><b>고래길</b>우물가 출발</span></label>
+              <label><input type="radio" name="route" value="crab"><span><b>꽃게길</b>버드나무 아래 출발</span></label>
+            </div>
+          </fieldset>
+          <p class="together">두 길은 동시에 출발해 모래밭에서 만나요.<br>단추 문어는 다 같이 봐요.</p>
+        </div>
+        <div class="ticket">
+          <div id="schedule" role="status" aria-atomic="true">
+            <div class="meeting">
+              <svg class="lantern" viewBox="0 0 100 108" aria-hidden="true">
+                <defs>
+                  <clipPath id="shape"><use href="#whale-lamp" id="mask-form"/></clipPath>
+                  <path id="whale-lamp" d="M9 54C9 20 57 15 69 47Q75 53 81 45Q75 45 73 33Q82 32 86 38Q90 31 98 31Q98 43 91 45Q89 74 49 78C29 80 9 73 9 54Z"/>
+                  <path id="crab-lamp" d="M21 50Q21 49 29 46L27 39C24 30 39 29 39 38L40 42Q49 40 60 42L61 38C61 29 76 30 73 39L71 46L79 50L85 47Q74 46 76 29L85 37L91 25Q100 44 91 50L81 57L92 59L96 73L90 73L86 64L78 63L82 71L81 79L75 79L74 70L69 68Q50 82 31 68L26 70L25 79L19 79L18 71L22 63L14 64L10 73L4 73L8 59L19 57L9 50Q0 44 9 25L15 37L24 29Q26 46 15 47Z"/>
+                </defs>
+                <path d="M50 0V47M50 73V92M44 103L50 89L56 103" stroke="#a45d32" stroke-width="2.5" fill="none"/>
+                <path d="M42 26H58V33H42ZM45 76H55V81H45ZM49 90H51L55 105H45Z" fill="#a45d32"/>
+                <use id="lamp-form" href="#whale-lamp" fill="currentColor" stroke="#253552" stroke-width="2.6" stroke-linejoin="round"/>
+                <g clip-path="url(#shape)" fill="none" stroke="#344468" stroke-width="1" opacity=".32">
+                  <path d="M0 36H100M0 44H100M0 52H100M0 60H100M0 68H100M0 76H100M36 22Q14 52 36 80M60 22Q80 52 60 80M48 25V78"/>
+                </g>
+                <g fill="#172c4e" id="face-whale"><circle cx="28" cy="53" r="3.6"/><path d="M12 60Q18 66 24 62" fill="none" stroke="#172c4e" stroke-width="2"/></g>
+                <g fill="#172c4e" id="face-crab" style="display:none"><circle cx="33" cy="38" r="3"/><circle cx="67" cy="38" r="3"/><path d="M43 56Q50 64 57 56" fill="none" stroke="#172c4e" stroke-width="2.4"/></g>
+              </svg>
+              <div>
+                <h3 id="choice"></h3>
+                <p id="gathering"></p>
+                <p id="marker"></p>
+              </div>
+            </div>
+            <ol id="shows"></ol>
+            <p id="finish"></p>
+          </div>
+          <button class="save" type="button" id="save"><svg class="ico"><use href="#download"/></svg>내 일정 내려받기 <small>TXT</small></button>
+          <p class="hint">분교에선 휴대폰이 잘 안 터져요. <br class="tiny">미리 저장해 친구에게 건네주세요.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
