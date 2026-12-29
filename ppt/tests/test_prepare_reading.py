@@ -3,7 +3,7 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
-from tools.prepare_reading import RECALL, RECOMMEND, ROLES, steps, view_range
+from tools.prepare_reading import DELIVERY, RECALL, RECOMMEND, ROLES, steps, view_range
 
 
 class ReadingTests(TestCase):
@@ -24,7 +24,10 @@ class ReadingTests(TestCase):
             self.assertNotIn(RECALL, solo[1])
             self.assertIn(RECALL, solo[2])
             self.assertNotIn(f"View {last}", "".join(pair[:3]))
-            self.assertIn(f"View {last}", pair[3])
+            self.assertEqual(DELIVERY, solo[3])
+            self.assertEqual(DELIVERY, pair[3])
+            self.assertEqual(1, pair.count(DELIVERY))
+            self.assertIn(f"View {last}", pair[4])
             self.assertNotIn(f"Voice {last}", "".join(solo))
             self.assertNotIn("request.md", "".join(solo))
             self.assertNotIn("Transfer question", "".join(pair))
@@ -44,6 +47,47 @@ class ReadingTests(TestCase):
                 self.assertIn("실제 상영할", live[-3])
                 self.assertNotIn("request.md", "".join(live[:-1]))
                 self.assertIn("request.md", live[-1])
+
+    def test_solo_pause_before_answer_and_pair_focus_after_free_choice(self):
+        def script(sides):
+            return steps(Path("runs/0001"), "Opening", "Question one", dict(A="AllA", B="AllB"),
+                         sides, dict(A="Speech A", B="Speech B"), turn=3,
+                         parts=dict(A=("StartA", "EndA"), B=("StartB", "EndB")), later="New fact")
+        for one, two in ("AB", "BA"):
+            solo = script(one)
+            self.assertIn("Start" + one, solo[0])
+            self.assertNotIn("End", solo[0])
+            self.assertNotIn("All", solo[0])
+            self.assertIn("End" + one, solo[1])
+            self.assertIn(RECOMMEND, solo[2])
+            self.assertEqual(DELIVERY, solo[4])
+            self.assertIn("2장에서 3장", solo[5])
+            self.assertNotIn("Speech", "".join(solo[:6]))
+            self.assertIn("Question one", solo[-2])
+            self.assertNotIn("New fact", "".join(solo[:-1]))
+            self.assertIn("New fact", solo[-1])
+            pair = script(one + two)
+            self.assertIn("All" + one, pair[0])
+            self.assertIn("All" + two, pair[4])
+            self.assertNotIn("2장에서 3장", "".join(pair[:-3]))
+            self.assertIn("가장 독창적인", pair[-4])
+            self.assertIn("2장에서 3장", pair[-3])
+            self.assertIn("Speech", pair[-2])
+            self.assertNotIn("New fact", "".join(pair))
+
+    def test_split_requires_both_adjacent_slides(self):
+        with TemporaryDirectory(dir=Path.cwd()) as folder, patch("tools.prepare_reading.order") as seq:
+            root = Path(folder)
+            (root / "views").mkdir()
+            seq.return_value = [dict(slide=i, hidden=False) for i in range(1, 5)]
+            for i in range(1, 5):
+                (root / f"views/{i:04d}.png").write_bytes(b"fixture")
+            start, end = view_range(root, turn=3)
+            self.assertTrue(start.endswith("0001.png~0003.png"))
+            self.assertEqual(end, str(root / "views/0004.png"))
+            for bad in (0, 1, 4, 5):
+                with self.assertRaisesRegex(ValueError, "앞뒤"):
+                    view_range(root, turn=bad)
 
     def test_missing_frame_or_hidden_slide_needs_attention(self):
         with TemporaryDirectory(dir=Path.cwd()) as folder, patch("tools.prepare_reading.order") as seq:

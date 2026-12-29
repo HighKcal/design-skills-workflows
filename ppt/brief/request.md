@@ -1,27 +1,11 @@
-# Sole · a season in the light
+# 폴짝!
 
-We are opening our first exhibition around a single garment. I'd like a short English proposal for our registrar at the theatre archive. She will open it on her laptop without a presenter. She knows the object is an opera cape and that the portrait team has provisionally reserved 300 lux hours.
+동네 장난감 극장에서 가족과 1분 동안 진행할 놀이입니다. 관객은 깡통 개구리 사진관에 왔고, 보이는 대로 먼저 손가락으로 세어 볼 겁니다. 별다른 놀이 규칙은 듣지 않았습니다. 저희가 만든 표지와 두 번째 장, 마지막 장 사이에 **세 번째 장**을 디자인해 주세요. 완성본은 16:9로 총 네 장인 편집 가능한 한국어 PowerPoint입니다.
 
-Give the pages the presence and quiet of a couture exhibition catalogue. I want to see the whole silhouette and to get close enough to feel the work in that sun. Can the play of light on the cloth stay with us when we reach the figures?
+방금 같이 센 손님이 셋이었지요. 가운데 장은 그중 초록이 한 마리가 딱 한 번 뛰는 동안 찍은 사진입니다. 처음 웅크린 모습, 공중에 뜬 모습, 착지해서 다시 웅크린 모습이 차례대로 찍혔습니다. 그 사이에 다른 점프나 다른 손님은 없습니다. 이번엔 사진 세 장입니다.
 
-Which run should she hold now? The call and what it depends on should be visible by the second slide. Show how all three options fare, including how close each comes to the limit. Before we confirm, the portrait team may revise its booking. Leave the registrar a practical way to choose the right programme for **any** new booking, even if it costs us the show. She should be able to open the relevant page on its own when the call comes in.
+**그림책 한 장이 무대에서 살아나는 듯한 순간**이 필요합니다. 사진기가 낸 소리와 개구리의 움직임이 정지 화면에서도 느껴졌으면 해요. 아이가 눈으로 먼저 놀이를 알아차릴 여유를 주세요. 이어지는 손뼉 놀이는 진행자가 다섯 사진을 차례로 짚습니다. 마지막까지 한 작품으로 보이면 좋겠습니다.
 
-Five editable 16:9 PowerPoint slides. Include a native PowerPoint table for checking the calculations. If you use a chart it must have editable data. Keep the type and the picture crops editable. Use only these records and the supplied image. Put sources on the relevant pages or in their notes. Mark this as a fictional commission somewhere on screen.
-
-## Object file
-
-*Sole*, 1962. Black silk opera cape with a single sun embroidered across the back. The only image, `cape.png`, is an AI studio view made for this fictional archive. The object, schedules, limit and figures are invented.
-
-## Registrar's sheet
-
-- The exhibition is allocated at most **5,000 lux hours**, including the installation tests, one portrait session and one public run. The tests have already used **600 lux hours**. Use the full portrait booking for the decision. A new figure replaces the 300 and may be any nonnegative whole number of lux hours. No other charges or changes apply.
-- A run consumes its constant light level in lux multiplied by its total lit hours. No light is used between sessions. No rounding or extra margin is required. This is a booking exercise. The allocation carries no conservation advice.
-- Hold the complete run with the highest forecast visits that fits. Do not shorten, dim or combine runs. If no run fits, hold none. This decision covers the public run only. The registrar makes the final call when the portrait booking is confirmed.
-
-## Programme desk
-
-| Full run | Days | Lit hours each day | Lux | Forecast visits over the run |
-| --- | ---: | ---: | ---: | ---: |
-| Encore | 16 | 6 | 40 | 1,820 |
-| Prima | 14 | 7 | 42 | 2,460 |
-| Matinee | 18 | 5 | 45 | 2,150 |
+- 이 장의 주인공은 제공한 `frogs.png`의 초록이입니다. 웅크린 두 순간과 뛰는 한순간을 원본에서 잘라, 각각 따로 편집할 수 있는 사진 세 개로 써 주세요. 처음과 끝은 같은 웅크린 사진을 다시 씁니다. 한 번의 점프를 찍은 순서대로 읽을 수 있어야 합니다. 사진 자르기와 배치, 크기, 기울기는 자유입니다.
+- 3장에 보일 원고는 **‘찰칵’ 세 번과 ‘폴짝!’ 한 번**이 전부입니다. 본문과 독립된 제목은 필요 없습니다. 소리 하나씩 따로 고칠 수 있게 해 주세요. 그림에 글을 굽지 말고 배경, 서체 크기와 색, 위치는 자유롭게 써 주세요. 다른 그림이나 도형, 동작 효과와 음향은 넣지 마세요.
+- 글꼴은 전 장 공통 Bagel Fat One입니다. 공통 코드가 1·2·4장과 대사, 출처를 넣습니다. 다른 장과 발표자 노트, 파일 순서는 유지해 주세요. 장난감과 사건은 이 무대를 위해 만든 가상의 설정입니다.
