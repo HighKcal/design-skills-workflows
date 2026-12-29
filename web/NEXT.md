@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-29 02:34 UTC. **web/ · 0006 making.** 0005 hold, 채택판과 배포본은 없다.
+2026-12-29 02:40 UTC. **web/ · 0006 making.** 0005 hold, 채택판과 배포본은 없다.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition,weekend}.test.mjs
 ```
 
-**재개 지점** 6회차 x2 제작 iris·elk를 02:32 UTC에 시작했다. 양쪽이 끝난 뒤 y2 제작을 시작한다. `work/craft6/main/cast.json`과 각 제작자의 `report.md`와 완료 통지를 대조한다. x1 복귀·키보드 검사와 y1 직접 사용·도구 추가가 남았다. `./with-env node --test runs/0006/checks/*.test.mjs`로 확인한다.
+**재개 지점** x2 iris·elk 완료 통지와 y2 배정 여부를 먼저 확인한다. y1 브라우저 화면과 받은 예시에서 프로젝트·수업, 무늬, 강사, 수량을 읽는 검사기를 작성한다. `./with-env node --test runs/0006/checks/*.test.mjs`와 [점검법](runs/0006/checks/README.md) 참조.
 
 ## 결정과 근거
 
@@ -61,3 +61,4 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - x1은 02:11:29·02:11:42 UTC에 시작했다. `work/craft6/fliptest`에서는 기존 인쇄소의 키보드 이동을 사본으로 별도 확인 중이다. 수령 대조에서 다음 조작까지 미뤄 둔 두 표와 다른 단추가 잘못 준 두 표가 같은 기록을 남겼다. 받기 생략 대조를 [사용 기록 확인법](research/README.md)에 추가했다. 다운로드·첫 사용·인수표 테스트 17건 통과.
 - 수령 검사 a8bd5f9 원격 확인. [관찰표 검사](runs/0006/checks/ledger.py)의 합성 120행 2건 통과. 화면 검사 3건과 이전 5회차 136쌍 재확인. 첫 구현의 좁은 화면 `work/craft6/main/try-IAlj2Q`에서 실제 TXT 두 장은 맞았다. `try-TRenFm`에서 Chromium 뒤로 가기 직후 선택과 TXT는 20:20 꽃게길, 표시는 19:00 고래길이다. 1440에서 `try-{uNq6hL,r9CB6l,L7Oatu}`는 Chromium만 어긋난 경로다. 비교 원본은 보정하지 않는다.
 - 관찰표 b9e8e6d 원격 확인. pine 02:24 완료. x1 두 구현의 기본·추가 검사 `work/0006/matrix-{RW3JNa,R70wKI}` 수령 72·44건, 폭 경고 0. [점검법](runs/0006/checks/README.md)의 테스트 7건 통과. y1은 02:24에 시작해 02:32에 두 제작이 모두 끝났고 원본을 받았다.
+- x1 원본과 반복 검사 bb56b80 원격 확인. [복귀·키보드](runs/0006/making.md) 재현, `work/0006/return-Mk2xzN`과 `keys-QbpUIJ`에 총 48회 복귀와 12회 키 수령, 폭 전환 12회가 있다. 테스트 9개 통과. y1 첫 직접 조작 사본은 `work/craft6/main/try-{CPG1b5,zjOnzF}`다.
