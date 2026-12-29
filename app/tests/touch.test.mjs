@@ -56,6 +56,24 @@ for (const [name,engine] of Object.entries(engines)) {
         assert.equal((await state(page)).clicks,1);
       });
     }
+    test('한 점을 누르는 동안 이동을 만들지 않고 창에 놓인 결과를 따로 읽는다',async t=>{
+      const {page,context,issues}=await fileApp(browser,'tests/fixtures/press.html',{width:360,height:760});
+      t.after(async()=>{await context.close();assert.deepEqual(issues,[])});
+      const point=[[168,360]], value=()=>page.locator('button').innerText().then(Number);
+      const held=[];
+      const down=await touch(page,point,{stationary:true,onPoint:async i=>held.push([i,await value()])});
+      assert.deepEqual(held,[[0,0]]);
+      seen(down,point,'button');
+      const before=await value();
+      assert.equal(rows(down,'click').length,before);
+      const tap=await touch(page,point,{recordEvents:false,settleMs:400});
+      assert.deepEqual(tap,{path:point,start:[0,0],end:[0,0],events:null});
+      assert.equal(await value(),before+1);
+      const stop=await touch(page,point,{stationary:true,cancel:true});
+      for (const type of ['pointercancel','touchcancel']) assert.equal(rows(stop,type).length,1);
+      for (const type of ['pointerup','touchend','click']) assert.equal(rows(stop,type).length,0);
+      assert.equal(await value(),before+1);
+    });
     test('중단된 선을 남기지 않고 다음 선을 끝까지 받는다',async t=>{
       const page = await open(t);
       const cancelled = await touch(page,vertical.slice(0,3),{cancel:true});
@@ -107,6 +125,10 @@ for (const [name,engine] of Object.entries(engines)) {
       }
       await assert.rejects(touch(page,moves,{stepMs:-1}),TypeError);
       await assert.rejects(touch(page,button,{cancel:true}),TypeError);
+      await assert.rejects(touch(page,button,{onPoint:()=>{}}),TypeError);
+      await assert.rejects(touch(page,moves,{stationary:true}),TypeError);
+      await assert.rejects(touch(page,button,{stationary:1}),TypeError);
+      await assert.rejects(touch(page,moves,{recordEvents:'no'}),TypeError);
       assert.equal((await state(page)).clicks,0);
       await assert.rejects(touch(page,moves,{onPoint:async i => {
         if (i === 1) {

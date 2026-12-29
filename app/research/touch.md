@@ -13,7 +13,7 @@ bash research/env.sh node --test tests/touch.test.mjs
 bash research/env.sh node research/cases/contact.mjs
 ```
 
-[도구](touch.mjs)를 사용할 때는 검토한 로컬 페이지를 `hasTouch: true`로 연다. 한 점이면 공개 탭, 여러 점이면 한 번의 연속 접촉이다. 두 프레임을 기다리고 화면 확대가 없는 경우에만 실행한다. 앱이 페이지를 이동하거나 닫으면 동일 문서에서 종료 이벤트를 확인하지 못할 수 있다.
+[도구](touch.mjs)를 사용할 때는 검토한 로컬 페이지를 `hasTouch: true`로 연다. 한 점이면 기본적으로 공개 탭, 여러 점이면 한 번의 연속 접촉이다. 한 점에서 `stationary:true`를 지정하면 이동 없이 브라우저에 누름과 종료를 따로 보낸다. 두 프레임을 기다리고 화면 확대가 없는 경우에만 실행한다. 앱이 페이지를 이동하거나 닫으면 동일 문서에서 종료 이벤트를 확인하지 못할 수 있다.
 
 ```bash
 bash research/env.sh node --input-type=module <<'JS'
@@ -35,12 +35,14 @@ JS
 
 - 좌표는 현재 보이는 창 왼쪽 위 기준 정수 CSS px다. 입력 전에 한 번만 반올림한다. WebKit에서 소수점 아래가 없어졌고 Chromium은 소수 좌표를 받았다. 스크롤한 문서의 전체 좌표, DPR에 따라 달라진 캡처 좌표를 그대로 넣지 않는다.
 - 기본 `stepMs=25`는 다음 이동 전 대기, `holdMs=110`은 마지막 이동과 손 떼기 사이, `settleMs=90`은 종료 후 관찰 시간이다. 프로세스 지연이 더해진다. `onPoint(index)`로 손을 떼기 전에 중간 그림을 확인하거나 멈출 수 있다. 콜백과 캡처가 늘린 시간까지 같은 속도로 해석하지 않는다. `cancel:true`는 그리다 중단한 상황이다. 중단 뒤부터 새 접촉을 쓴다.
+- `stationary:true`에서는 `holdMs` 뒤 `onPoint(0)`를 호출하고 끝낸다. 같은 점을 두 번 보내면 이동도 요청하게 된다. 공개 탭은 `holdMs`를 쓰지 않는다. 누른 도중의 확인과 취소는 정지 접촉이나 획에서만 지원한다.
+- `recordEvents:false`로 도구의 기록용 수신기만 빼고 시험할 수 있다. 이때 `events:null`은 미관찰이다. 명령이 수신되었는지는 화면과 앱의 결과에서 따로 읽는다. 두 프레임 대기, 창 크기와 전후 스크롤 확인은 유지한다.
 - `path`는 요청한 점, `events`는 실제로 도착한 이벤트다. `target`은 이벤트 대상 태그만 남기므로 같은 태그인 이웃을 구별하려면 앱의 실제 변화를 추가로 확인한다. `start`와 `end`는 창의 스크롤 위치다. 도중 스크롤, 내부 스크롤, 화면 밖으로 나간 부분은 따로 살핀다. 탭 한 번에 `pointerup`이 있어도 버튼의 `click`이나 실제 동작이 없을 수 있다.
 - Chromium은 [CDP 세션](https://playwright.dev/docs/api/class-cdpsession)을 열고 닫는다. [Chromium 탭 구현](https://github.com/microsoft/playwright/blob/v1.66.1/packages/playwright-core/src/server/chromium/crInput.ts#L162-L180)처럼 종료 때 빈 목록을 보낸다. [WebKit 탭](https://github.com/microsoft/playwright/blob/v1.66.1/packages/playwright-core/src/server/webkit/wkInput.ts#L165-L176)은 별도 명령을 쓴다. 그리기에는 같은 Playwright 배포본에 있는 [WebKit 입력 프로토콜](https://github.com/microsoft/playwright/blob/v1.66.1/packages/playwright-core/src/server/webkit/protocol.d.ts#L5178-L5194)과 비공개 세션을 사용한다. 공개 API와 호환성이 다르다. 버전 변경 시 새로 교정한다.
 
 ## 같은 좌표로 다른 결과가 난 경우
 
-[검사 14건](../tests/touch.test.mjs)과 [진단 36조건](cases/contact.mjs)을 각각 두 번 재현했다. 두 크기는 360×760과 430×850이다. 그림판 영역은 `60≤x<300, 100≤y<500`, 버튼은 `306≤x<354, 292≤y<442`다. 진단에서 실제 시간 차이를 빼면 두 실행의 모든 출력이 같다.
+당시 [검사 14건](../tests/touch.test.mjs)과 [진단 36조건](cases/contact.mjs)을 각각 두 번 재현했다. 두 크기는 360×760과 430×850이다. 그림판 영역은 `60≤x<300, 100≤y<500`, 버튼은 `306≤x<354, 292≤y<442`다. 진단에서 실제 시간 차이를 빼면 두 실행의 모든 출력이 같다.
 
 | 입력 | Chromium | WebKit |
 |---|---|---|
@@ -135,3 +137,55 @@ bash research/env.sh node research/cases/after-line.mjs > .local/after-line.json
 - [Touch Events의 touchmove 설명](https://www.w3.org/TR/touch-events/#the-touchmove-event)과 [MDN의 첫 이동과 마우스 이벤트](https://developer.mozilla.org/en-US/docs/Web/API/Touch_events#handling_clicks)는 그 접촉에 대한 설명이다. 다음 접촉에서 클릭까지 사라지는 구현상의 원인을 단정할 수 없다. [브라우저가 허용하는 제스처](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/touch-action#values)도 따로 보아야 한다. 오리는 한 손가락의 이동만 다루는 시안을 검증한다. 페이지 전체에서 이동을 막거나 단추의 손 떼기를 별도 클릭으로 바꾸면 스크롤과 확대, 실제 클릭이 오는 경우를 다시 검증해야 한다.
 
 이 명령은 누락을 찾아 집계하는 진단이다. 실행 성공이 모든 단추가 응답했다는 뜻은 아니다. `clicks`와 이벤트 순서를 먼저 확인한다. 실제 사용자, 네이티브 앱, iPhone에서의 재현은 미확인이다.
+
+## 정지 접촉과 실제로 실행된 명령
+
+2026-12-29 UTC · 오림을 되돌리기 위해 같은 단추에 손을 댄 채 미리 보고 놓았다. WebKit에서 단추 안에 놓아도 실행되지 않았다. 같은 좌표 두 개를 보내면 이동까지 요청한다. 앱에서 생긴 문제인지 분리하기 위해 [숫자 단추](../tests/fixtures/press.html) 하나로 [다시 시험했다](cases/hold.mjs). 클릭마다 숫자만 하나 오른다.
+
+```bash
+bash research/env.sh node --test tests/touch.test.mjs
+bash research/env.sh node research/cases/hold.mjs > .local/hold.jsonl
+bash research/env.sh node research/cases/cancel.mjs record
+bash research/env.sh node research/cases/cancel.mjs minimal
+bash research/env.sh node research/cases/cancel.mjs minimal clear
+bash research/env.sh node research/cases/cancel.mjs record clear
+bash research/env.sh node research/cases/cancel.mjs locator clear
+```
+
+정지 접촉을 포함한 입력 시험 16건은 모두 통과했다. 별도 진단 104건은 각 엔진에서 12가지 접촉과 14가지 다음 탭 대조를 각각 정순·역순으로 보냈다. 시간 외의 결과는 순서를 바꿔도 같았다. 첫 12가지의 `pointerup`은 전부 버튼에 왔다. 아래는 순서마다 한 번씩 본 **숫자가 오른 횟수**다. 좌표 단위는 CSS px다. 단추 영역은 120≤x<216, 324≤y<396이다.
+
+| 360×760에서 보낸 동작 | Chromium | WebKit |
+|---|---:|---:|
+| (168,360) 공개 탭 | 2/2 | 2/2 |
+| 같은 점에서 정지 0·110·750·1600ms 요청 | 8/8 | 0/8 |
+| 안에서 오른쪽 1·15px | 4/4 | 0/4 |
+| 안에서 오른쪽 16·24px | 0/4 | 0/4 |
+| (215,360)에서 정지 | 2/2 | 0/2 |
+| 같은 점에서 오른쪽 1px 나가 놓기 | 2/2 | 0/2 |
+| 나갔다가 돌아와 그 자리에서 놓기 | 2/2 | 0/2 |
+
+- Chromium에서 x=216에서 놓을 때 그 좌표의 요소는 단추 밖이다. 클릭은 출발한 x=215로 왔다. 반대로 가운데에서 16px 옮기고 떼면 끝까지 단추 안에 있어도 클릭이 없다. 15px까지와 달리 16px에서는 `touchmove`도 왔다. 여기서 관찰한 이동량은 새 앱에서 사용할 허용 오차가 아니다.
+- 정지 접촉은 이동 없이 종료했다. 실제 접촉 길이는 Chromium 16.4~1617.8ms, WebKit 0~1603ms다. WebKit에서 공개 탭과 저수준 입력은 대기 요청이 0이어도 다른 결과였다. 오래 누른 탓이라고 결론지을 수 없다. [두 엔진의 입력 경로](#사용)와 실제 iPhone 사용을 구별한다.
+
+### 기록 자체가 다음 탭을 바꿨다
+
+첫 접촉은 무이동 110ms 뒤 정상 종료 또는 취소, 두 번째는 같은 자리에 공개 탭이다. 직접 넣은 수신기는 첫 접촉이 끝나고 300ms 뒤 제거했다. 별도로 첫 접촉 전에 `locator`로 버튼 숫자를 한 번만 읽어 봤다. 둘째 탭은 도구의 기록을 끄고 500ms 뒤 `page.evaluate`로 숫자 증가량만 읽었다. 아래 표의 빈 수신기는 창의 캡처 단계에 `passive:true`로 등록한 빈 함수다.
+
+| 첫 접촉 전 추가한 것 | Chromium 정상 후 / 취소 후 | WebKit 정상 후 / 취소 후 |
+|---|---|---|
+| 없음, 빈 `click` 각각 | 2/2 · 2/2 | 2/2 · 2/2 |
+| 빈 `pointerdown`, 빈 `touchstart`, 도구의 기록 각각 | 2/2 · 2/2 | 2/2 · 0/2 |
+| `locator.evaluate`, `locator.innerText` 각각 | 2/2 · 2/2 | 2/2 · 0/2 |
+
+[Playwright 1.66.1의 innerText 구현](https://github.com/microsoft/playwright/blob/v1.66.1/packages/playwright-core/src/server/frames.ts#L1342-L1348)은 [선택한 요소에서 스크립트를 실행](https://github.com/microsoft/playwright/blob/v1.66.1/packages/playwright-core/src/server/frames.ts#L1760-L1772)한다. 주입 코드에는 [포인터와 터치 이벤트 목록](https://github.com/microsoft/playwright/blob/v1.66.1/packages/injected/src/injectedScript.ts#L209-L212)과 [창에 수신기를 설치하는 부분](https://github.com/microsoft/playwright/blob/v1.66.1/packages/injected/src/injectedScript.ts#L1502-L1509)이 있다. 측정 방법을 구별할 이유다. 어떤 내부 경로가 클릭을 막았는지는 미확인이다.
+
+[그림판 대조](#취소한-뒤-그릴-수-있어도-클릭이-오지-않을-때)를 다섯 가지로 다시 실행했다. 각 16조건이다. 기존 방식에서 입력 기록을 빼도 버튼의 증가량은 같았다. 빈 캔버스로 교체해도 원래 스크립트는 앞의 그림판을 계속 참조한다. `clear`는 교체 직전에 그 그림판의 네 포인터 처리기를 해제한다. `minimal`은 입력 도구와 창의 기록용 수신기를 빼고 `page.evaluate`로 숫자를 읽는다. `locator`는 이때 읽는 방법만 바꾼다. `mice:null`은 마우스 이벤트 횟수를 보지 않았다는 뜻이다.
+
+| 첫 획을 취소한 WebKit에서 다음 두 탭으로 증가한 숫자 | 기존 그림판 | 빈 캔버스로 교체 |
+|---|---:|---:|
+| `record`, `minimal`, `record clear`, `locator clear` 각각 | 0 | 0 |
+| `minimal clear` | 0 | 2 |
+
+두 폭에서 같은 결과였다. Chromium과 첫 획을 정상 종료한 WebKit에서는 모두 2였다. 빈 캔버스에서도 누락이 재현되므로 선을 그리는 앱 코드만으로 이 차이를 설명할 수 없다. 도구의 수신기를 끄고 앱의 실제 입력 처리기를 남긴 경우도 따로 보아야 한다.
+
+미리보기의 완료 조건을 정할 때는 눌러 본 모양, 아직 바뀌지 않은 원본, 끝났을 때 바뀐 횟수와 다음 선택을 함께 살핀다. 진단에서 클릭이 없었다는 이유만으로 앱 전체에 클릭을 덧붙이면, 정상적으로 전달되는 경우에 두 번 실행될 수 있다.

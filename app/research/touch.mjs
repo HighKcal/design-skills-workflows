@@ -1,7 +1,8 @@
 /**
  * Single-touch trials in local Playwright, not a phone or an in-page TouchEvent constructor.
  * Use CSS viewport coordinates at scale 1, round once, keep the finger inside the viewport.
- * Pass one point for button activation, two or more for a continuous stroke.
+ * One point requests a public tap. stationary:true sends a low-level down and up at that point.
+ * Two or more points form one continuous stroke.
  */
 import { createRequire } from 'node:module';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -10,7 +11,7 @@ const version = createRequire(import.meta.url)('playwright/package.json').versio
 const active = new WeakSet();
 const identifiers = new WeakMap();
 
-function validate(points, size, {stepMs, holdMs, settleMs, cancel, onPoint}) {
+function validate(points, size, {stepMs, holdMs, settleMs, cancel, onPoint, stationary, recordEvents}) {
   if (!size || !Array.isArray(points) || !points.length) throw new TypeError('Need a path and a viewport');
   for (const point of points) {
     if (!Array.isArray(point) || point.length !== 2 || !Number.isSafeInteger(point[0]) ||
@@ -19,14 +20,17 @@ function validate(points, size, {stepMs, holdMs, settleMs, cancel, onPoint}) {
       throw new RangeError('Use integer [x,y] CSS coordinates in the viewport');
     }
   }
-  if (typeof cancel !== 'boolean' ||
+  if (![cancel,stationary,recordEvents].every(value => typeof value === 'boolean') ||
       ![stepMs,holdMs,settleMs].every(n => Number.isSafeInteger(n) && n>=0 && n<=10000) ||
       (onPoint !== undefined && typeof onPoint !== 'function')) throw new TypeError('Check touch options');
-  if (points.length === 1 && (cancel || onPoint)) throw new TypeError('Use a stroke to pause or cancel');
+  if (stationary && points.length !== 1) throw new TypeError('Use exactly one point for stationary contact');
+  if (!stationary && points.length === 1 && (cancel || onPoint)) {
+    throw new TypeError('Use stationary:true or a stroke to pause or cancel');
+  }
 }
 
-async function trace(page, size) {
-  return page.evaluateHandle(async ({width, height}) => {
+async function trace(page, size, recordEvents) {
+  return page.evaluateHandle(async ({width, height, recordEvents}) => {
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     const v = window.visualViewport;
     // Linux WebKit can report zero touch points even while dispatching trusted touch.
@@ -36,6 +40,8 @@ async function trace(page, size) {
     const events = [];
     const position = () => [scrollX, scrollY];
     const start = position();
+    // Even passive listeners can change the outcome of a later WebKit tap after cancellation.
+    if (!recordEvents) return () => ({start, end:position(), events:null});
     const options = {capture:true, passive:true};
     const types = ['pointerdown','pointermove','pointerup','pointercancel',
                    'gotpointercapture','lostpointercapture','touchstart','touchmove',
@@ -53,7 +59,7 @@ async function trace(page, size) {
       for (const type of types) window.removeEventListener(type, observe, options);
       return {start, end:position(), events};
     };
-  }, size);
+  }, {...size,recordEvents});
 }
 
 async function stroke(page, points, {cancel,stepMs,holdMs,onPoint}) {
@@ -86,18 +92,20 @@ async function stroke(page, points, {cancel,stepMs,holdMs,onPoint}) {
   }
 }
 
-/** Resolves with observed events, including cancellations. Only the app can confirm acceptance. */
-export async function touch(page, points, {stepMs=25, holdMs=110, settleMs=90, cancel=false, onPoint} = {}) {
+/** With recordEvents:false use the app's own result. events:null means unobserved. */
+export async function touch(page, points, {
+  stepMs=25, holdMs=110, settleMs=90, cancel=false, onPoint, stationary=false, recordEvents=true,
+} = {}) {
   const size = page.viewportSize();
-  const options = {stepMs, holdMs, settleMs, cancel, onPoint};
+  const options = {stepMs, holdMs, settleMs, cancel, onPoint, stationary, recordEvents};
   validate(points, size, options);
   if (active.has(page)) throw new Error('Finish the previous contact on this page');
   active.add(page);
   const path = points.map(p => [...p]);
   let stop, finished;
   try {
-    stop = await trace(page, size);
-    if (path.length === 1) await page.touchscreen.tap(...path[0]);
+    stop = await trace(page, size, recordEvents);
+    if (path.length === 1 && !stationary) await page.touchscreen.tap(...path[0]);
     else await stroke(page, path, options);
     if (settleMs) await delay(settleMs);
     const observed = await stop.evaluate(f => f());

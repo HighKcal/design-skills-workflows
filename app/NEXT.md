@@ -1,15 +1,18 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-29 00:33 UTC · `app/` · 사용자 요청으로 재개, 0010 종료 뒤 별도 진단
+2026-12-29 00:59 UTC · `app/` · 사용자 요청으로 재개, 0010 종료 뒤 별도 진단
 
 이전 종료 기록은 `53ade03`이다. 0009와 0010은 모두 `closed / hold`다. [다섯 번째 후보](draft/design-app-flows/SKILL.md) `91cf041`의 두 의뢰를 끝냈다. 기준은 제작 스킬 미사용으로 유지하며 후보를 승격하거나 내보내지 않았다. 0011은 시작하지 않았다.
 
-- 재개 시 `app/` 변경 없음. 0010 동결 지문, 0009·0010 공개 기록, Python 시험 150개를 확인했다. [지시문 v2.11](App_Design_Workflow.txt)에 첫 접촉점의 반복과 의도한 다음 입력을 분리해 넣었다.
+- 재개 시 `app/` 변경 없음. 0010 동결 지문, 0009·0010 공개 기록, Python 시험 150개를 확인했다. [지시문 v2.12](App_Design_Workflow.txt)에 첫 접촉점의 반복과 의도한 다음 입력, 아직 확정하지 않은 원본과 관찰용 수신기 대조를 넣었다.
 - `512cc11` [캠핑 앱](examples/overnight/README.md)의 [금요일·일요일 해제](research/return-taps.md) 보정 완료. 엔진마다 재탭 96회 중 일요일 기록까지 빠지는 경우 15→0, 직접 해제·취소 각 32회 성공. [배치](research/cases/pack-places.mjs) 833곳, Chromium 확대 120상태, 웹 시험 185개와 기존 조작 시나리오 통과. 이전 파일의 시간 대조 중 Chromium 첫 저장소 누락은 실패로 남겼다. AI 8명의 16회 판단과 실제 입력을 대조했다. iPhone, 실제 사용자와 VoiceOver는 확인하지 않았다.
 - 로컬 `.local/lamplight/`에 `previous.html`(`20e0bd4`), `bounds`·`slip`·`tag2`·`tag6` 비교, `votes1`·`votes6` 예측 재생, `tag7`의 회귀와 `tag15` 최종 사본(`c9609a74`), `pack-a`·`pack-final`, `rapid-a` 중단과 `rapid-b/e` 대조를 보관했다. `geos1`은 글자 확대 실패로 폐기했다. `.local/{cove-tick,sparrow-cairn,fircape-*}/` 독립 검토를 마쳤다.
-- [획 직후 첫 탭](research/touch.md#선을-그은-직후-다른-단추를-눌렀을-때) 대조 완료. `.local/whittling/after1.jsonl` 96건, `after2.jsonl` 120건은 단순 그림판이다. Chromium의 V 끝·25px 직후에 첫 탭이 도착해도 클릭은 없었다. 이동 중 기본 동작을 막은 조건에서는 있었다. `sweep1` 24건은 0010 B2 사본에 입력 수신기를 달리한 것이다. WebKit에서 두 환경의 정상 종료 경로는 모두 클릭이 왔다. 실제 기기 손가락 속도나 구현 내부 원인은 미확인이다.
+- `d8bd4ff` [획 직후 첫 탭](research/touch.md#선을-그은-직후-다른-단추를-눌렀을-때) 대조 완료. `.local/whittling/after1.jsonl` 96건, `after2.jsonl` 120건은 단순 그림판이다. Chromium의 V 끝·25px 직후에 첫 탭이 도착해도 클릭은 없었다. 이동 중 기본 동작을 막은 조건에서는 있었다. `sweep1` 24건은 0010 B2 사본에 입력 수신기를 달리한 것이다. WebKit에서 두 환경의 정상 종료 경로는 모두 클릭이 왔다. 실제 기기 손가락 속도나 구현 내부 원인은 미확인이다.
 - 현재 과제는 종이 눈꽃의 **되돌릴 위치와 같은 곳의 역할 교체**다. `.local/lamplight/ready2/`에서 0010 B2의 다시 접기를 누른 채 Escape로 접고 마우스를 놓으면 오림이 사라지는 현상을 양쪽 엔진·두 폭·동작 줄이기 두 조건에서 확인했다. 직후 Enter와 Ctrl+Z는 서로 달랐다. 첫 획 직후 Chromium 클릭 누락은 `initial.mjs` 실패와 재시도를 분리했다. `.local/{birch-click,seam-larch,opal-sedge,velvet-frame}/notes.md`를 대조 중이다. 작은 원이 앞의 홈도 가리킨 반례를 재현했다. `.local/{atlas-spar,lake-manor,spruce-ember}/notes.md`에서 일반 설계 근거를 따로 대조한다. 검증 전의 조사 메모다.
-- `.local/whittling/`에 `original.html`과 `gold.html` 사본, `beam`…`beam4` 빗금 표시, `rest`은 누른 채 미리보기 시안이다. `look1`에서 펼침 도구와 확대 글자 겹침을 발견했다. `look2…4`와 `story0`에서 보정했다. `bash research/env.sh node .local/whittling/story.mjs 새영문폴더`로 360×760의 12장면을 재생할 수 있다. 똑같이 오려진 접은 종이와 순서에 따라 다른 복원, 미리 보는 동안 그대로인 기록을 대조했다. 다음은 첫눈 예측과 계속 작업할 때의 비용을 나눠 검토하고 실제 터치로 확인하는 것이다. 공개 재현은 [기존 사례](research/cases/paper-order.mjs)에서 시작한다.
+- `.local/whittling/`에 `original.html`과 `gold.html` 사본, `beam`…`beam4` 빗금 표시, `rest`은 누른 채 미리보기 시안이다. `look1`에서 펼침 도구와 확대 글자 겹침을 발견했다. `look2…4`와 `story0`에서 보정했다. `bash research/env.sh node .local/whittling/story.mjs 새영문폴더`로 360×760의 12장면을 재생할 수 있다. 똑같이 오려진 접은 종이와 순서에 따라 다른 복원, 미리 보는 동안 그대로인 기록을 대조했다.
+- `.local/whittling/{plan.md,roster.json,points5.json}` 16명 AI 검토 완료. `start1`에서 최초 결정 32건과 다음 획까지, `votes`에서 누르고 있는 장면 32건과 놓은 뒤를 Chromium으로 대조했다. 앞 장과 누른 장면이 모두 일치했고 목표대로 각각 16건 복원·16건 보존했다. 넘겨받은 종이에서는 빗금 13명(먼저 5명, 나중 8명), 계속 오릴 때는 미리보기 16명이다. `voteswk`에서 별도 WebKit 접촉은 16회 모두 버튼 안에서 떼어도 클릭이 없어 복원이 되지 않았다. `.local/pier-snow/`의 단순 버튼 교정과 분리한다.
+- [정지 접촉과 실제로 실행된 명령](research/touch.md#정지-접촉과-실제로-실행된-명령) 보정 완료. `.local/pier-snow/` 184조건 독립 교정 뒤 `.local/whittling/hold1` 88건과 `hold2` 104건, `cancelr4,m3,mclear,lclear,rcf` 각 16건, `prior1,bp1,bo1` 48·28·32조건을 대조했다. 기본 방식은 이전 16건과 출력까지 같았다. `tests/touch.test.mjs` 16개 통과. 취소 직후 WebKit의 다음 탭은 관찰용 수신기, 먼저 쓴 `locator`와 교체 전 그림판의 처리기 유무에도 의존했다. 기기 결함으로 볼 수 없다.
+- `.local/whittling/join.py`가 별도의 결합 시안 `join.html`을 만든다. `j1c`와 `j1wb`의 정방향·역방향 세 쌍에서 종이와 놓은 뒤 이력이 맞았다. WebKit의 `j1w`는 실제 결과가 맞고도 클릭을 강제하는 이전 검사에서 실패해 보존했다. `j1s`, `j1sw`로 기존 선택과 다음 획까지 엔진별 32건 재생을 통과했다. 새 선호 검토는 별개다. `j1look`과 `pressure1`에서 글자 중간 크기 때 단추가 작아지고 `scenes0`에서 가로 창의 첫 화면 밖으로 작업 도구가 밀렸다. 다음은 `bash research/env.sh node .local/whittling/scenes.mjs 새영문폴더 join chromium 844x390,360x760`으로 기존 배치를 확인한 뒤 가로 시안과 돌아왔을 때의 취소·재실행을 대조하는 일이다. `.local/{far-robin,chime-river}/notes.md`도 교차 확인한다. 기존 비교와 판정은 보존한다.
 
 ## 다시 시작할 때
 
