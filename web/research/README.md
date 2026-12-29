@@ -24,6 +24,8 @@ python3 lab.py status
 
 ## 비교할 때
 
+[제본 실습실](continuity/placement/results.md)에서는 한 화면만 보고 배정량을 찾는 일과 두 안을 보고 구성을 평하는 일을 나눴다. 등록한 결과와 [모호한 답을 달리 읽은 경우](continuity/placement/sensitivity.mjs)를 따로 검산한다. [같은 작업의 세 위치](continuity/at-save/README.md)는 처음 저장 가능한 자리, 확인한 자리, 실제 저장한 자리의 차이를 보여 준다.
+
 [화면 제시와 근거 문단](position/results.md)은 두 안을 보고 난 뒤에야 글을 쓸 순서를 지정한 실험이다. [64건의 표](position/ballots.md)에서 제시한 순서와 실제 지지한 안을 다시 계산할 수 있다.
 
 검토자가 **작성을 마쳤다는 확인을 받은 파일만** 목록에 넣는다. 예를 들어 첫 두 응답이 끝났다면 아래처럼 별도 로컬 사본을 만든다. 폴더와 원문은 먼저 준비한다. 실제 64건은 Bash에서 `work/position/read/r{01..64}/answer.md`를 사용했다.

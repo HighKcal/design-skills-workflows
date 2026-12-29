@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-29 04:54 UTC. **web/ · 0006 종료 hold.** 채택판과 배포본은 없다.
+2026-12-29 05:23 UTC. **web/ · 0006 종료 hold.** 채택판과 배포본은 없다.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition,weekend}.test.mjs
 ```
 
-**재개 지점** 제본 자료는 `D=work/continuity/placement-5kFZOM`. 01~56을 번호순으로 한 대화에 한 건씩 맡긴다. 완료 통지 전 응답을 열지 말고 `./with-env python3 -m research.continuity.placement.record take "$D" 01`처럼 보존한 뒤 check로 대조한다. 유효한 답은 다시 받지 않는다. 다음은 서점에서 가림과 문구 대비, 엽서 양면 대조다.
+**재개 지점** 서점에서 자간·가림과 문구 전체 대비를 실험한다. `work/continuity/whole-proof/report.md`와 `work/craft6/main/phrase.mjs`에서 출발한다. 엽서 양면·좁은 창은 `work/print-context/report.md`와 `work/craft6/fliptest/findings2.md` 확인. 큰 그림 옆에서 수정·대조하는 설계는 `work/surface/{public,methods}`의 조사 완료 뒤 검산한다. 0006과 제본 응답은 종료했으므로 다시 수집하지 않는다.
 
 ## 결정과 근거
 
@@ -85,3 +85,5 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - 갤러리 b7be594 원격 확인. [첫 저장 시점](research/continuity/at-save/README.md) 대조. `work/continuity/save-JKcavp`와 `save-QjoiQh`의 64장과 위치·범위·수령 해시 일치, 4개 시험 통과. 작은 제본 실습실에서 A33 전체와 Skylight 배정을 함께 확인할 수 있던 방문은 처음 2/8, 설명할 때 8/8, 실제 받을 때 4/8이다.
 - 730cd20 원격 확인. [단독 판독·좌우 비교 설계](research/continuity/placement/plan.md)를 준비했다. `work/continuity/placement-5kFZOM`과 별도 촬영 `placement-oMReQ9`의 그림·질문·목록 113개 파일이 일치한다. `tests/placement.test.mjs`의 합성 대조 4건 통과. 32개 단독과 24개 비교 자료의 11:40 기본 장면 8장을 W6와 대조했다.
 - 독립 검산 `work/placement-check/report.md`에서 질문·순서·두 장을 붙인 24개의 각 면과 단독 축소본의 일치를 확인했다. 응답 수집 전 반복·시간대·판정 해석 한계를 [계획](research/continuity/placement/plan.md)에 반영했다.
+- 1236723 원격 확인. 독립 대화 56건의 완료 답 112개를 [원문·대조](research/continuity/placement/observations.tsv)에 합쳤다. 56개 로컬 사본 일치, 요약과 그림을 대조하고 최초 집계. 25번 방향어와 31번 열 정렬 의미를 별도로 본다.
+- [제본 위치 결과](research/continuity/placement/results.md) 원문 112개 일치, 사전·사후 시험 7개 통과. `work/placement-audit/report.md`의 독립 판정 55/56 일치. 단독 32건의 노출 범위가 맞았다. 첫 제작은 방향을 밝힌 7건 모두 오른쪽이다. 두 번째는 B 8건이나 31번 근거를 달리 읽으면 반복 전제가 깨진다. 평가 절차에 독립 해석을 반영했다.
