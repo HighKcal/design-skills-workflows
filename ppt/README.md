@@ -4,6 +4,16 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## Riva · 파라솔 양쪽의 두 매장
+
+[**처음 제안**](examples/riva/Riva.pptx) · [수영장 기록을 고친 뒤](examples/riva/Riva-Updated.pptx) · [손님용 포스터 두 장](examples/riva/README.md#매장-입구에-거는-한-장) · [그림 한 개는 무엇을 셌을까](examples/riva/studio.md) · [서체](examples/lido/Instrument-Serif.zip)
+
+| 이번 주말의 맛 | 지난 주말의 손님 | 구매 수를 정정하면 |
+| --- | --- | --- |
+| [![표지의 피스타치오](examples/riva/green-1.jpg)](examples/riva/green-1.jpg) | [![파라솔 양쪽의 아이스바 24개](examples/riva/green-2.jpg)](examples/riva/green-2.jpg) | [![오렌지가 주인공이 된 해변](examples/riva/orange-1.jpg)](examples/riva/orange-1.jpg) |
+
+수영장과 부두에 같은 맛 하나만 놓을 수 있다. 지난 주말 더 많이 팔린 제품과 두 곳에서 각각 구매율이 높았던 제품이 다르다. 한 매장 구매 수를 18개에서 12개로 고치면 어떤 사진이 첫 장에 와야 할까?
+
 ## 새벽 택시 · 한 손으로 넘기는 편집 수업
 
 [**독립영화제 90초 강연**](examples/taxi/새벽-택시.pptx) · [전조등을 먼저 보는 수업](examples/taxi/마주-오는-빛.pptx) · [6장 상영 안내](examples/taxi/README.md) · [같은 손끝에 두 글자를 놓은 과정](examples/taxi/studio.md)
