@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-29 01:31 UTC. **web/ · 연구 재개 · 0005 closed · hold.** 0006 시작 전이다. 채택판과 배포본은 없다.
+2026-12-29 01:42 UTC. **web/ · 연구 재개 · 0005 closed · hold.** 0006 시작 전이다. 채택판과 배포본은 없다.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition,weekend}.test.mjs
 ```
 
-**재개 지점** [나란히 보기와 순차 노출 검산](research/continuity/pairs/plan.md)을 준비했다. `./with-env node --test tests/spread.test.mjs`로 먼저 확인한다. `work/spread-IBmvBW`의 01~40을 순서대로 독립 대화에서 `./with-env python3 -m research.show work/spread-IBmvBW/번호`로 하나씩 검토한다. `answers.jsonl`은 해당 검토자의 완료 통보 뒤에만 읽고 연구용 사본으로 보존한다. 미배정 번호부터 이어간다. 0006은 아직 시작하지 않았다.
+**재개 지점** [나란히 보기와 순차 노출](research/continuity/pairs/results.md) 40건을 마쳤다. `./with-env node research/continuity/pairs/measure.mjs`로 확인한다. 두 방식 모두 실제 두 제품에서 근거가 맞고 순서를 바꿔도 유지한 지지가 1/4쌍이었다. 다음엔 한 화면에서 확인한 구체적 표현과 인상을 따로 쓰고 실제 목적을 준 검토로 보완한다. 단독 사용의 성공과 미적 선호를 구분한다. 0006 지침은 아직 고정하지 않았다.
 
 ## 결정과 근거
 
@@ -49,3 +49,4 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - 일요인쇄소 a6963fa 원격 확인. 로컬 `work/impressions-2VNbrf`의 첫 장면 8종과 선택표 8종을 검토했다. `capture.json` SHA-256은 `9b3f69656183634ab879ecbb552badcbd9e23add9aed720ce8d67400c277c83a`다. 같은 첫 장면을 다시 그린 사례는 `work/craft6/main/review-rZFue9`에 있다.
 - 질문과 배정 사전 확정 5d99c46. 32건 모두 응답과 대조 완료. 로컬 `work/craft6/main/calibration.json` 원문, 같은 폴더의 `cal-verify.json`은 독립 판독이다. 좁은 폭의 발행은 원본과 변경판 모두 8/8, 넓은 폭은 8/8과 0/8이었다. 글과 그림 불일치 8건과 일치 24건은 두 줄 모두 근거를 확인했다.
 - 단독 노출 검산 7c20ccd 원격 확인. 로컬 `work/spread-IBmvBW`와 `work/spread-XDhZdg`의 40개 제시 자료를 확인했다. 후자는 5회차 재현본으로 만든 대조용이다. 두 `ledger.json`의 SHA-256이 `18858e1b8c2bc8e23da2d52f02fa4a9290462788fd0658cd73eb1af86425b215`로 같다. `work/craft6/{compact,letters,travel}`에서 5회차 지침, 활자, 키보드 경로를 별도로 검토했다.
+- c2f6066에서 두 안을 보는 조건을 고정했다. `work/craft6/main/spread.json`에 40건을 보존했다. Hushwell 10, 20에서 시각적 인상과 사실 주장을 나눠 확인했다. 키보드 대조는 `work/craft6/travel/findings.md`에 있다. 740×700에서 뒤집은 뒤 이름이 화면 밖에 남는 경로에 주의한다.
