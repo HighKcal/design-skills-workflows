@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0034",
+  "inputs": {
+    "brief": "e3f12d4e51625351d23ee21aa2ae57dde7d5262c2892e64908c6a63da6151f0f",
+    "bench": "1abd5c1be7006441292b037706ecb8c49a97cd7067b274c3aefe77f2bf687d00",
+    "draft": "868aecf325e38655089fcde7aea05b6da28cd25fb57cda8e4f4d4a607c9c770c",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-29T05:37:35.109673+00:00",
+  "preview": "0662d81baf5fe4d7deda03a8ce2f01317d4a01208f5f3cc6ca5af36f190b616c",
+  "outputs": {
+    "after/out": "cce955810d7cef0d1c2a7c3f7b0e5d186d2865d44bcde164a67a0933fcc9b1bb",
+    "after/views": "2b627ce8a5de41a5e63bc5ae530dbcbed9d1127d075cdcac3b0bc98fe8bb541f",
+    "before/out": "daa7b2e6e6168076edf7ce689533486e9084a60502a45c114c510c4816d3bf40",
+    "before/views": "97553d868405511a9d71e68abed5548db63f283e558b33ee2c074db343fe8018",
+    "pair": "5edb23e6303e306ad38f8eaee50f32368f53386233dc3f81224c29cd99d37a05"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "fe92d09d01a1b00dad3133ed09d4a2cd752216c4620f55ff7cc0859bf30f78db",
+  "decision": "hold",
+  "reason": "네 번 모두 회차 우세 없음. 세 번은 비교자 두 명 모두 후보의 독창성을 골랐으나 0031과 0033에서 두 명 모두 기준을 쓰기로 했고 0034도 의뢰 공개 전에는 실제 사용이 갈렸다 · runs/0034/decision.md",
+  "next": "독창적인 본문의 앞뒤에서 놓친 근거를 다시 편집하고 그 효과를 새 의뢰에서 분리해 확인한다",
+  "ended": "2026-12-29T05:49:10.726622+00:00"
+}
