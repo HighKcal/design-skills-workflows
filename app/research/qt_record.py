@@ -11,7 +11,7 @@ from PIL import Image
 from lab import check
 from research.firstlook import CHOICES, LOCAL, keep, screen, stamp
 from research.glance import directory
-from research.qt_input import size, validate
+from research.qt_input import IME_ACTIONS, size, validate
 
 QUEUE = LOCAL / ".qt-play"
 PANES = ("editor", "output")
@@ -190,7 +190,7 @@ def inspect(folder):
                 if op == "wait":
                     check(applied is None, "대기 기록 확인")
                 elif applied is False:
-                    check(op in ("text", "preedit"), "입력 대상 확인")
+                    check(op in IME_ACTIONS, "입력 대상 확인")
                     count["noInputTarget"] += 1
                 else:
                     check(applied is True, "입력 전달 기록 확인")

@@ -14,6 +14,7 @@ import time
 from lab import ROOT, check
 from research.firstlook import CHOICES, keep, stamp
 from research.glance import directory
+from research.qt_input import IME_ACTIONS
 from research.qt_record import (MAX_ACTIONS, PANES, assign, command, compare, encoded, prefer,
                                 private, read)
 
@@ -138,7 +139,7 @@ def review(folder, listener, variant):
                         pair = stack.enter_context(session(source, meta["editor"]))
                     else:
                         attempts += 1
-                        sent = op not in ("text", "preedit") or pair.accepts_text()
+                        sent = op not in IME_ACTIONS or pair.accepts_text()
                         if sent:
                             pair.act(action, meta["delay"])
                         else:
@@ -193,7 +194,9 @@ def parse_action(op, args):
     if op in ("start", "finish"):
         check(not args, "인자 수 확인")
         return op
-    check(len(args) == (2 if op in ("move", "click") else 1), "인자 수 확인")
+    check(len(args) == (2 if op in ("move", "click", "compose") else 1), "인자 수 확인")
+    if op == "compose":
+        return {op: {"commit": args[0], "preedit": args[1]}}
     if op in ("move", "click"):
         return {op: [int(v) for v in args]}
     return {op: int(args[0]) if op == "wait" else args[0]}
@@ -216,7 +219,7 @@ def main():
     p.add_argument("--delay", type=int, default=240)
     p.add_argument("--goal", required=True)
     p.add_argument("--revisit", choices=("same", "reverse"))
-    for op in ("start", "click", "move", "key", "text", "preedit", "wait", "finish", "prefer"):
+    for op in ("start", "click", "move", "key", *IME_ACTIONS, "wait", "finish", "prefer"):
         parser = cmd.add_parser(op)
         parser.add_argument("folder", type=Path)
         if op == "prefer":

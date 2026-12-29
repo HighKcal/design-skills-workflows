@@ -3,6 +3,7 @@ import re
 
 from lab import check
 
+IME_ACTIONS = ("text", "preedit", "compose")
 KEYS = {"SPACE": "space", "ENTER": "Return", "ESC": "Escape", "TAB": "Tab",
         "BACKSPACE": "BackSpace", "DELETE": "Delete", "UP": "Up", "DOWN": "Down",
         "HOME": "Home", "END": "End", "LEFT": "Left", "RIGHT": "Right",
@@ -24,9 +25,16 @@ def validate(action, viewport):
               "Use a non-null point inside the editor")
     elif op == "key":
         check(type(arg) is str and KEY.fullmatch(arg), "Unsupported key")
-    elif op in ("text", "preedit"):
-        check(type(arg) is str and len(arg) <= 512 and (arg or op == "preedit")
-              and all(c.isprintable() for c in arg), "Use a short single line of synthetic text")
+    elif op in IME_ACTIONS:
+        if op == "compose":
+            check(type(arg) is dict and set(arg) == {"commit", "preedit"}
+                  and all(type(v) is str and v for v in arg.values()),
+                  "Use one commit and one new preedit")
+            value = arg["commit"] + arg["preedit"]
+        else:
+            value = arg
+        check(type(value) is str and len(value) <= 512 and (value or op == "preedit")
+              and value.isprintable(), "Use a short single line of synthetic text")
     elif op == "resize":
         size(arg)
     elif op == "wait":

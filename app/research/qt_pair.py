@@ -12,7 +12,7 @@ from PySide6.QtQuick import QQuickWindow, QSGRendererInterface
 from PySide6.QtTest import QTest
 
 from lab import ROOT, check
-from research.qt_input import KEYS, size, validate
+from research.qt_input import IME_ACTIONS, KEYS, size, validate
 from research.quick import application, load_engine
 
 
@@ -191,11 +191,16 @@ class Pair:
         focus = QGuiApplication.focusObject()
         return bool(focus and hasattr(focus, "inputMethodQuery") and focus.inputMethodQuery(Qt.ImEnabled))
 
-    def _input(self, value, composing=False):
+    def _input(self, op, arg):
         check(self.accepts_text(), "Focus an input first")
-        event = QInputMethodEvent(value if composing else "", [])
-        if not composing:
-            event.setCommitString(value)
+        if op == "compose":
+            # No event loop or moment with an empty preedit between the two.
+            commit, preedit = arg["commit"], arg["preedit"]
+        else:
+            commit, preedit = (arg, "") if op == "text" else ("", arg)
+        event = QInputMethodEvent(preedit, [])
+        if commit:
+            event.setCommitString(commit)
         QGuiApplication.sendEvent(self.editor, event)
         check(event.isAccepted(), "Input event was ignored")
 
@@ -218,8 +223,8 @@ class Pair:
                 self._point(arg, op == "click")
             elif op == "key":
                 self._key(arg)
-            elif op in ("text", "preedit"):
-                self._input(arg, op == "preedit")
+            elif op in IME_ACTIONS:
+                self._input(op, arg)
             elif op == "resize":
                 self.editor.resize(*arg)
             wait(ms)

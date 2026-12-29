@@ -44,13 +44,22 @@ class ReviewerTests(unittest.TestCase):
     def test_input_and_paths(self):
         self.assertEqual(parse_action("click", ["42", "100"]), {"click": [42, 100]})
         self.assertEqual(parse_action("preedit", [""]), {"preedit": ""})
-        for op, args in (("click", ["1"]), ("wait", ["x"]), ("start", ["x"])):
+        self.assertEqual(parse_action("compose", ["한", "ㅂ"]),
+                         {"compose": {"commit": "한", "preedit": "ㅂ"}})
+        for op, args in (("click", ["1"]), ("wait", ["x"]), ("start", ["x"]),
+                         ("compose", ["한"]), ("compose", ["한", "ㅂ", "빛"])):
             with self.assertRaises(ValueError):
                 parse_action(op, args)
         for action in ({"move": [5, 500]}, {"click": [-1, 9]}, {"click": [True, 9]},
                        {"preedit": "a\n"}, {"key": "ALT+F4"}, {"text": ""}, {"wait": 0}):
             with self.assertRaises(ValueError):
                 validate(action, [920, 500])
+        for arg in (None, "한", ["한", "ㅂ"], {"commit": "한"}, {"preedit": "ㅂ"},
+                    {"commit": "", "preedit": "ㅂ"}, {"commit": "한", "preedit": ""},
+                    {"commit": True, "preedit": "ㅂ"}, {"commit": "한", "preedit": "ㅂ\n"},
+                    {"commit": "한" * 512, "preedit": "ㅂ"}, {"commit": "한", "preedit": "ㅂ", "x": 1}):
+            with self.subTest(arg=arg), self.assertRaises(ValueError):
+                validate({"compose": arg}, [920, 500])
         for started, action, why in [(True, "start", ""), (False, "finish", "done"),
                                       (False, "start", "go"), (True, {"click": [1, 2]}, " "),
                                       (True, {"resize": [300, 200]}, "resize")]:
@@ -71,7 +80,7 @@ class ReviewerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             inspect(self.left)
 
-    def exercise(self, folder, trials):
+    def exercise(self, folder, trials, *, no_target=()):
         with socket.socket(socket.AF_UNIX) as listener, ThreadPoolExecutor(max_workers=1) as pool:
             listener.bind(address(folder))
             listener.listen(1)
@@ -87,14 +96,25 @@ class ReviewerTests(unittest.TestCase):
                         request(folder, "start")
                     with self.assertRaises(ValueError):
                         request(folder, {"key": "F8"}, "")
-                    for action, why in actions:
+                    for step, (action, why) in enumerate(actions, 1):
                         reply = request(folder, action, why)
-                        if "text" in action:
-                            self.assertIn("전달할 곳", reply)
+                        self.assertEqual("전달할 곳" in reply, (v, step) in no_target)
                     request(folder, "finish", f"{v}번째 관찰")
                 serve.result(timeout=15)
             finally:
                 listener.shutdown(socket.SHUT_RDWR)
+
+    def test_combined_input_needs_a_text_target(self):
+        self.deal()
+        action = parse_action("compose", ["한", "ㅂ"])
+        self.exercise(self.left, [[(action, "입력칸 찾기")],
+                                  [({"click": [585, 55]}, "입력칸 선택"),
+                                   (action, "한을 넣고 다음 음절 시작"),
+                                   ({"text": "빛"}, "나머지 확정")]], no_target={(1, 1)})
+        _, uses, _ = inspect(self.left)
+        self.assertEqual([u["compose"] for u in uses], [1, 1])
+        self.assertEqual([u.get("controls", 0) for u in uses], [0, 3])
+        self.assertEqual([u.get("noInputTarget", 0) for u in uses], [1, 0])
 
     def test_revisit_only_after_both_uses(self):
         from research.qt_revisit import examine, reply, show
@@ -153,7 +173,8 @@ class ReviewerTests(unittest.TestCase):
 
     def test_no_action_is_not_a_use_preference(self):
         self.deal()
-        self.exercise(self.left, [[], [({"wait": 5}, "기다리기"), ({"text": "비"}, "비를 쓴다")]])
+        self.exercise(self.left, [[], [({"wait": 5}, "기다리기"), ({"text": "비"}, "비를 쓴다")]],
+                      no_target={(2, 2)})
         with self.assertRaises(ValueError):
             prefer(self.left, "first", "조작 없이 고르기")
         prefer(self.left, "unknown", "둘 다 조작하지 못했다.")
@@ -179,7 +200,7 @@ class ReviewerTests(unittest.TestCase):
                    ({"key": "F8"}, "오른다")]
 
         def use(folder, choice):
-            self.exercise(folder, [actions, actions])
+            self.exercise(folder, [actions, actions], no_target={(1, 1), (2, 1)})
             prefer(folder, choice, "표시가 잘 보인다")
 
         with ThreadPoolExecutor(max_workers=2) as group:

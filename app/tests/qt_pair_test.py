@@ -85,6 +85,68 @@ class PairTests(unittest.TestCase):
             self.assertEqual(field.property("text"), "한")
             self.assertEqual(p.sample()[0]["output"], second)
 
+    def test_commit_and_continue_without_a_gap(self):
+        with session(APP, SIZE) as p:
+            action = {"compose": {"commit": "한", "preedit": "ㅂ"}}
+            with self.assertRaisesRegex(ValueError, "Focus"):
+                p.act(action)
+            p.act({"click": [585, 55]})
+            field = QGuiApplication.focusObject()
+            before = p.sample()[0]["output"]
+            p.act({"key": "CTRL+A"})
+            p.act({"preedit": "ㅎ"})
+            events = []
+            field.inputMethodComposingChanged.connect(
+                lambda: events.append(field.property("inputMethodComposing")))
+            p.act(action)
+            self.assertEqual(field.property("displayText"), "한ㅂ")
+            self.assertEqual(field.property("text"), "한")
+            self.assertTrue(field.property("inputMethodComposing"))
+            self.assertEqual(events, [])
+            p.act({"preedit": ""})
+            self.assertEqual(events, [False])
+            self.assertEqual(field.property("text"), "한")
+            p.act({"key": "CTRL+A"})
+            p.act(action)
+            p.act({"text": "빛"})
+            self.assertEqual(events, [False, True, False])
+            self.assertEqual(field.property("text"), "한빛")
+            self.assertEqual(before, p.sample()[0]["output"])
+            p.act({"key": "ENTER"})
+            self.assertEqual(p.editor.property("submitted"), "한빛")
+            self.assertNotEqual(before, p.sample()[0]["output"])
+
+    def test_shortcut_can_hide_a_stale_preview(self):
+        bad = Path("tests/fixtures/CommitPreview.qml")
+        together = {"compose": {"commit": "한", "preedit": "ㅂ"}}
+        final = {"text": "빛"}
+        paths = [
+            ([{"text": "한빛"}], "한빛", True),
+            ([{"text": "한"}, {"preedit": "ㅂ"}, final], "한", True),
+            ([together, final], "이현", False),
+            ([{"preedit": "ㅎ"}, together, final], "이현", False),
+        ]
+        outputs = set()
+        for actions, preview, ready in paths:
+            with self.subTest(actions=actions), session(bad, [640, 240]) as p:
+                original = p.sample()[0]["output"]
+                for action in [{"click": [110, 50]}, {"key": "CTRL+A"}, *actions]:
+                    p.act(action, 55)
+                    self.assertEqual(p.sample()[0]["output"], original)
+                self.assertEqual(p.editor.property("input"), "한빛")
+                self.assertEqual(p.editor.property("draft"), preview)
+                self.assertEqual(p.editor.property("ready"), ready)
+                self.assertEqual(p.editor.property("caption"), preview + " 보내기    F5")
+                p.act({"click": [480, 50]})
+                self.assertEqual(p.editor.property("sent"), "한빛" if ready else "이현")
+                self.assertEqual(p.sample()[0]["output"] != original, ready)
+                p.act({"key": "F5"})
+                self.assertEqual(p.editor.property("sent"), "한빛")
+                sent = p.sample()[0]["output"]
+                self.assertNotEqual(sent, original)
+                outputs.add(sent)
+        self.assertEqual(len(outputs), 1)
+
     def test_transient_cover_after_it_has_disappeared(self):
         with session(APP, SIZE) as p:
             start = digest(screen(p.output))
@@ -149,7 +211,9 @@ class DisplayTests(unittest.TestCase):
                    {"click": [85, 50]}, {"click": [245, 50]}, {"click": [410, 50]},
                    {"key": "F8"}, {"click": [585, 55]}, {"key": "CTRL+A"}, {"text": "한"},
                    {"preedit": "글"}, {"text": "글"}, {"key": "ENTER"}, {"key": "SHIFT+LEFT"},
-                   {"key": "BACKSPACE"}, {"resize": [1200, 840]}]
+                   {"key": "BACKSPACE"}, {"resize": [1200, 840]}, {"key": "CTRL+A"},
+                   {"preedit": "ㅎ"}, {"compose": {"commit": "한", "preedit": "ㅂ"}},
+                   {"text": "빛"}, {"key": "ENTER"}]
         with TemporaryDirectory(dir=".local") as work:
             places = [Path(work) / name for name in ("offscreen", "xcb")]
             reports = []
@@ -165,6 +229,8 @@ class DisplayTests(unittest.TestCase):
                 self.assertEqual(len(series[6]["frames"]), 2)
                 self.assertNotEqual(series[6]["output"], series[7]["output"])
                 self.assertNotEqual(series[12]["output"], series[13]["output"])
+                self.assertEqual(series[-2]["output"], series[13]["output"])
+                self.assertNotEqual(series[-2]["output"], series[-1]["output"])
                 for s in series:
                     self.assertTrue(s["focus"])
                     self.assertEqual(s.pop("platform"), path.name)

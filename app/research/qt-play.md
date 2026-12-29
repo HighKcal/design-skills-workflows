@@ -30,7 +30,7 @@ python3 -B -m research.qt_play wait .local/iris 500 --why '잠깐 뜬 안내가 
 python3 -B -m research.qt_play finish .local/iris --why '어디서 어떤 결과를 확인했고 무엇을 끝내지 못했는지 적는다'
 ```
 
-- `editor`가 진행용, `output`이 관객용이다. 입력은 진행 창에만 준다. `move x y`는 마우스 이동이다. `key`는 대문자 한 글자, 숫자, F1~F12, ENTER, ESC, SPACE, TAB, LEFT, RIGHT, UP, DOWN, HOME, END, PAGEUP, PAGEDOWN, BACKSPACE, DELETE와 Ctrl·Shift 조합을 받는다. 예를 들어 `CTRL+SHIFT+LEFT`다. 한글은 입력 중인 칸에 `text '확정할 글'`을 쓴다. `preedit '조합 중인 글'`과 `preedit ''`는 합성 조합과 해제다.
+- `editor`가 진행용, `output`이 관객용이다. 입력은 진행 창에만 준다. `move x y`는 마우스 이동이다. `key`는 대문자 한 글자, 숫자, F1~F12, ENTER, ESC, SPACE, TAB, LEFT, RIGHT, UP, DOWN, HOME, END, PAGEUP, PAGEDOWN, BACKSPACE, DELETE와 Ctrl·Shift 조합을 받는다. 예를 들어 `CTRL+SHIFT+LEFT`다. 한글은 입력 중인 칸에 `text '확정할 글'`을 쓴다. `preedit '조합 중인 글'`과 `preedit ''`는 합성 조합과 해제다. `compose '한' 'ㅂ'`은 같은 입력기 이벤트로 앞 글자를 확정하고 다음 글자를 조합한다. 두 문자열은 둘 다 필요하다. 왜 따로 시험하는지는 [입력 경로 대조](qt-windows.md#한-음절을-넣으면서-다음-글자를-시작할-때)를 참고한다.
 - `직전 변화`는 의도를 적은 다음, 입력을 실제로 보내기 직전에 그림이 바뀌어 있던 경우다. 이 그림은 입력 뒤에야 보인다. `관찰`은 해당 입력 뒤의 결과다. 편집창과 무대의 변화를 구별한다.
 - `finish` 다음에는 `start`로 다른 안을 열어 같은 일을 한다. 두 번의 `finish` 뒤에만 `python3 -B -m research.qt_play prefer .local/iris first --why '선택한 근거와 비용'`처럼 선택한다. `first`, `second`, `tie`, `unknown` 중 하나다. 한쪽에서 실질적인 입력을 전혀 보내지 못했으면 그 이유를 적고 `unknown`을 쓴다.
 
