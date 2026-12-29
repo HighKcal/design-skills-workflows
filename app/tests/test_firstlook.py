@@ -1,4 +1,5 @@
 from itertools import product
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -78,6 +79,161 @@ class FirstLookTests(unittest.TestCase):
             self.assertEqual(look.note(folder, 2, "근거"), "03.png")
             self.assertEqual(look.note(folder, 3, "근거"), "04.png\n" + goal)
             self.assertNotIn(goal, look.note(folder, 4, "근거"))
+
+    def prepare_early(self, readers=None):
+        with patch.object(look.secrets, "choice", return_value="BA"):
+            look.prepare(self.pair, *(readers or self.readers), self.views,
+                         goal="어디를 누를까?", choose_before_goal=True)
+
+    def finish_early(self, readers=None):
+        for folder, choice in zip(readers or self.readers, ("second", "first")):
+            look.note(folder, 1, "하나")
+            look.note(folder, 2, "둘")
+            look.prefer(folder, choice, "첫인상")
+            look.note(folder, 3, "단서")
+            look.note(folder, 4, "예측")
+
+    def test_task_after_preference_releases_two_openings_before_any_question(self):
+        self.prepare_early()
+        for folder, order in zip(self.readers, ("BA", "AB")):
+            answers = ["02.png", "두 첫 화면을 비교해 선택하고 근거를 기록하세요.",
+                       "04.png\n어디를 누를까?", "후속 관찰이 끝났습니다."]
+            for i, side in enumerate(order * 2, 1):
+                source = self.pair / side / self.views[(i-1) // 2]
+                self.assertEqual((folder / f"{i:02}.png").read_bytes(), source.read_bytes())
+                self.assertEqual(look.note(folder, i, "단서"), answers[i - 1])
+                if i == 2:
+                    self.assertFalse((folder / "03.png").exists())
+                    with self.assertRaises(ValueError):
+                        look.note(folder, 3, "선택 전에 과제 수행")
+                    self.assertEqual(look.prefer(folder, "second", "관찰"), "03.png\n어디를 누를까?")
+                    self.assertFalse((folder / "04.png").exists())
+                    with self.assertRaises(ValueError):
+                        look.prefer(folder, "first", "새 질문 뒤 변경")
+                if i == 3:
+                    with self.assertRaises(ValueError):
+                        look.compare(*self.readers)
+        self.assertIn("우세 미확인", look.compare(*self.readers))
+
+    def test_preference_requires_assigned_goal_and_no_revisit(self):
+        for opts in ({}, {"goal": ""}, {"goal": "과제", "revisit": "reverse"}):
+            with self.assertRaises(ValueError):
+                look.prepare(self.pair, *self.readers, self.views, choose_before_goal=True, **opts)
+        self.prepare_early()
+        a, b = self.readers
+        for folder in self.readers:
+            look.note(folder, 1, "하나")
+            with self.assertRaises(ValueError):
+                look.prefer(folder, "first", "시기상조")
+            look.note(folder, 2, "둘")
+        (a / "03.png").write_bytes((look.private(a) / "03.png").read_bytes())
+        (b / "03.md").write_text("먼저 기록")
+        for folder in self.readers:
+            with self.assertRaises(ValueError):
+                look.prefer(folder, "first", "미리 본 경우")
+
+    def test_interrupted_release_preserves_choice_and_recovers_only_the_unanswered_task(self):
+        self.prepare_early()
+        for folder, gap in zip(self.readers, (3, 4)):
+            look.note(folder, 1, "앞")
+            look.note(folder, 2, "뒤")
+            with self.assertRaises(ValueError):
+                look.resume(folder)
+            if gap == 4:
+                look.prefer(folder, "tie", "두 인상")
+            with patch.object(look, "expose", side_effect=OSError("interrupted")):
+                with self.assertRaises(OSError):
+                    if gap == 3:
+                        look.prefer(folder, "tie", "두 인상")
+                    else:
+                        look.note(folder, 3, "한 번 누르면")
+            with self.assertRaises(ValueError):
+                look.note(folder, gap, "아직 열리지 않음")
+            with self.assertRaises(ValueError):
+                look.compare(*self.readers)
+            with self.assertRaises(ValueError):
+                look.prefer(folder, "second", "다시 선택")
+            expected = f"{gap:02}.png\n어디를 누를까?"
+            self.assertEqual(look.resume(folder), expected)
+            with patch.object(look, "keep", side_effect=AssertionError("would overwrite")):
+                self.assertEqual(look.resume(folder), expected)
+            self.assertEqual((folder / "preference.md").read_text(), "tie\n두 인상\n")
+            for n in range(gap, 5):
+                look.note(folder, n, "예측")
+            with self.assertRaises(ValueError):
+                look.resume(folder)
+        self.assertIn("동률", look.compare(*self.readers))
+
+    def test_resume_does_not_rebuild_changed_or_answered_material(self):
+        self.prepare_early()
+        a, b = self.readers
+        for folder in self.readers:
+            look.note(folder, 1, "하나")
+            look.note(folder, 2, "둘")
+            look.prefer(folder, "first", "선택")
+        (a / "03.png").unlink()
+        (a / "03.png").write_bytes(b"wrong")
+        look.note(b, 3, "답함")
+        (b / "03.png").unlink()
+        for folder in self.readers:
+            with self.assertRaises(ValueError):
+                look.resume(folder)
+        self.assertFalse((b / "03.png").exists())
+
+    def test_only_preference_material_can_break_pixel_equality(self):
+        with Image.open(self.pair / "A" / self.views[0]) as image:
+            image.save(self.pair / "B" / self.views[0], dpi=(240, 240))
+        later = self.fresh_readers()
+        self.prepare_early(later)
+        self.finish_early(later)
+        self.assertIn("두 자료 동일 • 우세 미확인", look.compare(*later))
+        with patch.object(look.secrets, "choice", return_value="BA"):
+            look.prepare(self.pair, *self.readers, self.views, goal="어디를 누를까?")
+        self.assertIn("A 선호 일치", self.complete("second", "first"))
+
+    def test_opening_notes_preference_and_task_must_still_match(self):
+        self.prepare_early()
+        self.finish_early()
+        self.assertIn("A 선호 일치", look.compare(*self.readers))
+        a, b = self.readers
+        for path in [a / "01.md", a / "02.md", b / "preference.md", b / "04.png",
+                     look.private(a) / "key.json"]:
+            original = path.read_bytes()
+            path.unlink()
+            path.write_bytes(original + b" ")
+            with self.assertRaises(ValueError):
+                look.compare(*self.readers)
+            path.unlink()
+            path.write_bytes(original)
+
+    def test_different_followups_cannot_be_used_in_one_pair_or_two_repeats(self):
+        self.prepare_early()
+        one, two = self.fresh_readers(), self.fresh_readers()
+        self.prepare_early(one)
+        Image.new("RGB", (3, 4), "red").save(self.pair / "A" / self.views[1])
+        self.prepare_early(two)
+        for readers in (self.readers, one, two):
+            self.finish_early(readers)
+        self.assertEqual(positions.inspect(*self.readers, *one)[0], "AAAA")
+        with self.assertRaises(ValueError):
+            positions.inspect(*self.readers, *two)
+        a, b = self.readers
+        # Keep the same group and valid submissions, but misassign the last two views.
+        key = look.private(b) / "key.json"
+        info, _, _ = look.progress(b)
+        info["later"].reverse()
+        key.unlink()
+        key.write_text(json.dumps(info))
+        for i in (3, 4):
+            path = b / f"{i:02}.png"
+            path.unlink()
+            path.write_bytes((a / path.name).read_bytes())
+        saved = look.private(b) / "decision.json"
+        saved.unlink()
+        saved.write_bytes(look.decision(b))
+        self.assertEqual(look.progress(b)[1], 4)
+        with self.assertRaises(ValueError):
+            look.compare(a, b)
 
     def test_read_again_after_both_notes(self):
         with patch.object(look.secrets, "choice", return_value="AB"):
@@ -199,13 +355,17 @@ class FirstLookTests(unittest.TestCase):
             self.deal()
         self.assertFalse(any(p.exists() for p in self.readers))
 
-    def trial(self, order, tags, replay=None, mistake=False):
+    def fresh_readers(self):
         names = []
         self.round += 1
         for suffix in ("i", "j"):
             folder = look.LOCAL / (self.work.name + str(self.round) + suffix)
             names.append(folder)
             self.addCleanup(self.discard, folder)
+        return names
+
+    def trial(self, order, tags, replay=None, mistake=False):
+        names = self.fresh_readers()
         with patch.object(look.secrets, "choice", return_value=order):
             look.prepare(self.pair, *names, self.views[:1], revisit=replay)
         for i, (folder, tag) in enumerate(zip(names, tags)):

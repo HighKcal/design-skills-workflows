@@ -49,7 +49,8 @@ def private(folder: Path) -> Path:
     return dest
 
 
-def prepare(pair: Path, left: Path, right: Path, views: list[str], *, goal=None, revisit=None):
+def prepare(pair: Path, left: Path, right: Path, views: list[str], *,
+            goal=None, revisit=None, choose_before_goal=False):
     """Supply matched paths below pair/A and pair/B. Include no subsequent outcomes."""
     pair = pair.absolute()
     check(pair.resolve() == pair and (LOCAL in pair.parents or
@@ -64,6 +65,7 @@ def prepare(pair: Path, left: Path, right: Path, views: list[str], *, goal=None,
               "재제시는 과제 없이 한 안에 한 장씩 필요합니다.")
     if goal is not None:
         check(len(views) == 2 and goal.strip(), "다음 장의 질문에는 안별로 두 장이 필요합니다.")
+    check(not choose_before_goal or goal is not None, "후속 질문을 지정하세요.")
     data = {"A": [], "B": []}
     for name in views:
         check(re.fullmatch(r"(?:[-_A-Za-z0-9]+/)*[-_A-Za-z0-9]+\.png", name), "상대 PNG 경로 확인")
@@ -80,7 +82,13 @@ def prepare(pair: Path, left: Path, right: Path, views: list[str], *, goal=None,
         cache = private(folder)
         cache.mkdir(parents=True)
         frames = data[assignment[0]] + data[assignment[1]]
+        if choose_before_goal:
+            frames = frames[::2] + frames[1::2]
         info = {"group": group, "order": assignment, "frames": list(map(stamp, frames))}
+        if choose_before_goal:
+            # Later stimuli belong to the assignment but not the comparison.
+            info["later"] = info["frames"][2:]
+            info["frames"] = info["frames"][:2]
         if revisit is not None:
             info["revisit"] = revisit
         if goal is not None:
@@ -92,29 +100,47 @@ def prepare(pair: Path, left: Path, right: Path, views: list[str], *, goal=None,
         expose(folder, 1, info)
 
 
+def decision(folder: Path):
+    """Record what was already known and submitted before releasing the task."""
+    inputs = [private(folder) / "key.json", folder / "01.md", folder / "02.md", folder / "preference.md"]
+    return json.dumps([stamp(p.read_bytes()) for p in inputs]).encode()
+
+
 def expose(folder, number, info):
     name = f"{number:02}.png"
     path = private(folder) / name
     check(path.resolve() == path, "보관한 장면 경로 확인")
     data = path.read_bytes()
-    check(stamp(data) == info["frames"][number-1], "보관한 장면이 바뀌었습니다.")
+    assigned = info["frames"] + info.get("later", [])
+    check(stamp(data) == assigned[number-1], "보관한 장면이 바뀌었습니다.")
     keep(folder / name, data)
-    if "goal" in info and number in (2, 4):
+    questions = (3, 4) if "later" in info else (2, 4)
+    if "goal" in info and number in questions:
         return name + "\n" + info["goal"]
     return name
 
 
-def progress(folder: Path):
+def progress(folder: Path, *, missing_task=False):
     key = private(folder) / "key.json"
     check(key.resolve() == key, "배정 파일 확인")
     info = json.loads(key.read_text())
     frames = info["frames"]
     check(info["order"] in ("AB", "BA") and frames and len(frames) % 2 == 0, "배정 정보 확인")
+    if "later" in info:
+        check(len(frames) == len(info["later"]) == 2 and info.get("goal") and "revisit" not in info,
+              "선택 뒤 과제 배정 확인")
     files = {p.name: p for p in folder.iterdir()}
     check(all(p.is_file() and not p.is_symlink() for p in files.values()), "일반 파일만 허용합니다.")
+    if "later" in info:
+        saved = private(folder) / "decision.json"
+        check(saved.resolve() == saved and saved.is_file() == ("preference.md" in files),
+              "과제 전 선택 기록 확인")
     count = 0
-    for i, digest in enumerate(frames, 1):
+    visible = frames + info.get("later", []) if "preference.md" in files else frames
+    for i, digest in enumerate(visible, 1):
         image = files.pop(f"{i:02}.png", None)
+        if missing_task and not image and i > len(frames):
+            break
         check(image and stamp(image.read_bytes()) == digest, "장면 누락 또는 변경")
         note = files.pop(f"{i:02}.md", None)
         if not note:
@@ -128,9 +154,12 @@ def progress(folder: Path):
             replay = files.pop(f"{i:02}.png", None)
             check(replay and stamp(replay.read_bytes()) == digest, "다시 보는 장면 누락 또는 변경")
     selected = None
-    if count == len(frames) and "preference.md" in files:
+    if count >= len(frames) and "preference.md" in files:
         selected, _, reason = files.pop("preference.md").read_text().partition("\n")
         check(selected in CHOICES and reason.strip(), "비교 근거 확인")
+        if "later" in info:
+            check(saved.read_bytes() == decision(folder),
+                  "과제 전 관찰·선택 또는 배정 변경")
         if "revisit" in info:
             match, _, body = reason.partition("\n")
             check(match in ("03", "04", "unknown") and body.strip(), "두 장의 대응과 비교 근거 확인")
@@ -140,11 +169,15 @@ def progress(folder: Path):
 
 
 def note(folder: Path, number: int, text: str):
-    info, count, _ = progress(folder)
-    total = len(info["frames"])
+    info, count, choice = progress(folder)
+    total = len(info["frames"]) + (len(info.get("later", [])) if choice else 0)
     check(text.strip() and number == count + 1 <= total, "현재 장면의 관찰이 필요합니다.")
     keep(folder / f"{number:02}.md", (text.strip() + "\n").encode())
     if number == total:
+        if "later" in info:
+            if choice:
+                return "후속 관찰이 끝났습니다."
+            return "두 첫 화면을 비교해 선택하고 근거를 기록하세요."
         if "revisit" in info:
             order = (1, 2) if info["revisit"] == "same" else (2, 1)
             for target, source in enumerate(order, 3):
@@ -166,6 +199,19 @@ def prefer(folder: Path, tag: str, text: str, *, first_again=None):
     else:
         check(first_again is None, "재제시가 없는 검토입니다.")
     keep(folder / "preference.md", (tag + "\n" + text.strip() + "\n").encode())
+    if "later" in info:
+        keep(private(folder) / "decision.json", decision(folder))
+        return expose(folder, 3, info)
+
+
+def resume(folder: Path):
+    """Recover only the unanswered task after a saved choice and interrupted release."""
+    info, count, choice = progress(folder, missing_task=True)
+    check(choice and "later" in info and count in (2, 3), "선택 뒤 미완료 과제만 이어갈 수 있습니다.")
+    name = f"{count+1:02}.png"
+    if (folder / name).exists():
+        return name + "\n" + info["goal"]
+    return expose(folder, count + 1, info)
 
 
 def same_pixels(folder: Path, index: int, offset: int):
@@ -178,8 +224,9 @@ def same_pixels(folder: Path, index: int, offset: int):
 def paired(left: Path, right: Path):
     records = []
     for folder in (left, right):
-        info, _, selected = progress(folder)
-        check(selected, "둘 다 독립 비교를 마친 뒤에 대조하세요.")
+        info, count, selected = progress(folder)
+        check(selected and count == len(info["frames"]) + len(info.get("later", [])),
+              "둘 다 독립 비교와 관찰을 마친 뒤에 대조하세요.")
         order = info["order"]
         mapped = {"first": order[0], "second": order[1]}.get(selected, selected)
         if not info.get("matched", True):
@@ -189,6 +236,7 @@ def paired(left: Path, right: Path):
     half = len(x["frames"]) // 2
     check(x["group"] == y["group"] and x["order"] == y["order"][::-1] and
           x.get("goal") == y.get("goal") and x.get("revisit") == y.get("revisit") and
+          x.get("later", [])[::-1] == y.get("later", []) and
           x["frames"][half:] + x["frames"][:half] == y["frames"], "같은 쌍의 반대 순서가 필요합니다.")
     return records, all(same_pixels(left, i, half) for i in range(1, half + 1))
 
@@ -204,7 +252,7 @@ def compare(left: Path, right: Path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest="action", required=True)
-    for action in ("prepare", "note", "prefer", "compare"):
+    for action in ("prepare", "note", "prefer", "resume", "compare"):
         sub = subs.add_parser(action)
         if action == "prepare":
             sub.add_argument("pair", type=Path)
@@ -214,6 +262,8 @@ def main():
         if action == "prepare":
             sub.add_argument("views", nargs="+")
             sub.add_argument("--goal", help="Delay this question until the second of two views per design")
+            sub.add_argument("--choose-before-goal", action="store_true",
+                             help="Compare both opening images before releasing either task view or question")
             sub.add_argument("--revisit", choices=("same", "reverse"),
                              help="Show both opening images once more after the independent notes")
         elif action == "note":
@@ -224,11 +274,16 @@ def main():
     args = parser.parse_args()
     try:
         if args.action == "prepare":
-            prepare(args.pair, args.folder, args.other, args.views, goal=args.goal, revisit=args.revisit)
+            prepare(args.pair, args.folder, args.other, args.views, goal=args.goal,
+                    revisit=args.revisit, choose_before_goal=args.choose_before_goal)
         elif args.action == "note":
             print(note(args.folder, args.number, sys.stdin.read()))
         elif args.action == "prefer":
-            prefer(args.folder, args.tag, sys.stdin.read(), first_again=args.first_again)
+            released = prefer(args.folder, args.tag, sys.stdin.read(), first_again=args.first_again)
+            if released:
+                print(released)
+        elif args.action == "resume":
+            print(resume(args.folder))
         else:
             print(compare(args.folder, args.other))
     except (OSError, ValueError, KeyError) as error:

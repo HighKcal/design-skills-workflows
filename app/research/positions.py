@@ -38,7 +38,8 @@ def inspect(left, right, other_left, other_right):
         trials.append(sorted(records, key=lambda item: item[0]["order"]))
     x, y = (trial[0][0] for trial in trials)
     check(x["group"] != y["group"] and x["frames"] == y["frames"]
-          and x.get("goal") == y.get("goal"), "독립 배정과 동일 자료·목표 확인")
+          and x.get("later") == y.get("later") and x.get("goal") == y.get("goal"),
+          "독립 배정과 동일 자료·목표 확인")
     modes = (x.get("revisit"), y.get("revisit"))
     check(modes in ((None, None), ("same", "reverse")), "두 반복 또는 정방향·역방향 재제시 순으로 입력")
     codes = {"A": "A", "B": "B", "tie": "=", "unknown": "?"}
