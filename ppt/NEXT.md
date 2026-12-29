@@ -2,11 +2,11 @@
 
 작업 범위는 `ppt/`다. 재개 시 루트 AGENTS.md와 PPT_Design_Workflow.txt를 읽고 담당 변경·마지막 회차의 실제 파일·`python3 lab.py status`를 대조한다. 다른 담당자의 파일은 건드리지 않는다. 연구 절차와 제작용 스킬을 구분한다.
 
-## Chime 완료 · 0038 종료 · 배포 0002
+## 〈날개 사이〉 두 편 완료 · 0038 종료 · 배포 0002
 
-[영문 4장과 5장](examples/chime/README.md) · [시안과 비교](examples/chime/studio.md) · [최근 회차](runs/0038/decision.md) · [채택 스킬](exports/0002/SKILL.md) · [43개 주제 100개 PPTX](gallery/README.md)
+[과학관 공연 두 편](examples/wings/README.md) · [정답을 건네던 손](examples/wings/studio.md) · [최근 회차](runs/0038/decision.md) · [채택 스킬](exports/0002/SKILL.md) · [44개 주제 102개 PPTX](gallery/README.md)
 
-다음은 [〈날개 사이〉](research/series12/whales/brief/request.md)를 작품으로 다시 편집한다. [0035](runs/0035/decision.md)의 오답이 사라지지 않는 순간, [0036](runs/0036/decision.md)의 277일이 주는 여운을 본다. 연구 사진 한 장은 296 × 114다. 이 작은 크기로도 무대에서 보고 싶은 장면을 만들고, 답을 보기 전과 후에 각각 무엇을 알았는지 대조한다. 연구 사진의 무늬를 바꾸지 않는다.
+다음은 시연 자료다. 하나의 제품을 보고 **사람이 어디를 만지고 어떤 순서로 쓸지** 짐작하는 장면과 그 결과가 보이는 장면을 조사한다. 같은 사진 안에서 가까이 보이는 것과 조작한 다음에 새로 생기는 것을 구별한다. 앞서 만든 [시장 무대](examples/market/studio.md)는 연구용이다. 다음 비교는 새로운 과제로 준비한다.
 
 ```bash
 source tools/runtime.sh
@@ -15,7 +15,7 @@ python3 lab.py status
 python3 tools/audit_run.py 0038
 ```
 
-다른 환경은 [서체 구성](research/series12/README.md#재현)부터 확인한다. 이 기기에서 원래 상영은 `.work/estuary/file/`, Chime 관람은 `.work/chime/{choice,next,release}`다. 다음 제품 시연 비교는 `.work/market/study.md`와 iOS 14 지도·HoloStudio의 제작 과정 조사에서 출발한다. 기준과 후보, 첫 관람에서 틀릴 수 있는 지점과 선택 방법을 먼저 정한다.
+이 기기에서는 `.work/wings/verify/`에 공개 파일 두 판과 대안 둘, `.work/wings/{reading,new,afloat,stage}/`에 관람 기록이 있다. 다른 환경은 [공연 제작](examples/wings/studio.md#다시-만드는-방법)과 [공통 환경](research/calibration.md)부터 읽는다. 맥월드·29CM·갤럭시와 독립 조사한 닌텐도·시트 접기·공개 제작 스킬의 메모는 `.work/market/` 아래 study.md, reveal-joy.md, manual/result.md, product-skill.md다. 원문과 교차 검증하고 iOS 14 지도와 HoloStudio 제작 과정도 함께 본다. R13은 아직 시작하지 않았다. 편집용 12차 후보는 보류됐으니 새 비교는 0002와 새 가설로 다시 설계한다.
 
 ## 환경과 진행 기록
 
@@ -100,6 +100,10 @@ python3 tools/audit_run.py 0038
 
 2026-12-29. 그림 7장으로 1분 시연 8장과 세로 포스터 3종을 제작했다. 처음 네 명 모두 주머니가 고리에 걸리는 부분을 동료에게 권했다. 셋은 꺼낸 뒤에도 둥근 주머니에 의문을 품어 빈 안감을 보여 줬다. 새로 두 명이 시연을, 세 명이 포스터를, 네 명이 이름 배치를 봤다. 모두 독립 AI다. 11장 전체 재개봉·문구 수정·내장 원본에서 재제작·출력 대조, 비교한 가로판 네 벌의 화면 재현과 목록 98개 확인.
 
-### [Chime · 빛을 줄여 남는 양을 보였다](examples/chime/studio.md)
+### [Chime · 빛을 줄여 남는 양을 보였다](examples/chime/studio.md) · `f1a4269`
 
 2026-12-29. 가상 발주 결재 4장과 회의 5장. 열한 조각을 붙여 5,184칸의 한 귀퉁이에 놓았다. 세 안을 처음 본 독립 AI 여섯 명 모두 한 개 차이로 더 싼 주문이 바뀌는 문제를 맞혔다. 두 안을 고친 뒤 새로 본 네 명 모두 연출은 다섯 장, 이사에게 보낼 안은 네 장을 골랐다. 결재본 제목에 규격을 붙인 뒤 독립 관람 두 번 더. 공개본 9장과 초기 비교안 4장 재제작·화면 대조, 사본 표와 본문 편집, 설명과 원본 그림·서체 및 목록 100개 확인. 전체 재저장 시험본은 그림 설명을 잃어 제외했다.
+
+### [〈날개 사이〉와 〈그사이〉 · 두 손 사이에 등장한 새와 인화지](examples/wings/studio.md)
+
+2026-12-29. 실측 사진으로 2분 공연 7장씩. 같은 손이 처음에는 정답을, 나중에는 빈 종이를 내민다. 독립 AI 16명이 결말 위치·277일·퀴즈 연출을 네 번에 걸쳐 비교했다. 마지막 네 명은 연출에서 모두 손을, 사용은 손 셋과 첫 하늘 하나를 골랐다. 출발일을 묻는 대사가 효과에 섞여서 구분하는 절차를 추가했다. 대체 설명 48개, 사본 편집, 대안 포함 28장 재제작과 화면 대조 및 목록 102개 확인.
