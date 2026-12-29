@@ -30,7 +30,7 @@
 
 ## 넣을 그림과 버릴 것
 
-세 작품 모두 이 연구에서 직접 제작하고 공개한 자료다. 새 의뢰의 정답이나 권장 형식을 보여 주지 않는다. [시안용 짧은 글과 실제 그림](../draft/references/examples.md)은 승인 전까지 제작 시험에서만 쓴다.
+세 작품 모두 이 연구에서 직접 제작하고 공개한 자료다. 새 의뢰의 정답이나 권장 형식을 보여 주지 않는다. [시안용 짧은 글과 실제 그림](../runs/0031/frozen/draft/references/examples.md)은 승인 전까지 제작 시험에서만 쓴다.
 
 | [나란히](../examples/row/README.md) | [Coppia](../examples/coppia/README.md) | [Sole](../examples/sole/README.md) |
 | --- | --- | --- |

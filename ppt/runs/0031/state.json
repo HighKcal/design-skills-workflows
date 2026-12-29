@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0031",
+  "inputs": {
+    "brief": "2ac8dd68858fd9dbcb9d08764faa791d8446b8e83e89a31ff249a3505f4cfdc1",
+    "bench": "970077590e939705737372c25e563cf33a113cfe714e153d41233b7c935f39e9",
+    "draft": "868aecf325e38655089fcde7aea05b6da28cd25fb57cda8e4f4d4a607c9c770c",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-29T04:58:36.426274+00:00",
+  "preview": "439e94816623af28fdd54d893ae5dcfc44dd7992b43e16963f8f6ac53151e6b4",
+  "outputs": {
+    "after/out": "c47113c1ffaef37446bfc5634664228babd9e542d9310a444e90a731ae171ca9",
+    "after/views": "ba61912f3cdaad93c514e76063f3787d28b38d7ca7933db6f52ef7df241f15e7",
+    "before/out": "b6d55f8f95e04f8dfeebd5e57bf140adbc026bac63a4bbdfe32590072e788982",
+    "before/views": "3adebafde4ad0e0f119942bfdcecb6ac2f771b2a2b38d12ab7156f13d8901eb7",
+    "pair": "0984dd10f360b59eb5aff3c07d854e0e9f552f6500899005cc84a47a6dd9c734"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "d01deb4332978e006f6fd779fa0e1c835f8a1248a4e8918ff61c660794b559c3",
+  "decision": "hold",
+  "reason": "두 비교자가 독창성은 마주 오는 전조등으로, 상영은 실제 두 컷을 이어 본 안으로 골랐다 · runs/0031/decision.md",
+  "next": "같은 강연을 새 제작자 두 명으로 다시 시험한다.",
+  "ended": "2026-12-29T05:11:07.058329+00:00"
+}
