@@ -52,3 +52,130 @@ button,input{scroll-margin-block:12px}
   .actions{margin-top:16px}
   .actions .main{min-height:44px;padding:8px 18px;font-size:16px}
 }
+
+/* Use the paper's width in full-width glyph advances. Keep the decorations
+   in normal flow once the name and stamp can no longer share a row. */
+.card:has(> #back), .pair .back {container: paper / inline-size;font-size:11px}
+@container paper (width < 11ic) {
+  :is(.card > #back,.sheet) {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-rows:auto minmax(0,1fr) auto auto repeat(3,minmax(0,.52fr)) minmax(0,1fr) auto;
+    padding:5% 4%; gap:0; line-height:1.15;
+  }
+  :is(.card > #back,.sheet) svg {position:static;width:19cqw;height:auto;align-self:start}
+  :is(.card > #back,.sheet) .stamp {
+    position:static;line-height:1.1;padding:.33em .39em;
+    border-width:1.25cqw;justify-self:end;
+  }
+  :is(.card > #back,.sheet) .stamp+span {grid-area:3 / 1 / 4 / -1}
+  :is(.card > #back,.sheet) b {grid-area:4/1/5/-1;text-wrap:balance;line-height:1.16}
+  :is(.card > #back,.sheet) hr {grid-column:1/-1;margin:0;align-self:center}
+  :is(.card > #back,.sheet) hr:nth-of-type(1) {grid-row:5}
+  :is(.card > #back,.sheet) hr:nth-of-type(2) {grid-row:6}
+  :is(.card > #back,.sheet) hr:nth-of-type(3) {grid-row:7}
+  :is(.card > #back,.sheet) small {
+    position:static;grid-area:9 / 1 / 10 / -1;
+    text-wrap:balance;letter-spacing:.035em;line-height:1.02;
+  }
+}
+@container paper (width < 8.3ic) {
+  :is(.card > #back,.sheet) {padding:4.3% 3.6%}
+  :is(.card > #back,.sheet) hr:not(:first-of-type) {visibility:hidden}
+  :is(.card > #back,.sheet) hr:first-of-type {grid-row:5/8}
+}
+@container paper (width < 7.25ic) {
+  :is(.card > #back,.sheet) small {display:none}
+  :is(.card > #back,.sheet) .stamp {padding:.14em;letter-spacing:-.04em;transform:rotate(3deg)}
+}
+
+.designs label b {text-wrap:balance;word-break:normal;text-align:center}
+#rename:focus-visible {outline-offset:-3px;box-shadow:none}
+#rename {padding-inline:6px}
+.slip .dek,.actions button {text-wrap:balance}
+
+.who small {text-wrap:balance;word-break:normal}
+.actions button {scroll-margin-block-end:max(76px,4ic)}
+
+@media (max-width:539px) and (max-height:500px) {
+  #person-form:has(#warning:not(:empty)) :is(p,label) {line-height:1.23}
+  #person-form:has(#warning:not(:empty)) .main {margin-top:5px; padding-block:5px}
+  #warning {text-wrap:balance}
+}
+
+/* One print. Both the paper and the turn control must fit next to the work. */
+.desk:has(#plate) .display {min-width:min(7.65ic,92%,47svh,180px)}
+.strip {grid-template-columns:minmax(0,1fr) max-content}
+.strip .turn {width:max(var(--stamp),4.35ic);min-height:max(var(--stamp),4.35ic)}
+.turn #face {max-width:calc(100% - 1.2ic);text-wrap:balance}
+@media (max-width:559px) {
+  .people:has(+ .kit) #exchange {width:min(100%,max(109px,6.3ic))}
+  .people:has(+ .kit) :is(h2,.quiet),.kit legend {line-height:1.25}
+  .people:has(+ .kit) .who b {line-height:1.22}
+  .desk:has(#plate) {container: stage / inline-size}
+  @container stage (width < 10.2ic) { .card {transform:rotate(-1.5deg)} }
+  @media (max-height:465px) {
+    @container stage (width < 10.2ic) { .display {margin-block-end:0} }
+  }
+}
+/* Keep the art the same size. The five-syllable title needs more room than the other two. */
+.kit {container:palette / inline-size}
+@container palette (width < 18ic) {
+  .strip .designs {grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.75fr)}
+  .strip label:last-child .swatch {width:calc(100% / 1.75)}
+  .strip label:last-child b {width:calc(100% + .64ic)}
+}
+
+/* When the remaining height is shorter than a paper and a circular control,
+   keep the stamp beside the address and let the artwork fill its own row. */
+@media (max-width:559px) and (max-height:399px) {
+  .kit {font-size:10px}
+  @container palette (width < 29ic) {
+    .kit legend {flex-direction:column;align-items:start;justify-content:center;min-height:3.2ic;gap:0;padding-inline-end:7ic;line-height:1.15}
+    .kit .strip {display:block;position:relative;margin-top:10px}
+    .kit .strip .turn {position:absolute;right:0;bottom:calc(100% + 10px);flex-direction:row;
+      width:6.4ic;min-height:3.2ic;border-radius:2ic;gap:5px}
+    .strip .designs {grid-template-columns:repeat(3,minmax(0,1fr))}
+    .strip label:last-child .swatch {width:100%}
+  }
+}
+
+/* Two prints. Keep the total and the two buttons on one line if they fit. */
+.buy:has(#verify) {flex-wrap:wrap}
+.buy #view {flex:1 1 auto}
+#compare {container:proof / inline-size}
+@container proof (width < 15ic) {
+  #compare-title::before {display:none}
+  #compare .row {padding-inline:.45ic;gap:.3ic}
+  #compare .row .turn {padding-inline:.4ic}
+}
+.pair .back {min-width:min(7.4ic,100%)}
+
+/* Preserve room for both names in the two comparison layouts. */
+@media (max-width:499px) and (max-height:499px) {
+  #compare {--size:clamp(116px,min(45vw,calc((100svh - max(136px,78px + 4.2ic))/1.4)),210px)}
+  .pair .back {min-width:min(7.4ic,100%,calc((100svh - 78px - 4.2ic)/1.4))}
+}
+@media (max-width:499px) and (min-height:500px) {
+  .pair {padding-block:clamp(4px,calc((100svh - 24ic)/4),12px)}
+  .pair .back {min-width:min(7.4ic,100%,calc((100svh - 84px)/2.8))}
+  .front {line-height:1.2}
+  .front img {width:min(var(--size) * .73,max(42px,calc((100svh - 120px - 11ic)/2.8)))}
+}
+@media (max-width:499px) and (max-height:365px) {
+  .pair {padding-block:3px;gap:4px}
+  .front {line-height:1.1;row-gap:0}
+  .front img {grid-row:1;width:19px}
+  .front small {grid-column:1/-1}
+}
+@media (min-width:500px) and (max-height:595px) {
+  .pair .back {min-width:min(7.4ic,60%,calc((100svh - 80px)/1.4))}
+  .front {line-height:1.18}
+  .front img {max-width:min(100%,max(44px,calc((100svh - 91px - 6.1ic)/1.4)))}
+}
+@media (min-width:500px) and (max-height:355px) {
+  .pair {padding-block:8px}
+}
+@media (min-width:1134px) and (min-height:491px) and (max-height:600px) {
+  .pair {padding-block:34px}
+}

@@ -25,6 +25,9 @@
       if (end - start <= innerHeight) {
         top = start
         bottom = end
+      } else if (item === turn && r.bottom <= target.top) {
+        // Keep as much of the address above the stamp as the window allows.
+        top = Math.max(start, Math.ceil(bottom) - innerHeight)
       }
     }
     if (bottom - top > innerHeight) return

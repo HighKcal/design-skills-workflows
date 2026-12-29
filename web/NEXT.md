@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-29 06:30 UTC. **web/ · 0006 종료 hold.** 채택판과 배포본은 없다.
+2026-12-29 06:54 UTC. **web/ · 0006 종료 hold.** 채택판과 배포본은 없다.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition,weekend}.test.mjs
 ```
 
-**재개 지점** `work/surface/name-study/report.md`와 별도 type-trial의 Firefox 최소 글자 20, 엽서 도장과 받는 이름·영문 겹침을 검산한다. 대조 코드 `work/surface/main/counter-old`는 3c21141과 같다. `work/surface/{kit,keys,product,works,workflow}` 검산, stage-keys 진행. 0006 보류, 채택판 없음.
+**재개 지점** 먼저 `./with-env node --test tests/lettering.test.mjs`로 최소 글자 조건을 확인한다. `work/surface/workflow/report.md`의 진행 단계가 다른 사본에서 다르게 보이는 문제를 검증한다. `work/surface/{kit,keys,product,works,stage-keys,review-design}` 검산과 `mask-controls` 독립 반례 검토가 남았다. 0006 보류, 채택판 없음.
 
 ## 결정과 근거
 
@@ -96,3 +96,5 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - 3c21141 원격 확인. 엽서 [세 안 252경로](research/continuity/turn.md) 표는 `work/postcards-{RkJom9,OaiyFy}`에서 일치했다. 후자는 1,386장 촬영. Firefox·두 장·320×320·키의 첫 대조 창 뒤 문서만 8px 차이. 회전과 수동 스크롤 포함 14개 시험 통과. 원본의 뒷면 글자와 대조 단추·현재 배정 동시 노출 24/84, 새 두 안은 각 84/84. 다시 큰 앞면 전체는 각 34, 84, 54회. 편집과 확인의 출발점을 워크플로에 반영했다.
 - b301ec7 원격 확인. [도면과 표, 지도, 팔레트](research/surface/field.md)의 읽던 곳과 바뀐 곳을 실제 조작해 기록했다. Bike Insights의 뒤 두 창에서 쿠키 안내를 먼저 닫고 검산했다. [iPhone 사진, Apple·Microsoft·WordPress의 설계 판단](research/surface/practice.md)을 엽서의 출발점과 확인 후 동작에 연결했다. 웹 직접 조작과 타 매체 정지 화면·발표를 구분했다.
 - 3292319 원격 확인. [같은 별명으로 보이는 경우](research/surface/stars.md). `work/stars-ssRMyB`에서 별 기호에 U+FE0F를 붙인 이름과 기본 이름이 선택표 RGB 9/9쌍에서 같았다. 새 두 안의 공통 입력을 수정해 `work/stars-2ElraL`에서 12번 안내, 별·초승달 대조 12번 통과. PDF 여덟 장의 74dpi 그림과 본문 대조. 기존 39건과 별명 13건 통과, `work/surface/main/words-dbn6RM`에서 84개 경고 위치를 확인했다.
+- 1bddf36 원격 확인. Firefox 최소 크기별 원판은 `work/lettering-fBrTMk`. `work/surface/type-trial` CSS 사본을 확인해 `work/surface/main/type-a1`에서 375×667 대조 닫기 뒤 같은 좌표에 선택표가 온 것을 재현했다. a2·b1·b2로 스크롤과 줄바꿈을 나눴고 b2에서 320×320 대조 닫기 선의 1px 누락. d1의 36행이 3c21141과 같음. e1은 24px에서 한 장이 사라져 f1에서 이름을 남겼다. 아직 공개 구현에 적용하지 않았다. `sweepType.mjs` 실제 창과 `sweepFast.mjs` 프레임 방식의 20px 2,886건이 `glyphs-{2hDdFV,ff1rLz}`에서 일치.
+- 일요인쇄소의 [이름과 영문 교차](research/surface/lettering.md)를 수정했다. `work/lettering-sjP3fC`의 20장, `work/fit-{tTwHTz,cl8Ksc,yqjkCH}`에서 14,430개 크기 측정의 반복과 최상위 창 대조 일치. 경고가 큰 일곱 장은 획 대조로 재확인했다. `work/postcards-gq0mUK/turn.tsv` 252경로 일치, 관련 테스트 57개 통과. 최소 24에서 영문 생략과 짧은 창에서 큰 종이 위쪽 잘림이 남는다. 이전판은 1bddf36.

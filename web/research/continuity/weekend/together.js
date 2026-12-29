@@ -30,7 +30,11 @@ addEventListener('keydown', event => {
 // invoking control, including on browsers where a click does not focus it.
 let opener
 comparison.addEventListener('close', () => {
-  if (opener && document.activeElement === opener) reveal(opener)
+  if (!opener || document.activeElement !== opener) return
+  // A touch may have opened the dialog from the first row of a wrapped
+  // footer. Scrolling to the second row puts a new action under the hand.
+  const box = opener.getBoundingClientRect()
+  if (box.top < 0 || box.bottom > innerHeight) reveal(opener)
 })
 for (const trigger of [el('turn'), el('verify')]) {
   trigger.onclick = () => {
