@@ -1,0 +1,9 @@
+/* Remove the court, paper, depth and title hierarchy without moving the controls. */
+.desk{background:#e5e7e7}
+.desk::before,.desk::after,.card::before,.card::after{display:none}
+.card{transform:none;box-shadow:none;background:transparent}
+#studio h1{font-weight:400;font-size:16px;line-height:var(--original-height);
+  color:var(--muted);letter-spacing:-.035em;margin-left:0}
+.panel .eyebrow i{visibility:hidden}
+.panel .eyebrow{color:var(--muted);font-weight:400;letter-spacing:0}
+.panel .dek{font-weight:700;color:var(--text)}
