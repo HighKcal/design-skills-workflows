@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0029",
+  "inputs": {
+    "brief": "e17310e10d1395ba286b528665d9e602bd15ec309e4ad4e7942185aba01c5c9c",
+    "bench": "f09eb41578576b0ba671e1fe399265ed27671ab19f1a71f44aac4950144dffc1",
+    "draft": "102fca32f67487ae5f4c3a746e33a3723b3a2919cd34452439ee27ff798169eb",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-29T02:53:54.846884+00:00",
+  "preview": "e7e0ba23d2f59e434c660d92c6f891ac5a072d9234040614a1f37094ef367f56",
+  "outputs": {
+    "before/out": "96431f5838e4ffc437b272fb4e292f29c565ddaaa15486daf891da4fc5e2fa62",
+    "before/views": "f864cc233c167d6d4cc252f6cff2d206a88a25d9e9c7998133522a9ec66371a1",
+    "after/out": "dbf15505bcc89a222268da0641a5ab6636ae1480c68e8fdea2d85752737a1a55",
+    "after/views": "0fb1a81e882a468852c5812593fa554836e875f91a99fd2c6401d44bafa0d44a",
+    "pair": "279b2e853fcfaba3824d1bfb996f5a3398292489fcedc34b8b61adc0b4530bbc"
+  },
+  "order": [
+    "before",
+    "after"
+  ],
+  "review": "3e4d2981fea2226c27a8b9de5fbd3bd97def7dce1004af6f24b25fec9145e57e",
+  "decision": "hold",
+  "reason": "파란 48을 20으로 바꾸고 식기 한 쌍을 그 둘레에 놓은 후보 B에 전환과 전달이 모였다. 독창성은 갈렸다. 세 번째 회차 보류 · runs/0029/decision.md",
+  "next": "사전 대조값이 같은지 확인하고 두 새 제작자가 같은 제안서의 3장을 독립적으로 다시 만든다. 0030 공개 뒤 네 쌍을 판정한다.",
+  "ended": "2026-12-29T03:05:43.383902+00:00"
+}
