@@ -1,6 +1,6 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-29 01:46 UTC · `app/` · 사용자 요청으로 재개, 0010 종료 뒤 별도 진단
+2026-12-29 02:00 UTC · `app/` · 사용자 요청으로 재개, 0010 종료 뒤 별도 진단
 
 이전 종료 기록은 `53ade03`이다. 0009와 0010은 모두 `closed / hold`다. [다섯 번째 후보](draft/design-app-flows/SKILL.md) `91cf041`의 두 의뢰를 끝냈다. 기준은 제작 스킬 미사용으로 유지하며 후보를 승격하거나 내보내지 않았다. 0011은 시작하지 않았다.
 
@@ -8,10 +8,11 @@
 - `512cc11` [캠핑 앱](examples/overnight/README.md)의 [금요일·일요일 해제](research/return-taps.md) 보정 완료. 엔진마다 재탭 96회 중 일요일 기록까지 빠지는 경우 15→0, 직접 해제·취소 각 32회 성공. [배치](research/cases/pack-places.mjs) 833곳, Chromium 확대 120상태, 웹 시험 185개와 기존 조작 시나리오 통과. 이전 파일의 시간 대조 중 Chromium 첫 저장소 누락은 실패로 남겼다. AI 8명의 16회 판단과 실제 입력을 대조했다. iPhone, 실제 사용자와 VoiceOver는 확인하지 않았다.
 - 로컬 `.local/lamplight/`에 `previous.html`(`20e0bd4`), `bounds`·`slip`·`tag2`·`tag6` 비교, `votes1`·`votes6` 예측 재생, `tag7`의 회귀와 `tag15` 최종 사본(`c9609a74`), `pack-a`·`pack-final`, `rapid-a` 중단과 `rapid-b/e` 대조를 보관했다. `geos1`은 글자 확대 실패로 폐기했다. `.local/{cove-tick,sparrow-cairn,fircape-*}/` 독립 검토를 마쳤다.
 - `d8bd4ff` [획 직후 첫 탭](research/touch.md#선을-그은-직후-다른-단추를-눌렀을-때) 대조 완료. `.local/whittling/after1.jsonl` 96건, `after2.jsonl` 120건은 단순 그림판이다. Chromium의 V 끝·25px 직후에 첫 탭이 도착해도 클릭은 없었다. 이동 중 기본 동작을 막은 조건에서는 있었다. `sweep1` 24건은 0010 B2 사본에 입력 수신기를 달리한 것이다. WebKit에서 두 환경의 정상 종료 경로는 모두 클릭이 왔다. 실제 기기 손가락 속도나 구현 내부 원인은 미확인이다.
-- [밤여백](examples/snowcut/README.md)과 [한 번만 메우기](research/undo.md) 완료. 회차 원본은 유지했다. [근거 24](research/evidence.md#24-되돌릴-한-곳과-계속-쓰는-종이)를 포함한다. 같은 모양으로 도달한 과거와 누르는 동안의 판단, 접기 반복과 의도한 빠른 되돌리기를 구별했다. 도구가 사라진 가로 끝 장에는 실제 눈꽃이 찍힌다. 최종 [오프라인 파일](examples/snowcut/index.html)은 `2da47ca1`로 시작하는 SHA-256이다. 두 엔진에서 65장씩, [접기 재생](research/cases/snow-return.mjs) 64건씩 두 버전, [크기 조합](research/cases/snow-layout.mjs) 1,050개와 조작 시험 24개를 대조했다.
+- `18e7e9e` [밤여백](examples/snowcut/README.md)과 [한 번만 메우기](research/undo.md) 완료. 회차 원본은 유지했다. [근거 24](research/evidence.md#24-되돌릴-한-곳과-계속-쓰는-종이)를 포함한다. 같은 모양으로 도달한 과거와 누르는 동안의 판단, 접기 반복과 의도한 빠른 되돌리기를 구별했다. 도구가 사라진 가로 끝 장에는 실제 눈꽃이 찍힌다. 최종 [오프라인 파일](examples/snowcut/index.html)은 `2da47ca1`로 시작하는 SHA-256이다. 두 엔진에서 65장씩, [접기 재생](research/cases/snow-return.mjs) 64건씩 두 버전, [크기 조합](research/cases/snow-layout.mjs) 1,050개와 조작 시험 24개를 대조했다.
 - 최종 `.local/whittling/suite14` 웹 211개와 `py14` Python 150개 통과. `suite13` 209/211은 `tests/editions.test.mjs`의 기존 Chromium 첫 재로드 누락 한 건과 상위 실패였다. 별개로 `ink14-chromium`은 32장 중 4장 측정 중단, 176/200. `ink14-whole`(측정 전용 옵션), `ink14-webkit`은 200/200이다. 원래 실패는 유지했다. [재생](research/undo.md#재생)의 마지막 명령은 미확인 항목이 남으면 1로 끝난다.
 - 로컬 `.local/lamplight/ready2`, `.local/whittling/`의 `original`·`beam4`·`rest`·`join` 이후 시안과 `join14.html`이 남아 있다. 최초 검토와 사전 약속은 `plan.md`·`roster.json`·`points5.json`, `plan-verse.md`·`verse-keys.json`·`verse-result.json`, `plan-stamp.md`·`seal-keys.json`, `.local/{thimble-*,verse-*,signet-*}`의 AI 16·12·6명 기록이다. 중복하지 않는다. `return2original`과 `return14`, `img14chromium`·`img14webkit`, `places14`가 공개 코드의 재생 결과다. `sntry3`의 낙관은 `wktest`로, `v9-key`의 키보드 취소는 `v10-key`로, `raw11`에서 감지한 1/64px 종이 이동은 `raw12m`으로 보정했다. 초기 누름과 취소, 중간 글자 크기, 색 계측의 실패까지 보관했다.
-- 다음은 일상적으로 반복해서 정보를 판단하는 앱에 옮길 절차를 정하는 일이다. `.local/{atlas-spar,lake-manor,spruce-ember,prism-veil,chime-river,quill-spring,folio-blue,slate-shine}/notes.md`의 조사 중 미적용 사례는 독립 메모다. 원문과 구현체를 대조하고 `draft/`의 다음 버전과 새 의뢰를 설계한다. 모두 위임 종료. 외부 의견을 사람의 검증으로 부르지 않는다.
+- 지금은 일상 앱에서 **현재 자리에 더 머물지 판단할 때와 한 건을 옮길 때** 필요한 단서가 달라지는지 검토한다. `.local/{quill-spring,folio-blue,slate-shine,lake-manor,tulip-quartz}/notes.md`의 Pocket Casts·iPhone 위젯·Outlook·VS Code·Clear·Thunderbird를 공개 원문과 코드로 교차 확인했다. `.local/{atlas-spar,spruce-ember,prism-veil,chime-river,bask-moss}/notes.md`의 미적용 사례는 독립 메모다. `.local/range-mica/check.py`의 공통 환경을 칸마다 다르게 가정한 반례와 도움 뒤 개선량의 반례를 재현했다. [환경별 검산](research/repeat.md#같은-환경에서-얻은-네-작품의-결과)을 [지시문 v2.13](App_Design_Workflow.txt)에 반영했다. 수치로 가능한 51가지 표의 두 환경 조합 2,601건, 기존 두 항목 대조와 Python 시험 157개를 통과했다.
+- `.local/{bellglass,linseed-sonata}`에 빵집 밀빛 세 지점의 오전 픽업 안내 시안 두 가지를 독립 위임했고 양쪽 모두 제작과 자체 검증을 마쳤다. 읽기는 지점별 대기 팀 확인, 조작은 지점이 달라도 같은 번호인 주문을 안내한 뒤 나중에 복구하는 일이다. `.local/bakehouse/`에 각각 `bellglass.html`(e2b01f08), `linseed-sonata.html`(be2424dd)을 보관했다. 다음 작업은 두 시안의 실행 교차 검증이다. 이 탐색은 새 의뢰의 제작 스킬 비교에 넣지 않는다. 원래 비교 0010과 동결본은 보존한다.
 
 ## 다시 시작할 때
 
