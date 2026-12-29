@@ -8,7 +8,7 @@ import {audit} from '../signals.mjs'
 import {shops,pages} from './scenes.mjs'
 import {inspectBackground} from './backdrop.mjs'
 
-async function inconclusive(page) {
+export async function inconclusive(page) {
   const {incomplete,violations}=await audit(page)
   const filter=rules=>rules.find(r=>r.id==='color-contrast')?.targets??[]
   const pending=filter(incomplete)
@@ -27,7 +27,7 @@ async function inconclusive(page) {
 
 // Change only the text color for a deliberately low-contrast example.
 // Use the same three phrases, at two widths, in each engine.
-const controls={
+export const controls={
   binding:['book&book=coast&edition=audio','.link[href="?shop=binding&view=all"]','#dad5ca'],
   jong:['book&book=coast&edition=audio','.local','#dfcb73'],
   midnight:['home','.deck','#374957']

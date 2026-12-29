@@ -83,7 +83,7 @@ async function sample({images,targets}) {
   }))
 }
 
-export async function inspectBackground(page,selectors) {
+export async function inspectBackground(page,selectors,{includeMasks=false}={}) {
   assert.ok(selectors.length && selectors.length===new Set(selectors).size)
   await settle(page)
   const targets=await page.evaluate(fragments,selectors)
@@ -125,5 +125,10 @@ export async function inspectBackground(page,selectors) {
     const minimum=complete?Math.min(...glyphs.map(g=>g.weakest.ratio)):null
     return {selector,label:glyphs.map(g=>g.segment).join(''),fg,effects,missing,minimum,glyphs}
   })
-  return {stable,rows,before,restored}
+  const result={stable,rows,before,restored}
+  if (includeMasks) {
+    const [,blank,white,black]=images
+    result.masks={blank,white,black,targets}
+  }
+  return result
 }
