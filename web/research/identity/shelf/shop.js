@@ -70,6 +70,7 @@
     down:'M12 3v17M5 13l7 7 7-7',
     right:'M3 12h17m-7-7 7 7-7 7',
     left:'M21 12H4m7-7-7 7 7 7',
+    returnBook:'M9 4 3 10l6 6M3 10h10a7 7 0 0 1 7 7v2',
     tick:'M4 12l5 5L20 6',
     add:'M6 3h12v18l-6-4-6 4zM9 9h6m-3-3v6',
     book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14',
@@ -173,19 +174,24 @@
     const remove=`${month} 모임에서 ${label} 빼기`
     const title=withdrawn?b.title:
       `<a class="name" href="${query('book',id,format)}">${b.title}<span class="sr"> ${label}</span></a>`
-    const undo=`<button class="undo" type="button">
+    const stub=`<span class="cover stub${art==='dusk'?' square':''}">
+      <b>${sprig()}뺀 책</b></span>`
+    const undo=`<button class="undo" type="button">${icon('returnBook')}
       <span class="sr">${clubs[club]} · ${b.title} ${label} </span>되돌리기</button>`
-    const status=`<div class="remove note"><span aria-hidden="true">${remove}</span>
+    const status=`<div class="remove link note"><span aria-hidden="true">${remove}</span>
       <span>${month} 모임에서 뺐습니다.</span></div>`
     const button=`<button class="remove link" type="button">
       <span class="sr">${b.title} </span><span>${remove}</span></button>`
     return `<li class="item${withdrawn?' withdrawn':''}" data-copy="${id}-${format}" data-id="${id}" data-format="${format}">
-      <div class="tile">${cover(art)}${withdrawn?undo:''}</div>
+      <div class="tile">${withdrawn?stub:cover(art)}</div>
       <div class="info">
-        <p class="spec">${label} <span>${detail}</span></p>
-        <h2>${title}</h2>
-        ${credits(id)}
-        <p class="amount">${price(cost)}</p>
+        ${withdrawn?`<div class="ticket"><span>${label}</span><p>${b.title}</p>${undo}</div>`:''}
+        <div class="record"${withdrawn?' aria-hidden="true"':''}>
+          <p class="spec">${label} <span>${detail}</span></p>
+          <h2>${title}</h2>
+          ${credits(id)}
+          <p class="amount">${price(cost)}</p>
+        </div>
       </div>
       ${shelf?(withdrawn?status:button):icon('right')}
     </li>`
@@ -294,7 +300,7 @@
   }
 
   // Existing slots stay put while this visit is open. A second click in the
-  // same place cannot reach a different book. Undo lives over the old cover.
+  // same place cannot reach another book. Undo sits above the old removal slot.
   function renderShelf(localAction='',pointer=false) {
     for (const target of $$('[data-total]')) {
       const count=saved(target.dataset.total)?.length
@@ -325,7 +331,8 @@
         const rect=target.getBoundingClientRect()
         // Revealing a distant control would move another button under the pointer.
         // Focus the stable row instead. Its first Tab stop is the replacement action.
-        if (pointer && (rect.top<0 || rect.bottom>innerHeight)) {
+        const first=next.querySelector(keep?'.spec':'.ticket>span').getBoundingClientRect()
+        if (pointer && (first.top<0 || rect.top<0 || rect.bottom>innerHeight)) {
           next.tabIndex=-1
           next.focus({preventScroll:true})
         } else target.focus({preventScroll:pointer || (!visible && !localAction)})
@@ -334,6 +341,8 @@
     for (const {id,format} of entries) {
       if (active.has(id+'-'+format)) list.insertAdjacentHTML('beforeend',row(id,format,true))
     }
+    list.setAttribute('aria-label',`${clubs[club]} ${entries.length}권`+
+      (list.querySelector('.withdrawn')?' 및 되돌릴 수 있는 책':''))
     list.hidden=!list.children.length
     empty.hidden=!!list.children.length
     empty.textContent=`${clubs[club]}에 담은 책이 없습니다.`

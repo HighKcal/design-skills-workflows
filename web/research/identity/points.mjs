@@ -7,7 +7,7 @@ import {pathToFileURL} from 'node:url'
 import {withBrowser,visit,settle,outputFolder} from '../browser.mjs'
 import {matchConditions} from '../coverage.mjs'
 
-const dir='research/identity/shelf'
+const site='research/identity/shelf'
 const shops=['binding','jong','midnight']
 const sizes=[[320,480,2],[390,540,2],[390,844,1],[641,390,1],[768,610,2],[1024,680,1.75],[1280,720,1]]
 const targets=['pool-paper','leaves-ebook','coast-audio']
@@ -27,7 +27,43 @@ async function at(page,point) {
   },point)
 }
 
-async function tryPoint(page,condition) {
+// An element box within the viewport tells us where to look. It does not
+// establish legibility. Keep title, format, feedback and action separate.
+async function receipt(page,target) {
+  return page.locator('[data-copy="'+target+'"]').evaluate(el=>{
+    function inside(node) {
+      const r=node.getBoundingClientRect()
+      return r.width>0 && r.height>0 && r.left>=0 && r.top>=0 &&
+        r.right<=innerWidth && r.bottom<=innerHeight
+    }
+    const ticket=el.querySelector('.ticket')
+    return {
+      undo:inside(el.querySelector('button.undo')),
+      outcome:inside(el.querySelector('.note span:last-child')),
+      title:inside(ticket?ticket.querySelector('p'):el.querySelector('h2')),
+      format:inside(ticket?ticket.querySelector('span'):el.querySelector('.spec'))
+    }
+  })
+}
+
+async function continueWithTab(page,target,stored) {
+  const row=page.locator('[data-copy="'+target+'"]')
+  await page.keyboard.press('Tab')
+  await settle(page)
+  assert.equal(await row.locator('button.undo:focus-visible').count(),1)
+  const context=await receipt(page,target)
+  await page.keyboard.press('Enter')
+  await settle(page)
+  assert.deepEqual(await stored(),copies)
+  assert.equal(await row.locator('.name:focus-visible').count(),1)
+  const restored=await row.evaluate(el=>['.spec','.name'].every(sel=>{
+    const r=el.querySelector(sel).getBoundingClientRect()
+    return r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight
+  }))
+  return {context,restored}
+}
+
+async function tryPoint(page,condition,policy) {
   const {shop,width,height,scale,target,align}=condition
   await page.setViewportSize({width,height})
   const keys=copies.map(item=>'smallshops.1.'+shop+'.aug.'+item.replace('-','.'))
@@ -51,8 +87,13 @@ async function tryPoint(page,condition) {
   await page.mouse.click(point.x,point.y)
   await settle(page)
   const after=await at(page,point)
+  after.receipt=await receipt(page,target)
   assert.deepEqual(after.selected,expected)
   assert.deepEqual(await stored(),expected)
+  if (policy==='tab') {
+    const keys=after.focus==='item withdrawn'?await continueWithTab(page,target,stored):null
+    return {...condition,point,before,after,keys}
+  }
   const startURL=page.url()
   // WebKit can destroy the old JS context after a URL change. Observe the
   // actual activation and wait for the new document, even for a same-URL link.
@@ -88,9 +129,18 @@ async function tryPoint(page,condition) {
   return {...condition,point,before,after,actual,final,removed,restored,navigated}
 }
 
-export function summary(rows) {
+export function summary(rows,policy) {
   matchConditions(Object.keys(plan[0]),plan,rows)
+  if (policy==='tab') {
+    const paths=rows.map(r=>r.keys).filter(Boolean)
+    assert.ok(paths.length>0)
+    return {cases:rows.length,tab:paths.length,
+      beforeEnter:paths.filter(p=>Object.values(p.context).every(Boolean)).length,
+      restoredContext:paths.filter(p=>p.restored).length}
+  }
   return {cases:rows.length,
+    undoVisible:rows.filter(r=>r.after.receipt.undo).length,
+    together:rows.filter(r=>Object.values(r.after.receipt).every(Boolean)).length,
     scroll:rows.filter(r=>Math.abs(r.after.scroll-r.before.scroll)>1).length,
     hit:rows.filter(r=>r.after.hit).length,
     differentHit:rows.filter(r=>r.actual.hit!==r.after.hit || r.actual.copy!==r.after.copy).length,
@@ -100,8 +150,8 @@ export function summary(rows) {
     navigated:rows.filter(r=>r.navigated).length}
 }
 
-export async function run(engine,policy) {
-  assert.ok(['scroll','stay'].includes(policy))
+export async function run(engine,policy,dir=site) {
+  assert.ok(['scroll','stay','tab'].includes(policy))
   const dest=await mkdtemp(join(await outputFolder('work/continuity'),'points-'))
   console.log(relative(process.cwd(),dest))
   const rows=[]
@@ -116,16 +166,16 @@ export async function run(engine,policy) {
           route=>route.fulfill({body,contentType:'text/javascript'}))
       }
       for (const item of plan) {
-        try {rows.push(await tryPoint(page,item))}
+        try {rows.push(await tryPoint(page,item,policy))}
         catch(error) {console.error(item);throw error}
       }
       assert.deepEqual(errors,[])
     })
-    const result={engine,version:browser.version(),policy,counts:summary(rows),rows}
+    const result={engine,version:browser.version(),policy,counts:summary(rows,policy),rows}
     await writeFile(join(dest,'points.json'),JSON.stringify(result,null,2)+'\n',{flag:'wx'})
     console.log(JSON.stringify(result.counts))
   })
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url)
-  await run(process.argv[2],process.argv[3])
+  await run(process.argv[2],process.argv[3],process.argv[4])
