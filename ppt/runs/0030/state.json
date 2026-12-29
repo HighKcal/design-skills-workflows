@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0030",
+  "inputs": {
+    "brief": "e17310e10d1395ba286b528665d9e602bd15ec309e4ad4e7942185aba01c5c9c",
+    "bench": "f09eb41578576b0ba671e1fe399265ed27671ab19f1a71f44aac4950144dffc1",
+    "draft": "102fca32f67487ae5f4c3a746e33a3723b3a2919cd34452439ee27ff798169eb",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-29T03:06:50.642458+00:00",
+  "preview": "6c5fbff5b186d57631bd3553d551cb8b1a385050656d2584bd4b645d6ed321de",
+  "outputs": {
+    "after/out": "6e94df6cfe1bd4edda3f4ab78986eec7c985f00a9a062e2ee0520cfa5c3b82d7",
+    "after/views": "65e23827a4ce402ad9075b7fee019d9ec05c77baa3d39946b60282a14d8d57dd",
+    "before/out": "6f619695ddc0f37aa6329368a49268ab8dcea572e874000d3a3fa2a698ca08c6",
+    "before/views": "3f02c9a0bd646eccd06917e6aad9c34951f88755a852542c18567cd371b26e4b",
+    "pair": "c22c9a8a88138a0a932f4592e1f2442c909ada2772f58720305d395937b09e0a"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "6d4f4e4109c5998f95af284c63d2298b50cd65213ec889f24ea9989a3f69344d",
+  "decision": "hold",
+  "reason": "장면에서만 기준 우세, 전체 전달은 두 번째로 본 안으로 갈렸다. 열 번째 묶음은 기준·후보 각 1회 우세, 2회 분산으로 보류 · runs/0030/decision.md",
+  "next": "같은 3장에서 주목과 다음 장의 검산을 함께 살릴 수 있는지 두 작품의 공개 제작에서 확인하고, 새 의뢰에서 원고부터 결정하는 제작법을 검토한다.",
+  "ended": "2026-12-29T03:18:54.525541+00:00"
+}
