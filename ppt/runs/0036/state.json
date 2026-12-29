@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0036",
+  "inputs": {
+    "brief": "3f732defda434045044574cf6e54ac4588bfd6a0b80462e22053a3cb18fb2e8d",
+    "bench": "acf890d294987cc927086e5e43e101bb18267d904828109cf361c01467c9bc8c",
+    "draft": "bf4e7b5edac87f54fcdb22e59bc6effe84e0f8233c33f70fa94dd77d6b50759c",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-29T07:51:52.357368+00:00",
+  "preview": "5b619548ac0618aa28b916532233898100036293fcdb89f2e46017cded3697ac",
+  "outputs": {
+    "after/out": "2d941f66f97e0ee54f399cf31eed9785c969c75f3a5ae1b82e9afb83f5a3c6f4",
+    "after/views": "cf9a3c039c48c57cf7609b7fe7d0593bf70808d0cfc2b8c6b724b12c5124fbed",
+    "before/out": "a64c1e891ba4113140f4c7413aef859bee30793c764720f853593e96e6052d6e",
+    "before/views": "00d20a063a5f4cdfd718d4a68ad890b9dd0adc6941805e0f4f3fda19a41c131a",
+    "pair": "342887dbe2b0e93a101daed4b6f17fa1c7c44579dcc59b5486797a0cc065685b"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "4592cd7b8b140f680c3058268b913e27486625cb8ff1ff757456d29c91b0c680",
+  "decision": "hold",
+  "reason": "화면으로는 두 명 모두 기준 B, 진행자 대사와 원본까지 읽으면 한 명씩이다. 두 차례 결말이 각각 되풀이됐으나 편집의 첫 독해 근거는 부족하다. 근거는 runs/0036/decision.md 및 공개 전 검토.",
+  "next": "미리 정한 영문 구매 제안 Chime으로 입력을 바꾸고 0037을 비교한다.",
+  "ended": "2026-12-29T08:04:14.110127+00:00"
+}

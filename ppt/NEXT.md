@@ -2,20 +2,20 @@
 
 작업 범위는 `ppt/`다. 재개 시 루트 AGENTS.md와 PPT_Design_Workflow.txt를 읽고 담당 변경·마지막 회차의 실제 파일·`python3 lab.py status`를 대조한다. 다른 담당자의 파일은 건드리지 않는다. 연구 절차와 제작용 스킬을 구분한다.
 
-## 0035 종료 · 채택본 0002
+## 0036 종료 · 채택본 0002
 
-[이번 비교](runs/0035/decision.md) · [독립 기록](runs/0035/review.md) · [판정 규칙](research/original_choice.md) · [두 의뢰와 환경 구성](research/series12/README.md) · [배포본](exports/0002/SKILL.md)
+[이번 비교](runs/0036/decision.md) · [독립 기록](runs/0036/review.md) · [판정 규칙](research/original_choice.md) · [두 의뢰와 환경 구성](research/series12/README.md) · [배포본](exports/0002/SKILL.md)
 
-바로 이어갈 곳은 0036이다. 0035가 닫혔고 brief·bench·draft가 0035의 동결본과 같으면 `python3 lab.py begin`으로 한 번 시작한다. 〈날개 사이〉 원본을 처음 보는 제작자에게 이전 결과와 판단을 알리지 않는다. 다음 두 회차의 영문 제안에는 미리 확정한 `research/series12/orders/`의 입력을 사용한다.
+다음은 0037, 0038의 Chime이다. 0036이 닫혔으면 brief와 bench가 0036 동결본과 같고 사용자 변경이 없는지 확인한다. [고정한 영문 입력](research/series12/orders/brief/request.md)과 [조건](research/series12/orders/bench/plan.md)으로 바꾼 후 `python3 lab.py begin`을 한 번 실행한다. 기준과 후보는 그대로 둔다. 이후 〈날개 사이〉를 공개 사례로 다듬을 때는 2장의 화소와 보상을 분리해 본다. 별도 상품 발표는 `.work/market/study.md` 및 그 폴더의 `knot.mjs` 시안에서 이어 간다.
 
 ```bash
 source tools/runtime.sh
 export FONTCONFIG_FILE="$PWD/.work/estuary/fonts.conf"
 python3 lab.py status
-python3 tools/audit_run.py 0035
+python3 tools/audit_run.py 0036
 ```
 
-이 기기의 독립 산출물은 `.work/edits/0035` 아래다. 작업 환경이 바뀌면 [서체 구성](research/series12/README.md#재현)에 따라 설정한다. 닫힌 회차는 그대로 두고 필요하면 `python3 tools/replay_run.py 0035 .work/check-0035 --rebuild`를 새 경로에 실행한다. 각 회차는 같은 모델의 독립 편집자 두 명과 첫 독해 네 명, 사본 검토 한 명이다. `tools/prepare_reading.py`에서 기존 작품의 화면은 `--edit`, 공연에만 `--talk`를 더한다. 첫 세 회차는 보류하고 네 번째에서만 묶음 판정을 내린다.
+이 기기의 독립 산출물은 `.work/edits/0036` 아래다. 작업 환경이 바뀌면 [서체 구성](research/series12/README.md#재현)에 따라 설정한다. 닫힌 회차는 그대로 두고 필요하면 `python3 tools/replay_run.py 0036 .work/check-0036 --rebuild`를 새 경로에 실행한다. 각 회차는 같은 모델의 독립 편집자 두 명과 첫 독해 네 명, 사본 검토 한 명이다. `tools/prepare_reading.py`에서 기존 작품의 화면은 `--edit`, 공연에만 `--talk`를 더한다. 첫 세 회차는 보류하고 네 번째에서만 묶음 판정을 내린다.
 
 ## 환경과 진행 기록
 
@@ -80,6 +80,10 @@ python3 tools/audit_run.py 0035
 
 2026-12-29. 직접 만든 7장과 4장. 알래스카의 꼬리가 기록에 있는 것처럼, 132개의 부족분이 중앙 불량처럼 보였다. 같은 재료·두 시안으로 각각 두 짝, 원본을 포함해 최종 사용 선택. 원본과 고친 사본의 실제 화면·재제작 11장, 검토 절차 등 88개 테스트 확인.
 
-### [0035 · 두 손가락과 남아 있는 오답](runs/0035/decision.md)
+### [0035 · 두 손가락과 남아 있는 오답](runs/0035/decision.md) · `311e5c0`
 
 2026-12-29. B는 후보. 독립 AI 2명 모두 원본까지 보고도 B만 상영하겠다고 했다. 4장을 좋아했으나 두 시안은 6·7장 비교다. 두 편 모두 2장의 무늬보다 화소가 두드러졌다. 본문에서도 극장에 온 듯한 인상을 얻었다는 근거가 부족해 회차 우세 없음. 검토 다섯 건과 해시 11건·재현 7건, 테스트 88개, 3장 교체 사본 확인. 채택 보류.
+
+### [0036 · 답과 함께 기다릴까, 질문으로 기다릴까](runs/0036/decision.md)
+
+2026-12-29. 기준 B는 꼬리 양끝, 후보 A는 하늘의 두 새로 다시 끝냈다. 무음은 두 사람 다 B, 대사와 원본을 본 뒤 한 명씩. 4초 뒤 답하는 진행과 사진 사이에 남은 날짜가 갈렸다. 추천한 본문에는 원래 있던 구도도 컸다. 양쪽 회차 우세 없음. 3장 수정 사본, 해시 11·재현 7·테스트 88건 확인. 채택 보류.
