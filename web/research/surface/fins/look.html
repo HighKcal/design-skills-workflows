@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>네 장면 · 금빛 소매 · 빛갈피</title>
+<link rel="stylesheet" href="page.css">
+<script src="plate/fish.js" defer></script>
+<script src="plate/glass.js" defer></script>
+<script src="image.js" defer></script>
+<link rel="stylesheet" href="look.css">
+<script src="look.js" defer></script>
+<body class="book">
+  <header>
+    <a class="back" href="index.html">
+      <svg width="24" height="22" viewBox="0 0 24 22" fill="none" stroke="currentColor" aria-hidden="true">
+        <path d="M23 11H2M11 2Q8 9 1 11Q8 13 11 20" stroke-width="1.6"/>
+      </svg> 표지
+    </a>
+    <h1>금빛 소매</h1>
+    <div class="imprint"><svg class="emblem" aria-hidden="true" viewBox="0 0 38 42" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M19 40C-4 28-4 12 19 2C42 12 42 28 19 40ZM19 2C7 17 7 26 19 40C31 26 31 17 19 2ZM19 2V40M2 21H36"/>
+        <circle cx="19" cy="21" r="4" fill="currentColor"/>
+      </svg><span>빛갈피</span></div>
+  </header>
+  <main class="reading">
+    <div class="map">
+      <figure>
+        <canvas id="full" width="960" height="960" role="img" aria-label="금붕어의 왼쪽 눈부터 가운데 세모, 오른쪽 윗꼬리, 고리 아래의 빛까지 네 곳에 번호가 있다."></canvas>
+        <svg class="pointers" aria-hidden="true" viewBox="0 0 700 700" fill="none">
+          <defs>
+            <path id="rays" d="M77 131H97L132 218M376 457 314 347M619 129H590L569 296M120 632H188L295 652"/>
+          </defs>
+          <use href="#rays" stroke="#fff6de" stroke-width="5"/>
+          <use href="#rays" stroke="currentColor" stroke-width="2"/>
+          <g id="points" fill="#fff6de" stroke="currentColor" stroke-width="2">
+            <circle cx="132" cy="218" r="5"/><circle cx="314" cy="347" r="5"/>
+            <circle cx="569" cy="296" r="5"/><circle cx="295" cy="652" r="5"/>
+          </g>
+        </svg>
+      </figure>
+      <nav aria-label="조각 이름으로 보기">
+        <a href="#eye"><span class="mark" aria-hidden="true" style="left:11%;top:18.71cqw">1</span><i>1</i> 눈</a>
+        <a href="#breast"><span class="mark" aria-hidden="true" style="left:53.71%;top:65.29cqw">2</span><i>2</i> 세모</a>
+        <a href="#ribbon"><span class="mark" aria-hidden="true" style="left:88.43%;top:18.43cqw">3</span><i>3</i> 윗꼬리</a>
+        <a href="#light"><span class="mark" aria-hidden="true" style="left:17.14%;top:90.29cqw">4</span><i>4</i> 금빛</a>
+      </nav>
+    </div>
+    <section aria-labelledby="part">
+      <div class="chapter" aria-live="polite" aria-atomic="true">
+        <h2 id="part"></h2>
+        <p id="caption"></p>
+      </div>
+      <canvas id="closeup" width="880" height="462" role="img"></canvas>
+      <fieldset>
+        <legend id="change"></legend>
+        <div class="colors">
+          <label><input type="radio" name="color" value="0"><span></span></label>
+          <label><input type="radio" name="color" value="1"><span></span></label>
+          <label hidden><input type="radio" name="color" value="2"><span></span></label>
+        </div>
+      </fieldset>
+      <a class="return" href="index.html" hidden>표지에서 두 빛 다시 보기
+        <svg width="30" height="20" viewBox="0 0 36 22" fill="none" stroke="currentColor" aria-hidden="true">
+          <path d="M0 11H34M24 2Q27 9 35 11Q27 13 24 20" stroke-width="1.6"/>
+        </svg>
+      </a>
+    </section>
+  </main>
+</body>
+</html>

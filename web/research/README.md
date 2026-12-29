@@ -14,6 +14,8 @@ python3 lab.py status
 
 ## 선택과 결과를 대조할 때
 
+[금빛 소매 표지](surface/fins/index.html)에서 고리 아래를 눌러 아래꼬리와 물결을 번갈아 파랗게 칠해 본다. [주석과 그림을 오가는 웹 사례](surface/margins.md), [도안에 따라 달라진 색과 크기](surface/refraction.md), [네 장면과 표지의 검증](surface/fins.md)을 구분했다.
+
 [볕그림 색유리 공방](surface/afterglow.md)에서 열두 조각과 견본을 직접 눌러 본다. [창가](surface/afterglow/index.html)와 [작업대](surface/afterglow/index.html#desk)의 도안을 같은 색으로 놓고 왼쪽과 오른쪽 햇살을 따로 골라 보면, 다음 키로 무엇을 바꿀지 확인하는 데 왜 색 이름만으로는 부족한지 알 수 있다.
 
 [일요인쇄소](continuity/studio.md) 두 안은 같은 일을 서로 다른 위치에서 확인하게 한다. [뒤집고 돌아오는 252경로](continuity/turn.md), [선택표에서 구분되지 않는 별명](surface/stars.md), [브라우저 최소 글자 크기에 따라 겹친 이름](surface/lettering.md)을 각각 검증했다. [실제 웹 제품](surface/field.md)과 [iPhone 사진 편집, Apple·Microsoft·WordPress의 설계 과정](surface/practice.md)에서 출발한 판단을 구분했다.

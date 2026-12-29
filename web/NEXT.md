@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-29 08:25 UTC. **web/ · 0006 종료 hold.** 채택판과 배포본은 없다.
+2026-12-29 09:21 UTC. **web/ · 0006 종료 hold.** 채택판과 배포본은 없다.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition,weekend}.test.mjs
 ```
 
-**재개 지점** `./with-env node --test tests/refraction.test.mjs`로 금빛 소매 원판 확인. `work/surface/editorial-entry/report.md` 원문 조사와 독립 재현을 대조한 뒤 작은 조각 설명과 주변 그림을 연결하는 실제 웹을 만든다. 키보드와 검토 방법 대조도 남았다. 0006 보류, 채택판 없음.
+**재개 지점** `./with-env node --test tests/fins.test.mjs tests/refraction.test.mjs`와 `./with-env node research/surface/projection.mjs`로 금빛 소매를 확인한다. 다음에는 `work/surface/reading-plates`의 글과 그림을 검산하고, `work/surface/{key-probe,material-critique}`의 제본 경로를 검증한다. 0006 보류, 새 비교 전.
 
 ## 결정과 근거
 
@@ -109,3 +109,8 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - d5fba03 원격 반영. `research/surface/tints.mjs`는 받은 PNG에서 두 기준과 견본 12색, 표 글자 획을 따로 대조한다. 초기 원배정의 오류 주입 다섯 가지는 `work/surface/main/crossInk-Yjc2Oq`. `./with-env node --test tests/tints.test.mjs tests/afterglow.test.mjs` 18개 통과. 폭·프로토콜 두 쌍의 전체 배정은 `work/tints-yaKv2G` 생성 중. `work/surface/glass-material/sample` 독립 금붕어 도안의 다른 광학에도 같은 기준을 시험한다.
 - `work/tints-{yaKv2G,DHFs0V}` 두 번 각 120장. 검사 2,592행 중 오류를 파일 열에만 넣도록 고친 표시 60개 외 동일. [측정과 한계](research/surface/tints.md) 및 웹 절차에 반영. 회귀 18개 재통과. `work/surface/main/scaleFish-zLqXBP`에서 다른 유리의 10색 중 상당수를 판단할 수 없었다. 처음 단색 대조에서 280px만 축소 단계가 달라 재시험할 것. editorial-entry 독립 보고서 도착.
 - 65e91ad 원격 확인. [금빛 소매](research/surface/refraction.md) 원판을 독립 시안에서 옮겨 `./with-env node research/surface/refraction.mjs` 재실행. `work/fins-{rx36uk,AFyeTv}`에서 측정값 일치. 기존 두 색으로 미판정 983/1680, 전체 견본에서 한 채널을 1씩 바꿨을 때 반올림값 충돌 347/2016, 합계 일치 0. 회귀 8개 통과. `work/surface/main/fishLook-lx5nLS`에서 단색, 네 곳, 투영과 배색 검토. reading-plates와 material-critique 별도 진행 중.
+- 6bf6e98 원격 확인. [주석의 대상](research/surface/margins.md) 작성 중. `work/surface/editorial-entry`의 Chromium·WebKit 판독과 원문을 대조했다. `work/surface/main/notes-firefox-SM28kw` 문단 55 폭 변경 직후 인용 15,241px 아래, Tab 뒤 222px. `below-eqn7DI` 사진 위치만 바꿔 위첨자에 접근한 12번에서 세 엔진 모두 가운데 컴퓨터와 겹쳤다. `work/surface/key-probe` 도착.
+- `work/surface/main/fins-plan` 두 편집안과 `brightbook` 통합 시연. `front1-WFaNQr`, `front2map-rpj66U`, `front4-Gi4xmt`, `lens{1-7rBiMf,2-1cCWcd,3-aNYhOX}`. `leaf-{Gj6OmR,qWd2Df}` 가로 세모 제목 이탈 9→0/198. `turn-{ilgAkg,0N5bZ9,PqjoFG}` 브라우저 뒤로 간 뒤 키 실패 6→0/6, 이어 높이를 줄여 초점선 확인. `letters-{KdcKgV,wFvfW4}` 글자 200% 수리. `work/surface/fins-reading/site`는 키 복귀 수리 이전의 독립 검토 사본. reading-plates·material-critique·key-probe 도착. finder-practice 진행 중.
+- 초기 `work/surface/fins-reading/report.md`의 표지·본문 연결, 세모와 중복 강조 지적을 확인했다. `main/pool-jTuDYg` 28조각을 한 장씩 검게 둔 뒤 벽의 빛을 살폈다. `main/end2-H3r68Q`와 `work/surface/fins-walk/site`에서 새 4번은 꼬리와 물결 중 하나를 골라 파랗게 바꾼다. `main/findGold.mjs` 세 엔진의 고리 아래 표본이 물결에서만 바뀐다. `main/audit-VvG6SX` 18조건 axe 위반 0, 15조건의 번호 대비는 미판정. finder-practice와 composition-methods 조사 중.
+- `work/surface/main/letters-lpg5Jx` 36크기 × 3글자율 × 6경로 × 3엔진에서 1,944회. 가로 넘침·확인한 글자 줄바꿈·화면 안쪽 중심점 가림 0. `recode-ZJZhBB`, `spin-2f3Guv`에서 마지막 라디오의 오른쪽 키가 WebKit에서 순환하지 않는 것은 기본 입력과 같았다. `firstTestFin5.mjs` 15개 통과. `work/projection-eyXTy8` 세 엔진에서 고리 아래 물결 면적 24,802~24,803, 아래꼬리 0. `work/surface/fins-walk/report.md` 첫 독해 완료.
+- `work/surface/main/finish-{Cce5DC,RIAVZh}` 세 가지 복귀 링크, `coverkey-fFN0XF` 여섯 크기 × 세 엔진의 표지 왕복 확인. `letters-D66U02` 1,944회, `audit-3XqCKN` 60개 대비 미판정. `fink-vAm4sM`, `paintmark-0XGhD0`, `mink-{IjBRA6,oB1pJg,65eRLI}`에서 두 차례 글자색 교체로 바탕 확인. `cadence-aVOChP`에서 그리기 호출 24→12, 수정 뒤 [금빛 소매](research/surface/fins.md)·원판 26개 검사 통과. `work/surface/{finder-practice,composition-methods}` 두 보고서 도착. `work/surface/{keepvisible,read-one-print,read-one-dusk}` 별도 검증 진행.

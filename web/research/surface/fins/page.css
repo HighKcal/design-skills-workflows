@@ -1,0 +1,86 @@
+* { box-sizing:border-box }
+:root {
+  --ink:#102e66;
+  --linen:#fff6de;
+  --sun:#ffd057;
+  --rust:#982e10;
+  --serif:"Noto Serif CJK KR","AppleMyungjo",Batang,serif;
+  font:100%/1.7 "Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+body,figure,h1,h2,p,ol { margin:0 }
+body {
+  color:var(--ink);
+  background:var(--linen);
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+svg,canvas { display:block }
+a { color:inherit; text-decoration:none }
+a:focus-visible, button:focus-visible { outline:3px solid currentColor; outline-offset:4px }
+.sr { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap }
+.mast, .mast div { display:flex; align-items:center; flex-wrap:wrap }
+.mast { justify-content:space-between; gap:.5em 1em; font-size:.875rem; letter-spacing:.12em }
+.mast div { font:bold 1.375rem/1.2 var(--serif); gap:.4em; letter-spacing:-.06em }
+.emblem { width:1.3em }
+#full { width:100%; height:auto; aspect-ratio:1 }
+
+/* The cover */
+.night { background:var(--ink); color:var(--linen) }
+.night::after {
+  content:""; pointer-events:none; position:fixed; inset:0;
+  background:url(paper.svg);
+}
+.poster {
+  --gap:clamp(24px,4.65vw,9svh);
+  display:grid;
+  min-height:100svh;
+  grid-template-columns:minmax(0,1fr) min(63vw,100svh);
+  grid-template-rows:auto 1fr auto;
+  align-items:center;
+  max-width:max(83rem,190svh);
+  margin:auto;
+}
+.poster > :not(figure) { margin-inline:var(--gap) }
+.poster .mast { padding-block:min(6.3svh,5vw) 0 }
+.poster figure { grid-column:2; grid-row:1/-1; min-width:0 }
+.poster h1 { color:var(--sun); padding-block:min(7svh,5vw) }
+.poster .titles { width:min(100%,25vw,42svh); margin-inline:auto }
+.poster .line { display:none }
+.intro { display:grid; gap:clamp(1rem,3.3svh,3rem); padding-bottom:min(6.3svh,5vw) }
+.intro p { font:500 clamp(1rem,1.32vw,1.5rem)/1.85 var(--serif); max-width:19em; letter-spacing:-.034em; text-wrap:balance }
+.start {
+  display:flex; width:fit-content; gap:1.25em; align-items:center; padding:.7rem 0;
+  border-bottom:1px solid; color:var(--sun); font-weight:600;
+}
+.start:hover { color:white }
+.start:hover svg { transform:translateX(4px) }
+
+@media (max-aspect-ratio:6/5), (max-width:38rem) {
+  .poster {
+    min-height:0;
+    max-width:36rem;
+    grid-template-columns:minmax(0,1fr);
+    justify-items:center;
+  }
+  .poster .mast { width:88%; margin:0; padding-block:.95rem; font-size:.75rem }
+  .mast div { font-size:1.125rem }
+  .poster figure { grid-column:1; grid-row:2; width:min(100%,max(17rem,100svh - 18rem)) }
+  .poster h1 { padding-block:min(3.1svh,2.3rem) min(2svh,1.6rem) }
+  .poster .titles { width:min(41vw,20svh) }
+  .intro { padding-block:0 1.5rem; text-align:center; justify-items:center; gap:.9rem }
+}
+@media (max-height:43rem), (max-aspect-ratio:6/5) and (min-aspect-ratio:1/2) {
+  .poster .titles { display:none }
+  .poster .line { display:block; width:min(62vw,35svh,24rem); margin:auto }
+}
+@media (min-aspect-ratio:1.201) and (min-width:38.01rem) and (max-height:43rem) {
+  .poster .line { width:85% }
+  .poster .mast { font-size:.75rem }
+  .poster h1 { padding-block:1em }
+  .intro p { font-size:1rem }
+  .mast div { font-size:1.125rem }
+}
+.front {display:block}
+.front:focus-visible {outline-offset:-9px;outline:5px double var(--ink)}
+.front:focus-visible canvas {outline:8px solid var(--linen);outline-offset:-10px}
+.front:hover:not(:focus-visible) {outline:2px solid var(--linen);outline-offset:-6px}
