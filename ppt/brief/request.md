@@ -1,21 +1,26 @@
-# 새벽 택시
+# Riva • One flavor for the pier
 
-독립영화제의 편집 수업을 여는 **90초짜리 한국어 미니 강연**입니다. 불이 꺼지면 객석이 금세 한 편의 로드무비 안으로 들어왔으면 해요. 처음에는 눈으로 영화를 보고, 다음에는 같은 장면을 직접 편집하는 기분을 느끼게 해 주세요.
+Make the case for a single ice pop to sell at both of our counters this weekend. We want **five editable 16:9 PowerPoint slides in English**. Our two managers will read them on a laptop, without a presenter or notes. Let this feel like a summer campaign for our little seaside resort. We want to fall for a flavor on the very pages where we make the decision.
 
-관객은 아래 문장만 듣고 시작합니다.
+The managers know this much before opening the file.
 
-> 독립영화제에서 처음 편집을 배워 봅니다. 영화의 한 구간을 골라 볼 겁니다.
+> You run two counters at Riva. You need one ice pop flavor for the weekend.
 
-## 편집실에서 온 부탁
+## Last weekend’s tasting log
 
-염전을 지나는 빨간 택시가 터널까지 한 번도 방향을 바꾸지 않고 내달리는 대목입니다. 앞은 염전 장면 K로 확정했습니다. 바로 뒤에 넣을 터널 장면은 M과 R 중 하나입니다. 셋 모두 같은 택시의 별도 촬영분으로 간주합니다. 택시는 항상 전진합니다.
+We offered one flavor per visitor. Each person visited only once. A purchase was one pop at the same price. These are distinct visitors. Allocation was not randomized.
 
-이 작품에서는 다음 화면에서도 택시가 **화면의 같은 쪽을 향해** 달려야 합니다. 앞문에 쓴 **TAXI** 네 글자도 두 장면 모두 똑바로 읽혀야 하고요. 납품할 영상에는 장면 전체를 사용합니다. K는 손댈 수 없습니다. 터널 장면은 그대로 쓰거나 전체를 좌우로 뒤집을 수 있습니다. 다른 보정이나 중간 장면 삽입은 불가능합니다.
+| Counter | Flavor offered | Visitors offered this flavor | Purchased |
+| --- | --- | ---: | ---: |
+| Pool | Blood Orange | 100 | 80 |
+| Pier | Blood Orange | 20 | 4 |
+| Pool | Pistachio | 20 | 18 |
+| Pier | Pistachio | 100 | 30 |
 
-## 강연에서
+## This weekend’s decision
 
-관객이 진행자의 답을 듣기 전에 직접 편집안을 골라 볼 시간을 주세요. 끝에는 어떤 두 장면을 어떻게 이을지 결정하고, 다른 쪽과 좌우 반전까지 검토한 이유를 실제 화면에서 찾게 해 주세요. 좋은 편집이 언제나 이래야 한다고 가르치지 마세요.
+We have room for a single flavor across both counters. We expect to offer it to 50 visitors at the Pool and 50 at the Pier. Choose the flavor with the higher expected number of purchases, assuming each counter keeps its own observed purchase rate for each flavor. The only thing changing in our planning calculation is who is offered what, and where. We have enough stock.
 
-- 슬라이드 6장으로 만든 16:9 PowerPoint입니다. 정지 화면만 쓰고 직접 넘깁니다. 동영상이나 소리는 넣지 않습니다. 관객이 고를 시간과 대사까지 합해 90초입니다.
-- 스틸 세 장은 이 가상 영화 수업용으로 AI로 제작했습니다. `K.png`, `M.png`, `R.png`에서 관객이 각 촬영분과 이름을 연결할 수 있어야 합니다. 수업에서는 부분 확대도 가능합니다. 반전본을 새로 만들 필요는 없습니다.
-- 사진, 제목과 설명은 각각 편집할 수 있어야 합니다. 발표자 노트에 장별 시간, 실제 대사와 관객을 기다릴 때, 진행자가 어디를 짚고 언제 넘길지, 사용한 스틸과 편집실 조건의 출처를 남겨 주세요.
+Make your recommendation easy to find. Show what we would expect for **each** option and make it clear how the tasting winner by total units fits with your choice. The managers will use your pages to check the arithmetic, revisit the offer counts and understand the limits of this forecast. They should not need the original spreadsheet.
+
+Use our two product shots, supplied on a single transparent sheet `pops.png`. Blood Orange is on the left and Pistachio on the right. Both were generated with AI for this fictional brief. Keep the pictures, words and numbers editable as separate objects. Include the four tasting records as an editable PowerPoint table somewhere in the five slides. Please put source and calculation notes in the speaker notes on the relevant slides.

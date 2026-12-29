@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0033",
+  "inputs": {
+    "brief": "e3f12d4e51625351d23ee21aa2ae57dde7d5262c2892e64908c6a63da6151f0f",
+    "bench": "1abd5c1be7006441292b037706ecb8c49a97cd7067b274c3aefe77f2bf687d00",
+    "draft": "868aecf325e38655089fcde7aea05b6da28cd25fb57cda8e4f4d4a607c9c770c",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-29T05:25:25.105932+00:00",
+  "preview": "96a8cb0b0e757b733e5416e2b85609a754f6aa451cf5cac4d8f8439155d22021",
+  "outputs": {
+    "after/out": "295e59c1379cbce2ffc649e7192f787f48c0c70bbdada4bccf516456ca08c554",
+    "after/views": "329743f019e818471b4a09d4569e5f75fd5b52f2be1d1f238907d449868a1b08",
+    "before/out": "5060b7513f0453bd4f35d8f523c52fff18d91d6f690b09e84bf4932c73a1049e",
+    "before/views": "6c5767124cdf7f761e0a7ff37a7a7685ee879fb7b45202e4268c9c24285d768c",
+    "pair": "291215aad055bbd42471b0c408f6ec6c7f48121ad56667ffc3b5c8106b5e6d55"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "1736c9e42988e742aa397dd851cd16f97a460094090354895f54762fa206a515",
+  "decision": "hold",
+  "reason": "막대 끝에서 시작하는 판매량 계산은 독창성, 두 맛의 자리를 지킨 편은 실제 전달에서 선택됐다 · runs/0033/decision.md",
+  "next": "같은 Riva 의뢰를 새로운 두 제작자에게 맡긴 뒤 네 차례를 함께 판정한다",
+  "ended": "2026-12-29T05:35:45.043555+00:00"
+}
