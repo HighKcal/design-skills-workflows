@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {withBrowser,visit,settle} from '../research/browser.mjs'
 import {visitFile} from '../research/local-file.mjs'
-import {prepare,checkPicture} from '../research/continuity/check.mjs'
+import {prepare,checkPicture,editions,openShop} from '../research/continuity/check.mjs'
 import {nameSamples} from '../research/focus/names.mjs'
 
 const site='research/continuity/weekend'
@@ -49,6 +49,15 @@ async function combinations(page,issues) {
     await page.locator('#turn').click()
     assert.equal(await page.locator('#to').innerText(),initial[1])
     assert.ok(await page.locator('#back').isVisible())
+    if(await page.locator('#compare').isVisible()){
+      const pairs=await page.locator('.pair').evaluateAll(nodes=>nodes.map(n=>[
+        n.querySelector('img').getAttribute('src'),n.querySelector('.front b').textContent,
+        n.querySelector('.front small').textContent,n.querySelector('.sheet b').textContent
+      ]))
+      assert.deepEqual(pairs,[a,b].map((v,i)=>[keys[v]+'.svg',labels[v],initial[i],initial[i]]))
+      await page.keyboard.press('Escape')
+      assert.equal(await page.evaluate(()=>document.activeElement.id),'turn')
+    }
     if(a!==b)await page.locator('#exchange').click()
     await assertView(page,[b,a],1)
     await page.locator('#view').click()
@@ -114,15 +123,54 @@ async function roundtrip(page,issues) {
   assert.deepEqual(issues,[])
 }
 
+async function leaveWithDialog(page,issues,edition) {
+  const route=async selector=>{
+    await page.locator(selector).click()
+    await page.locator('dialog[open]').waitFor()
+    if(selector==='#rename')await page.locator('[name=first]').fill('아직적용전')
+    await page.goForward()
+    await settle(page)
+    assert.deepEqual(await page.evaluate(()=>[
+      document.querySelectorAll('dialog[open]').length,document.activeElement.id,
+      document.querySelector('#receipt').getBoundingClientRect().top>=0
+    ]),[0,'receipt',true])
+    await assertView(page,[1,0],1,true)
+    await page.goBack()
+    await assertView(page,[1,0],1)
+    assert.ok(await page.locator('.who').last().evaluate(e=>{
+      const r=e.getBoundingClientRect()
+      return document.activeElement===e && r.top>=0 && r.bottom<=innerHeight
+    }))
+  }
+  await page.locator('.who').last().click()
+  await page.locator('#exchange').click()
+  await page.locator('#view').click()
+  await page.locator('#return').click()
+  await page.locator('#studio').waitFor()
+  await route('#about')
+  await route('#rename')
+  if(edition==='together')await route('#verify')
+  await page.locator('#rename').click()
+  assert.equal(await page.locator('[name=first]').inputValue(),initial[0])
+  assert.deepEqual(issues,[])
+}
+
 for(const engine of ['chromium','firefox','webkit']) {
-  test(`${engine} shows the actual pair through every exchange, including identical prints`,async()=>{
-    await withBrowser(engine,b=>visit(b,site,{width:390,height:844},combinations))
-  })
-  test(`${engine} keeps the latest edit through both directions with no name in the URL or state`,async()=>{
-    await withBrowser(engine,async b=>{
-      for (const mode of [visit,visitFile]) await mode(b,site,{width:320,height:640},roundtrip)
+  for(const edition of editions) {
+    test(`${engine} ${edition} keeps all nine pairs through exchange, including identical prints`,async()=>{
+      await withBrowser(engine,b=>openShop(b,edition,{width:390,height:844},combinations))
     })
-  })
+    test(`${engine} ${edition} restores the last edit in both directions with no names in history`,async()=>{
+      await withBrowser(engine,async b=>{
+        for (const mode of [visit,visitFile])
+          await openShop(b,edition,{width:320,height:640},roundtrip,mode)
+      })
+    })
+    if(edition!=='index')test(`${engine} ${edition} dismisses a pending dialog before returning to the slip`,async()=>{
+      await withBrowser(engine,b=>openShop(b,edition,{width:320,height:320},
+        (page,issues)=>leaveWithDialog(page,issues,edition)))
+    })
+  }
 }
 
 test('the bounding box of a tilted card can flag both an empty corner and a real obstruction',async()=>{

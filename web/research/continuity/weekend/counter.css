@@ -1,0 +1,54 @@
+/* Both experiments use the same name entry and print slip in a short window. */
+button,input{scroll-margin-block:12px}
+#about{padding-inline:6px;margin-right:-6px}
+#about:focus-visible{outline-offset:-3px;box-shadow:none}
+@media(min-width:540px) and (max-height:480px){
+  #names{width:min(560px,96vw);max-width:96vw;padding:10px 20px 16px}
+  #person-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 15px}
+  #person-form :is(.row,p,.main){grid-column:1/-1;margin:0}
+  #person-form label{margin:0}
+  #person-form p{line-height:1.45;font-size:14px}
+  #person-form input{padding:8px 12px}
+  #person-form .main{min-height:45px;padding:.5em}
+  #warning:empty{display:none}
+}
+@media(max-width:539px) and (max-height:500px){
+  #names{width:min(410px,96vw);max-width:96vw;max-height:calc(100svh - 10px);padding:7px 16px 12px}
+  #person-form label{display:grid;grid-template-columns:73px minmax(0,1fr);gap:6px;
+    align-items:center;margin-top:10px;font-size:13px}
+  #person-form input{margin:0;padding:8px 9px;min-height:43px}
+  #person-form p{margin:5px 0;font-size:13px;line-height:1.45}
+  #person-form .main{min-height:44px;padding:.5em}
+  #warning:empty{display:none}
+}
+@media screen and (max-width:400px) and (max-height:650px){
+  #proof{padding:12px 14px}
+  .slip{padding:16px}
+  .slip h1{font-size:28px}
+  .slip .dek{font-size:14px;margin-block:5px 10px}
+  .slip li{padding-block:10px}
+  .slip li img{width:48px}
+  .balance{margin-block:11px 8px}
+  .balance strong{font-size:23px}
+  .notice{line-height:1.55}
+  .actions{margin-top:19px}
+  .actions .main{min-height:48px}
+}
+@media screen and (min-width:540px) and (max-height:480px){
+  #proof{padding:8px 16px}
+  .slip{padding:8px 18px}
+  .slip .eyebrow{display:none}
+  .slip h1{font-size:24px;display:inline-block}
+  .slip .dek{display:inline-block;font-size:13px;margin:0 0 0 10px}
+  .slip ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:7px}
+  .slip li{padding:7px 0;gap:10px}
+  .slip li+li{border-top:0}
+  .slip li img{width:42px}
+  .slip li b{font-size:15px}
+  .slip li p,.slip li span{font-size:13px}
+  .balance{margin:7px 0 1px;font-size:14px}
+  .balance strong{font-size:20px}
+  .notice{font-size:13px;line-height:1.5}
+  .actions{margin-top:16px}
+  .actions .main{min-height:44px;padding:8px 18px;font-size:16px}
+}

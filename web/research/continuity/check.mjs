@@ -7,6 +7,20 @@ import {execFileSync} from 'node:child_process'
 import {outputFolder,visit,withBrowser,settle} from '../browser.mjs'
 
 const site='research/continuity/weekend'
+export const editions=['index','studio','together']
+
+export function openShop(browser,edition,viewport,use,mode=visit,options) {
+  assert.ok(editions.includes(edition))
+  return mode(browser,site,viewport,async(page,issues)=>{
+    if(edition!=='index'){
+      await page.goto(new URL(edition+'.html',page.url()).href)
+      await settle(page)
+      const failed=await page.evaluate(()=>window.labFailedAssets??[])
+      assert.deepEqual(failed,[])
+    }
+    return use(page,issues)
+  },options)
+}
 const widths=[320,336,360,367,368,375,390,412,480,540,541,639,716,740,741,768,820,860,861,
   900,901,930,1024,1100,1200,1201,1280,1366,1440,1680,1920]
 const viewport={width:390,height:844}
@@ -105,6 +119,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
     const result=await visit(b,site,viewport,inspect)
     console.log(name,result)
     if(name==='chromium'&&process.argv.includes('--pdf'))
-      console.log('nine PDFs',await visit(b,site,viewport,proof))
+      for(const edition of editions)
+        console.log(edition,'nine PDFs',await openShop(b,edition,viewport,proof))
   })
 }

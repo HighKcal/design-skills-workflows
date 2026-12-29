@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-29 05:35 UTC. **web/ · 0006 종료 hold.** 채택판과 배포본은 없다.
+2026-12-29 06:03 UTC. **web/ · 0006 종료 hold.** 채택판과 배포본은 없다.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition,weekend}.test.mjs
 ```
 
-**재개 지점** 엽서 양면·좁은 창 실험. `work/print-context/report.md`와 `work/craft6/fliptest/findings2.md`를 원본 `research/continuity/weekend`와 대조하고 편집 전후, 크기 변경, 키보드와 인쇄를 확인한다. 큰 그림을 보며 수정할 도구 위치에 관해 `work/surface/{public,methods}` 조사 완료. keys와 product는 각각 완료 후 검산한다. 0006과 제본 응답은 종료 상태다.
+**재개 지점** 두 시안의 `research/continuity/weekend/{studio,together}.html`과 기존 index.html을 입력 방식별로 재생한다. `work/surface/main`의 turn, stage2, rotate 초기 검사를 정리해 양면 확인, 창 전환, 휠과 키 복귀를 검산한다. surface_names 진행. `work/surface/{kit,public,methods,keys,product,works}`의 조사를 원문과 대조한다.
 
 ## 결정과 근거
 
@@ -89,3 +89,7 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - [제본 위치 결과](research/continuity/placement/results.md) 원문 112개 일치, 사전·사후 시험 7개 통과. `work/placement-audit/report.md`의 독립 판정 55/56 일치. 단독 32건의 노출 범위가 맞았다. 첫 제작은 방향을 밝힌 7건 모두 오른쪽이다. 두 번째는 B 8건이나 31번 근거를 달리 읽으면 반복 전제가 깨진다. 평가 절차에 독립 해석을 반영했다.
 - ab4087e 원격 확인. 문구를 격리해 측정하는 예비 검사에서 자간 밖 획과 반투명 가림 재현. `work/continuity/phrase-{QMa3BN,DirJ7o,nEyRsh}`의 첫 구현은 기호와 줄바꿈까지 보류했다. 문구별 수정판은 `phrase-{IyGAsP,hQegxW,3R7PTL}`. 가림·대비 시험과 별도 준비한 한 채널 사례를 최종본에서 합쳐 다시 돌린다.
 - 서점 문구 재검산. 문구 단위에서 글자별 126건을 포함한 290건에 수치가 나왔고, 나머지 24건은 부모와 자식으로 나눴다. `work/continuity/split-{ejfBzN,ofkhqk,jfPEXM}`에서 겹침·미일치 0건. 흐린 대조 18건 모두 최저 1.64 미만. [재현](research/identity/phrase.md) 21개 통과. 로컬 `work/craft6/main/img-*.png`, `split-45mSnJ`에서 원본과 격리한 모습을 대조했다.
+- 8e5fae7 원격 확인. 일요인쇄소 원본의 두 번째 Tab과 작업대의 그림 선택 뒤 한 번을 함께 살리려고 큰 엽서와 도장을 한 동작으로 연결했다. `work/surface/main/look-sYwAJK`의 7개 크기에서는 뒷면 이름이 보였다. `look-kaNuYi`에서 559×390의 그림 변경 후 ‘달’이 위로 사라졌다.
+- `work/surface/main`에서 엽서 인쇄소 시안 검증. sweep-x9l4In → UD3FMW, Chromium 1,674창 중 종이·도장·둘째 표를 한꺼번에 담기 어려운 곳 121→0. 실제 키·터치 3엔진 14크기 press-KXg1wN에서 320×320 앞면 위쪽이 사라져 press-AKFut1에서 키 입력에만 위치를 조절했다. stage-PGFu3I의 입력창 Tab 개수 오류를 수정한 stage-WI7Eoa에서 돌아온 사람 이름 잘림을 발견했다. `work/surface/{keys,product,alternative}` 수령. 원본 회차 불변.
+- `work/surface/main/trial`은 두 시안의 이름창과 인쇄표를 같은 짧은 창 디자인으로 만든 새 사본. stage-xvgL2S 두 안 각 3×14×19 시점에서 단추·입력 초점 실패 0건(선택표 제목은 별도). turn-NWm4h8에서 두 장 안의 닫기 선이 위로 잘려 여백 수정. `dialogs.mjs`에서 입력 중 앞으로 가기 때 양쪽 세 엔진에서 편집창이 남았다. `trace.mjs`로 닫기 시점과 문서 복원을 나눠 순서를 고쳤다.
+- 새 일요인쇄소 [편집대와 두 장 대조](research/continuity/studio.md). 세 안의 25개 시험 통과. `work/print-check-{7AKE64,cCnax9,svZTvo}`의 27건 모두 한 쪽 PDF, 이름·그림·장수·금액 대조. 선택표로 앞으로 가는 순간의 임시 이름과 초점도 검사했다.

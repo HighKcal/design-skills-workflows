@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>일요일의 운동장 — 일요인쇄소</title>
+  <link rel="stylesheet" href="together.css">
+  <link rel="stylesheet" href="counter.css" media="screen">
+  <script defer src="counter.js"></script>
+  <script defer src="together.js"></script>
+</head>
+<body>
+  <svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 68 54">
+      <g fill="currentColor" transform="translate(40 27) rotate(16)">
+        <circle r="25"/>
+        <path d="M-24-16H-37M-30-5H-45M-30 6H-49M-26 17H-41" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <path fill="none" stroke="var(--paper)" stroke-width="3.8" d="M-25 0C-1 10 7-14 3-25M25-1C14-8-7 2-2 25"/>
+      </g>
+    </symbol>
+    <symbol id="flip" viewBox="0 0 24 24"><path d="M7 7V3h10v4m0 10v4H7v-4M4 14c-5-3 0-6 7-6s11 2 11 4c0 2.5-4 4-13 4m3-3-3 3 3 3"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h17l-5-5m6 13H4l5 5"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="m15 5 2-2q1-1 2 0l2 2q1 1 0 2L7 21H3v-4L15 5l4 4"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 6" stroke-width="3"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h20m-8-8 8 8-8 8"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></symbol>
+    <symbol id="print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H2V9h20v8h-4m-12-3h12v7H6z"/></symbol>
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M9 2h12v16H9ZM6 6 2 7l4 15 11-3M13 7h4m-4 4h4"/></symbol>
+  </svg>
+  <header>
+    <div class="wordmark"><svg aria-hidden="true" viewBox="0 0 68 54"><use href="#logo"/></svg>일요인쇄소</div>
+    <button id="about" class="quiet" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#paper"/></svg>종이와 인쇄</button>
+  </header>
+  <main>
+    <div id="studio">
+      <div class="court" data-design="rally">
+        <figure class="desk">
+          <div class="display">
+            <div class="card reserve" aria-hidden="true"><img id="other" alt="" width="500" height="700"></div>
+            <div class="card cover"><img alt="" id="art" src="rally.svg" width="500" height="700"></div>
+          </div>
+          <figcaption>
+            <span id="caption"></span>
+            <button class="turn" id="turn" aria-haspopup="dialog" aria-controls="compare"><svg aria-hidden="true"><use href="#flip"/></svg>뒷면 보기</button>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="order">
+        <div class="panel">
+          <p class="eyebrow" lang="en"><i></i>Sunday Sports</p>
+          <h1>일요일의 운동장</h1>
+          <p class="dek">두 사람에게 건넬 그림엽서를 한 장씩 고르세요.</p>
+          <section class="people" aria-labelledby="people-title">
+            <div class="row">
+              <h2 id="people-title">받는 사람</h2>
+              <button id="rename" class="quiet" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#edit"/></svg>이름 수정</button>
+            </div>
+            <div class="recipients">
+              <button class="who" aria-pressed="true"><img alt=""><span><b></b> <small></small></span><svg aria-hidden="true"><use href="#check"/></svg></button>
+              <button class="who" aria-pressed="false"><img alt=""><span><b></b> <small></small></span><svg aria-hidden="true"><use href="#check"/></svg></button>
+              <button id="exchange" aria-label="그림 교환, 두 사람이 받을 엽서 맞바꾸기" title="두 사람의 엽서 맞바꾸기"><svg aria-hidden="true"><use href="#swap"/></svg><span>그림 교환</span></button>
+            </div>
+          </section>
+          <fieldset>
+            <legend><span><span id="whose"></span>의 엽서</span> <small aria-hidden="true">← → 그림 선택</small></legend>
+            <div class="designs">
+              <label><input type="radio" name="art" value="rally" autocomplete="off">
+                <span class="swatch"><img alt="" src="rally.svg"><svg aria-hidden="true"><use href="#check"/></svg></span>
+                <b>랠리</b></label>
+              <label><input type="radio" name="art" value="spin" autocomplete="off">
+                <span class="swatch"><img alt="" src="spin.svg"><svg aria-hidden="true"><use href="#check"/></svg></span>
+                <b>스핀</b></label>
+              <label><input type="radio" name="art" value="strike" autocomplete="off">
+                <span class="swatch"><img alt="" src="strike.svg"><svg aria-hidden="true"><use href="#check"/></svg></span>
+                <b>스트라이크</b></label>
+            </div>
+          </fieldset>
+          <div class="buy">
+            <div class="total"><small>한 세트 · 2장</small><b>6,000원</b></div>
+            <button class="turn" id="verify" aria-haspopup="dialog" aria-controls="compare"><svg aria-hidden="true"><use href="#flip"/></svg>뒷면 대조</button>
+            <button class="main" id="view">선택표 보기<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section id="proof" hidden aria-labelledby="receipt">
+      <div class="slip">
+        <p class="eyebrow" lang="en"><i></i>Sunday Sports</p>
+        <h1 id="receipt" tabindex="-1">엽서 선택표</h1>
+        <p class="dek">일요일의 운동장 · 105 × 147 mm</p>
+        <ol>
+          <li><img alt=""><div><b></b><p></p></div><span>1장</span></li>
+          <li><img alt=""><div><b></b><p></p></div><span>1장</span></li>
+        </ol>
+        <p class="balance"><b>한 세트 · 2장</b><strong>6,000원</strong></p>
+        <p class="notice">선택 내용을 확인하고 인쇄할 수 있어요. 실제 주문이나 발송은 이루어지지 않습니다.</p>
+      </div>
+      <div class="actions">
+        <button id="return"><svg aria-hidden="true"><use href="#arrow"/></svg>다시 고르기</button>
+        <button id="printing" class="main"><svg aria-hidden="true"><use href="#print"/></svg>선택표 인쇄</button>
+      </div>
+    </section>
+    <p class="sr" role="status" id="news"></p>
+  </main>
+  <dialog id="compare" aria-labelledby="compare-title" aria-describedby="assignments">
+    <form method="dialog" class="row">
+      <h2 id="compare-title">두 장의 뒷면</h2>
+      <button class="turn" autofocus><svg aria-hidden="true"><use href="#cross"/></svg>대조 닫기</button>
+    </form>
+    <p id="assignments" class="sr"></p>
+    <div class="pairs"></div>
+    <template id="pair">
+      <figure class="pair">
+        <div class="front">
+          <img alt="" width="500" height="700">
+          <b></b>
+          <small></small>
+        </div>
+        <div class="back">
+          <div class="sheet">
+            <svg aria-hidden="true" viewBox="0 0 68 54"><use href="#logo"/></svg>
+            <span aria-hidden="true" class="stamp">일요<br>인쇄소</span>
+            <span>받는 사람</span>
+            <b></b>
+            <hr><hr><hr>
+            <small aria-hidden="true" lang="en">Sunday Print Club</small>
+          </div>
+        </div>
+      </figure>
+    </template>
+  </dialog>
+  <dialog id="details" aria-labelledby="details-title">
+    <form method="dialog">
+      <div class="row"><h2 id="details-title">종이와 인쇄</h2><button class="close" aria-label="닫기"><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+      <p>한 세트에 그림엽서 두 장이 들어갑니다. 같은 그림을 두 장 골라도 좋아요.</p>
+      <dl>
+        <dt>크기</dt><dd>105 × 147 mm</dd>
+        <dt>종이</dt><dd>미색 무광지 300 g/m²</dd>
+        <dt>뒷면</dt><dd>받는 사람 이름과 손편지 칸</dd>
+      </dl>
+      <p>가상의 인쇄소입니다. 이 화면에서는 고른 엽서와 이름이 적힌 선택표만 인쇄할 수 있어요. 결제와 발송은 하지 않습니다.</p>
+    </form>
+  </dialog>
+  <dialog id="names" aria-labelledby="names-title">
+    <form id="person-form">
+      <div class="row"><h2 id="names-title">받는 사람 이름</h2><button type="button" class="close" aria-label="닫기"><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+      <p>두 사람을 구분할 이름을 여덟 글자 이내로 적어 주세요. 새로고침하면 기본 이름으로 돌아갑니다.</p>
+      <label>첫 번째 사람<input name="first" autocomplete="off" maxlength="40" required></label>
+      <label>두 번째 사람<input name="second" autocomplete="off" maxlength="40" required></label>
+      <p id="warning" role="alert"></p>
+      <button class="main" type="submit">이름 적용</button>
+    </form>
+  </dialog>
+</body>
+</html>
