@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8f1">
+  <title>Endpaper plan · Fenloop Marbled Papers</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="download" viewBox="0 0 24 24">
+      <path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/>
+    </symbol>
+    <symbol id="book" viewBox="0 0 24 24">
+      <path d="M5 19.5V5a2 2 0 0 1 2-2h12v14H7a2 2 0 0 0 0 4h12m-1-4v4M9 3v14m3-10h4"/>
+    </symbol>
+    <symbol id="chevron" viewBox="0 0 24 24">
+      <path d="m6 9 6 6 6-6"/>
+    </symbol>
+    <symbol id="cut" viewBox="0 0 24 24">
+      <path d="M8.5 14.5 21 3M8.5 9.5 21 21M8.5 14.5a3.4 3.4 0 1 1-4.8 4.8 3.4 3.4 0 0 1 4.8-4.8Zm0-5a3.4 3.4 0 1 0-4.8-4.8 3.4 3.4 0 0 0 4.8 4.8Z"/>
+    </symbol>
+    <symbol id="stairs" viewBox="0 0 24 24">
+      <path d="M2 20h5v-5h5v-5h5V5h5M3 5h7v7M3 12l7-7"/>
+    </symbol>
+    <symbol id="person" viewBox="0 0 24 24">
+      <circle cx="12" cy="7.5" r="4"/><path d="M4.5 20c0-4.3 3.2-6 7.5-6s7.5 1.7 7.5 6"/>
+    </symbol>
+  </svg>
+
+  <header class="masthead wrap">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 54 48" aria-hidden="true">
+        <g id="wing">
+          <path d="M27 46C23 30 21 9 27 1c6 8 4 29 0 45"/>
+          <path d="M24.6 46C24 31 20 16 13 5c-4 13 3 25 11.6 41"/>
+          <path d="M21.6 46C17 34 11 22 3.8 16c-.4 13 8.4 22 17.8 30"/>
+          <path d="M17.6 46C12 41 6.4 34 .4 31c1.3 9 6 14.5 17.2 15"/>
+        </g>
+        <use href="#wing" transform="translate(54 0) scale(-1 1)"/>
+      </svg>
+      <span class="wordmark">Fenloop</span>
+      <span class="descriptor">Marbled<br>Papers</span>
+    </div>
+    <div class="event">
+      <span>Open studio</span>
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M10 0v20M0 10h20M3 3l14 14M3 17 17 3"/>
+      </svg>
+      <time datetime="2027-05-16">16 May 2027</time>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="heading">
+      <h1>Endpaper plan</h1>
+      <button id="save" type="button">
+        <svg aria-hidden="true"><use href="#download"/></svg>
+        Download TXT
+      </button>
+    </div>
+
+    <div class="settings">
+      <div class="project">
+        <label class="label" for="project">Project</label>
+        <div class="choice">
+          <svg aria-hidden="true"><use href="#book"/></svg>
+          <select id="project">
+            <option>Pocket ledger</option>
+            <option>Cloth journal</option>
+            <option>Atlas case</option>
+          </select>
+          <svg aria-hidden="true"><use href="#chevron"/></svg>
+        </div>
+        <span class="size">
+          <svg aria-hidden="true"><use href="#cut"/></svg>
+          <span class="sr">Cut size</span>
+          <span id="cut-size"></span>
+        </span>
+      </div>
+      <div class="session" role="radiogroup" aria-labelledby="session-label">
+        <span class="label" id="session-label">Session</span>
+        <div class="times">
+          <label><input type="radio" name="session" value="09:20" checked><span>09:20</span></label>
+          <label><input type="radio" name="session" value="11:40"><span>11:40</span></label>
+          <label><input type="radio" name="session" value="14:10"><span>14:10</span></label>
+        </div>
+      </div>
+    </div>
+
+    <section aria-labelledby="pull-title">
+      <div class="section-head">
+        <h2 id="pull-title">Drawer pulls</h2>
+        <span class="total" id="total"></span>
+      </div>
+      <ul id="pulls" class="columns"></ul>
+    </section>
+
+    <section class="route" aria-labelledby="drop-title">
+      <div class="section-head">
+        <h2 id="drop-title">Bench drops</h2>
+        <span class="direction">
+          <svg aria-hidden="true"><use href="#stairs"/></svg>
+          From the stairs
+        </span>
+      </div>
+      <ol id="drops" class="columns"></ol>
+    </section>
+    <p class="sr" id="status" role="status"></p>
+  </main>
+</body>
+</html>

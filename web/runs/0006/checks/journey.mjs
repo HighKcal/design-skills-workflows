@@ -8,11 +8,11 @@ import { festival } from './festival.mjs'
 import { paper } from './paper.mjs'
 import { tickets } from './tickets.mjs'
 
-const sites = {x1:festival, y1:paper, x2:tickets}
+const sites = {x1:festival, y1:paper, x2:tickets, y2:paper}
 
 export async function connect(page, pair) {
   assert.ok(Object.hasOwn(sites, pair))
-  const ui = await sites[pair](page)
+  const ui = await sites[pair](page, pair)
   const axes = conditions(pair)
   const controls = axes.map((vs, group) => vs.map(value => ui.radio(group, value)))
   const checked = async () => Promise.all(controls.map(async (items, group) => {

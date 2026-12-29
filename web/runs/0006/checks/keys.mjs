@@ -49,7 +49,7 @@ export async function keys({page, ui, goals, capture, files, row}) {
   row.steps = []
   row.names = []
   for (const [i,name] of ui.groupNames.entries()) {
-    const role = ui.combo?.[i] ? 'combobox' : 'group'
+    const role = ui.groupRoles?.[i] || 'group'
     const group = page.getByRole(role, {name:new RegExp('^'+name.replace(/[?]/g,'\\?')+'$','i')})
     row.names.push(await group.ariaSnapshot())
   }

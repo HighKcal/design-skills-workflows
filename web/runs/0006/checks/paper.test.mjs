@@ -5,10 +5,10 @@ import { watchDownloads } from '../../../research/downloads.mjs'
 import { connect, save, select, verifyFile } from './journey.mjs'
 import { run, sides, targets } from './plans.mjs'
 
-for (const side of sides) test(side+' y1 reads each bench, including its actual pattern', () =>
-  withBrowser('chromium', browser => visit(browser, run+'/'+side+'/out/y1', screens[1], async (page, errors) => {
-    const ui = await connect(page, 'y1')
-    const {initial, one, two} = targets('y1')
+for (const pair of ['y1','y2']) for (const side of sides) test(side+' '+pair+' reads each bench, including its actual pattern', () =>
+  withBrowser('chromium', browser => visit(browser, run+'/'+side+'/out/'+pair, screens[1], async (page, errors) => {
+    const ui = await connect(page, pair)
+    const {initial, one, two} = targets(pair)
     const files = watchDownloads(page)
     try {
       await ui.verify(initial)
@@ -23,7 +23,7 @@ for (const side of sides) test(side+' y1 reads each bench, including its actual 
         assert.notEqual(text, original)
         assert.throws(() => verifyFile(ui, one, {name,bytes:Buffer.from(text)}))
       }
-      const list = page.locator('#drops')
+      const list = page.locator('#drops,#benches')
       const earlier = await list.innerHTML()
       await select(ui, two)
       assert.throws(() => verifyFile(ui, two, {name, bytes}))
@@ -37,7 +37,7 @@ for (const side of sides) test(side+' y1 reads each bench, including its actual 
       await list.evaluate((el,html) => {el.innerHTML = html}, latest)
       const good = await ui.verify(two)
       // Swap just two swatches. Labels, counts and totals must not hide this change.
-      await page.locator('#drops > li:first-child .item .chip,#drops > li:first-child .item .paper')
+      await list.locator(':scope > li:first-child :is(.chip, .paper, .swatch)')
         .evaluateAll(([a,b]) => {
           const first = getComputedStyle(a).backgroundImage
           a.style.backgroundImage = getComputedStyle(b).backgroundImage

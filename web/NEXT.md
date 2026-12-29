@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-29 02:53 UTC. **web/ · 0006 making.** 0005 hold, 채택판과 배포본은 없다.
+2026-12-29 03:11 UTC. **web/ · 0006 making.** 0005 hold, 채택판과 배포본은 없다.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition,weekend}.test.mjs
 ```
 
-**재개 지점** x2 두 원본 수령 완료. y2 제작 sage·pearl은 02:46:50과 02:47:03 UTC 시작. 둘 다 완료한 뒤 제출본을 확인한다. 다음은 y2 직접 조작과 [검증·촬영](runs/0006/checks/README.md), 검토용 복사본 준비다. `./with-env python3 lab.py pair` 전에는 실제 전체 촬영과 대조가 필요하다.
+**재개 지점** `./with-env python3 lab.py status`로 making이면 pair를 한 번 실행한다. reviewing에서 `work/0006/readers-*`가 아직 없을 때 `./with-env python3 runs/0006/checks/packets.py work/0006/pictures-h2uBBU`로 검토 자료를 준비한다. views는 다시 찍지 않는다. 검토 완료 전에는 순서와 진행 중인 응답을 열지 않는다.
 
 ## 결정과 근거
 
@@ -64,3 +64,5 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - x1 원본과 반복 검사 bb56b80 원격 확인. [복귀·키보드](runs/0006/making.md) 재현, `work/0006/return-Mk2xzN`과 `keys-QbpUIJ`에 총 48회 복귀와 12회 키 수령, 폭 전환 12회가 있다. 테스트 9개 통과. y1 첫 직접 조작 사본은 `work/craft6/main/try-{CPG1b5,zjOnzF}`다.
 - 복귀 도구 4cb6c23 원격 확인. y1 9조합 108개, 추가 44개 `work/0006/matrix-{nNBqLN,yrWXlT}`와 `return-2aLpb9` 24경로 검산. y1에서 초점 두 장만 비교하면 빠지는 문제를 [제작 기록](runs/0006/making.md)에 남겼다. x1·y1의 `keys-gYyUi4` 48방문 재검사. 조작 11개, 관찰표 2개, 판정 9개 테스트 통과.
 - 첫 실습실 5a5e2ff 원격 확인. x2의 Chromium 탐색 `work/craft6/main/try-{IQ2j6T,S9WB9l}`. `work/0006/matrix-{urTdCD,TN7icM}` 72·44건, `return-39Bo98` 24경로 두 번, `keys-FyY5mh` 24방문, `reflow-XIJ6ai` 36방문. 테스트 13개 통과. `pictures-gq0o9L`의 세 쌍 예행 촬영 24장·TXT 24개가 `pictures-{HaC4ox,4Iv6KH}`와 같았다.
+- x2 1c826ae 원격 확인. sage·pearl 02:54·02:57 완료, y2의 세 파일씩 대조한 원본 수령. 제본 네 안 `work/0006/matrix-{c0E9op,OrQsKs}` 216·88개 일치, `keys-gf007J` 24개 키 수령, `return-Fgq9x9` 48경로 중 40 일치. `access-0Fy6On`과 `ink-1Txp3I`는 미결 항목 포함. `revisit.test.mjs`에서 무늬 1px 차이를 관찰해 위치와 범위를 남겼다.
+- y2 원본 두 개와 공통 점검을 마쳤다. 정식 촬영 `work/0006/pictures-h2uBBU`와 예행 두 번에서 화면 32장과 파일 32개가 같았다. 장면 검사 16쌍 정상, 직접 대조 완료. 여덟 구현의 [제작 기록](runs/0006/making.md)을 갱신했다.
