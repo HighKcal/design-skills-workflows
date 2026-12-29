@@ -4,6 +4,16 @@
 
 강연에서는 관객이 답을 짐작한 뒤 그림에서 근거를 찾을 시간을 준다. 혼자 읽는 제안서에서는 결론이 유효한 조건을 처음부터 함께 보여 준다. `audience-pptx`는 이런 차이를 바탕으로 이야기 순서와 한 장의 배치를 결정하고, 저장한 PowerPoint를 다시 열어 편집할 수 있는지 점검하는 제작용 스킬이다.
 
+## 폴짝! · 깡통 개구리 사진관
+
+[**1분 가족 공연 7장**](examples/booth/폴짝.pptx) · [글꼴](examples/post/BagelFatOne.zip) · [전 장과 진행 순서](examples/booth/README.md) · [사라지는 한 글자](examples/booth/studio.md)
+
+| 소리가 뛰는 무대 | 함께 읽고 | ‘폴’을 빼면 |
+| --- | --- | --- |
+| [![남색 무대에 셔터 세 소리와 한 번의 도약](examples/booth/stage-3.jpg)](examples/booth/stage-3.jpg) | [![두 번 뛴 개구리 아래에 폴짝 두 번](examples/booth/stage-5.jpg)](examples/booth/stage-5.jpg) | [![양쪽에서 한 글자씩 사라지고 짝 두 개가 남았다](examples/booth/stage-6.jpg)](examples/booth/stage-6.jpg) |
+
+관객은 들어온 손님을 손가락으로 세고, 초록이가 뛸 때 손뼉을 친다. 제목에서 ‘폴’을 빼면 방금 들은 소리가 된다. 마지막에 사진을 찍힐 차례는 누구일까?
+
 ## Night Ferry · 한 장 더 팔았더니
 
 [**회의용 8장**](examples/cutoff/Night-Ferry.pptx) · [**휴대폰용 1장**](examples/cutoff/Press-or-Refund.pptx) · [글꼴](examples/combloux/Barlow-Condensed.zip) · [전체 화면](examples/cutoff/README.md) · [승인할 조건](examples/cutoff/sources.md) · [재킷을 남긴 이유](examples/cutoff/studio.md)

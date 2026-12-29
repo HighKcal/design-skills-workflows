@@ -4,16 +4,18 @@
 
 ## 공개 제작 · 이어서 할 일
 
-2026-12-29. 최근 [Night Ferry와 휴대폰 발주표](examples/cutoff/README.md), [관람과 수정](examples/cutoff/studio.md)이 준비됐다. 마감 표는 가상의 수량별 규칙이다. PPTX가 현재 원장과 연결되지는 않는다. 전달 파일에는 내장 시트와 그림 설명이 있다. 특정 저작 도구로 전체 재수출한 사본에서는 이 둘이 사라졌다. 실제 PowerPoint와 현장은 미확인이다.
+2026-12-29. 최근 작품은 [폴짝!](examples/booth/README.md)과 [Night Ferry](examples/cutoff/README.md)다. [열 번째 후보](runs/0030/decision.md)는 보류했고 현재 채택본은 [0002](exports/0002/SKILL.md)다.
 
-[열 번째 스킬 후보](runs/0030/decision.md)는 보류다. 채택본은 [0002](exports/0002/SKILL.md)다. 다음은 ‘폴짝!’과 ‘Coppia’를 실험과 구별해 끝까지 편집한다. 첫 작업은 [남색 극장](runs/0027/before/out/deck.pptx)의 세 사진과 공중 사진이 다시 나오는 마지막 장을 이어 보고 [다른 독해](runs/0028/review.md)와 대조하는 것이다. 글꼴은 [재현 준비](research/series10.md#재현-준비)에서 확인한다. ‘Coppia’는 [3장](runs/0029/decision.md)에서 주문할 때까지 20의 뜻과 품목이 뒤집히는 곳을 고친다. 원본과 판정은 그대로 둔다. 이후 새 제작 후보는 0002에서 출발한다.
+다음은 ‘Coppia’의 3→4장을 고친 별도 작품이다. [0029](runs/0029/decision.md)의 두 원과 [0030](runs/0030/decision.md)의 주문 검산을 나란히 본다. 20인분과 주문할 20잔, 보유·발주 수량이 뒤집히는 곳까지 식기 도록의 개성을 이어 본다. Tognana 2022년 카탈로그 인쇄 210~211쪽과 Ginori 1735의 Catene Scarlatto 2024년 27쪽은 사전 조사에서 찾았다. 직접 원문을 대조할 차례다. 실험 원본과 판정은 그대로 둔다. 별도의 다음 스킬 후보는 0002에서 시작한다.
 
 ```bash
 source tools/runtime.sh
 python3 lab.py status
 python3 tools/audit_run.py 0030
-python3 tools/check_chart_data.py examples/cutoff/Night-Ferry.pptx
+python3 tools/package_skill.py 0002 --check
 ```
+
+[글꼴과 공통 환경](research/series10.md#재현-준비), [검토 절차](research/protocol.md).
 
 ## 환경과 진행 기록
 
@@ -221,6 +223,10 @@ PPTX 세 편 8장과 문구·표 편집본을 다시 열고 렌더했다. 시각
 
 2026-12-29. Coppia의 받침 빠진 두 번째 원이 전환과 독창성에서 앞섰다. 주문까지 같은 줄에서 검산하기 좋은 안과 전달 선택이 갈렸다. 열 번째 후보는 기준·후보 각 1회 우세로 보류한다. [독립 기록](runs/0030/review.md)과 원본 둘을 보존하고 11건의 해시와 재제작·렌더링 대조 7건을 확인했다.
 
-### [Night Ferry · 음반이 사라지는 한 장](examples/cutoff/README.md)
+### [Night Ferry · 음반이 사라지는 한 장](examples/cutoff/README.md) · `c958ff8`
 
 2026-12-29. [회의용 8장](examples/cutoff/Night-Ferry.pptx)과 [휴대폰용 1장](examples/cutoff/Press-or-Refund.pptx)을 제작했다. 400·401·420장의 사건과 마지막 표를 따로 편집했다. [네 번의 회의용 독해와 폭 360의 세로판](examples/cutoff/studio.md), [원장의 현재 값과 강조](research/ledger.md)를 검토 절차에 반영했다. 실제 기기와 사람의 평가는 없다. 사본의 표 문구를 고쳐 다시 열고 차트 14셀을 확인했다. 세로 선택지를 넣은 뒤 0030 일곱 항목과 테스트 85건이 통과했다.
+
+### [폴짝! · 깡통 개구리 사진관](examples/booth/README.md)
+
+2026-12-29. 0027·0028 뒤에 [일곱 장 공연](examples/booth/폴짝.pptx)을 별도 제작했다. 다섯 사진은 그대로 두고 ‘폴’ 두 글자만 빼 손뼉 소리를 남겼다. [두 결말의 검토](examples/booth/studio.md)에서 두 AI가 긴 판을 골랐다. 4장 질문과 5장 대답 시간을 고쳤고 두 새 AI가 화면과 대사를 다른 순서로 읽었다. [신호가 주어지는 때](research/endpaper.md)를 검토 절차에 넣었다. 별개 사본에서 오른쪽 손뼉과 끝의 구호를 바꿔 다시 열었다. 실제 공연과 PowerPoint 앱은 미확인이다.
