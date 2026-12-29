@@ -23,8 +23,7 @@ export async function triggered(item, action) {
   }, action)
 }
 
-export async function inspect(folder, pair, samples) {
-  const rows = (await readFile(join(folder,'events.jsonl'),'utf8')).trim().split('\n').map(s => JSON.parse(s))
+export function observeJourney(pair) {
   const frames = [], inspected = []
   let ui
   const get = async page => {
@@ -34,7 +33,7 @@ export async function inspect(folder, pair, samples) {
     const {key, matches} = await ui.describe()
     return {key:key.join(' '), matches:matches.map(k => k.join(' '))}
   }
-  const replay = await replayVisit(folder, {
+  const hooks = {
     afterFrame:async ({page, name, stage}) => {
       const scroll = await page.evaluate(() => [scrollX,scrollY])
       frames.push({name,stage,scroll,...await get(page)})
@@ -44,7 +43,14 @@ export async function inspect(folder, pair, samples) {
       const save = state.modal ? false : await triggered(ui.save,action)
       inspected.push({attempt,action,save,...state})
     }
-  })
+  }
+  return {frames,inspected,hooks}
+}
+
+export async function inspect(folder, pair, samples) {
+  const rows = (await readFile(join(folder,'events.jsonl'),'utf8')).trim().split('\n').map(s => JSON.parse(s))
+  const {frames,inspected,hooks} = observeJourney(pair)
+  const replay = await replayVisit(folder,hooks)
   replay.differences = {}
   if (replay.changed.length) await withBrowser('chromium',async browser => {
     const page = await browser.newPage()
