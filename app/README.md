@@ -72,6 +72,14 @@
 
 `Ctrl+4`로 원격 발표자를 준비하고 `F8`로 가린다. `F2`로 사회자의 이름을 고친 뒤 `F8`과 `F5`에서 각각 어느 문구가 나오는지 본다. [단일 파일 실행과 정정 연습](examples/han-kan/README.md) · [두 시안과 진행석을 고른 근거](research/han-kan.md) · [관객 창을 닫은 뒤 `F6`로 복구](examples/han-kan/README.md#관객-창만-사라졌을-때)
 
+### [막간](examples/makgan/README.md) · Qt Quick
+
+| [내일 집에서 읽을 대본](examples/makgan/tomorrow.png) | [통화가 끝나면 바로 녹음](examples/makgan/monday.png) |
+| --- | --- |
+| [![공사가 끝나는 시각과 낭독 일정](examples/makgan/tomorrow.png)](examples/makgan/README.md) | [![11일 두 약속이 이어지는 시간표](examples/makgan/monday.png)](research/makgan.md) |
+
+11일 녹음만 먼저 한 시간 늦춘다. 6일에서 **녹음 시간 변경**을 열고 ‘각각 1시간 늦게’와 ‘모두 15:00 시작’을 번갈아 누른다. [같은 네 날짜를 고르고도 세 번만 바뀌는 이유](research/makgan.md)와 [기존 여섯 작품의 차이](runs/0014/result.md)를 볼 수 있다.
+
 후속 앱은 비교가 끝난 뒤 다시 다듬었다. 추가 제작 기회가 있었으므로 스킬의 효과를 판정할 때는 아래의 동결 원본만 쓴다.
 
 ### [막간 · 여섯 작품 비교](runs/0014/result.md) · Qt Quick

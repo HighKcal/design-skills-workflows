@@ -1,16 +1,14 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-30 09:58 UTC · `app/` · [일곱 번째 후보](draft/design-app-flows/SKILL.md) `746191d781f15c203ada5a0fb783f5918a70a2931c5f2ccbf90cb613b2b80bc5`. [장날](runs/0013/result.md)과 [막간](runs/0014/result.md) 모두 `closed / hold`.
+2026-12-30 10:41 UTC · `app/` · [일곱 번째 후보](draft/design-app-flows/SKILL.md) `746191d781f15c203ada5a0fb783f5918a70a2931c5f2ccbf90cb613b2b80bc5`. [장날](runs/0013/result.md)과 [막간](runs/0014/result.md) 모두 `closed / hold`.
 
 [0011](runs/0011/result.md)과 [0012](runs/0012/result.md)는 여섯 번째 후보를 비교했고 모두 `closed / hold`다. 기준은 여전히 스킬 미사용이다. 옛 후보는 `runs/0012/frozen/draft`에 보존했다. 원격에서 관객 창 복구 `232e57c`, 햇조각 `1a351b0`, 새 후보와 두 의뢰 계획 `99b3833`까지 확인했다. 실사용자와 자동 호출은 미확인이다.
 
 ## 다음 실행
 
-루트 AGENTS.md, 담당 변경과 두 diff, [지시문 v2.28](App_Design_Workflow.txt)를 확인한다. 작업 디렉터리는 `app/`, 도구는 [환경 안내](research/README.md)를 따른다.
+루트 AGENTS.md, 담당 변경과 두 diff, [지시문 v2.29](App_Design_Workflow.txt)를 확인한다. 작업 디렉터리는 `app/`, 도구는 [환경 안내](research/README.md)를 따른다.
 
-후속 예제의 공통 시각과 조작 설계를 `.local/paper-calls/`에서 시작한다. 최종 예제의 행동을 바꿀 때는 기존 원본 A2와 두 시안에서 확인한 회귀를 함께 봐야 한다.
-
-- 원격 `cbcb37b`에서 0014와 지시문 v2.28 반영을 확인했다. `.local/paper-calls/plan.md` 별도 제작, `.local/{coffee-rail,dove-score}/notes.md`와 개별 시안, `.local/dry-olive/notes.md` 공개 근거의 독립 확인이 끝났다. 총괄 `.local/paper-calls/compare.py`에서 두 시안의 확정·삭제와 날짜 왕복 27회. 사전 업무 노출은 [별도 기록](research/context.md)에서 확인한다.
+[막간](examples/makgan/README.md) 후속 제작과 검증을 마쳤다. 다음은 `.local/qnames30/clashes.py`와 `.local/{lyric-wasp,interval-desk}/`의 Qt 이름 충돌을 공식 구현과 대조하고 재현법을 정리한다. 다음 후보 근거의 독립 검토 `.local/{basil-sky,moss-rose,harbor-ivy}/notes.md`는 배정을 되풀이하지 않는다.
 
 ```bash
 python3 -B lab.py status
@@ -19,8 +17,16 @@ python3 -B -m research.archive 0014
 python3 -B -m unittest tests.test_checkpoint tests.test_appointments tests.test_interval_visit
 ```
 
-- 막간 후속 예제. 원본 A2 `runs/0014/before/out/02/Main.qml`에서 시간순 표시와 직후 입력을 따로 시험한다. 결과 시각과 명령이 붙은 두 가지 흐름을 만들고 동작과 그림을 비교한다. 15:30 통화와 14:30 통화 모두 한 번·같은 자리·가까운 자리·실제 삭제와 다음 편집·되돌리기, 다른 날짜 복귀를 다룬다. `research/cases/interval_repeat.py`에 원본 경로가 있다. 별도 예제를 승격 자료로 삼지 않는다.
 - 별도 탐색 `.local/dawn-study/variants.md`에 새벽 우유 v11까지 저장했다. 키보드 수량 끝, 가려진 품목의 적용·취소·Esc 복귀를 수정했다. 독립 사용 전에 두 구조의 동작과 조건을 정한다. `.local/interval-desk/anchors.py, five/, lint-first.json`은 Qt 이름 충돌 반례. 다음 스킬 비교 전에 일반 조언과 제작자에게 보이는 자료를 확인한다.
+
+## 막간 후속 예제
+
+- `examples/makgan/Main.qml`. [실행](examples/makgan/README.md)과 [검증 근거](research/makgan.md). `bash research/env.sh qt -m unittest -v tests.qt_makgan_test`는 Linux Qt offscreen과 가상 X11. 기본 두 순서, 8일 왕복, 서로 다른 원시각, 이력, 큰 글자에서 9시각 × 2제안과 단추 가장자리, 눌러 둔 삭제의 대상 교체. `.local/rejoin-30/allMk22.log` 14개 통과. 그중 X11에서 여섯 경로를 반복했다. 별도 제작으로 0014의 결과를 고치지 않는다.
+- `.local/paper-calls/{plan,approach,size,mixed}.md`와 `look.py`에 시안 진행. `.local/{coffee-rail,dove-score}/` 조작 모형, `.local/dry-olive/notes.md`와 [공개 사례](research/evidence.md#35-같은-곳을-다시-눌러야-할-때와-거기에-반대-명령이-생길-때), [사전 맥락](research/context.md) 원격 `1caaae1`까지 확인. `a02, a04` Qt 이름 반례는 별도 프로브로 보존한다.
+- `.local/paper-calls/a06, a07`는 그림 폭 473과 317. `size.md`와 `scale.review`, `.local/sorrel-lane, marsh-wind` 반대 순서 두 AI가 모두 작은 쪽. 공개 전 8일 후속 검토와 분리했다. `a0{6,7}forecast{s,w}`에서 처음 짚은 두 좌표 4회 재현. 공사 메모와 제안 표시를 다시 배치했다. `a10proof{c,x}`의 취소·확정 자리에서 11일까지 이동하던 문제를 `a11proof{c,x}`에서 고쳤다.
+- `.local/paper-calls/mixed.md`, `mixed.py`, `.local/paper-modes/`에 a12와 a13의 차이와 시작점. `.local/{lake-kite,honey-finch}` 같은 시각과 복귀, `.local/{palm-ridge,june-reed}` 각 시각 이동 및 합독. `mixed0.json`, `mixed1.json` 두 순서와 각각 다른 과제에서 모두 구체적인 선택지 B 선호, 결과·입력 수 동률. `bash research/env.sh qt .local/paper-calls/retrace.py 0 1`로 8경로 44입력의 화면과 저장 상태를 재현했다. 원본과 다른 추가 제작 기회가 있다. 미리 알았던 햇조각과 관객 창의 조언은 있으나 막간과 표현 차이를 언급한 사람은 없었다. 실사용자 결과가 아니다.
+- `a13→a16`에서 수정안을 열고 첫 선택지까지 Tab 7회→1회. `a17-a/960-9.png` 눈금과 2시간 표기 충돌, `a18mid/07-editor.png` 90분 표기와 버튼 겹침. `a19edge`에서 11일 16시 확정 상단을 누르고 981,677을 다시 누르면 통화도 등록됐고 `a20edge`에서 해결했다. `.local/ink-marsh/notes.md` 독립 QA와 `.local/paper-calls/{nav,hold,negatives,held-mouse}.py`에서 17시 끝과 Space를 누른 삭제의 다른 통화 재실행을 확인했다. `.local/rejoin-30/{limit-a20,limit-a21,mh20,mkPrevLimits2,hm22}`에서 이전 실패와 수정 대조. 최종 `a22`, `showcase.py`로 대표 10장 전후 동일. 지시문 v2.29에 영역과 키보드 전환을 추가했다.
+- `.local/rejoin-30/{mPy22Full,mQt22Full}.log`에서 Python 212개, Qt 전체 72개 통과. 0014 공개 사본과 동결본 일치. 최종 제작본 `qmllint --max-warnings 0` 통과.
 
 ## 막간 완료
 
@@ -31,6 +37,7 @@ python3 -B -m unittest tests.test_checkpoint tests.test_appointments tests.test_
 - [일정 근거](research/evidence.md#34-다음-약속-찾기와-그-사이에-새-일을-잡기) 원격 `66afba9`. `.local/{wild-poem,cloud-coral,flint-linen,olive-jet}/notes.md`에서 이용자·제품·판정 반례·조작 도구를 독립 검토하고 원문과 합성 사례를 대조했다. [Qt 익명 사용](research/qt-play.md)은 인계용 첫 장면과 직접 입력, 첫 관찰 마감과 최종 답, 다른 좌표에 눌러 같은 장만 본 경우를 구분한다. 이전의 두 창 기록 32개에서 이력 대조 성공. `cm-birch-a, cm-iris-a`는 과제가 없어 제외. 과거 결과를 교체하지 않는다.
 - `.local/interval-desk/canary.py`로 첫 한 번은 진행자가 눌러 준비만 하고 1을 읽은 사람이 2로 만든 뒤 반대 순서도 확인했다. `.local/rejoin-30/`의 `revDesk, revDeskRun, host2, hostFull, qStages, py14a`, Qt 전용 `hostFinal`. Python 196개, Qt 최종 58개 통과. 단일·두 창 검토 12개와 양쪽 표시 환경 확인 2개를 포함한다. `python3 -B .local/interval-desk/probe.py -v`에서 날짜를 바꿔도 네 건, 통화 시작이 겹치는 경계 검산 등 5개 통과.
 - `.local/interval-desk/{recheck.py,judge.py}`로 공개용 입력과 순서·검토자의 선택을 대조했다. `.local/rejoin-30/{py14suite,qt14suite}` Python 212개와 Qt 58개 통과. 0014 공개 사본 대조 통과. 지시문 v2.28에 정렬의 양쪽 순서와 사전 정보 확인을 추가했다.
+- 원격 `cbcb37b`까지 0014 판정과 공개 사본을 확인했다.
 
 ## 장날 완료
 
