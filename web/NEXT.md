@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-29 09:21 UTC. **web/ · 0006 종료 hold.** 채택판과 배포본은 없다.
+2026-12-30 06:39 UTC. **web/ · 0006 종료 hold.** 제작 스킬 채택 전.
 
 ## 다시 시작할 때
 
@@ -18,10 +18,10 @@ git diff --cached -- "$track/"
 ```bash
 python3 lab.py status
 ./with-env python3 -m research.history
-./with-env node --test tests/{plates,books,backdrop,contrast,shelf-return,recognition,weekend}.test.mjs
+./with-env node --test tests/dusk.test.mjs
 ```
 
-**재개 지점** `./with-env node --test tests/fins.test.mjs tests/refraction.test.mjs`와 `./with-env node research/surface/projection.mjs`로 금빛 소매를 확인한다. 다음에는 `work/surface/reading-plates`의 글과 그림을 검산하고, `work/surface/{key-probe,material-critique}`의 제본 경로를 검증한다. 0006 보류, 새 비교 전.
+**재개 지점** [한 판만 더](research/surface/dusk.md)를 마치고 `work/surface/keepvisible`과 `work/surface/down-release/report.md`에서 지목한 320×360과 720×496의 포인터 경로를 새 사본으로 재현한다. `work/surface/tint-return/report.md`의 볕그림은 실제 기록 거절과 모의 실패를 나눠 검증한다. 0006 보류, 다음 비교 등록 전.
 
 ## 결정과 근거
 
@@ -114,3 +114,22 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - 초기 `work/surface/fins-reading/report.md`의 표지·본문 연결, 세모와 중복 강조 지적을 확인했다. `main/pool-jTuDYg` 28조각을 한 장씩 검게 둔 뒤 벽의 빛을 살폈다. `main/end2-H3r68Q`와 `work/surface/fins-walk/site`에서 새 4번은 꼬리와 물결 중 하나를 골라 파랗게 바꾼다. `main/findGold.mjs` 세 엔진의 고리 아래 표본이 물결에서만 바뀐다. `main/audit-VvG6SX` 18조건 axe 위반 0, 15조건의 번호 대비는 미판정. finder-practice와 composition-methods 조사 중.
 - `work/surface/main/letters-lpg5Jx` 36크기 × 3글자율 × 6경로 × 3엔진에서 1,944회. 가로 넘침·확인한 글자 줄바꿈·화면 안쪽 중심점 가림 0. `recode-ZJZhBB`, `spin-2f3Guv`에서 마지막 라디오의 오른쪽 키가 WebKit에서 순환하지 않는 것은 기본 입력과 같았다. `firstTestFin5.mjs` 15개 통과. `work/projection-eyXTy8` 세 엔진에서 고리 아래 물결 면적 24,802~24,803, 아래꼬리 0. `work/surface/fins-walk/report.md` 첫 독해 완료.
 - `work/surface/main/finish-{Cce5DC,RIAVZh}` 세 가지 복귀 링크, `coverkey-fFN0XF` 여섯 크기 × 세 엔진의 표지 왕복 확인. `letters-D66U02` 1,944회, `audit-3XqCKN` 60개 대비 미판정. `fink-vAm4sM`, `paintmark-0XGhD0`, `mink-{IjBRA6,oB1pJg,65eRLI}`에서 두 차례 글자색 교체로 바탕 확인. `cadence-aVOChP`에서 그리기 호출 24→12, 수정 뒤 [금빛 소매](research/surface/fins.md)·원판 26개 검사 통과. `work/surface/{finder-practice,composition-methods}` 두 보고서 도착. `work/surface/{keepvisible,read-one-print,read-one-dusk}` 별도 검증 진행.
+- 32bdd9b 원격 확인. `work/surface/reading-plates` 두 산문 시안의 인쇄판 3개를 `main/replayKettle.mjs`로 다시 그리자 모두 원본 WebP와 바이트가 같았다. `work/surface/read-one-{print,dusk}/report.md`의 관찰을 대조했다. `work/surface/main/kettle/test-BToIN2`에서 원본 2편 × 5크기 × 3엔진, 해를 눌러도 30번 전부 주전자 오른쪽이 열렸다. 본문의 흰 틈과 그림에서 흰 틈을 누른 60번은 맞았다.
+
+## 12월 29일 중단 당시 로컬 사본과 미확인 항목
+
+```bash
+./with-env node work/surface/main/gridPrint.mjs work/surface/main/kettle/site chromium
+./with-env node work/surface/main/oldPrint.mjs work/surface/main/kettle/site
+```
+
+- ‘한 판만 더’ 수정 시안은 `work/surface/main/kettle/test-GIcSFQ/`에서 해 30건, 그림과 본문의 흰 틈 60건, 초점 복귀 90건을 확인했다. 세 엔진 글자 크기 검사 810건은 실행만 끝났다. 판 교체·회전 시 확대 위치 유지와 닫은 뒤 읽던 줄 복귀는 미검증이다. 판화 소스와 출력은 같은 상위 폴더의 `settled.js`, `ink-PTkENY/`에 있다.
+- `work/surface/keepvisible/` 담당을 중단했다. 담당 보고상 초점 가림은 원본 88/534건, CSS와 JS를 함께 바꾼 사본 0/534건이다. 총괄은 `focus.mjs`, `reading.mjs` 등의 결과를 독립 검증하지 않았다. 0006 원본과 판정은 유지한다.
+
+## 판화와 조작 위치 연구 재개
+
+- 12월 30일 재개. 중단 직전 판화의 `fit-U8eANe/records.json` 810건 중 289건에 경고. 문서 가로 넘침 69건(확대창을 열고 같은 배경을 센 58건 별도), 확대창 제목과 위치 단추의 영역 교차 22건, 세로로 벗어난 조작부 또는 제목 25건이다. 세로쓰기 제목 너비 경고는 화면 확인이 필요하다. `work/surface/{down-release,tint-return,change-booking}` 독립 검증·조사 진행.
+- 판화 `work/surface/main/kettle/fit-lHJRpt/`에서 가로 넘침·제목과 조작부 교차·확대창 이탈 경고 0/810. 세로쓰기 내부 경고 40건은 `glyph-ZA8DGe/`에서 대조했다. 짧은 창에서는 해 모양이 남도록 크기를 조절했다. `turn-UWL8kH`에서 읽던 줄 이탈 32/144, `turn-baJrfg`에서 0/144. `work/press-ssLUeB`의 판화 4개 동일. `work/surface/{down-release,change-booking}` 독립 보고서 수령. 0006 보류.
+- `work/surface/main/kettle/keys-{PQMGYm,zrYR0L,4RBUaW,3REeKj}` 756시점의 조작 경고는 51→6→0→0. 그림이 창보다 큰 12시점은 중심만 확인한다. `work/surface/dusk-visit/report.md` 수정본 첫 읽기 뒤 내어쓰기 수정, `lines-5soL11`에서 두 줄 설명 9개 정렬. `swatch-afo4KL`의 네 지점으로 색판을 구분. 판화·금빛 소매·원판 47건 통과.
+- `work/surface/keepvisible/results`의 4종 × 3엔진 × 178개 위치를 독립 계산해 88·71·0·0건 확인. `down-release`의 방향키 경합, `tint-return`의 WebKit 연속 편집 손실, `change-booking`, `public-compare`, `comparison-practice` 새 보고서 수령.
+- [한 판만 더](research/surface/dusk.md) 최종 시안 `work/dusk-BIlifh`에서 크기 810건, 판 전환·줄 복귀 144건, 키 756시점 확인. 세로쓰기 제목 내부 경고 40건 기록. `work/dusk-titles-qRgQPU`는 제목 주변까지 남긴 24장, 레이아웃 810건 대조 일치. `work/surface/main/fen/trace-dxuJF8`에서 제본 실습실 원안과 사본 독립 재현 중.
