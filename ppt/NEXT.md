@@ -2,35 +2,12 @@
 
 작업 범위는 `ppt/`다. 재개 시 루트 AGENTS.md와 PPT_Design_Workflow.txt를 읽고 담당 변경·마지막 회차의 실제 파일·`python3 lab.py status`를 대조한다. 다른 담당자의 파일은 건드리지 않는다. 연구 절차와 제작용 스킬을 구분한다.
 
-## 재개 · 제품 시연
+## 13차 · 물건에 손을 대면
 
-2026-12-30 06:19 UTC 사용자 재개 지시로 중단을 해제했다. 담당 Git 변경은 아래 중단 기록 하나뿐이었다. 0038 closed와 양쪽 실물을 대조했다. 당시 lab.py가 안내한 작품 세 건은 이미 끝났다. 같은 회차를 열지 않는다. 배포본 0002 유지.
+2026-12-30 재개. [12월 29일의 중단 기록](https://github.com/HighKcal/design-skills-workflows/blob/87b87a6/ppt/NEXT.md)에 있는 네 개 조사 메모를 [시연 연구](research/demonstration.md)에 반영했다. 0038은 이미 닫혔다. 0002를 유지한다. [토마토트](examples/market/studio.md)는 설계 참고용이다.
 
-- 네 개 조사 메모를 [시연 연구](research/demonstration.md)에 통합했다. 기존 [토마토트](examples/market/studio.md)는 설계 참고용이다. 먼저 새 종이 엽서 시연을 만들어 같은 장면을 키운 것과 실제 위치가 바뀐 것을 구분해 보는 중이다. 임시 작업은 `.work/dawn/`. 동결 전이며 판정용 자료가 아니다.
-- 접근성 확인은 `.work/group13/`의 Chime 별도 사본에서 한다. 그림 하나가 다이 한 칸과 일치하지 않는다. 편집과 다시 열기, 실제 낭독의 근거를 가른다. 원본을 고치지 않는다.
-
-<details>
-<summary>재개 전 인수인계 원문 · 2026-12-29</summary>
-
-## 일시 중단 · 2026-12-29 09:31 UTC
-
-사용자의 중단 요청으로 멈췄다. 명시적인 재개 지시를 받은 뒤에만 이어 간다. 중단 시점에 새 실험을 열지 않았고 위임한 조사와 직접 시작한 실행은 모두 종료됐다. 중단 기록은 로컬에만 남긴다.
-
-- 완료한 마지막 변경은 [〈날개 사이〉와 〈그사이〉](examples/wings/README.md) 및 대사 효과 구분 절차 `7476394`다. 푸시 뒤 원격 `main`에서 일치 확인. [Chime](examples/chime/README.md)은 `f1a4269`다. [작품 목록](gallery/README.md)은 44개 주제 102개 PPTX. 마지막 두 공연은 사본 편집과 대안 포함 28장 렌더를 대조했다. 실제 관객과 PowerPoint 실기 검증은 하지 않았다.
-- [0038](runs/0038/decision.md)은 닫혔다. 편집 후보 보류, [배포본 0002](exports/0002/SKILL.md) 유지. 0039를 만들지 않았다. 기존 회차·초안·임시 원본과 관람 기록은 보존했다. `.work/wings/verify/`에 두 공개판과 대안 두 개, `.work/wings/{reading,new,afloat,stage}/`에 관람 기록이 있다.
-- 미완료는 13차 제품 시연 조사다. `.work/market/`의 `study.md`, `reveal-joy.md`, `manual/result.md`, `product-skill.md`는 로컬 조사 메모다. 닌텐도 발표·회고·포럼과 시트 접기 글 일부, frontend-slides 고정본 `9906a34`의 SKILL.md와 제품 서식·추출 코드의 교차 대조 도중 중단. UQAM PDF 화면 원문과 동작 순서, 사진에서 직접 보이는 범위 등은 추가 확인이 필요하다. iOS 14 지도 WWDC20 10162와 Microsoft HoloStudio 사례도 아직 연구 문서에 합치지 않았다. 가설·과제·판정 계획은 미확정이며 이 조사 결과를 검증 완료로 취급하지 않는다.
-
-재개 시 루트 AGENTS.md대로 `track=ppt`로 기존 Git 변경을 먼저 확인한다. 이 NEXT.md는 총괄이 남긴 중단 기록이다. 아래 명령은 `ppt/`를 작업 디렉터리로 지정한 Bash에서 실행한다.
-
-```bash
-source tools/runtime.sh
-python3 lab.py status
-cat .work/market/{study.md,reveal-joy.md,manual/result.md,product-skill.md}
-```
-
-첫 작업은 마지막 네 메모에서 원문을 직접 본 부분과 추정을 구분하는 것이다. 같은 사진을 확대한 장면과 실제로 조작 후 상태가 달라진 장면을 구별할 수 있는지 살핀다. 기존 공연과 [토마토트](examples/market/studio.md)는 설계용 사례로 보존한다.
-
-</details>
+- `.work/dawn/`에서 종이 엽서를 시연하는 7장짜리 PPTX를 만들었다. `room`은 먼저 예상한 네 독자, `screen`은 두 구도를 본 독자, `booth`는 인사말을 종이 밖에 옮긴 뒤의 독자다. 후자의 선택과 실제 파일을 대조해서 예제로 공개한다. 스킬 판정과 분리한다.
+- 다음 과제의 제품 콘셉트 작업은 `.work/r13/`에서 진행한다. 새 의뢰 2개와 평가 기준, 배포본과 후보를 확인하고 고정한 다음에만 0039를 연다. 아직 제작자에게 배정하지 않았다. 재개할 때 `source tools/runtime.sh` 후 `python3 lab.py status`로 다시 확인한다.
 
 ## 환경과 진행 기록
 
@@ -123,6 +100,10 @@ cat .work/market/{study.md,reveal-joy.md,manual/result.md,product-skill.md}
 
 2026-12-29. 실측 사진으로 2분 공연 7장씩. 같은 손이 처음에는 정답을, 나중에는 빈 종이를 내민다. 독립 AI 16명이 결말 위치·277일·퀴즈 연출을 네 번에 걸쳐 비교했다. 마지막 네 명은 연출에서 모두 손을, 사용은 손 셋과 첫 하늘 하나를 골랐다. 출발일을 묻는 대사가 효과에 섞여서 구분하는 절차를 추가했다. 대체 설명 48개, 사본 편집, 대안 포함 28장 재제작과 화면 대조 및 목록 102개 확인.
 
-### [손이 닿는 자리와 달라진 모습](research/demonstration.md)
+### [손이 닿는 자리와 달라진 모습](research/demonstration.md) · `87b87a6`
 
 2026-12-30. 이전 조사 메모 네 개를 대조했다. 그림에서 직접 확인하지 못한 손의 순서와 실제 동작은 추측하지 않았다. 0038의 편집 문단은 [동결본](runs/0038/frozen/draft/SKILL.md)에 남겼다. 0002에 한 항목을 더한 시연 후보를 작성했다. 후보 서명 ec5d6239dbdfb879445c2366207ae34514d3048060a6eb224b88d6d20ee804fa. 압축 구성 두 파일, 88개 단위 테스트와 0002 배포본 확인. 효과를 판정하지 않았다.
+
+### [Chime 3장의 143개 조각](research/chime_group.md)
+
+2026-12-30. [편집 시험본](research/Chime-grouped.pptx)은 143개 그림을 묶어 5,184칸을 한 번에 설명한다. 원래 140개에 같은 설명이 들어 있었다. 4장 전부 렌더 일치, 한 조각을 뒤집어 3장 50 × 50 안에서만 변화했다. 로컬에서 독립 재현했다. 전체를 LibreOfficeDev 26.8로 다시 저장하면 그룹 설명이 사라져 제외했다. 원본 2종 유지. 실제 낭독과 PowerPoint는 미확인.
