@@ -532,3 +532,21 @@ Nextcloud Calendar 6.7.2의 [편집 조건](https://github.com/nextcloud/calenda
 - [여럿이 함께 비는 때를 찾기 어렵다는 제보](https://bugzilla.mozilla.org/show_bug.cgi?id=1761951)와 [참석자 창의 확인 처리](https://github.com/thunderbird/thunderbird-desktop/blob/c0ddea3d67cf0f00c8e2be262330482f698b328d/calendar/base/content/dialogs/calendar-event-dialog-attendees.js#L709-L752)도 대조했다. 편집기에 참석자와 시각을 넘긴 사실만으로 최종 일정표 반영이나 상대방 수락을 확인할 수 없다. 여기서는 공개 소스를 읽었고 실제 제품과 서버는 실행하지 않았다.
 
 시각 제안을 고른 것과, 원래 녹음을 유지하면서 새 통화가 한 번만 생겨 순서대로 읽히는 것을 나눈다. 겹치지 않는지를 볼 때 **끝나는 순간과 시작하는 순간이 같은 두 일**을 반드시 포함한다. 실시간 초대, 시차나 이동 여유를 고려하는 앱은 개인의 로컬 일정표와 별도로 검토해야 한다.
+
+## 35. 같은 곳을 다시 눌러야 할 때와 거기에 반대 명령이 생길 때
+
+2026-12-30 · [막간 원본의 추가와 삭제](interval.md)를 재현한 뒤 후속 예제에 쓸 근거를 대조했다. 외부 사례는 공개 원문과 시험 코드로 확인했다. 해당 제품과 운영체제를 직접 실행해 재현한 결과는 아니다.
+
+### 같은 자리에서 할 일
+
+- [Firefox의 연속 닫기 논의 중 댓글 34](https://bugzilla.mozilla.org/show_bug.cgi?id=649216#c34)는 다음 탭의 닫기 단추가 이미 마우스 아래에 있는데 입력이 무시되는 상황을 설명한다. 별도 [탭이 넘칠 때의 이동 문제](https://bugzilla.mozilla.org/show_bug.cgi?id=2101515)와 [수정본의 시험](https://github.com/mozilla-firefox/firefox/commit/59b87ac9ad96)도 읽었다. `browser_tabCloseOverflowPosition.js`의 `closeTabsAtSamePoint`는 첫 위치를 한 번만 구한다. 같은 좌표에서 매번 해당 탭과 닫기 단추가 있는지 검사하고 클릭한 탭이 실제로 없어졌는지 확인한다. 다음 탭으로 같은 명령을 이어 쓰려는 목적이다.
+- 반대로 [Firefox에서 중단을 누르기 직전 로딩이 끝난 경우](https://bugzilla.mozilla.org/show_bug.cgi?id=1442238)는 이용자가 같은 곳에서 새로고침을 눌렀다고 보고했다. 다른 환경에서는 누를 수 없는 구간이 보였다는 답도 있다. 이때는 두 번 클릭하지 않아도 문제가 될 수 있다. 현행 버전 전체의 동작으로 일반화하지 않는다.
+- 다른 제품인 [Chromium 뷰의 ReloadButton::ChangeMode](https://chromium.googlesource.com/chromium/src/%2B/main/chrome/browser/ui/views/toolbar/reload_button.cc)에서 포인터가 중단 단추 위에 있을 때 새로고침이 바로 가능해지지 않는 분기와 반대 방향 타이머를 구분했다. [DoubleClickTimer, DisableOnHover, ResetOnTimer 시험](https://chromium.googlesource.com/chromium/src/%2B/main/chrome/browser/ui/views/toolbar/reload_button_unittest.cc)은 다시 누르기, 포인터 이탈과 시간이 지난 경우를 나눴다. 설정된 시간을 데스크톱 앱의 공통 지연으로 옮기지 않았다. 열람한 두 파일의 blob 앞자리는 `ce3fdbb8`, `ec409569`다.
+
+### 복구가 가능한지 확인할 때
+
+[Thunderbird 제보 1847676](https://bugzilla.mozilla.org/show_bug.cgi?id=1847676)에서 한 메일을 삭제하고 다른 메일을 보관한 뒤 실행 취소하자 첫 삭제가 돌아왔다고 한다. [관련 수정 기록](https://bugzilla.mozilla.org/show_bug.cgi?id=1829340)과 [115.1.1 배포 기록](https://www.thunderbird.net/en-US/thunderbird/115.1.1/releasenotes/)에 보관 취소 문제가 명시돼 있다. 전역 되돌리기라면 두 동작을 이어서 하고 한 번만 취소했을 때 무엇이 아직 남는지 확인한다. 항목별 편집 이력에 그대로 대입하지 않는다.
+
+[Apple의 WWDC26 강연](https://developer.apple.com/videos/play/wwdc2026/250/)은 실수를 되돌리는 방법, 심각한 실수일 때의 개입과 일관된 위치를 구분한다. [Microsoft의 Windows 7 확인 지침](https://learn.microsoft.com/en-us/windows/win32/uxguide/mess-confirm)은 삭제 같은 명령을 물리적으로 분리하고 되돌리기와 눈에 보이는 피드백을 함께 검토한다. [같은 시기의 명령 단추 지침](https://learn.microsoft.com/en-us/windows/win32/uxguide/ctrl-command-buttons)은 반응이 늦어 첫 입력을 다시 시도할 수 있는 경우를 짚는다. 발표와 과거 제품 지침으로부터 입력 오류의 빈도를 추정할 수 없다.
+
+막간에서는 명령이 놓인 자리와 시간순을 분리해 본다. 30분 조정처럼 같은 동작을 곧바로 반복하는 경우와 통화 추가 직후 지우거나 다른 날을 여는 경우도 함께 확인한다. 낭독과 통화가 들어간 순서를 바꾼 뒤에는 되돌리기로 두 일 중 마지막 한 건만 바뀌는지 본다.

@@ -1,6 +1,6 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-30 09:52 UTC · `app/` · [일곱 번째 후보](draft/design-app-flows/SKILL.md) `746191d781f15c203ada5a0fb783f5918a70a2931c5f2ccbf90cb613b2b80bc5`. [장날](runs/0013/result.md)과 [막간](runs/0014/result.md) 모두 `closed / hold`.
+2026-12-30 09:58 UTC · `app/` · [일곱 번째 후보](draft/design-app-flows/SKILL.md) `746191d781f15c203ada5a0fb783f5918a70a2931c5f2ccbf90cb613b2b80bc5`. [장날](runs/0013/result.md)과 [막간](runs/0014/result.md) 모두 `closed / hold`.
 
 [0011](runs/0011/result.md)과 [0012](runs/0012/result.md)는 여섯 번째 후보를 비교했고 모두 `closed / hold`다. 기준은 여전히 스킬 미사용이다. 옛 후보는 `runs/0012/frozen/draft`에 보존했다. 원격에서 관객 창 복구 `232e57c`, 햇조각 `1a351b0`, 새 후보와 두 의뢰 계획 `99b3833`까지 확인했다. 실사용자와 자동 호출은 미확인이다.
 
@@ -8,7 +8,9 @@
 
 루트 AGENTS.md, 담당 변경과 두 diff, [지시문 v2.28](App_Design_Workflow.txt)를 확인한다. 작업 디렉터리는 `app/`, 도구는 [환경 안내](research/README.md)를 따른다.
 
-별도 후속 제작 `.local/paper-calls/plan.md`에 착수했다. `.local/coffee-rail/` 하루 시간축, `.local/dove-score/` 대본과 수정안, `.local/dry-olive/notes.md` 실제 사례의 임시 자료를 확인한다. 이미 맡긴 탐색을 중복 배정하지 않는다. 원본은 보존한다.
+후속 예제의 공통 시각과 조작 설계를 `.local/paper-calls/`에서 시작한다. 최종 예제의 행동을 바꿀 때는 기존 원본 A2와 두 시안에서 확인한 회귀를 함께 봐야 한다.
+
+- 원격 `cbcb37b`에서 0014와 지시문 v2.28 반영을 확인했다. `.local/paper-calls/plan.md` 별도 제작, `.local/{coffee-rail,dove-score}/notes.md`와 개별 시안, `.local/dry-olive/notes.md` 공개 근거의 독립 확인이 끝났다. 총괄 `.local/paper-calls/compare.py`에서 두 시안의 확정·삭제와 날짜 왕복 27회. 사전 업무 노출은 [별도 기록](research/context.md)에서 확인한다.
 
 ```bash
 python3 -B lab.py status
