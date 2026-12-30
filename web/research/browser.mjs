@@ -72,13 +72,16 @@ export async function withBrowser(name, use) {
 }
 
 export async function visit(browser, dir, viewport, use, options = {}, prepare) {
+  // Select a variant on the first navigation, before any script from this site has run.
+  const { entryQuery, ...contextOptions } = options
+  const search = new URLSearchParams(entryQuery).toString()
   const { server, origin } = await serve(dir)
   let context
   try {
     context = await browser.newContext({
       viewport, deviceScaleFactor: 1, locale: 'ko-KR', timezoneId: 'Asia/Seoul',
       colorScheme: 'light', reducedMotion: 'reduce', serviceWorkers: 'block',
-      ...options
+      ...contextOptions
     })
     const problems = []
     await context.route('**/*', route => {
@@ -95,7 +98,7 @@ export async function visit(browser, dir, viewport, use, options = {}, prepare) 
         problems.push(response.status() + ' ' + new URL(response.url()).pathname)
     })
     if(prepare)await prepare(page)
-    await page.goto(origin + '/')
+    await page.goto(origin + '/' + (search ? '?' + search : ''))
     await settle(page)
     return await use(page, problems)
   } finally {

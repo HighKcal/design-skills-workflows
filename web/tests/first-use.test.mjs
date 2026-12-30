@@ -260,3 +260,30 @@ test('the delivered selection and the next selection can legitimately differ', a
     } finally { await rm(join(replayed.dir,'..'),{recursive:true,force:true}) }
   })
 })
+
+test('variant parameters select the first page before scripts run and stay out of the reader log', async () => {
+  await fixture(async (folder, write) => {
+    const stages = [{mode:'look', question:'무엇이 보이나요?'}]
+    await write({ width:390, entryQuery:{ caption:'inside', label:'A+B & C #2' }, stages })
+    await writeFile(join(folder,'site','index.html'),`<p></p><script>
+      const params = new URLSearchParams(location.search)
+      const seen = Number(sessionStorage.getItem('seen')) + 1
+      sessionStorage.setItem('seen',seen)
+      document.querySelector('p').textContent = [seen, location.pathname, params.get('caption'), params.get('label')].join('|')
+    </script>`)
+    const printed = [], frames = []
+    const observe = { async afterFrame({page}) { frames.push(await page.locator('p').innerText()) } }
+    const dir = await firstUse(folder, async function*(){yield 'answer 확인'}(), s => printed.push(s), observe)
+    const replayed = await replayVisit(relative(process.cwd(),dir),observe)
+    try {
+      assert.deepEqual(frames, Array(2).fill('1|/|inside|A+B & C #2'))
+      assert.deepEqual(replayed.changed, [])
+      assert.doesNotMatch(printed.join(' '), /inside|caption/)
+      assert.doesNotMatch(JSON.stringify(await read(dir)), /inside|caption/)
+    } finally { await rm(join(replayed.dir,'..'),{recursive:true,force:true}) }
+    for (const entryQuery of [null, ['bad'], 'path', {caption:1}]) {
+      await write({width:390,entryQuery,stages})
+      await assert.rejects(firstUse(folder, async function*(){}()),{code:'ERR_ASSERTION'})
+    }
+  })
+})

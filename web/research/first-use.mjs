@@ -43,7 +43,9 @@ function routeStep(step) {
 async function readPlan(base) {
   const file = join(base, 'plan.json')
   assert.equal(await realpath(file), file)
-  const { width, start = [], stages } = JSON.parse(await readFile(file, 'utf8'))
+  const { width, start = [], stages, entryQuery = {} } = JSON.parse(await readFile(file, 'utf8'))
+  assert.ok(entryQuery && typeof entryQuery === 'object' && !Array.isArray(entryQuery))
+  assert.ok(Object.values(entryQuery).every(value => typeof value === 'string'))
   assert.ok([390, 1440].includes(width))
   assert.ok(Array.isArray(stages) && stages.length > 0)
   assert.ok(Array.isArray(start) && start.every(s => allowed.has(verb(s))))
@@ -51,13 +53,13 @@ async function readPlan(base) {
     assert.ok(['look', 'use', 'receive', 'first'].includes(mode))
     assert.ok(typeof question === 'string' && question.trim() && !/[\r\n]/.test(question))
   }
-  return { viewport: { width, height: width === 390 ? 844 : 900 }, start, stages }
+  return { viewport: { width, height: width === 390 ? 844 : 900 }, start, stages, entryQuery }
 }
 
 export async function firstUse(folder, commands, print = console.log, inspectReplay = {}) {
   assert.match(folder, /^work\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*$/)
   const base = await outputFolder(folder)
-  const { viewport, start, stages } = await readPlan(base)
+  const { viewport, start, stages, entryQuery } = await readPlan(base)
   const dir = await mkdtemp(join(base, 'visit-'))
   const report = row => appendFile(join(dir, 'events.jsonl'), JSON.stringify(row) + '\n')
   const line = commands[Symbol.asyncIterator]()
@@ -178,7 +180,7 @@ export async function firstUse(folder, commands, print = console.log, inspectRep
           }
         }
         complete = true
-      }, { acceptDownloads: true }, listen))
+      }, { acceptDownloads: true, entryQuery }, listen))
   } finally {
     await Promise.all(pending)
   }

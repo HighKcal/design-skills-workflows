@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-30 10:41 UTC. **web/ · 0007 closed, keep.** 제작 지침 미채택. 14과제 갤러리 확인. 촬영실 선택 예비 실험 진행 중.
+2026-12-30 10:49 UTC. **web/ · 0007 closed, keep.** 제작 지침 미채택. 14과제 갤러리 확인. 촬영실 선택 예비 실험 진행 중.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/change-plan.test.mjs tests/change-passage.test.mjs
 ```
 
-**재개 지점** 현 위치에서 `./with-env python3 lab.py status`, `./with-env python3 -m research.history`, `./with-env python3 runs/0007/checks/ledger.py`. 0007 재배부·재판정 금지. `research/specimens/rooms/`의 늦은 사진과 초기화, 도면·파일·초점·팝업 복귀를 확인한 뒤 `research/specimens/protocol.md`를 확정한다. 예비 실험의 첫 방문은 미배부.
+**재개 지점** `./with-env python3 lab.py status`와 `./with-env python3 -m research.history` 확인. `tests/rooms-view.test.mjs`의 가로 화면과 확대 직전 대기를 고쳐 `./with-env node --test tests/rooms-{view,plan,late}.test.mjs`로 검증한다. `research/specimens/protocol.md`를 확정한 뒤 예비 방문 8건 배부. 0007은 닫힌 상태를 유지한다.
 
 ## 결정과 근거
 
@@ -50,3 +50,5 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - 10:37 UTC 갤러리 14개 과제의 981~1100px 목록 끝 경계와 390px 실사용 TXT를 수정·확인 중. Odd Hour의 V2 보존본은 `work/spaces/studio-second`, 독립 검증 두 건은 `work/spaces/{measure-only,late-only}`에 진행 중이다. V2→V3 `work/spaces/check-s25LgI`와 `work/spaces/check-X2QyrN`에서 방 전환 때 화살표 위치가 바뀐 비교는 엔진별 4/108→0/108. 사진·도면·파일 경로를 마저 확인한 후에만 처음 쓰는 대화를 배부한다.
 - 10:41 UTC 갤러리 세 엔진 검사 46/46. 390px 새 8구현 적용 전후 48파일과 목록 10개 경계 폭·복귀·키보드·포인터 경로 포함. `work/surface/main/gallery-final7.log`. W7 반복 대조에 근거해 실행 지시문에 키를 계속 누른 경우를 추가했다.
 - 촬영실 V2의 독립 AI 기술 검토 둘을 마쳤다. `work/spaces/{measure-locked,late-locked}.json`에 원문 대조 기록. 방별 치수 3,087건과 TXT 216건이 맞아도 1cm 차이는 그림만 보고 읽기 어려웠고, 320·390px 저장 요청 안내는 12건 모두 가렸다. 사진 지연 시 닫기 24/48회 취소, 확대 재시도 뒤 본 사진은 12/12 실패 유지, 스크립트 전 선택 초기화 12/12. V3→수리 중 `work/spaces/keys-jsrOpr`와 `keys-6Mgjxz`에서 WebKit 1440→900px 방향 전환 후 사진 중심의 270px 이탈이 사라졌다.
+- 갤러리와 키 반복 절차는 b2d8610 원격 확인. 단독 검토의 `entryQuery`로 첫 접속부터 조건을 적용하고 한 번만 로드함을 재현했다. `work/surface/main/queryA.log` 10건과 `queryB.log` 13건 통과.
+- `work/spaces/studio-fifth` 고정 사본과 실제 구현의 여섯 파일 동일. 독립 보류 응답 시험 66경로(초기 12→수리 66), 도면 2,592판정·108 TXT 확인. `work/spaces/{late-retake,measure-retake}`. 가로 창의 대표 사진 초점이 잘려 `work/spaces/studio-sixth`에서 별도 수리 중. 초기 `work/surface/main/rooms-view-A.log`는 종료 코드 143, 실패·미완료를 포함한다. 비교와 제작 판정은 시작하지 않았다.
