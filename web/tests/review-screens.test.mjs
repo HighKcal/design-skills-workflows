@@ -35,7 +35,17 @@ test('both galleries can be equally wrong',async()=>{
     ])
   }
   await assert.rejects(checkRegistered('runs/0006',items),/registered list/)
-  for(const id of ['0001','0002','0003','0004','0005','0006']){
+  const edits=manifest('0007')
+  assert.equal(edits.length,32)
+  for(const name of ['x1','x2','y1','y2']){
+    assert.deepEqual(edits.filter(([path])=>path.startsWith(name+'/')),
+      ['first','pick','commit','done'].flatMap((stage,i)=>[
+        [name+'/0'+(i*2+1)+'-390-'+stage+'.png',390,844],
+        [name+'/0'+(i*2+2)+'-1440-'+stage+'.png',1440,900]
+      ]))
+  }
+  await assert.rejects(checkRegistered('runs/0007',plans),/registered list/)
+  for(const id of ['0001','0002','0003','0004','0005','0006','0007']){
     const scenes=manifest(id)
     const short=scenes.slice(0,-1)
     const wrong=structuredClone(scenes)

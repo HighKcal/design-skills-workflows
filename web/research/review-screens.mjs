@@ -19,6 +19,12 @@ const plans=[
   ['01-390-start',390,844],['02-1440-start',1440,900],
   ['03-390-use',390,844],['04-1440-use',1440,900]
 ]
+const edits=[
+  ['01-390-first',390,844],['02-1440-first',1440,900],
+  ['03-390-pick',390,844],['04-1440-pick',1440,900],
+  ['05-390-commit',390,844],['06-1440-commit',1440,900],
+  ['07-390-done',390,844],['08-1440-done',1440,900]
+]
 function withOpenings(tasks){
   return Object.fromEntries(Object.entries(tasks).map(([name,extra])=>
     [name,[...first,...extra.map(code=>typeof code==='string'?[code,390,844]:code)]]))
@@ -30,6 +36,7 @@ const catalog={
   '0004':withOpenings({objects1:objects,objects2:objects,story1:story,story2:story}),
   '0005':withOpenings({x1:match,x2:match,y1:match,y2:match}),
   '0006':{x1:plans,x2:plans,y1:plans,y2:plans},
+  '0007':{x1:edits,x2:edits,y1:edits,y2:edits},
 }
 
 export function manifest(id){
