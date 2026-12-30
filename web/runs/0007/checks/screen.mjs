@@ -2,8 +2,8 @@
 import assert from 'node:assert/strict'
 import { spec } from './records.mjs'
 import { connectBags } from './bags.mjs'
-import { connectBooths } from './booths.mjs'
-const adapters = { x1: connectBags, y1: connectBooths, x2: connectBags }
+import { connectBooths, connectReturn } from './booths.mjs'
+const adapters = { x1: connectBags, y1: connectBooths, x2: connectBags, y2: connectReturn }
 
 export function changes(before, after, reverse = false) {
   assert.notEqual(before, after, 'no change requested')

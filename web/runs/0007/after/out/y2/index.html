@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8ef">
+  <title>Heel Tap — 17:30 headset return</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./main.js"></script>
+</head>
+<body>
+  <svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="headset" viewBox="0 0 24 24">
+        <path d="M3 16v-4a9 9 0 0 1 18 0v4"/>
+        <rect x="3" y="13" width="5.5" height="8" rx="2"/>
+        <rect x="15.5" y="13" width="5.5" height="8" rx="2"/>
+      </symbol>
+      <symbol id="date" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="2"/>
+        <path d="M3 10h18M7 3v4m10-4v4M7 14h2m3 0h2m-7 3h2"/>
+      </symbol>
+      <symbol id="time" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>
+      </symbol>
+      <symbol id="sound" viewBox="0 0 24 24">
+        <path d="M2 10v4m5-8v12m5-16v20m5-15v10m5-8v6"/>
+      </symbol>
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2Zm0 0v15"/>
+      </symbol>
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/>
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>
+      </symbol>
+      <symbol id="pending" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.5"/>
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M6 18 18 6"/>
+      </symbol>
+
+      <!-- Both prints use the same cut marks on the water and different inks. -->
+      <pattern id="stipple" width="29" height="23" patternUnits="userSpaceOnUse">
+        <path d="M3 3h1m4 1h1m7 3h1m-9 8h1m-7 2h1m12 4h1m5-5h1m4-4h1M24 4h1" stroke="#142c37" stroke-width=".8" opacity=".55"/>
+        <path d="M5 9h2M15 3h1m3 9h1m-7 5h1m13 3h2" stroke="#fffae7" stroke-width="1.1"/>
+      </pattern>
+      <pattern id="hatching" width="5" height="5" patternUnits="userSpaceOnUse">
+        <path d="m-1 1 2-2m-2 7 7-7m-2 7 2-2" fill="none" stroke="#112d39" stroke-width="1.25"/>
+      </pattern>
+      <pattern id="ripple" width="159" height="27" patternUnits="userSpaceOnUse">
+        <path fill="#112d39" d="M0 4h18l7-2 29 2-37 3H0zm80 1 31-2 13 3-14 2zM12 16l27-4 21 2 47-1-24 4-38-1-21 2zm90-4 18-2 17 1-16 3zm35-9 22 1v3h-20zm-13 14 8-1 22 2-33 2zM50 24l22-4 33 4-22 1zM1 23l32-1-6 3z"/>
+        <path fill="#fff6d5" d="m9 9 19-1 21 1-33 2zm45-7 23 1-9 2zm40 8 31-1-5 2zm19 12 36-1-16 3zM31 21l20-2 9 1-24 3z"/>
+      </pattern>
+      <g id="gull" fill="#112d39">
+        <path d="M0 2Q10 1 16 7Q21 0 32 0Q21 3 17 11h-2Q10 4 0 2"/>
+      </g>
+      <g id="gulls">
+        <use href="#gull" transform="translate(270 41) rotate(-8) scale(.9)"/>
+        <use href="#gull" transform="translate(306 27) rotate(7) scale(.62)"/>
+        <use href="#gull" transform="translate(315 55) rotate(-13) scale(.48)"/>
+      </g>
+      <g id="porthole">
+        <circle r="6.5" fill="#112d39"/>
+        <circle r="4.6" stroke="#fff4d2" stroke-width="1.7" fill="none"/>
+      </g>
+      <symbol id="salt-print" viewBox="0 0 560 212">
+        <rect width="560" height="212" fill="#ffcc61"/>
+        <circle cx="417" cy="84" r="62" fill="#fff5d3"/>
+        <path fill="#ffe6a0" d="m233 76 23-3 31 1 15-4 42 4 28 2zm212-28 28-3 19-1 18-4 27 6 23 1v2zm-93-24 18-3 39 3zm-75 82 35-4 28 3z"/>
+        <use href="#gulls"/>
+        <!-- Distant sea wall and the striped beacon on the steps. -->
+        <path fill="#d6813d" d="m206 170 40-9 23 1 18-9h27l14-11 61 5 39-12 26 8 22-8 12-21 32-13 40-9v92H188Z"/>
+        <g fill="#112d39">
+          <path d="M476 149v-9h10v-10h12v-10h14v-10h13v-9h13v-8h22v68z"/>
+          <path d="M540 89h20v71h-65v-13h13v-14h12v-12h12v-12h8z"/>
+          <path d="m498 119 7-50h20l7 50zm3-52h27v5h-27zm3-4V49l11-8 11 8v14z"/>
+        </g>
+        <path fill="#fff5d3" d="m500 116 7-45h16l6 45zm7-56v-9h5v9zm8 0v-9h5v9z"/>
+        <path fill="#ef5930" d="m505 83 19-6 2 11-23 7zm-3 21 25-7 1 9-27 8z"/>
+        <path d="M500 62h29v6h-29zM515 41v-6m-22 98h15m-5-10h15m10-11h14m-47 32h9" fill="none" stroke="#112d39" stroke-width="2"/>
+        <path fill="none" stroke="#ffcc61" stroke-width="2" d="M508 123h10m-23 10h10m23-18h10m-48 29h10m43-43h15"/>
+        <path fill="#112d39" d="M532 119h13v-15h15v72h-98v-16l28-6 15-10 17-1v-11h10z"/>
+        <path d="m497 158 25-9 19-25 19-9v45z" fill="url(#hatching)" stroke="#ffcc61" stroke-width="1.4"/>
+        <path fill="#ed7837" d="M0 173h560v39H0z"/>
+        <path fill="url(#ripple)" d="M0 172h560v40H0z"/>
+        <!-- Ferry, rigging, pennant, bridge and life rings. -->
+        <path fill="none" stroke="#112d39" stroke-width="1.8" d="m287 142 76-84 53 59-4 19m-49-25V41m-15 25h31m-26-9h21m30 58 45-22 25 57m-25-33V84"/>
+        <path fill="#ef572f" d="m362 43-27-4 6 7-11 5 32 2z"/>
+        <path fill="#112d39" d="M387 109 382 75h26l6 34zm-64-8h69v5h-69zm0 21h-8v-4h11l4-14h55l4 14h63v9H324z"/>
+        <path fill="#ef572f" d="m385 82 23-1 3 16h-24z"/>
+        <path fill="#fff6d6" d="m329 118 3-12h51l3 12zm-11 3h130l10 20H310z"/>
+        <path fill="#112d39" d="m332 116 2-8h8l-1 8zm12 0 1-8h8v8zm12 0v-8h8v8zm11 0v-8h7l2 8zm11 0-1-8h4l2 8z"/>
+        <path fill="#112d39" d="m315 137 5-12h10v12zm18 0v-12h12v12zm15 0v-12h12v12zm15 0v-12h12v12zm15 0v-12h12v12zm15 0v-12h12v12zm15 0v-12h12v12zm15 0v-12h12v12zm15 0v-12h8l7 12z"/>
+        <path fill="none" stroke="#112d39" stroke-width="2" d="M279 140v-10l34 5m-24-3v11m12-10v12m151-8h32v13m-10-12v12m-11-12v12"/>
+        <path fill="#112d39" d="M272 136q72 14 221 9l-11 27-21 7H307q-21-12-35-43"/>
+        <path fill="#fff6d6" d="M281 142q70 12 206 7l-1 3q-119 6-202-7z"/>
+        <path fill="#ef572f" d="m295 164 187 4-4 7-170 1z"/>
+        <path d="M388 144v20m-88-24 12 34" stroke="#ffcc61" stroke-width="1.5"/>
+        <circle cx="367" cy="146" r="9" fill="#112d39" stroke="#fff6d6" stroke-width="4"/>
+        <circle cx="367" cy="146" r="9" fill="none" stroke="#ef572f" stroke-width="4.4" stroke-dasharray="7.1"/>
+        <use href="#porthole" x="331" y="155"/>
+        <use href="#porthole" x="410" y="157"/>
+        <use href="#porthole" x="446" y="157"/>
+        <path fill="#fff5d3" d="M222 177q20-6 36-4l17-4 15 1-10-6q15-2 32 10l51 4-37 2-85 1 12-3zm208 3 42-4 15-7 17 6 38 1-9 3-48 2z"/>
+        <path fill="#112d39" d="M0 178h61l21-3 20 3 39-1-17 4H38L0 183zm268 6 112-1 56 1 43-1-23 6-83-1-33 3zM101 209l41-3 66 2 45-4 16 4 51 4H0v-4l66-3z"/>
+        <rect width="560" height="212" fill="url(#stipple)" opacity=".24"/>
+      </symbol>
+      <!-- A glazed workshop with rows of mullions and a loading door. -->
+      <g id="works">
+        <path fill="#112d39" d="M1 42 48 8l84-8 43 32v71L1 112z"/>
+        <path fill="#ef673c" d="m5 45 42-32 43 31v63l-85 2z"/>
+        <path fill="url(#hatching)" d="m5 88 42-15 43 1v33l-85 2z"/>
+        <path fill="#fff5d3" d="m13 47 34-28 34 28v5H13z"/>
+        <path fill="#112d39" d="m17 47 30-24 30 24zm-4 10h68v39H13z"/>
+        <path d="M24 44h47M31 37h32M39 30h16m-8-8v25m-9-17v17m18-17v17m-27-9v9m36-9v9" stroke="#8cd7c4" stroke-width="2"/>
+        <path fill="#95d4c3" d="M17 61h60v31H17z"/>
+        <path fill="#fff5d3" d="m17 90 24-29h7L23 90zm16 0 25-29h4L37 90zm27 0 17-21v8L66 90z"/>
+        <path d="M17 71h60M17 82h60M26 59v36m10-36v36m11-36v36m11-36v36m10-36v36" stroke="#112d39" stroke-width="2.8"/>
+        <path fill="#d6ebcd" d="m54 11 77-8 39 29-77 8z"/>
+        <path fill="#579996" d="m63 17 76-8 7 5-76 8zm17 12 76-8 9 7-77 8z"/>
+        <path d="m63 18 77-8m-69 14 76-8M80 30l76-8M87 36l76-8m-101-19 39 30M74 8l39 30M86 7l39 30M98 6l39 30m-27-31 39 30M122 4l39 30" stroke="#112d39" stroke-width="2.3"/>
+        <path d="m96 50 73-7m-73 19 73-7m-73 21 73-7m-73 21 73-7M101 43v56m18-58v56m18-58v56m18-58v56" stroke="#8cd7c4" stroke-width="3"/>
+      </g>
+      <symbol id="yard-print" viewBox="0 0 560 212">
+        <rect width="560" height="212" fill="#98d6c4"/>
+        <circle cx="379" cy="83" r="61" fill="#ffe092"/>
+        <path fill="#d8ebcb" d="m280 62 41-3 9-3 32 5 34 1zM416 39l21-3 34 2 41-6 48 5v3zm-152 61 20-3 20 2 7-4 26 4z"/>
+        <use href="#gulls" transform="translate(11 -8)"/>
+        <path fill="#498d88" d="m187 175 58-17 31-3v-16l28-11 12 4v-11l22-9 15 6v-15h29V88h20l4 7 20 1 8-14h28l12 10h44l30-23h12v115z"/>
+        <!-- A rope hoist, chimneys, glass roofs and the wharf. -->
+        <g fill="#112d39">
+          <path d="M305 164h6l8-71h-8zm10-74 44 1v5l-44-2z"/>
+          <path d="M302 136h11v23h-11zm4-46h20v5h-20zm-14 67h6v16h-6z"/>
+          <path d="M390 112 395 53h17l4 59zm2-64h22v7h-22zM455 106l7-85h24l8 85zm3-92h31v9h-31zM513 96l6-49h18l4 49zm3-55h24v7h-24z"/>
+        </g>
+        <path fill="none" stroke="#112d39" stroke-width="1.8" d="M315 159V75l45 16m-48 26 24-23m26-3-30 39m-31 13h16m-7-49-25 57m0-1v9"/>
+        <path fill="#f0653c" d="m462 69 3-44h17l3 44zm-65 11 2-23h10l2 23zm122 11 3-42h12l3 42z"/>
+        <path fill="url(#hatching)" d="m474 69 1-44h7l3 44zm-70 11V57h5l2 23zm125 11-1-42h6l3 42z"/>
+        <path d="M465 32h17m-18 12h19m39 13h13" stroke="#fff5d3" stroke-width="5"/>
+        <use href="#works" transform="translate(324 79) scale(.78)"/>
+        <use href="#works" transform="translate(391 64) scale(.94)"/>
+        <use href="#works" transform="translate(478 52) scale(1.02)"/>
+        <path d="M386 142h55v17h-55zM535 120h25v39h-25z" fill="#112d39"/>
+        <path fill="#ffe3ad" d="M389 145h14v13h-14zm19 0h14v13h-14zm9-17h14v13h-14z"/>
+        <path d="m389 145 14 13m5-13 14 13m-5-30 14 13" stroke="#112d39" stroke-width="2"/>
+        <path fill="#112d39" d="m253 162 307-9v24H254z"/>
+        <path d="m270 165 290-8m-238 17 185-5" stroke="#ffca7d" stroke-width="2"/>
+        <path fill="#528e86" d="M0 174h560v38H0z"/>
+        <path fill="url(#ripple)" d="M0 174h560v38H0z"/>
+        <g fill="#112d39">
+          <path d="M283 174h277v9l-13 2-14-3-24 2-23-3-4 4-39-4-27 3-31-4-42 4-40-4-29-2z"/>
+          <path d="m268 150 8 1v29l-8-1zm45 1h9v27h-9zm19-12h11v46h-11zm117-8h12v58h-12zm68-10h14v71h-14z"/>
+          <path d="M257 191h40l33-4 39 3 27-1-42 5-17-2-39 2zm122 9 27-4 26 3 30-6 37 4-15 2-20-2-21 5zm95 9 64-6 22 4v5H427z"/>
+        </g>
+        <path d="M339 139q64 34 115-7 29 35 70-10m-185 17q-12 16-23 12m134-19q-62 39-111 7" fill="none" stroke="#112d39" stroke-width="3"/>
+        <path d="M335 143v21m117-30v36m69-46v45m-146-10v25m8-25v25m-8-20h8m-8 6h8m-8 6h8" stroke="#ffe092" stroke-width="2"/>
+        <path fill="#ffe092" d="m314 186 34-3 16 1-25 3zm56 1 57-3-21 4zm66 4 34-4 16 2-39 3zm61 12 21-6 42 2-8 3-14-2z"/>
+        <rect width="560" height="212" fill="url(#stipple)" opacity=".24"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="mast">
+    <div class="wrap">
+      <div class="identity">
+        <svg viewBox="0 0 50 46" aria-hidden="true" class="logo">
+          <path fill="none" stroke="currentColor" stroke-width="5.5" d="M5 31V23a20 20 0 0 1 40 0v8"/>
+          <path fill="currentColor" d="M2 23h9l4 17-5 2q-6 1-8-5L0 29q-1-4 2-6zm46 0h-9l-4 17 5 2q6 1 8-5l2-8q1-4-2-6z"/>
+          <path d="M18 23v9m7-16v22m7-17v13" fill="none" stroke="#e65328" stroke-width="4.6" stroke-linecap="round"/>
+        </svg>
+        Heel Tap
+      </div>
+      <span class="imprint">Old Docks Audio Walks</span>
+      <button id="guide" type="button" class="guide" aria-haspopup="dialog" aria-controls="instructions">
+        <svg class="icon" aria-hidden="true"><use href="#book"/></svg>
+        Listening guide
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="current-title">
+      <div class="sheet-head">
+        <div>
+          <h1 id="current-title">Current assignments</h1>
+          <ul class="details">
+            <li><svg class="icon" aria-hidden="true"><use href="#date"/></svg>14 June</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#time"/></svg>17:30 return</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#headset"/></svg>24 headsets</li>
+          </ul>
+        </div>
+        <a id="sheet" class="download button" download aria-describedby="current-title">
+          <svg class="icon" aria-hidden="true"><use href="#download"/></svg>
+          Download crew sheet <span class="filetype">TXT</span>
+        </a>
+      </div>
+      <div class="cards">
+        <article class="ticket" id="booth-a">
+          <div class="picture">
+            <svg class="print" viewBox="0 0 560 212" aria-hidden="true"><use href="#salt-print"/></svg>
+            <div class="caption">
+              <h2>Booth A</h2>
+              <h3 class="player"></h3>
+              <p class="cue">
+                <svg class="icon" aria-hidden="true"><use href="#sound"/></svg>
+                <span class="sr">Opening sound</span>
+                <span class="opening"></span>
+              </p>
+            </div>
+          </div>
+          <div class="kit">
+            <span>Trays</span><span class="trays"></span>
+            <span class="count"><b></b> headsets</span>
+          </div>
+        </article>
+        <article class="ticket" id="booth-b">
+          <div class="picture">
+            <svg class="print" viewBox="0 0 560 212" aria-hidden="true"><use href="#yard-print"/></svg>
+            <div class="caption">
+              <h2>Booth B</h2>
+              <h3 class="player"></h3>
+              <p class="cue">
+                <svg class="icon" aria-hidden="true"><use href="#sound"/></svg>
+                <span class="sr">Opening sound</span>
+                <span class="opening"></span>
+              </p>
+            </div>
+          </div>
+          <div class="kit">
+            <span>Trays</span><span class="trays"></span>
+            <span class="count"><b></b> headsets</span>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="editor" aria-labelledby="edit-title">
+      <div class="choices">
+        <h2 id="edit-title">Change assignments</h2>
+        <p class="hint">Booth B gets the other player and the remaining trays.</p>
+        <fieldset>
+          <legend>Player for Booth A</legend>
+          <div class="options">
+            <label>
+              <input type="radio" name="player" value="salt" autocomplete="off" checked>
+              <span>Salt Steps</span>
+            </label>
+            <label>
+              <input type="radio" name="player" value="yard" autocomplete="off">
+              <span>Glass Yard</span>
+            </label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Last tray for Booth A <span>6 headsets per tray</span></legend>
+          <div class="options">
+            <label>
+              <input type="radio" name="last" value="1" autocomplete="off">
+              <span>H1</span>
+            </label>
+            <label>
+              <input type="radio" name="last" value="2" autocomplete="off" checked>
+              <span>H2</span>
+            </label>
+            <label>
+              <input type="radio" name="last" value="3" autocomplete="off">
+              <span>H3</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
+      <table aria-label="Compare crew sheet with proposed assignments">
+        <thead>
+          <tr>
+            <th scope="col">Booth</th>
+            <th scope="col">In use</th>
+            <th scope="col">If applied</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><span>A</span></th><td></td><td></td></tr>
+          <tr><th scope="row"><span>B</span></th><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="actions">
+        <p class="notice" role="status">
+          <svg class="icon" aria-hidden="true"><use href="#check"/></svg>
+          <span id="message">No pending changes</span>
+          <span class="sr" id="spoken"></span>
+        </p>
+        <button type="button" class="button cancel" id="cancel" aria-disabled="true">Cancel</button>
+        <button type="button" class="button apply" id="apply" aria-disabled="true">Apply changes</button>
+      </div>
+    </section>
+    <p class="local">Reloading restores the original assignments.</p>
+  </main>
+
+  <dialog id="instructions" aria-labelledby="guide-title">
+    <div class="dialog-head">
+      <h2 id="guide-title">Listening instructions</h2>
+      <button id="dismiss" type="button" aria-label="Close listening instructions" autofocus>
+        <svg class="icon" aria-hidden="true"><use href="#close"/></svg>
+      </button>
+    </div>
+    <p>Identify each player by its opening sound.</p>
+    <dl>
+      <div>
+        <dt>Salt Steps</dt>
+        <dd><svg class="icon" aria-hidden="true"><use href="#sound"/></svg>two ferry bells</dd>
+      </div>
+      <div>
+        <dt>Glass Yard</dt>
+        <dd><svg class="icon" aria-hidden="true"><use href="#sound"/></svg>a bottle rolling</dd>
+      </div>
+    </dl>
+    <p id="reminder">Check every headset. If the opening sound is wrong, stop and call Jo.</p>
+    <button id="back" type="button" class="button">Back to assignments</button>
+  </dialog>
+</body>
+</html>

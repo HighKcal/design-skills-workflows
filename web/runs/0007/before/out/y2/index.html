@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f8f6ee">
+  <title>Booth assignments · Heel Tap</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <!-- Local marks, icons and the two dock prints. -->
+  <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="headphones" viewBox="0 0 24 24">
+        <path d="M3 15v-3a9 9 0 0 1 18 0v3"/>
+        <rect x="3" y="12" width="5" height="9" rx="2"/>
+        <rect x="16" y="12" width="5" height="9" rx="2"/>
+      </symbol>
+      <symbol id="guide" viewBox="0 0 24 24">
+        <path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15"/>
+      </symbol>
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/>
+      </symbol>
+      <symbol id="calendar" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="2.5"/>
+        <path d="M7.5 3v4m9-4v4M3 10.5h18"/>
+      </symbol>
+      <symbol id="clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 6.5V12l4 2.5"/>
+      </symbol>
+      <symbol id="wave" viewBox="0 0 24 24">
+        <path d="M2 10v4m4-8v12m4-15v18m4-13v8m4-11v14m4-9v4"/>
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24">
+        <path d="m4 12 5 5L20 6"/>
+      </symbol>
+      <symbol id="paper" viewBox="0 0 24 24">
+        <path d="M5 2.5h9l5 5v14H5Zm9 0v5h5M9 12h6m-6 4h6"/>
+      </symbol>
+      <symbol id="bird" viewBox="0 0 32 12">
+        <path d="M1 1q11 0 15 7 5-6 15-4-11 1-15 8Q11 5 1 1Z"/>
+      </symbol>
+      <symbol id="salt-print" viewBox="0 0 290 218">
+        <!-- The packet ferry and stone landing -->
+        <circle cx="182" cy="77" r="57" fill="#fc7142"/>
+        <g fill="#fff7d5">
+          <path d="M34 50q0-6 10-7h13c3-13 23-16 29-4h10q8 1 10 6h15q8 0 10 5ZM193 69q3-5 9-5h13q6-16 25-11 11-12 27 0h23v16Z"/>
+          <path d="M217 75h46v3h-46zM62 55h30v3H62z"/>
+        </g>
+        <g fill="#16383b">
+          <use href="#bird" x="67" y="10" width="24" height="10"/>
+          <use href="#bird" x="102" y="23" width="18" height="7"/>
+          <use href="#bird" x="228" y="26" width="30" height="13" transform="rotate(-12 243 32)"/>
+        </g>
+        <path fill="#dd9953" d="M25 150h16v-13h16v-13h12v-8h14v17h20v37H25zm168-17h13V98h8v27l28-9v12l48-18v60h-97Z"/>
+        <path fill="#2c8884" d="M9 157h281v61H0l13-8 30-5-13-8 23-6-24-9 17-9-43-5Z"/>
+        <g fill="#fff7d5">
+          <path d="M8 166h59l-9 4H4zm70 0h38v3H76zm127-5h37v4h-46zm-123 22h98v3H65zm-69 14h78l-9 3H13zm111 13h52v3h-65z"/>
+        </g>
+        <g fill="#15383a">
+          <path d="M123 95V57h3v38ZM103 91L124 65l1 2-19 24Z"/>
+          <path d="M121 57h18l-6 6 6 5h-14v-8h-4Z" fill="#15383a"/>
+          <path d="M157 118V78h25v40Z" fill="#e95331"/>
+          <path d="M155 75h29v8h-29zm2 15h25v6h-25Z"/>
+          <path d="M91 121V91h60v30Z" fill="#fff5d4"/>
+          <path d="M84 91v-6h71v6zm13 6h11v11H97zm16 0h11v11h-11zm16 0h11v11h-11Z"/>
+          <path d="M77 143v-25h124l8 25Z" fill="#fff5d4"/>
+          <path d="M73 114h132v6H73zm12 12h12v8H85zm18 0h12v8h-12zm18 0h12v8h-12zm18 0h12v8h-12zm18 0h12v8h-12zm18 0h12v8h-12z"/>
+          <path d="M54 142h171l-17 29H80Z"/>
+          <path d="m71 161 143-2-5 10H77Z" fill="#f06337"/>
+          <circle cx="88" cy="151" r="4" fill="#fff7d5"/>
+          <circle cx="102" cy="151" r="4" fill="#fff7d5"/>
+          <path d="M56 142v-15h4v15Zm13-15v16h-3v-16Zm136 4h21v3h-21Zm15 0h3v13h-3Z"/>
+        </g>
+        <path d="m57 175 32-3h77l-10 4H57Zm73 20h58l-12 5h-58ZM6 207h56l-10 4H4Z" fill="#15565b"/>
+        <path fill="#13373b" d="M170 218v-14h28v-15h27v-15h26v-15h27v-15h12v74Z"/>
+        <path fill="#fe9752" d="M168 202h30v4h-30zm28-15h29v4h-29zm27-15h28v4h-28zm26-15h29v4h-29zm27-15h14v4h-14Z"/>
+        <path fill="#15383a" d="M258 157v-29h-5v-7h20v7h-5v29Zm-48 31v-27h-5v-6h20v6h-5v27Z"/>
+        <path d="M215 161q29 16 48-34 15 12 29 4" fill="none" stroke="#15383a" stroke-width="3"/>
+      </symbol>
+      <symbol id="glass-print" viewBox="0 0 290 218">
+        <!-- Sawtooth glassworks on the quay -->
+        <circle cx="147" cy="79" r="53" fill="#ffde7a"/>
+        <g fill="#eff8dc">
+          <path d="M17 66q4-9 17-9 4-13 18-12 14-20 35-3h12a18 18 0 0 1 17 13h14q10 0 13 11ZM72 72h38v3H72z"/>
+          <path d="M234 29q-2-13 15-12 6-13 25-7l16 1v15h-43Z"/>
+        </g>
+        <g fill="#14393a">
+          <use href="#bird" x="57" y="19" width="24" height="10" transform="rotate(-10 69 24)"/>
+          <use href="#bird" x="105" y="9" width="18" height="10"/>
+          <use href="#bird" x="163" y="40" width="29" height="12"/>
+        </g>
+        <path fill="#589990" d="M12 162h39v-36l32-13v15l19-10V80h8l3 36 21-10v54L290 146v32H12Z"/>
+        <path d="M212 118 219 29h23l5 89Z" fill="#d65935"/>
+        <path fill="#fff3c3" d="M218 43h25l1 12h-27Zm-2 25h28l1 12h-30Z"/>
+        <path fill="#14393a" d="M215 27h31v8h-31ZM240 35h2l6 82h-10Z"/>
+        <path d="M85 169v-58l57-33v33l57-33v33l57-33v91Z" fill="#226b65"/>
+        <path d="M80 111v-7l64-37v32l57-32v32l57-32v43H80Z" fill="#14393a"/>
+        <path d="m102 102 32-18v18Zm57 0 32-18v18Zm57 0 32-18v18Z" fill="#fff3c3"/>
+        <path fill="#fae1a1" d="M94 119h38v29H94zm57 0h38v29h-38zm57 0h38v29h-38Z"/>
+        <path d="M94 133h38m-19-14v30m38-16h38m-19-14v30m38-16h38m-19-14v30" fill="none" stroke="#226b65" stroke-width="4"/>
+        <path d="M73 155h217v14H73Z" fill="#14393a"/>
+        <path d="M15 166h275v52H0l11-9 56-7-36-8 23-10-15-6-32-2Z" fill="#247d78"/>
+        <path fill="#efedbc" d="M8 175h57l-8 4H3zm64 0h28v3H68zm55-4h75l-13 3h-66zm4 17h38v4h-46zm-73 18h90l-13 3H47zm-48-10h56l-10 3H8z"/>
+        <path fill="#174e50" d="M68 184h61l-17 3H58Zm26 11h47l-10 4H84Zm40 15h69l-7 3h-69ZM21 213h43l-7 3H18Z"/>
+        <g transform="translate(-16 0)">
+        <path d="M60 182v-41q0-8 8-17l2-3V98h11v23l2 3q8 9 8 17v41Z" fill="#14393a"/>
+        <path fill="#14393a" d="M68 97h15v6H68Z"/>
+        <path fill="#f47a47" d="M60 143h31v27H60Z"/>
+        <path fill="#ffedae" d="m75 148 9 8-9 8-9-8Z"/>
+        <path d="M75 108v15l-8 11" fill="none" stroke="#fff3c3" stroke-width="3"/>
+        </g>
+        <path d="M172 218v-24h118v24Zm20-19v-46h14v46Zm59-2v-62h14v62Z" fill="#133639"/>
+        <path d="M188 152h22v6h-22zm59-20h22v7h-22Zm-77 60h120v5H170Z" fill="#f47743"/>
+        <path d="M198 163q38 39 60-20 16 25 34 29" stroke="#133639" stroke-width="4" fill="none"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="masthead">
+    <div class="wrap toolbar">
+      <div class="brand">
+        <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M5 29v-6a19 19 0 0 1 38 0v6" stroke="currentColor" stroke-width="5" fill="none"/>
+          <path fill="currentColor" d="M1 27q0-5 6-5h5v21H7q-6 0-6-6zm46 0q0-5-6-5h-5v21h5q6 0 6-6z"/>
+          <path d="M18 26v9m6-15v20m6-14v9" stroke="#ef5930" stroke-linecap="round" stroke-width="4"/>
+        </svg>
+        Heel Tap
+      </div>
+      <nav aria-label="Booth tools">
+        <button class="help-button" id="open-guide" type="button" aria-haspopup="dialog" aria-controls="instructions" aria-label="Listening instructions">
+          <svg class="icon" aria-hidden="true"><use href="#guide"/></svg>
+          <span><span class="wide-only">Listening </span>instructions</span>
+        </button>
+        <a class="download dark button" id="sheet" download="Heel-Tap-14-June-1730.txt" aria-describedby="sheet-detail">
+          <svg class="icon" aria-hidden="true"><use href="#download"/></svg>
+          <span>Download <span class="wide-only">current </span>TXT</span>
+        </a>
+        <span id="sheet-detail" class="sr-only">Both booths in use. Pending changes are excluded.</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="assignments" aria-labelledby="title">
+      <div class="title-line">
+        <h1 id="title" tabindex="-1">Booth assignments</h1>
+        <span class="in-use">In use</span>
+      </div>
+      <ul class="facts" aria-label="Return details">
+        <li><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>14 June</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>17:30 return</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#headphones"/></svg>24 headsets</li>
+      </ul>
+      <div class="tickets" id="tickets"></div>
+      <template id="ticket">
+        <article class="ticket">
+          <div class="print">
+            <svg viewBox="0 0 290 218" class="landscape" aria-hidden="true"><use/></svg>
+            <h2 class="booth"></h2>
+            <p class="player"><span class="sr-only">Player </span><strong></strong></p>
+            <p class="sound">
+              <svg class="icon" aria-hidden="true"><use href="#wave"/></svg>
+              <span class="sr-only">Opening sound </span><span class="cue"></span>
+            </p>
+          </div>
+          <div class="ticket-foot">
+            <div class="trays">Trays <span class="tags"></span></div>
+            <p class="count"><strong></strong> headsets</p>
+          </div>
+        </article>
+      </template>
+    </section>
+
+    <form id="editor" autocomplete="off" aria-labelledby="edit-title">
+      <div class="edit-head">
+        <h2 id="edit-title">Change assignments</h2>
+      </div>
+      <div class="controls">
+        <fieldset>
+          <legend>Player for Booth A</legend>
+          <div class="choices">
+            <label><input type="radio" name="player" value="salt" checked><span>Salt Steps</span></label>
+            <label><input type="radio" name="player" value="glass"><span>Glass Yard</span></label>
+          </div>
+          <p class="outcome" aria-live="polite" aria-atomic="true">Booth B gets <strong id="other-player"></strong></p>
+        </fieldset>
+        <fieldset>
+          <legend>
+            <span class="tray-heading">
+              <span>Last tray for Booth A</span>
+              <span class="tray-size">6 headsets per tray</span>
+            </span>
+          </legend>
+          <div class="choices">
+            <label><input type="radio" name="last" value="1"><span>H1</span></label>
+            <label><input type="radio" name="last" value="2" checked><span>H2</span></label>
+            <label><input type="radio" name="last" value="3"><span>H3</span></label>
+          </div>
+          <div class="outcome split" aria-live="polite" aria-atomic="true">
+            <p>Booth A <strong id="split-a"></strong> (<span id="qty-a"></span><span class="sr-only"> headsets</span>)</p>
+            <p>Booth B <strong id="split-b"></strong> (<span id="qty-b"></span><span class="sr-only"> headsets</span>)</p>
+          </div>
+        </fieldset>
+      </div>
+      <div class="actions">
+        <p class="status" role="status">
+          <svg class="icon" aria-hidden="true"><use href="#paper"/></svg>
+          <span id="message">The TXT covers both booths in use.</span>
+        </p>
+        <div class="buttons">
+          <button class="button cancel" id="cancel" type="button" disabled>Cancel</button>
+          <button class="button dark" id="apply" type="submit" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#check"/></svg>
+            Apply changes
+          </button>
+        </div>
+      </div>
+    </form>
+  </main>
+  <dialog id="instructions" aria-labelledby="instructions-title" aria-describedby="reminder" closedby="any">
+    <div class="guide-body">
+      <div class="guide-heading">
+        <h2 id="instructions-title">Listening instructions</h2>
+        <button id="close-guide" type="button" aria-label="Close listening instructions" autofocus>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
+        </button>
+      </div>
+      <p>Play each walk from the start. Listen for the first sound to identify the player.</p>
+      <dl class="walks">
+        <div>
+          <dt>
+            <svg aria-hidden="true" viewBox="0 0 60 60">
+              <rect width="60" height="60" rx="12" fill="#ffdf8a"/>
+              <g transform="rotate(17 34 29)" fill="#ef643b" stroke="currentColor" stroke-width="2.6">
+                <circle cx="35" cy="16" r="3"/>
+                <circle cx="35" cy="38" r="4"/>
+                <path d="M22 37v-3q4-2 4-8a9 9 0 0 1 18 0q0 6 4 8v3Z"/>
+              </g>
+              <g transform="rotate(-21 22 35)" fill="#fff9ec" stroke="currentColor" stroke-width="2.6">
+                <circle cx="22" cy="23" r="3"/>
+                <circle cx="22" cy="44" r="4"/>
+                <path d="M9 43v-3q4-2 4-8a9 9 0 0 1 18 0q0 6 4 8v3Z"/>
+              </g>
+            </svg>
+            Salt Steps
+          </dt>
+          <dd>two ferry bells</dd>
+        </div>
+        <div>
+          <dt>
+            <svg aria-hidden="true" viewBox="0 0 60 60">
+              <rect width="60" height="60" rx="12" fill="#a9e1d0"/>
+              <g transform="rotate(54 31 31)" stroke="currentColor" stroke-width="2.6" fill="#fff9ec">
+                <path d="M27 10h8v13q6 4 6 9v16q0 3-3 3H24q-3 0-3-3V32q0-5 6-9Z"/>
+                <path fill="#ef643b" d="M21 32h20v11H21Z"/>
+                <path d="M25 12h12"/>
+              </g>
+              <path d="M12 25h9M9 31h5m14 14h13m-6-6h10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            Glass Yard
+          </dt>
+          <dd>a bottle rolling</dd>
+        </div>
+      </dl>
+      <p id="reminder">Check every headset. If the opening sound is wrong, stop and call Jo.</p>
+      <button class="button dark" id="return" type="button">Back to assignments</button>
+    </div>
+  </dialog>
+</body>
+</html>

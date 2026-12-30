@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-30 09:14 UTC. **web/ · 0007 making.** 제작 지침 미제공과 선확정 한 파일 비교.
+2026-12-30 09:28 UTC. **web/ · 0007 making.** 제작 지침 미제공과 선확정 한 파일 비교.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/change-plan.test.mjs tests/change-passage.test.mjs
 ```
 
-**재개 지점** 0007 making. x1·y1·x2 여섯 구현 검증·보존. y2는 `work/seven/build/{cedar,elm}/`에서 제작 중. 완료 통지 뒤 원본 대조, 판독기·실사용 검증, 전체 촬영 순이다. 미신고 답 열람과 중복 배부 금지. 별도 도면 연구 `research/specimens` 및 `work/spaces/dev` 원본 유지.
+**재개 지점** 0007 making. 네 쌍 여덟 원본 검증. 전체 촬영 `work/seven/frames-I299ep` 시작. `visits.json`과 `./with-env node research/check-views.mjs runs/0007`를 확인하고 실제 화면 대조 후에만 `./with-env python3 lab.py pair` 한 번. 미배부. 별도 촬영실 자료 `work/spaces/voices/report.md`, 고해상도 세 장 `work/spaces/final01/` 실행 중.
 
 ## 결정과 근거
 
@@ -167,3 +167,6 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - 09:07 UTC에 x2 pine 완료 통지를 받아 `work/seven/confirmed/pine`과 대조 후 세 파일을 원본 보존했다. y2는 09:07 UTC에 후보 cedar와 기준 elm 순으로 새 대화 `w7product_cedar`와 `w7product_elm`에 마지막 두 건 배부했다.
 - x2 두 구현에 `work/seven/x2.json`의 대조 자료. 448단계·실수령 148개 일치, 별도 무수령 272단계, 키 208회 및 추가 수령 12개, 적용 8건·진단 16건 대조. [회전 진단](runs/0007/making.md)에서 지침을 받은 구현이 가로 전환 후 두 번째 줄 단추를 보이게 되돌리지 않았다.
 - 7148f9d 원격 확인. [표찰 반례](research/specimens/slots.md) 조사자 원본 `work/seven/confirmed/flaws`와 독립 재현 `work/spaces/tags-5vm82X`. 겹친 Chromium 128쌍 일치, 정답을 미리 정한 384건과 화면만으로 식별 가능 여부는 분리. 두 번째 검사에서 화면 폭 기록을 고친 뒤 다시 확인했다.
+- 8f737c3 원격 확인. 09:19 UTC에 cedar 완료, `work/seven/confirmed/cedar`와 세 파일 대조 후 `runs/0007/after/out/y2`에 보존. 다른 제작자 완료 통지를 기다리며 두 부스·비교표 대조를 추가한다. 촬영실 후기 조사는 별도 대화 `room_voices`에 위임했고 `work/spaces/dev`에 직접 설계한 실내 두 곳의 작업 중 모델을 남겼다.
+- elm 09:24 UTC에 완료 통지. `work/seven/confirmed/elm`과 `runs/0007/before/out/y2` 세 파일 대조. y2 두 안 파일 390px 예비 사용 각 35단계 통과, `work/seven/frames-KLiK2Z`에서 촬영 조건을 맞췄다. `work/spaces/confirmed/voices`에 별도 조사자 `room_voices`의 최종 답과 `research/specimens/model.py`의 시안 `work/spaces/rooms01, rooms02`는 분리했다.
+- [y2 두 안](runs/0007/making.md) `work/seven/y2.json`에 대조 자료 위치 보존. 세 엔진 20경로·596단계·실수령 196개, 별도 16경로·368단계·수령 0개, 키 186회·수령 12개, 적용 안팎 8건 및 높이 변화 16건 확인. 대조 코드 17건, 판정표 7건 통과. `work/seven/frames-I299ep`에 전체 촬영 시작.

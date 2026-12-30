@@ -60,7 +60,7 @@ function guide(p, task, selector, open, close) {
   }
 }
 
-async function table(p, task, number) {
+async function table(p, task, number, numbersOnly = false) {
   const rows = p.locator('tbody tr')
   assert.equal(await rows.count(), 2)
   const pair = []
@@ -68,8 +68,8 @@ async function table(p, task, number) {
     const tr = rows.nth(i)
     assert.equal(await text(tr, 'th'), id)
     const td = tr.locator('td').nth(number)
-    const count = await text(td, '.amount')
-    assert.match(count, /^\d+ headsets$/)
+    const count = await text(td, numbersOnly ? '.number' : '.amount')
+    assert.match(count, numbersOnly ? /^\d+$/ : /^\d+ headsets$/)
     pair.push({
       player: await text(td, 'strong'),
       trays: (await text(td, '.ids')).split(' '),
@@ -170,6 +170,105 @@ export async function connectBooths(p, task) {
           'Opening sound: ' + f[id].opening_sound,
           'Trays: ' + f[id].trays.join(', '),
           f[id].headsets + ' headsets'
+        ]),
+        task.reminder
+      ].join('\n')
+  }
+}
+
+async function prints(p, task, grid) {
+  const items = p.locator('.ticket')
+  assert.equal(await items.count(), 2)
+  const rows = []
+  for (const [i, id] of letters.entries()) {
+    const item = items.nth(i)
+    assert.equal((await text(item, 'h2')).toUpperCase(), 'BOOTH ' + id)
+    const player = await text(item, grid ? '.player' : '.player strong')
+    assert.equal(
+      await item.locator(grid ? '.print use' : '.landscape use').getAttribute('href'),
+      player === 'Salt Steps' ? '#salt-print' : grid ? '#yard-print' : '#glass-print'
+    )
+    const count = await text(item, '.count')
+    assert.match(count, /^\d+ headsets$/)
+    rows.push({
+      player,
+      trays: await item.locator(grid ? '.trays span' : '.tags span').allInnerTexts(),
+      opening_sound: await text(item, grid ? '.opening' : '.cue'),
+      headsets: parseInt(count, 10)
+    })
+  }
+  return boothKey(task, rows)
+}
+
+async function splitKey(p, task) {
+  const views = []
+  for (const letter of ['a', 'b']) {
+    views.push([await text(p, '#split-' + letter), await text(p, '#qty-' + letter)])
+  }
+  const other = await text(p, '#other-player')
+  const matches = Object.entries(task.values).filter(([, facts]) => {
+    if (facts.B.player !== other) return false
+    return letters.every((letter, i) => {
+      const { trays, headsets } = facts[letter]
+      const expected = trays.length === 1 ? trays[0] : [trays[0], trays.at(-1)].join('–')
+      return views[i][0] === expected && views[i][1] === String(headsets)
+    })
+  })
+  assert.equal(matches.length, 1, 'player B, both ranges and counts')
+  return matches[0][0]
+}
+
+export async function connectReturn(p, task) {
+  const el = (s) => p.locator(s)
+  const radio = (name, v) => el('input[name="' + name + '"][value="' + v + '"]')
+  const checked = (name) => el('input[name="' + name + '"]:checked').inputValue()
+  const label = (input) => el('label').filter({ has: input })
+  const grid = Boolean(await el('#booth-a .print').count())
+  assert.ok(grid || (await el('#tickets .ticket').count()))
+  const player = { S: 'salt', G: grid ? 'yard' : 'glass' }
+  return {
+    ...controls(
+      p,
+      null,
+      (k) => radio('player', player[k]),
+      (n) => radio('last', n),
+      label
+    ),
+    ...guide(p, task, '#instructions', grid ? '#guide' : '#open-guide', grid ? '#dismiss' : '#close-guide'),
+    apply: el('#apply'),
+    cancel: el('#cancel'),
+    get: el('#sheet'),
+    read: async () => {
+      const current = await prints(p, task, grid)
+      let preview
+      if (grid) {
+        assert.deepEqual(
+          (await el('thead th').allInnerTexts()).map((x) => compact(x).toLowerCase()),
+          ['booth', 'in use', 'if applied']
+        )
+        assert.equal(await table(p, task, 0, true), current)
+        preview = await table(p, task, 1, true)
+      } else preview = await splitKey(p, task)
+      const name = await checked('player')
+      assert.ok(Object.values(player).includes(name))
+      const choice = (name === player.S ? 'S' : 'G') + (await checked('last'))
+      assert.equal(preview, choice)
+      for (const s of ['#apply', '#cancel']) assert.equal(await el(s).isEnabled(), choice !== current)
+      const notice = grid ? 'Unapplied changes' : 'Changes pending. Downloads still use the assignments above.'
+      assert.equal((await text(p, '#message')) === notice, choice !== current)
+      return { current, choice, preview }
+    },
+    preview: (_, f) =>
+      [
+        task.brand,
+        task.date + (grid ? ' / ' : ' · ') + task.time + ' return',
+        grid ? 'Total headsets ' + task.total : task.total + ' headsets total',
+        ...letters.flatMap((id) => [
+          'Booth ' + id,
+          'Player ' + f[id].player,
+          'Opening sound ' + f[id].opening_sound,
+          'Trays ' + f[id].trays.join(', '),
+          grid ? 'Headsets ' + f[id].headsets : f[id].headsets + ' headsets'
         ]),
         task.reminder
       ].join('\n')
