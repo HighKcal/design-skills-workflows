@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-30 10:55 UTC. **web/ · 0007 closed, keep.** 제작 지침 미채택. 촬영실의 구현과 조작 검증 완료. 다른 문서 방문 뒤의 복귀를 추가 점검 중.
+2026-12-30 11:01 UTC. **web/ · 0007 closed, keep.** 제작 지침 미채택. 촬영실의 복귀와 배부 전 기술 대조를 마쳤다.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/change-plan.test.mjs tests/change-passage.test.mjs
 ```
 
-**재개 지점** `./with-env python3 lab.py status`와 `./with-env python3 -m research.history` 확인. 0007 닫힘 유지. 촬영실에서 방문 기록과 탭 임시 저장을 조합한 방법을 검증하고 `./with-env node --test tests/rooms-*.test.mjs` 실행. `research/specimens/protocol.md`는 초안. 예비 방문은 아직 배부 전이다.
+**재개 지점** `./with-env python3 lab.py status`와 `./with-env python3 -m research.history` 확인. 0007을 재배부하지 않는다. 촬영실 예비 방문 배부 진척을 아래와 대조한다. 배부 전이면 `./with-env node research/specimens/visits.mjs`를 한 번만 실행한다. 배부가 시작됐다면 해당 묶음과 주문표를 유지하고 완료된 대화의 기록만 읽는다.
 
 ## 결정과 근거
 
@@ -54,3 +54,5 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - `work/spaces/studio-fifth` 고정 사본과 실제 구현의 여섯 파일 동일. 독립 보류 응답 시험 66경로(초기 12→수리 66), 도면 2,592판정·108 TXT 확인. `work/spaces/{late-retake,measure-retake}`. 가로 창의 대표 사진 초점이 잘려 `work/spaces/studio-sixth`에서 별도 수리 중. 초기 `work/surface/main/rooms-view-A.log`는 종료 코드 143, 실패·미완료를 포함한다. 비교와 제작 판정은 시작하지 않았다.
 - 514e706 원격 반영. [촬영실](research/specimens/rooms.md)의 제목·축소판·조작부·도면 및 3개 검사 확정. 640×320에서 대표 사진을 줄여 초점선이 들어왔다. 가려진 설명은 Page Down·Up에서 실제 고정 높이를 반영한 후 이어졌다. 확대 사진이 아직 준비되지 않았을 때 좌표를 읽던 검사는 그림이 보일 때까지 기다린다. `work/surface/main/rooms-C.log` 102/102 통과, `work/spaces/studio-sixth`가 이 시점의 여섯 파일이다.
 - 같은 문서 앞뒤 24경로는 유지됐지만 다른 문서에 갔다 돌아오면 모두 기본값. `work/spaces/forget-cihBvm`과 임시 대조 `work/spaces/back-{native,live,end,exit,slot}`. `work/surface/main/back-rooms-{A,B}.log` 6경로와 `work/spaces/before-yi7uZ2` 추가 30경로씩. 추가 대조에서 slot 30/30, exit 24/30, live 11/30. 저장 거부와 두 번째 방문을 구분해 보완한다.
+- 8d8ffdf 원격 반영. 촬영실의 새 복귀 처리에서는 네 값을 탭에 두고 문서 내 링크가 한 방문 식별자를 공유한다. `work/spaces/before-xocSre`에서 30경로 일치. 실패 모의에서 쓰기 누락을 감지해도 과거 값이 남던 문제를 수정했다. `work/surface/main/rooms-R1.log` 3개 하위 실패와 `rooms-D.log` 전 검사 150건 통과. [기술 근거](research/specimens/rooms.md).
+- [예비 방문 조건](research/specimens/protocol.md) 확정. `work/surface/main/preCaption1.log` 네 쌍의 첫 화면·복귀 화면은 설명만 가리면 같고 대여 안내창과 TXT가 같다. [진행표](research/specimens/visits.mjs)와 [대조](tests/rooms-visit.test.mjs)를 배부 전 고정했다.

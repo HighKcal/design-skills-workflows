@@ -217,6 +217,7 @@
     say('#slot', '3월 20일 · ' + time + '시')
     say('#price', cost(current()))
     say('#light', current().light[when()])
+    remember()
   }
   function refreshPoster() {
     const img = pictures[chosen()]
@@ -281,6 +282,7 @@
       })
   )
   function resize() {
+    remember()
     const set = numbers()
     draw(set)
     say(
@@ -601,6 +603,76 @@
       }
     }
   }
+  // Give same-document anchors one visit, including anchors visited before the first edit.
+  // A reload or a separate visit to this URL starts another draft.
+  function visitDraft() {
+    const state = () => [chosen(), when(), ...inputs.map(measurement)]
+    const defaults = [0, 1, 420, 340]
+    let last = JSON.stringify(defaults)
+    const key = history.state?.oddHour
+    const returning = performance.getEntriesByType('navigation')[0]?.type === 'back_forward'
+    let token = 'ohr1.' + Date.now() + '.' + Math.random().toString(36).slice(2)
+    let warn = false
+    if (returning && typeof key === 'string' && /^ohr1\.\d+\.[a-z0-9]+$/.test(key)) {
+      token = key
+      try {
+        const text = sessionStorage.getItem(key)
+        const data = JSON.parse(text)
+        if (
+          Array.isArray(data) &&
+          data.length === 4 &&
+          data.slice(0, 2).every((n) => Number.isInteger(n) && n >= 0 && n < 3) &&
+          data.slice(2).every((v) => v === null || (Number.isInteger(v) && v >= 50 && v <= 600))
+        ) {
+          // Prefer actual edits made before this deferred script arrived.
+          if (state().every((v, i) => v === defaults[i])) {
+            controls[data[0]].checked = true
+            slots[data[1]].checked = true
+            inputs.forEach((el, i) => {
+              el.value = data[i + 2] ?? ''
+            })
+          }
+          last = text
+        } else if (text !== null) warn = true
+      } catch {
+        warn = true
+      }
+    }
+    function connect() {
+      try {
+        if (history.state?.oddHour !== token) history.replaceState({ oddHour: token }, '')
+        return history.state?.oddHour === token
+      } catch {
+        return false
+      }
+    }
+    let linked = connect()
+    function keep() {
+      const value = JSON.stringify(state())
+      if (value !== last) {
+        try {
+          sessionStorage.setItem(token, value)
+          if (sessionStorage.getItem(token) !== value) throw new Error('Draft was not stored')
+          last = value
+          warn = false
+        } catch {
+          warn = true
+          // Do not knowingly restore a superseded configuration on the next visit.
+          try {
+            sessionStorage.removeItem(token)
+          } catch {}
+          last = null
+        }
+      }
+      $('#restoreWarning').hidden = linked && !warn
+    }
+    addEventListener('hashchange', () => {
+      linked = connect()
+      keep()
+    })
+    return keep
+  }
+  const remember = visitDraft()
   // Native form fields can already be edited while the deferred script is loading.
   select(chosen())
   for (const button of $$('button:disabled')) button.disabled = false
