@@ -11,6 +11,7 @@
   <script src="room.js" defer></script>
   <script src="recipe.js" defer></script>
   <script src="sheet.js" defer></script>
+  <script src="visit.js" defer></script>
   <script src="studio.js" defer></script>
   <script src="focus.js" defer></script>
 </head>
@@ -82,8 +83,9 @@
           <p id="color"></p>
           <div class="paints"></div>
         </fieldset>
+        <p id="retention" class="sr" role="status"></p>
         <div class="actions">
-          <button class="solid" id="view" aria-haspopup="dialog">색 조합표 보기<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="solid" id="view" aria-haspopup="dialog" aria-describedby="retention"><span>색 조합표 보기<small aria-hidden="true">떠나면 지워질 수 있어요</small></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
           <button id="reset" aria-disabled="true"><svg aria-hidden="true"><use href="#again"/></svg>처음 색으로</button>
         </div>
       </div>
@@ -108,6 +110,8 @@
     <p>작품에 표시된 번호와 목록을 맞춰 보세요. 창가와 작업대를 오가도 색은 그대로입니다. 잘못 칠했다면 작품 아래 굽은 화살표로 되돌리세요.</p>
     <h3>나의 조합 간직하기</h3>
     <p>색 조합표를 열면 조각마다 고른 색과 이름이 담긴 그림을 받을 수 있어요. 색은 빛과 유리의 결에 따라 다르게 보일 수 있어요.</p>
+    <h3>이어서 칠하려면</h3>
+    <p>방문 기록에 바로 남길 수 없으면 이 탭에 색과 편집 순서를 임시로 남길 수 있어요. 브라우저 설정이나 파일을 여는 방식에 따라 돌아왔을 때 이전 색이 보일 수 있어요. 색을 간직하거나 전하려면 조합표를 PNG로 받으세요.</p>
     <p>이 페이지에서만 만드는 가상 작품입니다. 실제 주문이나 전송은 없어요.</p>
   </dialog>
   <dialog id="large" aria-label="작품 크게 보기">

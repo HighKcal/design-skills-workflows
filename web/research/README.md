@@ -16,6 +16,8 @@ python3 lab.py status
 
 [제본표를 읽고 손을 뗄 때](continuity/press/README.md)는 키로 옮긴 뒤 읽기, 포인터로 누른 뒤 놓기와 취소, 마지막 배정과 TXT를 구분한다. `./with-env node research/continuity/press/build.mjs`로 원본과 수리 사본을 함께 연습할 수 있다.
 
+[볕그림의 마지막 색](surface/visit-colors.md)은 기록에 실제로 남은 값, 새로 열고 돌아온 화면, 그 자리에서 받은 PNG를 대조한다. `./with-env node research/surface/visit-colors.mjs webkit`은 이력 갱신이 거부된 조건과 거부를 모의한 조건을 따로 재현한다.
+
 [한 판만 더](surface/dusk.md)는 [그림 먼저](surface/dusk/index.html)와 [글 먼저](surface/dusk/story.html)로 읽을 수 있다. 주전자의 ‘흰 틈’을 열고 첫 장과 맞춘 장을 대조한다. 판을 바꾸고 창을 돌려도 그 자리가 보이는지, 닫으면 단어가 돌아오는지 확인한다.
 
 [금빛 소매 표지](surface/fins/index.html)에서 고리 아래를 눌러 아래꼬리와 물결을 번갈아 파랗게 칠해 본다. [주석과 그림을 오가는 웹 사례](surface/margins.md), [도안에 따라 달라진 색과 크기](surface/refraction.md), [네 장면과 표지의 검증](surface/fins.md)을 구분했다.

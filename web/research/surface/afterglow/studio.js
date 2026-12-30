@@ -92,13 +92,7 @@
     state=update(state,action,value)
     if (previous===state) return
     render(previous)
-    try {
-      const url=new URL(location.href)
-      url.hash=state.bench?'desk':''
-      history.replaceState({byeot:state},'',url.href)
-    } catch {
-      // Editing and saving a PNG also work without a writable history entry.
-    }
+    visit.write(state)
     const prefix={undo:'실행 취소',redo:'다시 실행',reset:'처음 색으로 복원'}[action]
     byId('news').textContent=(prefix?prefix+'. ':'')+describe(paint(state),state.part)
   }
@@ -143,10 +137,15 @@
     dialog('view','proof')
   })
 
-  const read=()=>history.state?.byeot
+  const note = byId('retention')
+  const visit = visitColors(valid, failed => {
+    if (Boolean(note.textContent) === failed) return
+    byId('view').classList.toggle('warning', failed)
+    note.textContent = failed ? '이 페이지를 떠나면 색을 잃을 수 있어요. 지금 조합표에서 PNG로 저장하세요.' : ''
+  })
   function restore() {
     const previous=state
-    const stored=read()
+    const stored=visit.read()
     state=valid(stored) ? stored : initial(location.hash==='#desk')
     render(previous)
   }

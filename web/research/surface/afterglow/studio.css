@@ -590,3 +590,26 @@ h3 {font-size:1.04rem;margin:1rem 0 .28rem}
   input:checked + canvas {border:4px solid}
   #pieces path {forced-color-adjust:none}
 }
+#view small {display:none}
+#view.warning {
+  padding-block:.28rem;
+  background:#8e341b;
+  text-align:left;
+  line-height:1.23;
+}
+#view.warning small {
+  display:block;
+  font-size:.78rem;
+  font-weight:500;
+  line-height:1.35;
+  margin-top:.14em;
+}
+@container studio (max-width: 23em) {
+  #view.warning {padding-inline:.8rem}
+  #view.warning svg {display:none}
+}
+@container studio (max-width: 12em) {
+  #view.warning {padding-inline:.37rem}
+  #view.warning small {font-size:.75rem;letter-spacing:-.03em}
+}
+#view.warning:hover {background:#732715}

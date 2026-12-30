@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-30 07:02 UTC. **web/ · 0006 종료 hold.** 제작 스킬 채택 전.
+2026-12-30 07:20 UTC. **web/ · 0006 종료 hold.** 제작 스킬 채택 전.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/dusk.test.mjs
 ```
 
-**재개 지점** 볕그림 복귀 수리. `work/surface/main/tint/check-OTryIZ`의 원본 관찰, `check-rtAiZ4`의 첫 사본, `work/surface/{tint-return,limited-return,entry-scope}` 대조. WebKit 파일의 방문 식별값 변경과 양쪽 기록 거부 시 한계를 확인하고, 안내문이 받기를 밀어내지 않게 한다. 0006 보류, 다음 비교 등록 전.
+**재개 지점** 새 비교 직전의 설계 연구. `work/surface/{public-compare,comparison-practice,change-booking,service-practice,distinctive-choice,pending-practice}/report.md` 원문과 브라우저 관찰을 독립 대조한다. 같은 값이어도 적용 전·후에 달라질 대상을 첫눈에 구분할 수 있는 새 사이트로 제작 지침과 평가 방법을 먼저 시험한다. 0006 보류. 0007 초안·의뢰·기준 확정과 `lab.py begin` 전이다.
 
 ## 결정과 근거
 
@@ -135,3 +135,5 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - [한 판만 더](research/surface/dusk.md) 최종 시안 `work/dusk-BIlifh`에서 크기 810건, 판 전환·줄 복귀 144건, 키 756시점 확인. 세로쓰기 제목 내부 경고 40건 기록. `work/dusk-titles-qRgQPU`는 제목 주변까지 남긴 24장, 레이아웃 810건 대조 일치. `work/surface/main/fen/trace-dxuJF8`에서 제본 실습실 원안과 사본 독립 재현 중.
 - bcb6071 원격 확인. `work/surface/main/fen/trace-dxuJF8`에서 제본 y2와 첫 사본 1,068건의 대상·창·판정이 선행 관찰과 행별로 일치했다. 초점 가림은 88/534에서 0으로 줄었으나 `hands-Ue9n0U`에서 첫 사본의 클릭 20건이 빠졌다. `fen1`에서 이전 보정 취소와 배치 전환 지연을 적용한 뒤 `hands-SpFDXl` 99건과 `trace-vwoEDc` 534건, 마지막 품목 기준 `trace-m4YzZT` 18건을 확인했다. 창 크기에 따른 미세 이동과 누른 대상 소실을 분리한다.
 - [제본표 수리](research/continuity/press/README.md) 최종 사본 둘 각각 초점 534건, 읽기 18건, 누르기 99건과 실제 TXT 36건 통과. Chromium·Firefox·WebKit 자료는 `work/press-n3J4fo`, `work/press-dJYPTv`, `work/press-lJRjrq`. `tests/press.test.mjs` 외 2파일의 13건도 통과했다. 초기 배치와 독립 첫 사용은 `work/surface/{inline-read,paper-reader,atlas-observer}`에 있다. 조건을 고른 직후와 마지막 배정까지 읽은 뒤 받기를 구분한다.
+- 6a1639a 원격 확인. 볕그림의 초기 거부 시나리오 중 WebKit HTTP·파일 모두 방향키 107입력 중 100기록, 7회 실제 거부. 단순 지연은 Firefox 파일에서 즉시 빈 페이지로 나가면 색을 잃었다. `work/surface/main/tint/{blank-xfzOpa,blank-sYDBOX}`의 수정 사본은 12경로를 복구했다. `work/surface/visit-adversary`에서 지적한 같은 문서 복귀도 수정 전후 `hash-wFrW1s`로 재현. 경고 위치 `notice-sr8440` 162건 확인.
+- [볕그림 복귀](research/surface/visit-colors.md) 60건의 화면·목록·실제 PNG 일치. 대조 WebKit의 양쪽 연속 조작 4건은 이전 편집으로 복귀, 수정판은 세 엔진 두 경로씩 HTTP·파일 12건 모두 마지막 조합 유지. 두 저장을 막은 6건과 WebKit 파일의 한도 선사용·거부 4건은 마지막 색 복구 불가. `work/colors-1xOhMs` WebKit 24건의 복귀 판정 재확인. `work/surface/main/recall`에서 메모리 복귀 대조. 기존 18건과 새 10건 통과.
