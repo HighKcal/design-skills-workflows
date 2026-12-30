@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-30 09:01 UTC. **web/ · 0007 making.** 제작 지침 미제공과 선확정 한 파일 비교.
+2026-12-30 09:11 UTC. **web/ · 0007 making.** 제작 지침 미제공과 선확정 한 파일 비교.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/change-plan.test.mjs tests/change-passage.test.mjs
 ```
 
-**재개 지점** 0007 making. x1과 y1 검증·보존함. x2는 `work/seven/build/{pine,lime}/` 제작 중, y2 후보 cedar·기준 elm 미배부. 재개 시 `./with-env python3 lab.py status`와 위임 기록을 확인하고 같은 자리에 두 번 배부하지 않는다.
+**재개 지점** 0007 making. x1·y1·x2 여섯 구현 검증·보존. y2는 `work/seven/build/{cedar,elm}/`에서 제작 중. 완료 통지 뒤 원본 대조, 판독기·실사용 검증, 전체 촬영 순이다. 미신고 답 열람과 중복 배부 금지. 별도 도면 연구 `research/specimens` 및 `work/spaces/dev` 원본 유지.
 
 ## 결정과 근거
 
@@ -163,3 +163,6 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - y1은 `work/seven/y1.json`에 전체 경로를 보존했다. 20경로 596단계·TXT 196개 일치, 무수령 16경로, 키 162회와 수령 12개, 포인터 8건 및 높이 진단 16건 일치. 회전에서 닫기 가림이 있어 안내창 안쪽의 스크롤을 진단에 추가했다. 양쪽 재검사와 합성 검사 14건 통과. [제작 기록](runs/0007/making.md) 참조.
 - d18ba6e 원격 확인. 다음 연구를 위해 [그림과 비교](research/specimens/evidence.md)에 실제 비교함·수납·소장품 탐색을 조사했다. 별도 두 조사와 공개 원문 대조. `work/seven/confirmed/{shelves,measures}`, `work/seven/{nib09,rsvp02,rijks05}` 개인·원본 자료 제외. 0007에는 반영하지 않는다.
 - 32f19f9 원격 확인. `runs/0007/checks/retrace.mjs`를 390의 부스, 1440의 가방으로 사전 시험했다. `work/seven/operator-LIoGug`의 **모의 조작** 22장·4건 일치. 배부나 응답이 아니다. 수령 시점과 파일·원문을 각각 확인한다. Node 검사 16건, Python 판독 7건 통과.
+- c2a2329 원격 확인. x2 lime은 09:03 UTC 완료, 보존본과 대조해 `runs/0007/after/out/x2`에 옮겼다. pine은 진행 중. 0007 밖의 입체·도면 대조용으로 `web/.local/stage3d` 아래 Python 3.11.18, Blender bpy 4.5.18 LTS, NumPy 1.26.4를 갖췄고 Cycles 지원을 확인했다. git·기본 검증 의존성과 별개다.
+- 09:07 UTC에 x2 pine 완료 통지를 받아 `work/seven/confirmed/pine`과 대조 후 세 파일을 원본 보존했다. y2는 09:07 UTC에 후보 cedar와 기준 elm 순으로 새 대화 `w7product_cedar`와 `w7product_elm`에 마지막 두 건 배부했다.
+- x2 두 구현에 `work/seven/x2.json`의 대조 자료. 448단계·실수령 148개 일치, 별도 무수령 272단계, 키 208회 및 추가 수령 12개, 적용 8건·진단 16건 대조. [회전 진단](runs/0007/making.md)에서 지침을 받은 구현이 가로 전환 후 두 번째 줄 단추를 보이게 되돌리지 않았다.

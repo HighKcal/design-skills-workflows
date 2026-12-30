@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f3e8">
+  <title>내 가방 쪽지 〈논둑의 새들〉 · 들참</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./main.js"></script>
+</head>
+<body>
+  <main class="width">
+    <header class="mast">
+      <div class="scene" aria-hidden="true" id="scene"></div>
+      <div class="intro">
+        <p class="brand">
+          <svg width="33" height="33" viewBox="0 0 40 40" aria-hidden="true">
+            <path fill="#b24828" d="M4 2 35 1Q38 2 38 6L39 34Q39 38 35 38L5 39Q1 39 1 35L1 7Q1 2 4 2"/>
+            <path fill="#fffbe9" d="M4 8Q19 8 25 18Q29 15 35 17L29 20Q26 25 19 26L10 33L15 25L6 28L15 22Q9 19 4 8M18 7Q28 9 28 15L24 16Z"/>
+          </svg>
+          <b>들참</b><span>주말 장터</span>
+        </p>
+        <h1>내 가방 쪽지</h1>
+        <p class="tip">찬통에 맞는 가방을 고르고 <strong>적용</strong>을 눌러 주세요.</p>
+      </div>
+    </header>
+    <section aria-labelledby="collection">
+      <header class="section-heading">
+        <h2 id="collection">논둑의 새들 <span>4종</span></h2>
+        <span class="rule" aria-hidden="true"></span>
+        <p>안쪽<span class="long"> 바닥</span> 가로 × 세로 × 높이 <span class="unit">(cm)</span></p>
+      </header>
+      <div class="shelf" id="shelf"></div>
+    </section>
+  </main>
+
+  <aside class="slip" aria-label="내 가방 쪽지">
+    <div class="width actions">
+      <section aria-labelledby="committed" class="half">
+        <h2 id="committed">현재 쪽지</h2>
+        <div class="summary" id="current"></div>
+        <button id="save" class="save" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 3v11m-5-5 5 5 5-5M3 14v5q0 2 2 2h14q2 0 2-2v-5"/>
+          </svg>
+          <span>TXT 받기</span>
+        </button>
+      </section>
+      <section aria-labelledby="picked" class="half">
+        <h2 id="picked">새로 선택</h2>
+        <div class="summary" id="candidate"></div>
+        <div class="pair">
+          <button id="cancel" type="button" disabled>취소</button>
+          <button id="apply" type="button" disabled>적용</button>
+        </div>
+      </section>
+    </div>
+    <span role="status" class="sr" id="notice"></span>
+  </aside>
+
+  <dialog id="details" aria-labelledby="detail-title">
+    <div class="sheet">
+      <div class="dialog-top">
+        <span>들참 <span aria-hidden="true">/</span> 논둑의 새들</span>
+        <button autofocus id="close" type="button">
+          닫기
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M3 3l14 14M17 3 3 17"/>
+          </svg>
+        </button>
+      </div>
+      <div id="item"></div>
+    </div>
+  </dialog>
+</body>
+</html>
