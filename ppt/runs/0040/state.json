@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0040",
+  "inputs": {
+    "brief": "1d82f6f5520e5adea794f25334902d0e1d4b415f6d5b6b82ff220fa34f2ba2d2",
+    "bench": "494a5be0fb856116bcea8577ed4a52312643b8a9a9de966f29cc27f93bf2364b",
+    "draft": "20dae7119f37edc7b7b7da1eba7b348cfde89b73dadc29b7e84a8549d0bf2ad1",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-30T07:12:32.414769+00:00",
+  "preview": "b454b18ae8cc091ecf4b2b71acccd556dc097902d46ea5fb23627a145edc1494",
+  "outputs": {
+    "after/out": "56350bdf9aa400424f3f9f8ba2d5c6002263c292b70ab18c17f84641e023f8d3",
+    "after/views": "7c794a822d2db22d534429ad9c9e5c316e54b785817fb93ff9824e769cf892a6",
+    "before/out": "ebebc01839c6ba1ea4294ca80d853970b43880a508e1455cea218e5b8f2ae050",
+    "before/views": "2b0e76c6d1328fa4fc75380332bfa75349a9737a72b8d6065ecfd78d95b02101",
+    "pair": "369bd6043cbb16fa166686698b0a57f6ac36e5f78fc689f8266245606545fb6d"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "30f83d5ef3af70c4aab8b2e975fa32738ecf9f89adff4514c0861966d80b8f10",
+  "decision": "hold",
+  "reason": "첫 비교에서는 후보 우세. 모두 누르는 동작과 결과를 확인했고 끝에도 누를 자리가 남은 후보만 두 명 모두 상영에 골랐다. 독창성은 갈렸다. 후보의 느낌표 편집 사본은 너비 조정이 필요하다. 근거는 runs/0040/decision.md 및 공개 전 검토.",
+  "next": "동결 조건을 유지해 쫑긋을 두 명이 새로 만들고 독립 AI가 다시 확인한다.",
+  "ended": "2026-12-30T07:24:31.868743+00:00"
+}

@@ -2,9 +2,22 @@
 
 작업 범위는 `ppt/`다. 재개 시 루트 AGENTS.md와 PPT_Design_Workflow.txt를 읽고 담당 변경·마지막 회차의 실제 파일·`python3 lab.py status`를 대조한다. 다른 담당자의 파일은 건드리지 않는다. 연구 절차와 제작용 스킬을 구분한다.
 
-## 0039는 무효로 종료 · 0040을 열기 전
+## 0040 종료 · 채택본 0002
 
-`source tools/runtime.sh` 뒤 `python3 lab.py status`와 `python3 tools/audit_run.py 0039`를 확인한다. 닫힌 회차는 중복 실행하지 않는다. [다시 정한 비교](research/series13/point.md)의 서명과 담당 변경을 확인하고 `python3 lab.py begin`으로 0040 첫 공연을 새로 연다. 두 제작자와 여섯 명의 관람자에게 공통 요구를 알려 준다. 두 번째 공연까지 닫은 뒤 Interval로 교체한다. `.work/undertow/art/`는 별도 미술관 발주 제안의 시각 자료다.
+[이번 비교](runs/0040/decision.md) · [독립 기록](runs/0040/review.md) · [판정 규칙](research/series13/point.md) · [두 의뢰와 환경 구성](research/series13/README.md) · [배포본](exports/0002/SKILL.md)
+
+0040은 닫혔다. 재개는 아래 명령과 담당 변경을 확인한 뒤 같은 동결 조건으로 0041 두 번째 공연을 연다. 앞선 시안, 결과, 검토는 주지 않는다. 각자 공통 요구와 배정 스킬을 받아 새로 만든다.
+
+별도 작품 ‘파도 한 장’은 `.work/undertow/`에 있다. `lots`와 `bits`는 7장 외 모든 화면이 같다. `room/bright.md`, `room/west.md`의 두 AI 모두 네 글자 가로 배치는 연출로, 완성품과 같은 비율로 쌓은 쪽은 업무로 골랐다. 둘 다 8장 마지막 줄의 금액 간격을 지적했다. `sketch.mjs`와 `stacks`로 합친 구도를 보고 있다. 18 cm씩 110장에 필요한 19.8 m와 여유 한 장까지 19.98 m를 구별한다.
+
+```bash
+source tools/runtime.sh
+export FONTCONFIG_FILE="$PWD/.work/estuary/fonts.conf"
+python3 lab.py status
+python3 tools/audit_run.py 0040
+```
+
+이 기기의 독립 산출물은 `.work/r13/pairs/0040` 아래다. 작업 환경이 바뀌면 [서체 구성](research/series13/README.md#재현)에 따라 설정한다. 닫힌 회차는 그대로 두고 필요하면 `python3 tools/replay_run.py 0040 .work/check-0040 --rebuild`를 새 경로에 실행한다. 각 회차는 같은 모델의 독립 제작자 두 명, 관람 여섯 명, 파일 검토 한 명이다. `tools/prepare_reading.py`에서 `--action 2 4 --point`에 공연만 `--talk`를 더한다. 앞의 두 짝은 쫑긋, 나머지 두 짝은 Interval이다. 네 짝의 판단은 마지막에서만 내린다.
 
 ## 환경과 진행 기록
 
@@ -117,6 +130,10 @@
 
 2026-12-30. 비교 불성립. [공개 전 기록](runs/0039/review.md). 양 제작자 모두 손과 상태 변화를 잇는 제안을 배정 전부터 알았다고 독립 보고했다. 새 대화를 한 번 더 거쳐도 같은 단서가 전달돼 지시문에 사전 확인 절차를 추가했다. AI 비교자 둘은 화면만 보면 모두 후보를 골랐다. 대사를 주자 선택이 갈렸다. 6장씩 출력, 노트 대조, 사본 수정과 재개봉, 보존 해시 11건을 확인했다. 무효 회차의 재제작은 제외했다.
 
-### [누르라고 말한 바로 그때 보이나](research/series13/point.md)
+### [누르라고 말한 바로 그때 보이나](research/series13/point.md) · `345b0de`
 
 2026-12-30. 공통 요구를 명시했다. 두 안 모두 조작 전후를 보라는 의뢰를 받고 후보만 마지막 동작부터 한 장씩 되짚는다. 같은 단서와 새 판정 조건, 기존 쫑긋과 새 Interval의 네 짝을 다시 고정했다. 5장 직후와 마지막 재방문을 분리했다. 93개 단위 테스트와 배포본 확인. 후보 서명 `20dae7119f37edc7b7b7da1eba7b348cfde89b73dadc29b7e84a8549d0bf2ad1`.
+
+### [0040 · 손을 놓을 때와 다시 누를 때](runs/0040/decision.md)
+
+2026-12-30. 보류. 첫 짝은 후보 우세다. 4명 모두 첫 동작과 변화를 맞혔고 두 비교자 모두 마지막에 꼬리 끝을 짚을 수 있는 후보를 골랐다. 독창성은 한 명씩 먼저 본 편이다. 양쪽 모두 원본과 용무가 맞는다. 후보 6장 사본에서 느낌표 하나로 제목이 꺾였다. 재출력 12장과 재제작·비교 화면 일치, 보존 해시 11건 확인.
