@@ -4,7 +4,19 @@
 
 혼자 읽는 결재 자료와 회의에서 함께 넘기는 화면을 나란히 봅니다. 숫자를 바꾸면 선택도 달라질까요?
 
-[파도 한 장 · 체험 예산](#파도-한-장) · [Chime · 웨이퍼](#chime) · [Night Ferry · 발주 회의](#night-ferry-발주-회의) · [Coppia · 아침 식기](#coppia) · [Sole · 의상 전시 일정](#sole) · [마지막 차 · 출고](#마지막-차) · [Parcel · 꽃집](#parcel) · [Night Ferry · 서면 결재](#night-ferry-서면-결재) · [Second Line · 자막](#second-line) · [이동 수선소 · 방문지](#이동-수선소)
+[잔향탕 · 청음극](#잔향탕) · [파도 한 장 · 체험 예산](#파도-한-장) · [Chime · 웨이퍼](#chime) · [Night Ferry · 발주 회의](#night-ferry-발주-회의) · [Coppia · 아침 식기](#coppia) · [Sole · 의상 전시 일정](#sole) · [마지막 차 · 출고](#마지막-차) · [Parcel · 꽃집](#parcel) · [Night Ferry · 서면 결재](#night-ferry-서면-결재) · [Second Line · 자막](#second-line) · [이동 수선소 · 방문지](#이동-수선소)
+
+## 잔향탕
+
+물이 빠진 탕에 눈감은 관객 열두 명을 앉힙니다. 마지막 방울의 울림을 체험하고, 주말 대관료로 어디까지 쓸 수 있을지 결정합니다.
+
+[**잔향탕 · 11장**](../examples/bath/잔향탕.pptx) · [**금요일 결재안 · 한 장**](../examples/bath/금요일-결재안.pptx) · [진행과 결정 기준](../examples/bath/README.md) · [원 전체와 한 조각을 비교한 과정](../examples/bath/studio.md)
+
+| 물방울이 사라지기까지 | 세 가지 비용 | 주말에 열쇠를 받을 조건 |
+| --- | --- | --- |
+| [![수도꼭지 옆에서 뜸해지는 똑](../examples/bath/show-3.jpg)](../examples/bath/show-3.jpg) | [![108만 원에서 대관료로 남는 몫](../examples/bath/show-7.jpg)](../examples/bath/show-7.jpg) | [![열쇠에 적힌 대관 상한](../examples/bath/show-8.jpg)](../examples/bath/show-8.jpg) |
+
+세로 자료는 [한 방울](../examples/bath/한-방울.pptx)로 공연을 예고하고, [열두 자리](../examples/bath/열두-자리.pptx)에서 회차를 고르고, [초대장](../examples/bath/초대장.pptx)으로 좌석을 전합니다. 공연과 일정, 예매와 견적은 가상입니다.
 
 ## 파도 한 장
 

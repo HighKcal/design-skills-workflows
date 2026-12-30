@@ -4,7 +4,7 @@
 
 주제 이름을 누르면 대표 화면과 제작 과정이 열립니다. 장수가 붙은 링크는 해당 PowerPoint 파일입니다. 같은 주제에도 상영용과 전달용, 한 장으로 줄인 자료가 있습니다.
 
-**49개 주제의 118개 파일** 중 한 장짜리는 36개입니다. 이 페이지에서 `· 1장`이나 `세로`를 찾아보세요. `표`와 `차트` 표시는 해당 파일에 PowerPoint 표나 차트 개체가 한 개 이상 있다는 뜻입니다. 사진 출처와 대사, 서체 등은 각 주제의 안내에서 확인하세요.
+**50개 주제의 123개 파일** 중 한 장짜리는 40개입니다. 이 페이지에서 `· 1장`이나 `세로`를 찾아보세요. `표`와 `차트` 표시는 해당 파일에 PowerPoint 표나 차트 개체가 한 개 이상 있다는 뜻입니다. 사진 출처와 대사, 서체 등은 각 주제의 안내에서 확인하세요.
 
 ## 브랜드와 상품 제안
 
@@ -46,6 +46,7 @@
 
 | 주제와 미리보기 | 파일과 장수 |
 | --- | --- |
+| [잔향탕 · 청음극](decisions.md#잔향탕) | [발표 · 11장 표 차트](../examples/bath/잔향탕.pptx) · [금요일 결재안 · 1장 표](../examples/bath/금요일-결재안.pptx) · [한 방울 · 1장 세로](../examples/bath/한-방울.pptx) · [열두 자리 · 1장 세로](../examples/bath/열두-자리.pptx) · [초대장 · 1장 세로](../examples/bath/초대장.pptx) |
 | [파도 한 장 · 체험 예산](decisions.md#파도-한-장) | [운영팀 제안 · 11장 표](../examples/wave/파도-한-장.pptx) · [종이 구입안 · 1장 표](../examples/wave/종이-구입안.pptx) |
 | [Chime · 웨이퍼](decisions.md#chime) | [발주 결재 · 4장 표](../examples/chime/Chime.pptx) · [132개 · 5장 표](../examples/chime/132.pptx) |
 | [Night Ferry · 발주 회의](decisions.md#night-ferry-발주-회의) | [회의 · 8장 표 차트](../examples/cutoff/Night-Ferry.pptx) · [휴대폰 발주표 · 1장 세로 표](../examples/cutoff/Press-or-Refund.pptx) |
