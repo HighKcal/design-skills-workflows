@@ -4,7 +4,19 @@
 
 혼자 읽는 결재 자료와 회의에서 함께 넘기는 화면을 나란히 봅니다. 숫자를 바꾸면 선택도 달라질까요?
 
-[Chime · 웨이퍼](#chime) · [Night Ferry · 발주 회의](#night-ferry-발주-회의) · [Coppia · 아침 식기](#coppia) · [Sole · 의상 전시 일정](#sole) · [마지막 차 · 출고](#마지막-차) · [Parcel · 꽃집](#parcel) · [Night Ferry · 서면 결재](#night-ferry-서면-결재) · [Second Line · 자막](#second-line) · [이동 수선소 · 방문지](#이동-수선소)
+[파도 한 장 · 체험 예산](#파도-한-장) · [Chime · 웨이퍼](#chime) · [Night Ferry · 발주 회의](#night-ferry-발주-회의) · [Coppia · 아침 식기](#coppia) · [Sole · 의상 전시 일정](#sole) · [마지막 차 · 출고](#마지막-차) · [Parcel · 꽃집](#parcel) · [Night Ferry · 서면 결재](#night-ferry-서면-결재) · [Second Line · 자막](#second-line) · [이동 수선소 · 방문지](#이동-수선소)
+
+## 파도 한 장
+
+판화실에서 관람객이 찍어 갈 책갈피입니다. 두 견적의 총길이는 같습니다. 싼 쪽을 고르고 나면 왜 두 장이 모자랄까요?
+
+[**종이는 못 잇지만 글자는 이어 볼까요? · 발표용 11장**](../examples/wave/파도-한-장.pptx) · [**20 m 한 롤 · 구입안 한 장**](../examples/wave/종이-구입안.pptx) · [2분 20초 진행과 주문 조건](../examples/wave/README.md) · [네 글자를 무대로 옮긴 과정](../examples/wave/studio.md)
+
+| 손잡이를 따라오는 물결 | 남은 조각에 찍은 답 | 여분이 생기면 둘 곳 |
+| --- | --- | --- |
+| [![파란 물결이 롤러를 따라왔다](../examples/wave/show-3.jpg)](../examples/wave/show-3.jpg) | [![종이 네 조각 위에 한 글자씩 읽히는 두 장 부족](../examples/wave/show-8.jpg)](../examples/wave/show-8.jpg) | [![바다와 책갈피의 물결이 만났다](../examples/wave/show-11.jpg)](../examples/wave/show-11.jpg) |
+
+회의에서 할 일은 [18 cm와 14 cm의 오른쪽 끝](../examples/wave/show-7.jpg)을 비교하는 겁니다. [구입안](../examples/wave/buy-1.jpg)을 받은 사람은 양 끝을 다듬고도 19.80 m가 남는지 확인합니다. 실물 사진처럼 보이는 그림과 가격은 이 예제를 위해 만들었습니다.
 
 ## Chime
 
