@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-30 07:26 UTC. **web/ · 0006 종료 hold.** 제작 스킬 채택 전.
+2026-12-30 07:49 UTC. **web/ · 0006 종료 hold.** 제작 스킬 채택 전.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/dusk.test.mjs
 ```
 
-**재개 지점** `research/change/evidence.md`에 정한 배편 변경 예비 사이트를 만든다. 같은 요금·다른 시각과 선착장에서 선택, 적용 전후 및 실제 표를 판독하고 시각 구도·좁은 창의 순서와 검사 반례를 시험한다. 0007의 의뢰·초안·기준 동결과 `lab.py begin` 전이다.
+**재개 지점** `work/change/studio/passage`의 안내 왕복·키 이동과 저장 요청 안내를 `work/change/keys/` 독립 조사에 따라 수리 후 세 엔진 재검증. `work/surface/main/{viewPass,receiveFerry,probeCues,firstPair,tracePassage,ferryScale}.mjs`를 이용한다. 사이트와 판독 기록은 아직 로컬뿐이며 0007의 제작·비교를 시작하지 않았다.
 
 ## 결정과 근거
 
@@ -141,3 +141,5 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 ## 배편 변경과 다음 비교 준비
 
 - 56fb4d0 원격 확인. [공개 사례와 판단](research/change/evidence.md)에 독립 조사 여섯 건 중 제작에 영향을 준 내용을 기록했다. 첫 관찰은 `work/surface/{public-compare,comparison-practice,change-booking,service-practice,distinctive-choice,pending-practice}/report.md`. 총괄의 재관찰은 `work/surface/main/compare-{n4bvdg,tsvyHg,yEA1jo,MKqxX1}`이다. EloShapes 같은 주소 −11%와 +13%, 자전거 기준 변경과 휠/강제 이동 차이, Google 견적의 즉시 입력과 목록을 기다린 뒤 입력을 구분했다. 실사용자 선호 평가 전이다.
+- 9680771 원격 확인. 가상 배편 변경 파랑해운(`work/change/studio/passage/index.html`) 제작 중. 구도 2개를 390·1440에서 단독 첫 사용한 기록은 `work/change/first/done.json` 네 건, 390 짝 검토는 `work/change/duo-2Vnm4T/done.json` 여덟 건과 `work/change/coding/classification.md`, 같은 두 부두를 달리 제시한 150% 화면 단독 판독 여섯 건은 `work/change/cues-H38wFv/done.json`에 완료 원문 대조 후 보관했다. 첫 사용 사본은 `work/change/first/fog/site`. `work/change/actual-2aPPwg` 세 브라우저 모두 동일한 09:20 모래항 승선권을 직접 다시 열었다. 사용자 평가는 없다. `research/change/plan.mjs`와 `tests/change-plan.test.mjs`의 임시 선택·실제 수령 분리 9건 통과.
+- [편집 중 받기 판독](research/change/contract.md) 반례 10건 및 장면·수령 대조 3건 통과. `work/change/{diagnosis,single}/report.md`의 제안대로 최초 상태를 매번 내는 경우와 시각과 장소를 동시에 맞춰야 하는 경우도 구분한다. `work/passage-AN1PhI`에서 배편 수리 중간본의 뒤로 이동 6경로(세 엔진 HTTP와 파일) 각 24단계 대조 통과. `work/change/layout-S68Ttf`의 432건은 문서 폭 넘침 0. 안내에서 돌아올 위치와 WebKit의 키 이동 가림, 두 번째 배치의 저장 안내 가림은 남았다.

@@ -16,6 +16,8 @@ python3 lab.py status
 
 [아직 쓸 수 있는 결과와 편집 중인 선택](change/evidence.md)은 마우스와 자전거를 비교할 때, 견적의 등급을 바꿀 때 같은 주소와 같은 키 입력만으로 알 수 없는 부분을 짚는다.
 
+[적용을 미룬 채 유효한 표를 받는 흐름](change/contract.md)에는 취소 전 실제로 받은 파일과 다시 편집한 경우가 들어 있다. `./with-env node --test tests/change-plan.test.mjs`로 반례를 확인한다.
+
 [제본표를 읽고 손을 뗄 때](continuity/press/README.md)는 키로 옮긴 뒤 읽기, 포인터로 누른 뒤 놓기와 취소, 마지막 배정과 TXT를 구분한다. `./with-env node research/continuity/press/build.mjs`로 원본과 수리 사본을 함께 연습할 수 있다.
 
 [볕그림의 마지막 색](surface/visit-colors.md)은 기록에 실제로 남은 값, 새로 열고 돌아온 화면, 그 자리에서 받은 PNG를 대조한다. `./with-env node research/surface/visit-colors.mjs webkit`은 이력 갱신이 거부된 조건과 거부를 모의한 조건을 따로 재현한다.
