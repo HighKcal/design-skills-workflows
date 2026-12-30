@@ -2,24 +2,24 @@
 
 작업 범위는 `ppt/`다. 재개 시 루트 AGENTS.md와 PPT_Design_Workflow.txt를 읽고 담당 변경·마지막 회차의 실제 파일·`python3 lab.py status`를 대조한다. 다른 담당자의 파일은 건드리지 않는다. 연구 절차와 제작용 스킬을 구분한다.
 
-## 0041 종료 · 채택본 0002
+## 0042 종료 · 채택본 0002
 
-[이번 비교](runs/0041/decision.md) · [독립 기록](runs/0041/review.md) · [판정 규칙](research/series13/point.md) · [두 의뢰와 환경 구성](research/series13/README.md) · [배포본](exports/0002/SKILL.md)
+[이번 비교](runs/0042/decision.md) · [독립 기록](runs/0042/review.md) · [판정 규칙](research/series13/point.md) · [두 의뢰와 환경 구성](research/series13/README.md) · [배포본](exports/0002/SKILL.md)
 
-다음은 0042다. [Interval](research/series13/tag/brief/request.md)의 `brief` 및 `reprise`로 작업 입력과 검토 계획만 바꾸고 `draft` 서명을 유지한다. `python3 lab.py begin` 전에 [대조값](research/series13/point.md#고정한-값)을 확인한다. 양쪽 모두 새 작업자가 맡는다.
+[Interval](research/series13/tag/brief/request.md) 두 번째 쌍 0043을 진행한다. 작업 입력과 계획, 기준·후보는 그대로다. 서명 확인과 `python3 lab.py status` 뒤 새 회차만 시작한다. 중간에 답하지 않는 비교자는 한 편을 끝까지 본 후에만 첫 답을 남긴다는 안내를 한 번 더 받는다. 마지막에 [네 짝](research/series13/point.md)을 합쳐 판정한다. 0042에서 두 비교자가 모두 기준만 전달하겠다고 했다.
 
-별도 작품 ‘파도 한 장’은 `.work/undertow/`에 있다. `lots`와 `bits`는 7장 외 모든 화면이 같다. `room/bright.md`, `room/west.md`의 두 AI 모두 네 글자 가로 배치는 연출로, 완성품과 같은 비율로 쌓은 쪽은 업무로 골랐다. 둘 다 8장 마지막 줄의 금액 간격을 지적했다. `film.mjs`에서 10장으로 개작했다. `block`과 `slope`는 조각 위 네 글자 위치만 바꿨다. 18 cm씩 110장에 필요한 19.80 m와 전시할 한 장까지 19.98 m를 구별한다. `room/{east,muse,deep,sand}.md`에 상영 검토와 12·21 cm 폐기 시의 주문 판단을 기록한다. 7장 문장과 9장 필수·선택을 보완한다. `hand3.mjs`의 `card`, `slip`은 회의를 못 본 사람에게 전달하는 한 장짜리다. `room/{cream,milk}.md`에서 따로 검토한다. `ref.mjs`로 첫 두 작품의 18장 재제작 일치를 확인했다.
+별도 작품 ‘파도 한 장’은 `examples/wave/`에 만들었다. 11장과 1장을 재제작하고 두 표를 수정했다. 0042와 분리해 갤러리 및 인수인계와 함께 커밋한다.
 
-별도 ‘쫑긋’ 공개 예제는 공연 짝이 모두 닫힌 후 진행한다. `.work/beak/`에서 자료용 사진과 편집용 글자로 4장 표의 정체를 알리는 방법을 시도한다. 실험의 글자 금지는 유지하고 다른 의뢰로 만든다. 1장과 6장을 한 쌍으로 만들고 2~5장의 축과 손, 6장의 꼬리 끝과 느낌표 여유를 살린다.
+공개용 ‘쫑긋’은 `.work/beak/scene.mjs`에서 수정한 사진 두 장과 편집 글자를 함께 쓴다. 4장에 글자를 쓸 수 있는 별도 의뢰다. 같은 서체의 `paper`·`plain`·`seat`로 띠·표·번호를, `seat`·`poster`·`show`로 서체만 바꿨다. 단독 여섯 모두 4장 표를 알아봤으나 다섯은 넣거나 빼는 중인지 망설였다. 세 연속 관람자 중 두 명이 연출, 두 명이 상영으로 연성체를 골랐다. `hall/` 응답을 두고 `art/near.png`의 표가 떨어져 있는 사진을 추가해 7장으로 비교한다. 이름에 느낌표와 좌석 번호의 편집, 45초 진행도 확인한다.
 
 ```bash
 source tools/runtime.sh
 export FONTCONFIG_FILE="$PWD/.work/estuary/fonts.conf"
 python3 lab.py status
-python3 tools/audit_run.py 0041
+python3 tools/audit_run.py 0042
 ```
 
-이 기기의 독립 산출물은 `.work/r13/pairs/0041` 아래다. 작업 환경이 바뀌면 [서체 구성](research/series13/README.md#재현)에 따라 설정한다. 닫힌 회차는 그대로 두고 필요하면 `python3 tools/replay_run.py 0041 .work/check-0041 --rebuild`를 새 경로에 실행한다. 각 회차는 같은 모델의 독립 제작자 두 명, 관람 여섯 명, 파일 검토 한 명이다. `tools/prepare_reading.py`에서 `--action 2 4 --point`에 공연만 `--talk`를 더한다. 앞의 두 짝은 쫑긋, 나머지 두 짝은 Interval이다. 네 짝의 판단은 마지막에서만 내린다.
+이 기기의 독립 산출물은 `.work/r13/pairs/0042` 아래다. 작업 환경이 바뀌면 [서체 구성](research/series13/README.md#재현)에 따라 설정한다. 닫힌 회차는 그대로 두고 필요하면 `python3 tools/replay_run.py 0042 .work/check-0042 --rebuild`를 새 경로에 실행한다. 각 회차는 같은 모델의 독립 제작자 두 명, 관람 여섯 명, 파일 검토 한 명이다. `tools/prepare_reading.py`에서 `--action 2 4 --point`에 공연만 `--talk`를 더한다. 앞의 두 짝은 쫑긋, 나머지 두 짝은 Interval이다. 네 짝의 판단은 마지막에서만 내린다.
 
 ## 환경과 진행 기록
 
@@ -140,6 +140,10 @@ python3 tools/audit_run.py 0041
 
 2026-12-30. 보류. 첫 짝은 후보 우세다. 4명 모두 첫 동작과 변화를 맞혔고 두 비교자 모두 마지막에 꼬리 끝을 짚을 수 있는 후보를 골랐다. 독창성은 한 명씩 먼저 본 편이다. 양쪽 모두 원본과 용무가 맞는다. 후보 6장 사본에서 느낌표 하나로 제목이 꺾였다. 재출력 12장과 재제작·비교 화면 일치, 보존 해시 11건 확인.
 
-### [0041 · 입이 먼저, 매달린 표는 다음](runs/0041/decision.md)
+### [0041 · 입이 먼저, 매달린 표는 다음](runs/0041/decision.md) · `29c56e5`
 
 2026-12-30. 보류. 후보 우세. 네 명 모두 첫 행동과 5장 상태를 확인했다. 두 비교자 모두 대사 전후 A 상영을 택했고 독창성은 기준 단독과 양쪽 인정이다. 시안에는 2~3장만 있다. 사본의 느낌표 한 글자는 양쪽 모두 들어갔다. 12장 재출력·재제작과 비교 화면 일치, 보존 해시 11건, 테스트 93개와 배포 해시 확인.
+
+### [0042 · 초승달 둘을 바로 맞추는 장과 넘기며 읽는 자막](runs/0042/decision.md)
+
+2026-12-30. 보류. 두 곳을 짚는 후보의 5장을 더 독창적으로 본 두 비교자가 모두 기준을 보낼 편으로 택했다. 네 명 모두 오른쪽으로 밀어 보관 번호가 나올 줄 알았다. 중간에 답한 연속 검토자 조는 양쪽 기록을 남겨 제외하고 공개 전 새 조를 배정했다. 12장 재출력·재제작과 비교 화면, 보존 해시 11건, 테스트 93개와 0002 확인.

@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0042",
+  "inputs": {
+    "brief": "702860ddd690bae22995dda960a43057928b15aac1a16426adb864c364fad7db",
+    "bench": "b7457b4802ea68e383e0e386842efa7565b04ca1e8c423502fe61ae6e27e64bc",
+    "draft": "20dae7119f37edc7b7b7da1eba7b348cfde89b73dadc29b7e84a8549d0bf2ad1",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-30T07:37:27.256097+00:00",
+  "preview": "dee5d63f3fcb1eb22f7105f062cb5b95b7ac9548958aed79ccf9bc3aa1ce938e",
+  "outputs": {
+    "before/out": "4b47592ecfee0a87aa832299f2ebfde1c0ea3220e990ce9010793bb611f823e8",
+    "before/views": "72eabc6ef14f589114c5f0cd4e45dad5cb68d81914768bac2e3e43608b158c24",
+    "after/out": "198af28735666675ac718b00c31f4e642ca3f9cc26e8289e832acd071cf56f44",
+    "after/views": "37136516bac4f0035cf1a70532af9d59fc430e81b9bafed7d8c6b05f9e9473a3",
+    "pair": "81c9750634a69252512f9f0d71f1ca937f6dcc6f2bb1de10552472a95d8a567e"
+  },
+  "order": [
+    "before",
+    "after"
+  ],
+  "review": "a8011c4d5ab3f4ae974cca72f9b735dac6fd1c270a613428322aff3a99065308",
+  "decision": "hold",
+  "reason": "한 장에서 같은 달 두 개를 바로 짚을 수 있는 후보가 독창성 선택 둘, 자막과 달 위치가 이어지는 기준이 실제 전달 선택 둘이다. 한 편 우세는 없다. 근거는 runs/0042/decision.md 및 공개 전 검토.",
+  "next": "동일한 입력과 계획으로 새 독립 제작자와 관람자를 배정해 0043까지 마치고 묶음을 판정한다.",
+  "ended": "2026-12-30T07:54:21.986382+00:00"
+}
