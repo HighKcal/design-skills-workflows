@@ -452,3 +452,23 @@ iPhone에서 [미리 알림 목록](https://support.apple.com/ko-kr/guide/iphone
 - [평택아트센터 작업 설명](https://everyday-practice.com/pyeongtaek-arts-center-integrated-identity-system-design/)에서 PAC를 여러 공연에 쓸 틀로 삼은 부분을 읽었다. [조수미 공연](https://everyday-practice.com/wp-content/uploads/2026/03/26%ED%8F%89%ED%83%9D_%EC%97%85%EB%A1%9C%EB%93%9C_instagram_1080_1440px7-768x1024.jpg)과 [국립합창단 공연](https://everyday-practice.com/wp-content/uploads/2026/03/26%ED%8F%89%ED%83%9D_%EC%97%85%EB%A1%9C%EB%93%9C_instagram_1080_1440px10-768x1024.jpg)에서 아래쪽 제목 자리는 비슷하지만 사람과 단체, 작품명이 차지하는 비율은 달랐다. 여기서는 한 명씩 같은 자격으로 소개한다. 이름의 강조를 일관되게 유지하고 서도윤과 서도연처럼 마지막 글자만 다른 경우를 바로 이어서 읽게 했다.
 - [OBS 사용자 토론](https://obsproject.com/forum/threads/2-person-obs-switch-program-without-touching-preview-so-one-can-edit-scenes-while-the-program-goes-on.132513/)의 1·2·3·5번 글을 대조했다. 준비하던 중 급하게 다른 장을 내보내면 미리보기에서 하던 일을 다시 찾아야 한다는 상황이 나온다. 두 사람이 함께 조작하는 맥락과 여러 장면을 동시에 확인하는 상황도 섞여 있다. 편집한 문구가 없어졌다는 증거로 쓰지 않았다. 이 예시에는 사회자가 잠시 끼어들면 그전에 준비한 사람을 다시 불러오는 동작으로 옮겼다.
 - [vMix 29의 자막 편집](https://www.vmix.com/help29/WebControllerTitleEditor.html)은 갱신과 마지막 갱신본 복귀를 구분하고, [라이브 모드](https://www.vmix.com/help29/Title.html)는 타이핑을 바로 반영할 수 있다. 이 의뢰에서는 보낼 때 이름과 소속이 함께 바뀌어야 한다. 이름만 살리고 소속 수정만 취소하는 일과 둘 다 송출본으로 돌리는 일을 분리했다. 점수처럼 입력할 때마다 최신 숫자가 필요한 앱에서는 이 추가 단계의 비용을 다시 따져야 한다.
+
+## 31. 유리 장식의 빛과 편집할 부위
+
+2026-12-29~30. 여러 독립 조사에서 고른 원문을 대조해 [햇조각](haetjogak.md)에서 쓸 근거를 추렸다. 아래 사용기는 개인의 경험이다. 제품을 직접 실행한 범위는 우리 예시에 한정한다.
+
+### 손에 들고 싶은 모습과 손으로 고칠 단서
+
+- 미국 App Store의 [Cross Stitch Maker 사용자 llbinct06](https://apps.apple.com/us/app/cross-stitch-maker-draw-realistic-embroidery/id530801166?see-all=reviews&platform=iphone#review-1530832555-title)은 2017년 1월 26일 완성한 작품이 실제 십자수처럼 보이는 점과 간단한 사용법을 좋아했다. [Stitchly의 2024년 1월 1일 사용기](https://apps.apple.com/us/app/stitchly-cross-stitch/id1467867656?see-all=reviews#review-10772359089-title)에서는 기호와 실 질감을 볼 수 있다는 설명에 이어 기호와 색을 한꺼번에 확인하며 진행을 추적하는 점을 높게 평가했다. [제작사 안내의 마지막 단계](https://stitchly.com/guides/how-to-draw-cross-stitch-patterns/)에는 도안을 내보내는 일과 진행을 기록하는 일이 모두 있다. 실물 같은 그림이 좋다는 평가가 편집 표시를 없애도 된다는 근거까지 되지는 않는다.
+- [V&A의 스테인드글라스 제작 영상 설명](https://www.vam.ac.uk/articles/how-was-it-made-stained-glass)에서 색유리를 다루고 띠로 조각을 연결하는 과정을 확인했다. 장식을 크게 볼 때 빛이 지나갈 면과 끊기지 않을 경계를 따로 그렸다. 조각이 작아지면 반사광이 물방울 색을 덮을 수 있어 광택과 테두리를 따로 시험했다. 예시의 금속색과 동물 형태는 이 프로젝트에서 그렸다. 원자료는 포함하지 않는다.
+
+### 고른 작업과 적용할 대상
+
+- [iPhone 사진 앱의 여러 장에 편집 사항 붙여넣기](https://support.apple.com/en-nz/guide/iphone/iphb08064d57/27/ios/27) 4~7단계에서 복사할 보정을 먼저 추리고 적용할 사진을 고른다. [시계의 기상 알람 변경](https://support.apple.com/en-au/guide/iphone/iphf2a780f81/27/ios/27)은 수면 일정이 있을 때 다음 한 번과 반복 일정 변경을 구분한다. 한 점의 물방울을 고른 뒤 적용할 자리를 더하는 흐름과, 결정 뒤에는 다시 한 점에서 시작하는 흐름을 시험했다. 재사용할 보정이 정해지지 않았을 때는 사진과 똑같이 순서를 강제하기 어렵다. 처음부터 네 점을 고르는 길도 남겼다.
+- Lightroom Classic을 쓰는 [촬영자의 일괄 보정 경험](https://www.reddit.com/r/Lightroom/comments/1c1eav1/comment/kzldllh/)은 연사 사진을 빨리 다듬을 수 있다는 호평이다. [다른 사용자의 실수](https://www.reddit.com/r/Lightroom/comments/epo7wn/is_there_a_way_to_warn_me_when_accidentally/)는 한 장을 고친다고 생각한 사이 폴더에서 고른 수천 장이 함께 바뀌어 되돌리기 어려웠다는 사례다. [Adobe의 2020년 발표](https://blog.adobe.com/en/publish/2020/02/11/february-photography-releases) 중 Auto-Sync 개선 항목은 활성 상태가 더 잘 보이게 하고 일괄 적용 알림을 추가한 의도를 밝힌다. 발표만으로 예방 효과는 알 수 없다. 반복 작업이 많은 촬영자에게 매번 선택을 초기화하면 손이 더 간다. 온실 주문에서는 확정 직후 다른 한 점을 고치는 일이 있어 다음 점으로 선택이 따라가는지를 우선했다.
+
+### 마지막에 뺀 한 곳
+
+Microsoft의 [VS Code 1.3 출시 설명](https://code.visualstudio.com/updates/june_2016)에서 검색 결과에서 일부를 제외하고 나머지를 바꾸는 동작을 확인했다. [시험 계획 #8184](https://github.com/microsoft/vscode/issues/8184)는 비교 화면의 갱신과 전체 치환 시 이미 바꾸거나 뺀 항목 건너뛰기를 구별한다. [#8335](https://github.com/microsoft/vscode/issues/8335)는 개별 항목을 제외한 뒤 전후 비교가 따라가지 않은 사례다. [수정 내역](https://github.com/microsoft/vscode/commit/afc8f3903f44cb931fbe2940d741b04d488fda7c)에서 파일의 일치 결과가 바뀌었을 때 비교 내용을 갱신하는 처리를 확인했다. 출시 당시 기록에 한정한다.
+
+햇조각에서는 남쪽을 마지막에 제외한 순간 체크, 큰 그림, 남은 자리의 변경 안내가 함께 맞는지 보았다. 그 뒤로도 원주문과 시안을 왕복하고, 실제 확정된 네 점과 다음에 고칠 한 점을 확인했다. 검색 결과처럼 제외한 대상을 화면에서 없애면 온실 네 방향을 잃는다. 그래서 남쪽도 보이는 자리에 남겼다.

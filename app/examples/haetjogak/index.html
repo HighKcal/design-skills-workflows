@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>햇조각 · 온실의 유리 장식</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--pine:#154a40;--ink:#123a32;--dim:#456157;--gold:#ad6017;--cream:#fffcf5;--line:#dcded2;--pad:clamp(.9rem,4.8vw,1.5rem)}
+html{background:#dfe7dc}
+body{margin:0;font:1rem/1.4 system-ui,"Noto Sans CJK KR",sans-serif;color:var(--ink);letter-spacing:-.024em;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,p{margin:0}
+[hidden]{display:none!important}
+svg,canvas{display:block}
+button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;border:0;background:none;margin:0;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible{outline:3px solid #1758c4;outline-offset:2px;z-index:2}
+button:active:not(:disabled){filter:brightness(.93)}
+button:disabled{cursor:default}
+button svg{flex:none}
+main{container-type:inline-size;max-width:520px;min-height:100vh;min-height:100svh;margin:auto;display:flex;flex-direction:column;background:var(--cream);box-shadow:0 0 26px #0d372018}
+.window{position:relative;flex:1 0 auto;isolation:isolate;overflow:hidden;min-height:clamp(210px,68vw,332px);background-color:#fbf4db;background-image:
+linear-gradient(124deg, transparent 11%,#fffdf0d1 13%,#ffffff60 22%,transparent 24%,#ffffff77 25%,transparent 45%),
+linear-gradient(22deg,#39693824,#cbdc9e03 30%,#ffffff60 70%,#afcfec33),
+radial-gradient(ellipse at 8% 96%,#b1c78e 0%,transparent 40%),
+radial-gradient(ellipse at 90% 89%,#c5d4ba,transparent 30%),
+linear-gradient(174deg,#d4eee9,#fffdf4 50%,#ffeeb4 92%)}
+.window::before{content:"";position:absolute;inset:-6px;z-index:-1;background:linear-gradient(90deg,transparent 8%,#fffef2d6 8.6% 11%,#fffbe18a 11.5%,transparent 13% 87%,#fffef2b3 88% 91%,#fffde68f 91.4%,transparent 93%),linear-gradient(0deg,transparent 24%,#fffaf1cc 25% 27%,transparent 28%);filter:blur(1.35px)}
+.window::after{content:"";position:absolute;pointer-events:none;inset:0;background:linear-gradient(0deg,#f9efd142,transparent 26%)}
+.leaves{position:absolute;inset:auto 0 -6px;width:100%;height:76%;z-index:-2;opacity:.48;filter:blur(4.5px)}
+header{position:absolute;top:max(.55rem,env(safe-area-inset-top));left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:center;gap:.45rem;z-index:3}
+h1,header button,.row button,#group,#all,.choices,.modes{display:flex;align-items:center;justify-content:center}
+h1{gap:.35rem;font-size:1.22rem;letter-spacing:-.055em;font-weight:850}
+h1 svg{color:#b15c12;width:28px;height:28px}
+header button{gap:.45rem;min-height:44px;padding:.5rem .85rem;border-radius:24px;background:#fffcf1ea;font-weight:700;font-size:.875rem;box-shadow:0 1px 3px #4735291c,0 0 0 1px #2a413019}
+#full{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(2px 6px 4px #48200330)}
+#full canvas{width:100%;height:100%}
+#full:focus-visible{outline-offset:-4px}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.91rem var(--pad) .72rem}
+.heading h2{font-size:1.36rem;letter-spacing:-.04em;font-weight:800;line-height:1.34}
+#materials{font-size:.9rem;line-height:1.5;color:var(--dim);font-weight:550;margin-top:.13rem}
+#group,#all{gap:.36rem;font-size:.86rem;font-weight:720;line-height:1.32;min-height:44px;border:1px solid #b6c7ba;border-radius:11px;padding:.38rem .7rem}
+#group svg{width:19px;height:19px}
+#all{color:var(--pine);background:#e9f2e7}
+.rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.49rem;margin:0 var(--pad) .87rem}
+.tile{background:#f6f2e6;border-radius:13px;border:1px solid #d9dcca;display:flex;flex-direction:column;min-width:0}
+.tile:has([aria-current=true]){background:#f3f7e5;border-color:var(--cream);box-shadow:0 0 0 2px var(--pine)}
+.rail button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:680;line-height:1.4;font-size:.92rem;min-height:44px;border-radius:12px}
+.rail .look{flex:1}
+.rail .look canvas{margin-bottom:4px}
+.rail .toggle{border-radius:0 0 11px 11px;border-top:1px solid #d9dcca;background:#fffef8}
+.rail .toggle small{font-size:.8rem;font-weight:540;padding:0 .12rem .13rem;line-height:1.3}
+.rail .toggle small:empty{display:none}
+.rail .toggle[aria-pressed=true] small{color:#e4f8db}
+.rail .toggle[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+.rail button canvas{width:100%;height:auto;aspect-ratio:360/278;display:block;pointer-events:none}
+.rail button span{display:flex;align-items:center;justify-content:center;gap:.27rem;padding:.12rem;flex-wrap:wrap}
+.rail .look span{min-height:44px}
+.rail i{border:1.4px solid #70867c;width:1rem;height:1rem;background:#fff;border-radius:5px;position:relative;flex:none}
+.rail button[aria-pressed=true] i::after{content:"";position:absolute;left:33%;top:10%;transform:rotate(43deg);width:23%;height:51%;border-right:2px solid white;border-bottom:2px solid white}
+.rail button[aria-pressed=true] i{border-color:#fff}
+.rail button[aria-pressed=true] i::after{border-color:var(--pine)}
+.palette{margin:0 var(--pad);border-top:1px solid var(--line);padding:.88rem 0 .3rem;display:grid;gap:.6rem}
+.row{display:grid;grid-template-columns:3.75rem 1fr;align-items:center;gap:.44rem;font-size:.93rem}
+.row button{min-height:46px}
+.row .part{flex-direction:column;align-items:flex-start;font-weight:750;font-size:.93rem;letter-spacing:-.04em;padding:0}
+.part small{color:var(--dim);font-size:.76rem;font-weight:550}
+.part:not(:disabled) small{color:#00654e;text-decoration:underline;text-underline-offset:3px}
+.choices{gap:.38rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#jewels{grid-template-columns:repeat(2,minmax(0,1fr))}
+.choices button{background:#fffef9;border:1px solid #d6daca;border-radius:12px;gap:.38rem;flex-wrap:wrap;padding:.24rem .15rem;font-weight:650;font-size:.9rem}
+.choices button[aria-pressed=true]{background:#e7f3ea;box-shadow:inset 0 0 0 1px var(--pine);border-color:var(--pine)}
+.chip{display:block;position:relative;width:1.25rem;height:1.25rem;border-radius:50%;background:radial-gradient(ellipse at 29% 21%,white 3%,transparent 19%),linear-gradient(111deg,transparent 25%,#fff7 27% 33%,transparent 38%),linear-gradient(150deg,var(--a),var(--b) 55%,var(--c));border:1px solid #42250735;box-shadow:inset 1px 1px 2px #fff8;flex:none}
+#jewels .chip{width:1.08rem;height:1.08rem;border-radius:3px 50% 50%;transform:rotate(45deg);margin-inline-end:.18rem}
+.tick{position:absolute;left:-.44rem;top:-.44rem;display:none}
+#jewels .tick{left:-.67rem;top:.02rem;transform:rotate(-45deg)}
+[aria-pressed=true] .tick{display:block}
+footer{padding:.55rem var(--pad) max(.9rem,env(safe-area-inset-bottom));min-height:86px;display:flex;align-items:stretch;gap:1rem}
+footer button{border-radius:14px;padding:.56rem .44rem;min-height:56px;font-weight:750}
+#result{flex:1;min-width:0;align-self:center}
+#details{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 .8rem;margin:.08rem auto 0;width:fit-content;max-width:100%;line-height:1.35;font-size:.87rem}
+#details:empty{display:none}
+#details span{color:var(--dim)}
+#details strong{font-weight:720}
+#result:has(#details:not(:empty)) #idle{font-weight:750;color:var(--pine);font-size:.93rem;line-height:1.37}
+#idle{color:#52645b;font-size:.92rem;line-height:1.54;text-align:center}
+#cancel{flex:0 1 24%;min-width:min-content;white-space:nowrap;background:#eceee5}
+#commit{flex:1 1 72%;color:white;background:var(--pine);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.06rem}
+#commit:disabled{color:#53675f;background:#e4e9dd}
+#commit small{font-size:.79rem;font-weight:500;color:#e4f8db}
+#commit small:empty{display:none}
+.modes{background:#eceee2;border-radius:12px;padding:3px}
+.modes button{min-height:44px;min-width:3.5rem;padding-inline:.65rem;font-weight:650;font-size:.9rem;border-radius:10px}
+.modes button[aria-pressed=true]{background:var(--pine);color:#fff}
+/* A second tap on the preview control must not close the new view. */
+main.view h1{order:1;margin-left:auto}
+main.view header button{margin-left:0}
+main.view footer,main.view .palette{display:none}
+main.view .rail{margin-bottom:max(1rem,env(safe-area-inset-bottom))}
+main.view .window{min-height:320px}
+.read{position:absolute;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap;overflow:hidden}
+@media(max-height:695px){
+  .heading{padding-block:.55rem}
+  .rail{margin-bottom:.48rem}
+  .rail button canvas{height:clamp(42px,8vh,60px)}
+  .palette{padding-top:.48rem;gap:.32rem}
+  .row button{min-height:44px}
+  footer{min-height:71px;padding-block:.22rem max(.48rem,env(safe-area-inset-bottom))}
+  .window{min-height:216px}
+}
+@media(max-width:339px){
+  :root{--pad:.68rem}
+  .rail{gap:.4rem}
+  .choices button{gap:.15rem}
+  .row{gap:.15rem;grid-template-columns:3.35rem 1fr}
+  .chip{width:1rem;height:1rem}
+}
+
+/* When text needs more room, give each action a full line. */
+@container (width < 17.5em){
+  .window,main.view .window{min-height:13em}
+  header{flex-wrap:wrap;gap:.4rem;align-content:flex-start}
+  h1{white-space:nowrap;background:#f8faf1ed;border-radius:8px;padding:.08em .25em}
+  header button{margin-left:auto;background:#fffcf5}
+  .heading{flex-direction:column;align-items:stretch}
+  .modes button{flex:1;padding:.25rem}
+  .row{display:flex;flex-direction:column;align-items:stretch}
+  .row .part{flex-direction:row;gap:.5rem;flex-wrap:wrap;justify-content:flex-start}
+  .rail{column-gap:.25rem}
+  .rail button span{flex-direction:column}
+  .choices button{flex-direction:column;gap:.22rem}
+  .choices i{width:.9em;height:.9em}
+  #jewels i{width:.77em;height:.77em}
+  footer{flex-wrap:wrap}
+  #details{grid-template-columns:1fr auto;grid-auto-flow:dense;column-gap:0;width:100%;margin-top:.44rem}
+  #details>span:nth-child(3n+2){grid-column:1/-1;padding-bottom:.3rem}
+  #details>span:nth-child(3n+1),#details strong{border-top:1px solid var(--line);padding-top:.2rem}
+}
+@container (width < 14em){
+  .rail{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+  .rail button span{flex-direction:row}
+  .rail button canvas{height:2.6em}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="window">
+    <svg class="leaves" aria-hidden="true" viewBox="0 0 380 250" preserveAspectRatio="none">
+      <g fill="#628f54">
+        <path d="M-45 90Q-3 160 57 262L61 263Q37 205 20 178Q16 139-15 95Q-18 140 6 162L-42 89Z"/>
+        <path d="M-9 170Q50 172 54 215Q-12 204-9 170M28 188Q18 147 52 128Q56 166 28 188M42 226Q98 229 112 267H78Q48 247 42 226M-18 200Q19 220 26 256H-20Z"/>
+      </g>
+      <path fill="#619555" d="M392 118Q382 160 356 197Q355 136 330 123Q327 191 352 204L313 259H320L362 209Q385 205 406 167L392 118M325 233Q296 197 300 156Q339 178 325 233M342 244Q371 211 396 213L397 253Z"/>
+    </svg>
+    <button id="full"><canvas aria-hidden="true"></canvas></button>
+    <header>
+      <h1>
+        <svg viewBox="0 0 32 32" aria-hidden="true" stroke="currentColor" fill="#ffcf64" stroke-width="1.9" stroke-linecap="round">
+          <circle cx="16" cy="16" r="8.2"/>
+          <path d="M16 1V5M16 27V31M1 16H5M27 16H31M5 5L8 8M24 24L27 27M5 27L8 24M24 8L27 5M11 10L16 17L21 10 M16 17V24" fill="none"/>
+        </svg><span>햇조각</span>
+      </h1>
+      <button id="show">
+        <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"><path d="M2 6V2H6M12 2H16V6M2 12V16H6M12 16H16V12"/></svg>
+        <span>크게 보기</span>
+      </button>
+    </header>
+  </div>
+  <div class="heading">
+    <div>
+      <h2 id="place"></h2>
+      <p id="materials"></p>
+    </div>
+    <button id="group">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6.5" y="1.5" width="12" height="12" rx="3"/><path d="M3 6H1.5V16Q1.5 18.5 4 18.5H14V17M9.5 7L11.5 9.2L15.5 5"/>
+      </svg>네 점 모두
+    </button>
+    <button id="all">전체 선택</button>
+    <div class="modes" role="group" aria-label="크게 볼 내용">
+      <button id="old">주문</button>
+      <button id="after">시안</button>
+    </div>
+  </div>
+  <div class="rail" role="group"></div>
+  <div class="palette">
+    <div class="row">
+      <button class="part" id="glass"><span>색유리</span><small></small></button>
+      <div class="choices" id="colors" role="group" aria-label="색유리"></div>
+    </div>
+    <div class="row">
+      <button class="part" id="drop"><span>물방울</span><small></small></button>
+      <div class="choices" id="jewels" role="group" aria-label="물방울"></div>
+    </div>
+  </div>
+  <footer>
+    <div id="result">
+      <p id="idle"></p>
+      <div id="details"></div>
+    </div>
+    <button id="cancel">취소</button>
+    <button id="commit"><span></span><small></small></button>
+  </footer>
+  <p class="read" role="status"></p>
+</main>
+<script>
+'use strict'
+// All contours are drawn in a 360 by 278 scene.
+const pigments = [
+  ['#a6fff2','#2bd1d6','#0586bb','#073786'],
+  ['#ffe081','#ff9560','#f14436','#a8164b'],
+  ['#ffd1ef','#dc8aef','#9352cf','#462572'],
+  ['#fffeef','#d8f8f0','#abddd9','#77a8b0'],
+  ['#fffbc2','#ffda58','#fd951c','#af5008'],
+  ['#fffef9','#fffdef','#d1ebe7','#90aeb4'],
+  ['#fffbd5','#ffd454','#dea447','#ad5f22'],
+  ['#fff1b6','#ffb8a0','#ee7173','#b43c55']
+]
+function seeded(seed){
+  return ()=>((seed=Math.imul(seed,1664525)+1013904223)>>>0)/4294967296
+}
+function glassSkin(){
+  const side=448, image=document.createElement('canvas')
+  image.width=image.height=side
+  const cx=image.getContext('2d'), tex=cx.createImageData(side,side), r=seeded(6981)
+  const f=new Float32Array(side*side)
+  for(const span of [112,56,28,14,7,4,2]){
+    const n=Math.ceil(side/span)+2, grid=Float32Array.from({length:n*n},()=>r()*2-1)
+    for(let y=0;y<side;y++){
+      let gy=y/span, iy=gy|0, b=gy-iy
+      b=b*b*(3-2*b)
+      for(let x=0;x<side;x++){
+        const gx=x/span, ix=gx|0, m=ix+n*iy
+        let a=gx-ix
+        a=a*a*(3-2*a)
+        f[y*side+x]+=((1-b)*(grid[m]*(1-a)+grid[m+1]*a)+b*(grid[m+n]*(1-a)+grid[m+n+1]*a))*Math.pow(span,0.54)
+      }
+    }
+  }
+  for(let p=0;p<f.length;p++){
+    const a=f[p], dx=f[p+1]-a||0, dy=f[p+side]-a||0
+    const x=p%side,y=Math.floor(p/side)
+    const rib=Math.sin(x*0.033-y*0.018+a*.41)
+    const light=123+0.85*a+(dx+dy)*14+(r()-.5)*48+Math.pow((1+rib)/2,10)*32
+    tex.data[p*4]=tex.data[p*4+1]=tex.data[p*4+2]=light
+    tex.data[p*4+3]=238
+  }
+  cx.putImageData(tex,0,0)
+  return image
+}
+const skin=glassSkin()
+function paintGlass(canvas, animal, hue, charm, strength,header,margin,viewWidth,small){
+  const c=canvas.getContext('2d')
+  const frameHeight=Math.max(1,canvas.height-header-margin)
+  const rw=Math.min(canvas.width/viewWidth, frameHeight/(small?278:246))
+  const gap=small?(canvas.height/rw-278)/2:header/rw+(frameHeight/rw-246)/2-26
+  const random=seeded(animal ? 153 : 4729)
+  c.setTransform(rw,0,0,rw,(canvas.width-rw*360)/2,rw*gap)
+
+  c.lineJoin='round'
+  c.lineCap='round'
+  function path(d){return typeof d==='string'?new Path2D(d):d}
+  function dot(x,y,r){const d=new Path2D();d.arc(x,y,r,0,2*Math.PI);return d}
+  function fill(d,ink){c.fillStyle=ink;c.fill(path(d))}
+  function line(d,ink,w=1){c.lineWidth=w;c.strokeStyle=ink;c.stroke(path(d))}
+  function ellipse(x,y,w,h,a=0){
+    const d=new Path2D()
+    d.ellipse(x,y,w,h,a,0,2*Math.PI)
+    return d
+  }
+  function shade(coords,stops){
+    const g=c.createLinearGradient(...coords)
+    stops.forEach(([at,ink])=>g.addColorStop(at,ink))
+    return g
+  }
+  function light(x,y,w,ink,clear){
+    const g=c.createRadialGradient(x,y,0,x,y,w)
+    g.addColorStop(0,ink)
+    g.addColorStop(1,clear)
+    return g
+  }
+  const metal=shade([140,2,192,255],[[0,'#543719'],[.2,'#c48639'],[.24,'#77411c'],[.32,'#f9c76b'],[.46,'#86502a'],[.5,'#4b2f22'],[.71,'#c79048'],[.82,'#7a4526'],[1,'#562808']])
+  function lead(d,k=1){
+    d=path(d)
+    c.save()
+    const w=k*(small?1.24:1)
+    c.translate(.35,.92)
+    line(d,'#4a240ec0',3.65*w)
+    c.translate(-.35,-.92)
+    line(d,'#39251d',3.54*w)
+    line(d,metal,2.62*w)
+    c.translate(-.25,-.59)
+    line(d,'#fff5bcc9',.8*w)
+    c.restore()
+  }
+  function gem(d,col,box,t=1,scale=1){
+    d=path(d)
+    const [x,y,w,h]=box
+    c.save()
+    c.clip(d)
+    const [a,b,f,z]=pigments[col]
+    fill(d,shade([x+w*.04,y+h*.9,x+w*.78,y-h*.14],[[0,z],[.26,f],[.6,b],[.82,a],[1,f]]))
+    fill(d,light(x+w*.48,y+h*.43,w*.64,b+'f6',b+'00'))
+    fill(d,light(x+w*.76,y+h*1.05,w*.6,z+'df',z+'00'))
+    c.globalCompositeOperation='overlay'
+    c.globalAlpha=.84
+    c.drawImage(skin,-random()*72,-random()*80,460,408)
+    c.globalAlpha=1
+    c.globalCompositeOperation='source-over'
+    line(d,z+'6a',10/scale)
+    line(d,z+'82',5/scale)
+    c.save()
+    c.translate(1.75/scale,2.1/scale)
+    line(d,'#fff9bc99',1.35/scale)
+    c.restore()
+    c.save()
+    c.translate(-2/scale,-3/scale)
+    line(d,'#fffdf387',2.3/scale)
+    c.restore()
+    const k=0.3+random()*.5
+    c.globalAlpha=strength*t
+    fill(d,shade([x,y,x+w*.74,y+h*.78],[[0,'#ffffff00'],[k-.156,'#ffffff12'],[k-.13,'#fffde2b6'],[k-.03,'#effaff8c'],[k,'#ffffff00'],[k+.04,'#fffcf571'],[k+.05,'#ffffff00'],[1,'#ffffc454']]))
+    fill(d,light(x+w*.35,y+h*.6,w*.49,a+'91',a+'00'))
+    for(let i=0;i<Math.min(w*h/56,130);i++){
+      const u=x+w*random(),v=y+h*random(),s=.18+random()**5*1.45
+      fill(ellipse(u,v,s*.7,s,-.65),'#fffcda8c')
+      if(s>1)line(ellipse(u+.15,v+.25,s*.65,s,-.65),'#7c52294a',.5)
+    }
+    c.restore()
+    lead(d,1/scale)
+  }
+  function chain(x,y,end,step=7){
+    for(let p=y-(y<0?Math.ceil(gap/step)*step:0);p<end;p+=step){
+      lead(ellipse(x,p,2.27,4.85,.25),.52)
+      line('M'+(x-.5)+' '+(p+3)+'l.8 3.6','#48311b',1.18)
+    }
+  }
+  function glitter(x,y,s=.7){
+    c.save()
+    c.translate(x,y)
+    c.scale(s,s)
+    fill(dot(0,0,21),light(0,0,21,'#fffbd799','#fff6b800'))
+    fill('M-13 0C-1.2-.7-1.3-3 0-18C1.3-3 1.2-.7 13 0C1.2 .7 1.3 3 0 18C-1.3 3-1.2 .7-13 0','#fff')
+    c.restore()
+  }
+  function bead(x,y,r,color=4){
+    fill(dot(x,y,r),light(x-r*.32,y-r*.45,r*1.48,pigments[color][0],pigments[color][3]))
+    lead(dot(x,y,r),.68)
+    fill(ellipse(x-r*.31,y-r*.46,r*.27,r*.18,-.5),'#fffbd6')
+  }
+  function drop(x,y){
+    c.save()
+    c.translate(x,small?208:y)
+    if(small)c.scale(1.56,1.33)
+    lead(ellipse(0,-1,3,4.4),.56)
+    const d='M0 3 C-4 11-16 21-16 32 C-16 42-9 49 0 49 C9 49 16 42 16 32 C16 21 4 11 0 3Z'
+    gem(d,charm?5:4,[-16,3,32,46],.64,1.28)
+    fill('M0 5L7 28L14 33L10 21Z',charm?'#7fbdcfbb':'#ffc02c')
+    fill('M-14 33L-5 29L1 46L-9 42Z',charm?'#fffdecbb':'#ffe451')
+    fill('M7 28L14 33L1 46Z',charm?'#c0eeee':'#ffdf73')
+    fill('M-4 30L0 8L5 29L0 42Z',charm?'#ffffff85':'#e6660099')
+    fill(ellipse(-8,25,2.7,6,.47),'#fffcee')
+    fill(dot(-10.8,34,1.45),'white')
+    if(small){
+      line(d,charm?'#244b57':'#752b05',4.4)
+      if(charm){
+        fill('M0 13L11 32L0 43Z','#8ed7e8')
+        fill('M0 13L-10 32L0 43Z','#fff')
+      }
+    }else glitter(10,39,.29)
+    c.restore()
+  }
+  function whale(){
+    chain(165,-5,64)
+    bead(165,39,6,5)
+    lead(ellipse(165,66,5,7),.8)
+    const body='M38 127 C35 77 94 50 154 68 C199 81 222 136 263 129 Q276 126 280 111 L291 115 C288 154 261 178 221 185 Q167 201 103 183 Q42 168 38 127Z'
+    gem(body,hue,[37,59,245,133])
+    gem('M45 149 C92 172 119 137 153 147 C196 158 229 179 271 154 Q251 181 205 189 Q153 199 103 183 Q62 173 45 149Z',3,[43,144,225,50])
+    line('M62 159 C99 166 117 146 150 154 S207 178 246 172','#395961b3',1.34)
+    line('M71 166 C102 171 122 153 151 162 S196 180 233 180','#395961b3',1.22)
+    line('M91 174 C117 172 126 162 149 168 Q177 182 214 186','#395961b3',1.1)
+    gem('M121 66 Q168 51 201 75 L190 89 Q151 84 121 66Z',hue,[113,55,91,33])
+    gem('M274 119 Q240 113 236 74 C253 79 276 65 286 92 Q297 57 334 57 Q329 77 324 88 Q310 116 286 116 Q281 118 274 119Z',hue,[235,55,97,67])
+    lead('M237 75 Q269 100 285 116 Q292 92 334 57',.73)
+    gem('M141 138 C156 172 164 203 218 208 Q198 190 197 166 C194 148 166 137 141 138Z',hue,[139,137,80,71])
+    lead('M152 146 Q167 184 206 202',.53)
+    line('M77 83 Q110 63 144 76','#f7ffffb0',2.85)
+    line('M68 90 L71 88','#fffef4bd',3.6)
+    fill(dot(84,124,7.1),'#172932')
+    fill(dot(81.7,121.7,2.27),'#fffde9')
+    line('M39 136 Q53 145 65 136','#382917',2.5)
+    for(const [x,y,r] of [[126,114,7.3],[145,95,4.7],[161,113,3.4],[205,139,4.1],[188,126,2.7]]){
+      fill(dot(x,y,r),'#fffcdc64')
+      line(dot(x,y,r),'#fffeddca',.9)
+      fill(dot(x-r*.28,y-r*.47,r*.2),'white')
+    }
+    chain(125,191,small?205:215)
+    bead(125,199,4.4,6)
+    drop(125,217)
+    glitter(185,68,.67)
+    glitter(307,99,.43)
+  }
+  function butterfly(){
+    chain(180,-4,86)
+    bead(180,32,6,3)
+    for(let i=0;i<2;i++){
+      c.save()
+      if(i){c.translate(360,0);c.scale(-1,1)}
+      gem('M174 117 C130 106 78 112 71 147 Q67 161 80 167 C76 183 91 192 108 191 Q126 214 142 200 Q169 181 174 132Z',hue,[75,105,103,99])
+      lead('M171 130 Q100 128 80 167 M172 136 Q115 155 108 191 M170 144 Q142 169 141 200',.65)
+      gem('M174 119 C163 84 91 17 44 34 Q26 42 41 72 Q40 89 53 94 Q48 115 72 126 Q98 149 174 126Z',hue,[27,27,148,122])
+      gem('M42 35 Q78 27 105 51 Q82 95 87 134 Q49 121 53 94 Q39 88 41 72 Q27 46 42 35Z',3,[35,30,72,100])
+      lead('M42 35 Q84 66 123 79 Q161 94 174 125 M40 72 Q107 90 174 125 M52 94 Q101 97 174 125 M72 126 Q96 108 174 125',.7)
+      gem('M174 125 Q130 105 120 78 Q151 87 174 125Z',6,[119,79,56,52],.65,1.3)
+      for(const [x,y,r] of [[58,57,6],[65,93,4],[87,148,6],[109,169,7],[134,186,5]])bead(x,y,r,x>80?5:hue)
+      lead('M179 96 Q165 54 151 51',.63)
+      bead(150,51,4.3,hue)
+      c.restore()
+    }
+    lead(ellipse(180,88,5,8),.68)
+    gem('M180 101 Q203 114 180 186 Q157 114 180 101Z',6,[169,97,23,90],.64)
+    bead(180,96,9,4)
+    chain(180,186,small?205:215)
+    bead(180,small?199:203,4,3)
+    drop(180,217)
+    glitter(96,71,.59)
+    glitter(271,158,.56)
+  }
+  if(animal)butterfly()
+  else whale()
+}
+function paint(cv, i, values, thumb){
+  const {width,height}=cv.getBoundingClientRect()
+  const ratio=devicePixelRatio||1
+  const w=Math.round(width*ratio),h=Math.round(height*ratio)
+  if(!w||!h)return
+  const safe=thumb?0:Math.ceil(($('header').getBoundingClientRect().bottom-$('#full').getBoundingClientRect().top+5)*ratio)
+  const margin=thumb?0:10*ratio
+  const key=[i%2,...values,w,h,thumb,safe,!!view].join('-')
+  if(cv.dataset.key===key)return
+  const factor=thumb?4:1
+  let output=cv
+  for(let div=factor;div>=1;div/=2){
+    const work=div===1?cv:document.createElement('canvas')
+    work.width=w*div
+    work.height=h*div
+    if(div===factor)paintGlass(work,i%2,...values,thumb?.15:1,safe,margin,thumb?350:view?322:372,thumb)
+    else work.getContext('2d').drawImage(output,0,0,w*div,h*div)
+    output=work
+  }
+  cv.dataset.key=key
+}
+// A touch in the gutter can produce a click inside a neighbouring control.
+// Retain the actual contact, including the case where it hit no control.
+const beneath=e=>document.elementFromPoint(e.clientX,e.clientY)?.closest('button')
+let contact=null,version=0
+addEventListener('pointerdown',e=>{
+  contact=e.isPrimary&&e.button===0?
+    {id:e.pointerId,start:beneath(e),version}:null
+},true)
+addEventListener('pointerup',e=>{
+  if(e.pointerId===contact?.id)contact.end=beneath(e)
+},true)
+addEventListener('pointercancel',e=>{
+  if(e.pointerId===contact?.id)contact=null
+},true)
+addEventListener('blur',()=>{contact=null})
+addEventListener('click',e=>{
+  const pointer=contact
+  contact=null
+  // Keyboard and assistive activation may have no preceding pointer events.
+  if(!pointer||!e.detail)return
+  const command=e.target.closest('button')
+  if(command&&(pointer.version!==version||pointer.start!==command||pointer.end!==command)){
+    e.preventDefault()
+    e.stopImmediatePropagation()
+  }
+},true)
+const $=s=>document.querySelector(s)
+const places=['동쪽','남쪽','서쪽','북쪽']
+const names=places.map((s,i)=>s+(i%2?' 나비':' 고래'))
+const glass=['바다','노을','포도'],drops=['꿀빛','맑음']
+const start=[[0,0],[1,0],[0,1],[2,1]]
+let order=start.map(v=>v.slice()), current=0, draft=null, view=null
+const targets=()=>places.map((_,i)=>i).filter(i=>draft?.ids.has(i))
+function proposed(i){
+  return order[i].map((x,k)=>draft?.ids.has(i)?(draft.color[k]??x):x)
+}
+const edits=()=>targets().filter(i=>proposed(i).some((x,k)=>order[i][k]!==x))
+function openEdit(){
+  if(!draft){
+    receipt=null
+    draft={original:current,ids:new Set([current]),color:[null,null]}
+  }
+}
+function shown(i){return view?.before?order[i]:proposed(i)}
+const describe=([a,b])=>glass[a]+' 유리 · '+drops[b]+' 물방울'
+const subject=()=>view?.i??current
+function select(i){
+  if(view)view.i=i
+  else if(!draft)current=i
+  else if(draft.ids.has(i)){
+    draft.ids.delete(i)
+    if(current===i)current=targets()[0]??i
+  }else{
+    draft.ids.add(i)
+    current=i
+  }
+  draw()
+}
+function choose(k,j){
+  if(view)return
+  openEdit()
+  draft.color[k]=j
+  draw()
+}
+function preview(i=current,from=$('#show')){
+  if(!view){
+    view={i,before:false,from,scroll:window.scrollY}
+    draw()
+    if(!from.matches(':focus-visible'))window.scrollTo(0,0)
+    return
+  }
+  const {from:back,scroll}=view
+  const keyboard=document.activeElement.matches('button:focus-visible')
+  if(!draft||draft.ids.has(view.i))current=view.i
+  view=null
+  draw('',back)
+  if(!keyboard)window.scrollTo(0,scroll)
+}
+// Report the last completed order while the customer looks around.
+let receipt=null
+function apply(){
+  if(!draft||view||!edits().length)return
+  const before=order
+  order=order.map((v,i)=>proposed(i))
+  draft=null
+  const changed=places.filter((_,i)=>order[i].some((v,k)=>before[i][k]!==v))
+  const rows=[]
+  for(const [k,values] of [glass,drops].entries()){
+    for(const [v,title] of values.entries()){
+      const at=places.filter((_,i)=>order[i][k]===v&&before[i][k]!==v)
+      if(at.length)rows.push([k?'물방울':'색유리',at.join('·'),title])
+    }
+  }
+  receipt={message:changed.join('·')+' '+changed.length+'점을 바꿨어요.',rows}
+  draw(receipt.message+' '+rows.map(r=>r.join(' ')).join(', '))
+}
+const rail=$('.rail')
+const thumbnails=places.map((place,i)=>{
+  const wrap=document.createElement('div')
+  wrap.className='tile'
+  wrap.innerHTML='<button class="look"><canvas aria-hidden="true"></canvas><span>'+place+'</span></button>'+
+    '<button class="toggle" aria-describedby="change-'+i+'"><span><i></i>'+place+'</span><small id="change-'+i+'"></small></button>'
+  const b=wrap.querySelector('.look')
+  b.onclick=()=>{
+    if(draft&&!view)preview(i,b)
+    else select(i)
+  }
+  wrap.querySelector('.toggle').onclick=()=>select(i)
+  rail.append(wrap)
+  return b
+})
+const rows=Array.from(document.querySelectorAll('.row')).map((row,k)=>{
+  const part=row.querySelector('.part')
+  part.onclick=()=>{
+    if(draft&&!view){
+      draft.color[k]=null
+      draw()
+    }
+  }
+  const choices=(k?drops:glass).map((title,j)=>{
+    const b=document.createElement('button')
+    const [a,m,f]=pigments[k?4+j:j]
+    b.innerHTML='<i class="chip" style="--a:'+a+';--b:'+m+';--c:'+f+'"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" class="tick"><circle cx="8" cy="8" r="7.5" fill="#154a40" stroke="#f4fff1"/><path d="M4.6 8L7 10.5L11.6 5.6" stroke="white" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>'+title
+    b.onclick=()=>choose(k,j)
+    row.querySelector('.choices').append(b)
+    return b
+  })
+  return {part,choices}
+})
+$('#group').onclick=$('#all').onclick=()=>{
+  if(view)return
+  openEdit()
+  draft.ids=new Set([0,1,2,3])
+  draw()
+}
+$('#show').onclick=$('#full').onclick=e=>preview(current,e.currentTarget)
+$('#old').onclick=()=>{view.before=true;draw()}
+$('#after').onclick=()=>{view.before=false;draw()}
+$('#cancel').onclick=()=>{
+  if(draft&&!view){
+    current=draft.original
+    draft=null
+    draw('변경을 취소했어요. 주문은 그대로예요.')
+  }
+}
+$('#commit').onclick=apply
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!e.repeat){
+    if(view)preview()
+    else if(draft)$('#cancel').click()
+  }
+})
+function drawAll(){
+  const i=subject()
+  paint($('#full canvas'),i,shown(i),false)
+  thumbnails.forEach((b,j)=>paint(b.querySelector('canvas'),j,shown(j),true))
+}
+// In enlarged text, let the line wrap between places before splitting a name.
+function setLine(node,line){
+  node.replaceChildren()
+  for(const [i,part] of line.split('·').entries()){
+    if(i)node.append('·',document.createElement('wbr'))
+    if(part)node.append(part)
+  }
+}
+function draw(message='',back=null){
+  version++
+  const wasFocused=document.activeElement
+  const keyboard=wasFocused.matches('button:focus-visible')
+  const i=subject(), choosing=Boolean(draft&&!view)
+  const ids=targets(),changed=edits()
+  const caption=names[i]+(!draft?'':view?.before?' 주문':ids.includes(i)?' 시안':' 유지')
+  $('main').classList.toggle('view',!!view)
+  $('#show path').setAttribute('d',view?'M9 2L2 9L9 16M2 9H16':'M2 6V2H6M12 2H16V6M2 12V16H6M12 16H16V12')
+  $('#show span').textContent=view?'돌아가기':draft?'크게 보기 · 비교':'크게 보기'
+  $('#place').textContent=caption
+  $('#materials').textContent=describe(shown(i))
+  $('#full').disabled=!!view
+  $('#full').setAttribute('aria-label',caption+' · '+describe(shown(i))+(view?'':', '+$('#show span').textContent))
+  $('.modes').hidden=!view||!draft
+  $('#old').setAttribute('aria-pressed',Boolean(view?.before))
+  $('#after').setAttribute('aria-pressed',!view?.before)
+  $('#group').hidden=!!draft||!!view
+  $('#all').hidden=!choosing
+  $('#all').textContent=ids.length===4?'모두 선택됨':'모두 선택'
+  $('#all').disabled=ids.length===4
+  rail.setAttribute('aria-label',choosing?'장식 크게 보기와 적용할 곳 선택':'볼 장식')
+  const updates=[]
+  thumbnails.forEach((b,j)=>{
+    const toggle=b.nextElementSibling
+    toggle.hidden=!choosing
+    b.querySelector('span').hidden=choosing
+    if(choosing)b.removeAttribute('aria-current')
+    else b.setAttribute('aria-current',j===i)
+    const label=names[j]+', '+describe(shown(j))
+    b.setAttribute('aria-label',label+(choosing?', 크게 보기':', 보기'))
+    let change=''
+    if(choosing&&draft.color.some(x=>x!=null)){
+      const [glass,drop]=proposed(j).map((x,k)=>order[j][k]!==x)
+      change=!ids.includes(j)?'제외':glass&&drop?'둘 다':glass?'색유리만':drop?'물방울만':'그대로'
+    }
+    if(change)updates.push(places[j]+' '+change)
+    toggle.querySelector('small').textContent=change
+    toggle.setAttribute('aria-label',names[j])
+    toggle.setAttribute('aria-pressed',ids.includes(j))
+  })
+  rows.forEach(({part,choices},k)=>{
+    const target=draft?.color[k]
+    part.disabled=target==null
+    part.querySelector('small').textContent=!draft?'':target==null?'각자 유지':'변경 취소'
+    choices.forEach((b,j)=>{
+      b.setAttribute('aria-pressed',target===j)
+    })
+  })
+  $('#result').hidden=!!draft
+  setLine($('#idle'),receipt?.message||message||'색을 고른 뒤 함께 바꿀 곳을 더할 수 있어요.')
+  $('#details').replaceChildren(...(receipt?.rows||[]).flatMap(line=>line.map((word,i)=>{
+    const cell=document.createElement(i===2?'strong':'span')
+    setLine(cell,word)
+    return cell
+  })))
+  $('#commit').hidden=$('#cancel').hidden=!choosing
+  const mainLabel=!ids.length?'적용할 곳을 고르세요':
+    !draft?.color.some(x=>x!=null)?'색을 골라 주세요':
+    !changed.length?'달라지는 색 없음':
+    ids.length===1?places[ids[0]]+'에 적용':changed.length+'점 변경'
+  $('#commit').disabled=changed.length===0
+  $('#commit span').textContent=mainLabel
+  setLine($('#commit small'),changed.length&&ids.length>1?
+    changed.map(k=>places[k]).join('·')+'에 적용':'')
+  const action=[$('#commit span').textContent,$('#commit small').textContent].filter(Boolean).join(', ')
+  $('.read').textContent=message||[caption,describe(shown(i)),choosing?action:'',...updates].filter(Boolean).join(', ')
+  if(keyboard&&(back||wasFocused.disabled||!wasFocused.getClientRects().length)){
+    const next=rows.find(r=>r.part===wasFocused)
+    const focus=back??next?.choices[0]??(view?$('#show'):draft?thumbnails[current].nextElementSibling:thumbnails[current])
+    focus.focus()
+  }
+  drawAll()
+}
+draw()
+const observer=new ResizeObserver(drawAll)
+observer.observe($('#full'))
+observer.observe($('header'))
+thumbnails.forEach(b=>observer.observe(b))
+</script>
+</body>
+</html>

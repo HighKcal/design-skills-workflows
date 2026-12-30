@@ -16,6 +16,14 @@
 
 파일로 연 브라우저의 저장 방식은 환경마다 다를 수 있다. [같은 내용을 쓴 직후와 다시 열었을 때의 차이](research/README.md#파일을-다시-열-때-저장값이-사라질-경우)를 재현했다.
 
+## [햇조각](examples/haetjogak/index.html) · 같은 고래 두 점 중 어느 쪽을 손볼까
+
+| [고래 세부와 적용할 두 자리](examples/haetjogak/README.md) | [크게 본 북쪽 나비](examples/haetjogak/north.png) | [바뀐 부위를 확인한 뒤 다음 한 점](research/haetjogak.md) |
+| --- | --- | --- |
+| ![세 점을 고른 시안](examples/haetjogak/before-1.png) | ![포도색 나비와 맑은 물방울](examples/haetjogak/north.png) | ![서쪽 물방울과 북쪽 두 부위의 새 색](examples/haetjogak/after-1.png) |
+
+**네 점 모두 → 바다 → 꿀빛**을 누르고 남쪽 체크를 뺀다. 북쪽 나비 그림에서 주문과 시안을 살핀다. 돌아와 확정한 뒤 남쪽 물방울만 맑게 바꿔 본다. [처음 주문에 따라 달라지는 것](research/haetjogak.md)을 대조할 수 있다.
+
 ## 먼저 처리한 주문과 마지막으로 오린 무늬
 
 | [밀빛](examples/milbit/index.html) · 모바일 웹 | [밤여백](examples/snowcut/index.html) · 모바일 웹 |
@@ -62,7 +70,7 @@
 |---|---|
 | [![다음 발표자의 핀 마이크를 확인하는 진행석](examples/han-kan/console.png)](examples/han-kan/README.md) | [![책방 모형과 사회자 이현](examples/han-kan/stage.png)](examples/han-kan/README.md) |
 
-`Ctrl+4`로 원격 발표자를 준비하고 `F8`로 가린다. `F2`로 사회자의 이름을 고친 뒤 `F8`과 `F5`에서 각각 어느 문구가 나오는지 본다. [단일 파일 실행과 정정 연습](examples/han-kan/README.md) · [두 시안과 진행석을 고른 근거](research/han-kan.md)
+`Ctrl+4`로 원격 발표자를 준비하고 `F8`로 가린다. `F2`로 사회자의 이름을 고친 뒤 `F8`과 `F5`에서 각각 어느 문구가 나오는지 본다. [단일 파일 실행과 정정 연습](examples/han-kan/README.md) · [두 시안과 진행석을 고른 근거](research/han-kan.md) · [관객 창을 닫은 뒤 `F6`로 복구](examples/han-kan/README.md#관객-창만-사라졌을-때)
 
 후속 앱은 비교가 끝난 뒤 다시 다듬었다. 추가 제작 기회가 있었으므로 스킬의 효과를 판정할 때는 아래의 동결 원본만 쓴다.
 
