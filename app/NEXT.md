@@ -1,24 +1,23 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-30 07:02 UTC · `app/` · 관객 창 복구 `232e57c` 원격 반영. 햇조각 구현과 검증 완료. 다음은 반복 사용하는 앱을 위한 일곱 번째 후보 설계.
+2026-12-30 07:07 UTC · `app/` · [일곱 번째 후보](draft/design-app-flows/SKILL.md) `746191d781f15c203ada5a0fb783f5918a70a2931c5f2ccbf90cb613b2b80bc5` 준비. 새 과제의 제작 전이다.
 
-[0012](runs/0012/result.md)와 [0011](runs/0011/result.md) 모두 `closed / hold`. [현재 제작 후보](draft/design-app-flows/SKILL.md)는 여섯 번째, 지문 `d3352b93a3465846bd7d434bf637fce0223982c89d03723eddd49f69a743fc0b`이다. [채택은 보류](research/iterations.md#두-의뢰를-마친-뒤)해 비교 기준은 여전히 제작 스킬 미사용이다. 자동 호출과 실제 사용자는 미검증이다. `lab.py status`가 가리키는 0012의 후속 진단은 완료했다.
+[0011](runs/0011/result.md)과 [0012](runs/0012/result.md)는 여섯 번째 후보를 비교했고 모두 `closed / hold`다. 기준은 여전히 스킬 미사용이다. 옛 후보는 `runs/0012/frozen/draft`에 보존했다. 원격 반영은 관객 창 복구 `232e57c`와 햇조각 `1a351b0`까지 확인했다. 실사용자와 자동 호출은 미확인이다.
 
-## 현재 작업과 첫 실행
+## 다음 실행
 
-루트 AGENTS.md와 [지시문 v2.25](App_Design_Workflow.txt), 담당 변경과 두 diff를 확인한다. 아래 명령은 `app/` 기준이다. 환경은 [연구 안내](research/README.md)를 따른다.
+루트 AGENTS.md, 담당 변경과 두 diff, [지시문 v2.25](App_Design_Workflow.txt)를 확인한다. 작업 디렉터리는 `app/`, 도구는 [환경 안내](research/README.md)를 따른다.
 
 ```bash
 python3 -B lab.py status
-python3 -B -m research.checkpoint --frozen 0012
-python3 -B -m unittest tests.test_checkpoint
-cat draft/design-app-flows/SKILL.md draft/design-app-flows/references/interaction-checks.md
+python3 -B -m research.checkpoint
+python3 -B -m unittest tests.test_checkpoint tests.test_route_check
 cat research/iterations.md research/repeat.md
-python3 -B lab.py begin --help
 ```
 
-- 다음은 [여섯 번째 후보의 보류 근거](research/iterations.md#두-의뢰를-마친-뒤), [관객 창](research/han-kan.md)과 [주문](research/haetjogak.md)의 진단을 대조하는 일이다. 일정·메시지·목록 등 반복해서 쓰는 앱에서 실제로 바뀔 범위와 결과가 남은 곳을 짚는 작은 개선을 검토한다. 일반 사용과 일이 끼어든 뒤 복귀, 처음 본 안과 나중에 쓴 안을 따로 기록한다. 새 후보·동결·비교는 아직 시작하지 않았다. `.local/{breeze-hazel,wheat-ash,cassia-loom,birch-oar}/notes.md`에 독립 조사 기록이 있다.
-- 지난 결과는 폐쇄 상태로 둔다. 기존 중단 기록과 누락된 관찰을 새 배정의 표로 더하지 않는다. [사용한 도구](research/README.md)와 [검증 절차](App_Design_Workflow.txt)를 참조한다.
+- [새 비교 계획](research/iterations.md#일곱-번째-후보). 고칠 때 앞선 화면을 기억해야만 알 수 있는 차이와, 확정한 쪽에서 실제로 확인할 수 있는 결과를 본다. 처음부터 고른 경우와 중단 후 복귀, 첫 관찰과 두 번째 안, 선호와 실제 실행을 분리한다. 스킬 자동 선택 환경은 없다. `quick_validate.py`, `python3 -B -m research.route_check`와 `bash research/env.sh node --test tests/inspect-web.test.mjs` 14개 통과.
+- 첫 과제는 아직 제작하지 않은 일상 목록이다. 이전 회차가 닫힌 상태에서 `brief/`와 `bench/`에 의뢰와 판단 규칙을 정리한다. 일곱 번째 후보로는 처음이므로 이전 동결본과 같은지 검사하지 않는다. `lab.py begin` 뒤에는 새 번호에 대해 동결본을 확인한다. 공식 두 조건 외에 옛 후보의 기여 대조 작업도 같은 절차로 분리한다. 후보를 고정한 뒤 따로 부탁한 두 번째 과제 `.local/plum-kite/request.md`는 첫 과제 제작을 마친 뒤 확인한다.
+- 독립 조사 자료는 `.local/{breeze-hazel,wheat-ash,bloom-pine,elm-melon,cloud-pea,cassia-loom,birch-oar}/notes.md`다. 앱과 근거를 구분하고 해당하는 내용만 검증해 반영한다. `.local/rejoin-30/`에서 끝낸 시각·조작 진단을 채택 근거로 섞지 않는다.
 
 ## 햇조각 완료
 
