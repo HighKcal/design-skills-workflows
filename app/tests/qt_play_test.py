@@ -80,7 +80,7 @@ class ReviewerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             inspect(self.left)
 
-    def exercise(self, folder, trials, *, no_target=()):
+    def exercise(self, folder, trials, *, no_target=(), single=False, between=None, before_second=None):
         with socket.socket(socket.AF_UNIX) as listener, ThreadPoolExecutor(max_workers=1) as pool:
             listener.bind(address(folder))
             listener.listen(1)
@@ -91,18 +91,158 @@ class ReviewerTests(unittest.TestCase):
                         request(folder, {"click": [85, 50]}, "조작부터")
                     first = request(folder, "start")
                     self.assertIn(GOAL, first)
-                    self.assertIn(f"관찰 {v}-00-editor.png {v}-00-output.png", first)
+                    expected = f"관찰 {v}-00-editor.png"
+                    if not single:
+                        expected += f" {v}-00-output.png"
+                    self.assertEqual(first.splitlines()[-1], expected)
                     with self.assertRaises(ValueError):
                         request(folder, "start")
                     with self.assertRaises(ValueError):
                         request(folder, {"key": "F8"}, "")
                     for step, (action, why) in enumerate(actions, 1):
+                        if step == 2 and before_second:
+                            before_second()
                         reply = request(folder, action, why)
                         self.assertEqual("전달할 곳" in reply, (v, step) in no_target)
                     request(folder, "finish", f"{v}번째 관찰")
+                    if v == 1 and between:
+                        between(folder)
                 serve.result(timeout=15)
             finally:
                 listener.shutdown(socket.SHUT_RDWR)
+
+    def desk(self, same=False):
+        template = Path("tests/fixtures/Desk.qml").read_text()
+        self.apps["A"].write_text(template)
+        self.apps["B"].write_text(template + "\n" if same else template.replace("#0c7078", "#662c79"))
+
+    def entry(self):
+        from research.qt_pair import session
+
+        paths = {"A": [{"click": [60, 70]}], "B": [{"click": [90, 90]}]}
+        for tag, path in self.apps.items():
+            views = path.parent.parent / "views"
+            views.mkdir()
+            with session(path, [360, 240], single=True) as p:
+                for step in paths[tag]:
+                    p.act(step, 45)
+                state, images, frames = p.sample()
+                self.assertTrue(state["focus"])
+                self.assertNotIn("output", state)
+                self.assertEqual((len(images), state["frames"], frames), (1, [], {}))
+                self.assertTrue(images[0].save(str(views / "02.png"), "PNG"))
+        return {"scene": "02.png", "routes": paths}
+
+    def test_single_prepared_is_first_and_has_no_output(self):
+        self.desk()
+        entry = self.entry()
+        assign(self.pair, self.left, self.right, [360, 240], None, 45, qVersion(), GOAL, entry=entry)
+
+        def try_change(folder):
+            first = folder / "1.md"
+            original = read(first)
+            first.unlink()
+            first.write_text("앞의 관찰을 교체")
+            with self.assertRaisesRegex(ValueError, "마감"):
+                request(folder, "start")
+            self.assertFalse((folder / "2-00-editor.png").exists())
+            first.write_bytes(original)
+            _, results, _ = inspect(folder, first_only=True)
+            self.assertEqual(len(results), 1)
+
+        for folder in (self.left, self.right):
+            actions = [({"click": [40, 40]}, "하나 늘린다")]
+            self.exercise(folder, [actions, actions], single=True, between=try_change)
+            info, _, _ = inspect(folder)
+            self.assertFalse(list(folder.glob("*output*")))
+            prefer(folder, "first" if info["order"] == "AB" else "second", "초록색")
+        report = compare(self.pair, self.left, self.right)
+        self.assertTrue(report["sealed"])
+        self.assertIsNone(report["output"])
+        self.assertEqual(report["sharedPreference"], "A")
+        self.assertEqual(report["scene"], "02.png")
+        for result in report["reviews"]:
+            for use in result["uses"]:
+                self.assertEqual((use["controls"], use["views"]), (1, 2))
+                self.assertNotIn("swaps", use)
+        answer = self.left / "preference.md"
+        original = read(answer)
+        answer.unlink()
+        answer.write_bytes(original.replace("초록색".encode(), "보라색".encode()))
+        with self.assertRaisesRegex(ValueError, "근거 변경"):
+            compare(self.pair, self.left, self.right)
+        answer.write_bytes(original)
+        scene = self.pair / "A/views/02.png"
+        scene.write_bytes(read(self.pair / "B/views/02.png"))
+        with self.assertRaisesRegex(ValueError, "출발 그림"):
+            compare(self.pair, self.left, self.right)
+
+    def test_different_empty_clicks_and_duplicate_frames_cannot_win(self):
+        self.desk(same=True)
+        assign(self.pair, self.left, self.right, [360, 240], None, 45, qVersion(), GOAL)
+        for i, folder in enumerate((self.left, self.right)):
+            one = [({"click": [310, 210]}, "비어 있는 자리")]
+            two = [({"click": [200, 200]}, "다른 빈 자리")] * (i + 1)
+            self.exercise(folder, [one, two], single=True)
+            prefer(folder, ("first", "second")[i], "둘 다 변화 없음")
+        report = compare(self.pair, self.left, self.right)
+        self.assertEqual(report["sharedPreference"], "unknown")
+        self.assertEqual([r["sameViews"] for r in report["reviews"]], [True, False])
+        self.assertTrue(all(r["sameScenes"] and not r["sameRoute"] for r in report["reviews"]))
+
+    def test_changed_between_intention_and_delivery(self):
+        from PySide6.QtTest import QTest
+
+        self.desk()
+        assign(self.pair, self.left, self.right, [360, 240], None, 20, qVersion(), GOAL)
+        actions = [({"key": "SPACE"}, "예약"), ({"click": [60, 80]}, "예약 직후에 본 장에 더한다")]
+        self.exercise(self.left, [actions, actions], single=True, before_second=lambda: QTest.qWait(360))
+        _, results, _ = inspect(self.left)
+        self.assertEqual([r["shifted"] for r in results], [[2], [2]])
+
+    def test_wrong_entry_shows_no_picture_and_missing_goal_is_not_verified(self):
+        from research.qt_play import review
+
+        self.desk()
+        entry = self.entry()
+        entry["routes"] = {"A": [], "B": []}
+        assign(self.pair, self.left, self.right, [360, 240], None, 45, qVersion(), GOAL, entry=entry)
+        sender, receiver = socket.socketpair()
+        with sender, receiver, patch("research.qt_play.wait_for_client", return_value=receiver):
+            sender.sendall(b'{"action":"start","why":""}')
+            sender.shutdown(socket.SHUT_WR)
+            with self.assertRaisesRegex(ValueError, "첫 장면"):
+                review(self.left, None, 1)
+        self.assertEqual(list(self.left.iterdir()), [])
+        assignment = private(self.left) / "assignment.json"
+        info = json.loads(read(assignment))
+        del info["goal"]
+        assignment.unlink()
+        assignment.write_text(json.dumps(info))
+        with self.assertRaisesRegex(ValueError, "과제"):
+            inspect(self.left, first_only=True)
+
+    def test_reject_unpaired_start_or_wrong_window_count(self):
+        from research.qt_pair import session
+
+        with self.assertRaisesRegex(ValueError, "single"):
+            with session(self.apps["A"], [920, 500], single=True):
+                self.fail("두 창을 하나로 처리")
+        self.desk()
+        with self.assertRaisesRegex(ValueError, "output"):
+            with session(self.apps["A"], [360, 240]):
+                self.fail("출력 창을 가진 것으로 처리")
+        entry = self.entry()
+        for bad in (dict(entry, scene="../02.png"), dict(entry, routes={"A": []}),
+                    dict(entry, routes={"A": [], "B": [{"resize": [400, 300]}]}),
+                    dict(entry, routes={"A": [{"click": [400, 30]}], "B": []})):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                assign(self.pair, self.left, self.right, [360, 240], None, 45, qVersion(), GOAL,
+                       entry=bad)
+        with self.assertRaises(ValueError):
+            assign(self.pair, self.left, self.right, [360, 240], [640, 360], 45, qVersion(), GOAL,
+                   entry=entry)
+        self.assertFalse(self.left.exists())
 
     def test_combined_input_needs_a_text_target(self):
         self.deal()

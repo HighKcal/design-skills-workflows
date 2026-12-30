@@ -1,4 +1,4 @@
-"""Bind each Qt reviewer's intentions, visible pairs and intermediate output to the same two apps."""
+"""Bind the visible Qt windows, intentions and records to each anonymous app."""
 from collections import Counter
 import hashlib
 import json
@@ -46,11 +46,62 @@ def sources(pair):
     return apps
 
 
-def assign(pair, left, right, editor, output, delay, qt, goal, *, revisit=None):
+def panes(output):
+    if output is None:
+        return ("editor",)
+    size(output)
+    return PANES
+
+
+def first_frame(meta, order):
+    """A prepared entry is a real input route, separate from what the reviewer does."""
+    entry = meta.get("entry")
+    if entry is None:
+        return None
+    check(meta["output"] is None and isinstance(entry, dict) and set(entry) == {"scene", "routes", "pixels"},
+          "단일 창의 출발 장면이 필요합니다.")
+    check(type(entry["routes"]) is dict and type(entry["pixels"]) is dict and
+          re.fullmatch(r"[-_A-Za-z0-9]+\.png", entry["scene"]) and
+          set(entry["routes"]) == set(entry["pixels"]) == {"A", "B"}, "출발 장면과 양쪽 경로 확인")
+    route = entry["routes"][order]
+    check(type(route) is list and 0 <= len(route) <= MAX_ACTIONS, "준비 입력 수 확인")
+    for step in route:
+        validate(step, meta["editor"])
+        check("resize" not in step, "배정한 크기를 유지하세요.")
+    digest = entry["pixels"][order]
+    check(re.fullmatch("[0-9a-f]{64}", digest), "출발 장면 지문 확인")
+    return route, digest
+
+
+def entry_plan(pair, spec, editor, output):
+    check(type(spec) is dict and set(spec) == {"scene", "routes"}, "출발 장면과 조작 경로 확인")
+    scene = spec["scene"]
+    check(type(scene) is str and re.fullmatch(r"[-_A-Za-z0-9]+\.png", scene), "출발 장면 이름 확인")
+    pixels = {tag: picture(directory(pair) / tag / "views" / scene, editor)["pixels"] for tag in "AB"}
+    result = dict(spec, pixels=pixels)
+    for tag in "AB":
+        first_frame(dict(output=output, editor=editor, entry=result), tag)
+    return result
+
+
+def finished(folder, variant):
+    """Check the note against the application log saved when finish returned."""
+    hidden = private(folder)
+    raw = read(hidden / f"{variant}.jsonl")
+    check(read(hidden / f"{variant}.sha256") == stamp(raw).encode(), "마감 뒤 조작 기록 변경")
+    end = json.loads(raw.splitlines()[-1])
+    check(end["type"] == "finish" and end["digest"] == stamp(read(folder / f"{variant}.md")),
+          "마감 뒤 관찰 기록 변경")
+    return raw
+
+
+def assign(pair, left, right, editor, output, delay, qt, goal, *, revisit=None, entry=None):
     check(revisit in (None, "same", "reverse"), "재제시 조건 확인")
     check(type(goal) is str and 0 < len(goal.strip()) <= 4096, "같은 과제 문구 필요")
     size(editor)
-    size(output)
+    panes(output)
+    if entry is not None:
+        entry = entry_plan(pair, entry, editor, output)
     check(type(delay) is int and 1 <= delay <= 5000, "입력 뒤 대기 시간 확인")
     apps = sources(pair)
     participants = [directory(left), directory(right)]
@@ -63,7 +114,9 @@ def assign(pair, left, right, editor, output, delay, qt, goal, *, revisit=None):
         target.mkdir(mode=0o700, parents=True)
         folder.mkdir()
         info = dict(group=group, order=tags, editor=editor, output=output, delay=delay, qt=qt, goal=goal.strip(),
-                    digests=[stamp(apps[k]) for k in tags])
+                    digests=[stamp(apps[k]) for k in tags], sealed=True)
+        if entry is not None:
+            info["entry"] = entry
         if revisit:
             info["revisit"] = revisit
             info["revisitInFolder"] = True
@@ -98,28 +151,31 @@ def picture(path, dims):
     return {"png": stamp(raw), "pixels": value.hexdigest()}
 
 
-def inspect(folder):
+def inspect(folder, *, first_only=False):
     folder = directory(folder)
     hidden = private(folder)
     assignment = read(hidden / "assignment.json")
     info = json.loads(assignment)
     check(info["order"] in ("AB", "BA") and len(info["digests"]) == 2, "배정 확인")
-    check(type(info["goal"]) is str and info["goal"].strip(), "검토 과제 확인")
+    check(type(info.get("goal")) is str and info["goal"].strip(), "검토 과제 확인")
     size(info["editor"])
-    size(info["output"])
+    names = panes(info["output"])
+    check(info.get("sealed", True) is True and
+          ("sealed" in info or (info["output"] is not None and "entry" not in info)), "마감 방식 확인")
     check(type(info["delay"]) is int and 1 <= info["delay"] <= 5000, "대기 시간 확인")
     files, known = set(), set()
     receipts, results = [stamp(assignment)], []
     at = 0
-    for variant in (1, 2):
+    for variant in ((1,) if first_only else (1, 2)):
         app = read(hidden / str(variant) / "Main.qml")
         check(stamp(app) == info["digests"][variant-1], "검토한 앱 확인")
-        raw = read(hidden / f"{variant}.jsonl")
+        start = first_frame(info, info["order"][variant-1])
+        raw = finished(folder, variant) if info.get("sealed") else read(hidden / f"{variant}.jsonl")
         receipts.append(stamp(raw))
         rows = iter(json.loads(line) for line in raw.splitlines())
         count = Counter()
         seq, last = 0, None
-        route, shown = [], []
+        route, shown, distinct, shifted = [], [], [], []
 
         def take(kind):
             nonlocal at
@@ -135,9 +191,15 @@ def inspect(folder):
             check(type(row["focus"]) is bool and type(row["frames"]) is list, "초점과 관찰 확인")
             if not row["focus"]:
                 count["unfocused"] += 1
-            ends = {row["shown"]["output"]["pixels"]}
-            if last is not None:
-                ends.add(last["output"]["pixels"])
+            check(set(row["shown"]) == set(names), "배정한 창 수 확인")
+            check(info["output"] is not None or not row["frames"], "단일 창의 별도 출력 기록")
+            ends = set()
+            if info["output"] is not None:
+                ends.add(row["shown"]["output"]["pixels"])
+                if last is not None:
+                    ends.add(last["output"]["pixels"])
+            if seq == 0 and start is not None:
+                check(row["shown"]["editor"]["pixels"] == start[1], "인계한 첫 장면 확인")
             for digest in row["frames"]:
                 if digest and digest not in ends:
                     count["intermediate"] += 1
@@ -153,11 +215,15 @@ def inspect(folder):
                 return
             if stage == "before":
                 count["changedBefore"] += 1
-                for pane in PANES:
+                if op != "finish":
+                    shifted.append(len(route) + 1)
+                for pane in names:
                     if last[pane]["pixels"] != row["shown"][pane]["pixels"]:
                         count[pane + "ChangedBefore"] += 1
-            shown.append([row["shown"][p]["pixels"] for p in PANES])
-            for pane in PANES:
+            shown.append([row["shown"][p]["pixels"] for p in names])
+            if not distinct or distinct[-1] != shown[-1]:
+                distinct.append(shown[-1])
+            for pane in names:
                 name = f"{variant}-{seq:02}-{pane}.png"
                 check(row["shown"][pane] == dict(name=name, **picture(folder / name, info[pane])),
                       "관찰 장면 대조")
@@ -170,7 +236,7 @@ def inspect(folder):
               header["qt"] == info["qt"], "실행 조건 확인")
         while True:
             intent = take("intent")
-            check(intent["previous"] == last, "예상 직전에 보던 두 창을 확인하세요.")
+            check(intent["previous"] == last, "예상 직전에 보던 창을 확인하세요.")
             op = command(intent["action"], intent["why"], last is not None, info["editor"])
             if last is not None:
                 view("before")
@@ -199,9 +265,12 @@ def inspect(folder):
             view("after")
         check(next(rows, None) is None, "마감 뒤 추가 이력")
         results.append(dict(tag=info["order"][variant-1], views=seq, route=stamp(encoded(route)),
-                            visible=stamp(encoded(shown)), **count))
+                            visible=stamp(encoded(shown)), scenes=stamp(encoded(distinct)),
+                            shifted=shifted, **count))
     public = {p.name for p in folder.iterdir()}
-    if info.get("revisitInFolder"):
+    if first_only:
+        check(files == {p for p in public if p.startswith(("1-", "1."))}, "첫 공개 목록 확인")
+    elif info.get("revisitInFolder"):
         check(info["revisit"] in ("same", "reverse"), "재제시 조건 확인")
         order = (1, 2) if info["revisit"] == "same" else (2, 1)
         for index, variant in enumerate(order, 1):
@@ -222,7 +291,10 @@ def prefer(folder, choice, why):
     check("revisit" not in info, "재제시 후 qt_revisit로 기록하세요.")
     check(choice == "unknown" or all(u.get("controls") for u in uses),
           "양쪽에 조작을 전달하기 전에는 unknown만 가능합니다.")
-    keep(directory(folder) / "preference.md", f"{choice}\n{proof}\n{why.strip()}\n".encode())
+    answer = f"{choice}\n{proof}\n{why.strip()}\n".encode()
+    if info.get("sealed"):
+        keep(private(folder) / "choice.sha256", stamp(answer).encode())
+    keep(directory(folder) / "preference.md", answer)
 
 
 def compare(pair, left, right):
@@ -233,7 +305,15 @@ def compare(pair, left, right):
         check("revisit" not in meta, "재제시 결과는 별도로 비교하세요.")
         order = meta["order"]
         check(meta["digests"] == [stamp(apps[tag]) for tag in order], "작품 지문 확인")
-        choice, saved, why = read(directory(folder) / "preference.md").decode().split("\n", 2)
+        answer = read(directory(folder) / "preference.md")
+        if meta.get("sealed"):
+            check(stamp(answer).encode() == read(private(folder) / "choice.sha256"), "선택 또는 근거 변경")
+        if "entry" in meta:
+            for tag in "AB":
+                path = directory(pair) / tag / "views" / meta["entry"]["scene"]
+                check(picture(path, meta["editor"])["pixels"] == meta["entry"]["pixels"][tag],
+                      "배정에 쓴 출발 그림 확인")
+        choice, saved, why = answer.decode().split("\n", 2)
         check(proof == saved and choice in CHOICES and why.strip(), "선택 시점과 근거 확인")
         check(choice == "unknown" or all(u.get("controls") for u in uses), "직접 사용 기록 확인")
         info.append(meta)
@@ -241,14 +321,17 @@ def compare(pair, left, right):
         reviews.append(dict(reader=folder.name, uses=uses, selection=choice,
                             sameRoute=first["route"] == second["route"],
                             sameViews=first["visible"] == second["visible"],
+                            sameScenes=first["scenes"] == second["scenes"],
                             choice={"first": order[0], "second": order[1]}.get(choice, choice)))
     a, b = info
     keys = ("group", "editor", "output", "delay", "qt", "goal")
-    check(a["order"] == b["order"][::-1] and all(a[k] == b[k] for k in keys),
+    check(a["order"] == b["order"][::-1] and all(a[k] == b[k] for k in keys) and
+          a.get("entry") == b.get("entry") and a.get("sealed") == b.get("sealed"),
           "두 작품을 같은 조건의 반대 순서에서 보세요.")
     common = reviews[0]["choice"]
     if common != reviews[1]["choice"] or apps["A"] == apps["B"] or any(
-            r["sameRoute"] and r["sameViews"] for r in reviews):
+            r["sameScenes"] for r in reviews):
         common = "unknown"
     return dict(goal=a["goal"], qt=a["qt"], editor=a["editor"], output=a["output"], delay=a["delay"],
+                scene=a.get("entry", {}).get("scene"), sealed=a.get("sealed", False),
                 reviews=reviews, sharedPreference=common)

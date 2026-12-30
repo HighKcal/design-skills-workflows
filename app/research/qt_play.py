@@ -1,4 +1,4 @@
-"""Present two unlabeled pairs of Qt Quick windows in opposite orders on a local socket."""
+"""Present two anonymous Qt Quick apps in opposite orders on a local socket."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
@@ -15,8 +15,8 @@ from lab import ROOT, check
 from research.firstlook import CHOICES, keep, stamp
 from research.glance import directory
 from research.qt_input import IME_ACTIONS
-from research.qt_record import (MAX_ACTIONS, PANES, assign, command, compare, encoded, prefer,
-                                private, read)
+from research.qt_record import (MAX_ACTIONS, assign, command, compare, encoded, inspect,
+                                first_frame, panes, prefer, private, read)
 
 
 def address(folder):
@@ -33,7 +33,8 @@ def receive(sock):
 
 def request(folder, action, why=""):
     with socket.socket(socket.AF_UNIX) as client:
-        client.settimeout(30)
+        # A prepared launch may replay up to 60 steps of up to 5 s each.
+        client.settimeout(30 + 5 * MAX_ACTIONS if action == "start" else 30)
         client.connect(address(folder))
         client.sendall(encoded(dict(action=action, why=why)))
         client.shutdown(socket.SHUT_WR)
@@ -66,7 +67,7 @@ def png(image):
 
 
 def review(folder, listener, variant):
-    """One process, one visible pair of windows, one variant."""
+    """Run every variant in a new process with its assigned windows."""
     from PySide6.QtCore import qVersion
     from research.quick import application
     from research.qt_pair import session, dimensions
@@ -77,6 +78,8 @@ def review(folder, listener, variant):
     hidden = private(folder)
     assignment = read(hidden / "assignment.json")
     meta = json.loads(assignment)
+    names = panes(meta["output"])
+    start = first_frame(meta, meta["order"][variant-1])
     source = hidden / str(variant) / "Main.qml"
     check(stamp(read(source)) == meta["digests"][variant-1] and qVersion() == meta["qt"],
           "실행 전 조건 확인")
@@ -89,21 +92,23 @@ def review(folder, listener, variant):
 
     def sample(stage):
         nonlocal seq, last
-        check(all(dimensions(getattr(pair, pane)) == meta[pane] for pane in PANES), "창 크기 확인")
+        check(all(dimensions(getattr(pair, pane)) == meta[pane] for pane in names), "창 크기 확인")
         state, images, frames = pair.sample()
+        if seq == 0 and start is not None:
+            check(state["editor"] == start[1], "준비한 장면과 실행된 첫 장면이 다릅니다.")
         for digest, frame in frames.items():
             target = hidden / f"frame-{digest}.png"
             if not target.exists():
                 keep(target, png(frame))
-        if stage == "after" or any(last[p]["pixels"] != state[p] for p in PANES):
+        if stage == "after" or any(last[p]["pixels"] != state[p] for p in names):
             last = {}
-            for name, image in zip(PANES, images):
+            for name, image in zip(names, images, strict=True):
                 filename = f"{variant}-{seq:02}-{name}.png"
                 data = png(image)
                 keep(folder / filename, data)
                 last[name] = dict(name=filename, png=stamp(data), pixels=state[name])
             lines.append(("직전 변화 " if stage == "before" else "관찰 ") +
-                         " ".join(last[p]["name"] for p in PANES))
+                         " ".join(last[p]["name"] for p in names))
             seq += 1
         record(stage, shown=last, frames=state["frames"], focus=state["focus"])
 
@@ -117,6 +122,8 @@ def review(folder, listener, variant):
                     msg = receive(client)
                     action, why = msg["action"], msg["why"]
                     op = command(action, why, pair is not None, meta["editor"])
+                    if op == "start" and variant == 2:
+                        inspect(folder, first_only=True)
                     check(attempts < MAX_ACTIONS or op == "finish", "이제 finish로 관찰을 마치세요.")
                 except (ValueError, TypeError, KeyError) as e:
                     client.sendall(encoded(dict(ok=False, message=str(e))))
@@ -132,11 +139,15 @@ def review(folder, listener, variant):
                     note = (why + "\n").encode()
                     keep(folder / f"{variant}.md", note)
                     record("finish", digest=stamp(note))
+                    keep(hidden / f"{variant}.sha256", stamp(read(hidden / f"{variant}.jsonl")).encode())
                     lines.append("다음 안을 start로 여세요." if variant == 1 else "두 안의 관찰을 마쳤습니다.")
                 else:
                     if op == "start":
                         lines.append(meta["goal"])
-                        pair = stack.enter_context(session(source, meta["editor"]))
+                        pair = stack.enter_context(session(source, meta["editor"], single=len(names) == 1))
+                        if start is not None:
+                            for step in start[0]:
+                                pair.act(step, meta["delay"])
                     else:
                         attempts += 1
                         sent = op not in IME_ACTIONS or pair.accepts_text()
@@ -169,10 +180,10 @@ def worker(folder, listener):
                            stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
 
 
-def prepare(pair, left, right, editor, output, delay, goal, *, revisit=None):
+def prepare(pair, left, right, editor, output, delay, goal, *, revisit=None, entry=None):
     from PySide6.QtCore import qVersion
     check(os.environ.get("QT_QPA_PLATFORM") == "offscreen", "전용 환경 필요")
-    assign(pair, left, right, editor, output, delay, qVersion(), goal, revisit=revisit)
+    assign(pair, left, right, editor, output, delay, qVersion(), goal, revisit=revisit, entry=entry)
     with ExitStack() as stack:
         listeners = []
         for folder in (left, right):
@@ -215,7 +226,10 @@ def main():
         for name in ("pair", "left", "right"):
             parser.add_argument(name, type=Path)
     p.add_argument("--size", nargs=2, type=int, default=[1120, 720])
-    p.add_argument("--output", nargs=2, type=int, default=[960, 540])
+    target = p.add_mutually_exclusive_group()
+    target.add_argument("--output", nargs=2, type=int, default=[960, 540])
+    target.add_argument("--single", action="store_true")
+    p.add_argument("--entry", type=Path, help="단일 창의 첫 장면과 앱별 준비 경로 JSON")
     p.add_argument("--delay", type=int, default=240)
     p.add_argument("--goal", required=True)
     p.add_argument("--revisit", choices=("same", "reverse"))
@@ -230,8 +244,15 @@ def main():
     args = cli.parse_args()
     try:
         if args.op == "prepare":
-            prepare(args.pair, args.left, args.right, args.size, args.output, args.delay, args.goal,
-                    revisit=args.revisit)
+            entry = None
+            if args.entry is not None:
+                path = args.entry.absolute()
+                check(args.single and (ROOT / ".local") in path.parents and path.suffix == ".json",
+                      "단일 창과 .local/ 아래의 준비 기록을 사용하세요.")
+                entry = json.loads(read(path))
+                check(type(entry) is dict, "출발 장면과 경로가 필요합니다.")
+            prepare(args.pair, args.left, args.right, args.size, None if args.single else args.output,
+                    args.delay, args.goal, revisit=args.revisit, entry=entry)
         elif args.op == "compare":
             print(json.dumps(compare(args.pair, args.left, args.right), ensure_ascii=False))
         elif args.op == "prefer":

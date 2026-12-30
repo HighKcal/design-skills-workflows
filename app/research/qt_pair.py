@@ -1,4 +1,4 @@
-"""Two visible Qt Quick windows. Keep pixels on the display separate from editor state."""
+"""Drive one Qt Quick window, optionally observing its separate output."""
 from contextlib import contextmanager
 import hashlib
 import os
@@ -129,15 +129,15 @@ class Windows(QObject):
     """Remember an extra top-level surface even if it disappeared before sampling."""
     def __init__(self, editor, output):
         super().__init__()
-        self.windows = (editor, output)
+        self.observed = (editor,) if output is None else (editor, output)
         self.problem = None
 
     def eventFilter(self, obj, event):
         kind = event.type()
         if kind in (QEvent.Show, QEvent.Expose, QEvent.Hide) and isinstance(obj, QWindow):
-            if obj not in self.windows and kind != QEvent.Hide:
+            if obj not in self.observed and kind != QEvent.Hide:
                 self.problem = "Unexpected extra window during observation"
-            if obj in self.windows and kind == QEvent.Hide:
+            if obj in self.observed and kind == QEvent.Hide:
                 self.problem = "One of the observed windows was hidden"
         return False
 
@@ -145,21 +145,23 @@ class Windows(QObject):
 class Pair:
     def __init__(self, editor, output, observe):
         self.editor, self.output = editor, output
-        self.fixed = output.size()
+        self.fixed = output.size() if output is not None else None
         self.x11 = QGuiApplication.platformName() == "xcb"
         self.symbols = desktop("xmodmap", "-pk") if self.x11 else None
-        self.watch = Frames(output) if observe else None
+        self.watch = Frames(output) if observe and output is not None else None
         self.windows = Windows(editor, output)
 
     def check_views(self):
-        check(exposed(self.editor) and exposed(self.output), "Expected two exposed windows")
+        windows = self.windows.observed
+        check(all(exposed(w) for w in windows), "Expected exposed windows")
         check(not self.windows.problem, self.windows.problem)
-        check(self.output.size() == self.fixed, "Output window changed size")
-        check(all(w in (self.editor, self.output) or not exposed(w)
+        check(all(w in windows or not exposed(w)
                   for w in QGuiApplication.topLevelWindows()), "Unexpected extra window")
-        check(not self.editor.geometry().intersects(self.output.geometry()), "Overlapping windows")
+        if self.output is not None:
+            check(self.output.size() == self.fixed, "Output window changed size")
+            check(not self.editor.geometry().intersects(self.output.geometry()), "Overlapping windows")
         if self.x11:
-            for win in (self.editor, self.output):
+            for win in windows:
                 check(win.screen().geometry().contains(win.geometry()), "Clipped X11 window")
 
     def check_focus(self):
@@ -234,9 +236,11 @@ class Pair:
 
     def sample(self):
         self.check_views()
-        pictures = [screen(win) for win in (self.editor, self.output)]
-        report = {"focus": QGuiApplication.focusWindow() == self.editor,
-                  "editor": digest(pictures[0]), "output": digest(pictures[1])}
+        pictures = [screen(win) for win in self.windows.observed]
+        report = {"focus": QGuiApplication.focusWindow() == self.editor, "editor": digest(pictures[0])}
+        if self.output is None:
+            return dict(report, frames=[]), pictures, {}
+        report["output"] = digest(pictures[1])
         records, frames = self.watch.take() if self.watch else (None, {})
         report["frames"] = records
         return report, pictures, frames
@@ -247,7 +251,7 @@ def dimensions(win):
 
 
 @contextmanager
-def session(source, editor_size, *, observe=True):
+def session(source, editor_size, *, observe=True, single=False):
     size(editor_size)
     check(os.environ.get("QT_QPA_PLATFORM") == "offscreen" or
           (os.environ.get("QT_QPA_PLATFORM") == "xcb" and virtual()), "Use the research launcher")
@@ -263,17 +267,21 @@ def session(source, editor_size, *, observe=True):
         root.resize(*editor_size)
         wait(160)
         other = [w for w in app.topLevelWindows() if w != root and exposed(w)]
-        check(len(other) == 1 and isinstance(other[0], QQuickWindow), "Expected one output window")
-        audience = other[0]
         root.setPosition(24, 24)
-        audience.setPosition(24, 1140)
+        if single:
+            check(not other, "Expected a single window")
+            audience = None
+        else:
+            check(len(other) == 1 and isinstance(other[0], QQuickWindow), "Expected one output window")
+            audience = other[0]
+            audience.setPosition(24, 1140)
         root.requestActivate()
         if app.platformName() == "xcb":
             desktop("xdotool", "windowfocus", "--sync", root.winId())
             desktop("xdotool", "mousemove", 2280, 2280)
         wait(220)
         check(dimensions(root) == editor_size, "Unexpected editor dimensions")
-        for win in (root, audience):
+        for win in (root, *other):
             check(win.rendererInterface().graphicsApi() == QSGRendererInterface.Software,
                   "Expected Qt Quick software rendering")
         pair = Pair(root, audience, observe)
@@ -285,7 +293,7 @@ def session(source, editor_size, *, observe=True):
             app.removeEventFilter(pair.windows)
         if pair and pair.watch:
             pair.watch.stop()
-        if pair:
+        if pair and pair.output is not None:
             pair.output.hide()
         root.hide()
         engine.deleteLater()

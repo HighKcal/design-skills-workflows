@@ -103,7 +103,7 @@ bash research/env.sh qt -m research.quick tests/fixtures/Counter.qml --size 360 
 - 0003에서 팝업이 열린 채로 Python의 `childItems()`를 순회하면 검사기가 비정상 종료되는 경우가 있었다. [Overlay](https://doc.qt.io/qt-6/qml-qtquick-controls-overlay.html#details)가 있는 창 전체를 기준으로 Qt 엔진 안에서 읽고, [장면 좌표로 변환한 사각형](https://doc.qt.io/qt-6/qml-qtquick-item.html#mapToItem-method)과 표시 정보만 가져온다. 창 안에 열리는 팝업을 확인한 방법이다. 별도 창, 캔버스에 그린 글자, 클리핑과 가림은 포함하지 않는다. `tests/fixtures/Overlay.qml`은 세 크기 전환에서 팝업 항목·초점·닫힘을 점검한다.
 - Qt [ListView의 delegate 생명주기와 forceLayout](https://doc.qt.io/qt-6/qml-qtquick-listview.html#avoid-storing-state-in-delegates)을 참고한다. 스크롤 뒤 사라질 수 있는 자식 표시는 재진입할 때 다시 읽는다. 모델 변경과 화면 갱신 사이에 프레임 차이가 날 수 있다.
 - Qt 전용 시험은 기본 Python 탐색 시험과 분리한다. 실제 Linux 그래픽 세션이 있다면 `bash research/env.sh qt-window 경로/Main.qml`로 실행할 수 있다. 여기서 검증한 범위는 offscreen 창의 합성 입력과 소프트웨어 픽셀이다. 실제 터치·모바일 OS·입력기·보조기기·화면 밀도와 물리적 길이는 별도 검증이 필요하다.
-- [두 창에서 무엇을 보았는가](qt-windows.md)는 별도 관객 창을 둔 경우다. 창이 잠깐 가려지거나 중간 장을 놓친 경우, 합성 한글 조합, 전용 Xvfb 키 입력과 offscreen을 대조한다. [두 창 익명 검토](qt-play.md)에서는 검토자가 직접 다음 조작을 정한다.
+- [두 창에서 무엇을 보았는가](qt-windows.md)는 별도 관객 창을 둔 경우다. 창이 잠깐 가려지거나 중간 장을 놓친 경우, 합성 한글 조합, 전용 Xvfb 키 입력과 offscreen을 대조한다. [Qt 익명 검토](qt-play.md)에서는 한 창 또는 두 창을 읽고 직접 다음 조작을 정한다. 처음 연 상태와 앞선 일을 끝낸 뒤 인계받은 상태에서 출발할 수 있다.
 - [한 칸의 도시](han-kan.md)는 두 창에서 정정 전후와 검정 화면 복귀를 대조한 [단일 파일 예시](../examples/han-kan/README.md)다. 관객 창만 잃었을 때의 복구까지 `bash research/env.sh qt -m unittest tests.qt_hankan_test tests.qt_hankan_output_test`로 시험한다.
 
 ## 익명 비교 페이지 실사용 검사

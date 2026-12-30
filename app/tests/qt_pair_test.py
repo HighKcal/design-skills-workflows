@@ -206,6 +206,29 @@ class PairTests(unittest.TestCase):
 
 
 class DisplayTests(unittest.TestCase):
+    def test_single_window_uses_actual_display(self):
+        source = Path("tests/fixtures/Desk.qml")
+        steps = [{"click": [60, 70]}, {"resize": [460, 320]}, {"click": [90, 90]}]
+        with TemporaryDirectory(dir=".local") as folder:
+            screens = []
+            for platform in ("offscreen", "xcb"):
+                dest = Path(folder) / platform
+                record(source, dest, [360, 240], steps, x11=platform == "xcb", delay=120, single=True)
+                rows = [json.loads(r) for r in (dest / "steps.jsonl").read_text().splitlines()]
+                self.assertEqual([r["action"] for r in rows], [None, *steps])
+                self.assertEqual(rows[-1]["size"], [460, 320])
+                self.assertFalse(list(dest.glob("*output.png")))
+                for row in rows:
+                    self.assertEqual(row["platform"], platform)
+                    self.assertIsNone(row["second"])
+                    self.assertNotIn("output", row)
+                    self.assertEqual(row["frames"], [])
+                    self.assertTrue(row["focus"])
+                screens.append([row["editor"] for row in rows])
+                self.assertNotEqual(screens[-1][0], screens[-1][1])
+                self.assertNotEqual(screens[-1][2], screens[-1][3])
+            self.assertEqual(screens[0], screens[1])
+
     def test_offscreen_and_private_xvfb(self):
         actions = [{"key": "F8"}, {"key": "ESC"}, {"key": "CTRL+ENTER"},
                    {"click": [85, 50]}, {"click": [245, 50]}, {"click": [410, 50]},

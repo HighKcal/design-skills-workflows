@@ -1,12 +1,12 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-30 08:25 UTC · `app/` · [일곱 번째 후보](draft/design-app-flows/SKILL.md) `746191d781f15c203ada5a0fb783f5918a70a2931c5f2ccbf90cb613b2b80bc5`. [장날](runs/0013/result.md) `0013 closed / hold`. 두 번째 의뢰 `막간` 준비.
+2026-12-30 08:39 UTC · `app/` · [일곱 번째 후보](draft/design-app-flows/SKILL.md) `746191d781f15c203ada5a0fb783f5918a70a2931c5f2ccbf90cb613b2b80bc5`. [장날](runs/0013/result.md) `0013 closed / hold`. 막간의 한 창 인계 검토 준비.
 
 [0011](runs/0011/result.md)과 [0012](runs/0012/result.md)는 여섯 번째 후보를 비교했고 모두 `closed / hold`다. 기준은 여전히 스킬 미사용이다. 옛 후보는 `runs/0012/frozen/draft`에 보존했다. 원격에서 관객 창 복구 `232e57c`, 햇조각 `1a351b0`, 새 후보와 두 의뢰 계획 `99b3833`까지 확인했다. 실사용자와 자동 호출은 미확인이다.
 
 ## 다음 실행
 
-루트 AGENTS.md, 담당 변경과 두 diff, [지시문 v2.26](App_Design_Workflow.txt)를 확인한다. 작업 디렉터리는 `app/`, 도구는 [환경 안내](research/README.md)를 따른다.
+루트 AGENTS.md, 담당 변경과 두 diff, [지시문 v2.27](App_Design_Workflow.txt)를 확인한다. 작업 디렉터리는 `app/`, 도구는 [환경 안내](research/README.md)를 따른다.
 
 ```bash
 python3 -B lab.py status
@@ -16,10 +16,13 @@ python3 -B -m unittest tests.test_checkpoint
 cat .local/plum-kite/request.md
 ```
 
-- 막간은 아직 회차 미개시다. 먼저 `.local/wild-poem/notes.md` 원문과 단일 창에서의 익명 Qt 조작 검토를 확인한다. 두 주 일정의 예외를 직접 보는 새 의뢰로 일상과 끼어든 일, 첫 예측과 결과 확인을 사전에 분리한 뒤 의뢰를 교체한다. 후보는 두 회차 내내 고정한다.
+- `.local/interval-desk/plan-a.md, plan-b.md, maker.template, cast.json`에 원칙과 독립 배정 준비. 아직 0014 미개시. `brief/request.md`와 `bench/plan.md`가 0013 동결본과 같은지 확인했다. 다음에는 막간 의뢰와 사전 계획으로 교체, `python3 -B lab.py begin` 한 번 실행하고 새 동결본만 배정한다. 일곱째를 바꾸지 않는다.
+- [일정 근거](research/evidence.md#34-다음-약속-찾기와-그-사이에-새-일을-잡기) 원격 `66afba9`. `.local/{wild-poem,cloud-coral,flint-linen,olive-jet}/notes.md`에서 이용자·제품·판정 반례·조작 도구를 독립 검토하고 원문과 합성 사례를 대조했다. [Qt 익명 사용](research/qt-play.md)은 인계용 첫 장면과 직접 입력, 첫 관찰 마감과 최종 답, 다른 좌표에 눌러 같은 장만 본 경우를 구분한다. 이전의 두 창 기록 32개에서 이력 대조 성공. `cm-birch-a, cm-iris-a`는 과제가 없어 제외. 과거 결과를 교체하지 않는다.
+- `.local/interval-desk/canary.py`로 첫 한 번은 진행자가 눌러 준비만 하고 1을 읽은 사람이 2로 만든 뒤 반대 순서도 확인했다. `.local/rejoin-30/`의 `revDesk, revDeskRun, host2, hostFull, qStages, py14a`, Qt 전용 `hostFinal`. Python 196개, Qt 최종 58개 통과. 단일·두 창 검토 12개와 양쪽 표시 환경 확인 2개를 포함한다. `python3 -B .local/interval-desk/probe.py -v`에서 날짜를 바꿔도 네 건, 통화 시작이 겹치는 경계 검산 등 5개 통과.
 
 ## 장날 완료
 
+- 원격 `e9aec34` 확인.
 - [장날](runs/0013/result.md) 6편 × 4환경 × 6경로 144개, 직접 짚은 예측 24점과 조작 24경로 140회 모두 재현. Python 196개와 브라우저 307개 통과. 완료된 마감·납품·검토는 다시 시작하지 않는다. `research/archive.py`로 지문을 확인할 수 있다.
 - 공식 11·22·12·21 순서로 확정 직전 예측은 모두 동률, 일상은 ?BBB, 첫인상은 ?AAA. 도착 뒤 배정은 모두 두 번. 이동을 처음부터 해 본 4명은 나중에 본 안을 골랐다. AI 34명의 서로 다른 역할을 [공개 전 기록](runs/0013/review.md)에 구분했다. [재현 자료](research/market.md)에는 동일 지점과 첫 버튼 안 근처에 다시 손을 대서 다른 품목이 바뀐 경우도 있다. 원본은 고치지 않는다.
 - `.local/market-desk/`에 제작·검토 배정표 `cast.json`, `readers.json`, `maker.template`, `full13-0`~`5`와 `jump/`, `points.json`, `layer.notes.md`를 남겼다. `.local/rejoin-30/`에는 `m13-{f,v,d,r,i}.md`, `coords.py`, `visits.py`, 검산 `vis13, near13, land13012, land13345, repeat13final, py13full, node13full`가 있다. 필요하면 [첫 답 고정](research/firstlook.md) 원격 `821dead`, 실제 순서 대조 `fd3b77b`를 참조한다.

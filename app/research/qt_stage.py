@@ -1,4 +1,4 @@
-"""Record two Qt Quick windows in offscreen software mode or a private Xvfb."""
+"""Record one or two Qt Quick windows in offscreen software mode or a private Xvfb."""
 import argparse
 import json
 import os
@@ -11,7 +11,7 @@ from lab import ROOT, check
 from research.qt_input import size as valid_size, validate
 
 
-def run(source, target, size, actions, observe=True, delay=200):
+def run(source, target, size, actions, observe=True, delay=200, single=False):
     from PySide6.QtCore import qVersion
     from PySide6.QtGui import QGuiApplication
     from research.qt_pair import session, dimensions
@@ -26,18 +26,20 @@ def run(source, target, size, actions, observe=True, delay=200):
             check(image.save(str(target / filename), "PNG"), "Image write failed")
             seen.add(filename)
 
-    with session(source, size, observe=observe) as pair:
+    with session(source, size, observe=observe, single=single) as pair:
+        names = ("editor",) if single else ("editor", "output")
         with (target / "steps.jsonl").open("x") as log:
             for i, action in enumerate([None, *actions]):
                 if i:
                     pair.act(action, delay)
                 report, images, frames = pair.sample()
-                for label, picture in zip(("editor", "output"), images):
+                for label, picture in zip(names, images, strict=True):
                     write(f"{i:02}-{label}.png", picture)
                 for code, image in frames.items():
                     write(f"frame-{code}.png", image)
                 entry = dict(step=i, action=action, platform=QGuiApplication.platformName(),
-                             qt=qVersion(), size=dimensions(pair.editor), second=dimensions(pair.output),
+                             qt=qVersion(), size=dimensions(pair.editor),
+                             second=None if single else dimensions(pair.output),
                              delay=delay, **report)
                 print(json.dumps(entry, ensure_ascii=False), file=log, flush=True)
 
@@ -54,7 +56,7 @@ def private_job():
     run(target=profile / "qt", **job)
 
 
-def record(source, target, size, actions, *, x11=False, observe=True, delay=200):
+def record(source, target, size, actions, *, x11=False, observe=True, delay=200, single=False):
     from research.xdisplay import new_destination, prepare
     from research.compose.run import local
 
@@ -69,12 +71,13 @@ def record(source, target, size, actions, *, x11=False, observe=True, delay=200)
         if op == "resize":
             bounds = arg
     if not x11:
-        run(source, target, size, actions, observe, delay)
+        run(source, target, size, actions, observe, delay, single)
         return
     with TemporaryDirectory(dir=ROOT / ".local") as work:
         job = prepare(work, target, *size, None, 60)
         check(os.access("/usr/bin/xmodmap", os.X_OK), "Expected xmodmap in the virtual display")
-        args = dict(source=str(source), size=size, actions=actions, observe=observe, delay=delay)
+        args = dict(source=str(source), size=size, actions=actions, observe=observe,
+                    delay=delay, single=single)
         (job.profile / "qt.json").write_text(json.dumps(args))
         assets = [ROOT / ".local/qt", ROOT / "lab.py", Path(__file__),
                   ROOT / "research/qt_pair.py", ROOT / "research/qt_input.py",
@@ -97,11 +100,12 @@ def main():
     parser.add_argument("--actions", type=Path)
     parser.add_argument("--delay", type=int, default=200)
     parser.add_argument("--x11", action="store_true")
+    parser.add_argument("--single", action="store_true")
     parser.add_argument("--no-watch", action="store_true")
     args = parser.parse_args()
     actions = json.loads(local(args.actions).read_text()) if args.actions else []
     record(args.source, args.target, args.size, actions, x11=args.x11,
-           observe=not args.no_watch, delay=args.delay)
+           observe=not args.no_watch, delay=args.delay, single=args.single)
     print(args.target / "steps.jsonl")
 
 
