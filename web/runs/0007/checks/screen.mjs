@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict'
 import { spec } from './records.mjs'
 import { connectBags } from './bags.mjs'
-const adapters = { x1: connectBags }
+import { connectBooths } from './booths.mjs'
+const adapters = { x1: connectBags, y1: connectBooths }
 
 export function changes(before, after, reverse = false) {
   assert.notEqual(before, after, 'no change requested')
@@ -34,6 +35,7 @@ export async function connect(page, pair) {
 }
 
 export async function select(ui, finger, from, to, reverse = false) {
+  if (ui.begin) await ui.begin(finger)
   const after = []
   for (const key of changes(from, to, reverse)) {
     const target = ui.control(from, key)

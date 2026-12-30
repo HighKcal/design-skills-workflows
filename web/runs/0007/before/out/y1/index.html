@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102c3c">
+  <link rel="icon" href="data:,">
+  <title>Booth assignments · Heel Tap</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="headphones" viewBox="0 0 24 24">
+      <path d="M3 16v-4a9 9 0 0 1 18 0v4"/>
+      <rect x="3" y="12" width="5" height="9" rx="1.6"/>
+      <rect x="16" y="12" width="5" height="9" rx="1.6"/>
+    </symbol>
+    <symbol id="manual" viewBox="0 0 24 24">
+      <path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1Zm0 0v14"/>
+    </symbol>
+    <symbol id="download" viewBox="0 0 24 24">
+      <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+    </symbol>
+    <symbol id="wave" viewBox="0 0 24 24">
+      <path d="M2 10v4m4-7v10m4-14v18m4-14v10m4-12v14m4-9v4"/>
+    </symbol>
+    <symbol id="cross" viewBox="0 0 24 24">
+      <path d="M5 5l14 14M19 5 5 19"/>
+    </symbol>
+
+    <!-- Two spot-colour cuts of the docks. The steps and the low waterline meet on each card. -->
+    <symbol id="ferry" viewBox="0 0 300 180">
+      <g stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none">
+        <circle cx="230" cy="71" r="54" fill="#fff5d7" stroke="none"/>
+        <path d="M41 52q8-3 13 4 0-9 11-12m-3 22q7-3 12 2 1-6 8-9m-3-28q11-4 16 3 1-8 11-11"/>
+        <path d="M195 27h36m7 0h9m-46 7h15m35 14h33m-70 9h60m6 0h10" stroke-width="1.6"/>
+        <path d="M7 128h292M23 138h145m-149 7h18m9 0h52m-93 12h58m18 1h89M62 166h52m-78 7h23m60 0h104" stroke-width="2"/>
+        <path d="M47 119h210l-17 24H84q-23 0-37-24Z" fill="currentColor"/>
+        <path d="M42 111h213v14H55Z" fill="#fff5d7"/>
+        <path d="M51 114h129m9 0h41" stroke-width="1.8"/>
+        <path d="M70 111V89h158v22M80 90V74h76v16" fill="#fff5d7"/>
+        <path d="M86 78h12v7H86zm21 0h12v7h-12zm21 0h12v7h-12zM77 96h13v8H77zm23 0h13v8h-13zm23 0h13v8h-13zm23 0h13v8h-13zm23 0h13v8h-13zm23 0h13v8h-13z" fill="currentColor" stroke="none"/>
+        <path d="M73 73h89m-99 16h172" stroke-width="4.5"/>
+        <path d="M167 87V55h28v32" fill="#ffab36"/>
+        <path d="M165 54h32v9h-32z" fill="currentColor"/>
+        <path d="M167 71h28v7h-28z" fill="#fff5d7"/>
+        <path d="M116 72V29m-7 24h15m-8-14L91 71m25-26 31 26M72 89l-18 22m-4 0v-8" stroke-width="2"/>
+        <path d="M116 29q10 4 22 0v11q-12 4-22 0Z" fill="currentColor"/>
+        <path d="M68 131h111m7 0h25" stroke="#fff5d7" stroke-width="2"/>
+        <g fill="#fff5d7" stroke="none">
+          <circle cx="100" cy="137" r="2.2"/><circle cx="110" cy="137" r="2.2"/>
+          <circle cx="120" cy="137" r="2.2"/><circle cx="130" cy="137" r="2.2"/>
+        </g>
+        <path d="M25 149q9-5 18 0t18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0" stroke-width="3.2"/>
+        <path d="M267 96V81h-5a5 5 0 0 1 0-10h22a5 5 0 0 1 0 10h-5v15" fill="currentColor"/>
+        <path d="M263 87q-30 5-38 26m48-20q-23 1-32 29" stroke-width="4"/>
+        <path d="M305 94h-59v16h-22v16h-22v16h-22v16h-22v16h-22v10h169Z" fill="currentColor"/>
+        <path d="M248 96h52m-74 16h47m-70 16h58m-78 16h55m-77 16h62m-84 16h58" stroke="#fff5d7" stroke-width="2.6"/>
+        <path d="M267 104h6m8 17h12m-44 15h24m-40 17h15m-44 16h18m45-5h12" stroke="#ffca62" stroke-width="1.8"/>
+      </g>
+    </symbol>
+    <symbol id="yard" viewBox="0 0 300 180">
+      <g stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none">
+        <circle cx="205" cy="70" r="55" fill="#edf8ed" stroke="none"/>
+        <path d="M38 48h52m7 0h15m-44-7h61m15-12h36m-25 8h14m48 12h54m-12-8h25" stroke-width="1.6"/>
+        <path d="M36 70q8-4 14 3 1-9 11-10m-3 22q6-5 13 0 0-6 7-9"/>
+        <path d="M102 114 106 28h18l4 86Z" fill="#83d8d1"/>
+        <path d="M103 29h24v7h-24zm-1 39h26v6h-26z" fill="currentColor"/>
+        <path d="M106 47h18v10h-18z" fill="#edf8ed"/>
+        <path d="M158 110l3-73h19l4 73z" fill="currentColor"/>
+        <path d="M158 39h24v6h-24Zm4 14h17v8h-17Z" fill="#edf8ed"/>
+        <path d="M2 143h298m-274 8h70m6 0h12M9 167h43m37 3h85M47 176h53m71-19h109" stroke-width="2"/>
+        <path d="M74 142V98l50-28v25l50-28v25l50-28v78Z" fill="#edf8ed"/>
+        <path d="M70 98l54-30v26l50-29v26l51-29 79 30" stroke-width="4.5"/>
+        <path d="m225 64 79 29v49h-79Z" fill="currentColor"/>
+        <path d="M75 101h150m-148 4h147m-104 0v35m52-35v35" stroke-width="2"/>
+        <path d="M85 140v-18a12 12 0 0 1 24 0v18zm50 0v-18a12 12 0 0 1 24 0v18zm50 0v-18a12 12 0 0 1 24 0v18z" fill="currentColor"/>
+        <path d="M97 111v28m-12-16h24m38-12v28m-12-16h24m38-12v28m-12-16h24" stroke="#83d8d1" stroke-width="2"/>
+        <path d="m90 95 27-15v15zm48-1 29-16v16zm50 0 29-19v19z" fill="#83d8d1" stroke-width="2"/>
+        <path d="M251 91h9v11q0 4 5 8t4 12v9h-27v-11q0-7 5-10t4-8Z" fill="#83d8d1" stroke="#83d8d1"/>
+        <path d="M250 87h11" stroke="#83d8d1" stroke-width="4"/>
+        <path d="M245 118h21v8h-21z" fill="#edf8ed" stroke="none"/>
+        <path d="M283 100h17m-23 6h12m-53-23h8m34 47h6" stroke="#83d8d1" stroke-width="1.8"/>
+        <path d="M53 144h250v9H53Z" fill="currentColor"/>
+        <path d="M64 152v9m30-9v8m36-8v18m70-18v15m9-15 16 15" stroke-width="4"/>
+        <path d="M30 159q7-4 14 0t14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0"/>
+        <path d="M164 182v-21q0-6 6-10t5-12v-6h9v8q0 7 5 10t6 10v21zm41 0v-34q0-9 7-15t7-14V94h11v23q0 10 7 16t7 15v34Zm50 0v-14q0-8 6-13t6-13v-14h11v15q0 7 6 12t6 13v14z" fill="currentColor" stroke="#edf8ed" stroke-width="5" paint-order="stroke fill"/>
+        <path d="M173 133h13m31-38h15m33 33h15" stroke="#edf8ed" stroke-width="8"/>
+        <path d="M173 133h13m31-38h15m33 33h15" stroke-width="4"/>
+        <path d="M171 164q0-6 5-9m36-4q-1-9 7-15m5-12v-19m39 66q0-9 5-12" stroke="#83d8d1"/>
+        <path d="M210 158h29v16h-29z" fill="#edf8ed" stroke="none"/>
+        <path d="M215 163h18m-15 6h12" stroke-width="1.8"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <header class="masthead">
+    <div class="wrap top-row">
+      <div class="brand">
+        <svg viewBox="0 0 44 40" fill="none" aria-hidden="true">
+          <path d="M5 28V19a17 17 0 0 1 34 0v9" stroke="currentColor" stroke-width="4.6"/>
+          <path d="M3 19h8v17H6a5 5 0 0 1-5-5V21a2 2 0 0 1 2-2Zm38 0h-8v17h5a5 5 0 0 0 5-5V21a2 2 0 0 0-2-2Z" fill="currentColor"/>
+          <path d="M16 22v10m6-16v22m6-18v14" stroke="currentColor" stroke-width="3.2"/>
+        </svg>
+        <span>Heel Tap</span>
+      </div>
+      <span class="location">Old Docks</span>
+      <button type="button" id="open-guide" aria-haspopup="dialog" aria-controls="guide">
+        <svg class="icon" aria-hidden="true"><use href="#manual"/></svg>
+        Listening instructions
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="in-use" aria-labelledby="page-title">
+      <div class="intro">
+        <div>
+          <h1 id="page-title" tabindex="-1">Booth assignments</h1>
+          <div class="shift">
+            <span class="live">In use</span>
+            <span>14 June · 17:30 return</span>
+            <span>24 headsets</span>
+          </div>
+        </div>
+        <a id="sheet" class="primary" download="Heel-Tap-14-June-1730.txt">
+          <svg class="icon" aria-hidden="true"><use href="#download"/></svg>
+          Download current sheet <span class="format">TXT</span>
+        </a>
+      </div>
+      <div id="assignments"></div>
+      <template id="ticket">
+        <article class="ticket">
+          <div class="print">
+            <svg class="scene" viewBox="0 0 300 180" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use/></svg>
+            <h2></h2>
+            <div class="walk"></div>
+            <p><svg class="icon" aria-hidden="true"><use href="#wave"/></svg><span class="sr-only">Opening sound</span><span class="cue"></span></p>
+          </div>
+          <div class="inventory">
+            <div class="trays">Trays <span></span></div>
+            <div class="total"><svg class="icon" aria-hidden="true"><use href="#headphones"/></svg><span></span></div>
+          </div>
+        </article>
+      </template>
+    </section>
+
+    <section class="editor" aria-labelledby="edit-title">
+      <div class="choices">
+        <h2 id="edit-title">Edit assignments</h2>
+        <p>Booth B gets the other player and the remaining trays.</p>
+        <form id="settings" autocomplete="off">
+          <div class="setting" role="radiogroup" aria-labelledby="player-label">
+            <div id="player-label">Player for Booth A</div>
+            <div class="options">
+              <label><input type="radio" name="player" value="salt" checked><span>Salt Steps</span></label>
+              <label><input type="radio" name="player" value="glass"><span>Glass Yard</span></label>
+            </div>
+          </div>
+          <div class="setting" role="radiogroup" aria-labelledby="tray-label">
+            <div id="tray-label">Last tray for Booth A</div>
+            <div class="options">
+              <label><input type="radio" name="last" value="1"><span>H1</span></label>
+              <label><input type="radio" name="last" value="2" checked><span>H2</span></label>
+              <label><input type="radio" name="last" value="3"><span>H3</span></label>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="review">
+        <div class="preview-heading">
+          <h2>Preview</h2>
+          <span id="state">Matches current sheet</span>
+        </div>
+        <table aria-label="Preview of both assignments">
+          <thead>
+            <tr>
+              <th><span class="sr-only">Booth</span></th>
+              <th><span class="sr-only">Player</span></th>
+              <th><span class="sr-only">Trays</span></th>
+              <th><span class="sr-only">Headsets</span></th>
+            </tr>
+          </thead>
+          <tbody id="preview"></tbody>
+        </table>
+        <div class="actions">
+          <button type="button" id="cancel" disabled>Cancel</button>
+          <button type="button" id="apply" class="primary" disabled>Apply changes</button>
+        </div>
+      </div>
+    </section>
+    <div role="status" id="announcement" class="sr-only"></div>
+    <p class="footnote">Reloading this page restores the starting assignments.</p>
+  </main>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="guide-heading">
+      <h2 id="guide-title">Listening instructions</h2>
+      <button id="close-guide" type="button" aria-label="Close instructions" autofocus>
+        <svg class="icon" aria-hidden="true"><use href="#cross"/></svg>
+      </button>
+    </div>
+    <p>Identify each player by the first sound you hear.</p>
+    <dl id="sounds"></dl>
+    <p id="reminder">Check every headset. If the opening sound is wrong, stop and call Jo.</p>
+  </dialog>
+</body>
+</html>

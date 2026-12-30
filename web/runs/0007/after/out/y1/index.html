@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Headset return · Heel Tap</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <svg class="library" width="0" height="0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="logo" viewBox="0 0 48 48">
+        <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M4 30v-7a20 20 0 0 1 40 0v7" stroke="currentColor" stroke-width="4"/>
+          <path d="M5 27v9m38-9v9" stroke="currentColor" stroke-width="9"/>
+          <path d="M15 28v7m6-14v20m6-16v13m6-10v7" stroke="#ffbc48" stroke-width="3.5"/>
+        </g>
+      </symbol>
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M12 6c-3-2-6-2.5-10-2v14c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2v14"/>
+      </symbol>
+      <symbol id="clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/>
+      </symbol>
+      <symbol id="calendar" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="2"/>
+        <path d="M3 10h18M7 2v6m10-6v6"/>
+      </symbol>
+      <symbol id="wave" viewBox="0 0 26 24">
+        <path d="M1.5 10v4m4-8v12m4-15v18m4-12v6m4-9v12m4-9v6m3-4v2" stroke-width="2.3"/>
+      </symbol>
+      <symbol id="pencil" viewBox="0 0 24 24">
+        <path d="M3 21l1-6L16.5 2.5a1.6 1.6 0 0 1 2.5 0L21.5 5a1.6 1.6 0 0 1 0 2.5L9 20zM14 5l5 5"/>
+      </symbol>
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 2v13M6 9l6 6 6-6M3 15v5q0 1 1 1h16q1 0 1-1v-5"/>
+      </symbol>
+      <symbol id="tick" viewBox="0 0 24 24"><path d="M3 12l6 6L21 5"/></symbol>
+      <symbol id="bell" viewBox="0 0 32 32">
+        <path d="M14 7a2.5 2.5 0 1 1 4 0M7 22c3-3 3-7 3-9a6 6 0 0 1 12 0c0 2 0 6 3 9v1H7zM13 26a3 3 0 0 0 6 0M3 14a13 13 0 0 1 4-9m22 9a13 13 0 0 0-4-9"/>
+      </symbol>
+      <symbol id="bottle" viewBox="0 0 32 32">
+        <g transform="rotate(34 16 16)">
+          <path d="M13 4V2h6v2l-1 1v5c0 3 4 3 4 8v10q0 2-3 2h-6q-3 0-3-2V18c0-5 4-5 4-8V5zM11 18h10m-10 7h10"/>
+        </g>
+      </symbol>
+
+      <!-- Two ink plates, printed onto the player colours. -->
+      <pattern id="hatch" patternUnits="userSpaceOnUse" width="4" height="4">
+        <path d="M-1 1l2-2M0 4l4-4M3 5l2-2" stroke="currentColor" stroke-width="1"/>
+      </pattern>
+      <pattern id="brick" patternUnits="userSpaceOnUse" width="18" height="8">
+        <path d="M0 0h18M0 4h18M9 0v4M0 4v4" stroke="currentColor" stroke-width="1"/>
+      </pattern>
+      <pattern id="panes" patternUnits="userSpaceOnUse" width="9" height="10">
+        <path fill="#fff7da" d="M0 0h9v10H0z"/>
+        <path fill="#67b6ac" d="M0 7l7-7h2v3L2 10H0z"/>
+        <path d="M0 0h9v10H0z" fill="none" stroke="currentColor" stroke-width="2"/>
+      </pattern>
+      <path id="gull" d="M0 1q8-2 13 5 3-7 13-6-8 2-13 10Q10 4 0 1"/>
+      <g id="salt-art" fill="currentColor">
+        <!-- A striped light at the end of the breakwater. -->
+        <circle cx="156" cy="74" r="50" fill="#fff7da"/>
+        <path d="M172 24h44m-12 6h39m-28 5h17M24 90h42M8 96h28M51 84h24" stroke="#fff7da" stroke-width="2"/>
+        <use href="#gull" transform="translate(52 47) rotate(10) scale(1.2)"/>
+        <use href="#gull" transform="translate(91 31) rotate(-9) scale(.7)"/>
+        <use href="#gull" transform="translate(92 56) rotate(-4) scale(.54)"/>
+        <path fill="url(#hatch)" d="M129 135l15-13h18l19-15 22 3 37-22v53H98z"/>
+        <path d="M166 133l8-20h34l13-9 19-1v39h-88z"/>
+        <g stroke="currentColor" stroke-width="2.5">
+          <path fill="#fff7da" d="M184 119l8-65h14l9 65z"/>
+          <path d="M191 67h16l2 14h-20zm-4 31h25l1 12h-27z"/>
+          <path fill="#fff7da" d="M192 50V36h14v14z"/>
+          <path d="M188 36l11-9 11 9zm11-9v-6m-10 33h19l3-4h-25zm9-17v12"/>
+        </g>
+        <path d="M185 42h28v2h-28zm1 2h2v6h-2zm24 0h2v6h-2zm6 60V91l11-8 13 9v20z"/>
+        <path fill="#fff7da" d="M221 95h4v5h-4zm10 0h4v5h-4z"/>
+        <path d="M0 142h240m-226 5h180m-22 6h65m-54 7h30m-12 5h39M9 170h90M0 176h55m20 0h54m-86 6h45m-78 7h52m29-6h57m-30 9h36m-99 4h64m-96 6h67m-52 10h38" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <!-- The Salt Steps ferry. -->
+        <path d="M86 103V70m-7 9h14m-7 5l-44 53m45-53l72 54" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M86 71l-16 4 16 2zm30 45l3-24h12l-3 24z"/>
+        <path d="M120 98h10" stroke="#fff7da" stroke-width="3"/>
+        <path d="M121 89c3-5 9-4 15-7s12-2 20-8c0 8-6 9-12 10s-13 5-23 5z" fill="url(#hatch)"/>
+        <path d="M50 139v-20h17v-17h34v17h43l4 20z" fill="#fff7da" stroke="currentColor" stroke-width="3.5"/>
+        <path d="M62 99h44v5H62zm10 9h5v6h-5zm9 0h5v6h-5zm9 0h5v6h-5zM45 117h105v4H45z"/>
+        <path d="M57 129h85" stroke="currentColor" stroke-width="6" stroke-dasharray="7 5"/>
+        <path d="M23 132l68 6h82l-12 23H52q-15-7-29-29z"/>
+        <path d="M38 142l46 5h83m-116 7h67" stroke="#fff7da" stroke-width="2.4"/>
+        <path d="M25 163h147l-17 5H86z"/>
+        <path fill="#fff7da" d="M0 166l30-4 17 3 29-2 17 4H0zm81 5l38-3 44 2-21 4z"/>
+        <!-- Mooring post and stone stair treads. -->
+        <path d="M74 220v-11h26v-12h27v-12h27v-12h27v-12h59v59z"/>
+        <path d="M182 163h58m-85 12h85m-112 12h87m-114 12h84m-110 12h74" stroke="#fff7da" stroke-width="2.5"/>
+        <path d="M201 161l2-15-7-4v-6q10-9 26 0v6l-7 4 3 15z"/>
+        <path d="M197 139q6-5 16-4m-8 11-2 10" stroke="#fff7da" fill="none" stroke-width="2"/>
+        <path d="M210 149q21 7 37-24" fill="none" stroke="currentColor" stroke-width="4"/>
+      </g>
+
+      <g id="glass-art" fill="currentColor">
+        <!-- The old glassworks, with pitched window walls and brick kilns. -->
+        <circle cx="125" cy="82" r="54" fill="#fff7da"/>
+        <use href="#gull" transform="translate(21 56) rotate(-8) scale(.88)"/>
+        <use href="#gull" transform="translate(54 36) rotate(-5) scale(.56)"/>
+        <path d="M18 74h68M0 81h52m19-12h29M188 51h42m-13-6h23" stroke="#fff7da" stroke-width="2"/>
+        <path fill="url(#hatch)" d="M60 133v-20l19-6v-8l12 1 4-38h4l2 38h9l5-27h5l4 26h60v36z"/>
+        <path d="M162 109l4-84h12l5 84zm34 6l4-56h10l4 56z"/>
+        <path d="M163 26h18v5h-18zm34 31h16v5h-16z"/>
+        <path d="M166 36h12m-13 6h14m20 25h12" stroke="#fff7da" stroke-width="2.5"/>
+        <path fill="url(#hatch)" d="M175 21c2-12 14-6 24-13s28 1 41-8q-4 12-30 15t-35 6zM207 54q0-9 16-12l17-5v8z"/>
+        <path d="M54 144L55 86 172 52v3L59 90v54zM63 88l65 44H59v-3h59L59 89z"/>
+        <path d="M40 97l19-12 18 5-6 10H40zm18-16h6v55h-6zm9 19h5v34h-5z"/>
+        <path d="M77 82v21m-13 7h25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path fill="url(#brick)" d="M92 140v-31l35-26 33 19 40-34 40 30v50z"/>
+        <path d="M88 109l39-31 31 22 42-36 40 32v9l-40-33-41 35-32-22-39 31z"/>
+        <path d="M94 109v36h146v-45l-40-28-42 34-31-22z" fill="#60b4aa"/>
+        <path d="M95 110v35m62-39v39m-59-36h56m9-6h77" fill="none" stroke="currentColor" stroke-width="4"/>
+        <path fill="url(#panes)" stroke="currentColor" stroke-width="3" d="M103 114h45v27h-45zm63-6h65v33h-65zm11-10l23-18 21 18z"/>
+        <path d="M117 106l10-11 10 11zM0 144h240v10H0zm12 13h202v2H12zm-6 5h88v2H6zm12 3h18v5H18zm43 0h13v7H61zm152-3h20v12h-20z"/>
+        <path d="M0 176h55m-44 6h69m-39 5h27m88-21h30m-34 12h56m-20 6h52M0 191h240" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path fill="url(#hatch)" d="M42 199h198v21H21z"/>
+        <path d="M14 196h226v3H14zm41 13h185v2H55zm79 8h106v3H134z"/>
+        <!-- A bottle rolling towards the water. -->
+        <ellipse cx="138" cy="199" rx="72" ry="5"/>
+        <g transform="translate(102 180) rotate(-15)" stroke="currentColor" stroke-linejoin="round">
+          <path d="M-32-7h6l4 2h25c9 0 11-14 26-14h59q6 0 6 6v26q0 6-6 6H29C14 19 12 5 3 5h-25l-4 2h-6z" fill="#fff7da" stroke-width="5"/>
+          <path d="M-24-2H4c12 0 16-12 25-12h59v28H29c-12 0-16-12-25-12h-28z" stroke="none"/>
+          <path d="M43-16h32v32H43z" fill="#83d3c5" stroke="none"/>
+          <path d="M23-8q4-4 14-3m43 0h4M-17-2H0" fill="none" stroke="#fff7da" stroke-width="2.5"/>
+          <path d="M53-9v18m5-15V6m5-9v6" fill="none" stroke-width="2.5"/>
+        </g>
+        <path d="M54 181H27m40 6H49m147-44q9 2 10 13m-3-21q11 5 12 17" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      </g>
+    </defs>
+  </svg>
+
+  <header class="masthead">
+    <div class="wrap">
+      <div class="identity">
+        <svg aria-hidden="true"><use href="#logo"/></svg>
+        Heel Tap
+        <span class="tagline">Old Docks Audio Walks</span>
+      </div>
+      <button id="instructions" type="button" aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="#book"/></svg>
+        Listening instructions
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="heading">
+      <h1>Headset return</h1>
+      <div class="when">
+        <span><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>14 June</span>
+        <span><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>17:30</span>
+      </div>
+    </div>
+
+    <section id="board" aria-labelledby="in-use">
+      <div class="summary">
+        <h2 id="in-use"><span class="signal"></span>Assignments in use</h2>
+        <p><strong>24 headsets</strong> <span>·</span> 6 per tray</p>
+      </div>
+      <div class="tickets">
+        <article class="ticket">
+          <div class="print">
+            <svg class="scene" viewBox="0 0 240 220" aria-hidden="true"><use/></svg>
+            <h3>Booth A</h3>
+            <p class="name"></p>
+            <p class="cue"><svg class="icon" aria-hidden="true"><use href="#wave"/></svg><span class="sr">Opening sound</span><span class="sound"></span></p>
+          </div>
+          <div class="stub">
+            <div>Trays<div class="trays"></div></div>
+            <div>Headsets<div class="count"></div></div>
+          </div>
+        </article>
+        <article class="ticket">
+          <div class="print">
+            <svg class="scene" viewBox="0 0 240 220" aria-hidden="true"><use/></svg>
+            <h3>Booth B</h3>
+            <p class="name"></p>
+            <p class="cue"><svg class="icon" aria-hidden="true"><use href="#wave"/></svg><span class="sr">Opening sound</span><span class="sound"></span></p>
+          </div>
+          <div class="stub">
+            <div>Trays<div class="trays"></div></div>
+            <div>Headsets<div class="count"></div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="editor" aria-label="Change the assignments" hidden>
+      <div class="choices">
+        <fieldset>
+          <legend>Player for Booth A</legend>
+          <p>Booth B gets the other player.</p>
+          <div class="radios">
+            <label class="salt"><input type="radio" name="player" value="salt">
+              <svg class="icon" aria-hidden="true"><use href="#bell"/></svg>Salt Steps</label>
+            <label class="glass"><input type="radio" name="player" value="glass">
+              <svg class="icon" aria-hidden="true"><use href="#bottle"/></svg>Glass Yard</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Last tray for Booth A</legend>
+          <p>A starts at H1. B takes the rest through H4.</p>
+          <div class="radios split">
+            <label><input type="radio" name="last" value="1">H1</label>
+            <label><input type="radio" name="last" value="2">H2</label>
+            <label><input type="radio" name="last" value="3">H3</label>
+          </div>
+        </fieldset>
+      </div>
+      <table>
+        <caption class="sr">Current and proposed assignments for 24 headsets, 6 per tray</caption>
+        <thead>
+          <tr>
+            <th scope="col">Booth</th>
+            <th scope="col"><span class="signal"></span>In use</th>
+            <th scope="col">After applying</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">A</th><td></td><td></td></tr>
+          <tr><th scope="row">B</th><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="actions">
+      <a id="sheet" class="button" download="Heel-Tap-14-June-1730.txt">
+        <svg class="icon" aria-hidden="true"><use href="#download"/></svg>
+        <span>Download <span id="current" hidden>in-use </span>sheet</span>
+        <span class="filetype">TXT</span>
+      </a>
+      <button id="edit" type="button" class="primary">
+        <svg class="icon" aria-hidden="true"><use href="#pencil"/></svg>
+        Edit assignments
+      </button>
+      <div class="decide" hidden>
+        <button id="cancel" type="button">Cancel</button>
+        <button id="apply" type="button" class="primary">
+          <svg class="icon" aria-hidden="true"><use href="#tick"/></svg>
+          Apply changes
+        </button>
+      </div>
+    </div>
+    <p role="status" class="sr"></p>
+  </main>
+
+  <dialog aria-labelledby="instructions-title">
+    <h2 id="instructions-title">Listening instructions</h2>
+    <p>Start each player at the beginning. Listen for the first sound to identify the walk.</p>
+    <dl>
+      <div class="salt">
+        <dt><svg class="icon" aria-hidden="true"><use href="#bell"/></svg>Salt Steps</dt>
+        <dd>two ferry bells</dd>
+      </div>
+      <div class="glass">
+        <dt><svg class="icon" aria-hidden="true"><use href="#bottle"/></svg>Glass Yard</dt>
+        <dd>a bottle rolling</dd>
+      </div>
+    </dl>
+    <p class="reminder">Check every headset. If the opening sound is wrong, stop and call Jo.</p>
+    <button class="primary" id="close" type="button" autofocus>Close</button>
+  </dialog>
+</body>
+</html>

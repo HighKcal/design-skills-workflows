@@ -8,6 +8,7 @@ import { setTimeout as wait } from 'node:timers/promises'
 import { pairs, masks, sides, source, scratch, writeJSON } from './records.mjs'
 import { connect, select } from './screen.mjs'
 import { focused, sample } from './focus.mjs'
+import { withinDialog } from './dialog.mjs'
 
 async function turn(browser, pair, side, viewport, close, base) {
   const name = [pair, side, viewport.width, close].join('-')
@@ -28,8 +29,11 @@ async function turn(browser, pair, side, viewport, close, base) {
     await wait(260)
     await settle(p)
     await shot('wide')
-    if (close === 'press') await hand.click(ui.close)
-    else await p.keyboard.press('Escape')
+    const dialog = close === 'press' ? await withinDialog(ui.close, hand) : { start: await aim(ui.close) }
+    if (close === 'press') {
+      if (dialog.move) await shot('scrolled')
+      await hand.click(ui.close)
+    } else await p.keyboard.press('Escape')
     await ui.closed()
     await settle(p)
     const rightAway = await aim(ui.detail)
@@ -55,6 +59,7 @@ async function turn(browser, pair, side, viewport, close, base) {
       point,
       rightAway,
       next,
+      dialog,
       inputs: hand.commands,
       issues
     }
