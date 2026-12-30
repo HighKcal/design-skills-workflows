@@ -25,32 +25,39 @@ async function catalogue(page){
   })
 }
 
-const endRows=[['y','x'],['fenloop','festival']]
+const endRows=[['y','x'],['fenloop','festival'],['booths','bags']]
 const expected={split:[],inside:true,controls:[],overflow:false}
 for(const engine of ['chromium','firefox','webkit']){
-  test(engine+' catalogue fits twelve names on a tall desktop and keeps a readable index',async()=>{
+  test(engine+' catalogue fits fourteen names on a tall desktop and keeps a readable index',async()=>{
     await withBrowser(engine,async browser=>{
       const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce',locale:'ko-KR'})
       await page.goto(home.href+'?case=festival&round=2')
-      for(const [width,height] of [[1440,900],[1280,900],[768,900],[761,740]]){
+      const clipped=[]
+      const tallWidths=[1440,1280,1241,1240,1100,1024,981,980,768,761]
+      for(const [width,height] of [...tallWidths.map(width=>[width,900]),[761,740]]){
         await page.setViewportSize({width,height})
         await settle(page)
-        assert.equal(await page.locator('#case-position').innerText(),'11 / 12')
+        assert.equal(await page.locator('#case-position').innerText(),'11 / 14')
         const rows=await page.locator('#cases').evaluate(list=>{
           const bounds=list.getBoundingClientRect()
           return [...list.children].map(e=>{
             const r=e.getBoundingClientRect()
-            return {full:r.top>=bounds.top-1&&r.bottom<=bounds.bottom+1&&r.bottom<=innerHeight,
+            return {key:e.dataset.id,full:r.top>=bounds.top-1&&r.bottom<=bounds.bottom+1&&r.bottom<=innerHeight,
               height:r.height,overflow:e.scrollWidth>e.clientWidth}
           })
         })
-        assert.equal(rows.length,12)
+        assert.equal(rows.length,14)
         assert.ok(rows.every(r=>r.height>=48&&!r.overflow))
-        if(height===900)assert.ok(rows.every(r=>r.full),engine+' '+width+' '+JSON.stringify(rows))
+        if(height===900){
+          for(const row of rows)if(!row.full)clipped.push({width,key:row.key})
+        }
         assert.deepEqual(await catalogue(page),expected)
       }
-      await page.locator('[data-id="fenloop"]').click()
-      assert.equal(await page.locator('#case-position').innerText(),'12 / 12')
+      assert.deepEqual(clipped,[],engine+' cropped rows at height 900')
+      for(const [key,position] of [['fenloop',12],['bags',13],['booths',14]]){
+        await page.locator('[data-id="'+key+'"]').click()
+        assert.equal(await page.locator('#case-position').innerText(),position+' / 14')
+      }
       await page.close()
     })
   })
@@ -65,24 +72,27 @@ for(const engine of ['chromium','firefox','webkit']){
         return {id:active.dataset.id,y:el.scrollTop,outer:scrollY,
           whole:r.top>=Math.max(0,b.top)-1&&r.bottom<=Math.min(innerHeight,b.bottom)+1}
       })
-      await page.goto(home.href+'?case=festival')
-      await page.locator('[data-id="festival"]').focus()
-      await page.keyboard.press('Tab')
-      const before=await focused()
-      assert.equal(before.id,'fenloop')
-      assert.ok(before.whole)
-      await page.setViewportSize(size)
-      await settle(page)
-      const after=await focused()
-      assert.equal(after.id,'fenloop')
-      assert.ok(after.whole)
-      assert.equal(after.outer,before.outer)
-      await page.keyboard.press('Enter')
-      await settle(page)
-      assert.equal(await page.locator('#name').innerText(),'Fenloop')
-      assert.equal(await page.locator('[data-id="fenloop"]').getAttribute('aria-pressed'),'true')
+      for(const [current,previous,name] of [['fenloop','festival','Fenloop'],['booths','bags','Heel Tap']]){
+        await page.setViewportSize({width:1440,height:900})
+        await page.goto(home.href+'?case='+previous)
+        await page.locator('[data-id="'+previous+'"]').focus()
+        await page.keyboard.press('Tab')
+        const before=await focused()
+        assert.equal(before.id,current)
+        assert.ok(before.whole)
+        await page.setViewportSize(size)
+        await settle(page)
+        const after=await focused()
+        assert.equal(after.id,current)
+        assert.ok(after.whole)
+        assert.equal(after.outer,before.outer)
+        await page.keyboard.press('Enter')
+        await settle(page)
+        assert.equal(await page.locator('#name').innerText(),name)
+        assert.equal(await page.locator('[data-id="'+current+'"]').getAttribute('aria-pressed'),'true')
+      }
       for(const action of ['wheel','End']){
-        const key=action==='wheel'?'fenloop':'cinema'
+        const key=action==='wheel'?'booths':'cinema'
         await page.setViewportSize({width:1280,height:800})
         await page.goto(home.href+'?case='+key+'&via='+action)
         await settle(page)
@@ -106,7 +116,7 @@ for(const engine of ['chromium','firefox','webkit']){
         await page.keyboard.press(action==='End'?'Tab':'Shift+Tab')
         await page.waitForTimeout(500)
         const next=await focused()
-        assert.equal(next.id,action==='End'?'print':'festival')
+        assert.equal(next.id,action==='End'?'print':'bags')
         assert.ok(next.whole)
       }
       await page.close()
@@ -222,9 +232,9 @@ for(const engine of ['chromium','firefox','webkit']){
     await withBrowser(engine,async browser=>{
       const page=await browser.newPage({viewport:{width:320,height:640},reducedMotion:'reduce',locale:'ko-KR'})
       page.setDefaultTimeout(5000)
-      for(const width of [320,360,390,430,431]){
+      for(const [key,name] of [['y','Hushwell Cases'],['booths','Heel Tap']])for(const width of [320,360,390,430,431]){
         await page.setViewportSize({width,height:640})
-        await page.goto(home.href+'?case=y&round=2&from='+width)
+        await page.goto(home.href+'?case='+key+'&round=2&from='+width)
         const link=page.getByRole('link',{name:'검증 기록'})
         assert.ok(await link.isVisible(),engine+' '+width)
         assert.equal(await page.locator('header').evaluate(el=>el.offsetHeight<=76&&el.scrollWidth<=el.clientWidth),true)
@@ -235,15 +245,17 @@ for(const engine of ['chromium','firefox','webkit']){
         assert.equal(new URL(page.url()).hash,'#findings')
         const rect=await page.locator('#decision-title').boundingBox()
         assert.ok(rect.y>=0&&rect.y+rect.height<=640)
-        assert.equal(await page.locator('#trial-context').innerText(),'Hushwell Cases · 두 번째 비교')
+        assert.equal(await page.locator('#trial-context').innerText(),name+' · 두 번째 비교')
         await page.getByRole('button',{name:'다른 실험 선택'}).click()
-        assert.equal(await page.evaluate(()=>document.activeElement.dataset.id),'y')
+        assert.equal(await page.evaluate(()=>document.activeElement.dataset.id),key)
+        const row=await page.locator('#cases [aria-pressed=true]').boundingBox()
+        assert.ok(row.y>=0&&row.y+row.height<=640,engine+' '+key+' '+width+' return row')
         assert.equal(await page.locator('#case-menu').getAttribute('aria-expanded'),'true')
         await page.keyboard.press('Escape')
         assert.equal(await page.evaluate(()=>document.activeElement.id),'case-menu')
         await page.goBack()
         await settle(page)
-        assert.equal(await page.locator('#cases [aria-pressed=true]').getAttribute('data-id'),'y')
+        assert.equal(await page.locator('#cases [aria-pressed=true]').getAttribute('data-id'),key)
         assert.equal(await page.locator('#round').inputValue(),'2')
       }
       await page.close()

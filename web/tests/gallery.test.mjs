@@ -21,13 +21,18 @@ import { watchDownloads } from '../research/downloads.mjs'
 import { connect as plan, select, save } from '../runs/0006/checks/journey.mjs'
 import { targets as plans } from '../runs/0006/checks/plans.mjs'
 
+import { pointer } from '../research/change/approach.mjs'
+import { connect as editing, select as change } from '../runs/0007/checks/screen.mjs'
+import { identify } from '../runs/0007/checks/journey.mjs'
+
 const web=fileURLToPath(new URL('../',import.meta.url))
 const gallery=new URL('../gallery/index.html',import.meta.url)
 const devices=[['desktop',1440,900],['mobile',390,844]]
 const tasks=[
   ['cinema','0001',1],['print','0001',1],['journal','0002',2],['stock','0002',2],
   ['theatre','0003',2],['fair','0003',2],['story','0004',2],['objects','0004',2],
-  ['x','0005',2],['y','0005',2],['festival','0006',2,'x'],['fenloop','0006',2,'y']
+  ['x','0005',2],['y','0005',2],['festival','0006',2,'x'],['fenloop','0006',2,'y'],
+  ['bags','0007',2,'x'],['booths','0007',2,'y']
 ]
 
 async function checkLinks(page) {
@@ -177,6 +182,36 @@ for(const engine of ['chromium','firefox','webkit']){
                         receipts.push((await save(ui,goals[step],files)).receipt.sha256)
                       }
                       assert.notEqual(receipts[0],receipts[1])
+                    } finally { files.close() }
+                  }
+                  if(id==='0007'){
+                    const ui=await editing(real,source+n)
+                    const {initial,current,choice}=ui.task
+                    const finger=pointer(real)
+                    const files=watchDownloads(real)
+                    try {
+                      const receipt=async (expected)=>{
+                        const downloads=await files.during(()=>finger.click(ui.get))
+                        assert.equal(downloads.length,1)
+                        const got=identify(ui,downloads[0])
+                        assert.ok(got.valid)
+                        assert.equal(got.key,expected)
+                      }
+                      await ui.check(initial,initial)
+                      await change(ui,finger,initial,current,true)
+                      await finger.click(ui.apply)
+                      await ui.check(current,current)
+                      await change(ui,finger,current,choice)
+                      await finger.click(ui.detail)
+                      await ui.opened()
+                      await finger.click(ui.close)
+                      await ui.closed()
+                      await ui.check(current,choice)
+                      await receipt(current)
+                      await ui.check(current,choice)
+                      await finger.click(ui.apply)
+                      await receipt(choice)
+                      await ui.check(choice,choice)
                     } finally { files.close() }
                   }
                   await real.close()

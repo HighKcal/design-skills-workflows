@@ -16,6 +16,11 @@ const cases=[
   {key:'y',run:'0005',round:1,start:'',version:0},
   {key:'fenloop',source:'y',run:'0006',round:1,start:'',version:0}
 ]
+for(const [key,source] of [['bags','x'],['booths','y']]){
+  for(const round of [1,2])for(const version of [0,1]){
+    cases.push({key,source,run:'0007',round,start:'',version})
+  }
+}
 for(const engine of ['chromium','firefox','webkit']){
   test(engine+' gallery controls and loaded page agree on return',async()=>{
     await withBrowser(engine,async browser=>{
@@ -39,6 +44,7 @@ for(const engine of ['chromium','firefox','webkit']){
             const get=selector=>document.querySelector(selector)
             return {
               key:get('#cases [aria-pressed=true]').dataset.id,
+              run:get('#series span').textContent,
               round:Number(get('#round').value),
               start:get('#start').hidden?'':get('#start').value,
               version:Number(get('#editions [aria-pressed=true]').value),
@@ -46,7 +52,10 @@ for(const engine of ['chromium','firefox','webkit']){
               direct:get('#open').href,source:get('iframe').src
             }
           })
-          assert.deepEqual(actual,{key,round,start,version,device,direct:expected,source:expected},when+' '+key)
+          assert.deepEqual(actual,{key,run,round,start,version,device,direct:expected,source:expected},when+' '+key+' '+round+' '+version)
+          const name=await page.locator('#cases [aria-pressed=true] strong').innerText()
+          assert.equal(await page.locator('#name').innerText(),name)
+          assert.equal(await page.locator('#trial-context').innerText(),name+' · '+(round===1?'첫':'두')+' 번째 비교')
           const frame=await (await page.locator('iframe').elementHandle()).contentFrame()
           await frame.waitForURL(expected)
           await settle(frame)
