@@ -16,6 +16,14 @@
 
 파일로 연 브라우저의 저장 방식은 환경마다 다를 수 있다. [같은 내용을 쓴 직후와 다시 열었을 때의 차이](research/README.md#파일을-다시-열-때-저장값이-사라질-경우)를 재현했다.
 
+## [새벽 우유](examples/dawn-milk/index.html) · 둘 다 900 mL인데 어떤 팩을 바꿔야 할까
+
+| [여섯 종류 챙기기](examples/dawn-milk/README.md) | [계획만 고치기](examples/dawn-milk/plan.png) | [합계가 같을 때](research/dawn-milk/README.md) |
+| --- | --- | --- |
+| ![금요일 목장 장보기](examples/dawn-milk/list.png) | ![멸균우유는 2팩으로 늘리고 이미 담은 수량은 유지](examples/dawn-milk/plan.png) | ![하나를 덜고 옆의 초록 팩을 하나 더 챙기기](examples/dawn-milk/bag.png) |
+
+여섯 줄에서 한 번씩 **담기**를 누른다. 파란 우유 계획을 한 팩 줄이고 초록 멸균우유 계획을 한 팩 늘린다. **가방 보기**에서 먼저 고칠 두 줄을 찾아본다. [한 줄과 두 열을 비교한 기록](research/dawn-milk/README.md)도 남겼다.
+
 ## [햇조각](examples/haetjogak/index.html) · 같은 고래 두 점 중 어느 쪽을 손볼까
 
 | [고래 세부와 적용할 두 자리](examples/haetjogak/README.md) | [크게 본 북쪽 나비](examples/haetjogak/north.png) | [바뀐 부위를 확인한 뒤 다음 한 점](research/haetjogak.md) |

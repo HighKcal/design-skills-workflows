@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>새벽 우유 · 금요일 장보기</title>
+<style>
+/* Base and focus */
+* { box-sizing:border-box }
+:root {
+  --paper:#fffcf5; --ink:#152e58; --muted:#4b6077; --blue:#184ab1;
+  --pale:#e9f1ff; --line:#d7dfde; --green:#006953; --amber:#8e4600;
+  color-scheme:light; font:500 100%/1.25 "Noto Sans CJK KR",sans-serif;
+  letter-spacing:-.025em; color:var(--ink); background:#dce6ef;
+}
+body,h1,h2,p,ul { margin:0; padding:0 }
+body,dialog {
+  height:100vh; height:100dvh; width:100%; max-width:496px;
+  margin:auto; background:var(--paper);
+}
+body { display:flex; flex-direction:column; container:dairy / inline-size }
+button {
+  font:inherit; letter-spacing:inherit; color:inherit; word-break:keep-all;
+  background:none; border:0; padding:0; cursor:pointer; min-height:46px;
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+button:active:not([aria-disabled=true]) { filter:brightness(.92) }
+button:disabled { opacity:.42; cursor:auto }
+:root:not([data-touch]) :is(button,.scroller):focus { outline:3px solid #bd5325; outline-offset:-3px }
+:root:not([data-touch]) :is(#open,.primary):focus { outline-color:#ffed9b; outline-offset:-5px }
+[data-touch] :is(button,.scroller):focus { outline:none }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+
+/* The farm and the list */
+header {
+  position:relative; isolation:isolate; flex:none; padding:max(.8rem,env(safe-area-inset-top)) 0 14px 6%;
+  height:clamp(min(7rem,32cqi),15dvh,min(8rem,32cqi)); background:var(--paper);
+}
+.farm { width:100%; position:absolute; inset:0; height:100%; z-index:-1 }
+header p { font-size:.9rem; color:#28517c; margin-bottom:1px; font-weight:700 }
+h1 { font-size:clamp(2rem,9cqi,2.375rem); font-weight:1000; letter-spacing:-.072em; color:#133872; line-height:1.18 }
+.categories {
+  display:grid; grid-template-columns:1fr max(46px,2.15rem) max(73px,4.95rem);
+  align-items:center; column-gap:9px; flex:none; margin:0 16px; padding:6px 0 7px;
+  border-bottom:1px solid #becfd4;
+}
+.categories span { font-weight:700; font-size:.83em; text-align:center; color:var(--muted) }
+#group { text-align:left; letter-spacing:0 }
+#group b,#group.restoring { color:var(--blue); font-weight:850 }
+
+main { display:flex; flex:1; min-height:0; overflow:auto; overscroll-behavior:contain }
+ul { width:100%; display:grid; align-self:stretch; grid-auto-rows:1fr; list-style:none; padding:4px 15px 6px }
+li {
+  display:grid; align-items:center; grid-template-columns:1fr auto; gap:9px;
+  padding:5px 1px; position:relative;
+}
+li+li { border-top:1px solid var(--line) }
+.product {
+  display:grid; grid-template-columns:clamp(50px,15vw,66px) 1fr auto;
+  align-items:center; gap:9px; text-align:left; min-height:62px;
+}
+.product-art { width:100%; max-height:74px; display:block; overflow:visible }
+.copy { min-width:0 }
+.title { font-size:clamp(1.08rem,4.65vw,1.25rem); font-weight:850; letter-spacing:-.045em }
+.caption {
+  font-size:.85rem; font-weight:600; color:var(--muted); display:block;
+  margin-top:4px; letter-spacing:-.015em; word-break:keep-all;
+}
+#stock .caption { line-height:1.35; font-variant-numeric:tabular-nums }
+.qty {
+  display:flex; align-items:center; justify-self:end; white-space:nowrap;
+  gap:5px; font-weight:800; font-size:1.04rem;
+}
+.qty svg { width:11px; height:7px }
+.pack {
+  border-radius:24px; background:var(--pale); font-size:.99rem; color:var(--blue); font-weight:800;
+  min-width:max(73px,4.95rem); white-space:nowrap; padding:0 8px;
+}
+.has .pack { color:var(--green); background:#e1f1e7 }
+.has .caption { color:var(--green) }
+.changed .caption,.changed .pack { color:var(--amber) }
+.changed .pack { background:#ffedc5 }
+.restored { background:#e7f3ff; box-shadow:-8px 0 #e7f3ff,8px 0 #e7f3ff }
+.restored::before {
+  position:absolute; content:''; left:-7px; width:4px; top:8%; height:84%;
+  background:var(--blue); border-radius:2px;
+}
+
+/* Persistent controls */
+footer {
+  display:grid; grid-template-columns:4.5rem minmax(0,1fr); gap:10px;
+  padding:8px 16px max(12px,env(safe-area-inset-bottom)); flex:none;
+}
+footer button {
+  background:#1849ad; border-radius:19px; color:white; width:100%; min-height:60px;
+  display:flex; align-items:center; padding:0 15px; gap:7px; font-weight:700;
+}
+footer svg { width:24px; height:24px; flex:none }
+footer .label { font-size:1.08rem; font-weight:800 }
+footer .arrow { width:10px; height:16px }
+footer .summary { font-size:.98rem; margin-left:auto; color:#f1f6ff; letter-spacing:-.018em }
+#undo {
+  flex-direction:column; justify-content:center; padding:5px; gap:2px;
+  background:#e8eff9; color:var(--blue); font-size:.79rem;
+}
+#undo[aria-disabled=true] { background:#f1f2ef; color:#627185; cursor:auto }
+#undo span { white-space:nowrap }
+
+/* Both dialogs keep their actions in view while the centre scrolls */
+dialog { max-height:none; color:inherit; padding:0; border:0 }
+dialog::backdrop { background:rgba(14,37,81,.48) }
+dialog[open] { display:flex; flex-direction:column; overscroll-behavior:contain }
+dialog button { border-radius:20px; color:var(--blue); min-width:58px; font-weight:750 }
+dialog h2 { font-size:1.4rem; letter-spacing:-.04em; word-break:keep-all }
+.actions {
+  display:grid; grid-template-columns:minmax(75px,1fr) auto minmax(75px,1fr);
+  align-items:center; flex:none; padding:max(14px,env(safe-area-inset-top)) 16px 14px;
+  border-bottom:1px solid var(--line);
+}
+.actions>:first-child { justify-self:start }
+.actions>strong,.actions>h2 { font-weight:800; font-size:1.15rem; text-align:center }
+.primary { background:var(--blue); color:white; padding:0 18px; justify-self:end; min-width:79px }
+.scroller {
+  overflow:auto; flex:1; min-height:0; overscroll-behavior:contain;
+  padding:12px 20px max(16px,env(safe-area-inset-bottom));
+}
+#edit .scroller { text-align:center; align-content:safe center }
+.picture {
+  position:relative; isolation:isolate; display:grid; place-items:center;
+  height:clamp(159px,31dvh,276px); margin:1vh 0;
+}
+.picture::before {
+  position:absolute; content:''; height:83%; aspect-ratio:1; z-index:-1;
+  border-radius:50%; background:var(--wash); opacity:.5;
+}
+#art { display:block; width:100%; height:100% }
+#art svg { height:100%; max-height:none; width:100%; position:absolute; inset:0 }
+#detail { font-size:1rem; font-weight:650; color:var(--muted); margin-top:6px }
+.compare {
+  display:grid; grid-template-columns:1fr 1fr; padding:20px 0; border-block:1px solid var(--line);
+  margin:3.5vh auto 16px; font-size:.95rem; color:var(--muted); line-height:1.4;
+}
+.compare>div+div { border-left:1px solid var(--line) }
+.compare strong { display:block; font-size:1.35rem; color:var(--ink); font-weight:800; margin-top:3px }
+#future { color:var(--blue) }
+.adjust {
+  display:flex; gap:8px; align-items:center; justify-content:space-between; flex:none;
+  padding:8px 28px max(12px,env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:white;
+}
+.adjust button { height:55px; width:64px; font-size:1.6rem; background:var(--pale) }
+.adjust button[aria-disabled=true] { color:#63738b; background:#eef1f5; cursor:auto }
+.adjust output { font-size:1.75rem; font-weight:900 }
+#explain { font-size:1rem; margin-top:7px; color:var(--muted); line-height:1.55; word-break:keep-all }
+
+#close { font-weight:800; text-align:left }
+#close span { font-size:1.5rem; line-height:.6 }
+#bag .scroller { padding-top:10px }
+#inside section+section { margin-top:2px; border-top:2px solid var(--line); padding-top:7px }
+#inside h3 { font-size:.95rem; color:var(--muted); margin:8px 0 0; letter-spacing:-.04em }
+#inside h3 span { margin-left:3px; font-size:.96em; font-weight:700 }
+#inside .correct h3 { color:var(--green) }
+#inside .check h3 { color:#984400 }
+#inside .check p { color:var(--amber); font-weight:600; font-size:.86rem; margin-top:4px; word-break:keep-all }
+#inside ul { padding:6px 0 9px }
+#bag li { grid-template-columns:52px minmax(0,1fr) auto; gap:10px; padding-block:8px; font-weight:700 }
+#bag li b { text-align:right }
+#bag b small { display:block; color:var(--amber); font-size:.88rem; font-weight:600; margin-top:2px }
+#bag .missing b { color:var(--muted) }
+#bag .missing svg { opacity:.6 }
+#bag li span { word-break:keep-all }
+#inside small span { display:inline-block }
+
+/* A compact row at normal text size. Larger text can switch to a stacked row below. */
+@media (max-width:349px) {
+  ul { padding:4px 10px }
+  .product { gap:5px; grid-template-columns:43px 1fr auto }
+  .title { font-size:1.04rem }
+  .pack { font-size:.91rem; min-width:68px; padding:0 5px }
+  li { gap:5px }
+  .categories { margin:0 11px; column-gap:5px; grid-template-columns:1fr 46px 68px }
+}
+@media (min-height:461px) and (max-height:670px) {
+  @container dairy (width >= 20rem) {
+    header {
+      height:clamp(5.375rem,15.5dvh,min(6.32rem,32cqi));
+      padding:max(.38rem,env(safe-area-inset-top)) 0 10px 5%;
+    }
+    header p { font-size:.81rem }
+    h1 { font-size:1.68rem }
+    .categories { padding:3px 0 4px }
+    #stock { padding-block:1px }
+    #stock li { padding-block:2px }
+    #stock .product { min-height:53px }
+    #stock .product-art { height:clamp(53px,10.2dvh,65px) }
+    footer { padding-block:6px max(8px,env(safe-area-inset-bottom)) }
+    #open { min-height:54px }
+  }
+}
+@media (min-height:461px) and (max-height:609px) {
+  .picture { height:clamp(68px,calc(100dvh - 400px),155px); margin:3px auto 6px }
+  .compare { padding:12px 0; margin:12px auto }
+}
+@container dairy (width < 21rem) {
+  footer { grid-template-columns:max(62px,4rem) minmax(0,1fr); gap:6px; padding-inline:10px }
+  #open { gap:5px; padding-inline:12px }
+  #open .label { font-size:1rem }
+  #open .summary { font-size:.92rem }
+  #open svg:first-child { width:20px }
+}
+@container dairy (width < 20rem) {
+  header {
+    padding:max(6px,env(safe-area-inset-top)) 15px 6px; height:auto; background:#d9edff;
+    display:grid; grid-template-columns:1fr auto; align-items:center;
+  }
+  header p,h1 { grid-column:1 }
+  .farm { grid-column:2; grid-row:1/span 2; position:static; width:24cqi; height:20cqi; border-radius:50% }
+  .categories { margin:0 16px; padding:4px 0; font-size:.85rem; display:block }
+  .categories span:nth-child(n+2) { display:none }
+  @media (min-height:461px), (max-width:519px) {
+    #stock { padding:5px 12px; grid-auto-rows:auto }
+    #stock li { grid-template-columns:1fr; gap:0; padding:12px 4px }
+    .product {
+      grid-area:1/1; grid-template-columns:clamp(58px,3rem,85px) minmax(0,1fr);
+      grid-template-rows:1fr max(2.12rem,48px); gap:8px 14px; justify-items:start;
+    }
+    .title { font-size:1.03rem }
+    .product-art { max-height:105px }
+    .qty { grid-column:span 2; justify-self:start; padding:0 8px; font-size:1.02rem }
+    .qty::before { content:"계획"; font-size:.77em; font-weight:650; color:var(--muted) }
+    .qty svg { width:.66rem; height:.5rem }
+    .pack {
+      grid-area:1/1; align-self:end; justify-self:end; z-index:1;
+      min-height:max(2.12rem,48px); min-width:4.5rem; font-size:.92rem;
+      border-radius:.75rem; padding:0 .52rem;
+    }
+  }
+  #open { padding-block:8px }
+  #bag li { grid-template-columns:clamp(48px,2.5rem,66px) minmax(0,1fr); gap:4px 12px }
+  #bag li b { grid-column:2; text-align:left; color:var(--green) }
+  #bag .missing b { color:var(--muted) }
+  #edit-title { font-size:1.2rem }
+  .actions { grid-template-columns:auto 1fr auto; gap:8px; padding:10px 15px }
+  .actions>.primary { min-width:unset; padding:.32rem .45rem }
+  .actions>strong,.actions>h2 { font-size:1rem }
+  .compare { margin:12px auto; padding:12px 0 }
+  .compare strong { font-size:1.06rem }
+  .picture { height:clamp(80px,18vh,150px) }
+  @media (max-height:650px) { .picture { display:none } }
+}
+@container dairy (width < 19rem) {
+  footer { grid-template-columns:60px minmax(0,1fr) }
+  #undo span { display:none }
+  #undo svg { width:30px; height:30px }
+  #open { display:grid; grid-template-columns:auto 1fr auto }
+  #open .label,#open .summary { font-size:.86rem; grid-column:2; text-align:left; margin:0 }
+  #open svg { grid-row:1/span 2 }
+  #open .arrow { grid-column:3 }
+}
+@container dairy (width < 15rem) {
+  .farm,.actions strong { display:none }
+  #open { grid-template-columns:1fr auto; gap:0 6px }
+  #open .label,#open .summary { font-size:.78rem; grid-column:1 }
+  #open svg:first-child { display:none }
+  #open .arrow { grid-column:2 }
+  .actions .primary { grid-column:3 }
+  .actions h2 { font-size:.96rem; text-align:right }
+  .scroller { padding-inline:15px }
+  .picture { display:none }
+  #future { font-size:1rem }
+  #explain { font-size:.96rem }
+  .adjust output { font-size:1.35rem }
+}
+@media (max-height:460px) {
+  body,dialog { max-width:740px }
+  header { padding:4px 14px; background:#d9edff; height:auto; display:flex; gap:8px; align-items:center }
+  header p { order:1; font-size:.86rem }
+  h1 { font-size:1.3rem }
+  .farm,.picture { display:none }
+  .categories { padding:2px 0 }
+  .compare { margin:6px auto; padding:4px 0 }
+  .actions { padding:4px 16px }
+  footer { padding-block:6px max(6px,env(safe-area-inset-bottom)) }
+  .adjust { padding:4px 24px max(4px,env(safe-area-inset-bottom)) }
+  .scroller { padding-block:8px }
+  #detail { margin-top:0 }
+  @media (max-width:519px) {
+    @container dairy (width < 20rem) { .categories { display:none } }
+  }
+}
+#current-item { display:none }
+
+@media (max-height:460px) and (min-width:520px) {
+  #edit-title,#detail,#purpose { display:none }
+  #current-item { display:block; font-size:.96rem; word-break:keep-all }
+  #current-size { margin-left:.32rem; font-size:.8rem; color:var(--muted) }
+  #edit .scroller { padding-block:4px }
+  .compare { margin:0; border-top:0; line-height:1.25; padding:5px 0 }
+  #explain { font-size:.95rem; line-height:1.3 }
+  #stock { padding-block:0 }
+  #stock li { padding-block:3px }
+  #stock .caption { line-height:1.25; margin-top:2px }
+  @container dairy (width < 20rem) {
+    header { display:none }
+    .categories { display:grid; grid-template-columns:1fr 2.45rem 4.65rem; font-size:1rem }
+    .categories span:nth-child(n+2) { display:block }
+    .product { grid-template-columns:1.6rem minmax(0,1fr) auto; gap:6px }
+    .title { font-size:1.02rem }
+    #stock { grid-auto-rows:auto }
+    .pack { min-width:4.65rem; min-height:1.73rem; font-size:.95rem }
+    footer { grid-template-columns:3.8rem minmax(0,1fr); gap:10px }
+    #undo span { display:block }
+    #undo { font-size:.73rem }
+    #open { display:flex; gap:8px; padding-block:4px }
+    #open .summary { margin-left:auto }
+  }
+}
+</style>
+</head>
+<body>
+<header>
+<svg class="farm" viewBox="-440 0 864 128" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<defs>
+  <path id="pine" d="M0 -27L-7 -12L-4 -12L-10 -3L10 -3L4 -12L7 -12Z M-1 -4h2v7h-2Z"/>
+  <path id="grass" d="M-2 -3L0 0L3 -5" fill="none" stroke="#fafaff" stroke-linecap="round" stroke-width="1.4"/>
+</defs>
+<path fill="#d9edff" d="M-440 0h864v128H-440Z"/>
+<circle cx="329" cy="52" r="28" fill="#ffca66"/>
+<g fill="#fffefd">
+<path d="M259 30c1-5 9-9 16-6 2-14 27-15 28 1 7-2 16 1 16 6h-60Z"/>
+<path d="M361 14c1-3 6-4 9-3 4-8 16-8 18 0 6-1 8 1 9 3Z"/>
+</g>
+<g stroke="#2951a4" stroke-linecap="round" fill="none" stroke-width="1.8"><path d="M224 37q6-1 8 4 1-5 7-7M235 22q4 0 6 4 2-6 7-5"/></g>
+<path d="M138 105Q213 49 286 66T424 46V128H0Z" fill="#99bed5"/>
+<path d="M40 116Q130 66 218 96Q308 104 424 48V128H0Z" fill="#69acc5"/>
+<g fill="#375a94"><use href="#pine" x="398" y="66"/><use href="#pine" transform="translate(411 63)scale(1.36)"/><use href="#pine" transform="translate(385 70)scale(.7)"/><use href="#pine" transform="translate(232 84)scale(.85)"/></g>
+<g stroke="#143d83" stroke-linejoin="round" stroke-width="1.7">
+<path fill="#fffbe6" d="M268 82V57l16-14 17 14v27Z"/><path fill="#6085cd" d="M301 57h25v21l-25 6Z"/>
+<path fill="#2251a0" d="M264 59l20-19h27l19 17h-29l-17-12-18 17Z"/><path fill="#e69058" d="M278 82V66h13v16Z"/><path d="M281 55h6v6h-6Z" fill="#3763b3"/>
+<path fill="#f7f5df" d="M315 64V42a8 8 0 0116 0v19Z"/><path fill="#3166b1" d="M314 44q1-11 9-11t9 11Z"/></g>
+<path d="M-440 84Q-280 44-180 78T0 94Q94 83 157 94Q239 102 303 81Q363 57 424 65V128H-440Z" fill="#8ac891"/>
+<path d="M-440 77Q-390 67-260 93T0 102Q91 73 204 102Q301 126 424 74V128H-440Z" fill="#529975"/>
+<path d="M152 128Q170 116 229 106T289 81Q319 87 286 99T241 128Z" fill="#fff2c5"/>
+<g fill="#fffcec" stroke="#12386c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" transform="translate(322 68) rotate(-4)">
+<path d="M12 12Q1 1 2 22T-4 31" fill="none"/><path d="M-2 27q-6 0-6 7 10-1 6-7Z" fill="#143970"/>
+<path d="M13 26L10 43H16L22 31L26 43H31L32 30M46 27L45 43H50L55 31L58 43H63L62 27Z"/>
+<path d="M9 21Q8 5 25 5h19Q61 4 62 15Q67 35 48 35H21Q9 34 9 21Z"/>
+<path d="M18 7q0 12 9 8t8-9ZM37 34Q33 23 44 21T53 32Z" fill="#143970"/>
+<path d="M57 6L52-3Q60-3 65 3M74 6l8-10q4 10-2 14" fill="#ffcc76"/>
+<path d="M62 7Q45-3 42 5t16 8M77 8Q98 2 94 11t-14 4" fill="#17386a"/>
+<rect x="55" y="2" width="27" height="25" rx="11"/>
+<path d="M55 12q0-9 10-9l-1 4q-2 7-9 5ZM72 3q10 1 10 11l-7-3Z" fill="#153671"/>
+<rect x="54" y="17" width="29" height="13" rx="7" fill="#f9b699"/>
+<path d="M63 14v1m11-1v1M63 22v1m10-1v1"/>
+</g>
+<use href="#grass" x="251" y="114"/><use href="#grass" x="276" y="108"/><use href="#grass" x="310" y="109"/><use href="#grass" x="356" y="117"/><use href="#grass" x="148" y="111"/><use href="#grass" x="119" y="101"/>
+<path d="M-440 111Q-245 94-145 118T0 113Q91 101 185 117T424 107V128H-440Z" fill="var(--paper)"/>
+</svg>
+<p>금요일 · 해솔목장</p>
+<h1>새벽 우유</h1>
+</header>
+<div class="categories" aria-hidden="true"><span id="group"></span><span>계획</span><span>가방</span></div>
+<main aria-label="장볼 물건"><ul id="stock"></ul></main>
+<footer>
+<button id="undo" aria-disabled="true" aria-label="되돌리기">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="m9 4-6 6 6 6M4 10h10q7 0 7 6 0 4-6 4h-2"/>
+  </svg>
+  <span>되돌리기</span>
+</button>
+<button id="open" aria-haspopup="dialog">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 7h16l1 13q0 1-1 1H4q-1 0-1-1L4 7Z"/><path d="M8 10V6a4 4 0 018 0v4"/>
+  </svg>
+  <span class="label">가방 보기</span>
+  <span class="summary"></span>
+  <svg class="arrow" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M1 1L8 8 1 15"/></svg>
+</button>
+</footer>
+<dialog id="edit" aria-labelledby="edit-title" aria-describedby="explain">
+ <div class="actions">
+  <button id="cancel">취소</button>
+  <strong id="purpose">수량 계획</strong>
+  <strong id="current-item" aria-hidden="true"><span id="current-name"></span><span id="current-size"></span></strong>
+  <button id="save" class="primary">적용</button>
+ </div>
+ <div class="scroller" tabindex="0" role="region" aria-label="계획과 가방 비교" autofocus>
+  <div class="picture"><span id="art"></span></div>
+  <h2 id="edit-title"></h2>
+  <p id="detail"></p>
+  <div class="compare">
+   <div>계획<strong id="future"></strong></div>
+   <div>가방<strong id="actual"></strong></div>
+  </div>
+  <p id="explain"></p>
+ </div>
+ <div class="adjust">
+  <button id="less" aria-label="계획 수량 하나 줄이기">−</button>
+  <output id="quantity" aria-label="계획 수량"></output>
+  <button id="more" aria-label="계획 수량 하나 늘리기">+</button>
+ </div>
+</dialog>
+<dialog id="bag" aria-labelledby="bag-title">
+ <div class="actions">
+  <button id="close"><span aria-hidden="true">‹ </span>목록</button>
+  <h2 id="bag-title">내 가방</h2>
+ </div>
+ <div class="scroller" tabindex="0" role="region" aria-label="가방에 든 수량과 계획 수량" autofocus>
+  <div id="inside"></div>
+ </div>
+</dialog>
+<div id="notice" class="sr" role="status"></div>
+<script>
+'use strict'
+const products = [
+  ['저지방 우유','900 mL','팩',2,'#2561c2','#173972','#a3d2f5'],
+  ['저지방 멸균우유','900 mL','팩',1,'#127e68','#155e55','#a2e1bd'],
+  ['무유당 우유','900 mL','팩',2,'#8063b8','#473a86','#d9c8f7'],
+  ['딸기우유','200 mL','팩',3,'#ffa8bb','#993961','#ffd2da'],
+  ['플레인 요거트','90 g','개',2,'#2894bb','#126088','#aff3f4'],
+  ['딸기 요거트','90 g','개',2,'#ffae90','#9e4a38','#ffe7cb']
+].map(([name, size, unit, plan, colour, ink, light], id) =>
+  ({ name, size, unit, plan, colour, ink, light, id, packed:0 }))
+
+const $ = id => document.getElementById(id)
+const stock = $('stock')
+const sum = key => products.reduce((total, item) => total + item[key], 0)
+const difference = item => item.plan - item.packed
+const down = '<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1L6 6 11 1" stroke="currentColor" stroke-width="2" fill="none"/></svg>'
+
+function instruction(item) {
+  if (!item.packed) return '담기'
+  const offset = difference(item)
+  if (!offset) return '담기 취소'
+  return Math.abs(offset) + item.unit + (offset > 0 ? ' 추가' : ' 덜기')
+}
+
+const strawberry = `<path fill="#d53b58" d="M-7 0Q-8-6 0-5Q8-6 7 0Q1 16-7 0Z"/>
+  <path fill="#2f8255" d="M-5-8L-2-7L0-11L2-7L5-8L4-5L9-4L0-2L-8-4L-4-5Z"/>
+  <path stroke="#fff1bf" stroke-linecap="round" stroke-width="1.4" d="M-4-1v1M2 1v1M4-1v1M-1 4v.5"/>`
+const milk = `<path fill="#fffef6" d="M0-12C-1-8-9-2-9 4a9 9 0 0018 0Q9 0 0-12"/>
+  <path fill="none" stroke="#a5dbec" stroke-width="2" d="M-5 3q0 5 4 6" stroke-linecap="round"/>`
+const motif = [
+  `<path fill="#fffef6" d="M-10-2Q-14-11-4-6L0-7L5-6Q15-9 10-1L8 5Q7 10 0 11Q-10 10-10-2Z"/>
+    <path d="M-8-4q2-4 7-2t-1 6q-5 3-6-4M2-6q8 1 6 7Q2 0 2-6" fill="#264b87"/>
+    <rect x="-8" y="2" width="16" height="8" rx="4" fill="#ffc8ac"/>
+    <path stroke="#304974" d="M-3 5v2m6-2v2" stroke-width="1.4"/>`,
+  `<path d="M0 8Q-14 5-9-7Q1-6 0 8M0 3Q0-12 10-11Q13 2 0 3" fill="#f4fcbd"/>
+    <path d="M-1 11Q-1-1 7-6M0 8L-6-3" fill="none" stroke="#fff" stroke-width="1.4"/>`,
+  `<circle fill="#fffdf3" r="10"/><circle cx="2" cy="-2" fill="#8063b8" r="6"/>`,
+  strawberry, milk, strawberry
+]
+function artwork({id, colour, ink, light}) {
+  const fruit = id===3
+  const cup = id>=4
+  const shape = cup ? `
+    <ellipse cx="40" cy="79" rx="27" ry="4" fill="#342b4420"/>
+    <g stroke="${ink}" stroke-width="1.6" stroke-linejoin="round">
+      <path fill="#fffdf8" d="M9 31H71L62 73Q40 84 18 73Z"/>
+      <path fill="${colour}" d="M11 37Q40 46 69 37L64 64Q40 72 16 64Z"/>
+      <rect x="5" y="26" width="70" height="11" rx="5" fill="${colour}"/>
+      <ellipse cx="40" cy="26" rx="34.7" ry="8" fill="${light}"/>
+    </g>
+    <ellipse cx="40" cy="26" rx="27" ry="4" fill="none" stroke="${colour}" stroke-width="1.5"/>
+    <path d="M58 38L52 76L61 73L68 37" fill="#14356424"/>
+    <g transform="translate(39 53)">${motif[id]}</g>` : `
+    <ellipse cx="41" cy="86" rx="28" ry="4" fill="#342b4422"/>
+    <g stroke="${ink}" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M24 19V6L59 4V17" fill="#fffdf4"/>
+      <path d="M24 14L59 12 68 28 32 32Z" fill="${light}"/>
+      <path d="M24 14L13 27 32 32Z" fill="${colour}"/>
+      <path d="M32 32L68 28V81L32 87Z" fill="#fffdf7"/>
+      <path d="M13 27L32 32V87L13 80Z" fill="${light}"/>
+    </g>
+    <path d="M14 42L32 47V79L14 72Z" fill="${ink}"/>
+    <path d="M33 46L67 42V72L33 78Z" fill="${colour}"/>
+    <path d="M19 50L27 53M19 54L27 57M19 58L25 60" stroke="${light}" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M41 38L58 36M31 10L52 8" stroke="${colour}" stroke-width="3" stroke-linecap="round"/>
+    <g transform="translate(50 59)">${motif[id]}</g>`
+  return `<svg class="product-art" viewBox="0 0 80 94" aria-hidden="true"><g transform="${fruit?'translate(0 15)scale(1 .83)':''}">${shape}</g></svg>`
+}
+
+// A button can acquire a new meaning while a finger or the Space key is down.
+let contact, held
+let opening = 0
+
+function invalidate(...buttons) {
+  for (const press of [contact, held]) {
+    if (press && buttons.includes(press.button)) press.cancelled = true
+  }
+}
+
+function showItem(item) {
+  const { id, name, size, unit, plan, packed } = item
+  const row = stock.children[id]
+  const product = row.querySelector('.product')
+  const pack = row.querySelector('.pack')
+  invalidate(product, pack)
+
+  const detail = packed ? ` · ${packed}${unit} 담음` : ''
+  row.className = !packed ? '' : difference(item) ? 'changed' : 'has'
+  product.setAttribute('aria-label', `${name} ${size}, 계획 ${plan}${unit}${detail}, 수량 바꾸기`)
+  product.querySelector('.caption').textContent = size + detail
+  product.querySelector('.qty').innerHTML = plan + unit + down
+  pack.textContent = instruction(item)
+  const amount = packed && difference(item) ? '' : plan + unit + ' '
+  pack.setAttribute('aria-label', name + ' ' + amount + instruction(item))
+
+  const total = sum('packed')
+  const target = sum('plan')
+  const complete = products.every(p => !difference(p))
+  document.querySelector('.summary').textContent = complete ? '모두 담았어요' :
+    target === total ? '수량이 달라요' : `${total} / ${target}개`
+}
+
+// Keep one entry for each confirmed change, including adjustments to an already packed item.
+const steps = []
+const fields = { plan:'계획', packed:'가방' }
+
+function markUndo(item, key) {
+  $('group').classList.toggle('restoring', Boolean(item))
+  stock.querySelector('.restored')?.classList.remove('restored')
+  if (item) {
+    stock.children[item.id].classList.add('restored')
+    $('group').textContent = fields[key] + ' 되돌림'
+  } else {
+    $('group').innerHTML = `챙길 품목 <b>${products.length}</b>`
+  }
+}
+
+function updateUndo() {
+  const button = $('undo')
+  invalidate(button)
+  const step = steps.at(-1)
+  const label = step ?
+    `되돌리기 · ${step.item.name} ${fields[step.key]} ${step.amount}${step.item.unit}` : '되돌리기'
+  button.setAttribute('aria-disabled', String(!step))
+  button.setAttribute('aria-label', label)
+  button.title = label
+}
+
+function commit(item, key, value) {
+  if (item[key] === value) return
+  steps.push({item, key, amount:item[key]})
+  item[key] = value
+  markUndo()
+  showItem(item)
+  updateUndo()
+}
+
+function undo() {
+  if (!steps.length || document.querySelector('dialog[open]')) return
+  const {item, key, amount} = steps.pop()
+  item[key] = amount
+  showItem(item)
+  markUndo(item, key)
+  reveal(stock.children[item.id])
+  $('notice').textContent = `${item.name} ${fields[key]} ${amount}${item.unit} 되돌림`
+  updateUndo()
+}
+
+markUndo()
+for (const item of products) {
+  const li = document.createElement('li')
+  li.innerHTML = `<button class="product" aria-haspopup="dialog">
+    ${artwork(item)}
+    <span class="copy"><span class="title">${item.name}</span><span class="caption"></span></span>
+    <span class="qty"></span>
+  </button>
+  <button class="pack"></button>`
+  stock.append(li)
+  li.querySelector('.product').onclick = () => openEdit(item)
+  li.querySelector('.pack').onclick = () => {
+    commit(item, 'packed', difference(item) ? item.plan : 0)
+    $('notice').textContent = item.name +
+      (item.packed ? ` ${item.packed}${item.unit} 담았어요` : ' 가방에서 뺐어요')
+  }
+  showItem(item)
+}
+
+$('undo').onclick = undo
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'z'
+      && !document.querySelector('dialog[open]')) {
+    e.preventDefault()
+    if (!e.repeat) undo()
+  }
+})
+
+// A touch can end after Escape closes the dialog. Its click may hit a different layer.
+function beginPress(e) {
+  return {button:e.target.closest('button'), opening}
+}
+
+function changed(press, e) {
+  return press.cancelled || press.opening !== opening || press.button !== e.target.closest('button')
+}
+document.addEventListener('pointerdown', e => {
+  document.documentElement.toggleAttribute('data-touch', e.pointerType === 'touch')
+  contact = beginPress(e)
+}, true)
+
+function matchContact(e) {
+  if (!contact || !e.detail) return
+  const start = contact
+  if (e.type === 'click') contact = null
+  if (changed(start, e)) {
+    e.preventDefault()
+    e.stopImmediatePropagation()
+  }
+}
+document.addEventListener('mousedown', matchContact, true)
+document.addEventListener('click', matchContact, true)
+
+// Let the user see the selected name, quantity and action together after an edit.
+function reveal(row, control) {
+  const list = stock.parentElement
+  const view = list.getBoundingClientRect()
+  const labels = ['.title', '.caption', '.qty', '.pack'].map(s => row.querySelector(s).getBoundingClientRect())
+  let top = Math.min(...labels.map(r => r.top))
+  let bottom = Math.max(...labels.map(r => r.bottom))
+  if (bottom - top > view.height) {
+    const rect = (control || row.querySelector('.qty')).getBoundingClientRect()
+    top = rect.top
+    bottom = rect.bottom
+    if (bottom - top > view.height && bottom > view.top && top < view.bottom) return false
+  }
+  if (top >= view.top - .5 && bottom <= view.bottom + .5) return false
+  const pad = Math.min(6, Math.max(0, (view.height - (bottom - top)) / 2))
+  list.scrollTop += top < view.top ? Math.floor(top - view.top - pad) : Math.ceil(bottom - view.bottom + pad)
+  return true
+}
+
+stock.addEventListener('focusin', e => {
+  if (!document.documentElement.hasAttribute('data-touch')) reveal(e.target.closest('li'), e.target)
+})
+
+function keyboard(e) {
+  if (e.type === 'keydown') document.documentElement.removeAttribute('data-touch')
+  if (!['Enter', ' '].includes(e.key) || !e.target.matches('button')) return
+  if (e.repeat && !e.target.matches('#less, #more')) {
+    e.preventDefault()
+    return
+  }
+  if (e.key === ' ') {
+    if (e.type === 'keydown' && !e.repeat) held = beginPress(e)
+    if (e.type === 'keyup') {
+      const start = held
+      held = null
+      if (!start || changed(start, e)) {
+        e.preventDefault()
+        return
+      }
+    }
+  } else if (e.type === 'keyup') return
+  if (stock.contains(e.target) && reveal(e.target.closest('li'), e.target)) {
+    e.preventDefault()
+    $('notice').textContent = e.target.getAttribute('aria-label') + ' 위치로 돌아왔어요.'
+  }
+}
+document.addEventListener('keydown', keyboard, true)
+document.addEventListener('keyup', keyboard, true)
+for (const panel of [$('edit'), $('bag')]) {
+  panel.addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || e.ctrlKey || e.metaKey || e.altKey) return
+    const stops = [...panel.querySelectorAll('button:enabled, .scroller')]
+    const current = stops.indexOf(document.activeElement)
+    const step = e.shiftKey ? -1 : 1
+    const target = stops[(current + step + stops.length) % stops.length]
+    e.preventDefault()
+    target.focus()
+  })
+}
+
+function openEdit(item) {
+  const panel = $('edit')
+  const {name, plan, packed, size, unit} = item
+  let next = plan
+  $('edit-title').textContent = name
+  $('art').innerHTML = artwork(item)
+  $('detail').textContent = size
+  $('current-name').textContent = name
+  $('current-size').textContent = size
+  panel.style.setProperty('--wash', item.light)
+  $('actual').textContent = packed + unit
+
+  function adjust(delta) {
+    if (next + delta < 1 || next + delta > 9) return
+    invalidate($('save'))
+    next += delta
+    $('less').setAttribute('aria-disabled', String(next === 1))
+    $('more').setAttribute('aria-disabled', String(next === 9))
+    $('quantity').textContent = next + unit
+    $('future').textContent = plan + unit + (plan === next ? '' : ' → ' + next + unit)
+    $('save').disabled = next === plan
+    const offset = next - packed
+    $('explain').textContent = !packed ? '살 수량을 정한 뒤 목록에서 담아 주세요.' :
+      offset === 0 ? '지금 가방에 든 수량과 같아요.' :
+      '목록에서 ' + Math.abs(offset) + unit + (offset > 0 ? ' 더 담아 주세요.' : ' 빼 주세요.')
+  }
+
+  $('more').onclick = () => adjust(1)
+  $('less').onclick = () => adjust(-1)
+  $('save').onclick = () => {
+    commit(item, 'plan', next)
+    panel.close()
+    $('notice').textContent = `${name} 계획 ${next}${unit}, 가방 ${packed}${unit}`
+  }
+  adjust(0)
+  panel.addEventListener('close', () => {
+    if (!panel.open) reveal(stock.children[item.id])
+  }, {once:true})
+  showPanel(panel)
+}
+
+function receiptLine(item) {
+  const {name, size, unit, plan, packed} = item
+  const offset = difference(item)
+  const note = packed && offset ?
+    `<small>${Math.abs(offset)}${unit}${offset > 0 ? ' 부족' : ' 많음'}</small>` : ''
+  return `<li class="${packed ? '' : 'missing'}">
+    ${artwork(item)}
+    <span>${name}
+      <small class="caption">${size} · <span>계획 ${plan}${unit}</span></small>
+    </span>
+    <b>${packed ? packed + unit + ' 담음' : '안 담음'} ${note}</b>
+  </li>`
+}
+
+function section(items, label, kind) {
+  if (!items.length) return ''
+  const warn = kind === 'check' && sum('plan') === sum('packed')
+  return `<section class="${kind}">
+    <h3>${label} <span>${items.length}가지</span></h3>
+    ${warn ? '<p>합계는 같아도 품목별 수량이 달라요.</p>' : ''}
+    <ul>${items.map(receiptLine).join('')}</ul>
+  </section>`
+}
+
+function showPanel(panel) {
+  opening++
+  panel.showModal()
+  panel.querySelector('.scroller').scrollTop = 0
+}
+
+$('cancel').onclick = () => $('edit').close()
+$('open').onclick = () => {
+  const present = products.filter(item => item.packed)
+  const needed = products.filter(item => !item.packed)
+  const change = present.filter(difference)
+  const correct = present.filter(item => !difference(item))
+  $('bag-title').textContent = '내 가방 · ' + sum('packed') + '개'
+  $('inside').innerHTML = section(change, '수량 확인', 'check') +
+    section(correct, '계획대로 담음', 'correct') + section(needed, '아직 안 담음', 'later')
+  showPanel($('bag'))
+}
+$('close').onclick = () => $('bag').close()
+</script>
+</body>
+</html>
