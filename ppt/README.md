@@ -16,11 +16,11 @@
 
 | [발주와 운영회의](gallery/decisions.md) | [가족과 관객 참여](gallery/participation.md) | [전시와 무성 상영](gallery/exhibits.md) |
 | :---: | :---: | :---: |
-| [![책에서 삐져나온 물결 무늬 책갈피](examples/wave/show-1.jpg)](gallery/decisions.md) | [![초록색 양철 개구리가 제 이름을 밟고 뛰는 장면](examples/booth/stage-5.jpg)](gallery/participation.md) | [![달 표면 너머의 지구](examples/earthrise/gallery/cinema-1.jpg)](gallery/exhibits.md) |
-| [**파도 한 장**](examples/wave/파도-한-장.pptx) | [**폴짝!**](examples/booth/폴짝.pptx) | [**지구가 뜨는 쪽**](examples/earthrise/지구가-뜨는-쪽.pptx) |
-| 주말 판화실 제안 11장 | 가족 공연 7장 | 사진전 개막 5장 |
+| [![책에서 삐져나온 물결 무늬 책갈피](examples/wave/show-1.jpg)](gallery/decisions.md) | [![두 줄의 말 사이에 끼어든 파란 새의 부리](examples/beak/act-1.jpg)](gallery/participation.md) | [![달 표면 너머의 지구](examples/earthrise/gallery/cinema-1.jpg)](gallery/exhibits.md) |
+| [**파도 한 장**](examples/wave/파도-한-장.pptx) | [**쫑긋**](examples/beak/쫑긋.pptx) | [**지구가 뜨는 쪽**](examples/earthrise/지구가-뜨는-쪽.pptx) |
+| 주말 판화실 제안 11장 | 가족 공연 8장 | 사진전 개막 5장 |
 
-[**전체 108개 파일**](gallery/README.md)에서 장수와 표·차트 유무를 확인하세요. [휴대폰용 발주표](examples/cutoff/Press-or-Refund.pptx)나 [공연 포스터](examples/cue/Ha-Noi.pptx)처럼 세로로 보는 한 장도 있습니다.
+[**전체 112개 파일**](gallery/README.md)에서 장수와 표·차트 유무를 확인하세요. [휴대폰용 발주표](examples/cutoff/Press-or-Refund.pptx)나 [공연 포스터](examples/cue/Ha-Noi.pptx)처럼 세로로 보는 한 장도 있습니다.
 
 [일식은 NASA의 키건 바버](examples/news/README.md), [지구돋이는 아폴로 8호의 윌리엄 앤더스](examples/earthrise/README.md)가 촬영했습니다. Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center.
 
