@@ -4,7 +4,19 @@
 
 작품 한 점의 구도를 따라 책장을 넘기거나, 개막 직전 말없이 볼 화면을 찾습니다. [무대의상이 걸리는 전시의 일정과 조명을 정할 때](decisions.md#sole)는 기획서 Sole을 보세요.
 
-[지구돋이 · 사진전](#지구돋이-사진전) · [세 줄기 · 사진집](#세-줄기) · [블로커의 벤치 · 사진](#블로커의-벤치) · [한 그릇을 두 방향으로](#한-그릇을-두-방향으로) · [금 위에 핀 꽃 · 병풍](#금-위에-핀-꽃) · [Teapot · 디자인 축제](#teapot)
+[Interval · 극장 보관소](#interval) · [지구돋이 · 사진전](#지구돋이-사진전) · [세 줄기 · 사진집](#세-줄기) · [블로커의 벤치 · 사진](#블로커의-벤치) · [한 그릇을 두 방향으로](#한-그릇을-두-방향으로) · [금 위에 핀 꽃 · 병풍](#금-위에-핀-꽃) · [Teapot · 디자인 축제](#teapot)
+
+## Interval
+
+막이 내렸습니다. 맡긴 코트를 찾으러 왔는데 초록색 표에 번호가 없습니다.
+
+[**무성 상영 8장**](../examples/interval/Interval.pptx) · [**손님에게 보낼 6장**](../examples/interval/Coat-Check.pptx) · [**한 장 요약**](../examples/interval/Pocket.pptx) · [영문 서체](../examples/lido/Instrument-Serif.zip) · [전체 장면](../examples/interval/README.md) · [손이 떠난 자리](../examples/interval/studio.md)
+
+| 금빛 돌기를 밀면 | 초승달이 뜨고 | 달이 둘이 됩니다 | 마지막 인사 |
+| --- | --- | --- | --- |
+| [![기울어진 가죽과 손끝](../examples/interval/night-3.jpg)](../examples/interval/night-3.jpg) | [![상아색 판에 나타난 안내](../examples/interval/night-5.jpg)](../examples/interval/night-5.jpg) | [![옷걸이와 손끝의 달](../examples/interval/night-6.jpg)](../examples/interval/night-6.jpg) | [![표를 받아 든 하얀 장갑](../examples/interval/night-8.jpg)](../examples/interval/night-8.jpg) |
+
+세로 화면에 한 장씩 넘깁니다. 안내용 4장에서는 손이 멈추자마자 무엇을 보여 줄지 읽습니다. 상영용은 표를 열고 나서 한 박자 더 기다립니다. 가상의 오페라 극장을 위해 만든 사진과 편집 가능한 영문 문구입니다.
 
 ## 지구돋이 사진전
 
