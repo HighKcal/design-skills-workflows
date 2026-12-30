@@ -42,7 +42,50 @@ ApplicationWindow {
     // Hold the pre-blackout slide for one presentation, even if F5 follows F8
     // in the same event loop turn. The editor can already queue the new slide.
     property var returning: null
-    readonly property var onStage: returning || live
+    // A minimized window can remain visible to Qt. Wait for a new presentation
+    // after it comes back. This is a window signal, not a projector connection.
+    readonly property bool outputOpen: audience.visible && audience.visibility !== Window.Hidden
+                                       && audience.visibility !== Window.Minimized
+    property bool outputFrame: false
+    property bool outputReady: false
+    // Also present the return on the desk before accepting a new F5 or F8.
+    property bool reopening: false
+    onFrameSwapped: {
+        if (outputFrame && !outputReady && !returnGuard.running) {
+            if (reopening) returnGuard.start()
+            else outputReady = true
+        }
+    }
+    Timer {
+        id: returnGuard
+        interval: Qt.styleHints.mouseDoubleClickInterval
+        onTriggered: if (desk.outputFrame) {
+            desk.reopening = false
+            desk.outputReady = true
+        }
+    }
+    property var sending: null
+    readonly property var onStage: returning || (sending ? sending.card : live)
+    onOutputOpenChanged: {
+        if (!outputOpen) {
+            ++maskVersion
+            ++version
+            returnGuard.stop()
+            reopening = true
+            outputFrame = false
+            outputReady = false
+            returning = null
+            sending = null
+        } else {
+            // A minimized window can return with unchanged content.
+            audience.update()
+        }
+    }
+    function reopen() {
+        if (outputOpen) return
+        audience.showNormal()
+        desk.requestActivate()
+    }
     property int version: 0
     property int maskVersion: 0
     readonly property var draft: entries[pick]
@@ -50,7 +93,7 @@ ApplicationWindow {
     readonly property bool samePerson: pick === live.slot
     readonly property bool revised: changed(draft)
     readonly property bool noChange: samePerson && !revised
-    readonly property bool allowed: !covered && !inProgress && !noChange && who.valid && where.valid
+    readonly property bool allowed: outputReady && !sending && !covered && !inProgress && !noChange && who.valid && where.valid
     readonly property int next: {
         if (parked >= 0 && parked !== pick)
             return parked
@@ -141,25 +184,47 @@ ApplicationWindow {
         who.selectAll()
     }
     function send() {
-        if (inProgress || covered || autoGuard.running) return
+        if (!outputReady || sending || inProgress || covered || autoGuard.running) return
         capture()
         if (!allowed) return
-        const then = next
         const card = {slot: pick, person: draft.person, office: draft.office,
                       namePx: who.px, orgPx: where.px}
-        live = card
-        setDraft(Object.assign({}, draft, {original: card, used: true, past: [], future: []}))
-        parked = -1
         stageDesk.forceActiveFocus()
+        sending = {card, then: next, revision: version}
+    }
+    function presented() {
+        if (!outputOpen) return
+        if (!outputFrame) outputFrame = true
+        if (returning) {
+            Qt.callLater(desk.revealed, maskVersion)
+            return
+        }
+        if (!sending) return
+        // Do not advance or clear the draft merely because F5 was pressed.
+        const {card, then, revision} = sending
+        const advance = revision === version && !inProgress
+        const list = entries.slice()
+        const item = Object.assign({}, list[card.slot], {original: card, used: true})
+        if (!changed(item)) {
+            item.past = []
+            item.future = []
+        }
+        list[card.slot] = item
+        live = card
+        entries = list
+        sending = null
+        ++version
+        if (!advance) return
+        parked = -1
         if (then >= 0) {
             pick = then
             autoGuard.restart()
         }
         reflect()
-        ++version
     }
     function mask() {
-        if (maskGuard.running) return
+        if (!outputReady || maskGuard.running) return
+        if (!covered) sending = null
         returning = covered ? live : null
         covered = !covered
         ++maskVersion
@@ -176,6 +241,7 @@ ApplicationWindow {
     Shortcut { sequence: "F2"; autoRepeat: false; onActivated: desk.revise() }
     Shortcut { sequence: "F3"; autoRepeat: false; onActivated: desk.amend() }
     Shortcut { sequence: "F5"; autoRepeat: false; onActivated: desk.send() }
+    Shortcut { sequence: "F6"; autoRepeat: false; onActivated: desk.reopen() }
     Shortcut { sequence: "F8"; autoRepeat: false; onActivated: desk.mask() }
     Shortcut { sequence: "Ctrl+Z"; autoRepeat: false; onActivated: desk.history(false) }
     Shortcut { sequence: "Ctrl+Shift+Z"; autoRepeat: false; onActivated: desk.history(true) }
@@ -189,7 +255,7 @@ ApplicationWindow {
         width: 960; height: 540
         minimumWidth: 960; maximumWidth: 960
         minimumHeight: 540; maximumHeight: 540
-        onFrameSwapped: if (desk.returning) Qt.callLater(desk.revealed, desk.maskVersion)
+        onFrameSwapped: desk.presented()
         Poster {
             story: desk.onStage.slot
             person: desk.onStage.person
@@ -1160,6 +1226,7 @@ ApplicationWindow {
     component Monitor: Item {
         id: pane
         required property bool stage
+        readonly property bool lost: stage && !desk.outputFrame
         readonly property bool dark: stage && desk.covered
         readonly property int number: stage ? desk.onStage.slot : desk.pick
         readonly property color accentColor: stage ? desk.signal : desk.accent
@@ -1183,7 +1250,9 @@ ApplicationWindow {
             }
             LabelText {
                 height: parent.height
-                text: pane.dark ? "무대 가림 중" : pane.stage ? "지금 무대" : "다음 준비"
+                text: pane.lost ? (desk.outputOpen ? "관객 창 확인 중" : audience.visible ? "관객 창 최소화" : "관객 창 닫힘")
+                      : pane.stage && !desk.outputReady ? (desk.covered ? "가린 채 복귀" : "관객 창 복귀")
+                      : pane.stage && desk.sending ? "보내는 중" : pane.dark ? "무대 가림 중" : pane.stage ? "지금 무대" : "다음 준비"
                 color: pane.accentColor; font.pixelSize: desk.roomy ? 22 : 20; font.weight: Font.Bold
             }
             LabelText {
@@ -1200,7 +1269,8 @@ ApplicationWindow {
             color: "#ffcd8d"; font.weight: Font.Bold
         }
         Command {
-            visible: pane.stage
+            visible: pane.stage && !pane.lost
+            enabled: desk.outputReady
             x: parent.width-width
             y: Math.round((pane.head-height)/2)
             fill: pane.dark ? "#ffbe7d" : "#223d40"
@@ -1218,7 +1288,7 @@ ApplicationWindow {
             clip: true
             color: "black"
             Poster {
-                visible: !pane.dark
+                visible: !pane.dark && !pane.lost
                 transformOrigin: Item.TopLeft
                 scale: pane.width/960
                 story: pane.number
@@ -1227,18 +1297,67 @@ ApplicationWindow {
                 namePx: pane.stage ? desk.onStage.namePx : who.px
                 orgPx: pane.stage ? desk.onStage.orgPx : where.px
             }
+            Rectangle {
+                anchors.fill: parent
+                visible: pane.lost
+                color: "#1c3437"
+                Column {
+                    anchors.centerIn: parent
+                    spacing: 13
+                    Item {
+                        width: pane.width - 42; height: 126
+                        Rectangle {
+                            width: 202; height: 115; color: "black"; y: 5
+                            clip: true
+                            Poster {
+                                visible: !pane.dark
+                                transformOrigin: Item.TopLeft
+                                scale: parent.width/960
+                                story: desk.live.slot; person: desk.live.person; office: desk.live.office
+                                namePx: desk.live.namePx; orgPx: desk.live.orgPx
+                            }
+                        }
+                        Column {
+                            x: 220; anchors.verticalCenter: parent.verticalCenter
+                            spacing: 6
+                            LabelText {
+                                text: desk.outputOpen ? "여는 중" : "송출 중단"
+                                color: "#ffbe7d"; font.pixelSize: 18; font.weight: Font.Bold
+                            }
+                            LabelText {
+                                text: desk.covered ? "가린 채 복귀" : "이 장으로 복귀"
+                                color: "white"; font.pixelSize: 23; font.weight: Font.Bold
+                            }
+                            LabelText {
+                                text: "준비한 장은 그대로 남습니다."
+                                color: "#d5e6e4"; font.pixelSize: 16
+                            }
+                        }
+                    }
+                    Command {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        visible: !desk.outputOpen
+                        text: "관객 창 다시 열기"
+                        hotkey: "F6"
+                        fill: "#ffbe7d"; ink: desk.ink
+                        typeSize: 18; height: 48; inset: 15
+                        revision: desk.maskVersion
+                        onPerform: desk.reopen()
+                    }
+                }
+            }
         }
         Item {
             id: caption
             width: pane.width; height: pane.foot
             y: pane.head+pane.canvasH
-            readonly property bool copy: pane.dark || desk.samePerson
+            readonly property bool copy: pane.lost || pane.dark || desk.samePerson
             LabelText {
                 id: restoreLabel
                 height: parent.height
                 color: pane.dark ? "#ffce99" : caption.copy ? pane.accentColor : "#a9c2bf"
                 font.weight: Font.Bold
-                text: pane.dark ? "복귀" : caption.copy ? pane.stage ? "무대" : "준비" : "진행 메모"
+                text: pane.lost ? "마지막 장" : pane.dark ? "복귀" : caption.copy ? pane.stage ? "무대" : "준비" : "진행 메모"
             }
             LabelText {
                 x: restoreLabel.width+14
@@ -1260,7 +1379,7 @@ ApplicationWindow {
                 fill: "transparent"
                 inset: 5
                 ink: "#ebf6f2"
-                text: pane.stage ? "무대 문구 수정" : "준비 문구 수정"
+                text: pane.lost ? "문구 수정" : pane.stage ? "무대 문구 수정" : "준비 문구 수정"
                 hotkey: pane.stage ? "F2" : "F3"; symbol: "pen"
                 enabled: !desk.inProgress
                 onPerform: {
@@ -1361,11 +1480,13 @@ ApplicationWindow {
                 x: who.x; y: who.y+who.height+5
                 width: sendButton.x-x-14
                 height: 32
-                text: editing.error || (desk.covered ? "가림을 풀면 원래 장으로 돌아옵니다. 그 뒤에 준비한 장을 보내세요."
+                text: editing.error || (desk.outputFrame && !desk.outputReady ? "관객 창이 돌아왔습니다. 곧 송출과 가림을 쓸 수 있습니다."
+                               : !desk.outputReady ? "관객 창이 돌아올 때까지 송출과 가림을 쓸 수 없습니다."
+                               : desk.covered ? "가림을 풀면 원래 장으로 돌아옵니다. 그 뒤에 준비한 장을 보내세요."
                                : desk.noChange ? "지금 무대와 같습니다."
                                : desk.revised ? "이름과 소속은 무대에 보낼 때 함께 저장됩니다."
                                : "")
-                color: editing.error || desk.covered ? desk.alert : desk.slate
+                color: editing.error || !desk.outputReady || desk.covered ? desk.alert : desk.slate
             }
             Command {
                 id: sendButton
@@ -1374,7 +1495,9 @@ ApplicationWindow {
                 enabled: desk.allowed && !autoGuard.running
                 fill: enabled ? desk.teal : "#e1e9e6"
                 ink: enabled ? "white" : desk.ink
-                text: desk.covered ? "가림 해제 후 보내기" : desk.inProgress ? "입력 중"
+                text: desk.outputFrame && !desk.outputReady ? "잠시 뒤 보내기"
+                      : !desk.outputReady ? "보내기 잠김" : desk.sending ? "보내는 중"
+                      : desk.covered ? "가림 해제 후 보내기" : desk.inProgress ? "입력 중"
                       : desk.noChange ? "이미 무대에 있음" : !desk.allowed ? "무대로 보내기"
                       : (desk.draft.person.length > 6 ? desk.number(desk.pick)+"번" : desk.draft.person)+" 보내기"
                 hotkey: "F5"; symbol: "take"
@@ -1388,7 +1511,8 @@ ApplicationWindow {
                 horizontalAlignment: Text.AlignHCenter
                 font.weight: Font.DemiBold
                 color: desk.slate
-                text: autoGuard.running ? "중복 방지 중 · 곧 보낼 수 있습니다"
+                text: !desk.outputReady ? "준비와 대기 순서를 유지합니다"
+                    : autoGuard.running ? "중복 방지 중 · 곧 보낼 수 있습니다"
                     : desk.noChange ? "아래에서 다음 사람을 골라 주세요" : desk.next < 0 ? "보낸 뒤에는 직접 선택하세요" :
                     "보낸 뒤  " + desk.number(desk.next) + "  " + desk.pendingLabel(desk.next)
                     + (desk.parked >= 0 ? " 다시 준비" : " 자동 준비")
@@ -1463,7 +1587,7 @@ ApplicationWindow {
                     LabelText {
                         id: cueState
                         x: slot.width-width-slot.gutter; y: 9; height: 28
-                        text: slot.air ? desk.covered ? "복귀" : "무대" : slot.ready ? "준비" : desk.parked===slot.index ? "대기" : ""
+                        text: slot.air ? !desk.outputReady ? "직전" : desk.covered ? "복귀" : "무대" : slot.ready ? "준비" : desk.parked===slot.index ? "대기" : ""
                         color: slot.ready ? desk.accent : slot.air ? desk.alert : desk.teal
                         font.pixelSize: 15; font.weight: Font.Bold
                     }
