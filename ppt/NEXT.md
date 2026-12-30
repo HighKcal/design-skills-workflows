@@ -2,22 +2,24 @@
 
 작업 범위는 `ppt/`다. 재개 시 루트 AGENTS.md와 PPT_Design_Workflow.txt를 읽고 담당 변경·마지막 회차의 실제 파일·`python3 lab.py status`를 대조한다. 다른 담당자의 파일은 건드리지 않는다. 연구 절차와 제작용 스킬을 구분한다.
 
-## 0040 종료 · 채택본 0002
+## 0041 종료 · 채택본 0002
 
-[이번 비교](runs/0040/decision.md) · [독립 기록](runs/0040/review.md) · [판정 규칙](research/series13/point.md) · [두 의뢰와 환경 구성](research/series13/README.md) · [배포본](exports/0002/SKILL.md)
+[이번 비교](runs/0041/decision.md) · [독립 기록](runs/0041/review.md) · [판정 규칙](research/series13/point.md) · [두 의뢰와 환경 구성](research/series13/README.md) · [배포본](exports/0002/SKILL.md)
 
-0040은 닫혔다. 재개는 아래 명령과 담당 변경을 확인한 뒤 같은 동결 조건으로 0041 두 번째 공연을 연다. 앞선 시안, 결과, 검토는 주지 않는다. 각자 공통 요구와 배정 스킬을 받아 새로 만든다.
+다음은 0042다. [Interval](research/series13/tag/brief/request.md)의 `brief` 및 `reprise`로 작업 입력과 검토 계획만 바꾸고 `draft` 서명을 유지한다. `python3 lab.py begin` 전에 [대조값](research/series13/point.md#고정한-값)을 확인한다. 양쪽 모두 새 작업자가 맡는다.
 
-별도 작품 ‘파도 한 장’은 `.work/undertow/`에 있다. `lots`와 `bits`는 7장 외 모든 화면이 같다. `room/bright.md`, `room/west.md`의 두 AI 모두 네 글자 가로 배치는 연출로, 완성품과 같은 비율로 쌓은 쪽은 업무로 골랐다. 둘 다 8장 마지막 줄의 금액 간격을 지적했다. `sketch.mjs`와 `stacks`로 합친 구도를 보고 있다. 18 cm씩 110장에 필요한 19.8 m와 여유 한 장까지 19.98 m를 구별한다.
+별도 작품 ‘파도 한 장’은 `.work/undertow/`에 있다. `lots`와 `bits`는 7장 외 모든 화면이 같다. `room/bright.md`, `room/west.md`의 두 AI 모두 네 글자 가로 배치는 연출로, 완성품과 같은 비율로 쌓은 쪽은 업무로 골랐다. 둘 다 8장 마지막 줄의 금액 간격을 지적했다. `film.mjs`에서 10장으로 개작했다. `block`과 `slope`는 조각 위 네 글자 위치만 바꿨다. 18 cm씩 110장에 필요한 19.80 m와 전시할 한 장까지 19.98 m를 구별한다. `room/{east,muse,deep,sand}.md`에 상영 검토와 12·21 cm 폐기 시의 주문 판단을 기록한다. 7장 문장과 9장 필수·선택을 보완한다. `hand3.mjs`의 `card`, `slip`은 회의를 못 본 사람에게 전달하는 한 장짜리다. `room/{cream,milk}.md`에서 따로 검토한다. `ref.mjs`로 첫 두 작품의 18장 재제작 일치를 확인했다.
+
+별도 ‘쫑긋’ 공개 예제는 공연 짝이 모두 닫힌 후 진행한다. `.work/beak/`에서 자료용 사진과 편집용 글자로 4장 표의 정체를 알리는 방법을 시도한다. 실험의 글자 금지는 유지하고 다른 의뢰로 만든다. 1장과 6장을 한 쌍으로 만들고 2~5장의 축과 손, 6장의 꼬리 끝과 느낌표 여유를 살린다.
 
 ```bash
 source tools/runtime.sh
 export FONTCONFIG_FILE="$PWD/.work/estuary/fonts.conf"
 python3 lab.py status
-python3 tools/audit_run.py 0040
+python3 tools/audit_run.py 0041
 ```
 
-이 기기의 독립 산출물은 `.work/r13/pairs/0040` 아래다. 작업 환경이 바뀌면 [서체 구성](research/series13/README.md#재현)에 따라 설정한다. 닫힌 회차는 그대로 두고 필요하면 `python3 tools/replay_run.py 0040 .work/check-0040 --rebuild`를 새 경로에 실행한다. 각 회차는 같은 모델의 독립 제작자 두 명, 관람 여섯 명, 파일 검토 한 명이다. `tools/prepare_reading.py`에서 `--action 2 4 --point`에 공연만 `--talk`를 더한다. 앞의 두 짝은 쫑긋, 나머지 두 짝은 Interval이다. 네 짝의 판단은 마지막에서만 내린다.
+이 기기의 독립 산출물은 `.work/r13/pairs/0041` 아래다. 작업 환경이 바뀌면 [서체 구성](research/series13/README.md#재현)에 따라 설정한다. 닫힌 회차는 그대로 두고 필요하면 `python3 tools/replay_run.py 0041 .work/check-0041 --rebuild`를 새 경로에 실행한다. 각 회차는 같은 모델의 독립 제작자 두 명, 관람 여섯 명, 파일 검토 한 명이다. `tools/prepare_reading.py`에서 `--action 2 4 --point`에 공연만 `--talk`를 더한다. 앞의 두 짝은 쫑긋, 나머지 두 짝은 Interval이다. 네 짝의 판단은 마지막에서만 내린다.
 
 ## 환경과 진행 기록
 
@@ -134,6 +136,10 @@ python3 tools/audit_run.py 0040
 
 2026-12-30. 공통 요구를 명시했다. 두 안 모두 조작 전후를 보라는 의뢰를 받고 후보만 마지막 동작부터 한 장씩 되짚는다. 같은 단서와 새 판정 조건, 기존 쫑긋과 새 Interval의 네 짝을 다시 고정했다. 5장 직후와 마지막 재방문을 분리했다. 93개 단위 테스트와 배포본 확인. 후보 서명 `20dae7119f37edc7b7b7da1eba7b348cfde89b73dadc29b7e84a8549d0bf2ad1`.
 
-### [0040 · 손을 놓을 때와 다시 누를 때](runs/0040/decision.md)
+### [0040 · 손을 놓을 때와 다시 누를 때](runs/0040/decision.md) · `02133bd`
 
 2026-12-30. 보류. 첫 짝은 후보 우세다. 4명 모두 첫 동작과 변화를 맞혔고 두 비교자 모두 마지막에 꼬리 끝을 짚을 수 있는 후보를 골랐다. 독창성은 한 명씩 먼저 본 편이다. 양쪽 모두 원본과 용무가 맞는다. 후보 6장 사본에서 느낌표 하나로 제목이 꺾였다. 재출력 12장과 재제작·비교 화면 일치, 보존 해시 11건 확인.
+
+### [0041 · 입이 먼저, 매달린 표는 다음](runs/0041/decision.md)
+
+2026-12-30. 보류. 후보 우세. 네 명 모두 첫 행동과 5장 상태를 확인했다. 두 비교자 모두 대사 전후 A 상영을 택했고 독창성은 기준 단독과 양쪽 인정이다. 시안에는 2~3장만 있다. 사본의 느낌표 한 글자는 양쪽 모두 들어갔다. 12장 재출력·재제작과 비교 화면 일치, 보존 해시 11건, 테스트 93개와 배포 해시 확인.

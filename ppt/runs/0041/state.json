@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0041",
+  "inputs": {
+    "brief": "1d82f6f5520e5adea794f25334902d0e1d4b415f6d5b6b82ff220fa34f2ba2d2",
+    "bench": "494a5be0fb856116bcea8577ed4a52312643b8a9a9de966f29cc27f93bf2364b",
+    "draft": "20dae7119f37edc7b7b7da1eba7b348cfde89b73dadc29b7e84a8549d0bf2ad1",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-30T07:25:44.289411+00:00",
+  "preview": "3e79dd9b685107c829487f28dbf8ce48f799bd9252d6d05e04c701d008647cfa",
+  "outputs": {
+    "after/out": "3fe65e3252a4653f983e10e44e9fbc7f11dd28cc551009c344069e70254c74f9",
+    "after/views": "24f9a7a63a6128e90a919302bfab8902df7ffbbba8b4a994df8dcb71bb8e7b0f",
+    "before/out": "5695fda4ae28ecde2c9b377554541109631f8a237bd30cbdbc05f7399836859d",
+    "before/views": "b9e1fa833380550caa9a007481cc8384f84097809fe80710d461c04bdebf9903",
+    "pair": "848aa4e26c15ae892ed423ffb9d937c2874083275f6ca123c1d71b94114a8f79"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "b927537dffe73f6201042f211974b67781cd7c766d550a39cb8546b132942df4",
+  "decision": "hold",
+  "reason": "0041은 마지막에 손을 댈 곳을 살린 후보 우세다. 상영 선택은 두 명 모두 후보, 독창성은 기준 하나와 양쪽 하나다. 첫 행동 차이와 6장에서 거슬러 작업한 직접 근거는 없다. 근거는 runs/0041/decision.md 및 공개 전 검토.",
+  "next": "사전 고정한 새 의뢰 Interval로 0042를 진행한다. 기존 0002를 유지한다.",
+  "ended": "2026-12-30T07:36:08.332557+00:00"
+}
