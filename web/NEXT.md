@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-30 09:28 UTC. **web/ · 0007 making.** 제작 지침 미제공과 선확정 한 파일 비교.
+2026-12-30 09:32 UTC. **web/ · 0007 reviewing.** 8개 원본·64장 준비, 기존 짝 유지.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/change-plan.test.mjs tests/change-passage.test.mjs
 ```
 
-**재개 지점** 0007 making. 네 쌍 여덟 원본 검증. 전체 촬영 `work/seven/frames-I299ep` 시작. `visits.json`과 `./with-env node research/check-views.mjs runs/0007`를 확인하고 실제 화면 대조 후에만 `./with-env python3 lab.py pair` 한 번. 미배부. 별도 촬영실 자료 `work/spaces/voices/report.md`, 고해상도 세 장 `work/spaces/final01/` 실행 중.
+**재개 지점** 0007 reviewing. 미배부, 다음은 `work/seven/packets-ct3Ovc/u01`. `./with-env python3 lab.py status` 및 아래 배부·완료 대조. pair·준비 반복 금지. 인계 s01~32와 단독 u01~16을 모두 마친 뒤 v01~32. 한 대화 한 자리, 번호순. 별도 `work/spaces/final01` 렌더 진행 중.
 
 ## 결정과 근거
 
@@ -170,3 +170,5 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - 8f737c3 원격 확인. 09:19 UTC에 cedar 완료, `work/seven/confirmed/cedar`와 세 파일 대조 후 `runs/0007/after/out/y2`에 보존. 다른 제작자 완료 통지를 기다리며 두 부스·비교표 대조를 추가한다. 촬영실 후기 조사는 별도 대화 `room_voices`에 위임했고 `work/spaces/dev`에 직접 설계한 실내 두 곳의 작업 중 모델을 남겼다.
 - elm 09:24 UTC에 완료 통지. `work/seven/confirmed/elm`과 `runs/0007/before/out/y2` 세 파일 대조. y2 두 안 파일 390px 예비 사용 각 35단계 통과, `work/seven/frames-KLiK2Z`에서 촬영 조건을 맞췄다. `work/spaces/confirmed/voices`에 별도 조사자 `room_voices`의 최종 답과 `research/specimens/model.py`의 시안 `work/spaces/rooms01, rooms02`는 분리했다.
 - [y2 두 안](runs/0007/making.md) `work/seven/y2.json`에 대조 자료 위치 보존. 세 엔진 20경로·596단계·실수령 196개, 별도 16경로·368단계·수령 0개, 키 186회·수령 12개, 적용 안팎 8건 및 높이 변화 16건 확인. 대조 코드 17건, 판정표 7건 통과. `work/seven/frames-I299ep`에 전체 촬영 시작.
+- 6dd084f 원격 확인. `work/seven/frames-I299ep` 64장 검증 완료, `work/seven/groups-5YShtJ`에서 실제 장면 비교. 예비 촬영과 59장 바이트 일치. 5장 변경 영역 좌표를 다시 측정했다. 09:31 UTC에 `lab.py pair` 한 번, status reviewing. 배부 준비 폴더 `work/seven/packets-ct3Ovc` 생성 중. 아직 누구에게도 배부하지 않았다.
+- 배부 폴더 `work/seven/packets-ct3Ovc` 80자리·기술 네 쌍 준비. 별도 시작 화면 `work/seven/preview-tZJ88N` 32종 중 30장 바이트 동일. y2 1440 인계 둘은 12픽셀·55픽셀 색 차이만 확인. 좌표 검사창 보정 후 회귀 18건 통과.

@@ -117,6 +117,15 @@ export function deliveries(rows, inspected, expected) {
   }
 }
 
+// These visits use DPR 1. The paint helper converts the extent to the live viewport's CSS units.
+export async function frameDifference(page, a, b) {
+  const width = a.readUInt32BE(16)
+  const height = a.readUInt32BE(20)
+  assert.ok((width === 390 && height === 844) || (width === 1440 && height === 900))
+  await page.setViewportSize({ width, height })
+  return replayDifference(page, a, b)
+}
+
 export async function checkVisit(folder, pair, expected) {
   const rows = (await exact(join(folder, 'events.jsonl')))
     .toString('utf8')
@@ -130,7 +139,7 @@ export async function checkVisit(folder, pair, expected) {
     await withBrowser('chromium', async (b) => {
       const page = await b.newPage()
       for (const name of again.changed)
-        differences[name] = await replayDifference(
+        differences[name] = await frameDifference(
           page,
           await exact(join(folder, name)),
           await exact(join(again.dir, name))
