@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-30 11:11 UTC. **web/ · 0007 closed, keep.** 촬영실 방문 8건과 별도 판독 완료. 제작 지침 미채택.
+2026-12-30 11:20 UTC. **web/ · 0007 closed, keep.** 예시와 실제 선택의 범위 조사 완료. 제작 지침 미채택.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/change-plan.test.mjs tests/change-passage.test.mjs
 ```
 
-**재개 지점** `./with-env node --test tests/rooms-visit.test.mjs`로 대표 경로를 확인한다. 방문 8건은 재배부하지 않는다. 다음은 예시의 출처와 실제 선택 범위를 구별하는 공연장·협업 도구 근거와 키 반복 사례를 교차 조사한다. 0007 종료.
+**재개 지점** 닫힌 회차와 첫 방문은 다시 시작하지 않는다. `./with-env node --test tests/rooms-visit.test.mjs`가 대표 경로다. 다음은 그림의 예시와 실제 제공물이 같거나 일부 다른 새 시제품에서 정보량과 노출 기회를 맞춘 뒤 묶음 표현을 대조한다. 새 제작 지침·의뢰와 평가 규칙은 별도 등록 전이다.
 
 ## 결정과 근거
 
@@ -60,3 +60,4 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - 1~6 응답 완료, 7·8 배부. `work/surface/main/visScan.mjs`로 완료 건만 별도 사본에서 되짚는다. `work/spaces/visits-N8HHe1/replay-{1,2,3}.json` 원본 화면 46장·TXT 3개 동일.
 - 1~8 완료. `work/spaces/visits-N8HHe1` 안에 `received.json`과 `check-reader.json`을 보존·대조했다. 방문 응답 56개, 원본과 같은 화면 119개, 같은 TXT 8개. `replay-번호.json`과 `order-judge.tsv`는 5번 답까지의 77장을 별도로 재확인한 판독과 일치한다. `work/surface/main/roomsRecords.py`로 원문과 단계·크기·시간 조작·회전·다운로드를 대조했다. 요금은 제시 화면에서 별도로 읽었다.
 - [예비 방문 결과](research/specimens/readings.md). 다섯 번째까지 당일 조건은 양쪽 4/4, 연출 예시까지 맞힌 답은 직접 표시 4/4와 열기 0/4. 후자 네 건은 예시를 본 기회가 없었고 추가 사용 뒤 양쪽 4/4. 복귀 화면 한 장에 두 근거가 함께 있었던 경우는 1440의 직접 표시 2건. `work/surface/main/postCaption1.log` 네 쌍의 문구 노출·달라지는 영역과 파일 확인값 통과.
+- 616dd15 푸시 확인. [좌석](research/scope/seats.md), [지도·협업·사진](research/scope/views.md), [Enter 입력](research/scope/press.md) 원문 대조. VSEAT 390px 실제 두 구역과 개별 좌석, 복귀·다음 구역을 관찰했다. 임시 원본은 `work/spaces/visit-yec7Uv`와 `view-nP0mfn`에만 뒀다. 두 독립 반론은 W7 동률과 촬영실 정보 노출 차이를 지적했다. 이때 근거 노출과 문항의 반례를 실행 지시문에 추가했다.
