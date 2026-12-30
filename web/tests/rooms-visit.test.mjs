@@ -1,10 +1,28 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { readFile, rm } from 'node:fs/promises'
 import { join } from 'node:path'
 import test from 'node:test'
 import { settle, visit, withBrowser } from '../research/browser.mjs'
 import { watchDownloads } from '../research/downloads.mjs'
 import { prepare, trials } from '../research/specimens/visits.mjs'
+
+// Check the text lines, including their ends, at the point of return.
+async function readable(page, selector) {
+  return page.locator(selector).evaluate((el) => {
+    const range = document.createRange()
+    range.selectNodeContents(el)
+    const lines = [...range.getClientRects()].filter((r) => r.width > 1 && r.height > 1)
+    return (
+      lines.length > 0 &&
+      lines.every((r) =>
+        [r.left + 0.7, r.right - 0.7].every((x) =>
+          [r.top + 0.7, r.bottom - 0.7].every((y) => el.contains(document.elementFromPoint(x, y)))
+        )
+      )
+    )
+  })
+}
 
 async function frame(page) {
   await settle(page)
@@ -45,7 +63,10 @@ async function run(browser, folder, width, inside, i) {
       const opening = await frame(page)
       const room = (n) => page.locator('.rooms input').nth(n).click()
       await room(i)
+      if (width === 390) await page.click('.quick')
       await page.locator('.times input').nth(i).click()
+      await settle(page)
+      assert.equal(await readable(page, '#light'), true)
       await room(i + 1)
       assert.equal(await page.innerText('#room'), ['Patio', 'Rouge'][i])
       await room(i)
@@ -57,6 +78,13 @@ async function run(browser, folder, width, inside, i) {
       await page.locator('.sheet button').nth(i).click()
       await page.mouse.move(1, 1)
       const returned = await frame(page)
+      assert.ok(await readable(page, '#caption'))
+      assert.equal(await readable(page, '#light'), width === 1440)
+      if (width === 390) {
+        assert.ok(await readable(page, '#slot'))
+        assert.ok(await readable(page, '#price'))
+        assert.ok(await page.locator('#light').evaluate((p) => p.getBoundingClientRect().top >= innerHeight))
+      }
       assert.equal(await page.innerText('#room'), name)
       assert.equal(
         await page.innerText('#caption'),
@@ -74,6 +102,13 @@ async function run(browser, folder, width, inside, i) {
         const received = await downloads.during(() => page.click('#get'))
         assert.equal(received.length, 1)
         assert.ok(received[0].bytes.toString().includes(light))
+        // Independently received in the eight original visits, four times per set.
+        assert.equal(
+          createHash('sha256').update(received[0].bytes).digest('hex'),
+          i
+            ? 'c3e7f1deb8cbab550dd2d2c16f405d293dac5dd99c48159fe8465a4e56fd5999'
+            : 'a17e1bac755cb5d2601ccf748ddb2f4c212ff033c03b34c62d2f21ad0752c3a0'
+        )
         assert.equal(received[0].name, 'OddHour-' + name + '-' + (i ? '14' : '09') + 'h-340x420cm.txt')
         assert.deepEqual(issues, [])
         return { opening, returned, detail, file: received[0] }

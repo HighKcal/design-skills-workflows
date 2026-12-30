@@ -4,7 +4,7 @@
 
 ## 구현을 보고 싶다면
 
-[Odd Hour Studio](research/specimens/rooms/index.html)에서 오후의 촬영실을 고른다. 파란 소파에 드리운 창살 그림자가 선택한 시간에도 생길지 살펴보고, 가로 420 × 깊이 340cm의 세트를 90° 돌려 같은 면적의 두 방을 비교한다. [촬영 메모와 도면 검증](research/specimens/rooms.md)에 사진과 실제 대여 조건의 차이, 치수와 파일을 확인한 방법이 있다.
+[Odd Hour Studio](research/specimens/rooms/index.html)에서 오후의 촬영실을 고른다. 파란 소파에 드리운 창살 그림자가 선택한 시간에도 생길지 살펴보고, 가로 420 × 깊이 340cm의 세트를 90° 돌려 같은 면적의 두 방을 비교한다. [촬영 메모와 도면 검증](research/specimens/rooms.md)에 사진과 실제 대여 조건의 차이, 치수와 파일을 확인한 방법이 있다. [첫 사용 기록](research/specimens/readings.md)에서는 사진 설명을 보려면 한 번 더 열어야 할 때 답이 어떻게 달라졌는지 확인했다.
 
 [일요일의 운동장](research/continuity/weekend/index.html)에서 민서와 하준에게 그림엽서를 골라 준다. 엽서를 뒤집어 이름을 보고 **그림 교환**을 누른다. [엽서 선택표](research/continuity/weekend.md)에 무엇이 바뀌고 무엇이 남는지 확인한 다음 한 장짜리 A4로 인쇄할 수 있다. 실제 주문은 하지 않는다.
 

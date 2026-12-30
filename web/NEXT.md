@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-30 11:01 UTC. **web/ · 0007 closed, keep.** 제작 지침 미채택. 촬영실의 복귀와 배부 전 기술 대조를 마쳤다.
+2026-12-30 11:11 UTC. **web/ · 0007 closed, keep.** 촬영실 방문 8건과 별도 판독 완료. 제작 지침 미채택.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/change-plan.test.mjs tests/change-passage.test.mjs
 ```
 
-**재개 지점** `./with-env python3 lab.py status`와 `./with-env python3 -m research.history` 확인. 0007을 재배부하지 않는다. 촬영실 예비 방문 배부 진척을 아래와 대조한다. 배부 전이면 `./with-env node research/specimens/visits.mjs`를 한 번만 실행한다. 배부가 시작됐다면 해당 묶음과 주문표를 유지하고 완료된 대화의 기록만 읽는다.
+**재개 지점** `./with-env node --test tests/rooms-visit.test.mjs`로 대표 경로를 확인한다. 방문 8건은 재배부하지 않는다. 다음은 예시의 출처와 실제 선택 범위를 구별하는 공연장·협업 도구 근거와 키 반복 사례를 교차 조사한다. 0007 종료.
 
 ## 결정과 근거
 
@@ -56,3 +56,7 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - 같은 문서 앞뒤 24경로는 유지됐지만 다른 문서에 갔다 돌아오면 모두 기본값. `work/spaces/forget-cihBvm`과 임시 대조 `work/spaces/back-{native,live,end,exit,slot}`. `work/surface/main/back-rooms-{A,B}.log` 6경로와 `work/spaces/before-yi7uZ2` 추가 30경로씩. 추가 대조에서 slot 30/30, exit 24/30, live 11/30. 저장 거부와 두 번째 방문을 구분해 보완한다.
 - 8d8ffdf 원격 반영. 촬영실의 새 복귀 처리에서는 네 값을 탭에 두고 문서 내 링크가 한 방문 식별자를 공유한다. `work/spaces/before-xocSre`에서 30경로 일치. 실패 모의에서 쓰기 누락을 감지해도 과거 값이 남던 문제를 수정했다. `work/surface/main/rooms-R1.log` 3개 하위 실패와 `rooms-D.log` 전 검사 150건 통과. [기술 근거](research/specimens/rooms.md).
 - [예비 방문 조건](research/specimens/protocol.md) 확정. `work/surface/main/preCaption1.log` 네 쌍의 첫 화면·복귀 화면은 설명만 가리면 같고 대여 안내창과 TXT가 같다. [진행표](research/specimens/visits.mjs)와 [대조](tests/rooms-visit.test.mjs)를 배부 전 고정했다.
+- 49dde08 원격 반영. 예비 방문 `work/spaces/visits-N8HHe1`의 사본 8개와 `order.txt`, 대화별 START.txt를 준비했다. 배부 직전과 완료 때 `sent.tsv`에 각각 남긴다. 해당 대화가 완료했다고 알리기 전에는 답변 파일을 열지 않는다.
+- 1~6 응답 완료, 7·8 배부. `work/surface/main/visScan.mjs`로 완료 건만 별도 사본에서 되짚는다. `work/spaces/visits-N8HHe1/replay-{1,2,3}.json` 원본 화면 46장·TXT 3개 동일.
+- 1~8 완료. `work/spaces/visits-N8HHe1` 안에 `received.json`과 `check-reader.json`을 보존·대조했다. 방문 응답 56개, 원본과 같은 화면 119개, 같은 TXT 8개. `replay-번호.json`과 `order-judge.tsv`는 5번 답까지의 77장을 별도로 재확인한 판독과 일치한다. `work/surface/main/roomsRecords.py`로 원문과 단계·크기·시간 조작·회전·다운로드를 대조했다. 요금은 제시 화면에서 별도로 읽었다.
+- [예비 방문 결과](research/specimens/readings.md). 다섯 번째까지 당일 조건은 양쪽 4/4, 연출 예시까지 맞힌 답은 직접 표시 4/4와 열기 0/4. 후자 네 건은 예시를 본 기회가 없었고 추가 사용 뒤 양쪽 4/4. 복귀 화면 한 장에 두 근거가 함께 있었던 경우는 1440의 직접 표시 2건. `work/surface/main/postCaption1.log` 네 쌍의 문구 노출·달라지는 영역과 파일 확인값 통과.
