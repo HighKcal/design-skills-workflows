@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-30 08:02 UTC. **web/ · 0006 종료 hold.** 제작 스킬 채택 전.
+2026-12-30 08:05 UTC. **web/ · 0007 지침 선확정.** 0006 종료 hold, 제작 스킬 채택 전.
 
 ## 다시 시작할 때
 
@@ -18,10 +18,10 @@ git diff --cached -- "$track/"
 ```bash
 python3 lab.py status
 ./with-env python3 -m research.history
-./with-env node --test tests/dusk.test.mjs
+./with-env node --test tests/change-plan.test.mjs tests/change-passage.test.mjs
 ```
 
-**재개 지점** 0007용 짧은 제작 지침을 먼저 설계하고 검토해 식별값을 남긴다. 목표는 변경을 미루는 서비스에서 아직 유효한 결과와 바뀔 대상의 구별이다. 0006 보류, 채택본 없음. 배편 시안은 정식 비교에 재사용하지 않는다. 독립 의뢰 작성·기준 확정·`lab.py begin` 전이다.
+**재개 지점** `draft/`의 0007 지침을 선확정했다. `lab.py begin` 전. 한국어 상품 비교와 영어 업무 서비스의 독립 의뢰를 새로 작성해 자료·기대값을 교차 검증한다. 입력과 검토 기준의 동결이 끝날 때까지 제작하지 않는다.
 
 ## 결정과 근거
 
@@ -145,3 +145,7 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - [편집 중 받기 판독](research/change/contract.md) 반례 10건 및 장면·수령 대조 3건 통과. `work/change/{diagnosis,single}/report.md`의 제안대로 최초 상태를 매번 내는 경우와 시각과 장소를 동시에 맞춰야 하는 경우도 구분한다. `work/passage-AN1PhI`에서 배편 수리 중간본의 뒤로 이동 6경로(세 엔진 HTTP와 파일) 각 24단계 대조 통과. `work/change/layout-S68Ttf`의 432건은 문서 폭 넘침 0. 안내에서 돌아올 위치와 WebKit의 키 이동 가림, 두 번째 배치의 저장 안내 가림은 남았다.
 - 770b861 원격 확인. [파랑해운 완성본](research/change/README.md)에서 세 엔진 HTTP·로컬 24경로 576단계, 216표 통과. 발급 위치를 고친 최종 기록은 `work/passage-qYFqaO`, 키 복귀 72건·누르기 216건 `work/move-Eewdlf`, 직접 연 키 경로 24건 `work/change/keys-vkklvk`. 비교 원본과 픽셀이 같은 새 22장은 `work/passage-pair-0nfIex`·`work/passage-one-CMk6dB`. [판독 기록](research/change/readings.md)에서 현재 행이 안 보이는 320 확대 중 운임만 있으면 현재를 모른다고 했고, 잘못된 요약은 그대로 읽혔다. 선택과 근거를 별도 문항으로 나누기로 했다.
 - 표준 초점 복귀는 `work/change/keys-0plp4F` 0/24에서 `work/change/keys-XVPzJg` 24/24. 늦은 글자 확대 직후 12건이 다시 가려졌고 행 위치를 따라가다가 수동 조작 시 멈추게 해 수리했다. 창 크기 재검사 `layout-hLDPF6`은 Firefox 크기 변경 도중 정지해 직접 종료했다. 안내 제목을 기다린 `work/surface/main/runBoundedScale.mjs`와 `work/change/layout-GCuCk7`에서 432건 가로 넘침 0. 미판정 대비 별도 표본은 `work/change/ink-emYDsA` 45건. 새 자동검사 14건 통과. AI 검토와 사용자의 실제 평가는 구분한다.
+
+## 0007 준비
+
+- fc199e2 원격 확인. [지침 선확정](research/REGISTRY.md) 전 별도 두 대화는 `work/change/{wayfinding,roster}/report.md`에 도서관과 합창단의 적용 구상을 남겼다. 취소·적용이 있는 경우와 권한 범위를 구분했다. `draft/web-craft/SKILL.md` 1,170자, skill-creator 형식 검사와 0006 머리말 일치 확인. `lab.signature`는 f54afa08461cc1db884af64d62a203a7c777d43cff9c7b46e0e08ec32c79dcbf. 자동 선택은 미검증.
