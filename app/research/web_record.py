@@ -1,9 +1,12 @@
 """Read the facilitator's web-play log. Check receipts before relating the two orders."""
 import argparse
 from collections import Counter
+import io
 import json
 from pathlib import Path
 import sys
+
+from PIL import Image
 
 from lab import ROOT, check
 from research.firstlook import CHOICES, keep, screen, stamp
@@ -44,13 +47,19 @@ def session(folder):
             last = dict(name=name, digest=stamp(data))
             check(dims == (size["width"], size["height"]) and last["digest"] == entry["digest"],
                   "화면 크기 또는 내용이 바뀌었습니다.")
+            # Record shown pixels separately from the file and consecutive duplicates.
+            with Image.open(io.BytesIO(data)) as image:
+                visible.append(stamp(image.convert("RGBA").convert("RGBa").tobytes()))
+            if not distinct or distinct[-1] != visible[-1]:
+                distinct.append(visible[-1])
             seq += 1
             expected.add(name)
 
         html = read(hidden / str(variant) / "index.html")
         check(stamp(html) == first["digests"][variant-1], "검토한 파일과 대조 자료가 다릅니다.")
         last, seq = None, 0
-        count = Counter()
+        count = Counter(controls=0)
+        visible, distinct = [], []
         while True:
             intent = take("intent")
             op, values, why = intent["op"], intent["values"], intent["why"]
@@ -90,6 +99,8 @@ def session(folder):
                 events = {e["type"] for e in report["events"] if e["trusted"]}
                 if not {"touchstart","touchend"} <= events:
                     count["incompleteTouch"] += 1
+                else:
+                    count["controls"] += 1
                 if events.intersection({"touchcancel","pointercancel"}):
                     count["cancel"] += 1
                 if report["start"] != report["end"] or "scroll" in events:
@@ -116,17 +127,50 @@ def session(folder):
                 check(op == "draw" and len(after["delta"]) == 2, "문서 이동 기록 확인")
                 if any(after["delta"]):
                     count["netScroll"] += 1
-        summary.append(dict(tag=first["order"][variant-1], frames=seq, **count))
+        summary.append(dict(tag=first["order"][variant-1], frames=seq,
+                            visible=stamp("".join(visible).encode()),
+                            scenes=stamp("".join(distinct).encode()), **count))
     check(next(steps, None) is None, "마감 뒤 추가 기록 확인")
     files = {p.name for p in shown.iterdir()}
     check(files in (expected, expected | {"preference.md"}), "관찰 자료 누락 또는 추가 확인")
     return first, summary, len(diagnostics), stamp(log)
 
 
+def choice_path(folder):
+    return ROOT / ".local/.web-play" / directory(folder).name / "choice.sha256"
+
+
+def controlled(uses):
+    return all(use["controls"] for use in uses)
+
+
 def prefer(folder, selected, text):
     check(selected in CHOICES and text.strip(), "비교 근거를 남기세요.")
-    *_, digest = session(folder)
-    keep(directory(folder) / "preference.md", f"{selected}\n{digest}\n{text.strip()}\n".encode())
+    info, uses, _, digest = session(folder)
+    check(selected == "unknown" or controlled(uses), "두 안에서 접촉을 확인하세요.")
+    answer = f"{selected}\n{digest}\n{text.strip()}\n".encode()
+    if info.get("sealed"):
+        keep(choice_path(folder), stamp(answer).encode())
+    keep(directory(folder) / "preference.md", answer)
+
+
+def selection(folder, info, uses, digest, *, optional=False):
+    """A completed session can be replayed before the first preference is submitted."""
+    path = directory(folder) / "preference.md"
+    proof = choice_path(folder)
+    if optional and not path.exists():
+        check(not proof.exists(), "선택 원문 누락")
+        return None
+    answer = read(path)
+    if info.get("sealed"):
+        check(read(proof) == stamp(answer).encode(), "선택 또는 근거 변경")
+    else:
+        check(not proof.exists(), "옛 기록과 새 제출 지문이 섞였습니다.")
+    tag, saved, reason = answer.decode().split("\n", 2)
+    check(saved == digest and tag in CHOICES and reason.strip(), "선택 이후 이력 확인")
+    if info.get("sealed"):
+        check(tag == "unknown" or controlled(uses), "직접 사용 기록 확인")
+    return tag
 
 
 def compare(pair, left, right):
@@ -138,18 +182,22 @@ def compare(pair, left, right):
         assignments.append(info)
         order = info["order"]
         check([sources[tag] for tag in order] == info["digests"], "비교 자료 지문 확인")
-        tag, saved, reason = read(directory(folder) / "preference.md").decode().split("\n", 2)
-        check(saved == digest and tag in CHOICES and reason.strip(), "선택 이후 이력 확인")
+        tag = selection(folder, info, uses, digest)
         choice = {"first": order[0], "second": order[1]}.get(tag, tag)
-        reviews.append(dict(reader=folder.name, uses=uses, issueBatches=issues, choice=choice))
+        first, second = uses
+        reviews.append(dict(reader=folder.name, uses=uses, issueBatches=issues, selection=tag,
+                            sameViews=first["visible"] == second["visible"],
+                            sameScenes=first["scenes"] == second["scenes"], choice=choice))
     a, b = assignments
     check(all(a[k] == b[k] for k in ("size", "engine", "version", "group")) and
-          a["order"] == b["order"][::-1], "같은 두 작품의 반대 순서를 확인하세요.")
+          a.get("sealed") == b.get("sealed") and a["order"] == b["order"][::-1],
+          "같은 두 작품의 반대 순서를 확인하세요.")
     choice = reviews[0]["choice"]
-    if choice != reviews[1]["choice"] or sources["A"] == sources["B"]:
+    if choice != reviews[1]["choice"] or sources["A"] == sources["B"] or any(
+            r["sameScenes"] or not controlled(r["uses"]) for r in reviews):
         choice = "unknown"
-    return dict(engine=a["engine"], version=a["version"], size=a["size"], reviews=reviews,
-                sharedPreference=choice)
+    return dict(engine=a["engine"], version=a["version"], size=a["size"],
+                sealed=a.get("sealed", False), reviews=reviews, sharedPreference=choice)
 
 
 def main():

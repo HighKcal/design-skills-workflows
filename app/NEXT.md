@@ -1,6 +1,6 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-30 10:45 UTC · `app/` · [일곱 번째 후보](draft/design-app-flows/SKILL.md) `746191d781f15c203ada5a0fb783f5918a70a2931c5f2ccbf90cb613b2b80bc5`. [장날](runs/0013/result.md)과 [막간](runs/0014/result.md) 모두 `closed / hold`.
+2026-12-30 10:53 UTC · `app/` · [일곱 번째 후보](draft/design-app-flows/SKILL.md) `746191d781f15c203ada5a0fb783f5918a70a2931c5f2ccbf90cb613b2b80bc5`. [장날](runs/0013/result.md)과 [막간](runs/0014/result.md) 모두 `closed / hold`.
 
 [0011](runs/0011/result.md)과 [0012](runs/0012/result.md)는 여섯 번째 후보를 비교했고 모두 `closed / hold`다. 기준은 여전히 스킬 미사용이다. 옛 후보는 `runs/0012/frozen/draft`에 보존했다. 원격에서 관객 창 복구 `232e57c`, 햇조각 `1a351b0`, 새 후보와 두 의뢰 계획 `99b3833`까지 확인했다. 실사용자와 자동 호출은 미확인이다.
 
@@ -8,7 +8,7 @@
 
 루트 AGENTS.md, 담당 변경과 두 diff, [지시문 v2.29](App_Design_Workflow.txt)를 확인한다. 작업 디렉터리는 `app/`, 도구는 [환경 안내](research/README.md)를 따른다.
 
-다음은 새벽 우유의 독립 첫인상과 실제 담기 두 순서를 나눠 검토한다. 먼저 `tests/web-play.test.mjs`를 참고해 웹 검토 기록에서 두 안을 직접 누르지 않았거나 같은 장면만 보았을 때와 최종 선택을 바꾼 경우의 검산을 확인한다. 지난 비교를 다시 배정하지 않는다.
+새벽 우유 `.local/dawn-study/readers.md`의 마지막 인계 과제부터 확인한다. `python3 -B -m research.web_record compare .local/dawn-continued .local/hedge-teal .local/sunny-iris` 뒤 `bash research/env.sh node .local/dawn-study/recreate.mjs continued`로 원래 배정의 입력을 대조한다. 두 가지만 담은 일상 과제에서 안 담은 네 종류도 수량 오류처럼 보였다. 실제로 수량이 다른 사례와 분리해 후속 대안을 만든다.
 
 ```bash
 python3 -B lab.py status
@@ -19,8 +19,11 @@ python3 -B -m unittest tests.test_checkpoint
 
 ## 별도 연구
 
-- [Qt 세 줄과 날짜 왕복](research/qml-names.md). `bash research/env.sh qt -m research.cases.qml_names` 17개 두 차례 일치. `.local/rejoin-30/qNames01.out`. `.local/{qnames30,lyric-wasp,interval-desk}`에 원인 분리와 0014 최초 제출 여섯 편의 경고. 후보 개선으로 세지 않는다.
-- 새벽 우유 `.local/dawn-study/{plan,explore,variants}.md`와 `v11.html, v11s.html`. 수량 끝의 키보드 초점과 같은 용량의 이웃 사이에서 편집을 닫을 때의 가림 수정. `keys11, bal11, scale11, impact11, retouch11`에서 8개 키보드, 합계만 같은 주문 24개, 확대 등 28조건, 192경로와 가림 복귀 45건을 확인했다. WebKit의 밀기, 실기기와 보조기기 미확인. 아직 독립 사용 전이다.
+- [웹 검토](research/web-play.md#같은-그림만-본-두-안과-바뀐-선택) `.local/dawn-study/proof-web.mjs`와 `.local/rejoin-30/wfOrig2.out`에서 같은 화면·선택 교체·대기뿐인 안의 오류 재현. `wfAct2.out` 11개, `wfPy3.log` 212개 통과. 0013의 11·22·12·21 우세는 미확인·B·B·B 유지. 옛 기록은 `sealed: false`.
+- `.local/dawn-study/{readers.md,read320.mjs,issue.mjs,recreate.mjs}`. v11 A 한 줄 B 두 열. `.local/{rain-maple,fern-cabin}`은 반대 순서 정지 첫인상 각각 A 선호. 후속 320 두 열만 딸기 요거트 그림이 보여 단서. `dread11.out` 첫 손 4건 Chromium 확인, WebKit 밀기 미재현. `.local/dawn-routine, dawn-continued`의 처음은 `bal11`과 상태·화면 일치. `.local/{pollen-lime,violet-clay}`의 일상 담기 첫 사용 두 순서 모두 A 선호, 양쪽 세 번. `dRoutine11.out` 4경로 12탭 재생. `.local/{hedge-teal,sunny-iris}`는 인계 뒤 두 품목을 맞추는 별도 배정. 모두 AI 검토.
+
+- [Qt 세 줄과 날짜 왕복](research/qml-names.md). `bash research/env.sh qt -m research.cases.qml_names` 17개 두 차례 일치. 원격 `34779bc` 확인. `.local/rejoin-30/qNames01.out`. `.local/{qnames30,lyric-wasp,interval-desk}`에 원인 분리와 0014 최초 제출 여섯 편의 경고. 후보 개선으로 세지 않는다.
+- 새벽 우유 `.local/dawn-study/{plan,explore,variants}.md`와 `v11.html, v11s.html`. 수량 끝의 키보드 초점과 같은 용량의 이웃 사이에서 편집을 닫을 때의 가림 수정. `keys11, bal11, scale11, impact11, retouch11`에서 8개 키보드, 합계만 같은 주문 24개, 확대 등 28조건, 192경로와 가림 복귀 45건을 확인했다. WebKit의 밀기, 실기기와 보조기기 미확인. `readers.md`로 비교를 먼저 정했다.
 - 다음 제작 가설에 관한 독립 조사 `.local/{basil-sky,moss-rose,harbor-ivy}/notes.md`. Apple 동영상 연속 건너뛰기, VS Code 탭 닫기와 파일 단축키, 검토 반론. 실사용자 글과 개발자 설명을 구분하고 원문과 대조한다. 다음 비교 전에 공동 조언을 새 작업자가 이미 봤는지 확인한다.
 
 ## 최근 결정과 보존 위치

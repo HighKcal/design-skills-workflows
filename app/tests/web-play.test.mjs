@@ -200,6 +200,9 @@ for (const engine of ['chromium','webkit']) test(engine+' 두 검토자, 교차 
     const result = JSON.parse(review(compare));
     assert.equal(result.sharedPreference,engine==='chromium'?'unknown':m.order[0]);
     assert.deepEqual(result.size,{width:360,height:760});
+    assert.equal(result.sealed,true);
+    assert.equal(result.reviews[0].selection,'first');
+    assert.ok(result.reviews.every(r=>!r.sameViews&&!r.sameScenes));
     for (const entry of result.reviews) {
       assert.equal(entry.uses[0].draw,1);
       assert.equal(entry.uses[1].tap,1);
@@ -360,7 +363,9 @@ for(const engine of ['chromium','webkit']){
     const records=history(a);
     const firstTouch=records.find(r=>r.type==='touch').report;
     firstTouch.events=firstTouch.events.filter(e=>e.type!=='click');
+    // Keep the altered event sample separate from the submitted choice and receipt.
     renameSync(join(a,'preference.md'),join(pair,'observed.md'));
+    renameSync(join(privateDir(a),'choice.sha256'),join(pair,'observed.sha256'));
     renameSync(log,join(pair,'observed.ndjson'));
     writeFileSync(log,records.map(r=>JSON.stringify(r)).join('\n')+'\n');
     const mismatch=await replay(a);
@@ -369,3 +374,90 @@ for(const engine of ['chromium','webkit']){
       {op:'tap',before:true,changed:false,events:false,contact:true,after:true});
   });
 }
+
+test('같은 장면에 다른 손동작을 해도 같은 선택으로 우세를 만들 수 없다', {timeout:30000}, async t=>{
+  const source=packet(t);
+  for(const tag of 'AB'){
+    // Different bytes, identical presentation.
+    writeFileSync(join(source,tag,'out','index.html'),'<meta name="viewport" content="width=device-width,initial-scale=1"><body>한 장<!--'+tag+'-->');
+  }
+  const {folders,ended}=await launch(t,'chromium',source,360,760);
+  const [a,b]=folders;
+  await Promise.all(folders.map(async f=>{
+    await call('start',f);
+    await call('tap',f,28,130,'--why','빈 곳');
+    await call('finish',f,'--why','앞');
+    await call('start',f);
+    await call('tap',f,290,145,'--why','다른 곳');
+    await call('wait',f,30,'--why','한 번 더 보기');
+    await call('finish',f,'--why','뒤');
+  }));
+  await ended;
+  const compare=['compare',source,a,b];
+  review(['prefer',a,'first'],'한 장');
+  review(['prefer',b,'second'],'한 장');
+  const checked=JSON.parse(review(compare));
+  assert.equal(checked.sharedPreference,'unknown');
+  assert.equal(checked.sealed,true);
+  for(const r of checked.reviews){
+    assert.equal(r.sameScenes,true);
+    assert.equal(r.sameViews,false);
+    assert.equal(r.uses[0].controls,1);
+    assert.equal(r.uses[1].controls,1);
+  }
+  // Replacing just the reason used to pass the comparison and replay.
+  const pref=join(a,'preference.md'), data=readFileSync(pref,'utf8');
+  renameSync(pref,join(source,'original.md'));
+  for(const text of [data.replace('한 장','새 근거'), data.replace('first','second')]){
+    writeFileSync(pref,text);
+    review(compare,'',true);
+    await assert.rejects(replay(a));
+  }
+  rmSync(pref);
+  review(compare,'',true);
+  await assert.rejects(replay(a));
+  renameSync(join(source,'original.md'),pref);
+  for(const f of folders){
+    renameSync(join(privateDir(f),'choice.sha256'),join(source,basename(f)+'-proof'));
+  }
+  review(compare,'',true);
+  await assert.rejects(replay(b));
+  // Make a separate, complete example in the old file format.
+  for(const f of folders){
+    const rows=history(f);
+    delete rows[0].sealed;
+    const raw=rows.map(row=>JSON.stringify(row)).join('\n')+'\n';
+    const digest=createHash('sha256').update(raw).digest('hex');
+    renameSync(join(privateDir(f),'record.ndjson'),join(source,basename(f)+'-original'));
+    writeFileSync(join(privateDir(f),'record.ndjson'),raw);
+    const file=join(f,'preference.md');
+    renameSync(file,join(source,basename(f)+'-answer'));
+    writeFileSync(file,['first',digest,'이전 관찰',''].join('\n'));
+    if(f===a)review(compare,'',true);
+  }
+  const legacy=JSON.parse(review(compare));
+  assert.equal(legacy.sealed,false);
+  assert.equal(legacy.sharedPreference,'unknown');
+  assert.equal((await replay(b)).ok,true);
+});
+
+test('누르지 않고 기다리기만 한 안은 사용 후 선택 근거에서 빠진다',{timeout:20000},async t=>{
+  const pair=packet(t);
+  const {folders,ended}=await launch(t,'webkit',pair);
+  await Promise.all(folders.map(async f=>{
+    await call('start',f);
+    await call('tap',f,180,118,'--why','한 번');
+    await call('finish',f,'--why','처음');
+    await call('start',f);
+    await call('wait',f,0,'--why','보기만');
+    await call('finish',f,'--why','다음');
+  }));
+  await ended;
+  for(const f of folders){
+    for(const vote of ['first','second','tie'])review(['prefer',f,vote],'선택',true);
+    review(['prefer',f,'unknown'],'판단 유보');
+  }
+  const x=JSON.parse(review(['compare',pair,...folders]));
+  assert.equal(x.sharedPreference,'unknown');
+  assert.equal(x.reviews[1].uses[1].controls,0);
+});

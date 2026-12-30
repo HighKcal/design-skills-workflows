@@ -224,7 +224,7 @@ async function prepare(pair, left, right, engine='chromium', ...dimensions) {
         keep(join(dir,'index.html'),programs[tag]);
         return hash(programs[tag]);
       });
-      const person = reviewer(browser,area,{group,order:labels,size,engine,version:browser.version(),digests});
+      const person = reviewer(browser,area,{group,order:labels,size,engine,version:browser.version(),digests,sealed:true});
       people.push(person);
       const server = createServer({allowHalfOpen:true}, client => {
         let body = '';

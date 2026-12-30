@@ -5,20 +5,15 @@ from pathlib import Path
 
 from lab import ROOT, check
 from research.glance import directory
-from research.firstlook import CHOICES
-from research.web_record import read, session, stamp
+from research.web_record import read, selection, session, stamp
 
 
 def plan(folder):
     folder = directory(folder)
-    meta, _, issues, digest = session(folder)
+    meta, uses, issues, digest = session(folder)
     raw = read(ROOT / ".local/.web-play" / folder.name / "record.ndjson")
     check(stamp(raw) == digest, "검증한 이력과 달라졌습니다.")
-    preference = folder / "preference.md"
-    if preference.exists():
-        choice, saved, reason = read(preference).decode().split("\n", 2)
-        check(choice in CHOICES and saved == digest and reason.strip(),
-              "선택 시점 이력 확인")
+    selection(folder, meta, uses, digest, optional=True)
     actions = [[], []]
     # session() checked ordering, source digests, coordinates and each shown file.
     previous = None
