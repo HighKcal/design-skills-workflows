@@ -20,7 +20,7 @@
 | [**잔향탕**](examples/bath/잔향탕.pptx) | [**한 입만**](examples/bite/한-입만.pptx) | [**지구가 뜨는 쪽**](examples/earthrise/지구가-뜨는-쪽.pptx) |
 | 청음극 대관 제안 11장 | 가족 그림극 9장 | 사진전 개막 5장 |
 
-[**전체 123개 파일**](gallery/README.md)에서 장수와 표·차트 유무를 확인하세요. [휴대폰용 발주표](examples/cutoff/Press-or-Refund.pptx)나 [공연 포스터](examples/cue/Ha-Noi.pptx)처럼 세로로 보는 한 장도 있습니다. [Interval](examples/interval/README.md)에서는 오페라가 끝난 뒤 손님이 보관소에서 표를 쓰는 법을 세로 화면으로 보여 줍니다.
+[**전체 129개 파일**](gallery/README.md)에서 장수와 표·차트 유무를 확인하세요. [휴대폰용 발주표](examples/cutoff/Press-or-Refund.pptx)나 [공연 포스터](examples/cue/Ha-Noi.pptx)처럼 세로로 보는 한 장도 있습니다. [한 올 먼저](examples/mitten/README.md)는 기차보다 빨리 도착한 장갑 실 한 올로 만든 겨울 편지입니다. [Interval](examples/interval/README.md)에서는 오페라가 끝난 뒤 손님이 보관소에서 표를 쓰는 법을 세로 화면으로 보여 줍니다.
 
 [일식은 NASA의 키건 바버](examples/news/README.md), [지구돋이는 아폴로 8호의 윌리엄 앤더스](examples/earthrise/README.md)가 촬영했습니다. Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center.
 
