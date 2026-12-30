@@ -247,8 +247,27 @@ class ReadingTests(TestCase):
             with self.assertRaisesRegex(ValueError, "함께"):
                 prepare("0001", root, edit=True, action=(2, 4))
 
+    def test_no_midway_answer_on_either_full_viewing_or_edit_original(self):
+        from tools.prepare_reading import CONTINUOUS, EARLY
+
+        for uses in ({}, {"turn": 3}, {"original": ("Source", "")},
+                     {"action": (2, 4)}, {"action": (2, 4), "point": "Revisit"}):
+            for sides in ("AB", "BA"):
+                with self.subTest(sides=sides, uses=uses):
+                    route = steps(Path("runs/0001"), "Intro", "Task", dict(A="FilmA", B="FilmB"),
+                                  sides, parts={s: ["first", "second", "third", "fourth"]
+                                                for s in "AB"}, **uses)
+                    watched = [q for q in route if CONTINUOUS in q]
+                    self.assertEqual(len(watched), 3 if "original" in uses else 2)
+                    for question, side in zip(watched, sides):
+                        self.assertIn("Film" + side, question)
+                        self.assertNotIn("여기에서 멈춥니다", question)
+                    if "original" in uses:
+                        self.assertIn("Source", watched[2])
+                        self.assertIn(EARLY, watched[2])
+
     def test_point_visits_single_screens_then_revisits_after_commitment(self):
-        from tools.prepare_reading import EARLY, PREDICT
+        from tools.prepare_reading import CONTINUOUS, EARLY, PREDICT
 
         def script(sides, voice):
             return steps(Path("runs/0039"), "Intro", "task!", dict(A="FilmA", B="FilmB"), sides,
@@ -260,6 +279,7 @@ class ReadingTests(TestCase):
             for voice in (False, True):
                 solo = script(first, voice)
                 self.assertIn(PREDICT, solo[0])
+                self.assertNotIn(CONTINUOUS, "".join(solo))
                 self.assertIn(first + "5", solo[2])
                 self.assertNotIn(first + "6", "".join(solo[:3]))
                 self.assertIn(EARLY, solo[3])

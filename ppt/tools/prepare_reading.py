@@ -28,14 +28,15 @@ PREDICT = ("이 물건을 처음 손에 든다면 어디를 어떻게 해 보겠
            "같나요? 화면에서 본 것과 원래 알았거나 짐작한 점을 따로 적어 주세요. 모르겠어도 됩니다.")
 OBSERVE = ("방금 눈으로 본 일을 순서대로 설명해 주세요. 첫 답과 같은 점과 달라진 점은 무엇인가요? "
            "그림에서 직접 보인 것, 글로 읽거나 짐작한 것을 구분하고 단서를 짚으세요. 여전히 모르는 것도 좋습니다.")
+CONTINUOUS = "중간에 답을 쓰지 않고 한 편의 마지막 장까지 본 뒤에만 기록합니다."
 ROLES = {"elm": "A", "ash": "B", "lime": "AB", "oak": "BA"}
 
 
 def steps(root, opening, questions, views, sides, lines=None, *, turn=None, parts=None,
           later=None, original=None, action=None, point=None):
+    """Build a script without reading the version assignment or the grading key."""
     if point is not None and action is None:
         raise ValueError("다시 짚는 질문은 동작 관람 뒤에만 받습니다.")
-    """Build a script without reading the version assignment or the grading key."""
     if action is not None and (original is not None or turn is not None):
         raise ValueError("동작 관람과 편집 또는 전환 관람을 함께 쓸 수 없습니다.")
     if original is not None and turn is not None:
@@ -61,7 +62,8 @@ def steps(root, opening, questions, views, sides, lines=None, *, turn=None, part
                        "자유롭게 적어 주세요. 다음 장을 미리 열지 마세요.")
             out.append(f"이제 {rest}만 차례로 한 장씩 봅니다. 앞의 답은 그대로 둡니다. {FIRST}")
         else:
-            out.append(f"{side}의 {views[side]}만 차례로 한 장씩 봅니다. {EARLY if original or action is not None else FIRST}")
+            out.append(f"{side}의 {views[side]}만 차례로 한 장씩 봅니다. {CONTINUOUS} "
+                       f"{EARLY if original or action is not None else FIRST}")
         out += [RECOMMEND + " 화면을 다시 열지 마세요.", RECALL + " 다시 열거나 앞의 판단을 고치지 마세요."]
         if index == 0 and original is None and action is None:
             out.append(DELIVERY)
@@ -93,7 +95,7 @@ def steps(root, opening, questions, views, sides, lines=None, *, turn=None, part
     else:
         if original is not None:
             frames, original_lines = original
-            out.append(f"이제 두 편의 편집 전 원본을 봅니다. {frames}만 차례로 한 장씩 봅니다. {EARLY}")
+            out.append(f"이제 두 편의 편집 전 원본을 봅니다. {frames}만 차례로 한 장씩 봅니다. {CONTINUOUS} {EARLY}")
             script = ("원본 발화문도 읽으세요.\n\n" + original_lines + "\n\n") if lines else ""
             out.append(script + f"편집 전 원본, A, B 중 실제 {use}할 안을 골라 짧게 적습니다. "
                        "여럿 또는 아무것도 고르지 않아도 됩니다. 왜 그렇게 골랐나요?")
