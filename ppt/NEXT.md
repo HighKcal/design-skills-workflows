@@ -2,11 +2,9 @@
 
 작업 범위는 `ppt/`다. 재개 시 루트 AGENTS.md와 PPT_Design_Workflow.txt를 읽고 담당 변경·마지막 회차의 실제 파일·`python3 lab.py status`를 대조한다. 다른 담당자의 파일은 건드리지 않는다. 연구 절차와 제작용 스킬을 구분한다.
 
-## 시연 비교 준비
+## 13차 네 짝의 비교를 시작할 자리
 
-2026-12-30. [제품 시연 조사](research/demonstration.md)와 [예상과 확인을 나눈 엽서](examples/dawn/studio.md) 완료. [12월 29일의 중단 기록](https://github.com/HighKcal/design-skills-workflows/blob/87b87a6/ppt/NEXT.md)에 있는 메모 네 개는 로컬에 보존했다. 0038은 닫혔다. 0002를 유지한다. 별도 [토마토트](examples/market/studio.md)와 엽서는 판정용 입력에서 제외한다.
-
-`.work/r13/bird/`와 `.work/r13/tag/`의 콘셉트 사진에서 시연 자료를 고른다. 쪽지를 무는 새, 옷걸이와 맞춰 보는 표식이다. 두 새 의뢰와 판정 기준을 동결하고 0002와 시연 후보의 차이를 확인한 다음에만 0039를 연다. 재개 시 `source tools/runtime.sh` 후 `python3 lab.py status`로 중복 실행부터 막는다.
+2026-12-30. 0038은 닫혔고 0002를 유지한다. [고정한 입력](research/series13/README.md)과 [판정 기준](research/contact.md)을 변경하지 않는다. 토마토트, 아침우편은 설계용이다. 0039는 열기 전이다. `source tools/runtime.sh` 후 `python3 lab.py status`와 실제 파일, 담당 변경을 대조한다. 0038 closed 상태 그대로면 `python3 lab.py begin` 한 번으로 쫑긋 첫 비교를 열고 두 제작자에게 서로 다른 동결 스킬과 같은 의뢰를 준다. 순서는 쫑긋 두 번, Interval 두 번이다.
 
 ## 환경과 진행 기록
 
@@ -107,6 +105,10 @@
 
 2026-12-30. [편집 시험본](research/Chime-grouped.pptx)은 143개 그림을 묶어 5,184칸을 한 번에 설명한다. 원래 140개에 같은 설명이 들어 있었다. 4장 전부 렌더 일치, 한 조각을 뒤집어 3장 50 × 50 안에서만 변화했다. 로컬에서 독립 재현했다. 전체를 LibreOfficeDev 26.8로 다시 저장하면 그룹 설명이 사라져 제외했다. 원본 2종 유지. 실제 낭독과 PowerPoint는 미확인.
 
-### [아침우편과 첫배 · 45초 엽서 두 편과 포스터](examples/dawn/README.md)
+### [아침우편과 첫배 · 45초 엽서 두 편과 포스터](examples/dawn/README.md) · `591d428`
 
 2026-12-30. [관람 기록](examples/dawn/studio.md). 동작을 예상한 네 AI 중 확대만 본 두 명은 시연을 거절했다. 인사를 엽서 밖으로 옮긴 뒤 네 명 모두 무대 글로 읽었다. 독창성은 네 명 모두 두 폭, 상영은 셋이 두 폭을 골랐다. 파도와 배가 움직이지 않게 아래 사진을 고정했다. 독립 AI 총 13명. 공개 16장과 대안 29장 재제작 및 출력, 공개 네 파일 문구 수정·재개봉, 작품 목록 106개 확인. 실제 작동·현장 반응·PowerPoint 검증은 하지 않았다. 이 사례는 설계용이다.
+
+### [쫑긋과 Interval의 예측·관찰 시점](research/series13/README.md)
+
+2026-12-30. 두 새 의뢰와 사진 열 장, [네 짝의 판정](research/contact.md)을 미리 고정했다. 독립 AI 두 명의 풀이와 한 명의 반론을 반영했다. `prepare_reading.py --action 2 4`에서 두 명씩 조작을 예상한 뒤 화면에서 변화를 짚는다. 나머지 비교자는 먼저 한 편씩 온전히 본다. 모두 맞히면 첫 행동의 차이를 주장하지 않는다. 91개 단위 테스트와 배포본 확인.

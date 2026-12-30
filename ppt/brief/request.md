@@ -1,25 +1,21 @@
-# Chime needs a purchase decision
+# 쫑긋 · 어린이 극장의 표 한 장
 
-Please edit our **four-slide English PowerPoint**. The operations lead will read it on a laptop without a presenter or speaker notes. They work with wafers and understand yield. They know Chime needs one order of tested good dies at the lowest total price.
+작은 극장의 마지막 인사는 무대 아래에서 해요. 오늘 본 연극을 떠올릴 때마다 표를 한 번씩 다시 볼 수 있는 물건을 소개해 주세요. 초등학생과 보호자가 같이 보는 45초짜리 한국어 공연입니다. 커다란 스크린 하나와 진행자 한 명이 있어요. 실물과 동영상은 없습니다. 무대가 끝나도 손가락으로 새 흉내를 내고 싶은 장난기가 있으면 좋겠습니다.
 
-We want the precision and color of an industrial design exhibition, especially on the page where the order turns on just a few dies. Our first three readers all remembered the square opening on the wafer. All three initially wondered whether it marked a defective area. They got the right order after reading on. One reader also wanted to know whether these yields were estimates.
+‘쫑긋’은 나무로 만든 새 모양 표 집게입니다. 몸통은 책상에 놓아 둡니다. 꼬리 끝을 아래로 누르면 위쪽 부리가 열려요. 계속 누른 채 다른 손으로 분홍 표 한 장의 끝을 아래쪽 부리에 얹어요. 꼬리를 놓으면 부리가 닫혀 표를 물고 있습니다. 표를 빼고 싶으면 다시 꼬리를 눌러 부리를 열면 됩니다. 누가 먼저 맞히는지 겨루는 문제는 아닙니다.
 
-Give us a way to see the shortage at once, understand why it matters to the order and enjoy looking at the material. Keep what works. You may recut the illustration and change the composition, copy, sequence or tables.
+## 무대 약속
 
-## The order
+- 가로 16대9, 총 여섯 장입니다. 화면에 쓰는 말은 아래 큰따옴표 안의 문구가 전부입니다. 따옴표는 표시하지 않습니다. 줄바꿈, 크기, 서체와 각 사진의 쓰임은 자유입니다. 2~5장 화면에는 글을 붙이지 않습니다. 대사와 진행은 노트에 아래 순서 그대로 넣습니다.
+- 1~2장은 아직 아무도 누르지 않은 때입니다. 2장에서 아이들이 답할 시간을 주세요. 3~4장에서 부리를 열고 표를 넣는 과정을 보여 줍니다. 5장부터는 꼬리를 놓은 다음입니다. 6장에서는 새 이름과 오늘의 인사를 남깁니다. 모두 사진을 써도 좋고, 한 화면에 여러 부분을 담아도 좋습니다.
 
-- We need at least **10,500 good dies**. Order whole lots in one wafer size. We cannot split a lot or mix sizes. Both offers deliver the same approved part on the same date. There are enough lots of either size. Extra dies have no resale value.
-- Each lot has already been tested. The yields are the actual fractions of dies that passed. Every lot of a given size has the same confirmed count. Prices are final in US dollars.
+| 장 | 화면 글자 | 노트의 진행문 |
+| --- | --- | --- |
+| 1 | “공연이 끝나면” | [0:00~0:06] “오늘 본 연극, 표는 어디에 둘까요?” [관객을 보고 넘긴다.] |
+| 2 | | [0:06~0:16] “이 친구에게 표를 어떻게 맡길까요?” [4초 대답을 기다린다.] [넘긴다.] |
+| 3 | | [0:16~0:22] “꼬리를 꾹 누르면 부리가 벌어져요.” [손으로 흉내 내고 넘긴다.] |
+| 4 | | [0:22~0:29] “그대로 누르고, 다른 손으로 표 끝을 얹어요.” [넘긴다.] |
+| 5 | | [0:29~0:36] “꼬리를 놓으면, 앙! 표를 물었어요.” [잠시 보여 주고 넘긴다.] |
+| 6 | “쫑긋” “오늘의 표를 부탁해” | [0:36~0:45] “쫑긋, 오늘의 표를 부탁해. 꺼낼 땐 꼬리를 다시 꾹!” [인사한다.] |
 
-| Wafer diameter | Wafers per lot | Dies per wafer | Test yield | Price per lot |
-| --- | ---: | ---: | ---: | ---: |
-| 200 mm | 24 | 240 | 90% | $13,000 |
-| 300 mm | 12 | 540 | 85% | $15,000 |
-
-State what to approve. A manager should be able to check both quotes, the shortfall, the cost of the alternatives and the surplus without asking us to walk them through the math.
-
-## Files
-
-Use only the supplied `base.pptx`, `base.mjs`, `disc.png` and the facts above. The image is an AI illustration for this fictional order. The colors, diameter and pattern do not provide test data. It is fine to use the squares to represent counts if you make the meaning clear. Use the illustration in the presentation.
-
-Keep the original 16:9 format. Text and pictures must remain separately editable. Include both offers and their five original fields in a native PowerPoint table. Leave sources, calculations, any changes to the illustration and its limits in the relevant speaker notes.
+사진은 같은 가상 제품을 위해 OpenAI ImageGen으로 만든 콘셉트입니다. `rest.png`, `tip.png`는 누르기 전, 나머지는 `open.png`, `feed.png`, `catch.png`입니다. 촬영한 실물, 기구의 정밀한 시뮬레이션이나 시험 자료가 아닙니다. 그림 사이에 질감이나 부품 모양의 차이가 있습니다. 각 장에 실제로 쓴 자료와 출처를 발표자 노트의 출처 칸에 넣으세요. 모든 사진과 본문을 각각 편집할 수 있는 PPTX를 주세요.

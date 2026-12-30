@@ -24,25 +24,37 @@ DELIVERY = ("이 한 편만 받았다면 그대로 상영하거나 전달하겠�
             "조건 또는 꼭 고칠 곳이 있으면 적어 주세요. 첫 답은 바꾸지 마세요.")
 EARLY = ("이대로 상영하거나 전달할지 먼저 짧게 쓰고, 첫인상과 가장 먼저 떠오른 본문을 남겨 주세요. "
          "잘못 읽거나 잠시 망설였던 곳이 있으면 함께 적으세요. 화면을 다시 열지 마세요.")
+PREDICT = ("이 물건을 처음 손에 든다면 어디를 어떻게 해 보겠어요? 그 다음에는 무엇이 어떻게 될 것 "
+           "같나요? 화면에서 본 것과 원래 알았거나 짐작한 점을 따로 적어 주세요. 모르겠어도 됩니다.")
+OBSERVE = ("방금 눈으로 본 일을 순서대로 설명해 주세요. 첫 답과 같은 점과 달라진 점은 무엇인가요? "
+           "그림에서 직접 보인 것, 글로 읽거나 짐작한 것을 구분하고 단서를 짚으세요. 여전히 모르는 것도 좋습니다.")
 ROLES = {"elm": "A", "ash": "B", "lime": "AB", "oak": "BA"}
 
 
-def steps(root, opening, questions, views, sides, lines=None, *, turn=None, parts=None, later=None, original=None):
+def steps(root, opening, questions, views, sides, lines=None, *, turn=None, parts=None,
+          later=None, original=None, action=None):
     """Build a script without reading the version assignment or the grading key."""
+    if action is not None and (original is not None or turn is not None):
+        raise ValueError("동작 관람과 편집 또는 전환 관람을 함께 쓸 수 없습니다.")
     if original is not None and turn is not None:
         raise ValueError("원본 대조는 첫 관람을 중단하지 않습니다.")
     out = []
     for index, side in enumerate(sides):
-        if turn is not None and len(sides) == 1:
+        if action is not None and len(sides) == 1:
+            intro, demo, rest = parts[side]
+            out.append(f"{side}의 {intro}만 차례로 한 장씩 봅니다. 여기에서 멈춥니다. {PREDICT}")
+            out.append(f"이제 {demo}만 차례로 한 장씩 봅니다. 여기에서 멈춥니다. {OBSERVE}")
+            out.append(f"이제 {rest}만 차례로 끝까지 한 장씩 봅니다. {EARLY}")
+        elif turn is not None and len(sides) == 1:
             first, rest = parts[side]
             out.append(f"{side}의 {first}만 차례로 한 장씩 봅니다. 여기에서 멈춥니다. "
                        "방금 화면에서 무엇을 봤고 어떻게 이해했나요? 처음 읽은 것과 남은 의문을 "
                        "자유롭게 적어 주세요. 다음 장을 미리 열지 마세요.")
             out.append(f"이제 {rest}만 차례로 한 장씩 봅니다. 앞의 답은 그대로 둡니다. {FIRST}")
         else:
-            out.append(f"{side}의 {views[side]}만 차례로 한 장씩 봅니다. {EARLY if original else FIRST}")
+            out.append(f"{side}의 {views[side]}만 차례로 한 장씩 봅니다. {EARLY if original or action is not None else FIRST}")
         out += [RECOMMEND + " 화면을 다시 열지 마세요.", RECALL + " 다시 열거나 앞의 판단을 고치지 마세요."]
-        if index == 0 and original is None:
+        if index == 0 and original is None and action is None:
             out.append(DELIVERY)
     out[0] = opening + "\n\n" + out[0]
     if len(sides) > 1:
@@ -55,6 +67,11 @@ def steps(root, opening, questions, views, sides, lines=None, *, turn=None, part
                   if len(sides) > 1 else "이 대목 자체를 본보기로 쓸지 적어 주세요.")
         out.append(f"다시 열지 않고, {turn-1}장에서 {turn}장으로 넘어간 순간을 떠올려 주세요. "
                    f"{select} 무엇을 보고 그렇게 느꼈나요? 어떤 점이 아쉽거나 잘 기억나지 않아도 좋습니다.")
+    if action is not None:
+        subject = "안별로 " if len(sides) > 1 else ""
+        out.append(f"처음 답은 그대로 두고 {subject}그림만으로 직접 확인한 순서와 결과를 적으세요. "
+                   "기억나는 장면의 단서를 짚고, 화면 글이나 짐작에 의존한 부분과 나눠 주세요. "
+                   "모르거나 기억나지 않아도 됩니다. 다시 열지 마세요.")
     if lines:
         voice = "\n\n".join(f"{s} 발화문\n{lines[s]}" for s in sides)
         out.append("여기에서 대사를 읽습니다. 대사로 새로 안 내용과 진행 효과, 최종 상영 선택과 구체적인 "
@@ -78,7 +95,7 @@ def steps(root, opening, questions, views, sides, lines=None, *, turn=None, part
     return out
 
 
-def view_range(folder, *, turn=None):
+def view_range(folder, *, turn=None, action=None):
     seq = order(local(folder / "out/deck.pptx"))
     if any(s["hidden"] for s in seq):
         raise ValueError("숨김 장이 있는 자료는 순서를 별도 검토하세요.")
@@ -89,6 +106,11 @@ def view_range(folder, *, turn=None):
     def span(files):
         return f"{files[0]}~{files[-1].name}" if len(files) > 1 else str(files[0])
 
+    if action is not None:
+        if turn is not None or len(action) != 2 or not 1 <= action[0] < action[1] < len(frames):
+            raise ValueError("동작 예상·관찰·마무리 세 구간이 각각 필요합니다.")
+        first, second = action
+        return span(frames[:first]), span(frames[first:second]), span(frames[second:])
     if turn is None:
         return span(frames)
     if not 2 <= turn < len(frames):
@@ -96,7 +118,9 @@ def view_range(folder, *, turn=None):
     return span(frames[:turn]), span(frames[turn:])
 
 
-def prepare(number, folder, talk=False, turn=None, *, edit=False):
+def prepare(number, folder, talk=False, turn=None, *, edit=False, action=None):
+    if action is not None and (edit or turn is not None):
+        raise ValueError("동작 관람과 편집 또는 전환 관람을 함께 쓸 수 없습니다.")
     if not re.fullmatch(r"[0-9]{4}", number):
         raise ValueError("네 자리 회차 번호가 필요합니다.")
     root = Path("runs") / number
@@ -116,7 +140,9 @@ def prepare(number, folder, talk=False, turn=None, *, edit=False):
     questions = source("ask.txt")
     voices = {s: source(f"{s}.txt") for s in "AB"} if talk else None
     views = {s: view_range(root / "pair" / s) for s in "AB"}
-    parts = {s: view_range(root / "pair" / s, turn=turn) for s in "AB"} if turn is not None else None
+    parts = None
+    if turn is not None or action is not None:
+        parts = {s: view_range(root / "pair" / s, turn=turn, action=action) for s in "AB"}
     later = source("later.txt") if (base / "later.txt").is_file() else None
     original = None
     if edit:
@@ -126,11 +152,12 @@ def prepare(number, folder, talk=False, turn=None, *, edit=False):
             raise ValueError("편집 전 자료가 동결한 원본과 다릅니다.")
         original = (view_range(original_dir), source("source.txt") if talk else None)
     dest = local(base / "steps").relative_to(Path.cwd())
+    roles = {**ROLES, "yew": "A", "fir": "B"} if action is not None else ROLES
     routes = {reader: steps(root, context, questions, views, sides, voices,
-                            turn=turn, parts=parts, later=later, original=original)
-              for reader, sides in ROLES.items()}
+                            turn=turn, parts=parts, later=later, original=original, action=action)
+              for reader, sides in roles.items()}
     dest.mkdir()
-    for reader, sides in ROLES.items():
+    for reader, sides in roles.items():
         route = routes[reader]
         note = dest / f"{reader}.md"
         route[0] = (
@@ -156,5 +183,7 @@ if __name__ == "__main__":
     parser.add_argument("--talk", action="store_true", help="직접 확인한 A.txt, B.txt 대사 추가")
     parser.add_argument("--turn", type=int, help="단독 독자만 여기서 멈춘 뒤 계속. 감상 뒤 이 장으로의 전환을 확인")
     parser.add_argument("--edit", action="store_true", help="두 편을 다 본 비교자에게만 원본도 제공")
+    parser.add_argument("--action", nargs=2, type=int, metavar=("PREDICT", "OBSERVE"),
+                        help="단독 독자만 예상 직후와 관찰 직후 멈출 두 장 번호")
     opts = parser.parse_args()
-    prepare(opts.number, opts.folder, opts.talk, opts.turn, edit=opts.edit)
+    prepare(opts.number, opts.folder, opts.talk, opts.turn, edit=opts.edit, action=opts.action)

@@ -166,3 +166,83 @@ class ReadingTests(TestCase):
             seq.return_value[0]["hidden"] = True
             with self.assertRaisesRegex(ValueError, "숨김"):
                 view_range(root)
+
+    def test_action_stops_before_guess_and_observation_only_for_solo(self):
+        from tools.prepare_reading import EARLY, OBSERVE, PREDICT
+
+        def run(sides, **extra):
+            return steps(Path("runs/0001"), "Visit", "Job", dict(A="All-A", B="All-B"), sides,
+                         later="Then", action=(2, 4),
+                         parts={k: [k + t for t in ("a", "b", "c")] for k in "AB"}, **extra)
+
+        for side, other in ("AB", "BA"):
+            for lines in (None, {"A": "Voice A", "B": "Voice B"}):
+                solo = run(side, lines=lines)
+                for i, marker in enumerate((PREDICT, OBSERVE, EARLY)):
+                    self.assertIn(marker, solo[i])
+                    self.assertNotIn(marker, "".join(solo[:i]))
+                    self.assertIn(side + "abc"[i], solo[i])
+                    self.assertNotIn(side + "abc"[i], "".join(solo[:i]))
+                self.assertNotIn("All-", "".join(solo))
+                self.assertNotIn("Voice", "".join(solo[:-3]))
+                self.assertIn("Job", solo[-2])
+                self.assertIn("Then", solo[-1])
+                self.assertNotIn("Then", "".join(solo[:-1]))
+                self.assertNotIn("Voice " + other, "".join(solo))
+                pair = run(side + other, lines=lines)
+                self.assertIn("All-" + side, pair[0])
+                self.assertIn("All-" + other, pair[3])
+                self.assertIn("가장 독창적인", pair[6])
+                self.assertIn("직접 확인", pair[7])
+                self.assertNotIn("Voice", "".join(pair[:8]))
+                self.assertNotIn(PREDICT, "".join(pair))
+                self.assertNotIn(OBSERVE, "".join(pair))
+                self.assertIn("request.md", pair[-1])
+                if lines:
+                    self.assertIn("Voice " + side, solo[-3])
+                    self.assertIn("Voice " + other, pair[-2])
+        for conflict in ({"turn": 3}, {"original": ("Old", None)}):
+            with self.assertRaisesRegex(ValueError, "함께"):
+                run("A", **conflict)
+
+    def test_action_regions_are_contiguous_and_nonempty(self):
+        with TemporaryDirectory(dir=Path.cwd()) as folder, patch("tools.prepare_reading.order") as seq:
+            root = Path(folder)
+            (root / "views").mkdir()
+            seq.return_value = [dict(slide=i, hidden=False) for i in range(1, 7)]
+            for i in range(1, 7):
+                (root / f"views/{i:04d}.png").write_bytes(b"fixture")
+            for cuts in ((0, 4), (2, 2), (3, 2), (3, 6), (1,)):
+                with self.assertRaisesRegex(ValueError, "세 구간"):
+                    view_range(root, action=cuts)
+            parts = view_range(root, action=(2, 4))
+            self.assertEqual([Path(p).name for p in parts],
+                             ["0001.png~0002.png", "0003.png~0004.png", "0005.png~0006.png"])
+            self.assertTrue(view_range(root, action=(1, 2))[1].endswith("/0002.png"))
+
+    def test_action_prepares_two_solo_readers_per_side_without_revealing_answers(self):
+        from tools.prepare_reading import PREDICT, prepare
+
+        from contextlib import chdir
+
+        with TemporaryDirectory(dir=Path.cwd()) as folder, chdir(folder), \
+                patch("tools.prepare_reading.view_range") as show:
+            Path("PPT_Design_Workflow.txt").touch()
+            root = Path(".work/record")
+            root.mkdir(parents=True)
+            for name in ("context", "ask", "later", "A", "B"):
+                (root / f"{name}.txt").write_text(name + " kept apart")
+            show.side_effect = lambda path, **kw: ("first", "second", "last") if kw else "all"
+            with patch("builtins.print"):
+                prepare("0001", root, talk=True, action=(2, 4))
+            first = {p.stem: p.read_text() for p in (root / "steps").glob("*.1")}
+            self.assertEqual({k for k, v in first.items() if PREDICT in v}, {"elm", "ash", "yew", "fir"})
+            self.assertEqual({k for k, v in first.items() if "all만" in v}, {"oak", "lime"})
+            for role, prompt in first.items():
+                self.assertIn("context kept apart", prompt)
+                for skip in ("ask", "later", "A", "B"):
+                    self.assertNotIn(skip + " kept apart", prompt)
+                for marker in ("second만", "last만", "request.md"):
+                    self.assertNotIn(marker, prompt)
+            with self.assertRaisesRegex(ValueError, "함께"):
+                prepare("0001", root, edit=True, action=(2, 4))
