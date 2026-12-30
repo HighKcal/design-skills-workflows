@@ -1,5 +1,6 @@
 """Check four deliveries, then copy one anonymous work per side for review."""
 import argparse
+import json
 from itertools import product
 import os
 from pathlib import Path
@@ -10,6 +11,7 @@ from tempfile import TemporaryDirectory
 from zlib import crc32
 
 import lab
+from research import firstlook
 from research.firstlook import screen
 
 SLOTS = ("01", "02")
@@ -142,6 +144,39 @@ def split(number: str, left: str, right: str, dest: Path):
             raise
 
 
+def exposures(number: str, view: str, readers: list[Path]):
+    """Index one-screen answers by first exposure, before any design labels are revealed."""
+    run, state = _run(number)
+    pair = run / "pair"
+    require(state["stage"] in ("reviewing", "revealed", "closed") and
+            lab.signature(pair) == state["outputs"]["pair"], "익명 사본 지문 확인")
+    readers = [_local(p) for p in readers]
+    require(len(set(readers)) == len(readers) == 8, "서로 다른 검토 폴더 여덟 곳이 필요합니다.")
+    require(re.fullmatch(r"(?:[-_A-Za-z0-9]+/)*[-_A-Za-z0-9]+\.png", view), "한 장의 상대 경로 확인")
+    drawings = {tag + slot: firstlook.stamp(screen(pair / tag / "views" / slot / view)[1])
+                for tag, slot in product("AB", SLOTS)}
+    groups = set()
+    result = {"first": {}, "second": {}, "preference": {}}
+    # Command-line pairs follow the viewing plan. The results carry explicit cell names.
+    for i, (a, b) in enumerate((("01", "01"), ("02", "02"), ("01", "02"), ("02", "01"))):
+        two = readers[2*i:2*i+2]
+        records, identical = firstlook.paired(*two)
+        group = records[0][0]["group"]
+        require(group not in groups, "한 검토 쌍은 한 번만 사용합니다.")
+        groups.add(group)
+        works = {"A": "A"+a, "B": "B"+b}
+        for folder, (info, _) in zip(two, records):
+            require("records" in info and not any(k in info for k in ("goal", "later", "revisit")),
+                    "한 장씩 제출 시점을 확인한 검토만 묶습니다.")
+            order = [works[tag] for tag in info["order"]]
+            require(info["frames"] == [drawings[key] for key in order], "작품과 실제로 본 그림의 대응 확인")
+            for step, work, index in (("first", order[0], "01"), ("second", order[1], "02")):
+                result[step].setdefault(work, []).append(folder.name + "/" + index + ".md")
+        left, right = (answer for _, answer in records)
+        result["preference"]["A"+a+"-B"+b] = left if left == right and not identical else "unknown"
+    return result
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
@@ -154,11 +189,17 @@ def main(argv=None):
     copy.add_argument("left", choices=SLOTS)
     copy.add_argument("right", choices=SLOTS)
     copy.add_argument("dest", type=Path)
+    notes = commands.add_parser("exposures")
+    notes.add_argument("number")
+    notes.add_argument("view", help="views/작품번호 아래의 상대 경로")
+    notes.add_argument("readers", type=Path, nargs=8, help="11, 22, 12, 21 각 두 명")
     args = parser.parse_args(argv)
     try:
         if args.action == "check":
             verify(args.number, args.makers, args.views)
             print("네 제출본 및 장면 목록·크기 일치 • 장면 의미는 별도로 확인하세요.")
+        elif args.action == "exposures":
+            print(json.dumps(exposures(args.number, args.view, args.readers), ensure_ascii=False))
         else:
             split(args.number, args.left, args.right, args.dest)
             print("익명 검토용 두 작품 복사 및 지문 확인")

@@ -82,6 +82,60 @@ class CrossTests(unittest.TestCase):
             self.assertEqual([p.name for p in folder.iterdir()], ["01.png"])
             self.assertEqual((folder / "01.png").read_bytes(), (dest / tag / "views/01.png").read_bytes())
 
+    def exposure_readers(self, *, replay=None, n_views=1):
+        self.pair()
+        readers = []
+        for i, (a, b) in enumerate(("11", "22", "12", "21")):
+            dest = self.local / ("packet" + a + b)
+            cross.split("0009", "0"+a, "0"+b, dest)
+            two = [self.local / (tag + a + b) for tag in ("x", "y")]
+            order = ("BA", "AB")[i % 2]
+            with patch.object(firstlook.secrets, "choice", return_value=order):
+                firstlook.prepare(dest, *two, ["views/" + n for n in self.views[:n_views]],
+                                  revisit=replay)
+            for folder, choice in zip(two, ("first", ("second", "tie", "first", "second")[i])):
+                for j in range(1, 2*n_views+1):
+                    firstlook.note(folder, j, f"{j}번째에 본 내용")
+                firstlook.prefer(folder, choice, "관찰한 차이", first_again="03" if replay else None)
+            readers += two
+        return readers
+
+    def test_answers_by_actual_first_encounter_and_not_by_preference(self):
+        readers = self.exposure_readers()
+        result = cross.exposures("0009", "01.png", readers)
+        self.assertEqual(result["first"], {
+            "A01": ["y11/01.md", "y12/01.md"], "A02": ["x22/01.md", "x21/01.md"],
+            "B01": ["x11/01.md", "y21/01.md"], "B02": ["y22/01.md", "x12/01.md"],
+        })
+        self.assertEqual(result["second"]["A01"], ["x11/02.md", "x12/02.md"])
+        self.assertEqual(result["preference"], {
+            "A01-B01": "B", "A02-B02": "unknown", "A01-B02": "unknown", "A02-B01": "A",
+        })
+        for key in ("first", "second"):
+            self.assertEqual(sorted(len(x) for x in result[key].values()), [2]*4)
+        for bad in (readers[:-1], readers[:6]+readers[:2],
+                    readers[:4]+readers[6:]+readers[4:6]):
+            with self.assertRaises(ValueError):
+                cross.exposures("0009", "01.png", bad)
+        for wrong in ("02.png", "../01/01.png"):
+            with self.assertRaises(ValueError):
+                cross.exposures("0009", wrong, readers)
+        record = readers[-1] / "01.md"
+        record.unlink()
+        record.write_text("바꾼 관찰")
+        with self.assertRaises(ValueError):
+            cross.exposures("0009", "01.png", readers)
+
+    def test_multi_screen_or_revisited_notes_are_a_different_protocol(self):
+        readers = self.exposure_readers(replay="same")
+        with self.assertRaises(ValueError):
+            cross.exposures("0009", "01.png", readers)
+
+    def test_more_than_one_screen_per_variant_has_no_single_second_record(self):
+        readers = self.exposure_readers(n_views=2)
+        with self.assertRaises(ValueError):
+            cross.exposures("0009", "01.png", readers)
+
     def test_nested_scene_paths_survive_copy(self):
         for folder in self.round.glob("*/views/*"):
             (folder / "scene").mkdir()
