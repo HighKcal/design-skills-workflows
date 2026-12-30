@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0046",
+  "inputs": {
+    "brief": "b9f5df76433a60769f6638483efdd279a66aa875a283a878da9ef27b9953edac",
+    "bench": "01f4b05173782c5d86025a84de31ee9561debf96831b2b5118aa701effb2281f",
+    "draft": "7b3c6e24c89af243f926a9309481b384be7422d5bf63f8af804ca94f1894cd97",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-30T10:01:40.567287+00:00",
+  "preview": "e781d99f437549f160ac41969ceab8e155422844f0087aa987647d325ab35bc3",
+  "outputs": {
+    "before/out": "59679b74937d876a79131a0ef05d6520203d0d856f73c9931330f00260c5edf4",
+    "before/views": "ef81746cae287fcbf362bcc505fc7afbf267abccf4143754552fcd24b6bcb068",
+    "after/out": "4ac5498977a6558c142ae44426dda7bd1efce6a148eae48e54d526f9a2babb51",
+    "after/views": "951db99143feb4c0ecd33e7a2c8dfbbd811dc8917a70b58a4fc54585cc4e77f4",
+    "pair": "9875b7c1273d49516145a564c74ebf514acfd1d1593ccd2f4989036490b48cf7"
+  },
+  "order": [
+    "before",
+    "after"
+  ],
+  "review": "61ddaa6384edeba00c06dbccc55d5d4c146a39d591ad78dbf68c3368d69cef8d",
+  "decision": "hold",
+  "reason": "한 켤레 1차. 두 명 모두 후보의 왕복 인사를 독창적이라고 보았다. 한 편만 보낸다면 각자 먼저 본 쪽이다. 양쪽 모두 같은 간격에 목소리가 바뀌었고 뚜렷한 단독 오독 차이도 없었다. 근거는 runs/0046/decision.md 및 공개 전 검토.",
+  "next": "0047에서 같은 의뢰로 두 번째 독립 제작을 하고 네 짝을 함께 검토한다.",
+  "ended": "2026-12-30T10:13:40.210084+00:00"
+}

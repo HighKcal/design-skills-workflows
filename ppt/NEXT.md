@@ -2,20 +2,22 @@
 
 작업 범위는 `ppt/`다. 재개 시 루트 AGENTS.md와 PPT_Design_Workflow.txt를 읽고 담당 변경·마지막 회차의 실제 파일·`python3 lab.py status`를 대조한다. 다른 담당자의 파일은 건드리지 않는다. 연구 절차와 제작용 스킬을 구분한다.
 
-## 0045 종료 · 채택본 0002
+## 0046 종료 · 채택본 0002
 
-[이번 비교](runs/0045/decision.md) · [독립 기록](runs/0045/review.md) · [판정 규칙](research/aloud.md) · [두 의뢰와 환경 구성](research/series14/README.md) · [배포본](exports/0002/SKILL.md)
+[이번 비교](runs/0046/decision.md) · [독립 기록](runs/0046/review.md) · [판정 규칙](research/aloud.md) · [두 의뢰와 환경 구성](research/series14/README.md) · [배포본](exports/0002/SKILL.md)
 
-이제 [한 켤레 입력](research/series14/train/brief/request.md)으로 brief와 bench를 맞춘 뒤 0046 부재와 0045 closed를 확인하고 `python3 lab.py begin`을 한 번만 쓴다. 별도 기획안 잔향탕은 `.work/bath/plan.md`와 `seats/`에 첫 4장 세 안을 본 AI 기록, `art/`에 새 장면 9개가 있다. `pitch/`와 `ledger/`에 두 편 각 11장, `table/`에 제안 비교 기록이 있다. 이쪽은 아직 납품본을 고르는 중이다.
+중복 실행을 피하고 한 켤레 두 번째 짝 **0047**만 같은 조건으로 시작한다. 동결 전에 `diff -rq research/series14/train/brief brief`와 `diff -rq research/series14/train/bench bench`를 확인한다. 마지막에 [사전에 정한 기준](research/aloud.md)으로 0044부터 네 짝을 판단한다.
+
+별도 잔향탕은 `.work/bath/plan.md`와 `seats/`, `table/`, `rings/`에 발표 시안과 독립 AI 기록이 있다. `art/`에 새 장면 9개가 있다. `slice/`의 대관료 조각 위에 액수가 뜨는 장면을 골랐다. `decide/`의 결재안과 `friday.json` 및 초대·벽보로 이어간다. 비교 판정에는 쓰지 않는다.
 
 ```bash
 source tools/runtime.sh
 export FONTCONFIG_FILE="$PWD/.work/listen/fonts.conf"
 python3 lab.py status
-python3 tools/audit_run.py 0045
+python3 tools/audit_run.py 0046
 ```
 
-이 기기의 독립 산출물은 `.work/listen/0045` 아래다. 작업 환경이 바뀌면 [서체 구성](research/series14/README.md#재현)에 따라 설정한다. 닫힌 회차는 그대로 두고 필요하면 `python3 tools/replay_run.py 0045 .work/check-0045 --rebuild`를 새 경로에 실행한다. 각 회차는 같은 모델의 독립 제작자 두 명, 관람 여섯 명, 파일 검토 한 명이다. `tools/prepare_aloud.py`에서 `3 5`에 공연만 `--talk`를 더한다. 앞의 두 짝은 첫 공, 나머지 두 짝은 한 켤레이다. 네 짝의 판단은 마지막에서만 내린다.
+이 기기의 독립 산출물은 `.work/listen/0046` 아래다. 작업 환경이 바뀌면 [서체 구성](research/series14/README.md#재현)에 따라 설정한다. 닫힌 회차는 그대로 두고 필요하면 `python3 tools/replay_run.py 0046 .work/check-0046 --rebuild`를 새 경로에 실행한다. 각 회차는 같은 모델의 독립 제작자 두 명, 관람 여섯 명, 파일 검토 한 명이다. `tools/prepare_aloud.py`에서 `3 5`에 공연만 `--talk`를 더한다. 앞의 두 짝은 첫 공, 나머지 두 짝은 한 켤레이다. 네 짝의 판단은 마지막에서만 내린다.
 
 ## 환경과 진행 기록
 
@@ -184,6 +186,10 @@ python3 tools/audit_run.py 0045
 
 2026-12-30. 기준 B는 두 명 모두 독창적이고 진행 대사 뒤에 상영하겠다고 했으나 둘 다 소리 세기까지 바꿔 읽었다. 의뢰 뒤 두 명이 A를 택했다. 네 단독 첫 답은 간격을 읽고 세기는 미상이라 우세 없음. 보류. 두 6장 재제작·렌더, 4장 편집, 해시 검산과 비교 화면 일치 확인.
 
-### [0045 · 탁구대 밑의 눈높이](runs/0045/decision.md)
+### [0045 · 탁구대 밑의 눈높이](runs/0045/decision.md) · `a95b2d3`
 
 2026-12-30. 두 번째 짝은 독창성 기준 B, 상영 후보 A로 나뉘었다. 첫 편에서는 두 사람 모두 4장 얼굴, 뒤에서는 둘 다 5장 여섯 타를 먼저 떠올렸다. 보류. 두 6장 재제작과 편집·렌더·해시 확인. 0044와 0045 전부 원본과 한 줄만 바꾼 사본의 그림 설명은 같았고 전부 다시 내보낸 추가 시험본은 사라졌다.
+
+### [0046 · 기차 불빛이 있던 쪽으로](runs/0046/decision.md)
+
+2026-12-30. 한 켤레 첫 짝. 후보의 대각선에 두 명이 독창성, 실제 전달은 각자 먼저 본 쪽이다. 첫 회상은 양쪽 모두 글자만 있는 본문이었다. 네 장 단독에서도 양쪽이 멀어지고 다가오는 소리를 읽었고 윗선을 고르게 놓은 것도 같았다. 검토·실제 문구 교체·재개봉·감사와 두 원본 재제작을 확인하고 보류했다. 전체 변환 사본에선 그림 설명이 사라졌다.

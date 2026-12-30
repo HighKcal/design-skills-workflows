@@ -13,7 +13,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 const {photographicDeck, box}=await import(path.resolve('examples/photographs.mjs'));
 const [dest,brief]=process.argv.slice(2);
-const D=await photographicDeck('Do Hyeon',dest);
+const D=await photographicDeck('Gowun Batang',dest,{portrait:true});
 const scene=D.layout('Scene',{});
 const picture=async name=>{
   const blob=await fs.readFile(path.join(brief,name));
@@ -22,7 +22,7 @@ const picture=async name=>{
 // D.photo(slide,await picture(file),uniquePictureName,altText,box(left,top,width,height),
 //         [sourceLeftPx,sourceTopPx,sourceWidthPx]);
 // D.text(slide,objectName,words,box(left,top,width,height),D.style(sizePt,color,options));
-// D.notes(slide,[cue],[credit]);
+// D.notes(slide,[],[credit]);
 // const slide=scene('#FFFFFF',{});
 // ... add the content and all six slides before saving ...
 await D.save(6);
@@ -39,4 +39,4 @@ await preview(D.presentation,path.join(dest,'preview'));
 
 완성본은 `out/deck.pptx`, `author/preview` 저작 화면, `preview` 재개봉 화면, `actual/views`의 실제 렌더를 확인한다. 문제가 된 파일과 다른 새 폴더에 재출력한다. 서체는 한 작품에 한 집안을 쓴다.
 
-1280 × 720, 글꼴은 Bagel Fat One, Black Han Sans, Diphylleia, Do Hyeon, Gowun Batang, Gugi, IBM Plex Sans KR, Yeon Sung, Noto Sans CJK KR 중 선택한다. 그림 네 개는 각각 1536 × 1024다. 노트 진행문은 의뢰의 대괄호와 큰따옴표를 포함해서 장마다 정확히 옮긴다. `python3 tools/rehearse.py 출력경로/out/deck.pptx --rates 3.5 4 4.5`로 대사와 대기 시간을 확인한다.
+720 × 1280, 글꼴은 Bagel Fat One, Black Han Sans, Diphylleia, Do Hyeon, Gowun Batang, Gugi, IBM Plex Sans KR, Yeon Sung, Noto Sans CJK KR 중 선택한다. 그림 네 개는 각각 1024 × 1536이다. 노트에는 장별로 한국어 출처만 둔다.
