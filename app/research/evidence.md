@@ -550,3 +550,13 @@ Nextcloud Calendar 6.7.2의 [편집 조건](https://github.com/nextcloud/calenda
 [Apple의 WWDC26 강연](https://developer.apple.com/videos/play/wwdc2026/250/)은 실수를 되돌리는 방법, 심각한 실수일 때의 개입과 일관된 위치를 구분한다. [Microsoft의 Windows 7 확인 지침](https://learn.microsoft.com/en-us/windows/win32/uxguide/mess-confirm)은 삭제 같은 명령을 물리적으로 분리하고 되돌리기와 눈에 보이는 피드백을 함께 검토한다. [같은 시기의 명령 단추 지침](https://learn.microsoft.com/en-us/windows/win32/uxguide/ctrl-command-buttons)은 반응이 늦어 첫 입력을 다시 시도할 수 있는 경우를 짚는다. 발표와 과거 제품 지침으로부터 입력 오류의 빈도를 추정할 수 없다.
 
 막간에서는 명령이 놓인 자리와 시간순을 분리해 본다. 30분 조정처럼 같은 동작을 곧바로 반복하는 경우와 통화 추가 직후 지우거나 다른 날을 여는 경우도 함께 확인한다. 낭독과 통화가 들어간 순서를 바꾼 뒤에는 되돌리기로 두 일 중 마지막 한 건만 바뀌는지 본다.
+
+## 36. 멸균우유 한 팩과 같은 크기의 다른 우유
+
+2026-12-30 · 개인 사용기와 제품 설명을 대조해 여섯 가지 유제품을 챙기는 ‘새벽 우유’를 만들었다. 여기에 나온 제품은 직접 실행하지 않았다. 사용자가 평가한 제품과 이번에 만든 예시를 구별한다.
+
+- [Bring! 영국 후기에서 rbgos의 2017년 11월 글](https://apps.apple.com/gb/app/bring-shopping-list-recipes/id580669177?platform=iphone&see-all=reviews)은 그림의 매력과 남은 물건을 떠올리는 단서를 꼽으면서도 글이 들어갈 자리가 줄어 읽기 어렵다고 했다. [제작진의 Tiled or listed](https://www.getbring.com/en/features/personalized)도 목록 보기에서 수량과 자세한 정보를 위한 자리가 늘어난다고 설명한다. 포장 그림을 크게 놓은 두 열과 이름과 수량을 맞춘 한 줄을 만들었다. 두 안에 같은 양의 정보를 넣고 실제 배치에서 각 그림과 글의 역할을 확인한다. 그림을 좋아한다는 말로 바쁜 아침 어떤 쪽을 먼저 고를지 예측할 수는 없다.
+- [뉴질랜드에서 Pinkyukku가 2019년 1월에 쓴 후기](https://apps.apple.com/nz/app/bring-shopping-list-recipes/id580669177?platform=iphone&see-all=reviews)는 두 사람이 애용하지만 우유를 추가한 뒤 보관 기간이 긴 우유를 넣자 앞서 넣은 우유가 사라졌다고 했다. 지금 [제작사 도움말에서 같은 물건을 두 번 추가하는 방법](https://getbring.com/help-center-main-categories/items-lists)은 서로 다른 설명으로 사과 두 종류를 더하는 예를 든다. 당시 문제의 원인과 현재 발생 여부는 모른다. 여기서는 두 우유의 이름과 용량은 비슷하게 하고, 수량과 그림은 다르게 했다. 합계는 같아도 한 종류는 모자라고 다른 하나는 남는 상태도 만든다.
+- [OurGroceries의 미국 후기에서 The Teaman의 2020년 글과 답변](https://apps.apple.com/us/app/our-groceries-shopping-list/id325851015?see-all=reviews)은 빠른 동기화와 외형에 대한 호평, 상세 정보를 열려다 항목을 지운 경험을 함께 전한다. 제작진은 밀기 설정을 예로 들었다. [사용 설명서의 Crossing items off, Editing item information과 입력 설정](https://www.ourgroceries.com/user-guide)에서 한 번 누르면 완료 목록으로 옮기는 방식, 수량 편집과 실수했을 때 다시 찾는 방법을 대조했다. 한 줄 전체를 눌러 담는 안과 물건을 눌러 수량을 고치고 전용 단추에서 담는 안을 조작해 봤다. 단순 완료와 수량 수정의 차이를 사용자가 언제 알게 되는지 살폈다.
+
+안 담은 물건과 이미 담았는데 수량이 틀린 물건은 다음 일이 다르다. 실제로 담은 수를 유지한 채 계획을 고쳐 보고, 가방을 넘겨받은 사람에게 원래의 계획과 담은 수량을 구분할 수 있는지 묻는다. 소매점에 등록되거나 실제 결제가 되는 수량은 이 모형에서 알 수 없다.
