@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>작업대 · 표찰 비교</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f4ef;color:#192b29;font:15px/1.5 system-ui,sans-serif}
+main{max-width:516px;margin:auto;padding:16px 14px}
+header{display:flex;justify-content:space-between;font-size:12px;color:#34695b}
+h1{font-size:22px;letter-spacing:-.04em;margin:15px 0 4px}
+p{margin:0 0 14px;word-break:keep-all}
+b{color:#00604b}
+section,#options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+article{border:1px solid #bdcec6;background:#fff;border-radius:10px;overflow:hidden;min-width:0;padding:8px 6px;text-align:center}
+h2{font-size:15px;margin:3px 0 0}
+h2 small{font-size:14px;font-weight:400}
+.screen{display:grid;place-items:center;height:96px}
+canvas{display:block}
+aside{font-size:13px;min-height:20px}
+.close{border-top:1px solid #c9d7d2;margin:10px 0 3px;padding-top:8px}
+.close canvas{margin:auto}
+.close span{font-size:12px;color:#3d574f}
+button{font:inherit;border:1px solid #a9bfb6;border-radius:8px;background:white;color:inherit;min-height:44px;cursor:pointer}
+button:focus-visible{outline:3px solid #b85415;outline-offset:2px}
+button[aria-pressed=true]{background:#c8e8d9;border-color:#0f7356;font-weight:700}
+#detail,#send{margin:10px 0 0;width:100%;font-weight:700}
+#send{background:#125e4b;color:white}
+#options{margin-top:8px}
+#none{grid-column:1/-1}
+#receipt{margin:10px 0 0}
+</style>
+<main>
+<header><strong>표찰 공방</strong><span id="scale"></span></header>
+<h1>위로 트인 표찰 찾기</h1>
+<p>폭이 <b id="limit"></b>이고 구멍이 위쪽 가장자리까지 트인 표찰을 모두 고르세요.</p>
+<section aria-label="표찰 도면"></section>
+<button id="detail" aria-expanded="false" hidden>두 구멍 확대</button>
+<div id="options" role="group" aria-label="답 선택"></div>
+<button id="send">선택 확인</button>
+<p role="status" id="receipt"></p>
+</main>
+<script>
+const params=new URLSearchParams(location.search), q=s=>document.querySelector(s)
+const mode=params.get('mode')||'plus'
+const smallFirst=params.get('swap')!=='1', gap=params.get('gap')||'10'
+const hint=params.get('hint')==='1', smooth=params.get('smooth')==='1'
+const tags=['가','나'].map((name,index)=>({
+ name,width:(index===0)===smallFirst?24:144,open:gap[index]==='1'
+}))
+q('#scale').textContent=mode==='fit'?'각 칸에 맞춤':'같은 축척'
+q('#limit').textContent=(params.get('limit')||'30')+'mm 이하'
+const expanded=q('#detail')
+expanded.hidden=mode!=='plus'
+function source(tag){
+ const c=document.createElement('canvas'), k=8
+ c.width=tag.width*k
+ c.height=tag.width*k/2
+ const g=c.getContext('2d')
+ g.scale(k,k)
+ g.fillStyle='#20473f'
+ g.beginPath()
+ g.roundRect(0,0,tag.width,tag.width/2,2)
+ g.fill()
+ g.fillStyle='#fff'
+ g.beginPath()
+ g.arc(tag.width/2,5,2.5,0,2*Math.PI)
+ g.fill()
+ if(tag.open)g.fillRect(tag.width/2-.375,0,.75,5)
+ return c
+}
+for(const tag of tags){
+ tag.art=source(tag)
+ const el=document.createElement('article')
+ el.innerHTML='<div class="screen"><canvas aria-hidden="true"></canvas></div><h2>'+tag.name+' <small>폭 '+tag.width+'mm</small></h2><aside></aside><div class="close" hidden><canvas aria-hidden="true"></canvas><span>가운데 폭 12mm</span></div>'
+ if(hint)el.querySelector('aside').textContent=tag.open?'위로 트임':'닫힌 구멍'
+ q('section').append(el)
+ tag.el=el
+}
+function paint(c,art,width,crop){
+ const h=crop?width*5/6:width/2
+ c.width=width*devicePixelRatio
+ c.height=Math.round(h*devicePixelRatio)
+ c.style.width=width+'px'
+ c.style.height=h+'px'
+ const g=c.getContext('2d')
+ g.imageSmoothingEnabled=smooth
+ if(crop)g.drawImage(art,art.width/2-48,0,96,80,0,0,c.width,c.height)
+ else g.drawImage(art,0,0,c.width,c.height)
+}
+function render(){
+ const width=Math.floor(Math.min(192,q('.screen').clientWidth)/12)*12
+ for(const tag of tags){
+  const px=mode==='fit'?width:width*tag.width/144
+  paint(tag.el.querySelector('.screen canvas'),tag.art,px,false)
+  if(!tag.el.querySelector('.close').hidden)
+   paint(tag.el.querySelector('.close canvas'),tag.art,width,true)
+ }
+}
+expanded.addEventListener('click',()=>{
+ const show=expanded.getAttribute('aria-expanded')!=='true'
+ expanded.setAttribute('aria-expanded',String(show))
+ expanded.textContent=show?'확대 접기':'두 구멍 확대'
+ for(const tag of tags)tag.el.querySelector('.close').hidden=!show
+ render()
+})
+const names=params.get('reverse')==='1'?['나','가']:['가','나']
+const selected=new Set()
+for(const name of [...names,'해당 없음']){
+ const btn=document.createElement('button')
+ btn.textContent=name
+ if(name==='해당 없음')btn.id='none'
+ btn.setAttribute('aria-pressed','false')
+ btn.onclick=()=>{
+  if(selected.has(name))selected.delete(name)
+  else{
+   if(btn.id==='none')selected.clear()
+   else selected.delete('해당 없음')
+   selected.add(name)
+  }
+  for(const option of q('#options').children)option.setAttribute('aria-pressed',String(selected.has(option.textContent)))
+  q('#receipt').textContent=''
+ }
+ q('#options').append(btn)
+}
+q('#send').onclick=()=>q('#receipt').textContent=selected.size?'확정한 답은 '+[...selected].sort().join(', '):'답을 먼저 고르세요.'
+window.addEventListener('resize',render)
+render()
+</script>
+</html>

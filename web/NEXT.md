@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-30 09:11 UTC. **web/ · 0007 making.** 제작 지침 미제공과 선확정 한 파일 비교.
+2026-12-30 09:14 UTC. **web/ · 0007 making.** 제작 지침 미제공과 선확정 한 파일 비교.
 
 ## 다시 시작할 때
 
@@ -166,3 +166,4 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - c2a2329 원격 확인. x2 lime은 09:03 UTC 완료, 보존본과 대조해 `runs/0007/after/out/x2`에 옮겼다. pine은 진행 중. 0007 밖의 입체·도면 대조용으로 `web/.local/stage3d` 아래 Python 3.11.18, Blender bpy 4.5.18 LTS, NumPy 1.26.4를 갖췄고 Cycles 지원을 확인했다. git·기본 검증 의존성과 별개다.
 - 09:07 UTC에 x2 pine 완료 통지를 받아 `work/seven/confirmed/pine`과 대조 후 세 파일을 원본 보존했다. y2는 09:07 UTC에 후보 cedar와 기준 elm 순으로 새 대화 `w7product_cedar`와 `w7product_elm`에 마지막 두 건 배부했다.
 - x2 두 구현에 `work/seven/x2.json`의 대조 자료. 448단계·실수령 148개 일치, 별도 무수령 272단계, 키 208회 및 추가 수령 12개, 적용 8건·진단 16건 대조. [회전 진단](runs/0007/making.md)에서 지침을 받은 구현이 가로 전환 후 두 번째 줄 단추를 보이게 되돌리지 않았다.
+- 7148f9d 원격 확인. [표찰 반례](research/specimens/slots.md) 조사자 원본 `work/seven/confirmed/flaws`와 독립 재현 `work/spaces/tags-5vm82X`. 겹친 Chromium 128쌍 일치, 정답을 미리 정한 384건과 화면만으로 식별 가능 여부는 분리. 두 번째 검사에서 화면 폭 기록을 고친 뒤 다시 확인했다.
