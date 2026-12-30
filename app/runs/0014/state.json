@@ -1,0 +1,28 @@
+{
+  "stage": "closed",
+  "id": "0014",
+  "inputs": {
+    "brief": "4b33cb4cdba77143d4ae9c6512ba8ed78292ef0ef83c18293d63e62b4b2f9345",
+    "bench": "bd81b886cded6e93eb69dfe3472beac02cc95688f454879be10b3b7588d81884",
+    "draft": "746191d781f15c203ada5a0fb783f5918a70a2931c5f2ccbf90cb613b2b80bc5"
+  },
+  "baseline": null,
+  "started": "2026-12-30T08:40:38.612102+00:00",
+  "preview": "51813024b2fbe443257d674ab07cb05e9daacde56f29d6dbdb6530f63d6b8969",
+  "outputs": {
+    "before/out": "383b4d94bcc3997d63ece53c35f1f8de9dbb3d078f3c40a18fa8ef16549f5bd3",
+    "before/views": "94ccae7dca32bc691b1b67cdb3ad9657e45a15202efb7bb38aca8b9cbd35f90d",
+    "after/out": "e35a23f97ee9f4e1fb6f8d9f28f22c41bcaad42a92633ae56535f3d8ba9ef1d0",
+    "after/views": "67f67183a29f430cada4d100c21be8e1a96d90d9dfbefd14e62968c654da13c4",
+    "pair": "7dd49ee1b04b4c32aa8fa08fe14484ddbf23a465772e526f8e382d232ca131d2"
+  },
+  "order": [
+    "before",
+    "after"
+  ],
+  "review": "d4c411377028fe9d9541a08ce444d7fb5e981d3a5ec2c8ec60b93678b1783ebd",
+  "decision": "hold",
+  "reason": "막간의 적용 전 예측과 인계 뒤 통화 결과는 여섯 편에서 같았다. 네 공식 비교는 우선순위 24개에서 반복 우세가 없었다. 장날과 같은 목적의 추가 효과도, 제작자가 본 공통 조언과의 분리도 확인되지 않았다. runs/0014/review.md와 result.md 참조.",
+  "next": "같은 자리의 통화 삭제와 일정 정렬을 별도 예제로 고친다. 다음 비교는 제작자가 접한 맥락부터 확인하고, 서로 다른 시작값과 다음 동작에서 갈리는 과제를 고른다.",
+  "ended": "2026-12-30T09:46:42.343101+00:00"
+}

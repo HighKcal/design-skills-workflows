@@ -74,6 +74,14 @@
 
 후속 앱은 비교가 끝난 뒤 다시 다듬었다. 추가 제작 기회가 있었으므로 스킬의 효과를 판정할 때는 아래의 동결 원본만 쓴다.
 
+### [막간 · 여섯 작품 비교](runs/0014/result.md) · Qt Quick
+
+| [다음 녹음 두 번 찾기](runs/0014/before/views/01/01.png) | [11일 통화가 들어간 시간표](runs/0014/after/views/01/04.png) |
+| --- | --- |
+| ![주별 목록과 6일 녹음을 표시한 대본](runs/0014/before/views/01/01.png) | ![통화가 끝나는 15시에 바로 이어지는 낭독](runs/0014/after/views/01/04.png) |
+
+각각 다른 설계다. 8일 합독을 그대로 두고 집 녹음을 한 시간 늦춘다. [이어서 쓸 때도 어느 시간이 비는지](runs/0014/review.md), [통화가 아래에 오면 왜 다시 누른 자리에 삭제가 생기는지](research/interval.md) 살펴본다.
+
 ### [장날 · 여섯 작품 비교](runs/0013/result.md) · 모바일 웹
 
 | [평소 목록](runs/0013/before/out/02/index.html) | [고른 물건 중 부침용을 뺀 뒤](runs/0013/after/out/02/index.html) | [내일 도착한 세 줄](runs/0013/before/out/01/index.html) |
@@ -103,7 +111,7 @@
 - [공개 제품과 제작 과정](research/evidence.md)에서 iPhone 기본 앱의 맥락, Apple과 Microsoft의 공개 방법, 실제 이용자의 호평과 이견, 오픈소스 구현을 대조했다.
 - [정지 검토의 순서](research/order.md), [조작 결과를 미리 알려 주는 문제](research/firstlook.md), [어떤 일을 먼저 볼 때 결론이 달라지는지](research/priorities.md)를 따로 시험했다. 검토자는 한 안씩 보고 첫 기록을 남긴다. 직접 사용과 코드를 확인하는 사람도 분리한다. 여기 기록한 익명 비교는 AI 검토다.
 - [반복 제작](research/repeat.md)에서는 같은 의뢰의 상대를 바꾸거나 한 작품을 빼도 남는 장점을 찾는다.
-- 비교 원본과 검토, 선택 이유는 [0001 산책](runs/0001/result.md) · [0002 퀼트](runs/0002/result.md) · [0003 교정쇄](runs/0003/result.md) · [0004 사전](runs/0004/result.md) · [0005 그림책](runs/0005/result.md) · [0006 측정](runs/0006/result.md) · [0007 그림자극](runs/0007/result.md) · [0008 탁구](runs/0008/result.md) · [0009 그림책](runs/0009/result.md) · [0010 종이 오림](runs/0010/result.md) · [0011 손목토시](runs/0011/result.md) · [0012 건축 포럼](runs/0012/result.md) · [0013 장날](runs/0013/result.md)에서 살펴볼 수 있다.
+- 비교 원본과 검토, 선택 이유는 [0001 산책](runs/0001/result.md) · [0002 퀼트](runs/0002/result.md) · [0003 교정쇄](runs/0003/result.md) · [0004 사전](runs/0004/result.md) · [0005 그림책](runs/0005/result.md) · [0006 측정](runs/0006/result.md) · [0007 그림자극](runs/0007/result.md) · [0008 탁구](runs/0008/result.md) · [0009 그림책](runs/0009/result.md) · [0010 종이 오림](runs/0010/result.md) · [0011 손목토시](runs/0011/result.md) · [0012 건축 포럼](runs/0012/result.md) · [0013 장날](runs/0013/result.md) · [0014 막간](runs/0014/result.md)에서 살펴볼 수 있다.
 
 ## 검증을 다시 실행하기
 
