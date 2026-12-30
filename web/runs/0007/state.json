@@ -1,5 +1,5 @@
 {
-  "stage": "reviewing",
+  "stage": "closed",
   "id": "0007",
   "inputs": {
     "brief": "01e5b4729c86655e317abe297eec63e5c527c13ee117832362d0e071f39db3da",
@@ -8,5 +8,23 @@
   },
   "baseline": null,
   "started": "2026-12-30T08:17:53.701907+00:00",
-  "receipt": "d8790de8e12032d7dda4a21152193e69a3a015c408abe6d4eb51fa5281f87b4d"
+  "receipt": "d8790de8e12032d7dda4a21152193e69a3a015c408abe6d4eb51fa5281f87b4d",
+  "draw": "86f5238ca958e2f001fee7a00329e974",
+  "order": [
+    "after",
+    "before"
+  ],
+  "outputs": {
+    "after/out": "991690db3472ceedda44354bf8d260361ff289a06df06799229dd6589e496af2",
+    "after/views": "d5c99a71c07ff05162bf92ad27b78cca43ff1b013292d80571a07170e27d5c72",
+    "before/out": "cf26bb516a96ff60c933552b998864368af1cd83f3c247d0f80507ba3fa0daa4",
+    "before/views": "4d22fe15d42444faa8e2c26d527580fed6f25547ce1c17ef2e72a459af9c3180",
+    "pair": "36f53d30d964fa25e815b34140fbbb4b093fe847fb182f0e57c42e136e33e285"
+  },
+  "preview": "22eec9688cf88fc1cc0282d2513c862ad8b34a6e883e3424a1bc63646af1d38c",
+  "review": "c5f4a70117d90349e8bb6f3adafc98df16e4e3d97c97331ed16b80a9f2e0036a",
+  "decision": "keep",
+  "reason": "runs/0007/review.md와 observations.tsv에서 후보 A는 첫 화면 7/8칸과 결정 직전 8/8칸에서 지지받았다. 인계는 양쪽 모두 16/16이다. 두 가방의 반복 Enter로 받기까지 실행되고 두 부스의 WebKit 방향키 초점이 구분되지 않아 기준에서 통과한 필수 요건을 잃었다.",
+  "next": "그림·역할을 함께 두는 판단은 보존한다. 매체를 바꿔 예시와 선택한 조건을 구별하는 단독 과제를 예비 검증하고, 초점 이동 중 키 반복과 새로 누르기를 구분하는 검사를 보완한다.",
+  "ended": "2026-12-30T10:25:06.877918+00:00"
 }
