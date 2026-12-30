@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-30 09:32 UTC. **web/ · 0007 reviewing.** 8개 원본·64장 준비, 기존 짝 유지.
+2026-12-30 09:33 UTC. **web/ · 0007 reviewing.** 8개 원본·64장 준비, 기존 짝 유지.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/change-plan.test.mjs tests/change-passage.test.mjs
 ```
 
-**재개 지점** 0007 reviewing. 미배부, 다음은 `work/seven/packets-ct3Ovc/u01`. `./with-env python3 lab.py status` 및 아래 배부·완료 대조. pair·준비 반복 금지. 인계 s01~32와 단독 u01~16을 모두 마친 뒤 v01~32. 한 대화 한 자리, 번호순. 별도 `work/spaces/final01` 렌더 진행 중.
+**재개 지점** 0007 reviewing. `D=work/seven/packets-ct3Ovc`로 두고 `./with-env python3 lab.py status`와 `cat "$D/dispatch.tsv"` 먼저 확인. sent는 배부, signed는 완료 통지 후 원문 보존, `$D/grades.json`은 판단. 재배부·재촬영·pair·미신고 답 열람 금지. u16·s32 모두 끝나야 v 시작. 별도 `work/spaces/final01` 고해상도 렌더 중.
 
 ## 결정과 근거
 
@@ -172,3 +172,5 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - [y2 두 안](runs/0007/making.md) `work/seven/y2.json`에 대조 자료 위치 보존. 세 엔진 20경로·596단계·실수령 196개, 별도 16경로·368단계·수령 0개, 키 186회·수령 12개, 적용 안팎 8건 및 높이 변화 16건 확인. 대조 코드 17건, 판정표 7건 통과. `work/seven/frames-I299ep`에 전체 촬영 시작.
 - 6dd084f 원격 확인. `work/seven/frames-I299ep` 64장 검증 완료, `work/seven/groups-5YShtJ`에서 실제 장면 비교. 예비 촬영과 59장 바이트 일치. 5장 변경 영역 좌표를 다시 측정했다. 09:31 UTC에 `lab.py pair` 한 번, status reviewing. 배부 준비 폴더 `work/seven/packets-ct3Ovc` 생성 중. 아직 누구에게도 배부하지 않았다.
 - 배부 폴더 `work/seven/packets-ct3Ovc` 80자리·기술 네 쌍 준비. 별도 시작 화면 `work/seven/preview-tZJ88N` 32종 중 30장 바이트 동일. y2 1440 인계 둘은 12픽셀·55픽셀 색 차이만 확인. 좌표 검사창 보정 후 회귀 18건 통과.
+- ada1678 원격 확인. 09:32~09:33 UTC부터 `seven_u01`~`seven_u03` 단독 사용 배부. [검토 절차](runs/0007/checks/README.md). 개별 배부·복제·재생 위치는 아래 로컬 목록에 즉시 남긴다.
+- 별도 [한국·일본 촬영실 조사](research/specimens/studios.md) 원문 14곳 확인. 사진과 같은 자연광·집기·구도가 가능할지 물은 경우와 방문 후기 구분. 1600px 작업 이미지 두 장을 확인하고 세 번째를 렌더 중이다.
