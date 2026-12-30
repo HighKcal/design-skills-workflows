@@ -68,6 +68,71 @@ class FirstLookTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             look.compare(self.readers[0], self.readers[0])
 
+    def test_first_answer_cannot_change_after_the_second_screen_opens(self):
+        self.deal(self.views[:1])
+        folder, other = self.readers
+        look.note(folder, 1, "처음에는 모르겠다")
+        first = folder / "01.md"
+        first.unlink()
+        first.write_text("이제는 첫 답을 안다")
+        with self.assertRaises(ValueError):
+            look.note(folder, 2, "나중 장면")
+        self.assertFalse((folder / "02.md").exists())
+        look.note(other, 1, "첫 판단")
+        (other / "01.md").unlink()
+        with self.assertRaises(ValueError):
+            look.progress(other)
+
+    def test_normal_notes_and_choice_are_checked_even_after_completion(self):
+        self.deal()
+        self.complete("first", "second")
+        a, b = self.readers
+        for p in (a / "01.md", b / "04.md", a / "preference.md"):
+            with self.subTest(name=p.name):
+                data = p.read_bytes()
+                p.unlink()
+                p.write_bytes(data + b"changed")
+                with self.assertRaises(ValueError):
+                    look.compare(a, b)
+                p.unlink()
+                p.write_bytes(data)
+        self.assertIn("B 선호 일치", look.compare(a, b))
+
+    def test_cannot_inject_an_answer_or_remove_its_record(self):
+        self.deal()
+        a, b = self.readers
+        (a / "01.md").write_text("도구를 거치지 않은 대답")
+        (a / "02.png").write_bytes((look.private(a) / "02.png").read_bytes())
+        with self.assertRaises(ValueError):
+            look.progress(a)
+        look.note(b, 1, "관찰")
+        (look.private(b) / "records/01.md").unlink()
+        with self.assertRaises(ValueError):
+            look.progress(b)
+
+    def test_earlier_folders_are_readable_but_not_retroactively_verified(self):
+        self.deal()
+        for folder in self.readers:
+            key = look.private(folder) / "key.json"
+            data = json.loads(key.read_bytes())
+            data.pop("records")
+            key.unlink()
+            key.write_text(json.dumps(data))
+            (look.private(folder) / "records").rmdir()
+        self.assertIn("제출 시점 미검증", self.complete("first", "second"))
+
+    def test_delayed_third_answer_is_checked_before_accepting_the_fourth(self):
+        self.prepare_early()
+        a, _ = self.readers
+        look.note(a, 1, "처음")
+        look.note(a, 2, "다음")
+        look.prefer(a, "first", "근거")
+        look.note(a, 3, "처음 짚을 곳")
+        (a / "03.md").unlink()
+        (a / "03.md").write_text("다음 그림을 본 뒤 수정")
+        with self.assertRaises(ValueError):
+            look.note(a, 4, "이후 관찰")
+
     def test_goal_is_released_after_unprompted_view_and_repeated_for_other_order(self):
         goal = "나중에 어디서 다시 찾을 수 있을까?"
         with self.assertRaises(ValueError):

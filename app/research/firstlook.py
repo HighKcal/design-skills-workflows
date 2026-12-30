@@ -84,7 +84,8 @@ def prepare(pair: Path, left: Path, right: Path, views: list[str], *,
         frames = data[assignment[0]] + data[assignment[1]]
         if choose_before_goal:
             frames = frames[::2] + frames[1::2]
-        info = {"group": group, "order": assignment, "frames": list(map(stamp, frames))}
+        (cache / "records").mkdir()
+        info = {"group": group, "order": assignment, "frames": list(map(stamp, frames)), "records": "sha256"}
         if choose_before_goal:
             # Later stimuli belong to the assignment but not the comparison.
             info["later"] = info["frames"][2:]
@@ -98,6 +99,29 @@ def prepare(pair: Path, left: Path, right: Path, views: list[str], *,
             keep(cache / f"{i:02}.png", frame)
         folder.mkdir()
         expose(folder, 1, info)
+
+
+def record(folder, info, name, data):
+    """Keep the answer's initial digest before another screen can be released."""
+    keep(folder / name, data)
+    if "records" in info:
+        keep(private(folder) / "records" / name, stamp(data).encode())
+
+
+def check_records(folder, info, files):
+    directory = private(folder) / "records"
+    check(directory.resolve() == directory, "관찰 지문 폴더 확인")
+    if "records" not in info:
+        check(not directory.exists(), "옛 배정에 새 관찰 지문이 섞였습니다.")
+        return
+    check(info["records"] == "sha256" and directory.is_dir(), "관찰 지문 형식 확인")
+    answers = {k for k in files if k.endswith(".md")}
+    check(answers == {p.name for p in directory.iterdir()}, "관찰과 제출 지문 목록 불일치")
+    for name in answers:
+        saved = directory / name
+        check(not saved.is_symlink() and saved.is_file() and
+              stamp(files[name].read_bytes()).encode() == saved.read_bytes(),
+              "제출 후 관찰·선택 변경")
 
 
 def decision(folder: Path):
@@ -131,6 +155,7 @@ def progress(folder: Path, *, missing_task=False):
               "선택 뒤 과제 배정 확인")
     files = {p.name: p for p in folder.iterdir()}
     check(all(p.is_file() and not p.is_symlink() for p in files.values()), "일반 파일만 허용합니다.")
+    check_records(folder, info, files)
     if "later" in info:
         saved = private(folder) / "decision.json"
         check(saved.resolve() == saved and saved.is_file() == ("preference.md" in files),
@@ -172,7 +197,7 @@ def note(folder: Path, number: int, text: str):
     info, count, choice = progress(folder)
     total = len(info["frames"]) + (len(info.get("later", [])) if choice else 0)
     check(text.strip() and number == count + 1 <= total, "현재 장면의 관찰이 필요합니다.")
-    keep(folder / f"{number:02}.md", (text.strip() + "\n").encode())
+    record(folder, info, f"{number:02}.md", (text.strip() + "\n").encode())
     if number == total:
         if "later" in info:
             if choice:
@@ -198,7 +223,7 @@ def prefer(folder: Path, tag: str, text: str, *, first_again=None):
         text = first_again + "\n" + text
     else:
         check(first_again is None, "재제시가 없는 검토입니다.")
-    keep(folder / "preference.md", (tag + "\n" + text.strip() + "\n").encode())
+    record(folder, info, "preference.md", (tag + "\n" + text.strip() + "\n").encode())
     if "later" in info:
         keep(private(folder) / "decision.json", decision(folder))
         return expose(folder, 3, info)
@@ -246,6 +271,8 @@ def compare(left: Path, right: Path):
     line = (f"{a} 선호 일치" if a in "AB" else "동률") if a == b != "unknown" else "우세 미확인"
     if identical:
         line = "두 자료 동일 • 우세 미확인"
+    if "records" not in x or "records" not in y:
+        line += " • 옛 기록의 제출 시점 미검증"
     return f'{left.name} {x["order"]} → {a} / {right.name} {y["order"]} → {b} • {line}'
 
 
