@@ -1,0 +1,193 @@
+{
+  "x": {
+    "brand": "들참",
+    "collection": "논둑의 새들",
+    "page": "내 가방 쪽지",
+    "initial": "DT-21",
+    "values": {
+      "DT-17": {
+        "name": "물총새",
+        "price_krw": 34000,
+        "inside_cm": [
+          22,
+          14,
+          16
+        ],
+        "illustration": "짧은 손잡이가 달린 네모난 상자 앞에 긴 부리의 물총새가 앉아 있어요.",
+        "use": "뚜껑이 세 면 지퍼로 활짝 열려 반찬통 두 개를 나란히 꺼내기 좋아요.",
+        "care": "바닥판을 빼고 손세탁하세요.",
+        "filename": "들참-DT-17.txt"
+      },
+      "DT-21": {
+        "name": "뜸부기",
+        "price_krw": 34000,
+        "inside_cm": [
+          22,
+          14,
+          16
+        ],
+        "illustration": "둥근 덮개 끝에 뜸부기가 걸어갑니다.",
+        "use": "한 손으로 자석 단추를 열 수 있고 긴 끈으로 어깨에 메서 자전거를 끌 때 편해요.",
+        "care": "끈을 떼고 손세탁하세요.",
+        "filename": "들참-DT-21.txt"
+      },
+      "DT-36": {
+        "name": "왜가리",
+        "price_krw": 38000,
+        "inside_cm": [
+          14,
+          14,
+          26
+        ],
+        "illustration": "키 큰 복주머니 옆솔기를 따라 왜가리가 긴 목을 뻗고 있어요.",
+        "use": "위를 끈으로 조여 보온 죽통을 세워 다니기 좋아요.",
+        "care": "안감만 뒤집어 물수건으로 닦으세요.",
+        "filename": "들참-DT-36.txt"
+      },
+      "DT-42": {
+        "name": "제비",
+        "price_krw": 38000,
+        "inside_cm": [
+          28,
+          18,
+          12
+        ],
+        "illustration": "낮고 넓은 가방의 윗면에 제비 한 쌍이 날아요.",
+        "use": "양쪽 손잡이를 모아 들면 김밥 한 줄을 길게 담은 통도 눕혀 갈 수 있어요.",
+        "care": "겉감은 마른 솔로 털어 주세요.",
+        "filename": "들참-DT-42.txt"
+      }
+    }
+  },
+  "y": {
+    "brand": "Heel Tap",
+    "date": "14 June",
+    "time": "17:30",
+    "reminder": "Check every headset. If the opening sound is wrong, stop and call Jo.",
+    "perTray": 6,
+    "total": 24,
+    "initial": "S2",
+    "values": {
+      "S1": {
+        "A": {
+          "player": "Salt Steps",
+          "opening_sound": "two ferry bells",
+          "trays": [
+            "H1"
+          ],
+          "headsets": 6
+        },
+        "B": {
+          "player": "Glass Yard",
+          "opening_sound": "a bottle rolling",
+          "trays": [
+            "H2",
+            "H3",
+            "H4"
+          ],
+          "headsets": 18
+        }
+      },
+      "S2": {
+        "A": {
+          "player": "Salt Steps",
+          "opening_sound": "two ferry bells",
+          "trays": [
+            "H1",
+            "H2"
+          ],
+          "headsets": 12
+        },
+        "B": {
+          "player": "Glass Yard",
+          "opening_sound": "a bottle rolling",
+          "trays": [
+            "H3",
+            "H4"
+          ],
+          "headsets": 12
+        }
+      },
+      "S3": {
+        "A": {
+          "player": "Salt Steps",
+          "opening_sound": "two ferry bells",
+          "trays": [
+            "H1",
+            "H2",
+            "H3"
+          ],
+          "headsets": 18
+        },
+        "B": {
+          "player": "Glass Yard",
+          "opening_sound": "a bottle rolling",
+          "trays": [
+            "H4"
+          ],
+          "headsets": 6
+        }
+      },
+      "G1": {
+        "A": {
+          "player": "Glass Yard",
+          "opening_sound": "a bottle rolling",
+          "trays": [
+            "H1"
+          ],
+          "headsets": 6
+        },
+        "B": {
+          "player": "Salt Steps",
+          "opening_sound": "two ferry bells",
+          "trays": [
+            "H2",
+            "H3",
+            "H4"
+          ],
+          "headsets": 18
+        }
+      },
+      "G2": {
+        "A": {
+          "player": "Glass Yard",
+          "opening_sound": "a bottle rolling",
+          "trays": [
+            "H1",
+            "H2"
+          ],
+          "headsets": 12
+        },
+        "B": {
+          "player": "Salt Steps",
+          "opening_sound": "two ferry bells",
+          "trays": [
+            "H3",
+            "H4"
+          ],
+          "headsets": 12
+        }
+      },
+      "G3": {
+        "A": {
+          "player": "Glass Yard",
+          "opening_sound": "a bottle rolling",
+          "trays": [
+            "H1",
+            "H2",
+            "H3"
+          ],
+          "headsets": 18
+        },
+        "B": {
+          "player": "Salt Steps",
+          "opening_sound": "two ferry bells",
+          "trays": [
+            "H4"
+          ],
+          "headsets": 6
+        }
+      }
+    }
+  }
+}

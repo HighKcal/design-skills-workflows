@@ -1,0 +1,15 @@
+I’m Jo, the evening lead at Heel Tap. We hire out headsets for recorded walks around the old docks. At half past five the kit comes back on a handcart. I’ve got two listening booths and forty minutes to get everything checked before the van leaves.
+
+I need a little English web page I can open locally on my laptop or phone. We have no internet in the depot. There should be nothing to install and the page shouldn’t send anything.
+
+Please start with the assignments the crews are already using for the 17:30 return on 14 June. Booth A has the Salt Steps player and trays H1 and H2. Booth B has the Glass Yard player and trays H3 and H4. Each tray holds six headsets.
+
+When someone arrives late I move work between booths. I pick which player goes to Booth A and the other goes to Booth B. Separately, I decide where to split the stack of trays. Booth A takes everything from H1 through my chosen last tray, either H1, H2 or H3. Booth B takes the rest through H4. The headsets work with either player, so I can use any split with either player. Sometimes I just swap players, sometimes I just move trays, sometimes I do both.
+
+The labels rub off the players. We tell the walks apart by the first sound. Salt Steps starts with “two ferry bells” and Glass Yard with “a bottle rolling”. Please let me consult the listening instructions while I’m working, then put them away and pick up where I left off. I need those sound cues and this reminder in the instructions.
+
+“Check every headset. If the opening sound is wrong, stop and call Jo.”
+
+Let me apply my changes or cancel them and go back to the assignments in use. A runner often asks for a fresh copy while I’m still weighing things up. I need to be able to download the sheet the crews are working from right then, keeping my unfinished edits. Once I apply a change, the next copy should reflect it.
+
+One UTF-8 TXT file covers both booths. Include Heel Tap, 14 June, 17:30 and the total number of headsets. For each booth give its letter, player name, opening sound, individual tray IDs and headset count. Include the reminder once so the runner can read it out.

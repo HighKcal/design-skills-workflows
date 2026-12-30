@@ -1,0 +1,81 @@
+{
+  "x": {
+    "handoff": [
+      "DT-36",
+      "DT-42"
+    ],
+    "look": "DT-36",
+    "route": [
+      ["open","DT-21"],
+      ["get"],
+      ["choose","DT-17"],
+      ["get"],
+      ["look"],
+      ["return"],
+      ["cancel"],
+      ["get"],
+      ["choose","DT-36"],
+      ["apply"],
+      ["get"],
+      ["choose","DT-42"],
+      ["look"],
+      ["return"],
+      ["get"],
+      ["cancel"],
+      ["get"],
+      ["choose","DT-42"],
+      ["apply"],
+      ["get"],
+      ["choose","DT-17"],
+      ["apply"],
+      ["get"],
+      ["choose","DT-21"],
+      ["apply"],
+      ["get"]
+    ]
+  },
+  "y": {
+    "handoff": [
+      "G3",
+      "S3"
+    ],
+    "look": "instructions",
+    "route": [
+      ["open","S2"],
+      ["get"],
+      ["choose","G2"],
+      ["get"],
+      ["choose","G3"],
+      ["look"],
+      ["return"],
+      ["get"],
+      ["cancel"],
+      ["get"],
+      ["choose","S3"],
+      ["choose","G3"],
+      ["apply"],
+      ["get"],
+      ["choose","S3"],
+      ["look"],
+      ["return"],
+      ["get"],
+      ["cancel"],
+      ["get"],
+      ["choose","S3"],
+      ["apply"],
+      ["get"],
+      ["choose","S1"],
+      ["apply"],
+      ["get"],
+      ["choose","G1"],
+      ["apply"],
+      ["get"],
+      ["choose","G2"],
+      ["apply"],
+      ["get"],
+      ["choose","S2"],
+      ["apply"],
+      ["get"]
+    ]
+  }
+}

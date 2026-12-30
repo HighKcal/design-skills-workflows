@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-30 08:05 UTC. **web/ · 0007 지침 선확정.** 0006 종료 hold, 제작 스킬 채택 전.
+2026-12-30 08:18 UTC. **web/ · 0007 making.** 제작 지침 미제공과 선확정 한 파일 비교.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/change-plan.test.mjs tests/change-passage.test.mjs
 ```
 
-**재개 지점** `draft/`의 0007 지침을 선확정했다. `lab.py begin` 전. 한국어 상품 비교와 영어 업무 서비스의 독립 의뢰를 새로 작성해 자료·기대값을 교차 검증한다. 입력과 검토 기준의 동결이 끝날 때까지 제작하지 않는다.
+**재개 지점** 0007 입력 동결. `./with-env python3 lab.py status`가 making인지 보고 `work/seven/build/`와 아래 제작 배부 기록을 대조한다. 새로 begin하지 않는다. 첫 제작은 x1, 다음 y1·x2·y2. 동결본과 작업본을 모두 유지한다.
 
 ## 결정과 근거
 
@@ -149,3 +149,6 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 ## 0007 준비
 
 - fc199e2 원격 확인. [지침 선확정](research/REGISTRY.md) 전 별도 두 대화는 `work/change/{wayfinding,roster}/report.md`에 도서관과 합창단의 적용 구상을 남겼다. 취소·적용이 있는 경우와 권한 범위를 구분했다. `draft/web-craft/SKILL.md` 1,170자, skill-creator 형식 검사와 0006 머리말 일치 확인. `lab.signature`는 f54afa08461cc1db884af64d62a203a7c777d43cff9c7b46e0e08ec32c79dcbf. 자동 선택은 미검증.
+- f487906 원격 확인 후 08:06 UTC에 독립 원고 작성 두 건(`work/seven/{morning,sunset}/`)과 방법론 반론 한 건(`work/seven/assay/`)을 새 대화에 맡겼다. `request.txt`만 제작자에게 배부할 계획이다. `facts.json`은 원고만 읽은 별도 확인 후 검토 기준에 쓰며 제작자에게 보이지 않는다.
+- 두 원고와 답을 동결 전 보전했다. `work/seven/verify_{x,y}/`의 독립 재구성에서 네 가방의 필수값과 그림·쓰임, 여섯 배정의 부스별 재생기·소리·트레이·수량이 같았다. 별도 `words/`와 `assay/`가 지적한 유도 문항과 촬영 시점 편향을 나눠 고친다. 원자료 10개는 `work/seven/confirmed/` 두 기록과 일치한다.
+- 08:17 UTC에 `lab.py begin` 1회. [원고와 지침·검토 계획](runs/0007/frozen/bench/plan.md)을 동결했다. [교차 비교](runs/0007/frozen/bench/criteria.md)에서 질문 순서를 뒤집어도 남는 우위와 같은 창에서 실제 완료한 일, 좌우를 뒤집은 선호를 구분한다. `work/seven/decision/`의 사전 반례 다섯 개를 포함해 18건 검산, 10개 결과 대조, 80개 단독·비교 배정 검증 통과. 아직 제작물·평가 결과 없음.
