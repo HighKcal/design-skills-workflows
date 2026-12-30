@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-30 09:33 UTC. **web/ · 0007 reviewing.** 8개 원본·64장 준비, 기존 짝 유지.
+2026-12-30 09:41 UTC. **web/ · 0007 reviewing.** 8개 원본·64장 준비, 기존 짝 유지.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/change-plan.test.mjs tests/change-passage.test.mjs
 ```
 
-**재개 지점** 0007 reviewing. `D=work/seven/packets-ct3Ovc`로 두고 `./with-env python3 lab.py status`와 `cat "$D/dispatch.tsv"` 먼저 확인. sent는 배부, signed는 완료 통지 후 원문 보존, `$D/grades.json`은 판단. 재배부·재촬영·pair·미신고 답 열람 금지. u16·s32 모두 끝나야 v 시작. 별도 `work/spaces/final01` 고해상도 렌더 중.
+**재개 지점** 0007 reviewing. `D=work/seven/packets-ct3Ovc`로 두고 `./with-env python3 lab.py status`와 `cat "$D/dispatch.tsv"` 먼저 확인. sent는 배부, signed는 완료 통지 후 원문 보존, `$D/grades.json`은 판단. 재배부·재촬영·pair·미신고 답 열람 금지. u16·s32 모두 끝나야 v 시작. 별도 촬영실 모델 검증 완료.
 
 ## 결정과 근거
 
@@ -174,3 +174,4 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - 배부 폴더 `work/seven/packets-ct3Ovc` 80자리·기술 네 쌍 준비. 별도 시작 화면 `work/seven/preview-tZJ88N` 32종 중 30장 바이트 동일. y2 1440 인계 둘은 12픽셀·55픽셀 색 차이만 확인. 좌표 검사창 보정 후 회귀 18건 통과.
 - ada1678 원격 확인. 09:32~09:33 UTC부터 `seven_u01`~`seven_u03` 단독 사용 배부. [검토 절차](runs/0007/checks/README.md). 개별 배부·복제·재생 위치는 아래 로컬 목록에 즉시 남긴다.
 - 별도 [한국·일본 촬영실 조사](research/specimens/studios.md) 원문 14곳 확인. 사진과 같은 자연광·집기·구도가 가능할지 물은 경우와 방문 후기 구분. 1600px 작업 이미지 두 장을 확인하고 세 번째를 렌더 중이다.
+- 37a3fe2 원격 확인. 세 [세트 원본과 재생성 방법](research/specimens/model.md) 준비. `work/spaces/final01`에서 1,600×1,152 WebP 세 장(541,800바이트)을 확인해 복사, 메타데이터·출력 거부 6건과 세 엔진 직접 파일 디코딩 9건 확인. 0007 u01~u12 원문 보존 후 대조, u13~15 배부.
