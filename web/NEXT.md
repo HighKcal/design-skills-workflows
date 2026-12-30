@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-30 08:21 UTC. **web/ · 0007 making.** 제작 지침 미제공과 선확정 한 파일 비교.
+2026-12-30 08:40 UTC. **web/ · 0007 making.** 제작 지침 미제공과 선확정 한 파일 비교.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/change-plan.test.mjs tests/change-passage.test.mjs
 ```
 
-**재개 지점** 0007 making. `./with-env python3 lab.py status`와 `work/seven/build/` 대조. x1 제작 두 건 위임 중. 미배부 y1 기준 fern·후보 moss, x2 기준 pine·후보 lime, y2 후보 cedar·기준 elm 순. 먼저 각 제작의 완료·보존 여부 확인. 재동결·중복 배부 금지.
+**재개 지점** 0007 making. x1 보존함. y1은 `work/seven/build/{fern,moss}/`에서 제작 중. x2 기준 pine·후보 lime, y2 후보 cedar·기준 elm 미배부. 재개 시 `./with-env python3 lab.py status`와 위임 기록을 확인하고 같은 자리에 두 번 배부하지 않는다.
 
 ## 결정과 근거
 
@@ -154,3 +154,7 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - 08:17 UTC에 `lab.py begin` 1회. [원고와 지침·검토 계획](runs/0007/frozen/bench/plan.md)을 동결했다. [교차 비교](runs/0007/frozen/bench/criteria.md)에서 질문 순서를 뒤집어도 남는 우위와 같은 창에서 실제 완료한 일, 좌우를 뒤집은 선호를 구분한다. `work/seven/decision/`의 사전 반례 다섯 개를 포함해 18건 검산, 10개 결과 대조, 80개 단독·비교 배정 검증 통과. 아직 제작물·평가 결과 없음.
 - ebb9bac 원격 확인. 08:18 UTC에 x1 후보 reed, 기준 larch 순으로 독립 제작 위임. `work/seven/build/{reed,larch}/`에서 원고와 해당 지침이 동결본과 일치한다. 완료 통지 전 원본·보고를 열지 않는다.
 - [촬영 위치 반례](research/change/README.md)를 390×640 Chromium에서 재현했다. 선택·적용 좌표가 같아도 210px 이동 전후 현행 정보가 보이는 문서가 뒤집혔다. 고정 막대, 스크롤 방향, 받기와 배부 전 검사를 포함한 `tests/{change-approach,change-plan,first-use,review-screens}.test.mjs` 24건 통과. 한 안에서 장면 4종과 폭 2개를 촬영한다.
+- c504099 원격 확인. `runs/0007/checks/`에 촬영, 원본과 배부 사본 대조, 실제 파일 경로 검사 코드를 작성 중. `./with-env node --test runs/0007/checks/{packets,journey}.test.mjs`의 합성 검산 9건은 통과했다. 실제 구현 대조와 각 화면 판독기는 미완료다. x1 이외 배부 없음.
+- `./with-env python3 runs/0007/checks/test_ledger.py` 6건 및 `./with-env node --test runs/0007/checks/*.test.mjs` 12건 합성 검산 통과. 원본 그림이 덮여도 이름·:focus-visible이 그대로인 사례와 누르는 동안 6px 옮긴 단추가 취소되는 사례를 포함한다. 아직 x1 두 건 제작 중. 다음 연구 자료로 별도 `work/seven/shelves/` 상품 반응 조사 1건을 맡겼다. 지금 판정에는 적용하지 않는다.
+- 08:35 UTC에 x1 두 제작 모두 완료 통지. 원고·지침 일치와 `work/seven/confirmed/{reed,larch}` 4개씩 대조 후 `runs/0007/{before,after}/out/x1/`에 각 세 파일을 그대로 보존했다. larch의 최종 회전 보정은 재검증 필요. 08:36 UTC에 y1 기준 fern, 후보 moss 순으로 각각 새 대화 `w7product_fern`, `w7product_moss`에 배부했다. 이전 회차와 대화 이름이 겹친 시도는 시작되지 않았다.
+- `runs/0007/checks/`의 배정·응답·초점 도구에서 반전된 문항·이미지, 기록 누락과 보이지 않는 단추 사례를 대조했다. x1 두 안에서 390px 직접 열기 각각 단계 26건과 TXT 9개가 맞았다. `work/seven/turn-2ECXKa/`의 Chromium 회전 진단에서 선택 보존 8/8. larch는 네 경로 모두 원래 상세 단추가 보였고 reed는 포인터로 닫은 두 경로에서 그 단추가 창 밖에 남았다. 정규 검사와 구분한다.
