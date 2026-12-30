@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0047",
+  "inputs": {
+    "brief": "b9f5df76433a60769f6638483efdd279a66aa875a283a878da9ef27b9953edac",
+    "bench": "01f4b05173782c5d86025a84de31ee9561debf96831b2b5118aa701effb2281f",
+    "draft": "7b3c6e24c89af243f926a9309481b384be7422d5bf63f8af804ca94f1894cd97",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-30T10:15:25.323723+00:00",
+  "preview": "4a8e893fabd424903e261b853f51cb3945682d5ef63c035480c75ba51fbe709e",
+  "outputs": {
+    "before/out": "81293afe1503515ee14636af556e6b70c409dae4a769d96ee5893afa4090593a",
+    "before/views": "b86a2ca19452879df572d311b58803421f71dff8ffd7f15638d15194f4f35d3f",
+    "after/out": "8bc321acc8ad203b417a4557cd529fd9e2bfea701254805dba215f45c5e119eb",
+    "after/views": "12bc60664ef083203343c3bfe8dbadd8d0648f81a343bd0765711aa35277c181",
+    "pair": "21c6189572c7091ec86f98bc270ba39b3d358d98178c1ae2a77a690e238b50be"
+  },
+  "order": [
+    "before",
+    "after"
+  ],
+  "review": "739e58c38f6a9fb3815341cbc9bf4291b437660d61f1790f9133d083534fc0a9",
+  "decision": "hold",
+  "reason": "두 명이 기준을 골랐지만 두 편 모두 작별 앞에서 더 기다렸다. 0044~0047 어디에도 단독 독해 차이와 실제 선택, 독창성을 함께 얻은 짝이 없다. 공통으로 시작 간격을 유지하려 한 점도 겹친다. 0002 유지, 14차 후보 보류. 근거는 runs/0047/decision.md 및 공개 전 검토.",
+  "next": "별도 잔향탕 결재와 시연을 다듬고 사진시와 첫 공을 새 작품으로 확장한다. 다음 스킬 비교에는 효과를 가려낼 의뢰인지 먼저 점검한다.",
+  "ended": "2026-12-30T10:27:31.908973+00:00"
+}
