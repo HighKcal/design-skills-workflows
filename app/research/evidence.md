@@ -513,3 +513,22 @@ Microsoft의 [VS Code 1.3 출시 설명](https://code.visualstudio.com/updates/j
 Nextcloud Calendar 6.7.2의 [편집 조건](https://github.com/nextcloud/calendar/blob/v6.7.2/src/mixins/EditorMixin.js) `canUpdate`와 [조합별 검증문](https://github.com/nextcloud/calendar/blob/v6.7.2/tests/javascript/unit/mixins/EditorMixin.test.js)을 대조했다. 반복 규칙 변경 없이 편집 가능한 주최자는 첫 회차, 이미 따로 바꾼 회차, 일반 중간 회차에서 고를 수 있는 범위가 다르다. [저장 처리](https://github.com/nextcloud/calendar/blob/v6.7.2/src/store/calendarObjectInstance.js)에서는 일반 중간 회차에서 전체를 고르고 날짜나 시각도 바꿨다면 경고를 내고 다시 원래 시각을 넣는다. 이때 다른 속성까지 모두 버리는 동작으로 읽기 어렵다.
 
 [저장 시험](https://github.com/nextcloud/calendar/blob/v6.7.2/tests/javascript/unit/store/calendarObjectInstance.test.ts)은 첫 회차와 중간 회차를 달리 처리하는 경고 및 복귀 검증과, 실제 달력 파서로 다섯 회 중간에서 전체 제목을 바꿔도 반복 횟수가 그대로인 경우를 따로 담았다. 제목과 시각을 동시에 수정한 사례를 직접 실행한 결과는 없다. 이 조사에서는 코드를 읽었다. 앱 실행과 서버 반영, 상대 기기의 일정은 미확인이다. 따라서 뒤에서 시험할 때도 **같은 횟수, 다른 날짜**와 **같은 날짜, 다른 속성**을 구별하고 실제로 읽은 위치를 명시한다.
+
+## 34. 다음 약속 찾기와 그 사이에 새 일을 잡기
+
+2026-12-30 · 같은 일정표를 두고도 다음 약속을 찾을 때, 두 일을 붙여 잡을 때, 미래 예약 중 몇 회만 바꿀 때는 서로 다른 오해가 생긴다. 실제 이용자가 쓴 의견, 제작사의 안내, 제품 코드 속 검증을 따로 읽었다.
+
+### 날짜가 주인공일 때와 두 시각이 주인공일 때
+
+- Mac의 Fantastical을 쓰던 [한 이용자의 설명](https://www.reddit.com/r/macapps/comments/1fm0eh0/comment/loc8v7n/)은 메뉴 창의 큰 연·월, 밝은 달력과 어두운 목록, 고르게 느껴지는 간격을 좋아한 구체적 이유다. [다른 사용자의 첫 글과 덧붙임](https://www.reddit.com/r/macapps/comments/1fvbe76/fantastical_replacement/)에서는 앞으로의 약속을 찾을 때 격자를 스크롤하는 것보다 다음 약속 목록이 편했고 달력과 같이 보는 조합을 아꼈다. 첫 장의 매력과 검색하는 데 든 수고를 같은 응답으로 세지 않는다.
+- [MPU Talk의 2019년 17~19번 답글](https://talk.macpowerusers.com/t/fantastical-2-5/5229)에서 Topre는 메뉴 창 목록에서 겹침을 보려면 시작과 끝을 일일이 확인해야 했다고 했다. ehler는 간헐적으로 있는 병원 예약 등을 찾는 데 월간표와 목록 조합이 맞았다. [제작사의 2023년 회고 중 6월](https://flexibits.com/blog/2023/12/the-flexibits-2023-year-in-review/)과 [Mac 안내 중 Mini Window](https://flexibits.com/fantastical/help/calendar-views)에서는 작은 창에 일간·주간 등 여러 보기가 생겼다. 이전 사용자 경험을 현재 제약으로 일반화하지 않는다.
+- 그래서 ‘다음에 할 일’을 바로 읽는 장면과 ‘실제로 비는 때’에 일 하나를 넣는 장면을 구분한다. [책상에 펼쳐 둔 다이어리 사용기](https://www.reddit.com/r/PlannerAddicts/comments/rh8kuz/comment/hor5mi8/)에서 아침에 열어 두는 습관도 확인했다. 특정 보기가 더 빠르거나 종이색이 더 좋은지는 이런 글만으로는 알 수 없다. 움직여 가며 판독하기 전에 일상에 두고 싶은 첫 장을 검토한다.
+
+### 시간을 옮긴 두 가지 뜻
+
+[Thunderbird 115의 사용자 제보](https://bugzilla.mozilla.org/show_bug.cgi?id=1890975)는 매일 정오인 일정 한 회를 13시로 고친 뒤 전체를 14시로 바꾸니 그 회가 15시가 됐다고 했다. 제보자는 13시 유지나 14시 통일 중 하나를 기대했다. 어느 것이 당연한지 추측하는 대신 새 의뢰에서 당사자가 따로 약속한 하루가 있는지 확인한다.
+
+- [반복 시험의 직접 수정과 붙여넣기·끌기 구분](https://github.com/thunderbird/thunderbird-desktop/blob/c0ddea3d67cf0f00c8e2be262330482f698b328d/calendar/test/unit/test_recur.js#L1481-L1551)을 같은 커밋에서 읽었다. 기준 11시 45분 중 예외 한 건은 12시 45분이다. 세 시간 늦추고 나면 두 경우 모두 새 식별 시각 14시 45분으로 예외를 찾지만, 직접 수정의 실제 시작은 12시 45분이고 묶음 이동의 시작은 15시 45분이다. 두 결과를 구분한 것은 시작값 비교다. 종료, 장소, 화면 반영은 미확인이다. [범위 선택 창](https://github.com/thunderbird/thunderbird-desktop/blob/c0ddea3d67cf0f00c8e2be262330482f698b328d/calendar/base/content/dialogs/calendar-occurrence-prompt.xhtml#L37-L59)의 이번부터 이후 전체 단추는 숨겨져 있다. 과거 제보를 현행 동작으로 보거나 이 시험을 ‘앞으로의 일부’ 변경 지원으로 읽지 않는다.
+- [여럿이 함께 비는 때를 찾기 어렵다는 제보](https://bugzilla.mozilla.org/show_bug.cgi?id=1761951)와 [참석자 창의 확인 처리](https://github.com/thunderbird/thunderbird-desktop/blob/c0ddea3d67cf0f00c8e2be262330482f698b328d/calendar/base/content/dialogs/calendar-event-dialog-attendees.js#L709-L752)도 대조했다. 편집기에 참석자와 시각을 넘긴 사실만으로 최종 일정표 반영이나 상대방 수락을 확인할 수 없다. 여기서는 공개 소스를 읽었고 실제 제품과 서버는 실행하지 않았다.
+
+시각 제안을 고른 것과, 원래 녹음을 유지하면서 새 통화가 한 번만 생겨 순서대로 읽히는 것을 나눈다. 겹치지 않는지를 볼 때 **끝나는 순간과 시작하는 순간이 같은 두 일**을 반드시 포함한다. 실시간 초대, 시차나 이동 여유를 고려하는 앱은 개인의 로컬 일정표와 별도로 검토해야 한다.
