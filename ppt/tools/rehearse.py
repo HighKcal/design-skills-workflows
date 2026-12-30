@@ -1,6 +1,7 @@
 """Stress-test timed Korean speaker notes. Only count an explicitly marked script.
 
 Use one [m:ss~m:ss] per visible slide, “spoken lines” and [5초 directions].
+For a slide with no host speech use [진행자 침묵] and at least one positive timed action.
 Treat all durations as assumptions. No speech, audience or device is simulated.
 """
 import argparse
@@ -35,6 +36,7 @@ def cue(text):
     if end <= start:
         raise ValueError("종료 시각 확인 필요")
     speech, actions, waits = [], [], []
+    silent = False
     cursor = clock.end()
     for token in TOKEN.finditer(script, cursor):
         if script[cursor:token.start()].strip():
@@ -50,6 +52,11 @@ def cue(text):
             continue
         if any(ch in direction for ch in '“”"') or CLOCK.fullmatch(token.group()):
             raise ValueError("지시문과 발화, 두 번째 시각을 구분하세요")
+        if direction.strip() == "진행자 침묵":
+            if silent:
+                raise ValueError("진행자 침묵 표시는 한 번만 씁니다")
+            silent = True
+            continue
         marked = DURATION.findall(direction)
         if (len(marked) > 1 or re.search(r"\d\s*[~–-]\s*\d+\s*초", direction)
                 or re.search(r"\d\s*분|\d[\d.,~–-]*\s*초", DURATION.sub("", direction))):
@@ -58,7 +65,9 @@ def cue(text):
             waits.append(int(marked[0]))
         else:
             actions.append(direction)
-    if script[cursor:].strip() or not speech:
+    if silent and (speech or not any(waits)):
+        raise ValueError("진행자 침묵 장에는 발화 없이 양의 초 단위 대기 시간이 필요합니다")
+    if script[cursor:].strip() or not (speech or silent):
         raise ValueError("발화 전체를 “ ”로 표시하세요")
     return {"start": start, "end": end, "seconds": end - start,
             "syllables": sum(len(SYLLABLE.findall(line)) for line in speech),

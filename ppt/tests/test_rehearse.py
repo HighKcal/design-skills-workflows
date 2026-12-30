@@ -16,6 +16,25 @@ class RehearsalTests(unittest.TestCase):
         self.assertEqual(info["marked_pauses"], [5])
         self.assertEqual(info["untimed_directions"], ["손짓한다."])
 
+    def test_host_silence_is_explicit_and_reserves_the_audience_turn(self):
+        pages = [page(1, "[0:00~0:03] “주세요.”"),
+                 page(2, "[0:03~0:05] [진행자 침묵] [2초 왼쪽 객석을 기다린다.] [넘긴다.]"),
+                 page(3, "[0:05~0:07] [진행자 침묵] [3초 오른쪽 응답]"),
+                 page(4, "[0:07~0:09] “끝!”")]
+        result = schedule(pages, [3.5, 5])
+        self.assertEqual(result["syllables"], 4)
+        self.assertEqual(result["pause_seconds"], 5)
+        self.assertEqual(result["slides"][1]["untimed_directions"], ["넘긴다."])
+        self.assertEqual(result["slides"][1]["margin_seconds"], [0, 0])
+        self.assertEqual(result["slides"][2]["margin_seconds"], [-1, -1])
+
+    def test_missing_or_ambiguous_host_lines_are_not_silence(self):
+        for text in ("[2초 응답]", "[진행자 침묵]", "[진행자 침묵] [0초 대기]",
+                     "[진행자 침묵] [2초 응답] “출발!”", "“출발!” [진행자 침묵] [2초 대기]",
+                     "[진행자 침묵] [진행자 침묵] [2초 응답]", "[진행자 침묵] [1초 응답] 기타"):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                cue("[0:00~0:02] " + text)
+
     def test_local_overrun_can_hide_in_a_positive_total(self):
         pages = [page(1, "[0:00-0:04] “하나둘셋” [3초 대기]"),
                  page(2, "상영 안 함", True), page(3, "[0:04–0:24] “다섯”")]
