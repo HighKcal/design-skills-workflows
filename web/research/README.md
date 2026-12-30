@@ -14,6 +14,8 @@ python3 lab.py status
 
 ## 선택과 결과를 대조할 때
 
+[파랑해운](change/README.md)은 예약한 배편을 바꾸는 과정의 실제 승선권과 부두 안내를 함께 확인한다. [그림 승선권 먼저](change/passage/index.html)와 [시간표 먼저](change/passage/index.html?order=table)에서 모래항으로 바꾸기 전·후에 각각 표를 저장해 본다. [같은 버튼 옆에 필요한 설명](change/readings.md)은 다른 행을 읽을 수 있는 경우와 읽을 수 없는 경우에 답이 달라졌다.
+
 [아직 쓸 수 있는 결과와 편집 중인 선택](change/evidence.md)은 마우스와 자전거를 비교할 때, 견적의 등급을 바꿀 때 같은 주소와 같은 키 입력만으로 알 수 없는 부분을 짚는다.
 
 [적용을 미룬 채 유효한 표를 받는 흐름](change/contract.md)에는 취소 전 실제로 받은 파일과 다시 편집한 경우가 들어 있다. `./with-env node --test tests/change-plan.test.mjs`로 반례를 확인한다.

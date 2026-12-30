@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f6ee">
+  <title>선착장 안내 · 파랑해운</title>
+  <link rel="stylesheet" href="blue.css">
+  <script src="piers.js" defer></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <svg viewBox="0 0 56 42" width="48" height="36" aria-hidden="true">
+      <path fill="#f84e24" d="M14 17a14 14 0 0 1 28 0Z"/>
+      <path fill="none" stroke="currentColor" stroke-width="5" d="M1 19q7 7 14 0 7 7 13 0 6 7 13 0 7 7 14 0M1 27q7 7 14 0 7 7 13 0 6 7 13 0 7 7 14 0M1 35q7 7 14 0 7 7 13 0 6 7 13 0 7 7 14 0"/>
+    </svg>
+    <b>파랑해운</b><span lang="en">PARANG<br>FERRY</span>
+  </div>
+  <a class="map-link" href="index.html">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12H3m8-8-8 8 8 8"/>
+    </svg>
+    예약으로
+  </a>
+</header>
+<main class="chart">
+  <div>
+    <h1>선착장 안내</h1>
+    <p>부두마다 출발하는 항구가 달라요.</p>
+    <div class="ports" role="group" aria-label="안내할 선착장">
+      <button type="button" aria-pressed="true" data-pier="d">달포항 1부두</button>
+      <button type="button" aria-pressed="false" data-pier="m">모래항 3부두</button>
+    </div>
+    <div id="directions" aria-live="polite">
+      <div id="west">
+        <h2>달포항 1부두</h2>
+        <p>달포역에서 걸어서 7분</p>
+        <p>달포역 2번 출구에서 바닷가 쪽으로 쭉 걸어오세요. 파란 지붕 여객터미널을 지나 왼쪽 첫 부두입니다.</p>
+      </div>
+      <div id="east" hidden>
+        <h2>모래항 3부두</h2>
+        <p>모래시장 정류장에서 걸어서 4분</p>
+        <p>모래시장 정류장에서 방파제를 따라 걸어오세요. 빨간 등대 바로 앞이 3부두입니다.</p>
+      </div>
+    </div>
+  </div>
+  <figure class="harbor">
+    <svg viewBox="0 0 520 408" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <g id="spruce" fill="#147e76"><path d="M-9 0 -3-12H-7L0-27 7-12H3L9 0Z"/></g>
+      </defs>
+      <path fill="#a4dbe4" d="M0 0H520V408H0z"/>
+      <path d="M0 0H520V184L440 184V205H467V245H415V293H382V238H316V215H286L260 254H205V224H224V168H147V210H106V235H25V266H0Z" fill="#f3ebca"/>
+      <path d="M0 57H231L299 128H520M81 0V130H465M411 0V214M121 0V167" fill="none" stroke="#fffdf3" stroke-width="21"/>
+      <g fill="none" stroke="#1377ab" stroke-dasharray="2 10" stroke-linecap="round" stroke-width="5">
+        <path d="M121 43V186M411 97V223H400V262"/>
+      </g>
+      <g fill="#317e89">
+        <use xlink:href="#spruce" x="28" y="111"/>
+        <use xlink:href="#spruce" x="39" y="104"/>
+        <use xlink:href="#spruce" x="294" y="199"/>
+        <use xlink:href="#spruce" x="306" y="206"/>
+        <use xlink:href="#spruce" x="321" y="192"/>
+        <use xlink:href="#spruce" x="361" y="76"/>
+        <use xlink:href="#spruce" x="476" y="77"/>
+        <use xlink:href="#spruce" x="454" y="94"/>
+      </g>
+      <g fill="#07518e">
+        <path d="M148 152l12-16h41l12 16z"/>
+        <path fill="#fafaf2" d="M154 152h52v15h-52z"/>
+        <path d="M166 155h8v6h-8zM185 155h6v12h-6z"/>
+        <circle cx="121" cy="44" r="6"/><circle cx="411" cy="99" r="6"/>
+      </g>
+      <g font-size="20" font-weight="700" fill="#092f47">
+        <text x="121" y="29" text-anchor="middle">달포역</text>
+        <text x="411" y="45" text-anchor="middle">모래시장</text>
+        <text x="411" y="70" text-anchor="middle">정류장</text>
+      </g>
+      <path d="M428 237l3-30h10l4 30zM425 208l11-10 11 10z" fill="#ee481d"/>
+      <path d="M430 217h12l1 8h-14z" fill="white"/>
+      <g fill="none" stroke="#fffad7" stroke-width="4">
+        <path d="M20 362q13-14 26 0 13-14 26 0m90 14q13-14 26 0 13-14 26 0m70-98q13-14 26 0 13-14 26 0m86 117q13-14 26 0 13-14 26 0"/>
+      </g>
+      <g class="pin west" transform="translate(121 194)">
+        <circle r="13"/>
+        <rect x="-95" y="64" width="190" height="53" rx="26"/>
+        <text text-anchor="middle" y="99" font-size="24" font-weight="700">달포항 1부두</text>
+        <path d="M0 0v64" stroke-width="3"/>
+      </g>
+      <g class="pin east" transform="translate(398 282)">
+        <circle r="13"/>
+        <rect x="-95" y="38" width="190" height="53" rx="26"/>
+        <text text-anchor="middle" y="73" font-size="24" font-weight="700">모래항 3부두</text>
+        <path d="M0 0v38" stroke-width="3"/>
+      </g>
+    </svg>
+    <figcaption>안내용 약도 · 실제 지명과 무관합니다.</figcaption>
+  </figure>
+</main>
+<footer>
+  <span>파랑해운 체험용 예약 <span aria-hidden="true">·</span> 실제 승선 불가</span>
+  <span>이 탭에서만 변경할 수 있어요.</span>
+</footer>
+</body>
+</html>
