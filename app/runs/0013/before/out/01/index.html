@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff2d5">
+<title>장날</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #192f28;
+  --green: #135442;
+  --red: #d74228;
+  --paper: #fffef9;
+  --oat: #fff2d5;
+  --stroke: #c8b180;
+  --rule: #ded8c5;
+  --mute: #586559;
+  --gutter: clamp(12px, 3.7vw, 20px);
+  --inset: clamp(10px, 3vw, 17px);
+  --label: clamp(64px, 18.4vw, 78px);
+  --icon: clamp(37px, 10.7vw, 48px);
+  --tick: clamp(25px, 7.2vw, 30px);
+  --gap: clamp(6px, 1.8vw, 10px);
+  --title: clamp(18px, 5.35vw, 22px);
+  --unit: clamp(17px, 4.95vw, 20px);
+  --shadow: #d9c393;
+  font: 16px/1.4 "Noto Sans CJK KR", "Apple SD Gothic Neo", sans-serif;
+  letter-spacing: -.035em;
+  color: var(--ink);
+  background: #e6dfcc;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+* { box-sizing: border-box }
+body, h1, h2, p, button, dialog, ul { margin: 0; padding: 0 }
+body { overflow: hidden; word-break: keep-all; overflow-wrap: anywhere }
+button {
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+button:focus-visible { outline: 3px solid #2053b2; outline-offset: -3px; border-radius: 10px }
+h1:focus, h2:focus { outline: none }
+svg { display: block; flex-shrink: 0; overflow: visible }
+.sr, .defs { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.icon { width: 22px; height: 22px }
+#app {
+  display: flex;
+  flex-direction: column;
+  max-width: 510px;
+  margin: auto;
+  height: 100vh;
+  height: 100dvh;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  background-color: var(--oat);
+  background-image: radial-gradient(#cba15740 .7px, transparent .9px);
+  background-size: 8px 8px;
+  overflow: hidden;
+}
+.awning { width: 100%; height: clamp(20px, 3.15vh, 28px); flex-shrink: 0; filter: drop-shadow(0 3px 0 #d8ba7b69) }
+.brand, .trip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  margin: 0 calc(var(--gutter) + 12px);
+  flex: 0 0 clamp(96px, 13.8vh, 122px);
+}
+.intro { display: grid; align-content: center; gap: 8px; z-index: 1 }
+.wordmark { width: clamp(90px, 25.7vw, 109px); height: auto; transform: rotate(-3deg); transform-origin: center }
+.companions { display: flex; align-items: center; gap: 6px; color: #394c3e; font-size: clamp(14px, 3.95vw, 16px); font-weight: 700 }
+.companions .icon { width: 20px; height: 20px }
+.friend { width: 50%; height: 99%; position: absolute; right: -5px; bottom: 1px; transform-origin: 52% 78% }
+.friend .happy, .complete .friend .normal { display: none }
+.complete .friend .happy { display: block }
+@keyframes skip {
+  0%, 100% { transform: translateY(0) rotate(0) }
+  35% { transform: translateY(-6px) rotate(-4deg) }
+  68% { transform: translateY(-1px) rotate(3deg) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .friend.sway { animation: skip .42s ease-out }
+}
+.book { flex: 1 1 0; min-height: 0; margin: 0 var(--gutter); display: flex; flex-direction: column }
+.days { display: flex; flex-shrink: 0; gap: 4px; align-items: end; position: relative; z-index: 1 }
+.day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 50%;
+  height: clamp(48px, 6.3vh, 56px);
+  border-radius: 18px 18px 0 0;
+  border: 1px solid var(--stroke);
+  color: #69573d;
+  background: #ebdab4;
+  font-size: clamp(17px, 4.9vw, 21px);
+  font-weight: 800;
+}
+.day svg { width: 25px; height: 25px }
+.day[aria-pressed="false"] svg { filter: saturate(.5) }
+.day[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--paper);
+  height: clamp(54px, 7.25vh, 64px);
+  border-bottom-color: var(--paper);
+  padding-bottom: 2px;
+}
+.day span { position: relative }
+.day[aria-pressed="true"] span::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: -3px;
+  right: -4px;
+  height: 5px;
+  border-radius: 65% 40% 75% 30%;
+  transform: rotate(-1.4deg);
+  background: #f26843;
+}
+.day[aria-pressed="false"]:active { background: #dfc891 }
+.sheet {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-top: -1px;
+  border: 1px solid var(--stroke);
+  border-radius: 0 0 19px 19px;
+  background: var(--paper);
+  box-shadow: 0 3px 0 #dfc99396;
+  overflow: hidden;
+}
+.counts, .selection-head, .review-head {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  justify-content: space-between;
+  margin: 0 var(--inset);
+  min-height: clamp(46px, 6.45vh, 56px);
+  border-bottom: 1px solid #d4ccb9;
+  font-size: clamp(14px, 4vw, 16px);
+  font-weight: 700;
+}
+.stats { display: flex; align-items: center; gap: 10px; padding-left: 2px }
+.stats .done { color: var(--green) }
+.stats b { font-size: 1.1em }
+.stats i { height: 3px; width: 3px; border-radius: 50%; background: #aa9e7e }
+.meter { display: flex; width: clamp(49px, 16vw, 77px); gap: 3px }
+.meter span { height: 6px; flex: 1; background: #e0e3d9; border-radius: 3px }
+.meter span.filled { background: #268067 }
+.owner-head { color: var(--mute); width: var(--label); text-align: center; font-size: .94em }
+.viewport {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #bbab89 transparent;
+  overflow-anchor: none;
+}
+.viewport::-webkit-scrollbar { width: 4px }
+.viewport::-webkit-scrollbar-thumb { background: #bbab89; border-radius: 3px }
+.row {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  padding: 0 var(--inset);
+  min-height: clamp(48px, min(16.6666%, calc((100% - var(--reserved, 0px)) / var(--rows))), 84px);
+  gap: var(--gap);
+}
+.row:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  height: 1px;
+  left: var(--inset);
+  right: var(--inset);
+  background: repeating-linear-gradient(90deg, var(--rule) 0 4px, transparent 4px 7px);
+}
+.item, .pick, .review-row {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  text-align: left;
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+}
+.mark {
+  width: var(--tick);
+  height: var(--tick);
+  display: grid;
+  place-items: center;
+  border: 2px solid #778476;
+  background: #fff;
+  border-radius: 8px;
+  flex: none;
+}
+.mark .icon { visibility: hidden; width: 87%; height: 87% }
+[aria-checked="true"] .mark { background: var(--green); color: white; border-color: var(--green) }
+[aria-checked="true"] .mark .icon { visibility: visible }
+.art { width: var(--icon); height: var(--icon); flex: none }
+.name { font-weight: 800; font-size: var(--title); letter-spacing: -.045em }
+.qty { margin-left: auto; font-size: var(--unit); font-weight: 700; white-space: nowrap; letter-spacing: -.035em; padding-right: 2px }
+.item:active { background: #efefe0; border-radius: 10px }
+.item[aria-checked="true"] .name { color: #59695f; text-decoration: line-through 2px #637567 }
+.item[aria-checked="true"] .art { opacity: .82; filter: saturate(.55) }
+.item[aria-checked="true"] .qty { color: #59695f }
+.me { --chip: #d9eee2; --text: #14553f }
+.sora { --chip: #ffe1d7; --text: #922f20 }
+.jun { --chip: #dbe8ff; --text: #274e89 }
+.nobody { --chip: #f0eee6; --text: #5d594e }
+.owner { width: var(--label); flex: 0 0 var(--label); display: flex; align-items: center }
+.tag {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  border-radius: 20px;
+  min-height: clamp(33px, 4.6vh, 39px);
+  width: 100%;
+  background: var(--chip);
+  color: var(--text);
+  font-size: clamp(14px, 4vw, 16px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.tag .icon { width: 14px; height: 14px }
+.owner:active .tag { box-shadow: inset 0 0 0 2px var(--text) }
+.actions { display: flex; gap: 9px; flex-shrink: 0; align-items: stretch; padding: clamp(12px, 1.9vh, 18px) var(--gutter) clamp(14px, 2.3vh, 22px) }
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: clamp(53px, 7.1vh, 64px);
+  padding: 6px 10px;
+  border-radius: 17px;
+  font-size: clamp(17px, 4.7vw, 20px);
+  font-weight: 800;
+  color: white;
+  background: var(--green);
+  flex: 1;
+  box-shadow: 0 3px 0 #0b372a;
+}
+.action .icon { width: 24px; height: 24px }
+.action:active:enabled { transform: translateY(2px); box-shadow: none }
+.action:disabled { background: #e4dcc7; color: #595746; box-shadow: 0 2px 0 #d3c6aa; cursor: default }
+.secondary { flex: 0 0 31%; border: 1px solid #bba574; background: var(--paper); box-shadow: 0 3px 0 var(--shadow); color: var(--ink); font-size: 16px }
+.action:focus-visible { outline-color: #e35b32; outline-offset: 1px }
+.finished { display: flex; align-items: center; flex: 1; justify-content: center; gap: 9px; min-height: clamp(53px, 7.1vh, 64px); font-weight: 800; color: var(--green) }
+.finished small { font-size: 14px; font-weight: 500; color: var(--ink) }
+.empty { display: grid; height: 100%; align-content: center; justify-items: center; gap: 12px; font-size: 18px; font-weight: 700 }
+.empty svg { width: 140px; height: auto }
+.arrived { background: #fff7d9 }
+.receipt ~ .row { --reserved: 46px }
+.crowded .brand { flex-basis: clamp(57px, 8.2vh, 74px) }
+.crowded .intro { display: flex; align-items: center; gap: 11px }
+.crowded .wordmark { width: clamp(60px, 18vw, 80px) }
+.crowded .friend { width: 30% }
+.crowded .awning { height: 18px }
+.crowded .actions { padding-block: 10px 12px }
+.receipt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-left: calc(var(--inset) + 2px);
+  background: #ffe79f;
+  color: #5d4415;
+  font-size: clamp(14px, 4vw, 16px);
+  font-weight: 700;
+  min-height: 44px;
+}
+.receipt > span { flex: 1 }
+.close { width: 46px; height: 46px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50% }
+.close:active { background: #0001 }
+.trip { flex-basis: clamp(84px, 11.8vh, 106px); margin: 0 calc(var(--gutter) + 6px) }
+.route { display: flex; align-items: center; gap: 7px; font-size: clamp(15px, 4.2vw, 18px); font-weight: 700; color: #57604c }
+.route .icon { width: 19px }
+.route strong { color: var(--green) }
+.trip h1 { margin-top: 3px; font-size: clamp(24px, 6.8vw, 30px); letter-spacing: -.05em }
+.van { width: 30%; height: auto; margin-right: 2px }
+.task-sheet { border-radius: 19px; margin-top: 0 }
+.select-all, .quit { color: var(--green); font-size: 15px; font-weight: 800; min-width: 52px; min-height: 46px; padding: 0 8px; text-decoration: underline; text-underline-offset: 4px }
+.select-all:active, .quit:active { background: #0001 }
+.pick-actions { flex-direction: column; gap: 8px; padding-top: 10px }
+.pick-actions .action { flex: none }
+.pick-tools { display: flex; justify-content: space-between; min-height: clamp(53px, 7.1vh, 64px) }
+.pick-tools button { min-width: 92px; font-size: 16px; border-radius: 13px }
+.selection-head .owner-head { width: clamp(78px, 22vw, 95px) }
+.viewport:focus-visible { outline: 3px solid #2053b2; outline-offset: -3px }
+.selection-head, .review-head { padding-left: 5px; color: var(--mute) }
+.selection-head b { color: var(--ink) }
+.selection-head small { font-size: .92em; font-weight: 500; padding-left: 6px }
+.review-head { font-size: 14px; padding-right: 4px }
+.choice, .review-row { --title: clamp(17px, 4.85vw, 21px); --unit: clamp(16px, 4.5vw, 19px); --icon: clamp(33px, 9.4vw, 44px); min-height: clamp(48px, calc(100% / var(--rows)), 75px) }
+.choice.chosen { background: #fff2bf }
+.pick .mark { border-radius: 50%; border-color: #988867 }
+.pick[aria-checked="true"] .mark { background: #b73820; border-color: #b73820 }
+.result {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  color: var(--mute);
+  width: clamp(78px, 22vw, 95px);
+  flex: none;
+  min-height: 32px;
+  padding: 2px;
+  font-size: clamp(14px, 3.85vw, 16px);
+  font-weight: 600;
+  border-radius: 8px;
+}
+.result.changed { background: #ffe0cf; color: #992f19; font-weight: 800 }
+.result .icon { width: 15px; height: 15px }
+.review-row .result { width: 32% }
+.review-row .name { margin-left: 4px }
+.review-info { font-size: clamp(15px, 4.25vw, 18px); padding: 12px 11px; background: #ffeab1; font-weight: 700; text-align: center }
+.review-info b { color: #982f1c }
+dialog {
+  inset: auto 0 0;
+  margin: auto;
+  width: min(100%, 510px);
+  border-radius: 26px 26px 0 0;
+  border: none;
+  padding: 20px 20px max(22px, env(safe-area-inset-bottom));
+  max-width: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 -5px 30px #0719112e;
+}
+dialog::backdrop { background: rgba(11,31,22,.47) }
+.sheet-title { display: flex; align-items: center; gap: 12px; margin-bottom: 14px }
+.sheet-title .art { width: 48px; height: 48px }
+.sheet-title p { font-weight: 700; color: var(--mute); font-size: 15px }
+.sheet-title h2 { font-size: 21px; font-weight: 800 }
+.sheet-title .close { margin-left: auto }
+.who { display: flex; align-items: center; gap: 13px; width: 100%; min-height: 58px; border: 1px solid #dbd8ca; border-radius: 15px; margin-top: 8px; padding: 8px 17px; font-size: 18px; font-weight: 700 }
+.who::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: var(--chip); border: 1px solid var(--text) }
+.who[aria-pressed="true"] { color: var(--text); background: var(--chip); border-color: var(--text) }
+.who[aria-pressed="true"]::before { background: var(--text) }
+.who .icon { margin-left: auto }
+.who:active { background: var(--chip) }
+@media (max-width: 342px) {
+  :root { --icon: 31px; --label: 58px; --gap: 4px; --gutter: 8px; --inset: 8px; --tick: 24px; --title: 17px }
+  .choice, .review-row { --icon: 28px; --title: 16px }
+  .meter { display: none }
+  .secondary { font-size: 15px }
+  .action { padding-inline: 6px }
+}
+@media (max-height: 665px) {
+  .awning { height: 17px }
+  .brand, .trip { flex-basis: 83px }
+  .wordmark { width: 76px }
+  .intro { gap: 4px }
+  .actions { padding-block: 10px 13px }
+  .row { min-height: 58px }
+}
+</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+  <symbol id="check" viewBox="0 0 24 24">
+    <path d="M4 12.5 9.4 18 20 6" stroke="currentColor" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="down" viewBox="0 0 16 16">
+    <path d="m3.7 6.1 4.4 4.4 4.3-4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="close" viewBox="0 0 24 24">
+    <path d="M5.4 5.4 18.6 18.6M18.6 5.4 5.4 18.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 24 24">
+    <path d="M3 12H21M13 4.5 21 12 13 19.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="move" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 6.4H4.7c-.9 0-1.5.6-1.6 1.6l-.8 11.2c0 1 .7 1.6 1.8 1.6H15m-8-12V6a3.5 3.5 0 0 1 7 0v2.6"/>
+      <path d="M10.2 14.2h11.4M17 9.6l4.6 4.6-4.6 4.6"/>
+    </g>
+  </symbol>
+  <symbol id="pair" viewBox="0 0 24 24">
+    <g stroke="currentColor" stroke-width="1.95" stroke-linejoin="round" stroke-linecap="round" fill="none">
+      <circle cx="8.1" cy="8.2" r="3.8"/>
+      <path d="M1.9 19.7v-1a5 5 0 0 1 5-4.8h2.6c3 0 5 2.1 5 4.8v1M15.5 5.1c4.7-.6 5 6.2.5 6.6M17.2 14c3 .1 4.9 2.2 4.9 5.4"/>
+    </g>
+  </symbol>
+  <symbol id="market" viewBox="0 0 32 32">
+    <g stroke="#2c382c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5.2" y="11.5" width="21.6" height="16" rx="2" fill="#fff3cd"/>
+      <path d="M10.3 27.5V18h6.8v9.5" fill="#68a785"/>
+      <path d="M21.3 19h2.3M21.3 22.6h2.3"/>
+      <path d="m2.5 10.8 3.2-6.4h20.6l3.2 6.4v.9c0 4.6-6.8 4.7-6.8 0 0 4.6-6.7 4.7-6.7 0 0 4.6-6.7 4.6-6.7 0 0 4.6-6.8 4.6-6.8 0z" fill="#ed6947"/>
+      <path d="m9.3 11.5 1.5-7.1H16v7.1c0 4.6-6.7 4.6-6.7 0Zm13.4 0-1.5-7.1h5.1l3.2 6.4v.9c0 4.6-6.8 4.7-6.8-.2Z" fill="#ffefe0" stroke-width="1.5"/>
+    </g>
+  </symbol>
+  <symbol id="mart" viewBox="0 0 32 32">
+    <g stroke="#2c382c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 4h3.5l3.8 16.1-1.1 1.8c-.5.9.2 1.7 1.2 1.7h14.1" fill="none"/>
+      <path d="M9 9h20.2L26 19.5H11.4Z" fill="#a5d3db"/>
+      <path d="M15.6 12.4 16 16m5.8-3.6-.6 3.6" stroke-width="1.7"/>
+      <circle cx="13.3" cy="27" r="1.8" fill="#f5b756"/>
+      <circle cx="24" cy="27" r="1.8" fill="#f5b756"/>
+    </g>
+  </symbol>
+  <symbol id="logo" viewBox="0 0 144 66">
+    <g stroke="#173f33" stroke-width="8.1" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M7 11Q20 12 33 10M24 12Q19 27 5 33M18 24Q24 25 33 33M43 6l-.5 28M45 20l11-1"/>
+      <path d="M28 41c-20 .3-22 20 1.3 20.1C52 61 52 40.2 28 41Z"/>
+      <path d="M66 8l-.7 18q13 .5 27-1.2M103 6l.5 20.5m1-10.3 12-.4M70.4 36.5l34.4-1 .1 11.7-33.7 1.2v11.7l36.5-.7"/>
+    </g>
+    <g transform="rotate(16 129 50)">
+      <path d="M130 42c-8.6-4.6-13.8 3.8-10.5 10.4C122 58 126 61 131 60c5.9-.9 10.1-6.3 9.7-12.1-.5-6.5-5.7-8.6-10.7-5.9Z" fill="#ed5336"/>
+      <path d="M129.9 42q-12-1.6-10.9-11 10 0 10.9 11Zm0 0q-1.9-10.1 8-14.3.9 9.7-8 14.3Z" fill="#36885c"/>
+      <path d="M122.6 48q0-2.3 2.6-3" fill="none" stroke="#ffcf97" stroke-width="2.3" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="spark" viewBox="0 0 18 22">
+    <path d="M9 0c.7 6.6 3.2 9.4 9 11-6 1.4-8.2 4-9 11-.8-6.6-3.3-9.9-9-11C6 9.3 8.3 6.6 9 0" fill="currentColor"/>
+  </symbol>
+  <symbol id="food0" viewBox="0 0 56 56">
+    <g stroke="#26412a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M31.8 11.3Q40 12 43 3l6.7 5.6q-7.9 4.5-6.6 13Z" fill="#4c883d"/>
+      <path d="M29.7 12.1c5.1-4 15.4 3.6 14.6 9.9-1.1 7.7-12.9 21-22.2 27.2C13.8 55 1.5 43 6.8 35.1c5-7.8 15.5-17 22.9-23Z" fill="#91c752"/>
+      <path d="M36 11.4c-.1 3.8 3 7.5 7.9 8.3M8.5 43.5l-2.7 2.8 2.3 2.2 3-2.2" fill="#437d3a"/>
+      <path d="M11.9 37.7q6.3-9.4 17.1-17.6" fill="none" stroke="#d8ef85" stroke-width="3.4"/>
+      <path d="M18.8 45.8q12.9-9.5 20.1-21.9M25 37l5.1-5.9" stroke="#4e9439" stroke-width="2.4" fill="none"/>
+      <path d="M10 40.3v.2m21.9-22.6h.3" stroke="#eff7a2" stroke-width="2.8"/>
+    </g>
+  </symbol>
+  <symbol id="food1" viewBox="0 0 56 56">
+    <g stroke="#463826" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m4 19.5 28.6-12c1.1-.4 2.3-.4 3.6.3L51 16.4v17.3c0 1.7-1.1 2.7-2.8 3.4L24.4 48c-1.8.8-3.4.7-5.1-.2L5.5 38.2Q4 37.3 4 35.7Z" fill="#f8e2b2"/>
+      <path d="M21.9 30.3 51 17v17c0 1.6-1 2.4-2.4 3L24 48.2q-1 .4-2.1.4Z" fill="#efd099"/>
+      <path d="M3.8 19.2Q3.5 17 6.6 16L31.1 6q2.3-.9 4.3.2L50 14.5q2.7 1.8-.1 3.7L24 29.9q-2.4 1.2-4.5-.1L5 21q-1.2-.6-1.2-1.8Z" fill="#fff8df"/>
+      <path d="m15.4 12.5 7.8-3.3 18.3 12.6v18.4l-8 3.6V25.5Z" fill="#ef6244" stroke-width="1.4"/>
+      <path d="m33.5 25.5 8-3.7" fill="none"/>
+      <path d="M10.2 28v1m4 5.4.1.3m2.1-10.9h.3M26 35l.3-.2m2.3 5v.2m16-12 .2-.1" stroke="#be915a" stroke-width="2.2"/>
+      <path d="M24.4 14.8l6.8 4.9" stroke="#fff8ed" stroke-width="2.2"/>
+    </g>
+  </symbol>
+  <symbol id="food2" viewBox="0 0 56 56">
+    <g stroke="#25432f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 43 5 47m7-3-3 6m5-5-.6 6.4m4.4-3.2-1.7 4m3.9-3.3.6 3.5" fill="none" stroke="#b5814d"/>
+      <path d="M8.7 41.2Q20 26 22 19l2.1-14.4 4.9-.4 1 12.1L37.8 2l5.3 2.6L33 24l-17.2 21.7q-4 0-7.1-4.5Z" fill="#82bb47"/>
+      <path d="M15.6 46.6 28.5 26l15.3-17.1 5.8 2.3-11.5 16.1 12.5-7.1 2 5.1-18.2 12.5-13.2 13Z" fill="#4da161"/>
+      <path d="m8.5 41.4 13.1-20.8 7 4-13.2 21.5q-3.6-.3-6.9-4.7Z" fill="#f3f7dd"/>
+      <path d="M14.9 46.8 31.1 27l6.5 5-16.7 18.8q-3.5-1-6-4Z" fill="#f8f9dd"/>
+      <path d="M13.7 40.1 23.5 25m-3.7 20.4 12.3-14.3" stroke="#b4d884" stroke-width="2"/>
+      <path d="m17.4 28.1 12.7 9.7-3.6 4-11.9-9Z" fill="#e96039" stroke-width="1.4"/>
+    </g>
+  </symbol>
+  <symbol id="food3" viewBox="0 0 56 56">
+    <g stroke="#343b38" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M4 18.8 33 8l19 6.2v11.6c0 1.5-1 2.5-2.3 3.1L23 40.3 4 30.9Z" fill="#f0cf90"/>
+      <path d="M4 18.8 32.9 6l19 8.2-29 12.9Z" fill="#fff6ce"/>
+      <path d="m5.8 27.2 26-10.2L52 25.5 51 36c-.1 1.8-1.1 2.9-3 3.7L24.4 50.2q-2.1.8-4.2-.2L5.7 42q-1.6-.9-1.6-2.7Z" fill="#f5dd9d"/>
+      <path d="m4.1 27.8 28.1-11.9 19.7 9.4q.3 1.3-1.7 2.2L25.7 38.2q-2.6 1.2-5 .2Z" fill="#fff8d7"/>
+      <path d="M23.1 39v11.4M10 35h.3m5.7 4v.5m27-5v.2m-12.3 7.8v.2" fill="none"/>
+      <path d="m14 23.5 9-3.7 19.1 11.4-.4 11-8.8 4 .2-11Z" fill="#76b8d9" stroke-width="1.5"/>
+      <path d="m33.4 35 8.7-4" stroke-width="1.4"/>
+      <path d="m24 25.1 6.4 3.9" stroke="#fff" stroke-width="2"/>
+    </g>
+  </symbol>
+  <symbol id="food4" viewBox="0 0 56 56">
+    <g stroke="#473825" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M26.2 14.3c-10-2.8-20 5.2-20 17.4C6.2 43.9 16.1 51 28 51c12.1 0 22.1-7.8 22.1-20.5S37.3 11 29 14.2Z" fill="#f6b63c"/>
+      <path d="M25 18c1.9.9 4.7.8 7-1.1m-3.6 1.4Q28.4 8.1 33 4" fill="none" stroke-width="2.5"/>
+      <path d="M28.8 12C23.3 2.3 12.9 3.4 10 4.5 12.6 11.6 20 14 28.8 12Z" fill="#7eb349"/>
+      <path d="M12.2 30q.9-6.4 6.5-9.3" stroke="#ffe689" stroke-width="3.9" fill="none"/>
+      <path d="M14.3 36.7h.4m3.9 4h.4M31.7 42h.2m3.3-4.9h.2m3.9 2h.1m2.2-6h.1m-6-9h.1" stroke="#bd702e" stroke-width="2.2"/>
+    </g>
+  </symbol>
+  <symbol id="food5" viewBox="0 0 56 56">
+    <g transform="rotate(9 28 28)" stroke="#382f24" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M21.4 9h13.2v7c0 4 7.5 4.1 7.5 11.7v20q0 4-4 4H17.9q-4 0-4-4v-20C14 20 21.4 20 21.4 16Z" fill="#9c4b19"/>
+      <path d="M19.1 4.5h17.6v6H19.1Z" fill="#eec044"/>
+      <path d="M13.9 28h28.2v17.5H13.9Z" fill="#ffedb9" stroke-width="1.6"/>
+      <path d="M22 40c-.8-6.6 4.5-9.2 11.9-8.3q-.2 13.1-11.9 8.3Z" fill="#72a647" stroke-width="1.5"/>
+      <path d="m21.3 41.6 8.5-6" stroke-width="1.3"/>
+      <path d="M18.8 24.9q.8-2.2 3.6-3.5" fill="none" stroke="#ed964f" stroke-width="2.6"/>
+      <path d="M20.9 14.3h13.8"/>
+    </g>
+  </symbol>
+  <symbol id="food6" viewBox="0 0 56 56">
+    <g transform="rotate(-7 28 28)" stroke="#263839" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="m11 16 7-8h21l6.4 9v29.7l-13 4.8-21.4-3Z" fill="#ecfaff"/>
+      <path d="m11 16 7-8h21l-6.4 10.8Z" fill="#78bfe2"/>
+      <path d="m32.5 18.8 6.4-10.7 6.5 9V47l-13 4.7Z" fill="#a4d8e9"/>
+      <path d="M11 39.6q5-3.5 10.5-.8t11 .1v12.7l-21.5-3Z" fill="#61afd3" stroke-width="1.6"/>
+      <path d="M18 3.9h21V8H18Z" fill="white"/>
+      <path d="M22 22c0 .1-6 6.5-5.8 9.1.7 6.5 10.6 6.1 10.8-.6.1-2.9-3-6-5-8.5Z" fill="#6bb9df" stroke-width="1.5"/>
+      <path d="m37.5 25 3.5-1.7m-3.5 6.8 3.5-1.7m-3.5 6.8 3.5-1.7" fill="none" stroke-width="1.6"/>
+    </g>
+  </symbol>
+  <symbol id="food7" viewBox="0 0 56 56">
+    <g transform="rotate(36 28 28)" stroke="#443329" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="m24 8-4-4.8 15.8-.2L32 8Zm0 40-4 4.9 15.8.1-4.2-5Z" fill="#f4816a"/>
+      <rect x="16.3" y="7.2" width="23.4" height="41.8" rx="11.4" fill="#fff5d9"/>
+      <path d="M16.3 18.3q12 4.5 23.4-.2v19.7q-12.2 3.6-23.4.1Z" fill="#f28a76" stroke-width="1.6"/>
+      <ellipse cx="27.9" cy="29.1" rx="7.4" ry="7.1" fill="#ffead4" stroke-width="1.4"/>
+      <path d="M25.4 32.2c-1.8-3.3.3-7 5.4-6.8 1.8 3.8-.8 7.7-5.4 6.8Z" fill="#73a447" stroke-width="1.4"/>
+      <path d="M22.6 13.9q1.2-1.6 3.2-1.8" stroke="#fff" stroke-width="2.8" fill="none"/>
+    </g>
+  </symbol>
+  <symbol id="food8" viewBox="0 0 56 56">
+    <g stroke="#374432" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m10.7 6 4.1 10.5C10 22 6.6 39.6 8 47.2c.4 2.2 1.7 3.5 4 3.8l31.9-.1c3.3-.1 4.7-1.6 4.5-4.8-.6-9.7-2.7-22.1-7-29.6L45 6Z" fill="#e4f7e9"/>
+      <path d="M10.7 6h34.4l-2.4 6.7h-30Z" fill="#73b56c"/>
+      <path d="M16.7 25q7.8 6.2 1.4 15M25.5 21.2Q34 29.8 24 40.6m12-16.9q-9.7 10.3 0 18m5.3-10.1c-4.6 3.3-4.9 5-4.5 7.5" stroke="#9b875b" stroke-width="2.4" fill="none"/>
+      <g fill="#ffd454" stroke-width="1.5">
+        <ellipse cx="17.2" cy="25.8" rx="4" ry="3.3"/>
+        <ellipse cx="25.9" cy="21.9" rx="4.1" ry="3.4"/>
+        <ellipse cx="36.4" cy="24.5" rx="4.2" ry="3.3"/>
+        <ellipse cx="40.5" cy="32.6" rx="3.3" ry="3.4"/>
+      </g>
+      <path d="M8.3 41.3q22.3-5 39.3 0l.5 5.6c0 2.7-1.6 4-4.7 4H12q-4.5 0-4-4Z" fill="#8cc976"/>
+    </g>
+  </symbol>
+  <symbol id="today-food" viewBox="0 0 220 136">
+    <g stroke="#263b2c" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M59 85 34 29c-1.1-2.1.9-5 3.7-5.4l4.2-.5 13.5 20.2L50 13.6q-.5-3 2.1-3.4L60 9q2.5.1 2.5 2.4l4 31.2L70 21q.4-2 2.4-1.9l5.9.8q2 .2 1.9 2.9l-5.6 59.6Z" fill="#4f9e5d"/>
+      <path d="m45.4 34.7 14.3 31.5M57 18l4.1 30.2M74.9 26l-4 22" stroke="#9cd478" fill="none"/>
+      <path d="M49.4 58.8q8-6 16.9-4.1l9.6 29.9-11.5 7.6Z" fill="#ecf0bd"/>
+      <path d="M65 54.5q6.1-3.1 12.4-2.1L79 78H69Z" fill="#f9fad6"/>
+      <g transform="rotate(26 148 54)">
+        <path d="M142 24q6.3-6.6 6.2-12.8l9.6 2.8q-3 7.5-1.8 12Z" fill="#4d7e38"/>
+        <path d="M129 96c1.4-23.4-4-52.9 3.2-65.7 5.3-9.4 20.8-11.5 28.9-4.3 8.4 7.7 6 27.1 3 40.2L153 98Z" fill="#8abe4f"/>
+        <path d="M138 35q-3 8.1-1 30" fill="none" stroke="#d0e77d" stroke-width="5"/>
+        <path d="M156 30q7 10.6-3.2 39" fill="none" stroke="#559440" stroke-width="3.5"/>
+      </g>
+      <path d="M97 39C83.7 35 69 46.8 69 63.5Q68 98 111 96c24 0 30.9-17 29-34-1.5-14.2-16-26.4-29-23Z" fill="#ffbb3f"/>
+      <path d="M98.2 43.6q6.1 3.4 12.6-.3M104.4 45q-.6-12.6 7-21.1" fill="none" stroke-width="3.7"/>
+      <path d="M104 35Q88 15 72 23c7 15 19 16.6 32 12Z" fill="#92c44e"/>
+      <path d="M79.8 60q2.1-8.8 10.8-12.1" fill="none" stroke="#ffe89a" stroke-width="5.3"/>
+      <path d="M116.1 50.4h.2m6.1 5.6h.2m-10.8 3.4h.2" stroke="#bb6a26" stroke-width="3.5"/>
+    </g>
+  </symbol>
+  <symbol id="tomorrow-food" viewBox="0 0 220 136">
+    <use href="#food8" x="22" y="20" width="91" height="91" transform="rotate(-14 67 65)"/>
+    <use href="#food6" x="90" y="2" width="97" height="97" transform="rotate(18 139 50)"/>
+    <use href="#food7" x="63" y="22" width="87" height="87" transform="rotate(-53 100 69)"/>
+  </symbol>
+  <symbol id="basket" viewBox="0 0 220 136">
+    <g stroke="#293929" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M44 76q6 33 12 41 4.6 5.6 14.7 6.3c23.4 1.7 65.1 1.6 81.2-.6q9.6-.9 12.9-9.8 5-13.4 10.7-38.4Z" fill="#efab45"/>
+      <path d="M49 82q56 3 123 0M55 98l15 .7m-11 10.5 16 .6M149.5 98h17.1M145 109.5l18.5-.7M61.4 86l2.1 7.2m-1.8 8.5 2 4.1m4.6 8 1.1 3.4m87-30.7-1.6 5.7m2 9-2.1 4.3m-2.9 6.9-1.5 4M82 118h51.6" stroke="#c57d2e" stroke-width="3.5" fill="none"/>
+      <path d="M45.8 65.4q65.2 2.5 128.4-1.1 6.8-.5 7.5 6.2.9 7.2-6.2 8c-38.4 3.3-96.1 3.6-131.3.9q-7.2-.7-6.5-7.7.7-7 8.1-6.3Z" fill="#ffcf67"/>
+      <path d="M45.7 70.3q38.5 2.7 72.7 1.8" stroke="#ffe89b" stroke-width="3.2" fill="none"/>
+      <path d="M51.4 72.4Q82.2 37.9 101.6 13q4.2-4.9 9.3-.8l4 3.5L167 71" fill="none" stroke-width="12"/>
+      <path d="M51.4 72.4Q82.2 37.9 101.6 13q4.2-4.9 9.3-.8l4 3.5L167 71" fill="none" stroke="#ee6945" stroke-width="6.8"/>
+      <circle cx="51.5" cy="72.5" r="5" fill="#ffe5a3"/>
+      <circle cx="167.1" cy="71.6" r="5" fill="#ffe5a3"/>
+    </g>
+    <g fill="#ec7550">
+      <ellipse cx="81.3" cy="104" rx="6.6" ry="3.2"/>
+      <ellipse cx="137" cy="103.9" rx="6.6" ry="3.2"/>
+    </g>
+    <path d="M102.2 102q6.7 9.2 14.6-.2" stroke="#332e23" stroke-width="3.1" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="van" viewBox="0 0 124 87">
+    <ellipse cx="64" cy="78.5" rx="52" ry="4.5" fill="#d6b97a" opacity=".55"/>
+    <use href="#food2" x="6" y="0" width="51" height="51" transform="rotate(-70 31 25)"/>
+    <use href="#food4" x="28" y="2" width="47" height="47"/>
+    <g stroke="#263b2c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M69.9 22q0-5 5-5h16q5 .2 7.1 4.1l11.5 19.2 5.3 2.2q4.2 1.2 4.2 6.2v13.2q0 3.4-4.2 3.4H69.9Z" fill="#ed6544"/>
+      <path d="M78 25.6h13.5l9 15.4H78Z" fill="#cce9ea"/>
+      <path d="M78 47.7h5.1M12 34.1h58.2v30.7H13.8Z" fill="#fac566"/>
+      <path d="M9.5 33.3h63.2v7.4H9.5Z" fill="#ffde8a"/>
+      <path d="M31 52.2h19m-6.5-6.1 6.5 6.1-6.5 6" fill="none"/>
+      <circle cx="30" cy="67.7" r="10.9" fill="#374c41"/>
+      <circle cx="94" cy="67.7" r="10.9" fill="#374c41"/>
+      <circle cx="30" cy="67.7" r="4.9" fill="#ffefbf"/>
+      <circle cx="94" cy="67.7" r="4.9" fill="#ffefbf"/>
+      <path d="M5 47.9h14M2.2 55.4h7.3"/>
+    </g>
+  </symbol>
+  <pattern id="stripe" patternUnits="userSpaceOnUse" width="72" height="25">
+    <path d="M0 0h36v12q-.6 12-18 12T0 12Z" fill="#e95738"/>
+    <path d="M36 0h36v12q-.5 12-18 12T36 12Z" fill="#fffdf2"/>
+    <path d="M0 11.8q18 6 36 0 18 6 36 0v.7Q72 24 54 24T36 12Q36 24 18 24T0 12" fill="#82351c" opacity=".08"/>
+  </pattern>
+</defs>
+</svg>
+<main id="app"></main>
+<dialog id="chooser" aria-labelledby="chooserTitle" aria-describedby="chooserItem"></dialog>
+<div id="notice" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
+<script>
+'use strict';
+const days = [
+  { title: '오늘 시장', partner: '소라', order: [0,1,2,3,4,5] },
+  { title: '내일 마트', partner: '준', order: [6,7,8] }
+];
+const goods = [
+  { name: '애호박', qty: '2개', owner: '소라' },
+  { name: '찌개용 두부', qty: '1모', owner: '나' },
+  { name: '대파', qty: '1단', owner: '미정' },
+  { name: '부침용 두부', qty: '2모', owner: '소라' },
+  { name: '배', qty: '4개', owner: '나' },
+  { name: '들기름', qty: '1병', owner: '나', bought: true },
+  { name: '우유', qty: '1L', owner: '준' },
+  { name: '순두부', qty: '2봉', owner: '나' },
+  { name: '콩나물', qty: '1봉', owner: '미정' }
+];
+const tones = { '소라': 'sora', '나': 'me', '미정': 'nobody', '준': 'jun' };
+const app = document.getElementById('app');
+const chooser = document.getElementById('chooser');
+const notice = document.getElementById('notice');
+const selected = new Set();
+const positions = [0, 0];
+let day = 0;
+let screen = 'list';
+let receipt = null;
+let choicePosition = 0;
+const here = () => days[day];
+const there = () => days[1-day];
+const toward = destination => destination.title + (destination === days[0] ? '으로' : '로');
+const eligible = () => here().order.filter(id => !goods[id].bought);
+const picked = () => eligible().filter(id => selected.has(id));
+const nextOwner = id => goods[id].owner === here().partner ? '미정' : goods[id].owner;
+const summary = id => goods[id].name + ' ' + goods[id].qty;
+const viewport = () => app.querySelector('.viewport');
+function announce(message) { notice.textContent = message; }
+function icon(name, css = 'icon', box = '0 0 24 24') {
+  return '<svg class="' + css + '" viewBox="' + box + '" aria-hidden="true"><use href="#' + name + '"/></svg>';
+}
+const artwork = id => icon('food' + id, 'art', '0 0 56 56');
+const canopy = '<svg class="awning" viewBox="0 0 396 25" preserveAspectRatio="none" aria-hidden="true"><rect width="396" height="25" fill="url(#stripe)"/></svg>';
+const check = '<span class="mark">' + icon('check') + '</span>';
+function basket() {
+  return '<svg class="friend" viewBox="0 0 220 136" aria-hidden="true">' +
+    '<ellipse cx="110" cy="123.4" rx="79" ry="7.8" fill="#d8af61" opacity=".42"/>' +
+    '<use href="#spark" x="12" y="50" width="16" height="19" color="#e55231"/>' +
+    '<use href="#spark" x="193" y="67" width="13" height="16" color="#df8b19"/>' +
+    '<use href="#spark" x="184" y="25" width="11" height="14" color="#e55231"/>' +
+    '<use href="' + (day === 0 ? '#today-food' : '#tomorrow-food') + '"/><use href="#basket"/>' +
+    '<g class="normal" fill="#322e24"><ellipse cx="89.1" cy="96.2" rx="3.2" ry="4.2"/><ellipse cx="129.6" cy="95.9" rx="3.2" ry="4.2"/></g>' +
+    '<path class="happy" d="M84 97q4.5-8.6 10 0m30.3 0q4.5-8.6 10 0" fill="none" stroke="#322e24" stroke-linecap="round" stroke-width="3.3"/></svg>';
+}
+function brand() {
+  return '<header class="brand"><div class="intro"><h1 tabindex="-1"><span class="sr">장날</span>' +
+    icon('logo', 'wordmark', '0 0 144 66') + '</h1><p class="companions">' +
+    icon('pair') + '나와 ' + here().partner + '의 장보기</p></div>' + basket() + '</header>';
+}
+function tabs() {
+  return '<nav class="days" aria-label="장보기 날짜">' + days.map((d, i) =>
+    '<button class="day" data-act="day" data-day="' + i + '" aria-pressed="' + (day === i) + '">' +
+    icon(i ? 'mart' : 'market', '', '0 0 32 32') + '<span>' + d.title + '</span></button>'
+  ).join('') + '</nav>';
+}
+function counts() {
+  const all = here().order.length;
+  const left = eligible().length;
+  const done = all - left;
+  let meter = '';
+  for (let i = 0; i < all; i++) meter += '<span class="' + (i < done ? 'filled' : '') + '"></span>';
+  return '<div class="stats"><span>살 것 <b>' + left + '</b></span><i></i>' +
+    '<span class="done">산 것 <b>' + done + '</b></span><span class="meter" aria-hidden="true">' + meter +
+    '</span></div><span class="owner-head">담당</span>';
+}
+function foodLabel(id) {
+  return artwork(id) + '<span class="name">' + goods[id].name + '</span><span class="qty">' + goods[id].qty + '</span>';
+}
+function ownerTag(id) {
+  const who = goods[id].owner;
+  return '<span class="tag ' + tones[who] + '">' + who + icon('down', 'icon', '0 0 16 16') + '</span>';
+}
+const ownerDescription = id => goods[id].name + ' 담당 ' + goods[id].owner + ', 담당 바꾸기';
+const buyDescription = id => summary(id) + (goods[id].bought ? ', 산 것, 다시 살 것으로 표시' : ', 살 것, 산 것으로 표시');
+function row(id) {
+  const newArrival = receipt && receipt.day === day && receipt.ids.includes(id);
+  return '<div class="row' + (newArrival ? ' arrived' : '') + '" data-row="' + id + '">' +
+    '<button class="item" data-act="buy" data-id="' + id + '" role="checkbox" aria-checked="' + !!goods[id].bought +
+    '" aria-label="' + buyDescription(id) + '">' + check + foodLabel(id) + '</button>' +
+    '<button class="owner" data-act="assign" data-id="' + id + '" aria-haspopup="dialog" aria-label="' +
+    ownerDescription(id) + '">' + ownerTag(id) + '</button></div>';
+}
+function arrived() {
+  if (!receipt || receipt.day !== day) return '';
+  return '<div class="receipt">' + icon('move') + '<span>' + there().title + '에서 옮긴 ' + receipt.ids.length +
+    '가지</span><button class="close" data-act="dismiss" aria-label="옮긴 품목 강조 닫기">' + icon('close') + '</button></div>';
+}
+function footer() {
+  if (!here().order.length) {
+    return '<button class="action" data-act="day" data-day="' + (1-day) + '">' + there().title + ' 보기' + icon('arrow') + '</button>';
+  }
+  if (!eligible().length) {
+    return '<div class="finished">' + icon('check') + '다 샀어요! <small>다시 누르면 살 것으로 돌아가요</small></div>';
+  }
+  return '<button class="action" data-act="start">' + icon('move') + toward(there()) + ' 옮길 것 고르기</button>';
+}
+function showList(focus = false) {
+  screen = 'list';
+  const isComplete = !!here().order.length && eligible().length === 0;
+  app.classList.toggle('complete', isComplete);
+  app.classList.toggle('crowded', here().order.length >= 8);
+  const rows = here().order.length ? arrived() + here().order.map(row).join('') :
+    '<div class="empty">' + icon('van', '', '0 0 124 87') + '<p>' + here().title + ' 목록이 비었어요</p></div>';
+  app.innerHTML = canopy + brand() + '<div class="book">' + tabs() +
+    '<section class="sheet" aria-label="' + here().title + ' 목록"><div class="counts">' + counts() + '</div>' +
+    '<div class="viewport" style="--rows:' + Math.max(6, here().order.length) + '">' + rows + '</div></section></div><footer class="actions">' + footer() + '</footer>';
+  viewport().scrollTop = positions[day];
+  if (focus) app.querySelector('.day[aria-pressed="true"]').focus({preventScroll: true});
+}
+function purchase(id, button) {
+  const item = goods[id];
+  item.bought = !item.bought;
+  button.setAttribute('aria-checked', String(item.bought));
+  button.setAttribute('aria-label', buyDescription(id));
+  const left = eligible().length;
+  app.querySelector('.counts').innerHTML = counts();
+  app.querySelector('.actions').innerHTML = footer();
+  app.classList.toggle('complete', left === 0);
+  const friend = app.querySelector('.friend');
+  friend.classList.remove('sway');
+  if (item.bought) {
+    void friend.getBoundingClientRect();
+    friend.classList.add('sway');
+  }
+  announce(summary(id) + (item.bought ? ' 샀어요. ' : ' 다시 살 것으로 돌렸어요. ') +
+    (left ? left + '가지 남았어요.' : '다 샀어요.'));
+}
+function changeDay(target) {
+  positions[day] = viewport().scrollTop;
+  if (target === day) {
+    viewport().scrollTop = 0;
+    return;
+  }
+  day = target;
+  showList(true);
+  announce(here().title + ', 살 것 ' + eligible().length + '가지, 산 것 ' + (here().order.length - eligible().length) + '가지');
+}
+function chooseOwner(id) {
+  chooser.dataset.id = id;
+  chooser.innerHTML = '<div class="sheet-title">' + artwork(id) +
+    '<div><p id="chooserItem">' + here().title + ' · ' + summary(id) +
+    '</p><h2 id="chooserTitle" tabindex="-1" autofocus>누가 맡을까요?</h2></div>' +
+    '<button class="close" data-close aria-label="담당 선택 닫기">' + icon('close') + '</button></div>' +
+    ['나', here().partner, '미정'].map(who => {
+      const on = goods[id].owner === who;
+      return '<button class="who ' + tones[who] + '" aria-pressed="' + on +
+        '" data-who="' + who + '">' + who + (on ? icon('check') : '') + '</button>';
+    }).join('');
+  chooser.showModal();
+}
+chooser.addEventListener('click', e => {
+  if (e.target === chooser) {
+    const bounds = chooser.getBoundingClientRect();
+    if (e.clientY < bounds.top || e.clientX < bounds.left || e.clientX > bounds.right) chooser.close();
+    return;
+  }
+  const button = e.target.closest('button');
+  if (!button) return;
+  if (button.hasAttribute('data-close')) return chooser.close();
+  const id = Number(chooser.dataset.id);
+  const who = button.dataset.who;
+  if (!['나', here().partner, '미정'].includes(who)) return;
+  goods[id].owner = who;
+  const trigger = app.querySelector('.owner[data-id="' + id + '"]');
+  trigger.innerHTML = ownerTag(id);
+  trigger.setAttribute('aria-label', ownerDescription(id));
+  chooser.close();
+  announce(goods[id].name + ' 담당 ' + who);
+});
+function dismissReceipt() {
+  const list = viewport();
+  const banner = app.querySelector('.receipt');
+  const top = list.scrollTop - banner.offsetHeight;
+  receipt = null;
+  banner.remove();
+  app.querySelectorAll('.arrived').forEach(el => el.classList.remove('arrived'));
+  list.scrollTop = Math.max(0, top);
+}
+function route(heading, review = false) {
+  return '<header class="trip"><div><p class="route">' + here().title + icon('arrow') + '<strong>' + there().title +
+    '</strong></p><h1 tabindex="-1">' + heading + '</h1></div>' +
+    (review ? '<button class="quit" data-act="cancel">취소</button>' : icon('van', 'van', '0 0 124 87')) + '</header>';
+}
+function ownerResult(id, show) {
+  const before = goods[id].owner;
+  const after = nextOwner(id);
+  const differs = before !== after;
+  if (!show) return '<span class="result">' + before + '</span>';
+  if (!differs) return '<span class="result">' + before + ' 유지</span>';
+  return '<span class="result changed">' + before + '<span class="sr">에서 </span>' +
+    icon('arrow') + after + '<span class="sr">으로 변경</span></span>';
+}
+function pickDescription(id, on) {
+  let label = summary(id) + ', 담당 ' + goods[id].owner;
+  if (on) label += nextOwner(id) !== goods[id].owner ? ', 미정으로 변경' : ' 유지';
+  return label;
+}
+function pickRow(id) {
+  const on = selected.has(id);
+  return '<div class="row choice' + (on ? ' chosen' : '') + '"><button class="pick" data-act="pick" data-id="' +
+    id + '" role="checkbox" aria-label="' + pickDescription(id, on) + '" aria-checked="' + on + '">' + check +
+    foodLabel(id) + ownerResult(id, on) + '</button></div>';
+}
+function updateSelection() {
+  const total = eligible().length;
+  const count = selected.size;
+  app.querySelector('.select-all').textContent = count === total ? '전체 해제' : '전체 선택';
+  const button = app.querySelector('[data-act="review"]');
+  button.disabled = !count;
+  button.textContent = count ? count + '가지 확인하기' : '품목을 골라 주세요';
+}
+function markSelection(button) {
+  const id = Number(button.dataset.id);
+  const on = selected.has(id);
+  button.setAttribute('aria-checked', String(on));
+  button.setAttribute('aria-label', pickDescription(id, on));
+  button.parentNode.classList.toggle('chosen', on);
+  button.querySelector('.result').outerHTML = ownerResult(id, on);
+}
+function selectSome(id, button) {
+  if (selected.has(id)) selected.delete(id);
+  else if (eligible().includes(id)) selected.add(id);
+  markSelection(button);
+  updateSelection();
+  announce(selected.size + '가지 선택');
+}
+function toggleAll() {
+  const options = eligible();
+  if (selected.size === options.length) selected.clear();
+  else options.forEach(id => selected.add(id));
+  app.querySelectorAll('.pick').forEach(markSelection);
+  updateSelection();
+  announce(selected.size + '가지 선택');
+}
+function showPicker() {
+  screen = 'pick';
+  app.classList.remove('crowded');
+  const options = eligible();
+  const excluded = here().order.length - options.length;
+  app.innerHTML = canopy + route('옮길 품목 고르기') +
+    '<div class="book"><section class="sheet task-sheet" aria-label="옮길 수 있는 품목">' +
+    '<div class="selection-head"><span><b>살 것 ' + options.length + '가지</b>' +
+    (excluded ? '<small>산 것 ' + excluded + '가지 제외</small>' : '') +
+    '</span><span class="owner-head">담당</span></div>' +
+    '<div class="viewport" style="--rows:' + Math.max(6, options.length) + '">' +
+    options.map(pickRow).join('') + '</div></section></div>' +
+    '<footer class="actions pick-actions"><button class="action" data-act="review"></button>' +
+    '<div class="pick-tools"><button class="quit" data-act="cancel">취소</button>' +
+    '<button class="select-all" data-act="all"></button></div></footer>';
+  updateSelection();
+  viewport().scrollTop = choicePosition;
+  app.querySelector('h1').focus({preventScroll: true});
+}
+function showReview() {
+  const ids = picked();
+  if (!ids.length) return;
+  choicePosition = viewport().scrollTop;
+  screen = 'review';
+  const count = ids.filter(id => goods[id].owner !== nextOwner(id)).length;
+  const note = count ? (day === 0 ? '소라가' : '준이') + ' 맡은 <b>' + count + '가지는 미정</b>으로 바뀌어요.' :
+    '고른 품목의 담당은 모두 그대로예요.';
+  app.innerHTML = canopy + route(ids.length + '가지를 옮길까요?', true) +
+    '<div class="book"><section class="sheet task-sheet" aria-label="옮길 품목 확인">' +
+    '<p class="review-info">' + note + '</p>' +
+    '<div class="review-head"><span>선택한 품목</span><span>옮긴 뒤 담당</span></div>' +
+    '<div class="viewport" role="region" aria-label="옮길 품목별 담당" tabindex="0" style="--rows:' +
+    Math.max(6, ids.length) + '">' + ids.map(id => '<div class="row review-row">' +
+      foodLabel(id) + ownerResult(id, true) + '</div>').join('') +
+    '</div></section></div>' +
+    '<footer class="actions"><button class="action secondary" data-act="edit">선택 수정</button>' +
+    '<button class="action" data-act="apply">' + toward(there()) + ' 옮기기</button></footer>';
+  app.querySelector('h1').focus({preventScroll: true});
+  announce(note.replace(/<\/?b>/g, ''));
+}
+function cancelMove() {
+  selected.clear();
+  showList(true);
+  announce('옮기기를 취소했어요. ' + here().title);
+}
+function transfer() {
+  if (screen !== 'review') return;
+  const ids = picked();
+  if (!ids.length) return;
+  ids.forEach(id => { goods[id].owner = nextOwner(id); });
+  here().order = here().order.filter(id => !ids.includes(id));
+  there().order = ids.concat(there().order);
+  day = 1 - day;
+  positions.fill(0);
+  receipt = { day, ids };
+  selected.clear();
+  showList(true);
+  announce(toward(here()) + ' ' + ids.length + '가지를 옮겼어요. ' + ids.map(summary).join(', '));
+}
+app.addEventListener('click', e => {
+  const button = e.target.closest('button');
+  if (!button || button.disabled) return;
+  const id = Number(button.dataset.id);
+  switch (button.dataset.act) {
+    case 'day': changeDay(Number(button.dataset.day)); break;
+    case 'buy': purchase(id, button); break;
+    case 'assign': chooseOwner(id); break;
+    case 'dismiss': dismissReceipt(); break;
+    case 'start':
+      positions[day] = viewport().scrollTop;
+      choicePosition = 0;
+      selected.clear();
+      showPicker();
+      break;
+    case 'pick': selectSome(id, button); break;
+    case 'all': toggleAll(); break;
+    case 'review': showReview(); break;
+    case 'edit': showPicker(); break;
+    case 'cancel': cancelMove(); break;
+    case 'apply': transfer(); break;
+  }
+});
+document.addEventListener('keydown', e => {
+  if (chooser.open || e.key !== 'Escape') return;
+  if (screen === 'review') showPicker();
+  else if (screen === 'pick') cancelMove();
+});
+showList();
+</script>
+</body>
+</html>

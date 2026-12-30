@@ -13,6 +13,7 @@ bash research/env.sh node --test tests/mobile.test.mjs
 ## 무엇을 재현하는가
 
 - `research/mobile.mjs`는 HTML 한 파일을 새 브라우저 컨텍스트의 가상 주소로 제공한다. 각 시안에 따로 생성한다. 외부 리소스 요청과 실행 오류를 기록한다. 같은 탭의 새로고침과 새 세션의 데이터 분리를 실제로 검사한다.
+- [장날](market.md)은 [장보기 앱 여섯 편](../runs/0013/result.md)에서 잘못 누른 두부를 복구하고, 고른 세 품목과 새 담당을 실제 두 목록에서 확인한다. 인계받은 사람의 첫 좌표와 직접 고른 순서, 다른 날로 넘어간 자리를 다시 누른 결과를 재현한다.
 - [햇조각](haetjogak.md)은 [온실 장식 주문](../examples/haetjogak/README.md)의 고른 점과 실제 바뀐 부위를 구별한다. `bash research/env.sh node --test tests/haetjogak.test.mjs`로 적용·취소와 다음 한 점까지 확인한다.
 - [작은 견본의 금속선](canvas-lines.md)은 큰 그림을 한 번에 줄일 때와 볼 크기로 다시 그릴 때, 얼룩과 틈과 위치를 따로 측정한다. `bash research/env.sh node research/cases/canvas-lines.mjs`로 두 엔진의 결과를 본다.
 - [한 손가락 연속 입력](touch.md)은 오프라인 파일에서 정지 접촉과 이동, 실제로 손을 뗀 곳, 중단과 다음 클릭을 대조한다. [수신기 대조](cases/hold.mjs)와 [취소 전 조회](touch.md#취소하기-전에-한-번-읽은-위치)로 기록과 위치 조회 자체가 영향을 주는지 살핀다. `bash research/env.sh node --test tests/touch.test.mjs`로 두 엔진을 확인한다.

@@ -1,0 +1,28 @@
+{
+  "stage": "closed",
+  "id": "0013",
+  "inputs": {
+    "brief": "efbf7964b838d321e44fd3557ac22f5d90789b3bfdf9e49077eb2b8094bf3181",
+    "bench": "96999c7a7b3ca5194da7b4b3acacec7e71d643bf1ac93a1e22b458e8eea0ab0a",
+    "draft": "746191d781f15c203ada5a0fb783f5918a70a2931c5f2ccbf90cb613b2b80bc5"
+  },
+  "baseline": null,
+  "started": "2026-12-30T07:13:33.139338+00:00",
+  "preview": "333ceacf09514b5baf2a1ae54aa5f980a9729b4026c1dcf7472fa79c3aaffa0c",
+  "outputs": {
+    "after/out": "f677a17b43d696561af2d6e7451eeafa641526cf973ca359532390cfd3f6e729",
+    "after/views": "2faefb6577044bef3ba0be733393d55310520c754c7d30f4f231b5d27396421b",
+    "before/out": "ccbcd4c2f9fc25b0e287735e4d330689b02b2a282b25a7f5218085400ef47810",
+    "before/views": "8518031bd0ea69982700e26204047daa08081839fd8e4b88be31d864083367b8",
+    "pair": "fcedc5eae1ae1059f0bf24f1c3afd80dc619bcb5f26721cba19724cd49becca6"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "ff2fa61b512e91f03c3eca9fb13817ec663561c3a2d5912c27b2009117de3c20",
+  "decision": "hold",
+  "reason": "장날의 인계 후 첫 예측과 실제 전달은 네 안 모두 두 번씩 맞았고 이전 후보도 같았다. 첫인상은 세 짝에서 새 후보, 오류를 고친 뒤 평소 사용은 같은 세 짝에서 미사용을 골랐다. 남은 한 짝은 둘 다 미확인이다. runs/0013/review.md, runs/0013/result.md, research/market.md 참조.",
+  "next": "미사용 기준과 일곱 번째 후보를 그대로 두고 독립 의뢰 막간에서 반복 일정과 통화 시각을 검증한다. 장날의 이동 직후 같은 자리와 인접 입력은 별도 개선 근거로 둔다.",
+  "ended": "2026-12-30T08:19:00.029807+00:00"
+}

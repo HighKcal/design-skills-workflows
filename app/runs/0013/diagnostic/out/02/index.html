@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>장날 · 우리 집 장보기</title>
+<style>
+:root{
+  --ink:#203c32;--green:#176047;--deep:#113d30;--cream:#fff4db;
+  --paper:#fffef7;--rule:#e1d8c1;--muted:#5d695e;--tomato:#eb523a;
+  --sun:#ffce55;--gutter:clamp(12px,3.9vw,20px);
+  --edge:clamp(10px,3.1vw,16px);--owner:clamp(66px,18.2vw,78px);
+  --qty:clamp(36px,10vw,46px);--row-gap:clamp(6px,2.1vw,11px);
+  --row-height:clamp(66px,calc((100dvh - 322px)/6),80px);
+}
+*{box-sizing:border-box}
+body,h1,h2,p,ul{margin:0;padding:0}
+body{
+  background:var(--cream);color:var(--ink);
+  font-family:"Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif;
+  font-size:16px;letter-spacing:-.025em;line-height:1.42;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;word-break:keep-all;overflow-wrap:anywhere;
+}
+button{
+  -webkit-appearance:none;appearance:none;border:0;background:none;color:inherit;
+  margin:0;padding:0;font:inherit;line-height:inherit;letter-spacing:inherit;
+  text-align:inherit;cursor:pointer;touch-action:manipulation;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
+}
+button:disabled{cursor:default}
+button:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid #0059b0;outline-offset:-3px}
+[hidden]{display:none!important}
+svg{display:block;flex-shrink:0;overflow:visible;pointer-events:none}
+.symbols,.sr{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.art{width:clamp(39px,11.8vw,49px);height:auto;aspect-ratio:1;stroke:#344332;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#app{margin:auto;width:min(100%,520px);height:100vh;height:100dvh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.awning{width:100%;height:22px;overflow:hidden}
+.identity{height:clamp(74px,10.7dvh,91px);display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--gutter) + 6px) 0 calc(var(--gutter) + 10px)}
+.identity h1{width:36%;max-width:136px;transform:rotate(-3deg)}
+.wordmark{width:100%;height:auto}
+.friends{height:108%;max-width:54%;width:auto}
+.days{display:flex;gap:9px;padding:0 var(--gutter) 2px}
+.day{display:flex;align-items:center;justify-content:center;gap:10px;flex:1;min-width:0;padding:7px 5px;min-height:62px;
+  border-radius:15px;background:#fffbef;border:1.5px solid #d6c9a9;color:#516151;box-shadow:0 2px 0 #dfd3b2}
+.day[aria-pressed="true"]{background:var(--green);color:#fffef5;border-color:#174b39;box-shadow:0 2px 0 var(--deep)}
+.day .icon{width:29px;height:29px;stroke-width:1.65}
+.day[aria-pressed="true"] .icon{color:#ffdd7b}
+.day strong,.day small{display:block}
+.day strong{font-size:18px;line-height:1.32;font-weight:800;letter-spacing:-.04em}
+.day small{font-size:13px;font-weight:600;line-height:1.4;margin-top:2px}
+.day[aria-pressed="true"] small{color:#e1f3df}
+.day:active,.raised:active:not(:disabled){box-shadow:none;transform:translateY(2px)}
+main{margin:13px var(--gutter) 8px;display:flex;flex-direction:column;flex:1;min-height:0}
+.paper{background:var(--paper);border:1px solid #e3d7ba;border-bottom:0;border-radius:15px 15px 0 0;
+  display:flex;flex-direction:column;min-height:0;position:relative;margin-bottom:8px;
+  filter:drop-shadow(0px 2px 1.5px #64490b12)}
+.paper.fit{
+  --occupied:calc(244px + 10.7dvh);--news:0px;
+  --row-height:clamp(46px,calc((100dvh - var(--occupied) - var(--news)) / var(--rows)),80px)
+}
+.paper.fit.with-news{--news:32px}
+#app.full .paper{--occupied:calc(229px + 7.3dvh)}
+#app.full .identity{height:clamp(52px,7.3dvh,62px)}
+#app.full .identity h1{max-width:87px}
+#app.full .friends{height:100%}
+#app.full .day{min-height:54px;padding:4px 5px}
+#app.full main{margin-top:9px}
+#app.full .stats{min-height:39px;padding:5px 0}
+#app.full .buy{padding:3px 0}
+#app.full .art{width:clamp(38px,10.4vw,44px)}
+#app.full .who{min-height:46px}
+.torn{position:absolute;left:-1px;top:calc(100% - 1px);width:calc(100% + 2px);height:8px;overflow:hidden}
+.stats{display:flex;align-items:center;gap:var(--row-gap);min-height:45px;margin:0 var(--edge);padding:7px 0;
+  border-bottom:2px solid #c9ccaf;color:var(--muted);font-size:14px;font-weight:600;flex-shrink:0}
+#counts{flex:1;font-size:15px;color:#48594c;display:flex;align-items:center;flex-wrap:wrap;gap:0 .5em}
+#counts b{font-size:17px}
+#counts .remaining{color:var(--green)}
+#counts i{height:.86em;border-left:1px solid #c6c7b5}
+.qty-label,.qty{min-width:var(--qty);text-align:center}
+.who-label{text-align:center;width:var(--owner)}
+#groceries{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scroll-padding:5px;min-height:0;padding-bottom:4px}
+li{list-style:none}
+.row{display:flex;align-items:center;padding:0 var(--edge);gap:var(--row-gap);position:relative}
+.row+.row::before{content:"";position:absolute;height:1px;top:0;left:var(--edge);right:var(--edge);
+  background:repeating-linear-gradient(to right,#d8d7c4 0 4px,transparent 4px 8px)}
+.buy{flex:1;min-width:0;min-height:var(--row-height);padding:6px 0;
+  display:flex;align-items:center;gap:var(--row-gap);border-radius:10px}
+.check,.tickbox{width:26px;height:26px;flex:none;display:grid;place-items:center;
+  border:2px solid #718573;border-radius:50%;background:#fffefa}
+.check .icon,.tickbox .icon{opacity:0;width:20px;height:20px;stroke-width:3}
+.copy,.pick-copy{display:flex;flex:1;min-width:0;gap:0 4px;align-items:baseline;flex-wrap:wrap}
+.name{font-size:clamp(18px,5.28vw,21px);font-weight:800;line-height:1.4;flex:auto;letter-spacing:-.05em}
+.qty{font-size:clamp(16px,4.75vw,19px);font-weight:700;line-height:1.35;color:#394d41}
+.buy[aria-checked="true"] .check,.pick[aria-checked="true"] .tickbox{background:var(--green);border-color:var(--green);color:white}
+.buy[aria-checked="true"] .check .icon,.pick[aria-checked="true"] .icon{opacity:1}
+.buy[aria-checked="true"] .name,.buy[aria-checked="true"] .qty{color:#687164}
+.buy[aria-checked="true"] .name{text-decoration:line-through;text-decoration-thickness:1.5px}
+.buy[aria-checked="true"] .art{opacity:.68}
+.buy:active{background:#f7f1dc}
+.buy:active .check{transform:scale(.88)}
+.who{width:var(--owner);min-height:50px;display:grid;align-items:center;border-radius:13px;flex:none}
+.who span{font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:4px;line-height:1.32;
+  background:var(--bg);color:var(--fg);padding:7px 4px;border-radius:13px;min-width:0}
+.who .icon{width:13px;height:13px;stroke-width:2.5}
+[data-person="나"]{--bg:#e1efdc;--fg:#21543a}
+[data-person="소라"]{--bg:#ffe4d7;--fg:#8f3c26}
+[data-person="준"]{--bg:#deebff;--fg:#285288}
+[data-person="미정"]{--bg:#f1f0e7;--fg:#535b50}
+.who:active span{filter:brightness(.9)}
+.arrived{background:#fff3c9}
+.recent{font-size:14px;font-weight:700;display:flex;align-items:center;gap:7px;padding:8px var(--edge) 3px;color:#664618;background:#fff3c9}
+.recent .icon{width:21px;height:21px}
+.empty{display:grid;place-items:center;gap:10px;padding:38px 10px;font-weight:bold}
+.empty svg{width:98px;height:91px}
+.dock{margin-top:auto;padding:8px var(--gutter) calc(15px + env(safe-area-inset-bottom))}
+.raised,.cancel{min-height:54px;padding:11px 12px;font-size:17px;line-height:1.36;font-weight:800;
+  text-align:center;display:flex;align-items:center;justify-content:center;gap:9px;letter-spacing:-.04em;
+  border-radius:16px;border:1.6px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+#move{width:100%;background:var(--sun)}
+#move .icon{width:25px;height:25px}
+dialog{width:min(100%,520px);max-width:none;max-height:calc(100vh - 18px);max-height:calc(100dvh - 18px);
+  padding:0 0 env(safe-area-inset-bottom);border:0;background:var(--paper);color:var(--ink);
+  border-radius:25px 25px 0 0;margin:auto auto 0;overflow:auto;overscroll-behavior:contain;
+  box-shadow:0 -5px 28px #15271b26}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#112b24a3}
+.sheet-head{padding:21px 19px 14px}
+.sheet-head h2{font-size:22px;line-height:1.36;letter-spacing:-.045em;outline:none}
+.sheet-head p{font-size:15px;margin-top:5px;color:#52604f;line-height:1.55}
+.heading{display:flex;align-items:center;gap:12px}
+.heading .art{width:48px}
+.heading .qty{padding-left:6px}
+.heading p{margin:2px 0 0}
+.choice-list{min-height:56px;overflow-y:auto;overscroll-behavior:contain;scroll-padding:4px}
+.person{display:flex;align-items:center;gap:14px;min-height:58px;width:100%;padding:9px 21px;font-weight:700;font-size:18px}
+.person:not(:last-child){border-bottom:1px solid var(--rule)}
+.person[aria-pressed="true"]{background:#edf4e8;color:var(--green)}
+.person .icon{margin-left:auto;stroke-width:2.5}
+.person:active,.pick:active{background:#efe8d0}
+.dot{width:17px;height:17px;flex:none;background:var(--bg);border:2px solid var(--fg);border-radius:50%}
+.actions{display:flex;gap:10px;align-items:stretch;padding:13px 17px 18px;border-top:1px solid var(--rule)}
+.actions .raised{background:var(--green);color:#fff;flex:2}
+.actions .raised:disabled{background:#e3e8dc;color:#566458;border-color:#b8c4b3;box-shadow:none}
+.cancel{background:#f4f1e5;border-color:#e2ddcc;box-shadow:none;flex:1}
+.cancel:active{background:#e6dbbb}
+.select-line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;background:#f2eedf;color:#4b5c4f;font-size:14px;font-weight:700}
+#all{display:flex;align-items:center;gap:8px;min-height:46px;font-size:15px;color:#174e39}
+.bulk{width:24px;height:24px;display:grid;place-items:center;border:2px solid #718573;border-radius:7px;background:var(--paper)}
+.bulk .icon{width:19px;height:19px;stroke-width:3}
+#all[data-state="some"] .bulk::before{content:"";height:3px;width:12px;background:var(--green);border-radius:2px}
+#all[data-state="all"] .bulk{color:white;background:var(--green);border-color:var(--green)}
+#impact{display:grid;place-items:center;text-align:center;min-height:calc(2.84em + 4px);padding:2px 14px;
+  font-size:15px;line-height:1.42;font-weight:700;color:#2c5442;background:#edf3e8}
+#impact strong{color:#913921}
+dialog.full .pick{min-height:clamp(49px,calc(10dvh - 25px),58px)}
+dialog.full .sheet-head{padding-top:16px;padding-bottom:10px}
+.pick{display:flex;width:100%;align-items:center;gap:11px;font-size:17px;font-weight:700;min-height:58px;padding:9px 18px}
+.pick+.pick{border-top:1px dashed var(--rule)}
+.pick[aria-checked="true"]{background:#fff2bc}
+.pick-copy{gap:0 7px}
+.pick .qty{min-width:0;font-size:16px;font-weight:500}
+.tickbox{width:24px;height:24px;border-radius:7px}
+.effect{display:flex;align-items:center;justify-content:flex-end;gap:4px;flex-wrap:wrap;max-width:40%;color:#4b6154;font-size:15px;font-weight:600}
+.effect .icon{width:16px;height:16px}
+.effect.changes{color:#983d22}
+.effect b{font-weight:800}
+@container (max-width:17em){
+  .buy .art{display:none}
+  .who,.who-label{width:26%}
+  .qty-label{display:none}
+  .who span{flex-wrap:wrap}
+  .day .icon{display:none}
+  .day strong{font-size:1em}
+}
+@supports(container-type:inline-size){
+  .days,.paper{container-type:inline-size}
+}
+@media(max-height:660px){
+  .identity{height:60px}
+  .identity h1{width:30%;max-width:100px}
+  .awning{height:16px}
+  main{margin-top:9px}
+  .dock{padding-top:4px;padding-bottom:calc(9px + env(safe-area-inset-bottom))}
+  .sheet-head{padding-top:14px;padding-bottom:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes spring{0%{transform:scale(.77) rotate(-13deg)}55%{transform:scale(1.15) rotate(5deg)}100%{transform:scale(1)}}
+  .buy[aria-checked=true] .check,.pick[aria-checked=true] .tickbox{animation:spring .21s ease-out}
+}
+</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <symbol id="ok" viewBox="0 0 24 24"><path d="M4.5 12.6 10 18 20 6.4"/></symbol>
+  <symbol id="down" viewBox="0 0 16 16"><path d="m3.5 6 4.5 4.5L12.5 6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="turn" viewBox="0 0 24 24"><path d="M4 4v7q0 4 4 4h12m-6-6 6 6-6 6"/></symbol>
+  <symbol id="stall" viewBox="0 0 28 28">
+    <path d="M4.5 12v11.5h19V12M2 10l3-6.5h18l3 6.5M11 23v-7h6v7"/>
+    <path d="M2 10c0 5 6 5 6 0 0 5 6 5 6 0 0 5 6 5 6 0 0 5 6 5 6 0M8 10l1.4-6M14 10V4m6 6-1.5-6"/>
+  </symbol>
+  <symbol id="cart" viewBox="0 0 28 28">
+    <path d="M2 4h3.5l3.8 15h13.2M7 8h18l-2.7 8H9M12 8l1 8m6-8-1 8"/>
+    <circle cx="11" cy="23" r="1.6"/><circle cx="21" cy="23" r="1.6"/>
+  </symbol>
+  <symbol id="calendar" viewBox="0 0 26 26">
+    <path d="M11 22H5a2.4 2.4 0 0 1-2.4-2.4V7A2.5 2.5 0 0 1 5 4.5h14A2.5 2.5 0 0 1 21.5 7v4M7 2v5m10-5v5M3 10h18M13 18h11m-5-5 5 5-5 5"/>
+  </symbol>
+  <pattern id="cloth" width="68" height="22" patternUnits="userSpaceOnUse" x="-12">
+    <path d="M0 2h68v5a17 14 0 0 1-34 0A17 14 0 0 1 0 7Z" fill="#b37837" opacity=".18"/>
+    <path d="M0 0h34v5A17 14 0 0 1 0 5Z" fill="#e6533d"/>
+    <path d="M34 0h34v5a17 14 0 0 1-34 0Z" fill="#fffdf2"/>
+    <path d="M4 7q1 6 10 8" fill="none" stroke="#ff9070" stroke-width="2" stroke-linecap="round"/>
+  </pattern>
+  <pattern id="teeth" width="14" height="8" patternUnits="userSpaceOnUse">
+    <path d="M0 0h14v1L7 7 0 1Z" fill="#fffef7"/><path d="m0 1 7 6 7-6" fill="none" stroke="#e3d7ba"/>
+  </pattern>
+  <symbol id="chick" viewBox="0 0 104 96">
+    <g stroke="#324432" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m43 77-1 12h-9m33-13 4 12 9-2" stroke-width="3.8" fill="none"/>
+      <path d="M25 42Q16 5 50 12Q45 3 52 4Q59 5 60 13Q67 3 70 9Q72 13 66 17Q82 22 80 50Q94 43 95 51Q96 58 87 63Q81 84 49 84Q17 85 15 64Q14 55 25 42Z" fill="#ffd263"/>
+      <path d="M39 52Q29 60 32 70Q35 84 57 81Q76 78 75 68Q73 53 56 52Z" fill="#fff1b8" stroke="none"/>
+      <path d="M26 45Q48 53 78 41L79 48Q58 64 23 51Z" fill="#e34a34"/>
+      <path d="M68 53Q79 58 88 55L83 48Q75 47 68 53Z" fill="#f36f46"/>
+      <path d="M79 58Q71 53 60 62Q53 68 61 72Q73 75 79 67" fill="#f7b941"/>
+      <path d="M27 54Q15 43 9 52Q5 60 22 64" fill="#ffcf5a"/>
+      <path d="M48 38Q38 42 35 37Q39 31 48 35Z" fill="#f68c32" stroke-width="2.1"/>
+      <g fill="#283628" stroke="none"><ellipse cx="32" cy="30" rx="2.45" ry="3.6"/><ellipse cx="56" cy="31" rx="2.65" ry="3.6"/></g>
+      <g fill="#fa8b5a" stroke="none"><ellipse cx="28" cy="38" rx="4" ry="3"/><ellipse cx="62" cy="39" rx="5.5" ry="3.3"/></g>
+      <path d="m67 28 3-1m-2 6 3 1" stroke="#df8c31" stroke-width="2.3"/>
+    </g>
+  </symbol>
+</defs>
+</svg>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <symbol id="squash" viewBox="0 0 48 48">
+    <path d="M30 10Q33 9 35 4l6 3-3 9Z" fill="#428b51"/>
+    <path d="M6 29C13 21 19 24 27 12Q33 4 40 13Q45 19 36 25C24 32 26 39 16 42Q1 44 6 29Z" fill="#89bd56"/>
+    <path d="M9 30Q14 24 22 22T33 13" stroke="#e0e985" stroke-width="3.4" fill="none"/>
+    <path d="M10 39Q20 38 27 28T39 17" stroke="#4f964c" stroke-width="3.8" fill="none"/>
+    <path d="M14 34Q18 34 23 28m7-6 4-5" stroke="#e4efad" fill="none"/>
+    <path d="M24 33q1-8 12-7 10 1 7 12-3 8-14 5-5-2-5-10Z" fill="#5c9c54"/>
+    <ellipse cx="33" cy="33" rx="9" ry="7.8" fill="#f5f0aa" stroke-width="1.5"/>
+    <path d="m30 32 1 1m6-1-2 1m-2 4v-1" stroke="#ba9e41"/>
+  </symbol>
+  <symbol id="stew" viewBox="0 0 48 48">
+    <path d="M15 13q4-2 1-5m8 3q-4-3 1-7m7 9q3-4 0-6" fill="none" stroke="#d76a41" stroke-width="2.4"/>
+    <path d="M6 24Q-1 23 3 30l8 2m30-8q7-1 4 6l-7 2" fill="#7596a0"/>
+    <path d="M6 23q2 20 12 19h13q10 0 11-19Z" fill="#6b94a5"/>
+    <path d="M10 32q13 6 28 0" stroke="#b1d7de" stroke-width="3" fill="none"/>
+    <ellipse cx="24" cy="23" rx="18.5" ry="8.2" fill="#f27744"/>
+    <path d="M11 22l3-7 9 1 2 7-11 3Z" fill="#fffbde" stroke-width="1.5"/>
+    <path d="m25 24 3-6 8 1 1 6-9 3Z" fill="#fff8d5" stroke-width="1.5"/>
+    <path d="m20 28 3-2m12-10 3-2m-20 6 1 1" stroke="#4f974d" stroke-width="2.8"/>
+  </symbol>
+  <symbol id="leeks" viewBox="0 0 48 48">
+    <path d="M9 37Q12 25 15 21L24 5l5 3-2 10L40 7l3 4-12 14-13 16Z" fill="#fffae5"/>
+    <path d="M12 25 13 9l5-1 2 10 6-15 5 2-3 16-9 8Z" fill="#69b95c"/>
+    <path d="M17 26 34 8l4 3-6 9 10-6 3 4-22 15Z" fill="#328d50"/>
+    <path d="M7 39 15 22l6 3-7 16Z" fill="#f8f2da"/>
+    <path d="m16 22 10-14m1 18 13-8" fill="none" stroke="#aad775"/>
+    <path d="m14 22 13 8-3 5-13-8Z" fill="#ed7352"/>
+    <path d="m7 39-3 1m6 0-3 4m7-3v3m4-3-1 3" fill="none" stroke-width="1.55"/>
+  </symbol>
+  <symbol id="pan" viewBox="0 0 48 48">
+    <path d="m30 23 10-16q4-5 6 1L35 26Z" fill="#b97d56"/>
+    <path d="M4 26q-2 14 16 16 17 2 19-14Z" fill="#577074"/>
+    <ellipse cx="21" cy="27" rx="17.7" ry="11" fill="#9caaa4"/>
+    <path d="m8 24 9-11 12 4-1 7-10 9-10-4Z" fill="#e6a040" stroke-width="1.6"/>
+    <path d="m8 24 9-11 12 4-11 11Z" fill="#fff2b5" stroke-width="1.6"/>
+    <path d="m18 29 9-12 10 4v6l-9 10-10-3Z" fill="#e7a746" stroke-width="1.6"/>
+    <path d="m18 29 9-12 10 4-10 12Z" fill="#ffea9e" stroke-width="1.6"/>
+    <path d="m16 21 4-4m0 6 3-3m3 5 3-3m-1 7 4-5" stroke="#cf8434" stroke-width="2.3"/>
+    <path d="m11 16 2-5m4 0 3-3" stroke="#60a94c" stroke-width="2.7"/>
+  </symbol>
+  <symbol id="pear" viewBox="0 0 48 48">
+    <path d="M24 18Q24 7 19 4" fill="none" stroke-width="3"/>
+    <path d="M24 13Q27 2 40 5Q37 16 24 13Z" fill="#62a653"/>
+    <path d="M25 15Q36 10 41 23C46 37 33 44 25 43Q6 44 6 28Q6 13 21 14Z" fill="#f7bf4e"/>
+    <path d="M12 24q2-5 7-5" fill="none" stroke="#ffeb9e" stroke-width="3.8"/>
+    <path d="M14 35q13 11 24-5" stroke="#e49a3d" stroke-width="3.3" fill="none"/>
+    <path d="m18 16 6 2 6-2" fill="none" stroke-width="1.4"/>
+    <path d="M32 21h.2M18 31h.2M23 36h.2M35 27h.2M28 30h.2M23 24h.2M12 29h.2" stroke="#ad742c" stroke-width="2.1"/>
+  </symbol>
+  <symbol id="oil" viewBox="0 0 48 48">
+    <g transform="rotate(9 24 24)">
+      <path d="M19 8h10v9q7 2 6 10v13q0 4-5 4H18q-5 0-5-4V26q0-7 6-9Z" fill="#a0612a"/>
+      <path d="M18 4h12v7H18Z" fill="#406a47"/>
+      <path d="M18 14h12" stroke="#e9a444" stroke-width="2.7"/>
+      <path d="M17 23q1-3 4-4" stroke="#ffd288" stroke-width="2.5"/>
+      <path d="M13 25q11 2 22 0v13q-11 2-22 0Z" fill="#ffeab4" stroke-width="1.6"/>
+      <path d="M23 35q-5 0-5-6 6 0 5 6Zm2-1q0-6 6-6-1 6-6 6Z" fill="#598851" stroke-width="1"/>
+    </g>
+  </symbol>
+  <symbol id="milk" viewBox="0 0 48 48">
+    <g transform="rotate(-5 24 24)">
+      <path d="M16 5h18v5l5 8v23l-12 3-18-3V18l7-8Z" fill="#fffef2"/>
+      <path d="M16 5h18v5H16ZM9 18h18l7-8H16Z" fill="#68afce"/>
+      <path d="M27 18h12v23l-12 3Z" fill="#9bcadb"/>
+      <path d="m9 34 18 2v8L9 41Z" fill="#4c92b8"/>
+      <path d="M18 21Q10 30 18 32Q26 31 18 21Z" fill="#519fc5" stroke-width="1.3"/>
+      <path d="m31 24 4-1m-4 5 4-1" stroke="#5688a4"/>
+    </g>
+  </symbol>
+  <symbol id="soft" viewBox="0 0 48 48">
+    <g transform="rotate(27 24 24)">
+      <path d="M13 19q0-7 9-10L19 4h10l-3 5q9 2 9 10v14q0 6-9 7l3 4H19l3-4q-9-1-9-7Z" fill="#fff6cf"/>
+      <path d="M20 9h8m-8 31h8" stroke="#d55c3d" stroke-width="3.5"/>
+      <path d="M13 18q10 2 22 0v14q-12 2-22 0Z" fill="#efa18c" stroke-width="1.4"/>
+      <ellipse cx="21" cy="25" rx="3" ry="3.7" fill="#ffedb0" stroke-width="1.3"/>
+      <ellipse cx="27" cy="27" rx="2.6" ry="3" fill="#ffefce" stroke-width="1.3"/>
+    </g>
+  </symbol>
+  <symbol id="sprouts" viewBox="0 0 48 48">
+    <g fill="none" stroke-width="5.3"><path d="M9 11Q4 25 21 26q11 0 6 15M23 9q-9 12-1 20t-5 12M36 13q8 10-8 15t7 12M29 17q3 11-7 18"/></g>
+    <g fill="none" stroke="#fff8d9" stroke-width="2.4"><path d="M9 11Q4 25 21 26q11 0 6 15M23 9q-9 12-1 20t-5 12M36 13q8 10-8 15t7 12M29 17q3 11-7 18"/></g>
+    <g fill="#ffce4b">
+      <ellipse cx="11" cy="12" rx="6.3" ry="4.5" transform="rotate(-32 11 12)"/>
+      <ellipse cx="24" cy="8" rx="6" ry="4.3" transform="rotate(-10 24 8)"/>
+      <ellipse cx="37" cy="13" rx="6" ry="4.4" transform="rotate(30 37 13)"/>
+      <ellipse cx="27" cy="18" rx="5.5" ry="4.7"/>
+    </g>
+    <path d="m15 27 17-3 1 6-17 3Z" fill="#78b96d"/>
+  </symbol>
+</defs>
+</svg>
+<div id="app">
+<header>
+  <svg class="awning" aria-hidden="true"><rect width="100%" height="100%" fill="url(#cloth)"/></svg>
+  <div class="identity">
+    <h1><span class="sr">장날</span>
+      <svg class="wordmark" aria-hidden="true" viewBox="0 0 145 76">
+        <g stroke="#184735" stroke-width="9.3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 12Q22 11 39 12M25 13Q23 28 7 34M23 23Q30 29 39 32M50 7 49 36M51 20 62 20"/>
+          <path d="M33 43C10 42 11 63 33 63C56 64 58 42 33 43Z"/>
+          <path d="M76 10Q75 20 76 27L102 26M114 7 114 31M115 18 126 17"/>
+          <path d="M80 39 114 39 114 49 81 50 81 61Q98 62 117 60" stroke-width="8"/>
+        </g>
+        <path d="M128 44q4-11 12-10-1 9-12 10m1 4q10-3 14 3-5 5-14-3" fill="#ee5738"/>
+        <path d="M32 73q36-6 71-2" stroke="#f1ac22" stroke-width="4" stroke-linecap="round" fill="none"/>
+      </svg>
+    </h1>
+    <svg class="friends" viewBox="0 0 186 96" aria-hidden="true">
+      <g fill="none" stroke-linecap="round" stroke-width="2.4" stroke="#d6ac5b">
+        <path d="M23 88h34m9 1h22m14 1h21m23 1h17"/>
+      </g>
+      <use href="#chick" x="76" y="0" width="104" height="96"/>
+      <g stroke="#344431" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="m42 55-21-35 7-3 10 12-5-22 7-1 11 37Z" fill="#75b966"/>
+        <path d="m44 53-10-26 7-2 9 13 1-22 6 1-2 36Z" fill="#469260"/>
+        <path d="m40 34 10-4 6 22-10 3Z" fill="#fff8ce"/>
+        <path d="M47 43Q47 7 69 14q17 3 12 31" fill="none" stroke-width="6"/>
+        <path d="M47 43Q47 7 69 14q17 3 12 31" fill="none" stroke="#ebb64c" stroke-width="2"/>
+        <path d="M56 50Q45 43 50 37Q55 30 65 35Q75 31 78 41Q79 47 72 51Z" fill="#f05c40"/>
+        <path d="M65 37q-5-6-10-5m10 5q0-9 6-10" stroke="#458848" stroke-width="3" fill="none"/>
+        <path d="M68 46q0-14 10-13 14-12 20 5 8 5-2 14Z" fill="#a5cd64"/>
+        <path d="M74 47q1-8 8-8 4-5 9-3m-6 11q-1-5 9-5" fill="none" stroke="#699d51"/>
+        <path d="M31 47 39 80Q69 86 94 79L102 47Z" fill="#efa940"/>
+        <path d="m42 52 5 26m6-25 3 26m9-27v27m12-27-2 27m13-28-4 27M37 61q31 4 59-1m-57 10q25 5 55 0" stroke="#ffdc80" stroke-width="4" fill="none"/>
+        <path d="M31 44q30 4 70 0 7 0 1 9-34 4-71 0-6-6 0-9Z" fill="#ffd66d"/>
+        <path d="M45 51q3 22 20 21t19-22" fill="none" stroke-width="3"/>
+        <circle cx="45" cy="51" r="2.8" fill="#faf0c1"/><circle cx="84" cy="51" r="2.8" fill="#faf0c1"/>
+        <path d="m9 43 9 3m-7-17 10 7m144-15 8-8m-3 15 11-2" stroke="#e25b38" stroke-width="3.8"/>
+      </g>
+    </svg>
+  </div>
+  <nav class="days" aria-label="장보기 선택">
+    <button class="day" data-day="0" aria-pressed="true">
+      <svg class="icon" aria-hidden="true"><use href="#stall"/></svg>
+      <span><strong>오늘 시장</strong><small>나 · 소라</small></span>
+    </button>
+    <button class="day" data-day="1" aria-pressed="false">
+      <svg class="icon" aria-hidden="true"><use href="#cart"/></svg>
+      <span><strong>내일 마트</strong><small>나 · 준</small></span>
+    </button>
+  </nav>
+</header>
+<main>
+  <section class="paper" id="paper" aria-label="오늘 시장 장보기">
+    <div class="stats">
+      <div id="counts"></div><span class="qty-label">수량</span><span class="who-label">담당</span>
+    </div>
+    <div id="groceries">
+      <p id="notice" class="recent" hidden></p>
+      <ul id="items"></ul>
+      <p class="empty" hidden><svg aria-hidden="true"><use href="#chick"/></svg>이날 장볼 품목이 없어요</p>
+    </div>
+    <svg class="torn" aria-hidden="true"><rect width="100%" height="8" fill="url(#teeth)"/></svg>
+  </section>
+</main>
+<footer class="dock"><button id="move" class="raised"></button></footer>
+</div>
+<dialog aria-labelledby="sheet-title"></dialog>
+<p class="sr" id="report" role="status" aria-atomic="true"></p>
+<script>
+'use strict';
+const trips = [
+  {name:'오늘 시장', guest:'소라', ids:[0,1,2,3,4,5]},
+  {name:'내일 마트', guest:'준', ids:[6,7,8]}
+];
+const food = [
+  ['애호박','2개','소라','squash'],
+  ['찌개용 두부','1모','나','stew'],
+  ['대파','1단','미정','leeks'],
+  ['부침용 두부','2모','소라','pan'],
+  ['배','4개','나','pear'],
+  ['들기름','1병','나','oil',true],
+  ['우유','1L','준','milk'],
+  ['순두부','2봉','나','soft'],
+  ['콩나물','1봉','미정','sprouts']
+].map(([name,qty,owner,picture,bought=false],id)=>({name,qty,owner,picture,bought,id}));
+const $ = selector=>document.querySelector(selector);
+const days = [...document.querySelectorAll('.day')];
+const list = $('#items'), paper = $('#paper'), scroller = $('#groceries');
+const sheet = $('dialog'), notice = $('#notice'), move = $('#move');
+const glyph = name=>'<svg class="icon" aria-hidden="true"><use href="#'+name+'"/></svg>';
+const picture = item=>'<svg class="art" viewBox="0 0 48 48" aria-hidden="true"><use href="#'+item.picture+'"/></svg>';
+const mark = '<span class="check">'+glyph('ok')+'</span>';
+const report = text=>$('#report').textContent = text;
+let day = 0;
+const scrollPositions = [0,0];
+const current = ()=>trips[day].ids.map(id=>food[id]);
+const pending = ()=>current().filter(item=>!item.bought);
+const destination = when=>trips[when].name+(when?'로':'으로');
+const owners = when=>['나',trips[when].guest,'미정'];
+const ownerOn = (item,when)=>owners(when).includes(item.owner)?item.owner:'미정';
+
+function updateStats(){
+  const count = trips[day].ids.length;
+  const left = pending().length;
+  $('#counts').innerHTML = '<span class="remaining">살 것 <b>'+left+'</b></span><i aria-hidden="true"></i><span>산 것 <b>'+(count-left)+'</b></span>';
+  $('.qty-label').hidden = $('.who-label').hidden = !count;
+  $('.empty').hidden = !!count;
+  const other = trips[1-day].name;
+  move.innerHTML = left ? glyph('calendar')+'<span>'+destination(1-day)+' 옮길 것 고르기</span>' :
+    '<span>'+other+' 보기</span>'+glyph('arrow');
+  if(left) move.setAttribute('aria-haspopup','dialog');
+  else move.removeAttribute('aria-haspopup');
+}
+
+function setOwnerLabel(button,item){
+  button.setAttribute('aria-label',item.name+' 담당 '+item.owner+', 담당 바꾸기');
+  button.dataset.person = item.owner;
+  button.innerHTML = '<span>'+item.owner+glyph('down')+'</span>';
+}
+
+function render(arrivals=[]){
+  const trip = trips[day];
+  const size = trip.ids.length;
+  $('#app').classList.toggle('full',size>=8);
+  paper.style.setProperty('--rows',Math.max(6,size));
+  paper.classList.toggle('fit',size>6 || (size===6 && arrivals.length>0));
+  paper.classList.toggle('with-news',arrivals.length>0);
+  days.forEach((button,i)=>button.setAttribute('aria-pressed',i===day));
+  paper.setAttribute('aria-label',trip.name+' 장보기');
+  notice.hidden = !arrivals.length;
+  notice.innerHTML = arrivals.length ? glyph('turn')+trips[1-day].name+'에서 '+arrivals.length+'개 옮겼어요' : '';
+  list.replaceChildren();
+  for(const item of current()){
+    const row = document.createElement('li');
+    row.className = 'row'+(arrivals.includes(item.id)?' arrived':'');
+    row.innerHTML = '<button class="buy" role="checkbox" aria-checked="'+item.bought+'" aria-label="'+
+      item.name+' '+item.qty+' 구입">'+mark+picture(item)+
+      '<span class="copy"><span class="name">'+item.name+'</span><span class="qty">'+item.qty+'</span></span></button>'+
+      '<button class="who" aria-haspopup="dialog"></button>';
+    const buy = row.querySelector('.buy'), who = row.querySelector('.who');
+    setOwnerLabel(who,item);
+    buy.onclick = ()=>{
+      item.bought = !item.bought;
+      buy.setAttribute('aria-checked',item.bought);
+      updateStats();
+      report(item.name+(item.bought?' 샀어요':' 다시 살 것에 넣었어요')+'. 살 것 '+pending().length+'개');
+    };
+    who.onclick = ()=>chooseOwner(item,who);
+    list.append(row);
+  }
+  updateStats();
+  scroller.scrollTop = arrivals.length ? 0 : scrollPositions[day];
+}
+
+function changeTrip(to,focusList=false){
+  if(to===day) return;
+  scrollPositions[day] = Math.max(0,scroller.scrollTop-notice.offsetHeight);
+  day = to;
+  render();
+  report(trips[day].name+', 살 것 '+pending().length+'개');
+  if(focusList) days[day].focus({preventScroll:true});
+}
+days.forEach((button,i)=>button.onclick = ()=>changeTrip(i));
+
+let opener = null;
+let lastClose = null;
+document.addEventListener('click',event=>{
+  if(!lastClose || event.detail===0) return;
+  const at = lastClose;
+  lastClose = null;
+  if(performance.now()-at.time<320 && Math.hypot(event.clientX-at.x,event.clientY-at.y)<13){
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+},true);
+
+function dismiss(event,restore=true){
+  if(event && event.detail>0) lastClose = {time:performance.now(),x:event.clientX,y:event.clientY};
+  sheet.close();
+  sheet.replaceChildren();
+  sheet.classList.remove('full');
+  if(restore && opener?.isConnected) opener.focus({preventScroll:true});
+  opener = null;
+}
+function showSheet(button){
+  opener = button;
+  sheet.querySelector('.cancel').onclick = event=>dismiss(event);
+  sheet.showModal();
+  sheet.scrollTop = 0;
+  $('#sheet-title').focus({preventScroll:true});
+}
+sheet.addEventListener('cancel',event=>{event.preventDefault();dismiss()});
+sheet.addEventListener('click',event=>{
+  const rect = sheet.getBoundingClientRect();
+  if(event.target===sheet && (event.clientY<rect.top || event.clientX<rect.left || event.clientX>rect.right)) dismiss(event);
+});
+
+function chooseOwner(item,button){
+  sheet.innerHTML = '<header class="sheet-head heading">'+picture(item)+
+    '<div><h2 id="sheet-title" tabindex="-1" autofocus>'+item.name+'<span class="qty">'+item.qty+'</span></h2>'+
+    '<p>'+trips[day].name+' · 담당 고르기</p></div></header><div class="choice-list"></div>'+
+    '<div class="actions"><button class="cancel">취소</button></div>';
+  for(const name of owners(day)){
+    const option = document.createElement('button');
+    option.className = 'person';
+    option.dataset.person = name;
+    option.setAttribute('aria-pressed',item.owner===name);
+    option.innerHTML = '<span class="dot"></span>'+name+(item.owner===name?glyph('ok'):'');
+    option.onclick = event=>{
+      item.owner = name;
+      setOwnerLabel(button,item);
+      dismiss(event);
+      report(item.name+' 담당 '+name);
+    };
+    $('.choice-list').append(option);
+  }
+  showSheet(button);
+}
+
+function chooseItems(){
+  const from = trips[day], to = trips[1-day];
+  const eligible = pending();
+  if(!eligible.length){changeTrip(1-day,true);return}
+  const hasChange = eligible.some(item=>ownerOn(item,1-day)!==item.owner);
+  const bought = from.ids.length - eligible.length;
+  const together = day?'나와 소라가 가요.':'나와 준이 가요.';
+  const remains = bought?' 산 것 '+bought+'개는 '+(day?'마트':'시장')+'에 남아요.':'';
+  const chosen = new Set();
+  sheet.classList.toggle('full',eligible.length>=8);
+  sheet.innerHTML = '<header class="sheet-head"><h2 id="sheet-title" tabindex="-1" autofocus>'+destination(1-day)+' 옮기기</h2>'+
+    '<p>'+together+remains+'</p></header>'+
+    '<div class="select-line"><button id="all"></button><span>담당</span></div>'+
+    '<div class="choice-list"></div><p role="status" id="impact"></p>'+
+    '<div class="actions"><button class="cancel">취소</button>'+
+    '<button class="raised" id="confirm" disabled></button></div>';
+  const confirm = $('#confirm'), all = $('#all'), impact = $('#impact');
+  const buttons = eligible.map(item=>{
+    const pick = document.createElement('button');
+    pick.className = 'pick';
+    pick.setAttribute('role','checkbox');
+    pick.innerHTML = '<span class="tickbox">'+glyph('ok')+'</span>'+
+      '<span class="pick-copy"><span>'+item.name+'</span><span class="qty">'+item.qty+'</span></span>'+
+      '<span class="effect"></span>';
+    pick.onclick = ()=>{
+      if(chosen.has(item.id)) chosen.delete(item.id);
+      else chosen.add(item.id);
+      refresh();
+    };
+    $('.choice-list').append(pick);
+    return pick;
+  });
+  function refresh(){
+    let changes = 0;
+    buttons.forEach((button,i)=>{
+      const item = eligible[i], selected = chosen.has(item.id);
+      const result = ownerOn(item,1-day);
+      const changed = selected && result!==item.owner;
+      if(changed) changes++;
+      const effect = button.querySelector('.effect');
+      effect.classList.toggle('changes',changed);
+      effect.innerHTML = changed ? item.owner+glyph('arrow')+'<b>'+result+'</b>' :
+        item.owner+(selected?' 유지':'');
+      const description = changed ? item.owner+'에서 미정으로 변경' : item.owner+(selected?' 유지':'');
+      button.setAttribute('aria-label',item.name+' '+item.qty+', 담당 '+description);
+      button.setAttribute('aria-checked',selected);
+    });
+    const full = chosen.size===eligible.length;
+    all.dataset.state = full?'all':chosen.size?'some':'none';
+    all.innerHTML = '<span class="bulk" aria-hidden="true">'+(full?glyph('ok'):'')+'</span>'+(full?'전체 해제':'전체 선택');
+    if(!chosen.size){
+      impact.textContent = hasChange ? (day?'준이':'소라가')+' 맡은 건 옮기면 미정이 돼요.' : '옮겨도 담당은 그대로예요.';
+    }else if(changes){
+      const unchanged = chosen.size-changes;
+      impact.innerHTML = '<span><strong>'+from.guest+' → 미정 '+changes+'개</strong>'+
+        (unchanged?' · 담당 유지 '+unchanged+'개':'')+'</span>';
+    }else{
+      impact.textContent = '고른 '+chosen.size+'개는 담당이 그대로예요.';
+    }
+    confirm.disabled = !chosen.size;
+    confirm.textContent = chosen.size+'개 옮기기';
+  }
+  all.onclick = ()=>{
+    if(chosen.size===eligible.length) chosen.clear();
+    else eligible.forEach(item=>chosen.add(item.id));
+    refresh();
+  };
+  confirm.onclick = event=>{
+    const moving = pending().filter(item=>chosen.has(item.id));
+    if(!moving.length || !sheet.open) return;
+    confirm.disabled = true;
+    const ids = moving.map(item=>item.id);
+    for(const item of moving) item.owner = ownerOn(item,1-day);
+    from.ids = from.ids.filter(id=>!ids.includes(id));
+    to.ids = [...ids,...to.ids];
+    dismiss(event,false);
+    scrollPositions.fill(0);
+    day = 1-day;
+    render(ids);
+    $('.buy').focus({preventScroll:true});
+    report(destination(day)+' '+ids.length+'개 옮겼어요. '+moving.map(item=>item.name+' 담당 '+item.owner).join(', '));
+  };
+  refresh();
+  showSheet(move);
+}
+move.onclick = chooseItems;
+render();
+</script>
+</body>
+</html>

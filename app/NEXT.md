@@ -1,23 +1,30 @@
 # 앱 디자인 연구 인수인계
 
-2026-12-30 07:07 UTC · `app/` · [일곱 번째 후보](draft/design-app-flows/SKILL.md) `746191d781f15c203ada5a0fb783f5918a70a2931c5f2ccbf90cb613b2b80bc5` 준비. 새 과제의 제작 전이다.
+2026-12-30 08:25 UTC · `app/` · [일곱 번째 후보](draft/design-app-flows/SKILL.md) `746191d781f15c203ada5a0fb783f5918a70a2931c5f2ccbf90cb613b2b80bc5`. [장날](runs/0013/result.md) `0013 closed / hold`. 두 번째 의뢰 `막간` 준비.
 
-[0011](runs/0011/result.md)과 [0012](runs/0012/result.md)는 여섯 번째 후보를 비교했고 모두 `closed / hold`다. 기준은 여전히 스킬 미사용이다. 옛 후보는 `runs/0012/frozen/draft`에 보존했다. 원격 반영은 관객 창 복구 `232e57c`와 햇조각 `1a351b0`까지 확인했다. 실사용자와 자동 호출은 미확인이다.
+[0011](runs/0011/result.md)과 [0012](runs/0012/result.md)는 여섯 번째 후보를 비교했고 모두 `closed / hold`다. 기준은 여전히 스킬 미사용이다. 옛 후보는 `runs/0012/frozen/draft`에 보존했다. 원격에서 관객 창 복구 `232e57c`, 햇조각 `1a351b0`, 새 후보와 두 의뢰 계획 `99b3833`까지 확인했다. 실사용자와 자동 호출은 미확인이다.
 
 ## 다음 실행
 
-루트 AGENTS.md, 담당 변경과 두 diff, [지시문 v2.25](App_Design_Workflow.txt)를 확인한다. 작업 디렉터리는 `app/`, 도구는 [환경 안내](research/README.md)를 따른다.
+루트 AGENTS.md, 담당 변경과 두 diff, [지시문 v2.26](App_Design_Workflow.txt)를 확인한다. 작업 디렉터리는 `app/`, 도구는 [환경 안내](research/README.md)를 따른다.
 
 ```bash
 python3 -B lab.py status
-python3 -B -m research.checkpoint
-python3 -B -m unittest tests.test_checkpoint tests.test_route_check
-cat research/iterations.md research/repeat.md
+python3 -B -m research.checkpoint --frozen 0013
+python3 -B -m research.archive 0013
+python3 -B -m unittest tests.test_checkpoint
+cat .local/plum-kite/request.md
 ```
 
-- [새 비교 계획](research/iterations.md#일곱-번째-후보). 고칠 때 앞선 화면을 기억해야만 알 수 있는 차이와, 확정한 쪽에서 실제로 확인할 수 있는 결과를 본다. 처음부터 고른 경우와 중단 후 복귀, 첫 관찰과 두 번째 안, 선호와 실제 실행을 분리한다. 스킬 자동 선택 환경은 없다. `quick_validate.py`, `python3 -B -m research.route_check`와 `bash research/env.sh node --test tests/inspect-web.test.mjs` 14개 통과.
-- 첫 과제는 아직 제작하지 않은 일상 목록이다. 이전 회차가 닫힌 상태에서 `brief/`와 `bench/`에 의뢰와 판단 규칙을 정리한다. 일곱 번째 후보로는 처음이므로 이전 동결본과 같은지 검사하지 않는다. `lab.py begin` 뒤에는 새 번호에 대해 동결본을 확인한다. 공식 두 조건 외에 옛 후보의 기여 대조 작업도 같은 절차로 분리한다. 후보를 고정한 뒤 따로 부탁한 두 번째 과제 `.local/plum-kite/request.md`는 첫 과제 제작을 마친 뒤 확인한다.
-- 독립 조사 자료는 `.local/{breeze-hazel,wheat-ash,bloom-pine,elm-melon,cloud-pea,cassia-loom,birch-oar}/notes.md`다. 앱과 근거를 구분하고 해당하는 내용만 검증해 반영한다. `.local/rejoin-30/`에서 끝낸 시각·조작 진단을 채택 근거로 섞지 않는다.
+- 막간은 아직 회차 미개시다. 먼저 `.local/wild-poem/notes.md` 원문과 단일 창에서의 익명 Qt 조작 검토를 확인한다. 두 주 일정의 예외를 직접 보는 새 의뢰로 일상과 끼어든 일, 첫 예측과 결과 확인을 사전에 분리한 뒤 의뢰를 교체한다. 후보는 두 회차 내내 고정한다.
+
+## 장날 완료
+
+- [장날](runs/0013/result.md) 6편 × 4환경 × 6경로 144개, 직접 짚은 예측 24점과 조작 24경로 140회 모두 재현. Python 196개와 브라우저 307개 통과. 완료된 마감·납품·검토는 다시 시작하지 않는다. `research/archive.py`로 지문을 확인할 수 있다.
+- 공식 11·22·12·21 순서로 확정 직전 예측은 모두 동률, 일상은 ?BBB, 첫인상은 ?AAA. 도착 뒤 배정은 모두 두 번. 이동을 처음부터 해 본 4명은 나중에 본 안을 골랐다. AI 34명의 서로 다른 역할을 [공개 전 기록](runs/0013/review.md)에 구분했다. [재현 자료](research/market.md)에는 동일 지점과 첫 버튼 안 근처에 다시 손을 대서 다른 품목이 바뀐 경우도 있다. 원본은 고치지 않는다.
+- `.local/market-desk/`에 제작·검토 배정표 `cast.json`, `readers.json`, `maker.template`, `full13-0`~`5`와 `jump/`, `points.json`, `layer.notes.md`를 남겼다. `.local/rejoin-30/`에는 `m13-{f,v,d,r,i}.md`, `coords.py`, `visits.py`, 검산 `vis13, near13, land13012, land13345, repeat13final, py13full, node13full`가 있다. 필요하면 [첫 답 고정](research/firstlook.md) 원격 `821dead`, 실제 순서 대조 `fd3b77b`를 참조한다.
+- [새 비교 계획](research/iterations.md#일곱-번째-후보). 장날 여섯 편 제작·납품·검증 기록 마감 뒤 07:57 UTC에 두 번째 독립 일정 의뢰 `.local/plum-kite/request.md`를 열었다. `막간`은 작업실 컴퓨터에서 두 주의 녹음 예외와 통화 약속을 다룬다. 한 과제에서 얻은 결과로 다음 제작 전 지침을 바꾸지 않는다.
+- 독립 조사 자료는 `.local/{breeze-hazel,wheat-ash,bloom-pine,elm-melon,cloud-pea,cassia-loom,birch-oar}/notes.md`다. [공개 근거](research/evidence.md) 32·33절 원격 `ac83d5f` 확인. 행과 그림 타일의 차이는 별도 `.local/orchard-log/notes.md` 조사와 원문 확인을 마쳤다. 별도 시안 `.local/dawn-study/plan.md`는 장날 제작자와 분리하며 채택에 쓰지 않는다. `.local/rejoin-30/`에서 끝낸 시각·조작 진단을 채택 근거로 섞지 않는다.
 
 ## 햇조각 완료
 

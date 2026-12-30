@@ -74,6 +74,14 @@
 
 후속 앱은 비교가 끝난 뒤 다시 다듬었다. 추가 제작 기회가 있었으므로 스킬의 효과를 판정할 때는 아래의 동결 원본만 쓴다.
 
+### [장날 · 여섯 작품 비교](runs/0013/result.md) · 모바일 웹
+
+| [평소 목록](runs/0013/before/out/02/index.html) | [고른 물건 중 부침용을 뺀 뒤](runs/0013/after/out/02/index.html) | [내일 도착한 세 줄](runs/0013/before/out/01/index.html) |
+| --- | --- | --- |
+| ![냄비와 부친 두부로 용도를 나눈 목록](runs/0013/before/views/02/01.png) | ![담당을 바꿀 애호박만 버튼 위에 적힌 안](runs/0013/after/views/02/02.png) | ![먼저 옮긴 세 줄이 한 묶음으로 보이는 안](runs/0013/before/views/01/03.png) |
+
+서로 다른 세 설계다. **찌개용 두부를 잘못 샀다고 표시한 뒤** 다시 누르고 부침용만 산 것으로 바꿔 본다. [어느 쪽을 다시 꺼내 쓸지](runs/0013/review.md)는 첫 장의 인상과 직접 고친 뒤에 갈렸다. [담당 창을 닫은 자리에 다시 손을 댄 결과](research/market.md)도 확인했다.
+
 ### [한 칸의 도시 · 첫 비교](runs/0012/result.md) · Qt Quick
 
 | [진행석에서 보이는 것](runs/0012/after/views/02/06.png) | [마이크가 넘어간 뒤의 무대](runs/0012/after/views/02/07.png) |
@@ -95,7 +103,7 @@
 - [공개 제품과 제작 과정](research/evidence.md)에서 iPhone 기본 앱의 맥락, Apple과 Microsoft의 공개 방법, 실제 이용자의 호평과 이견, 오픈소스 구현을 대조했다.
 - [정지 검토의 순서](research/order.md), [조작 결과를 미리 알려 주는 문제](research/firstlook.md), [어떤 일을 먼저 볼 때 결론이 달라지는지](research/priorities.md)를 따로 시험했다. 검토자는 한 안씩 보고 첫 기록을 남긴다. 직접 사용과 코드를 확인하는 사람도 분리한다. 여기 기록한 익명 비교는 AI 검토다.
 - [반복 제작](research/repeat.md)에서는 같은 의뢰의 상대를 바꾸거나 한 작품을 빼도 남는 장점을 찾는다.
-- 비교 원본과 검토, 선택 이유는 [0001 산책](runs/0001/result.md) · [0002 퀼트](runs/0002/result.md) · [0003 교정쇄](runs/0003/result.md) · [0004 사전](runs/0004/result.md) · [0005 그림책](runs/0005/result.md) · [0006 측정](runs/0006/result.md) · [0007 그림자극](runs/0007/result.md) · [0008 탁구](runs/0008/result.md) · [0009 그림책](runs/0009/result.md) · [0010 종이 오림](runs/0010/result.md) · [0011 손목토시](runs/0011/result.md) · [0012 건축 포럼](runs/0012/result.md)에서 살펴볼 수 있다.
+- 비교 원본과 검토, 선택 이유는 [0001 산책](runs/0001/result.md) · [0002 퀼트](runs/0002/result.md) · [0003 교정쇄](runs/0003/result.md) · [0004 사전](runs/0004/result.md) · [0005 그림책](runs/0005/result.md) · [0006 측정](runs/0006/result.md) · [0007 그림자극](runs/0007/result.md) · [0008 탁구](runs/0008/result.md) · [0009 그림책](runs/0009/result.md) · [0010 종이 오림](runs/0010/result.md) · [0011 손목토시](runs/0011/result.md) · [0012 건축 포럼](runs/0012/result.md) · [0013 장날](runs/0013/result.md)에서 살펴볼 수 있다.
 
 ## 검증을 다시 실행하기
 

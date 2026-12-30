@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff0c8">
+  <title>장날</title>
+  <style>
+:root {
+  --ink:#233726;
+  --pine:#1f5b3d;
+  --leaf:#32734d;
+  --peach:#fae6ce;
+  --sky:#fff0c8;
+  --paper:#fffdf5;
+  --faint:#f4f0e3;
+  --line:#e7e0ce;
+  --muted:#606b59;
+  --rust:#9c4018;
+  --edge:clamp(13px,4vw,20px);
+  --gap:clamp(7px,2.4vw,12px);
+  color:var(--ink);
+  background:#f4e6c2;
+  font-family:'Noto Sans CJK KR',sans-serif;
+  line-height:1.4;
+  letter-spacing:-.03em;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+*{box-sizing:border-box}
+h1,h2,h3,p,ul,li,body,figure{margin:0;padding:0}
+ul{list-style:none}
+svg{display:block;flex:none}
+button{
+  color:inherit;font:inherit;letter-spacing:inherit;background:none;cursor:pointer;
+  touch-action:manipulation;padding:0;border:0;border-radius:10px;min-height:44px;
+  overflow-wrap:anywhere;word-break:keep-all;
+}
+button:focus-visible{outline:3px solid #0b688c;outline-offset:-3px;z-index:1}
+button:disabled{cursor:default}
+body.by-touch button:focus-visible{outline:none}
+.buy:focus-visible,.pick:focus-visible,.choice:focus-visible,.commit button:focus-visible{outline-offset:1px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body{margin:auto;max-width:520px;min-height:100vh;min-height:100dvh;background:var(--paper);container-type:inline-size}
+body.tomorrow{--sky:#deefe9}
+.tomorrow .scarf{fill:#447da9}
+.art{background:var(--sky)}
+.art svg{width:100%}
+.walk{transform:translate(5px,6px) scale(.96)}
+.wordmark{transform:translate(24px,29px) rotate(-4deg)}
+.tabs{
+  position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:8px;
+  padding:0 var(--edge);background:#f4e6c2;margin-top:-4px;
+}
+.day{
+  flex:1 1 0;min-width:0;padding:10px 4px;display:flex;flex-direction:column;
+  align-items:center;gap:1px;background:#eadcb6;color:#635237;border-radius:16px 16px 0 0;
+}
+.day[aria-pressed=true]{background:var(--paper);color:var(--pine);box-shadow:0 5px 0 var(--pine) inset}
+.day b{font-weight:800;font-size:1.1875rem}
+.day small{font-size:.875rem;font-weight:500}
+.day[aria-pressed=false]:active{background:#ddca97}
+main{padding:0 var(--edge)}
+.subhead{
+  padding:14px 4px;display:flex;align-items:center;flex-wrap:wrap;gap:10px;
+  font-size:1rem;font-weight:700;border-bottom:2px solid #dcd8c3;min-height:55px;
+}
+.tally b{font-weight:800;padding-left:4px}
+.tally:first-child b{color:var(--rust)}
+.tally+.tally{color:var(--muted)}
+.tally+.tally:before{content:"";display:inline-block;vertical-align:middle;background:#d2cdbc;width:1px;height:.8em;margin-right:10px}
+.meter{display:flex;gap:4px;flex:1;max-width:38%;margin-left:auto}
+.meter i{flex:1;border-radius:10px;background:#e8e6d7;height:8px}
+.meter .done{background:var(--leaf)}
+.receipt{display:flex;align-items:center;color:var(--rust);font-size:.9rem;gap:7px;margin-left:auto}
+.receipt:before,.landed .name:before{content:"";width:8px;height:8px;border-radius:50%;background:#c95421;display:inline-block;flex:none}
+.row{display:flex;align-items:center;gap:clamp(11px,3.5vw,17px);padding:0 2px;border-bottom:1px solid var(--line)}
+.buy,.pick{
+  flex:1 1 auto;display:flex;gap:var(--gap);align-items:center;text-align:left;min-width:0;
+  min-height:clamp(66px,calc(11.6vh - 16px),88px);padding:8px 2px;
+}
+.buy,.owner{scroll-margin-top:94px;scroll-margin-bottom:12px}
+.check{
+  width:27px;height:27px;border-radius:50%;border:2px solid #738261;background:white;
+  display:flex;align-items:center;justify-content:center;flex:none;color:white;
+}
+.check svg{opacity:0}
+.food{
+  width:clamp(38px,11vw,49px);height:auto;stroke-linejoin:round;stroke-linecap:round;
+  stroke:#493c26;stroke-width:1.85;fill:none;
+}
+.copy{flex:1;min-width:0;display:flex;align-items:baseline;justify-content:space-between;gap:2px 6px;flex-wrap:wrap}
+.name{position:relative;font-size:1.24rem;font-weight:700;letter-spacing:-.045em}
+.qty{font-size:1.17rem;font-weight:700;color:var(--pine);white-space:nowrap}
+.owner{display:flex;align-items:center;justify-content:center;min-width:70px;min-height:48px;font-weight:700;font-size:.9375rem;flex:none}
+.owner span{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:24px;padding:8px 6px;min-width:100%}
+.mine span,.mine .face{color:#335631;background:#eaf1dd}
+.sora span,.sora .face{color:#884119;background:#fbe5cd}
+.jun span,.jun .face{color:#255274;background:#dfedf3}
+.unknown span,.unknown .face{color:#5c6150;background:var(--faint);border:1px dashed #999686}
+.paid .check,.picked .check{background:var(--leaf);border-color:var(--leaf)}
+.paid .check svg,.picked .check svg{opacity:1}
+.paid .food{opacity:.64}
+.paid .name{text-decoration:line-through;text-decoration-thickness:1.7px}
+.paid .qty,.paid .name{color:var(--muted)}
+.landed{background:#fff3da;box-shadow:var(--edge) 0 0 #fff3da,calc(-1 * var(--edge)) 0 0 #fff3da}
+.landed .name:before{position:absolute;top:-5px;left:-5px}
+.buy:active,.pick:active,.choice:active{background:#e9efdf}
+.owner:active span{filter:brightness(.93)}
+.shop-actions{padding:16px var(--edge) max(16px,env(safe-area-inset-bottom))}
+.move,.all-bought{
+  display:flex;align-items:center;justify-content:center;gap:9px;color:var(--pine);font-weight:700;
+  width:100%;padding:12px 10px;border-radius:15px;min-height:52px;
+}
+.move{border:1.5px solid var(--pine);background:var(--paper)}
+.move:active,.cancel:active{background:#e6efdc}
+.all-bought{background:#eef2d9}
+.empty{display:grid;justify-items:center;gap:15px;margin:12vh auto 4vh;text-align:center}
+.empty svg{width:80px;color:var(--leaf)}
+.empty h3{font-size:1.15rem}
+.empty p{margin-top:-8px;color:var(--muted)}
+dialog{
+  padding:0;background:var(--paper);color:var(--ink);margin:auto;
+  width:min(520px,100%);max-width:100%;max-height:100%;border:none;overscroll-behavior:contain;
+}
+dialog::backdrop{background:rgb(25 39 26 / .39)}
+html:has(dialog[open]){overflow:hidden}
+.sheet{
+  margin-bottom:0;border-radius:25px 25px 0 0;max-height:92dvh;
+  padding:20px var(--edge) max(20px,env(safe-area-inset-bottom));box-shadow:0 -5px 24px #26351b15;
+}
+.sheet-head{display:flex;align-items:center;gap:10px;padding:0 0 16px 2px}
+.sheet-head .food{width:50px}
+.sheet-head h2{flex:1;min-width:0;font-size:1.35rem}
+.sheet-head small{display:block;font-weight:500;font-size:.9375rem;color:var(--muted);margin-bottom:4px}
+.dismiss{display:grid;place-items:center;background:var(--faint);border-radius:50%;width:44px;flex:none}
+.choice{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);width:100%;padding:13px 10px;font-weight:700;font-size:1.15rem;border-radius:0}
+.face{border-radius:50%;width:38px;height:38px;display:grid;place-items:center;flex:none}
+.current{color:var(--pine);margin-left:auto;display:flex;align-items:center;gap:5px;font-size:.875rem}
+.route{
+  height:100vh;height:100dvh;max-height:100dvh;overflow:hidden;
+  grid-template-rows:auto minmax(0,1fr) auto;container-type:inline-size;
+}
+.route[open]{display:grid}
+.route::backdrop{background:var(--paper)}
+.itinerary{
+  position:relative;padding:20px var(--edge) 16px;background:var(--sky);
+  text-align:center;border-bottom:1px solid #e3dcc2;
+}
+.itinerary h2{font-size:1.35rem;line-height:1.3;color:var(--pine)}
+.journey{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:12px}
+.place{display:flex;flex-direction:column;gap:1px;font-size:1.125rem}
+.place:first-child{color:#555b44}
+.place:last-child{color:var(--pine)}
+.place small{font-size:.875rem}
+.journey>svg{width:76px;max-width:20vw;align-self:center}
+.pool{overflow-y:auto;overscroll-behavior:contain;scroll-padding-block:10px;padding:0 var(--edge)}
+.pool-header{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;border-bottom:2px solid #dcd8c3}
+.pool-header h3{font-size:.96rem}
+.pool-header small:before{content:"· "}
+.pool-header small{color:var(--muted);font-size:.88rem;font-weight:500;display:inline-block}
+.every{color:var(--pine);font-size:.95rem;font-weight:700;min-width:5em;padding:0 3px;text-decoration:underline;text-underline-offset:.2em}
+.eligible{border-bottom:1px solid var(--line);padding:0 2px}
+.pick{min-height:clamp(69px,10.6vh,91px);width:100%;gap:7px}
+.pick .food{width:clamp(34px,10vw,48px)}
+.pick .check{border-radius:8px;width:25px;height:25px}
+.pick .name{font-size:1.11rem}
+.pick .qty{font-size:1.03rem}
+.outcome{flex:none;display:flex;justify-content:flex-end;align-items:center;gap:3px;min-width:5.8em;font-size:.9rem;color:var(--muted);font-weight:500}
+.picked{background:#edf4de;box-shadow:var(--edge) 0 #edf4de,calc(-1 * var(--edge)) 0 #edf4de}
+.picked .outcome{color:var(--pine);font-weight:700}
+.picked .reset{color:var(--rust)}
+.plan{padding:10px var(--edge) max(16px,env(safe-area-inset-bottom));border-top:1px solid #dddaca;background:var(--paper);box-shadow:0 -3px 14px #4c4a2910}
+.impact{
+  display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;text-align:center;
+  font-size:.94rem;line-height:1.45;color:var(--pine);padding:4px 0 12px;
+}
+.impact strong{flex:none;display:flex;gap:5px;align-items:center;color:var(--rust);background:#fce6ce;padding:4px 8px;border-radius:8px;font-size:.9rem}
+.impact span,.impact b{font-weight:700;color:var(--ink)}
+.impact span{white-space:nowrap}
+.impact b{display:none}
+.impact em{font-style:normal}
+.impact.crowded span{display:none}
+.impact.crowded b{display:inline}
+.commit{display:grid;grid-template-columns:1fr 3fr;gap:10px}
+.commit button{min-height:54px;border-radius:14px;font-weight:700;padding:10px 6px}
+.cancel{border:1px solid #9da88b;color:var(--pine)}
+.send{background:var(--pine);color:white}
+.send:active:not(:disabled){background:#173e2a}
+.send:disabled{background:#e1e2d3;color:#646b5b}
+@container (width < 21.5em) {
+  .impact.multiple span{display:none}
+  .impact.multiple b{display:inline}
+}
+@container (width < 20em) {
+  .row .food,.pick .food{display:none}
+  .buy,.pick{padding-block:14px}
+  .meter{display:none}
+  .tabs{position:relative}
+  .outcome{min-width:5.6em}
+  .sheet-head .food{width:40px}
+  .impact{gap:6px;font-size:.88rem;min-height:calc(1.5em + 24px)}
+  .pool-header{flex-wrap:wrap;padding-top:10px}
+  .every{min-width:0}
+  .journey>svg{max-width:13vw}
+  .row .name,.pick .name{line-height:1.3}
+  .row .qty,.pick .qty{font-size:1rem}
+  .owner span{gap:2px}
+  .itinerary{padding-block:12px}
+}
+@container (width < 18em) {
+  .commit .send{min-height:calc(2.8em + 20px)}
+}
+@container (width < 16em) {
+  .subhead{min-height:calc(2em + 28px);gap:8px;flex-wrap:nowrap}
+  .tally{flex:none}
+  .receipt{font-size:.8rem;min-width:0;line-height:1.2;text-align:right;gap:4px}
+  .owner{min-width:max(70px,calc(2em + 31px))}
+  .pool-header small{display:block}
+  .pool-header small:before{display:none}
+  .copy{flex-direction:column}
+  .commit{grid-template-columns:minmax(3em,1fr) 3fr}
+  .itinerary h2{font-size:1.1rem}
+  .journey{margin-top:7px}
+  .place{font-size:1rem}
+  .pick{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px}
+  .pick .check{grid-row:span 2}
+  .pick .copy{flex-direction:row}
+  .outcome{min-width:0;justify-content:flex-start}
+  .impact{min-height:calc(2.9em + 16px)}
+  .impact em{display:none}
+  .impact span{white-space:normal}
+  .sheet-head .food{display:none}
+  .choice{gap:8px;padding-inline:3px}
+  .current{font-size:.8rem}
+}
+@media (max-height:550px) {
+  .route[open]{display:block;overflow-y:auto}
+  .pool{overflow:visible}
+  .tabs{position:relative}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .just-paid .check,.just-picked .check{animation:stamp .24s ease-out}
+  @keyframes stamp{0%{transform:scale(.8)}55%{transform:scale(1.17)}100%{transform:scale(1)}}
+  .sheet[open]{animation:rise .16s ease-out}
+  @keyframes rise{from{transform:translateY(10px);opacity:.7}}
+}
+  </style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;top:0;left:0">
+  <defs>
+    <g id="ground"><ellipse fill="#eee6cf" stroke="none" cx="24" cy="41" rx="17" ry="2.5"/></g>
+    <g id="squash">
+      <use href="#ground"/>
+      <path d="M7 36C1 26 15 22 25 10q3-4 9-2 8 4 5 10C35 28 15 48 7 36Z" fill="#80b24b"/>
+      <path d="M10 36q9-4 22-22l5 1C30 29 15 42 10 36Z" fill="#4a9248" stroke="none"/>
+      <path d="M10 31Q22 23 29 12" stroke="#c7df72" stroke-width="2.4"/>
+      <path d="M12 26l1-1m4 6 1-1m4-1 1-1m5-7 1-1" stroke="#477a37" stroke-width="1.3"/>
+      <path d="M31 9q4 0 6-5l4 3-3 5 1 3q-8-1-8-6Z" fill="#50813b"/>
+      <path d="M24 34q0-6 8-11c12-3 14 13 4 17-3 3-12 1-12-6Z" fill="#538c43"/>
+      <path d="M26 31c-6 10 6 15 11 5 4-8-5-14-11-5Z" fill="#fff1ae"/>
+      <path d="M29 36l.3-.7m4-.5.1-.8m-2-2.2.1-.4" stroke="#d8a84c" stroke-width="1.9"/>
+    </g>
+    <g id="stew">
+      <use href="#ground"/>
+      <path d="M4 27Q1 39 21 41q24 0 23-13" fill="#67a6a0"/>
+      <ellipse cx="24" cy="28" rx="20" ry="9.5" fill="#a9d6cc"/>
+      <path d="M8 16l14-7 18 5 1 15-15 6-17-4Z" fill="#fff5d9"/>
+      <path d="M26 35l-.5-14.5L40 14l1 15Z" fill="#e3cda9"/>
+      <path d="M8 16l17.5 4.5L40 14 22 9Z" fill="#fffef0"/>
+      <path d="M14 22l.5.2m5.4 4.7.5.1m-5 1.4l.5.2m4.1-13h.6m8-1h.6" stroke-width="2" stroke="#cfb887"/>
+      <path d="M5.5 34q13 9 32 3" stroke="#334535" stroke-width="1.5"/>
+    </g>
+    <g id="onion">
+      <use href="#ground"/>
+      <g transform="rotate(35 24 24)">
+        <path d="M18 30q-6-12-9-21-1-4 4-2l8 14-3-16q0-4 4-3l3 17 5-14q3-3 4 1l-6 23Z" fill="#4e9551"/>
+        <path d="M19 29 12 14 16 12l7 13-1-16 4-1 1 16 8-13 3 2-10 18Z" fill="#7fb447"/>
+        <path d="M17 25q2 9-1 16-1 3 4 3l3-2c1 3 6 3 6 0l1-17Z" fill="#fff4d2"/>
+        <path d="M22 26l-1 15m5-14v14" stroke-width="1.45"/>
+        <path d="M15 23q5 2 16 1l-1 5q-7 1-14-1Z" fill="#ef7645"/>
+        <path d="M19 45l-1 1m8-1v1" stroke-width="1.3"/>
+      </g>
+    </g>
+    <g id="fry">
+      <use href="#ground"/>
+      <path d="M4 27Q1 39 21 41q24 0 23-13" fill="#ea8759"/>
+      <ellipse cx="24" cy="28" rx="20" ry="10" fill="#ffbd8a"/>
+      <path d="M9 20l17 4 14-7v13l-14 5-17-4Z" fill="#fff3d7"/>
+      <path d="M26 35V24l14-7v13Z" fill="#e1cda4"/>
+      <path d="M9 20l15-7 16 4-14 7Z" fill="#ffffec"/>
+      <path d="M7 13l13-7 18 4 .5 11-13 5-18-4Z" fill="#ffefd3"/>
+      <path d="M25.5 26 25 17l13-7 .5 11Z" fill="#ddc399"/>
+      <path d="M7 13l13-7 18 4-13 7Z" fill="#fffef0"/>
+      <path d="M12 18h.6m7 2h.4m-.9 9h.4m-6-1.3h.2M22 11h.5m4-1h.2" stroke-width="2" stroke="#cfb887"/>
+    </g>
+    <g id="pear">
+      <use href="#ground"/>
+      <path d="M23 13C7 5 2 25 10 35q8 11 20 6c17-6 13-35-5-28Z" fill="#f5bf43"/>
+      <path d="M36 18c9 16-9 30-22 19 16 2 22-9 22-19Z" fill="#e9a53a" stroke="none"/>
+      <path d="M13 23q0-4 4-5" stroke="#fff099" stroke-width="3.3"/>
+      <path d="M20 15q3 3 7 0m-4 0q1-6 4-10" stroke-width="2.3"/>
+      <path d="M26 9q9-9 16-1-6 7-16 1Z" fill="#659e4a"/>
+      <path d="M18 29h.2m7 4h.3m5-5h.3m1.2-6h.3m-9 3h.2m-10 6h.4" stroke="#bc7425" stroke-width="2.1"/>
+    </g>
+    <g id="oil">
+      <use href="#ground"/>
+      <g transform="rotate(-8 24 24)">
+        <path d="M19 9h10v6q0 2 3 4 4 3 4 7v13c0 5-24 5-24 0V25q0-5 5-7l2-2Z" fill="#ae6126"/>
+        <path d="M18 6q1-2 12-1v5q-6 2-12 0Z" fill="#dc723c"/>
+        <path d="M19 13h10" stroke="#f4af3c" stroke-width="2"/>
+        <path d="M17 24q0-2 3-3M16 39l2 .3" stroke="#ffcf66" stroke-width="2.5"/>
+        <path d="M12 25q10 2 24 0v11q-10 2-24 0Z" fill="#fff0bf"/>
+        <path d="M24 28q-6 6 0 7 6-1 0-7Z" fill="#c6671d" stroke="none"/>
+      </g>
+    </g>
+    <g id="milk">
+      <use href="#ground"/>
+      <path d="M12 15l5-7V5h16v4l5 6v24l-8 3-18-2Z" fill="#fbfbef"/>
+      <path d="M12 15l6-7 15 .1-4 8Z" fill="#4e92c4"/>
+      <path d="m33 9 5 6-9 1Z" fill="#f3e6c2"/>
+      <path d="M29 16l9-1v24l-8 3Z" fill="#bad8df"/>
+      <path d="M12 32 29 34l9-2v7l-8 3-18-2Z" fill="#619bcc"/>
+      <path d="M20 19c-5 7-6 11 0 11 7 0 5-5 0-11" fill="#629dc5" stroke="none"/>
+    </g>
+    <g id="soft">
+      <use href="#ground"/>
+      <g transform="rotate(33 24 24)">
+        <path d="M21 7l-2-3 2-2 3 1 3-1 2 2-2 3c6 1 7 9 7 17 0 10-1 14-7 16l1 4-8 .1 1-4q-7-1-7-14 0-17 7-19Z" fill="#fff4d7"/>
+        <path d="M19 7h10M20 40h8"/>
+        <path d="M14 16q10 3 19 0l1 13q-10 4-20 0Z" fill="#60aa99"/>
+        <path d="M20 24q4-5 8 0m-10-9q0-2 2-3" stroke-width="2.6" stroke="#fff9df"/>
+      </g>
+    </g>
+    <g id="sprout">
+      <use href="#ground"/>
+      <path d="M10 34q-3-16 7-16 14 1 2 16-4 7 1 8m15-4q7-11 3-17t-12-2q-6 3 0 11 4 5 1 9m3-27q-9 1-9 9t-5 16M12 12q14-4 18 15t8 13" stroke-width="5.2"/>
+      <path d="M10 34q-3-16 7-16 14 1 2 16-4 7 1 8m15-4q7-11 3-17t-12-2q-6 3 0 11 4 5 1 9m3-27q-9 1-9 9t-5 16M12 12q14-4 18 15t8 13" stroke="#fff3c5" stroke-width="2"/>
+      <g fill="#ffca39"><ellipse cx="10" cy="13" rx="6" ry="4" transform="rotate(-40 10 13)"/><ellipse cx="33" cy="10" rx="6" ry="4" transform="rotate(-34 33 10)"/><ellipse cx="10" cy="34" rx="5.5" ry="4" transform="rotate(31 10 34)"/></g>
+    </g>
+  </defs>
+</svg>
+  <header>
+    <h1 class="art"><span class="sr">장날</span>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 104" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g class="hill">
+    <path fill="#fffbeb" d="M160 48c0-5 4-9 10-9 3-12 20-14 25 0 8-4 15 4 14 9zm151-24c2-5 7-7 11-6 1-9 14-11 19 0 5-3 10 1 11 6z"/>
+    <path fill="#eddb9d" d="M196 62c28-24 57-28 99 1 27-21 50-24 80-27v68H173z"/>
+    <path fill="#bbce80" d="M-1 65c39 14 54-3 91 14 67 11 107-39 165-10 46 13 71-10 106-10v47H-1z"/>
+    <path fill="#98b86c" d="M-1 69q29 3 61 14c45 10 56-16 102-13 48 4 72 23 131 10 29-3 43-16 68-15v40H-1z"/>
+    <g fill="#85a252"><path d="M0 86q4-14 11-5 1-12 11-7 3 1 5 7 8-6 12 5zm93 3q-1-5 6-5-2-8 5-7 4 0 5 6 7-7 10 4zm221-5q4-11 11-7c-2-14 9-20 14-4 7-6 12-5 14 3 6-5 13-4 12 2v13z"/></g>
+    <g stroke="#729450" stroke-width="1.7"><path d="M132 83l-1-3m5 3 2-4m65-7 2-4m-6 4-1-3m115 3 3-5m-7 5-1-4m40 14 3-4m-7 4-1-5"/></g>
+    <path fill="#e3d19b" d="M-1 96H360v10H-1z"/>
+    <path fill="#f4e6c2" d="M-1 85q53-2 101 1c77 4 152-10 261-3v21H-1z"/>
+    <path fill="#c7b881" d="M207 90q5-5 40-5c43-2 79-1 81 2 3 5-117 11-121 3Z"/>
+    <g stroke="#4c5d39" stroke-width="1.7"><path d="M157 24q5-2 7 3 0-5 5-6m10 2q4-2 6 2 1-4 4-4"/></g>
+    <g fill="#fff8e1"><path d="M143 75c-4-3 0-6 2-3 1-4 6-2 4 2 5 0 3 5-1 4-1 4-6 2-5-1-5 1-5-3 0-2ZM334 74c-5-3-1-6 2-3 2-5 6-2 5 2 5 0 3 4-1 4-1 4-6 2-5-1-5 1-5-3-1-2Z"/></g>
+    <g fill="#e58635"><circle cx="145.5" cy="75" r="1.6"/><circle cx="337" cy="74" r="1.6"/></g>
+  </g>
+  <g class="wordmark" transform="translate(23 32) rotate(-4 45 20)">
+    <title>장날</title>
+    <g stroke="#214c33" stroke-width="7.2">
+      <path d="M2 3 23 3M13 4C11 13 6 16 1 19M12 10Q15 14 23 17M33 1l-.8 19M34 11h6.5M32 32c0 12-24 13-24 .8 0-11 24-12 24-.8Z"/>
+      <path d="M51 2 51 15Q62 15 70 14M80 1l-.4 14M81 8h6M55 23l24-.4-.2 9H55l.4 9Q62 41 81 40"/>
+    </g>
+    <g transform="translate(101 4)" fill="#ec6634"><path d="M-8 2C-13-3-8-10-3-7-2-15 6-13 6-7 13-10 15-1 9 2 15 6 10 12 4 8 2 15-5 13-5 7-12 11-15 4-8 2Z"/><circle fill="#ffdc6a" cy=".5" r="3.8"/></g>
+  </g>
+  <g class="walk" stroke="#3b3a28" stroke-width="2.1">
+    <g transform="translate(258 3)">
+      <path d="M18 70q0 6-6 12l-8-3q-5 1-1 7c5 4 9 5 13 2l11-12M42 72l10 6 4-6c2-3 7 1 3 8-2 4-5 7-10 5l-15-5" fill="#f39a39"/>
+      <path d="M8 31C6 14 15 4 29 4 47 3 55 16 51 36c-2 11 7 18 13 12 3-2 6-5 7 0 2 10-7 26-26 30C27 82 2 76 4 57q1-9 8-17Z" fill="#fffcf0"/>
+      <path d="M61 53q3 0 6-4M22 67q12 7 25 1" stroke="#ecd9b2" stroke-width="3"/>
+      <path d="M18 28q-5-2-8-1-7 5-12 5c-5 2-1 7 7 7 7 0 11-2 15-6" fill="#ffa542"/>
+      <path d="M12 31l-.9.3" stroke-width="1.5"/>
+      <circle cx="23.5" cy="23" r="2.1" fill="#393625" stroke="none"/>
+      <ellipse cx="32" cy="30" rx="6" ry="3.6" fill="#f7b090" stroke="none"/>
+      <path d="M30 7c0-2 5-7 7-6 1 1 2 2 0 4 5-1 6 1 4 4" fill="#fffdf0"/>
+      <path d="M9 42q23 5 43-4l2 5q-10 7-29 10L5 59Z" class="scarf" fill="#e45c38"/>
+      <path d="M16 46 14 53m6-5-2 4" stroke="#ffedb3" stroke-width="1.8"/>
+      <path d="M51 40q6-9 18-5l-5 3 4 5q-8 2-15 0c6 3 7 9 5 13l-4-3-4 3q-3-5 1-16" class="scarf" fill="#ec6537"/>
+      <path d="M23 64q12-20 25-12" stroke="#4d432e" stroke-width="3"/>
+      <path d="M-40 50q9-38 25-26 6 4 10 18" stroke-width="4.5"/>
+      <path d="M-40 50q9-38 25-26 6 4 10 18" stroke="#e6a35e" stroke-width="1.6"/>
+      <g transform="rotate(-10 -20 60)">
+        <path d="M-30 61q-4-24-14-39l-2-9 6-2q9 21 14 31l-3-29 6-1 4 39-4 10Z" fill="#5b9b50"/>
+        <path d="M-50 22c-4-6 3-9 7-4l23 38-7 6Z" fill="#8dbe65"/>
+        <path d="M-36 39q-5-13-16-11l2 5c-8-2-13 5-10 9l8 9 11-4" fill="#519650"/>
+        <path d="M-25 41q-2-13 11-16l3 7q8-5 11 3l-6 14-15 3" fill="#438557"/>
+        <path d="M-52 50c2-15 12-16 17-10 8-4 19 2 15 14" fill="#ed643c"/>
+        <path d="M-35 42q0-6-6-7" stroke-width="2.5"/>
+        <path d="M-35 40q3-7 8-3-1 4-8 3" fill="#7aa840"/>
+        <path d="M-23 54q0-14 11-16 13 1 12 16Z" fill="#ffcb44"/>
+        <path d="M-13 39l3-6" stroke-width="2.7"/>
+        <path d="M-54 52l7 24c2 4 37 6 41 4l8-28Z" fill="#deb075"/>
+        <path d="M-48 69q10 7 42 5l2-16q-17 1-46-1Z" fill="#f7ca84" stroke="none"/>
+        <path d="M-47 62q17 3 40 3m-38 3q20 4 35 3m-31-12 3 14m6-13 2 14m7-15v17m8-16-1 15" stroke="#be803f" stroke-width="1.7"/>
+        <path d="M-53 48q31 3 57 1c5 0 4 6 0 7q-26 2-57-1-5-3 0-7Z" fill="#e3a553"/>
+      </g>
+      <path d="M-20 54C-7 27 6 51 19 56" stroke-width="4.6"/>
+      <path d="M-20 54C-7 27 6 51 19 56" stroke="#e5ad68" stroke-width="1.5"/>
+      <path d="M40 55q-2 12-22 11-11-3-4-10 2-3 9-1 7-9 16-6" fill="#fffbed"/>
+      <path d="M21 59q-6 0-6 5m12-3c-4 0-4 3-4 5" stroke-width="1.6"/>
+      <path d="M74 57l6-2m-7 10 9-1" stroke="#809452"/>
+    </g>
+  </g>
+</svg>
+    </h1>
+  </header>
+  <nav class="tabs" aria-label="장보는 날">
+    <button class="day" data-day="0" aria-pressed="true"><b>오늘 시장</b><small>나 · 소라</small></button>
+    <button class="day" data-day="1" aria-pressed="false"><b>내일 마트</b><small>나 · 준</small></button>
+  </nav>
+  <main>
+    <h2 class="subhead" id="counts"></h2>
+    <ul id="shopping" aria-label="오늘 시장 품목"></ul>
+    <section class="empty" hidden>
+      <svg viewBox="0 0 84 75" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+        <path d="M6 29h72L67 65q-2 5-8 5H24q-7 0-8-5Z" fill="#f8d686"/>
+        <path d="M33 10 18 29m33-19 15 19M25 42l4 15m13-15v15m17-15-4 15"/>
+        <rect x="3" y="26" width="78" height="10" rx="5" fill="#e7a951"/>
+        <path d="M5 15 2 11m77 4 3-5M42 7V2" stroke="#dd6433"/>
+      </svg>
+      <h3 id="empty-title"></h3>
+      <p>다른 날의 목록도 위에서 볼 수 있어요.</p>
+    </section>
+  </main>
+  <footer class="shop-actions">
+    <button class="move" aria-haspopup="dialog" aria-controls="transfer">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17l-5-5m6 15H4l5 5"/></svg>
+      <span></span>
+    </button>
+    <p class="all-bought" hidden>
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path transform="translate(12 12)" fill="#ed6839" d="M-8 2C-13-3-8-10-3-7-2-15 6-13 6-7 13-10 15-1 9 2 15 6 10 12 4 8 2 15-5 13-5 7-12 11-15 4-8 2Z"/><circle fill="#ffdc6a" cx="12" cy="12" r="4"/></svg>
+      다 샀어요!
+    </p>
+  </footer>
+  <div role="status" class="sr" id="status"></div>
+
+  <dialog class="sheet" id="assignment" aria-labelledby="who">
+    <div class="sheet-head">
+      <h2 id="who"></h2>
+      <button class="dismiss" aria-label="담당 선택 닫기">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
+      </button>
+    </div>
+    <div id="people"></div>
+  </dialog>
+
+  <dialog class="route" id="transfer" aria-labelledby="move-title">
+    <header class="itinerary">
+      <h2 id="move-title">옮길 품목 고르기</h2>
+      <div class="journey">
+        <div class="place" id="origin"></div>
+        <svg viewBox="0 0 78 42" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 28c7-1 9-13 17-10 6 2 9 7 15 6" stroke="#836a32" stroke-width="2.5" stroke-dasharray="2 5"/>
+          <path d="M41 23q11 0 12-9 0-8-7-8c-8 0-9 14 1 21q8 7 23-3m-9-4 10 3-4 9" stroke="#34704f" stroke-width="3"/>
+        </svg>
+        <div class="place" id="destination"></div>
+      </div>
+    </header>
+    <div class="pool">
+      <div class="pool-header">
+        <h3 id="availability"></h3>
+        <button class="every">모두 선택</button>
+      </div>
+      <ul id="eligible" aria-label="옮길 수 있는 품목"></ul>
+    </div>
+    <footer class="plan">
+      <div class="impact" role="status"></div>
+      <div class="commit">
+        <button class="cancel">취소</button>
+        <button class="send" disabled>옮기기</button>
+      </div>
+    </footer>
+  </dialog>
+
+  <script>
+'use strict';
+
+const pantry = {
+  squash: {name:'애호박', qty:'2개', owner:'소라'},
+  stew:   {name:'찌개용 두부', qty:'1모', owner:'나'},
+  onion:  {name:'대파', qty:'1단', owner:'미정'},
+  fry:    {name:'부침용 두부', qty:'2모', owner:'소라'},
+  pear:   {name:'배', qty:'4개', owner:'나'},
+  oil:    {name:'들기름', qty:'1병', owner:'나', paid:true},
+  milk:   {name:'우유', qty:'1L', owner:'준'},
+  soft:   {name:'순두부', qty:'2봉', owner:'나'},
+  sprout: {name:'콩나물', qty:'1봉', owner:'미정'}
+};
+const days = [
+  {place:'오늘 시장', partner:'소라', goods:['squash','stew','onion','fry','pear','oil']},
+  {place:'내일 마트', partner:'준', goods:['milk','soft','sprout']}
+];
+const colors = {'나':'mine','소라':'sora','준':'jun','미정':'unknown'};
+const $ = selector => document.querySelector(selector);
+const current = () => days[active];
+const other = () => days[1-active];
+const available = () => current().goods.filter(id => !pantry[id].paid);
+const people = day => ['나',day.partner,'미정'];
+const arrivingOwner = id => people(other()).includes(pantry[id].owner) ? pantry[id].owner : '미정';
+const newOwner = id => arrivingOwner(id) !== pantry[id].owner;
+const named = id => pantry[id].name + ' ' + pantry[id].qty;
+const say = message => { $('#status').textContent = message; };
+const shape = (path, size=20) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
+const tick = shape('M5 12l5 5 9-10',22);
+const arrow = shape('M3 12h17m-6-6 6 6-6 6',16);
+const box = `<span class="check">${tick}</span>`;
+const drawing = id => `<svg class="food" viewBox="0 0 48 48" aria-hidden="true"><use href="#${id}"/></svg>`;
+const product = id => `${drawing(id)}
+  <span class="copy"><span class="name">${pantry[id].name}</span><span class="qty">${pantry[id].qty}</span></span>`;
+const assignment = $('#assignment');
+const transfer = $('#transfer');
+let active = 0;
+let edited = null;
+let justMoved = new Set();
+const selection = new Set();
+
+// Keep programmatic focus for the next key without drawing a touch selection.
+document.addEventListener('pointerdown',event => {
+  document.body.classList.toggle('by-touch',event.pointerType === 'touch');
+},true);
+document.addEventListener('keydown',() => document.body.classList.remove('by-touch'),true);
+
+// Avoid sending a rapid second tap through to a different screen.
+let lastSwitch;
+function changingScreen(event) {
+  lastSwitch = event?.detail > 0 ? {x:event.clientX, y:event.clientY, time:performance.now()} : null;
+}
+document.addEventListener('click', event => {
+  if (!lastSwitch || !event.detail) return;
+  const {x,y,time} = lastSwitch;
+  if (performance.now()-time < 320 && Math.hypot(x-event.clientX,y-event.clientY)<12) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  } else {
+    lastSwitch = null;
+  }
+},true);
+
+function clearArrival() {
+  if (!justMoved.size) return;
+  document.querySelectorAll('.landed').forEach(row => row.classList.remove('landed'));
+  justMoved.clear();
+}
+
+function summary() {
+  const day = current();
+  const total = day.goods.length;
+  const left = available().length;
+  const paid = total-left;
+  const progress = Array.from({length:total},(_,index) => `<i class="${index < paid ? 'done' : ''}"></i>`).join('');
+  $('#counts').innerHTML = `<span class="sr">${day.place}</span>
+    <span class="tally">살 것 <b>${left}</b></span>
+    <span class="tally">산 것 <b>${paid}</b></span>` +
+    (justMoved.size ? `<span class="receipt">${justMoved.size}가지 옮김</span>` :
+      `<span class="meter" aria-hidden="true">${progress}</span>`);
+  $('.empty').hidden = total > 0;
+  $('#empty-title').textContent = day.place + '에 남은 품목이 없어요';
+  $('.move').hidden = !left;
+  $('.move span').textContent = other().place + '로 옮길 품목 고르기';
+  $('.all-bought').hidden = left > 0 || total === 0;
+}
+
+function markRow(id) {
+  const paid = Boolean(pantry[id].paid);
+  const row = $('#row-'+id);
+  row.classList.toggle('paid',paid);
+  const buy = row.querySelector('.buy');
+  buy.setAttribute('aria-checked',String(paid));
+  buy.setAttribute('aria-label',named(id) + (paid ? ', 살 것으로 되돌리기' : ', 샀다고 표시'));
+}
+
+function detailRow(id) {
+  const button = $('#row-'+id+' .owner');
+  const who = pantry[id].owner;
+  button.className = 'owner '+colors[who];
+  button.innerHTML = `<span>${who}${shape('M5 9l7 7 7-7',16)}</span>`;
+  button.setAttribute('aria-label',`${named(id)} 담당 ${who}, 담당 바꾸기`);
+}
+
+function displayTrip() {
+  const day = current();
+  document.body.classList.toggle('tomorrow',active === 1);
+  for (const tab of document.querySelectorAll('.day')) {
+    tab.setAttribute('aria-pressed',String(Number(tab.dataset.day) === active));
+  }
+  $('#shopping').setAttribute('aria-label',day.place+' 품목');
+  $('#shopping').innerHTML = day.goods.map(id => `
+    <li data-item="${id}" id="row-${id}" class="row${justMoved.has(id)?' landed':''}">
+      <button class="buy" role="checkbox">${box}${product(id)}</button>
+      <button class="owner" aria-haspopup="dialog" aria-controls="assignment"></button>
+    </li>`).join('');
+  day.goods.forEach(id => { markRow(id); detailRow(id); });
+  summary();
+}
+
+$('.tabs').addEventListener('click',event => {
+  const tab = event.target.closest('.day');
+  if (!tab) return;
+  const day = Number(tab.dataset.day);
+  if (active !== day) {
+    changingScreen(event);
+    active = day;
+    clearArrival();
+    displayTrip();
+    say(`${current().place}, 살 것 ${available().length}가지`);
+  }
+  window.scrollTo(0,0);
+});
+
+$('#shopping').addEventListener('click',event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const row = button.closest('.row');
+  const id = row.dataset.item;
+  if (button.classList.contains('owner')) {
+    openAssignment(id,event);
+    return;
+  }
+  clearArrival();
+  pantry[id].paid = !pantry[id].paid;
+  markRow(id);
+  row.classList.toggle('just-paid',pantry[id].paid);
+  summary();
+  say(named(id)+(pantry[id].paid ? ', 산 것으로 표시했어요.' : ', 살 것으로 되돌렸어요.') +
+    (available().length ? ` 살 것 ${available().length}가지.` : ' 다 샀어요!'));
+});
+
+function openAssignment(id,event) {
+  changingScreen(event);
+  edited = id;
+  $('.sheet-head .food')?.remove();
+  $('#who').insertAdjacentHTML('beforebegin',drawing(id));
+  $('#who').innerHTML = `<small>${current().place} · 담당 선택</small>${named(id)}`;
+  $('#people').innerHTML = people(current()).map(who => {
+    const chosen = who === pantry[id].owner;
+    const portrait = who === '미정' ? shape('M6 12h12') :
+      shape('M4 20c0-8 16-8 16 0M8 8a4 4 0 1 0 8 0 4 4 0 1 0-8 0',22);
+    return `<button class="choice ${colors[who]}" data-person="${who}" aria-pressed="${chosen}">
+      <span class="face">${portrait}</span>${who}
+      ${chosen ? `<b class="current">${tick}현재</b>` : ''}
+    </button>`;
+  }).join('');
+  assignment.showModal();
+  assignment.scrollTop = 0;
+  $('#people [aria-pressed="true"]').focus({preventScroll:true});
+}
+
+function closeAssignment(event) {
+  changingScreen(event);
+  edited = null;
+  assignment.close();
+}
+$('.dismiss').addEventListener('click',closeAssignment);
+assignment.addEventListener('cancel',event => {
+  event.preventDefault();
+  closeAssignment(event);
+});
+let outside = false;
+assignment.addEventListener('pointerdown',event => {
+  outside = event.clientY < assignment.getBoundingClientRect().top;
+});
+assignment.addEventListener('click',event => {
+  if (outside && event.target === assignment && event.clientY < assignment.getBoundingClientRect().top) {
+    closeAssignment(event);
+  }
+});
+$('#people').addEventListener('click',event => {
+  const button = event.target.closest('.choice');
+  if (!button || !edited) return;
+  const id = edited;
+  const person = button.dataset.person;
+  if (pantry[id].owner !== person) {
+    clearArrival();
+    pantry[id].owner = person;
+    detailRow(id);
+    summary();
+  }
+  closeAssignment(event);
+  say(`${named(id)}, 담당 ${person}.`);
+});
+
+function routeLabel(day) {
+  return `<b>${day.place}</b><small>나 · ${day.partner}</small>`;
+}
+function updateChoice(id) {
+  const row = $('#option-'+id);
+  const selected = selection.has(id);
+  const {owner} = pantry[id];
+  row.classList.toggle('picked',selected);
+  const button = row.querySelector('.pick');
+  const result = button.querySelector('.outcome');
+  button.setAttribute('aria-checked',String(selected));
+  result.classList.toggle('reset',selected && newOwner(id));
+  result.innerHTML = !selected ? owner :
+    newOwner(id) ? owner+arrow+arrivingOwner(id) : owner+' 유지';
+  const consequence = newOwner(id) ? owner+'에서 미정으로 변경' : owner+' 유지';
+  button.setAttribute('aria-label',`${named(id)}, 옮기면 담당 ${consequence}`);
+}
+function plan() {
+  const list = available();
+  const moving = list.filter(id => selection.has(id));
+  const changed = moving.filter(newOwner);
+  const count = moving.length;
+  $('.every').textContent = count === list.length ? '모두 해제' : '모두 선택';
+  $('.send').disabled = !count;
+  $('.send').textContent = `${other().place}로 ${count ? count+'가지 ' : ''}옮기기`;
+  const impact = $('.impact');
+  impact.classList.toggle('multiple',changed.length > 1);
+  impact.classList.toggle('crowded',changed.length > 2);
+  if (!count) {
+    impact.textContent = list.some(newOwner) ?
+      (current().partner === '소라' ? '소라가' : '준이')+' 맡은 것만 미정이 돼요' : '옮겨도 담당은 그대로예요';
+  } else if (!changed.length) {
+    impact.textContent = '담당은 모두 그대로예요';
+  } else {
+    const names = changed.map(id => pantry[id].name).join(' · ');
+    const kept = count - changed.length;
+    const rest = kept ? '<em> · '+kept+'가지 유지</em>' : ' 모두';
+    impact.innerHTML = `<strong>${current().partner}${arrow}미정</strong>
+      <span>${names}</span><b>${changed.length}가지${rest}</b>`;
+    impact.setAttribute('aria-label',`담당이 ${current().partner}에서 미정으로 바뀌는 품목, ${names}`);
+  }
+  if (!changed.length) impact.removeAttribute('aria-label');
+}
+$('.move').addEventListener('click',event => {
+  const list = available();
+  if (!list.length || transfer.open) return;
+  changingScreen(event);
+  selection.clear();
+  $('#origin').innerHTML = routeLabel(current());
+  $('#destination').innerHTML = routeLabel(other());
+  const paid = current().goods.length - list.length;
+  $('#availability').innerHTML = `살 것 ${list.length}가지` +
+    (paid ? ` <small>산 것 ${paid}가지 제외</small>` : '');
+  $('#eligible').innerHTML = list.map(id => `
+    <li class="eligible" id="option-${id}" data-item="${id}">
+      <button class="pick" role="checkbox">
+        ${box}${product(id)}<span class="outcome"></span>
+      </button>
+    </li>`).join('');
+  list.forEach(updateChoice);
+  plan();
+  transfer.showModal();
+  $('.pool').scrollTop = 0;
+  transfer.scrollTop = 0;
+  $('.pick').focus({preventScroll:true});
+});
+$('#eligible').addEventListener('click',event => {
+  const button = event.target.closest('.pick');
+  if (!button) return;
+  const start = button.getBoundingClientRect().top;
+  const row = button.closest('.eligible');
+  const id = row.dataset.item;
+  if (selection.has(id)) selection.delete(id);
+  else selection.add(id);
+  updateChoice(id);
+  row.classList.toggle('just-picked',selection.has(id));
+  plan();
+
+  // Keep the same product under the finger when the summary reflows.
+  const pool = $('.pool');
+  const bottom = pool.getBoundingClientRect().bottom;
+  const after = button.getBoundingClientRect();
+  pool.scrollTop += after.top - Math.min(start,bottom-after.height);
+});
+$('.every').addEventListener('click',() => {
+  const list = available();
+  const all = list.length === selection.size;
+  selection.clear();
+  if (!all) list.forEach(id => selection.add(id));
+  list.forEach(updateChoice);
+  plan();
+});
+function abandon(event) {
+  changingScreen(event);
+  selection.clear();
+  transfer.close();
+}
+$('.cancel').addEventListener('click',abandon);
+transfer.addEventListener('cancel',event => {
+  event.preventDefault();
+  abandon(event);
+});
+$('.send').addEventListener('click',event => {
+  if (!transfer.open) return;
+  const moved = available().filter(id => selection.has(id));
+  if (!moved.length) return;
+  const from = current();
+  const to = other();
+  const changed = moved.filter(newOwner);
+  changingScreen(event);
+  justMoved = new Set(moved);
+  for (const id of moved) pantry[id].owner = arrivingOwner(id);
+  from.goods = from.goods.filter(id => !justMoved.has(id));
+  to.goods = [...moved,...to.goods];
+  selection.clear();
+  transfer.close();
+  active = 1-active;
+  displayTrip();
+  $('.landed .buy').focus({preventScroll:true});
+  window.scrollTo(0,0);
+  const message = changed.length ?
+    changed.map(id => pantry[id].name).join(', ')+' 담당은 미정이에요.' : '담당은 그대로예요.';
+  say(`${to.place}로 ${moved.length}가지 옮겼어요. ${message}`);
+});
+
+displayTrip();
+  </script>
+</body>
+</html>
