@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-30 06:39 UTC. **web/ · 0006 종료 hold.** 제작 스킬 채택 전.
+2026-12-30 07:02 UTC. **web/ · 0006 종료 hold.** 제작 스킬 채택 전.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/dusk.test.mjs
 ```
 
-**재개 지점** [한 판만 더](research/surface/dusk.md)를 마치고 `work/surface/keepvisible`과 `work/surface/down-release/report.md`에서 지목한 320×360과 720×496의 포인터 경로를 새 사본으로 재현한다. `work/surface/tint-return/report.md`의 볕그림은 실제 기록 거절과 모의 실패를 나눠 검증한다. 0006 보류, 다음 비교 등록 전.
+**재개 지점** 볕그림 복귀 수리. `work/surface/main/tint/check-OTryIZ`의 원본 관찰, `check-rtAiZ4`의 첫 사본, `work/surface/{tint-return,limited-return,entry-scope}` 대조. WebKit 파일의 방문 식별값 변경과 양쪽 기록 거부 시 한계를 확인하고, 안내문이 받기를 밀어내지 않게 한다. 0006 보류, 다음 비교 등록 전.
 
 ## 결정과 근거
 
@@ -133,3 +133,5 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - `work/surface/main/kettle/keys-{PQMGYm,zrYR0L,4RBUaW,3REeKj}` 756시점의 조작 경고는 51→6→0→0. 그림이 창보다 큰 12시점은 중심만 확인한다. `work/surface/dusk-visit/report.md` 수정본 첫 읽기 뒤 내어쓰기 수정, `lines-5soL11`에서 두 줄 설명 9개 정렬. `swatch-afo4KL`의 네 지점으로 색판을 구분. 판화·금빛 소매·원판 47건 통과.
 - `work/surface/keepvisible/results`의 4종 × 3엔진 × 178개 위치를 독립 계산해 88·71·0·0건 확인. `down-release`의 방향키 경합, `tint-return`의 WebKit 연속 편집 손실, `change-booking`, `public-compare`, `comparison-practice` 새 보고서 수령.
 - [한 판만 더](research/surface/dusk.md) 최종 시안 `work/dusk-BIlifh`에서 크기 810건, 판 전환·줄 복귀 144건, 키 756시점 확인. 세로쓰기 제목 내부 경고 40건 기록. `work/dusk-titles-qRgQPU`는 제목 주변까지 남긴 24장, 레이아웃 810건 대조 일치. `work/surface/main/fen/trace-dxuJF8`에서 제본 실습실 원안과 사본 독립 재현 중.
+- bcb6071 원격 확인. `work/surface/main/fen/trace-dxuJF8`에서 제본 y2와 첫 사본 1,068건의 대상·창·판정이 선행 관찰과 행별로 일치했다. 초점 가림은 88/534에서 0으로 줄었으나 `hands-Ue9n0U`에서 첫 사본의 클릭 20건이 빠졌다. `fen1`에서 이전 보정 취소와 배치 전환 지연을 적용한 뒤 `hands-SpFDXl` 99건과 `trace-vwoEDc` 534건, 마지막 품목 기준 `trace-m4YzZT` 18건을 확인했다. 창 크기에 따른 미세 이동과 누른 대상 소실을 분리한다.
+- [제본표 수리](research/continuity/press/README.md) 최종 사본 둘 각각 초점 534건, 읽기 18건, 누르기 99건과 실제 TXT 36건 통과. Chromium·Firefox·WebKit 자료는 `work/press-n3J4fo`, `work/press-dJYPTv`, `work/press-lJRjrq`. `tests/press.test.mjs` 외 2파일의 13건도 통과했다. 초기 배치와 독립 첫 사용은 `work/surface/{inline-read,paper-reader,atlas-observer}`에 있다. 조건을 고른 직후와 마지막 배정까지 읽은 뒤 받기를 구분한다.

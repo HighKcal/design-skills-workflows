@@ -1,0 +1,9 @@
+html { scroll-padding-bottom: 10px; }
+body { padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }
+main { grid-template-areas: "title" "options" "export" "plan"; }
+.export {
+  position: static;
+  margin-top: 20px;
+  padding: 13px 0 0;
+  box-shadow: none;
+}

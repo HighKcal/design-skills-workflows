@@ -14,6 +14,8 @@ python3 lab.py status
 
 ## 선택과 결과를 대조할 때
 
+[제본표를 읽고 손을 뗄 때](continuity/press/README.md)는 키로 옮긴 뒤 읽기, 포인터로 누른 뒤 놓기와 취소, 마지막 배정과 TXT를 구분한다. `./with-env node research/continuity/press/build.mjs`로 원본과 수리 사본을 함께 연습할 수 있다.
+
 [한 판만 더](surface/dusk.md)는 [그림 먼저](surface/dusk/index.html)와 [글 먼저](surface/dusk/story.html)로 읽을 수 있다. 주전자의 ‘흰 틈’을 열고 첫 장과 맞춘 장을 대조한다. 판을 바꾸고 창을 돌려도 그 자리가 보이는지, 닫으면 단어가 돌아오는지 확인한다.
 
 [금빛 소매 표지](surface/fins/index.html)에서 고리 아래를 눌러 아래꼬리와 물결을 번갈아 파랗게 칠해 본다. [주석과 그림을 오가는 웹 사례](surface/margins.md), [도안에 따라 달라진 색과 크기](surface/refraction.md), [네 장면과 표지의 검증](surface/fins.md)을 구분했다.
