@@ -246,3 +246,55 @@ class ReadingTests(TestCase):
                     self.assertNotIn(marker, prompt)
             with self.assertRaisesRegex(ValueError, "함께"):
                 prepare("0001", root, edit=True, action=(2, 4))
+
+    def test_point_visits_single_screens_then_revisits_after_commitment(self):
+        from tools.prepare_reading import EARLY, PREDICT
+
+        def script(sides, voice):
+            return steps(Path("runs/0039"), "Intro", "task!", dict(A="FilmA", B="FilmB"), sides,
+                         lines={"A": "voiceA", "B": "voiceB"} if voice else None,
+                         later="new task!", action=(2, 4), point="point!",
+                         parts={s: [s + str(n) for n in (12, 34, 5, 6)] for s in "AB"})
+
+        for first, second in ("AB", "BA"):
+            for voice in (False, True):
+                solo = script(first, voice)
+                self.assertIn(PREDICT, solo[0])
+                self.assertIn(first + "5", solo[2])
+                self.assertNotIn(first + "6", "".join(solo[:3]))
+                self.assertIn(EARLY, solo[3])
+                self.assertIn(first + "6", solo[3])
+                self.assertIn("new task!", solo[-2])
+                self.assertNotIn("point!", "".join(solo[:-1]))
+                self.assertIn("point!", solo[-1])
+                self.assertNotIn(second + "6", "".join(solo))
+                pair = script(first + second, voice)
+                self.assertIn("Film" + first, pair[0])
+                self.assertIn("Film" + second, pair[3])
+                self.assertIn("가장 독창적인", pair[6])
+                self.assertNotIn("point!", "".join(pair[:-3]))
+                self.assertIn("request.md", pair[-1])
+                if voice:
+                    self.assertIn("voice" + first, pair[-4])
+                    self.assertIn("voice" + second, pair[-4])
+                for phase, side in zip(pair[-3:-1], (first, second)):
+                    for part in ("point!", side + "5", side + "6"):
+                        self.assertIn(part, phase)
+
+    def test_point_needs_two_final_pages_and_an_action(self):
+        from tools.prepare_reading import prepare
+
+        with self.assertRaisesRegex(ValueError, "동작"):
+            prepare("0010", None, point=True)
+        with TemporaryDirectory(dir=Path.cwd()) as directory, patch("tools.prepare_reading.order") as seq:
+            root = Path(directory)
+            (root / "views").mkdir()
+            seq.return_value = [dict(slide=i, hidden=False) for i in range(1, 7)]
+            for i in range(1, 7):
+                (root / f"views/{i:04d}.png").write_bytes(b"fixture")
+            for cuts in ((2, 3), (2, 5)):
+                with self.assertRaisesRegex(ValueError, "두 장"):
+                    view_range(root, action=cuts, point=True)
+            pages = view_range(root, action=(2, 4), point=True)
+            self.assertEqual([Path(x).name for x in pages],
+                             ["0001.png~0002.png", "0003.png~0004.png", "0005.png", "0006.png"])

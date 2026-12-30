@@ -32,7 +32,9 @@ ROLES = {"elm": "A", "ash": "B", "lime": "AB", "oak": "BA"}
 
 
 def steps(root, opening, questions, views, sides, lines=None, *, turn=None, parts=None,
-          later=None, original=None, action=None):
+          later=None, original=None, action=None, point=None):
+    if point is not None and action is None:
+        raise ValueError("다시 짚는 질문은 동작 관람 뒤에만 받습니다.")
     """Build a script without reading the version assignment or the grading key."""
     if action is not None and (original is not None or turn is not None):
         raise ValueError("동작 관람과 편집 또는 전환 관람을 함께 쓸 수 없습니다.")
@@ -41,10 +43,17 @@ def steps(root, opening, questions, views, sides, lines=None, *, turn=None, part
     out = []
     for index, side in enumerate(sides):
         if action is not None and len(sides) == 1:
-            intro, demo, rest = parts[side]
+            intro, demo, *end = parts[side]
             out.append(f"{side}의 {intro}만 차례로 한 장씩 봅니다. 여기에서 멈춥니다. {PREDICT}")
             out.append(f"이제 {demo}만 차례로 한 장씩 봅니다. 여기에서 멈춥니다. {OBSERVE}")
-            out.append(f"이제 {rest}만 차례로 끝까지 한 장씩 봅니다. {EARLY}")
+            if point is None:
+                rest, = end
+                out.append(f"이제 {rest}만 차례로 끝까지 한 장씩 봅니다. {EARLY}")
+            else:
+                beat, last = end
+                out.append(f"이제 {beat}만 보고 멈춥니다. 직전과 달라진 점과 남아 있는 것이 "
+                           "무엇인가요? 그림에서 본 것과 그 밖의 단서를 나눠 주세요.")
+                out.append(f"이제 {last}만 봅니다. {EARLY}")
         elif turn is not None and len(sides) == 1:
             first, rest = parts[side]
             out.append(f"{side}의 {first}만 차례로 한 장씩 봅니다. 여기에서 멈춥니다. "
@@ -91,11 +100,19 @@ def steps(root, opening, questions, views, sides, lines=None, *, turn=None, part
             out.append("먼저 좋아한 대목에서 원래도 있던 부분, 두 편이 똑같이 고친 곳, 각 편에서만 바뀐 곳을 "
                        "나눠 적으세요. 무엇을 더 잘할 수 있고 무엇은 잃었나요? 앞에서 본 세 편을 다시 열어 "
                        "확인해도 됩니다. 다시 본 장과 새로 알아낸 점을 구별하고 앞의 답은 고치지 마세요.")
+    if point is not None:
+        for side in sides:
+            beat, last = parts[side][-2:]
+            out.append(f"앞의 답은 그대로 둡니다. {side}의 {beat}와 {last}만 한 장씩 다시 봅니다. "
+                       f"각 화면에서 직접 짚을 수 있는지, 다른 장을 기억하거나 말로 보태야 하는지 나눠 주세요.\n\n{point}")
+    if len(sides) > 1:
         out.append(f"이제 {root}/frozen/brief/request.md를 읽고 판단이 바뀌면 별도로 덧붙이세요.")
     return out
 
 
-def view_range(folder, *, turn=None, action=None):
+def view_range(folder, *, turn=None, action=None, point=False):
+    if point and action is None:
+        raise ValueError("다시 짚는 질문은 동작 관람 뒤에만 받습니다.")
     seq = order(local(folder / "out/deck.pptx"))
     if any(s["hidden"] for s in seq):
         raise ValueError("숨김 장이 있는 자료는 순서를 별도 검토하세요.")
@@ -110,7 +127,12 @@ def view_range(folder, *, turn=None, action=None):
         if turn is not None or len(action) != 2 or not 1 <= action[0] < action[1] < len(frames):
             raise ValueError("동작 예상·관찰·마무리 세 구간이 각각 필요합니다.")
         first, second = action
-        return span(frames[:first]), span(frames[first:second]), span(frames[second:])
+        end = frames[second:]
+        if point:
+            if len(end) != 2:
+                raise ValueError("다시 짚을 마지막 두 장이 필요합니다.")
+            return span(frames[:first]), span(frames[first:second]), *map(str, end)
+        return span(frames[:first]), span(frames[first:second]), span(end)
     if turn is None:
         return span(frames)
     if not 2 <= turn < len(frames):
@@ -118,7 +140,9 @@ def view_range(folder, *, turn=None, action=None):
     return span(frames[:turn]), span(frames[turn:])
 
 
-def prepare(number, folder, talk=False, turn=None, *, edit=False, action=None):
+def prepare(number, folder, talk=False, turn=None, *, edit=False, action=None, point=False):
+    if point and action is None:
+        raise ValueError("다시 짚는 질문은 동작 관람 뒤에만 받습니다.")
     if action is not None and (edit or turn is not None):
         raise ValueError("동작 관람과 편집 또는 전환 관람을 함께 쓸 수 없습니다.")
     if not re.fullmatch(r"[0-9]{4}", number):
@@ -142,7 +166,7 @@ def prepare(number, folder, talk=False, turn=None, *, edit=False, action=None):
     views = {s: view_range(root / "pair" / s) for s in "AB"}
     parts = None
     if turn is not None or action is not None:
-        parts = {s: view_range(root / "pair" / s, turn=turn, action=action) for s in "AB"}
+        parts = {s: view_range(root / "pair" / s, turn=turn, action=action, point=point) for s in "AB"}
     later = source("later.txt") if (base / "later.txt").is_file() else None
     original = None
     if edit:
@@ -153,8 +177,9 @@ def prepare(number, folder, talk=False, turn=None, *, edit=False, action=None):
         original = (view_range(original_dir), source("source.txt") if talk else None)
     dest = local(base / "steps").relative_to(Path.cwd())
     roles = {**ROLES, "yew": "A", "fir": "B"} if action is not None else ROLES
+    followup = source("point.txt") if point else None
     routes = {reader: steps(root, context, questions, views, sides, voices,
-                            turn=turn, parts=parts, later=later, original=original, action=action)
+                            turn=turn, parts=parts, later=later, original=original, action=action, point=followup)
               for reader, sides in roles.items()}
     dest.mkdir()
     for reader, sides in roles.items():
@@ -185,5 +210,6 @@ if __name__ == "__main__":
     parser.add_argument("--edit", action="store_true", help="두 편을 다 본 비교자에게만 원본도 제공")
     parser.add_argument("--action", nargs=2, type=int, metavar=("PREDICT", "OBSERVE"),
                         help="단독 독자만 예상 직후와 관찰 직후 멈출 두 장 번호")
+    parser.add_argument("--point", action="store_true", help="끝 두 장을 나눠 보고 선택 뒤 point.txt로 다시 확인")
     opts = parser.parse_args()
-    prepare(opts.number, opts.folder, opts.talk, opts.turn, edit=opts.edit, action=opts.action)
+    prepare(opts.number, opts.folder, opts.talk, opts.turn, edit=opts.edit, action=opts.action, point=opts.point)
