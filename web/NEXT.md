@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-30 09:41 UTC. **web/ · 0007 reviewing.** 8개 원본·64장 준비, 기존 짝 유지.
+2026-12-30 10:24 UTC. **web/ · 0007 reviewing.** 익명 검토 88행과 양방향 결론 고정, 공개 직전.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/change-plan.test.mjs tests/change-passage.test.mjs
 ```
 
-**재개 지점** 0007 reviewing. `D=work/seven/packets-ct3Ovc`로 두고 `./with-env python3 lab.py status`와 `cat "$D/dispatch.tsv"` 먼저 확인. sent는 배부, signed는 완료 통지 후 원문 보존, `$D/grades.json`은 판단. 재배부·재촬영·pair·미신고 답 열람 금지. u16·s32 모두 끝나야 v 시작. 별도 촬영실 모델 검증 완료.
+**재개 지점** `./with-env python3 lab.py status`와 `./with-env python3 runs/0007/checks/ledger.py`를 먼저 실행한다. `D=work/seven/packets-ct3Ovc`의 dispatch는 84건 모두 서명됐고 검토표는 `D/observations-checked.tsv`와 같다. 다시 배부·촬영·pair 금지. 0007 reviewing이면 `runs/0007/review.md`와 원표 고정·커밋 후 `./with-env python3 lab.py reveal` 한 번만. 이미 revealed면 기존 검토를 유지하고 판정 단계부터 진행.
 
 ## 결정과 근거
 
@@ -175,3 +175,10 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - ada1678 원격 확인. 09:32~09:33 UTC부터 `seven_u01`~`seven_u03` 단독 사용 배부. [검토 절차](runs/0007/checks/README.md). 개별 배부·복제·재생 위치는 아래 로컬 목록에 즉시 남긴다.
 - 별도 [한국·일본 촬영실 조사](research/specimens/studios.md) 원문 14곳 확인. 사진과 같은 자연광·집기·구도가 가능할지 물은 경우와 방문 후기 구분. 1600px 작업 이미지 두 장을 확인하고 세 번째를 렌더 중이다.
 - 37a3fe2 원격 확인. 세 [세트 원본과 재생성 방법](research/specimens/model.md) 준비. `work/spaces/final01`에서 1,600×1,152 WebP 세 장(541,800바이트)을 확인해 복사, 메타데이터·출력 거부 6건과 세 엔진 직접 파일 디코딩 9건 확인. 0007 u01~u12 원문 보존 후 대조, u13~15 배부.
+- aa70426 원격 확인. u 16자리 전부 완료. 원본 화면과 답, 방문 순서와 실제 TXT 32개를 대조. 모두 목표 달성. 첫 답에서 x는 8건 모두 뜸부기, y는 8건 모두 Salt Steps를 짚었다. 선택 표시·색·그림 중 원인은 분해할 수 없다. s 인계 검토 진행 중.
+- 단독 사용과 인계 48건 완료. 최초 PNG 43장 바이트 일치, y2의 5장은 각각 최대 1~2단계 색 차이, 정보와 실제 조작을 대조했다. 인계 32건 모두 두 답 충족. s25와 s13·17·18·29·30의 해석 독립 대조는 `D/record-scope.json`에 보존. v01부터 좌우와 문항 순서 교차 중.
+- 80건 응답·장면·근거 대조와 조건 순서 복원 완료. `D/grades.json`은 `D/record-graded80.json`으로 보존. 시각 표현 다섯 곳 별도 대조 `D/record-phrasing.json`. 검토 초안 `work/surface/main/review7-draft.md`에는 관찰·답변 정리만 작성. 독립 기술 검토 tx1·ty1·tx2 배부, 다음 ty2는 새 대화에서 A→B 순으로 한 번만 배부한다.
+- ty2도 배부. tx1·ty1·tx2 원문 보존 완료, ty2 통지 대기 중. `runs/0007/checks/mark.mjs`로 익명 8개 방향키와 Tab·초점 해제 화면 대조. `work/seven/mark-15Xs5I`의 96경로 중 93건 완료, Firefox 종료로 y2 B 3건만 별도 시도. WebKit에서 y1·y2 A는 같은 선택에서 초점이 두 묶음에 있어도 같은 그림이었다.
+- `mark-cVMfc3`에서 중단 3경로만 완료. `work/seven/probes-iDWmHw`에서 초점 포함 240장과 초점 해제 96장 대조. 같은 스크롤에서 WebKit 28장은 차이가 없고 16장은 :focus-visible에 잡히지 않아도 별도 표시. 길게 누른 Enter 입력 한 번의 반복 뒤 파일 도착 여부를 `work/seven/hold-1oIE2H`, `hold-7E1O7s`, `hold-xHKYYp`에서 검사 중. tx1·tx2·ty1·ty2의 판정은 합친 뒤 한 번만 쓴다.
+- ty2까지 독립 보고 4건 도착·보존. 88행 답·판독 원문 재조립 완료. `D/grades88-checked.json`과 `D/observations-checked.tsv`는 ty2A 기술 근거 한 문장만 명확히 했다. 원본과 대조 시 답·판정은 동일. `work/seven/probes-GYPlUb` 576경로 확인, 500~526ms 사이 반복 Enter 뒤 x1A 16개, x2A 24개 수신. 키를 반복하지 않은 대조와 반복 Space 0개. 별도 320 진단 `work/seven/narrow-dVXeTr` 12경로. `runs/0007/checks/` Node 22건, 원표 검산 7건, 동결 규칙 18건 통과.
+- [원표](runs/0007/observations.tsv) 88행을 [검토문](runs/0007/review.md)과 별도로 재검산. 56개 기술 칸, 두 장면 16칸, 질문 순서, 세 좁은 해석과 두 방향 결과 일치. v12·16도 유사 표현 별도 대조. 두 방향 모두 keep. 전부 AI 검토다.
