@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-30 10:49 UTC. **web/ · 0007 closed, keep.** 제작 지침 미채택. 14과제 갤러리 확인. 촬영실 선택 예비 실험 진행 중.
+2026-12-30 10:55 UTC. **web/ · 0007 closed, keep.** 제작 지침 미채택. 촬영실의 구현과 조작 검증 완료. 다른 문서 방문 뒤의 복귀를 추가 점검 중.
 
 ## 다시 시작할 때
 
@@ -21,7 +21,7 @@ python3 lab.py status
 ./with-env node --test tests/change-plan.test.mjs tests/change-passage.test.mjs
 ```
 
-**재개 지점** `./with-env python3 lab.py status`와 `./with-env python3 -m research.history` 확인. `tests/rooms-view.test.mjs`의 가로 화면과 확대 직전 대기를 고쳐 `./with-env node --test tests/rooms-{view,plan,late}.test.mjs`로 검증한다. `research/specimens/protocol.md`를 확정한 뒤 예비 방문 8건 배부. 0007은 닫힌 상태를 유지한다.
+**재개 지점** `./with-env python3 lab.py status`와 `./with-env python3 -m research.history` 확인. 0007 닫힘 유지. 촬영실에서 방문 기록과 탭 임시 저장을 조합한 방법을 검증하고 `./with-env node --test tests/rooms-*.test.mjs` 실행. `research/specimens/protocol.md`는 초안. 예비 방문은 아직 배부 전이다.
 
 ## 결정과 근거
 
@@ -52,3 +52,5 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - 촬영실 V2의 독립 AI 기술 검토 둘을 마쳤다. `work/spaces/{measure-locked,late-locked}.json`에 원문 대조 기록. 방별 치수 3,087건과 TXT 216건이 맞아도 1cm 차이는 그림만 보고 읽기 어려웠고, 320·390px 저장 요청 안내는 12건 모두 가렸다. 사진 지연 시 닫기 24/48회 취소, 확대 재시도 뒤 본 사진은 12/12 실패 유지, 스크립트 전 선택 초기화 12/12. V3→수리 중 `work/spaces/keys-jsrOpr`와 `keys-6Mgjxz`에서 WebKit 1440→900px 방향 전환 후 사진 중심의 270px 이탈이 사라졌다.
 - 갤러리와 키 반복 절차는 b2d8610 원격 확인. 단독 검토의 `entryQuery`로 첫 접속부터 조건을 적용하고 한 번만 로드함을 재현했다. `work/surface/main/queryA.log` 10건과 `queryB.log` 13건 통과.
 - `work/spaces/studio-fifth` 고정 사본과 실제 구현의 여섯 파일 동일. 독립 보류 응답 시험 66경로(초기 12→수리 66), 도면 2,592판정·108 TXT 확인. `work/spaces/{late-retake,measure-retake}`. 가로 창의 대표 사진 초점이 잘려 `work/spaces/studio-sixth`에서 별도 수리 중. 초기 `work/surface/main/rooms-view-A.log`는 종료 코드 143, 실패·미완료를 포함한다. 비교와 제작 판정은 시작하지 않았다.
+- 514e706 원격 반영. [촬영실](research/specimens/rooms.md)의 제목·축소판·조작부·도면 및 3개 검사 확정. 640×320에서 대표 사진을 줄여 초점선이 들어왔다. 가려진 설명은 Page Down·Up에서 실제 고정 높이를 반영한 후 이어졌다. 확대 사진이 아직 준비되지 않았을 때 좌표를 읽던 검사는 그림이 보일 때까지 기다린다. `work/surface/main/rooms-C.log` 102/102 통과, `work/spaces/studio-sixth`가 이 시점의 여섯 파일이다.
+- 같은 문서 앞뒤 24경로는 유지됐지만 다른 문서에 갔다 돌아오면 모두 기본값. `work/spaces/forget-cihBvm`과 임시 대조 `work/spaces/back-{native,live,end,exit,slot}`. `work/surface/main/back-rooms-{A,B}.log` 6경로와 `work/spaces/before-yi7uZ2` 추가 30경로씩. 추가 대조에서 slot 30/30, exit 24/30, live 11/30. 저장 거부와 두 번째 방문을 구분해 보완한다.
