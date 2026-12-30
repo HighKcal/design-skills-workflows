@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0044",
+  "inputs": {
+    "brief": "049d6516981ce8f8170dd211faff7424c5c6fc891cab56041f39b36f43e031ad",
+    "bench": "b6744555faa6aeba9aa13bcd66e84123a92c58ed7f876c35730c19bef837fc16",
+    "draft": "7b3c6e24c89af243f926a9309481b384be7422d5bf63f8af804ca94f1894cd97",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-30T09:41:39.611907+00:00",
+  "preview": "4b2fb26b025f1ba1c3554d423c28afe9d51306d31f187c2563f184ffc87aac4a",
+  "outputs": {
+    "after/out": "cb2f1d385e4f65b15a810d476ae1cd7d829d8c26f67289fc77365a45458ab338",
+    "after/views": "96e6f0e9e984f5c942f26cd17f4a2a0c9bba686bbf8f2fa1561cc5f47f43e2b1",
+    "before/out": "53d9fa7e9fdadaec9ac549ed76f38a8eb14e75b9a141398273d5c822cac7e9e3",
+    "before/views": "66f9f72251114cc48c8db48cad4ddc5ed772d602a332700b95f5ae6e581d183f",
+    "pair": "31cf5ec590b9a5a9c4af6883b2d6b546d5fd876f34c052f3037923082a60a489"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "6470cbc99c3f47dfe56ce95c00e6d94dd8271c2d70f4f9a882e03198191b0ee4",
+  "decision": "hold",
+  "reason": "우세 없음. 네 단독 모두 방향을 읽었으나 처음부터 같은 힘이라고 말하지는 않았다. 두 비교자는 B의 개성과 상영을 택했다가 의뢰를 읽고 A로 바꿨다. 근거는 runs/0044/decision.md 및 공개 전 검토.",
+  "next": "첫 공 두 번째 짝을 같은 조건에서 새로 제작한다.",
+  "ended": "2026-12-30T09:50:41.407840+00:00"
+}

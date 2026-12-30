@@ -2,17 +2,20 @@
 
 작업 범위는 `ppt/`다. 재개 시 루트 AGENTS.md와 PPT_Design_Workflow.txt를 읽고 담당 변경·마지막 회차의 실제 파일·`python3 lab.py status`를 대조한다. 다른 담당자의 파일은 건드리지 않는다. 연구 절차와 제작용 스킬을 구분한다.
 
-## 14차 입력 준비 · 0043 종료 · 기준 0002
+## 0044 종료 · 채택본 0002
 
-2026-12-30. [14차 사전 결정](research/aloud.md)과 [두 의뢰·해시 및 재현](research/series14/README.md)을 보존했다. 첫 공을 로컬 brief, bench에 맞췄다. 후보는 13차 행동을 제외했다. 닫힌 회차와 배포본 유지. AI 비교이며 실제 독자·합독·PowerPoint는 미확인이다.
+[이번 비교](runs/0044/decision.md) · [독립 기록](runs/0044/review.md) · [판정 규칙](research/aloud.md) · [두 의뢰와 환경 구성](research/series14/README.md) · [배포본](exports/0002/SKILL.md)
 
-다음은 첫 공 두 번과 한 켤레 두 번. 아래 명령으로 0043 closed이며 0044가 아직 없음을 확인한 때에만 begin 한다. 진행 중이면 그 번호를 잇는다. 첫 준비 경로는 `.work/listen/0044/`다. 로컬 서체가 없으면 [재현](research/series14/README.md#재현)을 따른다.
+첫 공 두 번째 독립 제작을 시작한다. 0045 부재와 0044 closed를 확인한 뒤 같은 입력으로 `python3 lab.py begin`을 한 번만 쓴다. 별도 [공개 예제](gallery/README.md) 작업은 청음극 기획안 잔향탕이다. `.work/bath/plan.md`와 `seats/`에 첫 4장 세 안을 본 AI 기록, `art/`에 새 장면 7개가 있다. 아직 납품본은 없다.
 
 ```bash
 source tools/runtime.sh
 export FONTCONFIG_FILE="$PWD/.work/listen/fonts.conf"
 python3 lab.py status
+python3 tools/audit_run.py 0044
 ```
+
+이 기기의 독립 산출물은 `.work/listen/0044` 아래다. 작업 환경이 바뀌면 [서체 구성](research/series14/README.md#재현)에 따라 설정한다. 닫힌 회차는 그대로 두고 필요하면 `python3 tools/replay_run.py 0044 .work/check-0044 --rebuild`를 새 경로에 실행한다. 각 회차는 같은 모델의 독립 제작자 두 명, 관람 여섯 명, 파일 검토 한 명이다. `tools/prepare_aloud.py`에서 `3 5`에 공연만 `--talk`를 더한다. 앞의 두 짝은 첫 공, 나머지 두 짝은 한 켤레이다. 네 짝의 판단은 마지막에서만 내린다.
 
 ## 환경과 진행 기록
 
@@ -173,6 +176,10 @@ python3 lab.py status
 
 2026-12-30. ‘톡’ 4안에서 마지막 방울을 크게 보인 편도 AI 둘 모두 세 번 뒤에 쉬었다. 둘 다 마지막에 힘을 줬다. 단독으로 읽는 답과 전체 추천·사용 선택, 목소리를 물은 뒤의 답을 나눴다. 1장씩 네 파일의 개별 텍스트, 셋째만 옮긴 안과 재제작 렌더, 기존 및 새 검사 99건 확인. 골랐던 말투를 실제 발성으로 보지 않는다.
 
-### [소리 내는 박자와 힘을 나누기](research/aloud.md)
+### [소리 내는 박자와 힘을 나누기](research/aloud.md) · `4170460`
 
 2026-12-30. [첫 공과 한 켤레](research/series14/README.md)에 쓸 원고와 사진을 새로 만들었다. 독립 독해에서 합독에 참여하는 신호와 각 장 안의 같은 박자를 명확히 했다. 스킬은 0002에서 한 항목만 추가해 비교한다. 사진과 번호를 숨긴 한 장의 낭독, 두 작품의 추천과 실제 선택, 뒤늦게 드러난 해석을 구분한다.
+
+### [0044 · 공이 튀는 만큼](runs/0044/decision.md)
+
+2026-12-30. 기준 B는 두 명 모두 독창적이고 진행 대사 뒤에 상영하겠다고 했으나 둘 다 소리 세기까지 바꿔 읽었다. 의뢰 뒤 두 명이 A를 택했다. 네 단독 첫 답은 간격을 읽고 세기는 미상이라 우세 없음. 보류. 두 6장 재제작·렌더, 4장 편집, 해시 검산과 비교 화면 일치 확인.
