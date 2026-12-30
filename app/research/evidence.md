@@ -560,3 +560,45 @@ Nextcloud Calendar 6.7.2의 [편집 조건](https://github.com/nextcloud/calenda
 - [OurGroceries의 미국 후기에서 The Teaman의 2020년 글과 답변](https://apps.apple.com/us/app/our-groceries-shopping-list/id325851015?see-all=reviews)은 빠른 동기화와 외형에 대한 호평, 상세 정보를 열려다 항목을 지운 경험을 함께 전한다. 제작진은 밀기 설정을 예로 들었다. [사용 설명서의 Crossing items off, Editing item information과 입력 설정](https://www.ourgroceries.com/user-guide)에서 한 번 누르면 완료 목록으로 옮기는 방식, 수량 편집과 실수했을 때 다시 찾는 방법을 대조했다. 한 줄 전체를 눌러 담는 안과 물건을 눌러 수량을 고치고 전용 단추에서 담는 안을 조작해 봤다. 단순 완료와 수량 수정의 차이를 사용자가 언제 알게 되는지 살폈다.
 
 안 담은 물건과 이미 담았는데 수량이 틀린 물건은 다음 일이 다르다. 실제로 담은 수를 유지한 채 계획을 고쳐 보고, 가방을 넘겨받은 사람에게 원래의 계획과 담은 수량을 구분할 수 있는지 묻는다. 소매점에 등록되거나 실제 결제가 되는 수량은 이 모형에서 알 수 없다.
+
+## 37. 연달아 눌렀을 때 바뀌어야 하는 것
+
+2026-12-30 · 제품 설명, 사용자 본인의 경험과 공개 구현·시험을 구분했다. 아래 앱의 특정 버전을 직접 실행한 결과는 없다. 어느 정도의 연속 입력이 실제 사용자에게 흔한지, 어떤 간격이 안전한지는 알 수 없다.
+
+### 같은 대상에서 여러 번 움직일 때
+
+- [Apple WWDC22 재생기 강연](https://developer.apple.com/videos/play/wwdc2022/10147/)의 새 시스템 재생기 설명에서 영상 건너뛰기를 15초에서 10초로 줄인 이유로 연속해서 이동한 시간을 세기 쉽다는 점을 들었다. [iOS 26 iPhone 설명서](https://support.apple.com/en-nz/guide/iphone/iph3a22707a5/26/ios/26)의 팟캐스트 재생은 뒤로 15초, 앞으로 30초다. 두 제품에 같은 수치를 적용하지 않았다. [팟캐스트 앱이 좋다는 글의 첫째와 둘째 이유](https://www.reddit.com/r/ios/comments/1vn9h97/podcasts_is_one_of_the_best_apple_apps/)는 재생 막대 위로 건너뛴 길이를 알려 주는 작은 표시와 실제 시각으로 바꿔 보는 기능이었다. 이 글만으로 여러 번 누른 값의 누계 표시 여부는 알 수 없다.
+- [Overcast 사용자가 고른 방식](https://www.reddit.com/r/OvercastApp/comments/1nxnw1y/comment/nhp2wik/)은 앞으로 60초를 설정하고 두 번 빠르게 누르는 것이다. 반면 [저장하지 않은 회차에 관한 제보](https://www.reddit.com/r/overcast/comments/1ooixvr/comment/nn6duib/)에서는 앞으로 30초를 누르다 다른 회차로 갔다고 한다. 해당 부분을 기다리더라도 원래 회차에서 듣고 싶었다. [Pocket Casts의 마지막 1분에 관한 글](https://www.reddit.com/r/pocketcasts/comments/1ki3n3o/skipping_forward_at_the_end_restarts_podcast/)은 앞으로 1분을 누르면 다음 회차로 가기를 기대했다. 아직 받지 못한 구간과 실제 끝에서 사용자의 목적이 달랐다. 설정과 빌드가 다른 개인 진술을 합쳐 제품을 평가하지 않았다.
+- [Pocket Casts iOS 제보 #1950](https://github.com/Automattic/pocket-casts-ios/issues/1950)은 무음 제거를 쓰던 7.68에서 뒤로 가기를 여러 번 누르자 앞으로 갔다는 사례다. 이슈를 옮긴 이는 재현하지 못했다. [변경안 #2041의 To test](https://github.com/Automattic/pocket-casts-ios/pull/2041)는 내려받은 회차, 무음 제거와 실제 재생을 준비해 뒤로 연속, 앞으로, 앞으로 갔다 뒤로를 구별했다. 방향이 반대로 되는 것을 막으려는 변경이다. 몇 번 누른 수가 모두 맞아졌다는 증거는 없다.
+
+### 같은 위치에서 다음 건까지 처리할 때
+
+- [VS Code 편집기 탭 요청 #65139](https://github.com/microsoft/vscode/issues/65139)에는 마우스를 그대로 두고 연속된 일부 탭을 닫고 싶다는 설명이 있다. [multiEditorTabsControl.ts의 beforeCloseEditor](https://github.com/microsoft/vscode/blob/main/src/vs/workbench/browser/parts/editor/multiEditorTabsControl.ts#L687-L696)는 fixed 모드로 탭 위에 마우스를 둔 상태에서 맨 끝 이외의 탭을 닫기 직전 너비를 고정한다. 닫기를 같은 곳에서 이어 갈 수 있게 한다는 주석이다. 사용자가 제안한 배치가 그대로 채택됐다고 보지는 않았다.
+- 같은 제품의 [이슈 #258281 재현 순서](https://github.com/microsoft/vscode/issues/258281)에서는 새 파일을 열려고 Ctrl+N을 다시 누를 때마다 편집안이 거부됐다고 한다. [변경 3b48ce4](https://github.com/microsoft/vscode/commit/3b48ce40609207200c76d73cb860efc666037041)는 개별 수정 영역의 단축키가 동작할 조건에 커서 위치를 반영했다. 파일 전체의 작업까지 복구한다는 근거는 없다.
+- [다른 창에 다녀온 뒤의 탭 닫기 #331979](https://github.com/microsoft/vscode/issues/331979)는 창 전환 중 Alt를 놓고 돌아와 닫기를 누르니 나머지 탭들이 닫혔다는 제보다. [변경 17c5935](https://github.com/microsoft/vscode/commit/17c5935aa72fa5bfb3ea2c6f07c49280cc276a3c)와 [포인터를 그대로 둔 시험](https://github.com/microsoft/vscode/blob/main/src/vs/workbench/test/browser/parts/editor/multiEditorTabsControl.test.ts#L5277-L5289)은 누르는 시점에 보조키를 다시 읽어 해당 탭의 연결 동작이 바뀌는지 확인한다. 실제로 닫힌 문서 수와 내용은 이 시험의 관찰값에 없다.
+
+### 새 제작 비교에 옮긴 판단
+
+처음에 **어느 대상이 그대로여야 하는지**를 정한다. 개수를 더할 때와 다음 탭을 닫을 때의 정답은 서로 다르다. 같은 동작으로도 순서나 남은 명령 수가 달라질 때가 있어 그 경계 앞뒤에서 각각 첫 동작만, 같은 지점에서 다시, 의도한 다른 입력을 구분한다. 현재 합계가 맞더라도 대상별 값과 바로 전의 증감을 보고, 한계에서 다른 대상이 변하지 않아도 한계 전 정상적인 두 번이 되지 않으면 손해로 기록한다. 진행 도중 다른 화면을 확인하고 돌아온 결과는 별도로 본다.
+
+## 38. 이름을 고르는가, 한 표를 더하는가
+
+2026-12-30 · 집계 앱을 실제로 쓴 사람들이 적은 후기와 제품 설명에서 서로 다른 비용을 찾았다. 한 앱에 여러 버전의 후기가 함께 있어 특정 배치가 문제를 일으켰다거나 지금도 같다고 볼 수는 없다. 앱은 직접 실행하지 않았다.
+
+- [캐나다 Tally Counters의 sethlanis, 2021년 6월](https://apps.apple.com/ca/app/tally-counters/id635621421?platform=iphone&see-all=reviews)은 다른 앱을 써 보고도 돌아오는 이유로 깔끔한 외형, 신뢰성과 엄지로 누를 큰 영역을 들었다. [Simple Counter의 BrightonPete와 philipnb](https://apps.apple.com/ca/app/simple-counter-tally-counters-and-scorekeeper-done-right/id993429927?platform=iphone&see-all=reviews)는 각각 이름과 색으로 여러 항목을 쉽게 구별한다는 호평과, 첫 화면의 칸이 상세 화면으로 가서 한 번 세는 데 두 번 눌러야 한다는 불만을 남겼다.
+- [미국 Tally Quick Counter의 Jayl155와 Victor1194](https://apps.apple.com/us/app/tally-quick-counter/id957912407?platform=iphone&see-all=reviews)가 언급한 것은 여러 묶음을 오가며 셀 때 묶음 순서가 움직이는 일, 복귀할 때 집계 대상이나 값이 달라지는 일과 작아져 구별하기 어려운 항목명이었다. 득표순 정렬에 관한 진술로 확대할 수는 없지만 이름·위치·복귀 시점의 가치를 따로 확인하게 됐다.
+- [Score Keeper HD Lite의 Mrjombi](https://apps.apple.com/us/app/score-keeper-hd-lite/id394773729?platform=iphone&see-all=reviews)는 선명한 대비와 큰 숫자를 좋아했지만, 증감 버튼 사이의 광고를 잘못 눌러 사용을 그만뒀다고 썼다. [Scoreboard의 Matt nearents](https://apps.apple.com/us/app/scoreboard-on-the-go/id1388012712)는 득점한 쪽을 눌러 더하는 경우 실수하기 쉽고 고치려면 편집 모드를 따로 열어야 해서 각 팀에 증감 명령이 있기를 원했다. 입력 영역의 크기만으로 고르지 않고 잘못 센 다음 어떻게 알아채고 고치는지 본다.
+- [Count Objects 설명의 숫자키](https://countobjects.com/tools/online-tally-counter/)는 해당 항목을 바로 센다. [FreeToolCabin의 Keyboard shortcuts](https://freetoolcabin.com/tally-counter/)에서는 숫자로 항목을 선택하고 Space로 더한다. 똑같이 번호가 붙은 집계 앱에서도 처음 한 번의 의미가 다르다. 이번에는 손으로 누르는 화면에서 확인하고 키 지원을 전제하지 않는다.
+
+가상의 그림 투표를 구성할 때 비슷한 제목, 색과 실제 작품에 대응하는 단서를 어떻게 읽을지 본다. 여러 장을 빠르게 셀 때 동일한 그림이 이어지거나 다른 그림으로 바뀌기도 한다. 처음 잘못 센 한 표를 옮겨도 총합은 그대로다. 중단 직후 무엇을 고칠지 알아본 시점과 고친 뒤 어떤 그림에 다음 표가 들어가는지 구분한다.
+
+## 39. 눈앞의 편집 도구가 그림을 가릴 때
+
+2026-12-30 · 보던 대상 가까이에 두는 것과 선택에 따라 도구가 스스로 이동하는 것에는 다른 대가가 있었다.
+
+- [DavidMac이 여러 달에 걸쳐 적은 사용기](https://howtocheatinphotoshop.com/cgi-bin/simpleforum_pro.cgi?fid=01&reply=1701094039&topic_id=1686414949)에서 Photoshop 막대는 키보드를 자주 쓰지 않는 펜 사용자에게 반가웠다. 작업을 가리는 자리로 이동하고 이미지를 바꾸면 위치가 풀려 껐다고 했다. 나중에 직접 왼쪽 위에 고정한 채 필요한 명령을 바로 쓸 수 있어 다시 애용했다. 그사이에 명령 종류도 늘었다. [말풍선 글자를 가운데 맞추는 사례](https://community.adobe.com/questions-712/allow-the-contextual-task-bar-to-be-anchored-1619235)에선 글자 주위 공간이 가려져 매번 도구를 옮겼다. 기능이 있어도 그 위치를 몰랐던 경우다.
+- [Lightroom의 보정 아이콘 논의 중 Claire의 2023년 3월 글](https://community.adobe.com/feature-requests-564/p-allow-hiding-of-the-heal-tool-type-icons-in-healed-area-but-optionally-retain-stroke-outline-666636)은 원 안의 아이콘 때문에 천의 무늬가 맞는지 보기 어려우나 윤곽은 남기고 싶다는 내용이다. 전부 숨기는 일과 판단에 필요한 비교선을 남기는 일을 구별한다.
+- [Apple 팝오버 지침](https://developer.apple.com/design/human-interface-guidelines/popovers.md)은 팝오버를 연 요소와 작업에 필요한 내용을 가리지 않도록 권한다. [Microsoft Win32 리본 MiniToolbar의 Remarks](https://learn.microsoft.com/en-us/windows/win32/windowsribbon/windowsribbon-element-minitoolbar)에는 항목을 눌러도 열려 있고 단독 표시 중 포인터가 멀어지면 흐려지며 키보드를 위한 명령 경로가 따로 필요하다는 설명이 있다. [CLIP STUDIO PAINT의 Moving the Selection Launcher](https://help.clip-studio.com/en-us/manual_en/330_selection/Selection_Launcher.htm)는 사용자가 옮긴 조작부가 같은 선택의 크기·위치 변경 중 자리를 지키고 새로 선택할 때는 기본 위치로 돌아온다고 설명한다. 앱마다 적용 대상이 달라 세 동작을 한꺼번에 요구할 이유는 없다.
+- [Fitzmaurice 등의 Tracking Menus, UIST 2003, Usability Tests](https://www.research.autodesk.com/app/uploads/2023/03/tracking-menus.pdf_recneisFEkhnKU1oG.pdf#page=6)에서 미술대 학생 여섯 명 중 3분의 2는 펜으로 화면을 옮기고 확대하는 도구를 합친 쪽을 선호했다. 도구를 익힐 시간이 필요했고 더 빨리 끝냈어도 통합을 선호하지 않은 사례가 있었다. 실험 참가자의 관찰과 상업 제품 사용 후기를 분리했다. 작업 전환을 줄인 결과를 마우스 반복 클릭이나 작품의 완성도에 그대로 적용하지 않았다.
+
+그림 한 부분의 위치를 고치는 의뢰에는 목표 지점만 도달했는지와 작업물의 여백을 보며 다음 결정을 내릴 수 있는지 둘 다 본다. 조작 중 확인할 수 있었던 것과 완성본에서 보인 것을 나누고, 처음 편집하던 그림에 돌아오면 다음 조작이 어느 대상에 반영됐는지 대조한다.
