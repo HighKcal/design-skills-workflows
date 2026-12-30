@@ -472,3 +472,44 @@ iPhone에서 [미리 알림 목록](https://support.apple.com/ko-kr/guide/iphone
 Microsoft의 [VS Code 1.3 출시 설명](https://code.visualstudio.com/updates/june_2016)에서 검색 결과에서 일부를 제외하고 나머지를 바꾸는 동작을 확인했다. [시험 계획 #8184](https://github.com/microsoft/vscode/issues/8184)는 비교 화면의 갱신과 전체 치환 시 이미 바꾸거나 뺀 항목 건너뛰기를 구별한다. [#8335](https://github.com/microsoft/vscode/issues/8335)는 개별 항목을 제외한 뒤 전후 비교가 따라가지 않은 사례다. [수정 내역](https://github.com/microsoft/vscode/commit/afc8f3903f44cb931fbe2940d741b04d488fda7c)에서 파일의 일치 결과가 바뀌었을 때 비교 내용을 갱신하는 처리를 확인했다. 출시 당시 기록에 한정한다.
 
 햇조각에서는 남쪽을 마지막에 제외한 순간 체크, 큰 그림, 남은 자리의 변경 안내가 함께 맞는지 보았다. 그 뒤로도 원주문과 시안을 왕복하고, 실제 확정된 네 점과 다음에 고칠 한 점을 확인했다. 검색 결과처럼 제외한 대상을 화면에서 없애면 온실 네 방향을 잃는다. 그래서 남쪽도 보이는 자리에 남겼다.
+
+## 32. 장볼 날을 바꾸면 누가 맡는가
+
+2026-12-30 · 장보기 과제 설계에 쓴 공개 자료를 별도 조사자와 대조했다. 앱을 설치하거나 실제 장보기 일행에게 시험을 부탁한 기록은 없다.
+
+### 자주 누를 수 있게 두면 무엇이 어려워질까
+
+- [Brian Andrews의 AnyList 사용기](https://www.briangandrews.com/articles/anylist)에서 매장별 분류를 설명한 다음, 곁에 있는 줄을 잘못 누르면 너무 빨리 사라져 남은 물건을 알기 어려웠고 두 번 누르기로 바꾸니 해결됐다고 썼다. [공식 도움말](https://help.anylist.com/articles/show-hide-completed-items/)은 기본 상태에서는 완료한 줄도 보인다고 한다. 버전이나 개인 설정은 확인할 수 없다. [복구 안내](https://help.anylist.com/articles/restore-crossed-off-item/)도 최근 작업 취소와 지난 항목 다시 담기를 나눈다. 장날에서는 실수한 한 줄을 되돌린 다음 다른 줄을 바로 담는다. 무조건 두 번 누르게 하더라도 이번에는 빠른 다음 구매에 불편을 줄 수 있다.
+- [미국 App Store의 Microsoft To Do 후기](https://apps.apple.com/us/app/microsoft-to-do/id1212616790?platform=iphone&see-all=reviews)에서 Niques4040은 끝낸 일을 확인하는 재미와 남편에게 일을 맡길 수 있는 점을 꼽았다. 개인의 호평이다. [iOS 목록 이동](https://support.microsoft.com/en-us/todo/move-tasks-between-or-within-lists)과 [공유 목록 배정](https://support.microsoft.com/en-us/todo/assign-tasks-in-shared-lists)에 따르면 여러 일을 다른 목록으로 옮길 수 있고, 이 경우 기존 배정이 풀린다. 장날에는 그날에도 함께 가는 사람이 있다. 이 사람의 배정은 유지하는 가상의 의뢰로 만들었다.
+
+### 수는 같아도 이름을 알 수 있는가
+
+[AnyList 일괄 완료 안내](https://help.anylist.com/articles/cross-off-all-items/)의 iOS 3단계 그림을 비교했다. 세 줄 모두 파란 체크가 있고 다진 소고기 한 줄에만 빨간 취소선이 있다. 메뉴를 열면 선택 수가 남아도 소고기의 취소선은 가려지고 사과는 첫 글자만 남는다. 두 장을 이어 보면 사과와 올리브유가 새로 완료될 것으로 예상할 수 있다. 이 화면만 보고 이어받은 경우는 다르다. 메뉴 명령을 실제로 실행한 결과는 자료에 없다.
+
+장날에서 두 사람이 맡던 물건과 미정인 물건을 함께 옮긴다. 이동 수와 배정이 풀린 수가 같아도 비슷한 두부 두 종류를 바꾸면 결과가 틀린다. 처음부터 고르는 사람, 마지막 한 장만 보고 이어받는 사람, 도착한 목록에서 다시 담당을 붙이는 일을 나눴다. [Microsoft의 확인 메시지 지침](https://learn.microsoft.com/en-us/windows/win32/uxguide/mess-confirm) 중 일상적인 확인을 줄이는 대안을 참고해 쉬운 한 건에 든 수고도 기록한다.
+
+### 절차를 고를 때
+
+[Apple의 UI 시안 탐색 시연](https://developer.apple.com/videos/play/wwdc2026/227/)에서 이름이 다른 시안을 따로 놓고 마음에 든 부분을 골라 다시 조합한다. 같은 조건에서 구조가 다른 두 경로를 실행한 뒤 선택 근거를 남기도록 했다. [Expo 디자인 시스템 스킬](https://github.com/expo/skills/blob/759923e0f388dbdab41d014a47fbf87a74bf6621/plugins/expo/skills/expo-design-system/SKILL.md)의 책임 구분과 결과 검토 부분은 공통 조작 요소와 화면별 구성을 나누고, 반복되는 결함은 공통 요소부터 고쳐 실제 화면으로 다시 확인하게 한다. [Bluesky의 대화 시작 화면](https://github.com/bluesky-social/social-app/blob/f48f479098a5b3d0c9d038343a30c838c7feedcd/src/components/dms/InitiateChatFlow.tsx)에서 `buttonLabel`과 `handleButtonPress`를 따라가면 같은 자리에서 멤버 선택 다음 단계로 이동할 때와 입력한 이름으로 대화를 만들 때의 동작과 금지 조건이 바뀐다. Expo 지침으로 이 앱을 만들었다는 근거는 없다. 장날에서도 자리가 같다는 이유로 조작 결과까지 같다고 보지 않고 같은 자리를 다시 눌러 본다.
+
+[Expo와 Georgian AI Lab의 평가 글](https://expo.dev/blog/your-skills-need-an-evaluation-mechanism)은 스킬을 직접 부른 경우와 스스로 발견하는 경우를 나눴다. 여기서는 후보 파일을 명시적으로 준 뒤 제작 행동과 최종 앱을 확인한다. 설명문을 분류한 과거 기록만으로 실제 환경에서 자동으로 선택될 가능성까지 추정하지 않는다.
+
+## 33. 일정의 이름을 읽고 실제로 바뀐 날짜 찾기
+
+2026-12-30 · 반복 일정을 새 의뢰로 보기 전에 서로 다른 종류의 근거를 대조했다. 한국어 사용자 후기, 공식 사용법, 코드에서 추론한 동작은 적용 범위가 다르다.
+
+### 한눈에 읽는다는 말의 차이
+
+- [심플 캘린더의 한국 App Store 후기](https://apps.apple.com/kr/app/심플-캘린더-매일-일정과-스케줄-플래너-달력/id1422994973)에서 mongmongtoto(2019-09-26)는 화면 가장자리의 도구가 줄어 일정을 넓게 보는 점을 반겼다. 함냐냐냐(2020-02-28)는 일정별 색 선택과 깔끔한 테마를 함께 좋아했다. [왓어데이의 후기](https://apps.apple.com/kr/app/왓어데이-심플-캘린더-위젯-디데이-pc-일정/id6790067694?platform=ipad)에서 앙앙아ㅏㅇ은 시간을 따로 정하지 않고 하루짜리 일정을 남길 수 있어 만족하면서도 하루에 보이는 일정 수와 제목이 잘리는 점을 짚었다. 작성 당시 각자의 설명이다. 현재 앱이나 다른 화면 크기에서도 같은 동작이라고 보지 않는다.
+- [DayGrid의 평가와 개발자 답변](https://apps.apple.com/kr/app/daygrid-데일리스케줄-시간표-플래너-일정관리/id6762279908?platform=ipad)은 하루를 훑기 좋은 위젯을 주간으로도 보고 싶다는 의견과 작은 화면의 제약 때문에 계획이 없다는 답을 함께 남겼다. 하루 한 번 확인할 때 필요한 이름과 앞뒤 날짜를 함께 볼 때 구별해야 할 정보를 나눠 본다. 넓이가 다른 데스크톱에 같은 배치를 요구하거나 일정 개수를 늘리는 것만으로 유리하게 평가하지 않는다.
+
+### 누구에게 무엇을 적용할 수 있는가
+
+- [iPhone에서 Exchange 모임 초대 관리하기](https://support.apple.com/ko-kr/102040)에서 반복 모임에 다른 사람을 더할 때 한 회와 이후를 나눈다. 같은 문서의 다른 절에서 시각 제안은 주최자가 받아들일 때까지 모임 시각을 바꾸지 않는다. Exchange 조건이 있다. 개인의 [수면 일정에서 기상 알람 수정](https://support.apple.com/en-au/guide/iphone/iphf2a780f81/27/ios/27)은 결정의 영향이 달라 다음 기상과 반복 설정을 구별한다.
+- Microsoft의 [새 Outlook 일정 변경](https://support.microsoft.com/en-us/outlook/calendar/change-an-appointment-meeting-or-event-in-outlook)은 한 번, 전체, 이 날짜부터 이후의 선택과 참여자만 바꿀 때 알림을 받을 사람을 구분한다. [클래식 Outlook의 알려진 문제](https://support.microsoft.com/en-us/support/known-issues/known-issues-with-classic-outlook-desktop-shared-calendar-improvements)에는 공유 일정 개선 기능을 켠 2601(19628.20150)에서 Microsoft 365 그룹 일정 한 건의 수정이 전 회차에 퍼질 수 있던 보고가 있다. 다른 제품판에 대한 일반화는 피한다. 앞·해당·뒤 날짜 중 바뀌면 안 되는 것도 함께 살필 이유다.
+
+### 구현과 시험의 증거 범위
+
+Nextcloud Calendar 6.7.2의 [편집 조건](https://github.com/nextcloud/calendar/blob/v6.7.2/src/mixins/EditorMixin.js) `canUpdate`와 [조합별 검증문](https://github.com/nextcloud/calendar/blob/v6.7.2/tests/javascript/unit/mixins/EditorMixin.test.js)을 대조했다. 반복 규칙 변경 없이 편집 가능한 주최자는 첫 회차, 이미 따로 바꾼 회차, 일반 중간 회차에서 고를 수 있는 범위가 다르다. [저장 처리](https://github.com/nextcloud/calendar/blob/v6.7.2/src/store/calendarObjectInstance.js)에서는 일반 중간 회차에서 전체를 고르고 날짜나 시각도 바꿨다면 경고를 내고 다시 원래 시각을 넣는다. 이때 다른 속성까지 모두 버리는 동작으로 읽기 어렵다.
+
+[저장 시험](https://github.com/nextcloud/calendar/blob/v6.7.2/tests/javascript/unit/store/calendarObjectInstance.test.ts)은 첫 회차와 중간 회차를 달리 처리하는 경고 및 복귀 검증과, 실제 달력 파서로 다섯 회 중간에서 전체 제목을 바꿔도 반복 횟수가 그대로인 경우를 따로 담았다. 제목과 시각을 동시에 수정한 사례를 직접 실행한 결과는 없다. 이 조사에서는 코드를 읽었다. 앱 실행과 서버 반영, 상대 기기의 일정은 미확인이다. 따라서 뒤에서 시험할 때도 **같은 횟수, 다른 날짜**와 **같은 날짜, 다른 속성**을 구별하고 실제로 읽은 위치를 명시한다.
