@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ec">
+  <title>내 가방 쪽지 · 들참 도시락 가방</title>
+  <link href="style.css" rel="stylesheet">
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <div class="brand">
+        <svg viewBox="0 0 60 52" width="53" height="46" aria-hidden="true">
+          <circle fill="#d66b3a" cx="44" cy="11" r="8"/>
+          <path fill="currentColor" d="M1 19C13 20 18 20 27 15Q36 10 43 18L56 22L43 23Q34 38 20 32Q11 29 1 19Z"/>
+          <path d="M10 16Q20 18 28 12Q25 7 18 5L6 4L13 12Z" fill="currentColor"/>
+          <path d="M10 21Q15 30 29 24M25 31L23 38M31 31L30 37" fill="none" stroke="var(--paper)" stroke-width="2"/>
+          <path d="M24 33L22 39M31 33L30 38M3 39Q32 44 55 31M7 45Q36 49 57 38" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="36" cy="18" r="1.8" fill="var(--paper)"/>
+        </svg>
+        <span>들참</span>
+        <span class="descriptor">도시락 가방</span>
+      </div>
+      <button type="button" class="guide" id="measure" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <g transform="rotate(-35 12 12)" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round">
+            <rect x="1.75" y="7" width="20.5" height="10" rx="1.6"/>
+            <path d="M6 7v4m4-4v2.5M14 7v4m4-4v2.5"/>
+          </g>
+        </svg>
+        찬통 재는 법
+      </button>
+    </header>
+    <main>
+      <div class="banner">
+        <div class="heading">
+          <p class="series">주말 장터 <span>·</span> 논둑의 새들</p>
+          <h1>내 가방 쪽지</h1>
+          <p class="how">고른 뒤 <b>적용</b>하세요.<span> 확정한 가방만 쪽지에 담겨요.</span></p>
+        </div>
+        <div class="fields" id="fields" aria-hidden="true"></div>
+      </div>
+      <section aria-labelledby="choose">
+        <div class="caption">
+          <h2 id="choose">가방 고르기</h2>
+          <p id="size-key">안쪽 바닥 가로 × 세로 × 가방 높이 <span>(cm)</span></p>
+        </div>
+        <div class="grid" id="bags" role="group" aria-labelledby="choose" aria-describedby="size-key"></div>
+        <noscript>가방을 고르고 쪽지를 받으려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+      </section>
+    </main>
+
+    <section class="pocket" id="pocket" aria-label="내 쪽지" hidden>
+      <div class="ticket">
+        <div class="fixed-note">
+          <div class="mini" id="fixed-art" aria-hidden="true"></div>
+          <div class="record">
+            <p class="tag">확정 쪽지</p>
+            <p class="identity"><strong id="fixed-name"></strong> <span class="sku" id="fixed-code"></span></p>
+            <p class="feature" id="fixed-feature"></p>
+          </div>
+          <div class="summary" id="fixed-summary"></div>
+          <a class="save" id="save">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 001 1h14a1 1 0 001-1v-4"/>
+            </svg>
+            <span>쪽지 받기</span> <small>TXT</small>
+          </a>
+        </div>
+        <div class="proposal" id="proposal" hidden>
+          <div class="mini" id="next-art" aria-hidden="true"></div>
+          <div class="record">
+            <p class="tag">선택 <span>· 적용 전</span></p>
+            <p class="identity"><strong id="next-name"></strong> <span class="sku" id="next-code"></span></p>
+            <p class="feature" id="next-feature"></p>
+          </div>
+          <div class="actions">
+            <button type="button" class="cancel" id="cancel">취소</button>
+            <button type="button" class="apply" id="apply">적용</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <p class="sr" role="status" id="notice" aria-live="polite" aria-atomic="true"></p>
+  </div>
+
+  <dialog id="sheet" aria-labelledby="sheet-title">
+    <header class="sheet-header">
+      <h2 id="sheet-title"></h2>
+      <button type="button" id="close" autofocus aria-label="닫기">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.9" aria-hidden="true">
+          <path d="M5 5L19 19M5 19L19 5"/>
+        </svg>
+      </button>
+    </header>
+    <div id="sheet-content"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5eb">
+  <title>내 가방 쪽지 · 논둑의 새들 — 들참</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="ruler" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+          <path d="m2 15 13-13 7 7L9 22zM12 5l3 3m-6 0 1.7 1.7M6 11l3 3"/>
+        </g>
+      </symbol>
+      <symbol id="plus" viewBox="0 0 20 20">
+        <path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="download" viewBox="0 0 22 22">
+        <path d="M11 2v12m-5-5 5 5 5-5M3 14v4q0 1.5 1.5 1.5h13Q19 19.5 19 18v-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="check" viewBox="0 0 20 20">
+        <path d="m4.6 10.2 3.5 3.6 7.4-7.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="note" viewBox="0 0 44 48">
+        <g fill="none" stroke="#355d48" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" transform="rotate(6 22 24)">
+          <path d="M8 6h28v30l-7 7H8z" fill="#fffef4"/>
+          <path d="M29 43v-7h7M14 3v6m8-6v6m8-6v6M14 27h16m-16 5h10"/>
+          <path d="M15 17q5-2 7 3q2-6 8-6q-5 2-7 8l-2 1q0-4-6-6" fill="#355d48"/>
+        </g>
+      </symbol>
+      <symbol id="mark" viewBox="0 0 64 48">
+        <path fill="#234936" d="M4 26Q19 20 29 22Q27 8 19 0Q37 6 41 20L45 17Q49 12 54 16L63 18L54 20Q51 31 36 31Q25 34 12 46L20 34L0 38L24 27Q18 24 4 26Z"/>
+        <path fill="#f8f5eb" d="M27 32Q43 19 49 21Q47 29 36 30Z"/>
+        <path fill="#dc7641" d="M42 23Q46 18 53 19Q52 24 48 26Z"/>
+        <circle fill="#fffbed" cx="50.2" cy="17" r="1.1"/>
+      </symbol>
+
+      <!-- Rice fields, a low sun and the birds overhead. -->
+      <path id="wing" d="M0 2q10-3 16 5Q24-3 39 0Q25 1 17 11L14 12Q10 5 0 2" fill="currentColor"/>
+      <g id="tree">
+        <path fill="currentColor" d="M0 31q-7 2-9-5q-5-1-3-9q-2-4 1-6q0-6 5-7q1-6 7-4q6-1 7 6q5 2 3 8q4 4 0 10q0 8-11 7"/>
+        <path d="M0 40V14m0 11 6-6m-6 3-6-6" stroke="#3c5237" fill="none" stroke-width="1.6"/>
+      </g>
+      <g id="reed" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path d="M0 0Q2-47-16-78Q-24-91-36-85M-1-16q4-33 15-44m-17 37q-5-20-23-34m22 14q2-14 6-24"/>
+        <path fill="currentColor" stroke="none" d="M0-6Q-3-32-25-49Q-10-43 0-6M1-15Q1-43 17-62Q8-47 1-15M-1-38Q-4-66 5-72Q0-64-1-38M-17-77q-10 1-12-8q8 0 12 8M-24-85q-4 9-11 8q3-7 11-8M-31-85q-1 10-10 11q4-9 10-11M-34-86q-9-5-14 0q8 3 14 0M-37-84q-10 0-11 6q6 0 11-6M-20-83q-3 11-9 12q1-9 9-12M-16-79q1 10-6 12q0-10 6-12M-12-74q-2-11-9-14q1 7 9 14"/>
+      </g>
+      <symbol id="fields" viewBox="0 0 690 164">
+        <circle cx="438" cy="62" r="39" fill="#ed985d"/>
+        <g fill="#fbf3dc">
+          <path d="M373 55h71q-8-3-19-3q-13-11-24 0q-14-3-28 3M446 39h52q-10-4-15-3q-7-8-14 0q-9-1-23 3"/>
+        </g>
+        <path fill="#d8dcc2" d="M77 137Q179 92 223 94Q246 86 267 91C308 87 345 53 372 66C421 84 432 87 467 78Q505 53 531 60Q567 65 603 93Q665 103 685 143Z"/>
+        <path fill="#adb99a" d="M111 135Q193 117 242 107Q297 86 340 93C386 106 410 96 455 85Q503 69 541 93Q581 113 610 105L679 143Z"/>
+        <path fill="#829876" d="M180 128Q231 110 275 118Q311 101 367 107Q412 110 451 96Q468 88 501 100Q529 108 555 107Q615 96 662 142Z"/>
+        <g color="#527559">
+          <use href="#tree" transform="translate(267 92) scale(.78)"/>
+          <use href="#tree" transform="translate(282 82) scale(.92 1.02)"/>
+          <use href="#tree" transform="translate(347 95) scale(.67 .75)"/>
+          <use href="#tree" transform="translate(361 88) scale(.64 .93)"/>
+          <use href="#tree" transform="translate(478 83) scale(.85 1.08)"/>
+          <use href="#tree" transform="translate(574 74) scale(1.1 1.38)"/>
+        </g>
+        <g fill="#f8ecd0" stroke-linejoin="round">
+          <path d="m294 124 1-15 9-9 17 9v15zM321 109h16v15h-16" />
+          <path fill="#dbbf96" d="M313 108h24v16h-24z"/>
+          <path fill="#ad5d40" d="m289 111 13-14 28 1 13 13h-30l-10-10-10 10z"/>
+          <path fill="#4a5b47" d="M301 114h5v9h-5zm16 0h5v5h-5zm9 0h5v5h-5z"/>
+        </g>
+        <g color="#355e45">
+          <use href="#tree" transform="translate(523 86) scale(.85 1.15)"/>
+          <use href="#tree" transform="translate(546 76) scale(1.17 1.36)"/>
+          <use href="#tree" transform="translate(561 89) scale(.8 1.22)"/>
+          <use href="#tree" transform="translate(250 107) scale(.55)"/>
+        </g>
+        <path d="M11 157Q105 129 229 124Q411 116 603 125Q637 132 689 158Z" fill="#d5c271"/>
+        <path d="M23 155Q212 135 421 132L483 143L323 158Z" fill="#a8b46c"/>
+        <path d="M374 119Q438 123 513 155L613 157Q485 125 374 119" fill="#efca66"/>
+        <g fill="none" stroke="#737c49" stroke-linecap="round">
+          <path d="M66 147Q277 119 533 125M115 156Q275 135 510 132M210 156Q377 142 547 142M622 155Q507 128 403 121M575 155Q476 125 405 122M509 157Q429 127 388 124" stroke-width="1.3"/>
+          <path d="M65 153Q211 135 316 134M175 153Q321 139 487 138M252 157Q393 144 519 147M411 125Q491 135 540 153M462 126Q560 137 597 151" stroke-width="2.2" stroke-dasharray="1 5"/>
+        </g>
+        <path d="M287 157Q314 145 366 138Q431 127 347 120Q454 128 386 141Q345 150 333 157Z" fill="#f8f5eb"/>
+        <path d="M0 159Q133 151 271 157Q154 161 0 159M347 159Q548 154 685 159Q605 162 347 159" fill="#6c7a4f"/>
+        <g color="#3b563d">
+          <use href="#wing" transform="translate(232 56) rotate(-7) scale(.75)"/>
+          <use href="#wing" transform="translate(273 30) rotate(8) scale(.98)"/>
+          <use href="#wing" transform="translate(326 46) rotate(12) scale(.54)"/>
+          <use href="#reed" transform="translate(603 163) rotate(-8) scale(.92)"/>
+          <use href="#reed" transform="translate(619 160) rotate(12) scale(1.27)"/>
+          <use href="#reed" transform="translate(643 162) rotate(36) scale(-.82 .82)"/>
+        </g>
+        <g color="#95853d">
+          <use href="#reed" transform="translate(584 162) rotate(-23) scale(.68)"/>
+          <use href="#reed" transform="translate(638 159) rotate(17) scale(.94)"/>
+          <use href="#reed" transform="translate(151 160) rotate(-17) scale(.51)"/>
+          <use href="#reed" transform="translate(166 160) rotate(4) scale(-.4 .4)"/>
+        </g>
+      </symbol>
+
+      <!-- Shared woven canvas, hardware and thread. -->
+      <pattern id="linen" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(3)">
+        <path d="M0 0H5M0 2H5M1 0V5" fill="none" stroke="#fef6cf" opacity=".21" stroke-width=".7"/>
+        <path d="M3 0V5M0 4H5" fill="none" stroke="#361f13" opacity=".2" stroke-width=".56"/>
+        <path d="M0 2h1M3 4h1" stroke="#fffacb" opacity=".22" stroke-width=".9"/>
+      </pattern>
+      <pattern id="webbing" patternUnits="userSpaceOnUse" width="3" height="3">
+        <path d="M0 1H3M1.5 0V3" stroke="#321d10" opacity=".27" stroke-width=".9"/>
+      </pattern>
+      <radialGradient id="shadow">
+        <stop stop-color="#654512" stop-opacity=".32"/>
+        <stop offset=".68" stop-color="#513916" stop-opacity=".15"/>
+        <stop offset="1" stop-color="#654512" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="gold" x2=".95" y2=".23">
+        <stop stop-color="#cd8125"/><stop offset=".1" stop-color="#edab3d"/><stop offset=".58" stop-color="#f2b64e"/><stop offset=".94" stop-color="#dc922e"/><stop offset="1" stop-color="#bd6f19"/>
+      </linearGradient>
+      <linearGradient id="fern" x2=".87" y2=".61">
+        <stop stop-color="#5d8771"/><stop offset=".45" stop-color="#7c9c73"/><stop offset=".9" stop-color="#547d61"/><stop offset="1" stop-color="#3b624d"/>
+      </linearGradient>
+      <linearGradient id="brick" x2="1" y2=".08">
+        <stop stop-color="#a4402b"/><stop offset=".13" stop-color="#e17d51"/><stop offset=".35" stop-color="#dd6945"/><stop offset=".48" stop-color="#e6885e"/><stop offset=".84" stop-color="#c45235"/><stop offset=".94" stop-color="#ad432f"/><stop offset="1" stop-color="#883121"/>
+      </linearGradient>
+      <linearGradient id="indigo" x2=".83" y2=".62">
+        <stop stop-color="#647e98"/><stop offset=".42" stop-color="#7894aa"/><stop offset="1" stop-color="#486884"/>
+      </linearGradient>
+      <linearGradient id="brass" x2=".9" y2=".4">
+        <stop stop-color="#a66932"/><stop offset=".45" stop-color="#ffdc7f"/><stop offset="1" stop-color="#a9682a"/>
+      </linearGradient>
+      <g id="tag">
+        <path d="M0 0h18v11H0z" stroke="#b38e5e" stroke-width=".8" fill="#fff1cb"/>
+        <path d="M2 1v9M16 1v9" stroke="#977345" stroke-width=".8" stroke-dasharray="1 1"/>
+        <path d="M4 5q3-1 5 1q1-3 5-3q-2 1-4 5H8Q7 6 4 5Z" fill="#36563b"/>
+      </g>
+
+      <!-- Kingfisher on a box bag, three-sided zip. -->
+      <path id="box-front" d="M38 83Q40 79 50 79L189 83Q202 84 203 92L205 192Q205 203 191 205L49 199Q37 198 36 190Z"/>
+      <path id="box-lid" d="M39 78Q39 72 50 67L83 54Q91 51 102 51L226 55Q244 56 246 65L247 78L200 101L39 95Z"/>
+      <path id="box-strap" d="M93 70Q89 20 115 16Q145 10 166 20Q185 27 181 71L164 73Q169 32 152 31L124 30Q105 31 109 70Z"/>
+      <symbol id="DT-17" viewBox="0 0 280 220">
+        <ellipse cx="143" cy="197" rx="124" ry="16" fill="url(#shadow)"/>
+        <g stroke-linecap="round" stroke-linejoin="round">
+          <path d="M190 204Q199 205 209 200L244 181Q249 177 249 168L246 69L195 91Z" fill="#a85d20" stroke="#743d1e" stroke-width="2"/>
+          <path d="M204 109L243 89L244 164L238 172L207 191Z" fill="#bc7126"/>
+          <path d="M207 109L244 90L246 174L207 197Z" fill="url(#linen)"/>
+          <path d="M209 112L211 195L241 177L240 97" fill="none" stroke="#ffd585" stroke-width="1" stroke-dasharray="3 3"/>
+          <use href="#box-front" fill="url(#gold)" stroke="#874c22" stroke-width="2"/>
+          <use href="#box-front" fill="url(#linen)"/>
+          <path d="M43 113L42 186Q42 193 52 193L188 199Q198 199 198 192L196 113" fill="none" stroke="#ffe2a0" stroke-width="1.1" stroke-dasharray="3 3"/>
+          <path d="M37 190L58 172L47 186L65 182L43 195ZM202 190L186 170L196 188L182 185L200 198Z" fill="#824015" opacity=".25"/>
+          <path d="M38 91L200 97L247 75V88L201 111L37 104Z" fill="#463627" stroke="#723f1d" stroke-width="2"/>
+          <path d="M40 99L200 105L246 82" stroke="#eec978" stroke-dasharray="1 3" stroke-width="3.6" fill="none"/>
+          <use href="#box-lid" fill="#f5c466" stroke="#875023" stroke-width="2"/>
+          <path d="M42 78L185 82Q201 83 201 89L200 100L40 94Z" fill="#e7a238"/>
+          <path d="M201 88L245 66L246 78L201 100Z" fill="#c27a2b"/>
+          <use href="#box-lid" fill="url(#linen)"/>
+          <path d="M39 78L190 83Q197 83 201 88L245 66" fill="none" stroke="#995416" stroke-width="2"/>
+          <path d="M44 90L199 96L244 74M53 74L89 60Q94 58 124 60L227 63" fill="none" stroke="#fff3c4" stroke-width="1.3" stroke-dasharray="3 3"/>
+          <path d="M40 99l14 1-2 6-12-1z" fill="url(#brass)" stroke="#5a341c" stroke-width="1.6"/>
+          <path d="M45 103L27 129Q19 127 22 120L42 101Z" fill="#61402a" stroke="#36271d" stroke-width="1.3"/>
+          <path d="M39 108L26 122" stroke="#d3b47f" stroke-width="1.6"/>
+          <use href="#box-strap" transform="translate(10 -5)" fill="#85512a" stroke="#492b20" stroke-width="1.8"/>
+          <use href="#box-strap" fill="#634931" stroke="#412e21" stroke-width="2"/>
+          <use href="#box-strap" fill="url(#webbing)"/>
+          <path d="M96 66Q92 21 117 19Q161 15 171 28Q180 38 178 66M106 65Q102 27 122 27L153 28Q173 28 167 66" fill="none" stroke="#d7ad70" stroke-width="1" stroke-dasharray="2.4 3"/>
+          <path d="M89 58L111 60L113 72L91 72ZM161 62L183 63L184 74L162 74Z" fill="#6b4730" stroke="#443224" stroke-width="1.3"/>
+          <path d="M92 61L110 70M92 70L109 62M164 64L181 72M165 72L181 65" fill="none" stroke="#dfb573" stroke-width=".9"/>
+          <g transform="translate(66 109) rotate(2)">
+            <path d="M0 67L90 69M65 68L76 61" fill="none" stroke="#644021" stroke-width="3.5"/>
+            <path d="M29 76L11 79L36 53M39 58l-3 10m11-10 3 10m-17 0h8m4 0h8" fill="#11465b" stroke="#a74024" stroke-width="2.5"/>
+            <path d="M10 68Q21 46 30 26Q26 9 45 6Q64 2 71 19L108 21L73 26L64 33Q70 48 55 60Q43 68 26 55Z" fill="#f9dfa2" stroke="#834a24" stroke-width="2.5"/>
+            <path d="M41 27Q52 17 62 26Q56 31 61 38Q67 51 51 59Q40 63 30 54Z" fill="#e06a28"/>
+            <path d="M13 65Q19 45 32 29Q25 9 46 7Q64 5 69 21L61 29Q51 26 42 33L34 50Z" fill="#0d536a"/>
+            <path d="M17 57Q20 41 32 32L49 28Q56 46 17 57Z" fill="#3d98a0" stroke="#103f57" stroke-width="1.4"/>
+            <path d="M22 53Q42 44 45 36M26 44L38 37M34 16Q42 8 60 13" fill="none" stroke="#9ad5c3" stroke-width="2"/>
+            <path d="M37 20Q49 14 58 22L52 28Q41 25 37 20" fill="#eb8f3b"/>
+            <path d="M59 24L70 24Q57 35 62 39L48 29Z" fill="#fff3c7"/>
+            <path d="M67 18L109 21L65 25Z" fill="#263036" stroke="#392b21" stroke-width="1.5"/>
+            <circle cx="59" cy="18" r="3.5" fill="#182829" stroke="#ffecc3" stroke-width=".8"/>
+            <circle cx="60" cy="17" r="1" fill="#fff"/>
+            <path d="M19 58Q24 39 34 30Q30 11 47 10Q60 8 66 18M38 58Q55 68 61 48" stroke="#fff0be" fill="none" stroke-width="1" stroke-dasharray="2 3"/>
+          </g>
+          <use href="#tag" transform="translate(213 136) skewY(-25) scale(1.12)"/>
+        </g>
+      </symbol>
+
+      <!-- Walking crake stitched onto a curved flap. -->
+      <path id="satchel" d="M79 89Q85 83 95 82L231 86Q243 89 242 102L248 181Q247 198 228 201L91 206Q75 204 73 191Z"/>
+      <path id="flap" d="M71 89Q75 78 93 78L222 79Q240 80 241 95L239 135Q237 164 211 166L116 169Q85 171 81 143Z"/>
+      <path id="strap" d="M57 139Q6 113 40 54Q75-3 173 14Q240 26 237 100"/>
+      <symbol id="DT-21" viewBox="0 0 280 220">
+        <ellipse cx="142" cy="198" rx="123" ry="15" fill="url(#shadow)"/>
+        <g stroke-linecap="round" stroke-linejoin="round">
+          <g fill="none">
+            <use href="#strap" stroke="#483220" stroke-width="17"/>
+            <use href="#strap" stroke="#a96e3d" stroke-width="13.5"/>
+            <use href="#strap" stroke="url(#webbing)" stroke-width="13"/>
+            <use href="#strap" stroke="#e2b973" stroke-width="11" stroke-dasharray="1 3.7"/>
+            <use href="#strap" stroke="#945d2c" stroke-width="8"/>
+            <path d="M60 30Q91 10 139 13" stroke="#64472a" stroke-width="8"/>
+          </g>
+          <g transform="translate(73 12) rotate(-16)">
+            <rect width="18" height="20" rx="3" fill="none" stroke="#50351f" stroke-width="4.7"/>
+            <rect width="18" height="20" rx="3" fill="none" stroke="#ebbc6b" stroke-width="2"/>
+            <path d="M9 0V20" stroke="#eeb96a" stroke-width="3"/>
+          </g>
+          <path d="M89 205Q79 205 67 202L43 194Q33 188 36 173L42 99Q44 83 63 81L87 78Z" fill="#345441" stroke="#283e32" stroke-width="2"/>
+          <path d="M44 177L50 110Q64 111 71 121L68 198L48 189Z" fill="#42684d"/>
+          <path d="M44 177L50 110Q64 111 71 121L68 198L48 189Z" fill="url(#linen)"/>
+          <path d="M40 177L47 106Q52 84 71 87M69 197L71 103" fill="none" stroke="#bbbe81" stroke-dasharray="3 3" stroke-width="1.1"/>
+          <path d="M48 111L51 86Q63 80 73 89L71 111Z" fill="#36583e" stroke="#273a2b" stroke-width="2"/>
+          <rect x="46" y="101" width="25" height="21" rx="5" fill="none" stroke="#52361c" stroke-width="5"/>
+          <rect x="46" y="101" width="25" height="21" rx="5" fill="none" stroke="url(#brass)" stroke-width="3"/>
+          <path d="M52 120l14 1-4 29-17-2Z" fill="#9f6334" stroke="#452f1a" stroke-width="1.5"/>
+          <path d="M54 124l9 1-3 21-12-1Z" fill="none" stroke="#f3ce87" stroke-dasharray="2 3"/>
+          <path d="M49 181L63 154L58 190" fill="#2d4e37"/>
+          <use href="#satchel" fill="url(#fern)" stroke="#2c4535" stroke-width="2"/>
+          <use href="#satchel" fill="url(#linen)"/>
+          <path d="M81 160L80 190Q83 201 95 200L227 195Q242 194 242 180L240 148" stroke="#ebdca4" stroke-dasharray="3 3" stroke-width="1" fill="none"/>
+          <path d="M79 131Q84 174 117 176L212 172Q238 171 241 137Z" fill="#23392b" opacity=".52"/>
+          <use href="#flap" fill="url(#fern)" stroke="#284133" stroke-width="2.2"/>
+          <use href="#flap" fill="url(#linen)"/>
+          <path d="M79 91Q82 85 95 85L220 85Q233 86 234 95L233 131Q231 157 211 159L118 163Q92 164 88 140Z" fill="none" stroke="#e1dba4" stroke-width="1.35" stroke-dasharray="3.5 3"/>
+          <path d="M94 165Q105 171 129 170L221 166Q244 161 241 129" fill="none" stroke="#234b35" stroke-width="2"/>
+          <path d="M152 151H172V179Q161 187 152 179Z" fill="#985f32" stroke="#49311f" stroke-width="1.5"/>
+          <path d="M155 154H169V177Q162 182 155 177Z" fill="none" stroke="#edd18d" stroke-width="1" stroke-dasharray="2 2"/>
+          <circle cx="162" cy="166" r="6.3" fill="url(#brass)" stroke="#523721" stroke-width="1.5"/>
+          <circle cx="161" cy="165" r="3" fill="none" stroke="#d89a4b" stroke-width="1.2"/>
+          <g transform="translate(90 99) rotate(-3)">
+            <path d="M18 37L13 47L7 47L13 48L13 52M31 37L36 48L44 49M35 47L39 52" fill="none" stroke="#eda960" stroke-width="2.4"/>
+            <path d="M2 16L14 20Q25 17 33 19Q35 4 43 3Q52 1 55 12L66 17L54 19Q50 47 24 42Q6 39 2 16Z" fill="#3c3530" stroke="#f4d5a2" stroke-width="2"/>
+            <path d="M18 36Q39 41 41 23L52 18Q48 39 34 41Z" fill="#dccba2"/>
+            <path d="M10 24Q24 14 39 24Q28 42 10 24Z" fill="#976342" stroke="#2e2924" stroke-width="1.6"/>
+            <path d="M15 25L25 28M21 23L31 26M19 31L26 33" stroke="#d1a473" stroke-width="1.6"/>
+            <path d="M40 6L47 1L53 6L51 11Z" fill="#ca522f"/>
+            <path d="M52 12L67 17L52 17Z" fill="#f6a24a" stroke="#56351e" stroke-width="1"/>
+            <circle cx="47" cy="12" r="2.7" fill="#101e1d" stroke="#f4e3b3" stroke-width="1"/>
+            <path d="M6 20L11 28M38 16L41 8M38 39Q47 34 48 25" stroke="#f7e6b1" stroke-width="1.1" fill="none" stroke-dasharray="2 3"/>
+          </g>
+          <use href="#tag" transform="translate(199 137) scale(1.25) rotate(-2)"/>
+        </g>
+      </symbol>
+
+      <!-- Long-necked heron beside the seam of a drawstring pouch. -->
+      <path id="sack" d="M91 54Q74 69 76 106L72 178Q71 197 99 201Q146 211 192 199Q214 195 212 178L206 94Q205 71 190 54Q163 31 91 54Z"/>
+      <path id="gather" d="M90 52Q86 40 79 22Q84 12 97 17Q106 3 122 13Q139 2 151 13Q169 3 179 16Q189 13 202 20L190 53Q159 66 90 52Z"/>
+      <symbol id="DT-36" viewBox="0 0 280 220">
+        <ellipse cx="148" cy="200" rx="97" ry="14" fill="url(#shadow)"/>
+        <g stroke-linejoin="round" stroke-linecap="round">
+          <use href="#sack" fill="url(#brick)" stroke="#823c2a" stroke-width="2.2"/>
+          <use href="#sack" fill="url(#linen)"/>
+          <path d="M76 140Q84 69 103 55Q84 109 88 151Q88 180 82 184M103 58Q95 93 116 134Q98 108 103 58M113 53Q117 81 133 92L126 55M144 56Q131 78 140 118L158 58M166 54Q189 62 197 105Q184 78 173 79M194 87Q200 115 196 165L209 180L205 105Z" fill="#782e20" opacity=".31"/>
+          <path d="M128 60Q129 92 136 103L139 62ZM119 150Q90 173 87 193L107 184ZM95 70Q84 110 84 141L101 72M163 58L169 74L184 87Z" fill="#ffb982" opacity=".36"/>
+          <path d="M74 179L92 161L82 181L113 175Q98 188 79 191M201 174L181 165L200 185L174 184L206 192L210 183Z" fill="#983e2d" opacity=".64"/>
+          <path d="M75 182Q81 196 144 197Q199 195 210 181" fill="none" stroke="#873022" stroke-width="2"/>
+          <path d="M77 178Q83 190 144 191Q196 189 208 178M178 55Q196 77 195 115L200 186" fill="none" stroke="#ffd49b" stroke-width="1.15" stroke-dasharray="3 3"/>
+          <path d="M181 54Q199 78 199 110L204 187" fill="none" stroke="#7e372a" stroke-width="1.5"/>
+          <path d="M82 22Q89 1 115 11Q138 4 159 10Q185 5 202 20Q157 50 82 22" fill="#8d3927" stroke="#743223" stroke-width="1.5"/>
+          <use href="#gather" fill="url(#brick)" stroke="#843825" stroke-width="2"/>
+          <use href="#gather" fill="url(#linen)"/>
+          <path d="M87 19L94 45L104 46L96 16M114 10L120 48L127 47L123 15M151 12L146 48L157 47L158 13M180 17L172 46L185 45L189 19" fill="#84301e" opacity=".45"/>
+          <path d="M81 23Q89 18 96 22Q104 11 121 19Q139 9 152 19Q169 10 179 22Q191 18 199 24M93 40Q138 48 191 40M92 59Q143 69 192 57" stroke="#ffcc91" fill="none" stroke-dasharray="3 3" stroke-width="1.15"/>
+          <g fill="none">
+            <path d="M196 52Q214 29 225 50Q244 80 207 99M195 51Q221 42 231 67Q243 94 227 115M93 51Q58 57 43 79Q33 106 55 139M92 48Q64 32 54 68Q43 100 62 130" stroke="#573521" stroke-width="6.5"/>
+            <path d="M196 52Q214 29 225 50Q244 80 207 99M195 51Q221 42 231 67Q243 94 227 115M93 51Q58 57 43 79Q33 106 55 139M92 48Q64 32 54 68Q43 100 62 130" stroke="#e9c794" stroke-width="4"/>
+            <path d="M196 52Q214 29 225 50Q244 80 207 99M195 51Q221 42 231 67Q243 94 227 115M93 51Q58 57 43 79Q33 106 55 139M92 48Q64 32 54 68Q43 100 62 130" stroke="#9c693f" stroke-dasharray="1 3.5" stroke-width="3.6"/>
+            <path d="M90 49Q136 58 191 49" stroke="#723c25" stroke-width="8"/>
+            <path d="M90 49Q136 58 191 49" stroke="#efd49f" stroke-width="5"/>
+            <path d="M90 49Q136 58 191 49" stroke="#b9804c" stroke-width="4" stroke-dasharray="1 3.3"/>
+          </g>
+          <path d="M79 41L95 44L91 60L75 55ZM190 44L204 42L208 56L194 60Z" fill="#67462b" stroke="#482d1b" stroke-width="2"/>
+          <path d="M80 46L92 49M194 49L203 47" stroke="#be8c51" stroke-width="2.6"/>
+          <path d="M51 135L58 132L63 141L55 145ZM57 129L64 124L71 132L64 137ZM225 108L233 110L230 119L222 118ZM205 92L213 96L209 105L201 100Z" fill="#9e6632" stroke="#523324" stroke-width="1.6"/>
+          <g transform="translate(120 66)">
+            <path d="M39 74L37 92L41 113L32 114M52 74L48 99L57 112L48 112" fill="none" stroke="#473e35" stroke-width="3"/>
+            <path d="M39 74L37 92L41 113L32 114M52 74L48 99L57 112L48 112" fill="none" stroke="#f0a653" stroke-width="1.5"/>
+            <path d="M26 19Q29 6 44 9Q60 12 58 26Q58 35 43 41Q32 45 39 54Q55 46 64 62L73 79L53 78Q40 83 28 70Q15 53 31 37Q39 31 45 26Q49 18 41 20L31 22Z" fill="#fbefd2" stroke="#473c30" stroke-width="1.7"/>
+            <path d="M34 12Q43 3 53 12L68 15Q54 16 53 19L42 14Z" fill="#283d45"/>
+            <path d="M30 15L-3 22L31 21Z" stroke="#4b3828" stroke-width="1" fill="#efaf4b"/>
+            <circle cx="35" cy="16" r="2.2" fill="#243237"/>
+            <path d="M37 57Q51 43 62 61L72 78L51 73Q39 72 37 57Z" fill="#879ba5" stroke="#46565b" stroke-width="1.4"/>
+            <path d="M39 59Q47 72 66 73L72 78L49 74Z" fill="#2c4753"/>
+            <path d="M43 60L55 66M48 56L60 64M29 44Q24 54 30 62M48 21Q53 29 40 35" fill="none" stroke="#b3c3bc" stroke-width="1.25"/>
+            <path d="M34 11Q60 6 56 29M30 40Q13 60 38 74L67 77" stroke="#fff8df" stroke-width="1.25" fill="none" stroke-dasharray="2.2 3"/>
+          </g>
+          <use href="#tag" transform="translate(91 147) rotate(4) scale(1.23)"/>
+        </g>
+      </symbol>
+
+      <!-- Pair of swallows on a flat, wide tote, with two canvas handles. -->
+      <path id="wide-top" d="M21 108Q22 100 34 94L84 57Q90 52 107 54L247 68Q261 70 259 80L211 140Q204 147 185 145L32 121Q21 119 21 108"/>
+      <path id="wide-front" d="M21 110Q24 120 44 121L201 143L206 203Q202 211 181 207L32 184Q21 181 21 169Z"/>
+      <path id="tote-back" d="M111 63Q122 3 177 6Q220 6 223 69L206 69Q202 21 174 22Q138 18 128 66Z"/>
+      <path id="tote-front" d="M57 127Q50 199 102 207Q167 220 164 139L148 136Q152 203 106 192Q67 186 74 129Z"/>
+      <g id="flying">
+        <path d="M0 28Q15 22 30 30Q24 5 11 0Q38 5 43 24Q47 20 55 24L62 28L55 30Q54 36 44 37Q36 50 12 54Q26 44 28 36L-3 43L17 33Z" fill="#213447" stroke="#fff0cd" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M19 39L31 32L46 30Q51 36 41 36L29 42Z" fill="#fff2d3"/>
+        <path d="M44 31L55 28Q53 35 47 35Z" fill="#dc6431"/>
+        <path d="M28 14Q34 18 37 26M23 12Q28 17 32 25M27 47L36 41" fill="none" stroke="#8aa1a8" stroke-width="1.3" stroke-linecap="round"/>
+        <circle cx="51" cy="26.4" r="1.1" fill="#fff7d1"/>
+      </g>
+      <symbol id="DT-42" viewBox="0 0 280 220">
+        <ellipse cx="139" cy="190" rx="131" ry="22" fill="url(#shadow)"/>
+        <g stroke-linejoin="round" stroke-linecap="round">
+          <use href="#tote-back" fill="#d6b780" stroke="#5e432d" stroke-width="2"/>
+          <use href="#tote-back" fill="url(#webbing)"/>
+          <path d="M115 60Q127 5 176 10Q219 10 219 66M124 62Q136 15 175 19Q204 18 209 64" fill="none" stroke="#fff0bf" stroke-width="1.3" stroke-dasharray="3 3"/>
+          <path d="M195 139L259 79L261 147Q261 156 248 167L207 201Q202 206 194 207Z" fill="#314b65" stroke="#223143" stroke-width="2"/>
+          <path d="M207 150L252 96L255 151L211 190L227 160Z" fill="#3e5e78"/>
+          <path d="M202 138L258 83L260 154L207 200Z" fill="url(#linen)"/>
+          <path d="M208 142L211 191L254 151L252 101" fill="none" stroke="#c6d4d0" stroke-width="1" stroke-dasharray="3 3"/>
+          <use href="#wide-front" fill="#496782" stroke="#243747" stroke-width="1.9"/>
+          <use href="#wide-front" fill="url(#linen)"/>
+          <path d="M25 173L46 154L35 174ZM192 201L174 174L193 187L198 158L201 197" fill="#2c485f"/>
+          <use href="#wide-top" fill="url(#indigo)" stroke="#27394b" stroke-width="2"/>
+          <use href="#wide-top" fill="url(#linen)"/>
+          <path d="M31 108L89 63Q95 60 106 61L246 75Q253 75 246 84L205 133Q201 139 189 137L37 115Q30 114 31 108Z" fill="none" stroke="#e2dcbd" stroke-width="1.3" stroke-dasharray="3 3"/>
+          <path d="M24 116Q26 123 45 126L189 147Q199 150 204 145L258 85" stroke="#182c3d" stroke-width="3" fill="none"/>
+          <path d="M27 131L28 168Q29 177 42 178L187 201Q195 201 198 198L196 154" fill="none" stroke="#d9dfd2" stroke-width="1" stroke-dasharray="3 3"/>
+          <use href="#flying" transform="translate(72 76) rotate(-5) scale(1.07 .82)"/>
+          <use href="#flying" transform="translate(150 79) rotate(9) scale(.94 .82)"/>
+          <use href="#tote-front" fill="#e1c18b" stroke="#674d34" stroke-width="1.9"/>
+          <use href="#tote-front" fill="url(#webbing)"/>
+          <path d="M60 132Q55 197 103 204Q162 215 160 142M70 130Q63 191 106 195Q156 205 151 141" fill="none" stroke="#fff1c9" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <path d="M58 126L75 129L74 145L56 142ZM148 139L164 141L164 158L147 156Z" fill="#cfad76" stroke="#745735" stroke-width="1.4"/>
+          <path d="M60 128L72 143M58 140L72 130M150 142L162 156M149 154L162 144" fill="none" stroke="#fff0c5" stroke-width="1.3"/>
+          <use href="#tag" transform="translate(98 148) rotate(9) scale(1.35)"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 64 48"><use href="#mark"/></svg>
+        <span>들참</span>
+        <span class="brand-kind">도시락 가방</span>
+      </div>
+      <button class="measure" type="button" data-open="size" aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="#ruler"/></svg>
+        치수 보는 법
+      </button>
+    </header>
+
+    <main>
+      <div class="intro">
+        <svg class="landscape" viewBox="0 0 690 164" aria-hidden="true"><use href="#fields"/></svg>
+        <div class="intro-copy">
+          <p class="collection">논둑의 새들</p>
+          <h1>내 가방 쪽지</h1>
+          <p class="instructions">가방을 고른 뒤 <strong>‘적용’</strong>을 누르면 쪽지가 바뀌어요.</p>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend class="sr">가방 하나 고르기</legend>
+        <div id="choices"></div>
+      </fieldset>
+
+      <section class="tray" aria-label="가방 선택과 내 쪽지">
+        <div class="editing">
+          <div class="summary">
+            <span class="caption">선택</span>
+            <strong id="draft"></strong>
+            <span id="status"></span>
+          </div>
+          <div class="actions">
+            <button type="button" id="cancel">취소</button>
+            <button type="button" id="apply">적용</button>
+          </div>
+        </div>
+        <div class="ticket">
+          <div class="summary">
+            <svg aria-hidden="true" viewBox="0 0 44 48"><use href="#note"/></svg>
+            <span class="caption">내 쪽지</span>
+            <strong id="saved"></strong>
+            <span id="saved-code"></span>
+          </div>
+          <a id="save-file" class="download">
+            <svg aria-hidden="true" class="icon"><use href="#download"/></svg>
+            쪽지 받기 <span>TXT</span>
+          </a>
+        </div>
+      </section>
+      <p class="sr" id="feedback" role="status"></p>
+    </main>
+  </div>
+
+  <dialog aria-labelledby="dialog-title" id="details">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <button type="button" class="x" aria-label="창 닫기" data-close autofocus>
+        <svg class="icon" aria-hidden="true"><use href="#plus"/></svg>
+      </button>
+    </div>
+    <div id="dialog-content"></div>
+    <div class="dialog-foot">
+      <button type="button" data-close>닫기</button>
+    </div>
+  </dialog>
+
+  <template id="dimensions">
+    <svg viewBox="0 0 330 180" class="diagram" role="img" aria-label="안쪽 바닥의 가로와 세로, 바닥부터 윗면까지 높이를 잰 직육면체">
+      <g stroke="#345741" stroke-linejoin="round" stroke-width="1.5">
+        <path fill="#f1dfb4" d="M51 60h159l61-32H112z"/>
+        <path fill="#f9eed1" d="M51 60h159v81H51z"/>
+        <path fill="#d2cca4" d="M210 60l61-32v81l-61 32z"/>
+        <path d="M112 28v81l-61 32m61-32h159" stroke-dasharray="3 4" fill="none"/>
+        <path d="M51 148v8m0-4h159m0-4v8m5-5 4 7m-2-4 61-33m-2-4 4 7m-1-96h8m-4 0v81m-4 0h8" fill="none" stroke="#ab5b30"/>
+      </g>
+      <g font-size="14" font-weight="700" fill="#274933" text-anchor="middle">
+        <text x="130" y="171">가로</text><text x="264" y="157">세로</text><text x="306" y="74">높이</text>
+      </g>
+    </svg>
+    <h3>안쪽 바닥 가로 × 세로 × 가방 높이 (cm)</h3>
+    <p>뚜껑을 닫은 찬통의 가장 넓은 부분을 재세요. 여러 개를 넣는다면 담을 모양대로 놓고 전체 길이와 높이를 재면 돼요.</p>
+    <p>가방의 세 치수와 하나씩 비교하고, 손으로 꺼낼 여유도 남겨 주세요.</p>
+  </template>
+</body>
+</html>
