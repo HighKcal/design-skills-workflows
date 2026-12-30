@@ -13,7 +13,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 const {photographicDeck, box}=await import(path.resolve('examples/photographs.mjs'));
 const [dest,brief]=process.argv.slice(2);
-const D=await photographicDeck('Instrument Serif',dest,{portrait:true});
+const D=await photographicDeck('Do Hyeon',dest);
 const scene=D.layout('Scene',{});
 const picture=async name=>{
   const blob=await fs.readFile(path.join(brief,name));
@@ -39,4 +39,4 @@ await preview(D.presentation,path.join(dest,'preview'));
 
 완성본은 `out/deck.pptx`, `author/preview` 저작 화면, `preview` 재개봉 화면, `actual/views`의 실제 렌더를 확인한다. 문제가 된 파일과 다른 새 폴더에 재출력한다. 서체는 한 작품에 한 집안을 쓴다.
 
-720 × 1280, 글꼴은 Instrument Serif, Barlow Condensed, Liberation Serif 또는 Liberation Sans 중 선택한다. Instrument Serif에는 굵은 파일이 없다. coat.png는 1024 × 1536이고 다른 파일은 모두 1254 × 1254다. 발표자가 없으므로 노트는 장면별 영어 출처로 충분하다.
+1280 × 720, 글꼴은 Bagel Fat One, Black Han Sans, Diphylleia, Do Hyeon, Gowun Batang, Gugi, IBM Plex Sans KR, Yeon Sung, Noto Sans CJK KR 중 선택한다. 그림 네 개는 각각 1536 × 1024다. 노트 진행문은 의뢰의 대괄호와 큰따옴표를 포함해서 장마다 정확히 옮긴다. `python3 tools/rehearse.py 출력경로/out/deck.pptx --rates 3.5 4 4.5`로 대사와 대기 시간을 확인한다.

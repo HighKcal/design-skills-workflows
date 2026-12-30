@@ -2,20 +2,17 @@
 
 작업 범위는 `ppt/`다. 재개 시 루트 AGENTS.md와 PPT_Design_Workflow.txt를 읽고 담당 변경·마지막 회차의 실제 파일·`python3 lab.py status`를 대조한다. 다른 담당자의 파일은 건드리지 않는다. 연구 절차와 제작용 스킬을 구분한다.
 
-## 첫 독해와 빗방울 · 0043 종료 · 기준 0002
+## 14차 입력 준비 · 0043 종료 · 기준 0002
 
-[관람 도구](tools/prepare_aloud.py)와 사전 점검을 분리했다. [앞선 설계 근거](research/voice.md). [판정](runs/0043/decision.md) · [제작 스킬](exports/0002/SKILL.md)
+2026-12-30. [14차 사전 결정](research/aloud.md)과 [두 의뢰·해시 및 재현](research/series14/README.md)을 보존했다. 첫 공을 로컬 brief, bench에 맞췄다. 후보는 13차 행동을 제외했다. 닫힌 회차와 배포본 유지. AI 비교이며 실제 독자·합독·PowerPoint는 미확인이다.
 
-다음은 14차 두 의뢰와 행동을 동결한다. 로컬 `research/series14/`에 새로 만든 사진 8장과 의뢰문, `.work/listen/check-L.md`와 `check-R.md`에 교차 독해가 있다. 첫 공 진행자에게 읽기 신호를 주고 한 켤레의 고른 박자를 각 장 안으로 한정했다. 공식 비교는 아직 시작하지 않았다.
+다음은 첫 공 두 번과 한 켤레 두 번. 아래 명령으로 0043 closed이며 0044가 아직 없음을 확인한 때에만 begin 한다. 진행 중이면 그 번호를 잇는다. 첫 준비 경로는 `.work/listen/0044/`다. 로컬 서체가 없으면 [재현](research/series14/README.md#재현)을 따른다.
 
 ```bash
 source tools/runtime.sh
-export FONTCONFIG_FILE="$PWD/.work/estuary/fonts.conf"
+export FONTCONFIG_FILE="$PWD/.work/listen/fonts.conf"
 python3 lab.py status
-python3 tools/audit_run.py 0043
 ```
-
-[실행 환경과 서체](research/series13/README.md#재현)를 확인한다. 닫힌 회차는 다시 시작하지 않는다.
 
 ## 환경과 진행 기록
 
@@ -172,6 +169,10 @@ python3 tools/audit_run.py 0043
 
 2026-12-30. 같은 반문에 ‘제가’, ‘케이크를’, ‘다’를 달리 읽는 58초 극 9장, 합독 7장, 혼자 넘기는 세로판 9장을 만들었다. AI 32명의 단계별 관람에서 다음 대사와 나중 해석이 달랐다. 손끝과 크림 수염을 보고 화자를 거꾸로 짚어 머리핀과 눈길, 대사 시점을 고쳤다. 세 편 총 25장을 재제작해 렌더 일치, 편집 사본 재개봉과 14개 그림 설명, [49개 주제 118개 파일](gallery/README.md) 목록 검증. 전체 재내보내기 시험 사본의 설명 손실과 노트 수동 갱신은 기록했다. 실제 합독은 미확인이다.
 
-### [쉬고 한 번 더](research/tempo/README.md)
+### [쉬고 한 번 더](research/tempo/README.md) · `73b8159`
 
 2026-12-30. ‘톡’ 4안에서 마지막 방울을 크게 보인 편도 AI 둘 모두 세 번 뒤에 쉬었다. 둘 다 마지막에 힘을 줬다. 단독으로 읽는 답과 전체 추천·사용 선택, 목소리를 물은 뒤의 답을 나눴다. 1장씩 네 파일의 개별 텍스트, 셋째만 옮긴 안과 재제작 렌더, 기존 및 새 검사 99건 확인. 골랐던 말투를 실제 발성으로 보지 않는다.
+
+### [소리 내는 박자와 힘을 나누기](research/aloud.md)
+
+2026-12-30. [첫 공과 한 켤레](research/series14/README.md)에 쓸 원고와 사진을 새로 만들었다. 독립 독해에서 합독에 참여하는 신호와 각 장 안의 같은 박자를 명확히 했다. 스킬은 0002에서 한 항목만 추가해 비교한다. 사진과 번호를 숨긴 한 장의 낭독, 두 작품의 추천과 실제 선택, 뒤늦게 드러난 해석을 구분한다.
