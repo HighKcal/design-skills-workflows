@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0045",
+  "inputs": {
+    "brief": "049d6516981ce8f8170dd211faff7424c5c6fc891cab56041f39b36f43e031ad",
+    "bench": "b6744555faa6aeba9aa13bcd66e84123a92c58ed7f876c35730c19bef837fc16",
+    "draft": "7b3c6e24c89af243f926a9309481b384be7422d5bf63f8af804ca94f1894cd97",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-30T09:51:44.049468+00:00",
+  "preview": "9fba1c05e5ae1b51ca4f1c3e2bfc14cca836010f5c116555b00cc4513c6ef1c4",
+  "outputs": {
+    "after/out": "8fd93dd383e4a2eecb871172275c63894ebee10cbd88cb23c38dcef240c4aa2e",
+    "after/views": "5cf3fd51b7b176bec816f9e5b3b9bcf0c4f49268bedce4ab8d7dc03ba424b582",
+    "before/out": "71d929fb6127f7d72154862a0ce2ad8a3b4831c4ad963c8b48fb5c87d0f46e1a",
+    "before/views": "523d5246361fb896c983f348a837b9645d5044090e1587e1aba5a03d592d3577",
+    "pair": "424384b577472ef83f1d62ef7a16947db67a2b89e9c575dec31ba386bafdca33"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "2c2ccca14708e3946e831bbba021ce7aa91ac1b488519f1e69b0b6c4ec5f8854",
+  "decision": "hold",
+  "reason": "두 번째 짝도 보류한다. 두 사람 모두 독창성은 B 기준, 진행문 뒤 상영은 A 후보를 선택했다. 네 번의 첫 작품 회상은 전부 같은 사진의 4장이다. 근거는 runs/0045/decision.md 및 공개 전 검토.",
+  "next": "입력을 한 켤레로 바꿔 사전 계획에서 정한 나머지 두 비교를 한다.",
+  "ended": "2026-12-30T10:00:39.669408+00:00"
+}

@@ -2,20 +2,20 @@
 
 작업 범위는 `ppt/`다. 재개 시 루트 AGENTS.md와 PPT_Design_Workflow.txt를 읽고 담당 변경·마지막 회차의 실제 파일·`python3 lab.py status`를 대조한다. 다른 담당자의 파일은 건드리지 않는다. 연구 절차와 제작용 스킬을 구분한다.
 
-## 0044 종료 · 채택본 0002
+## 0045 종료 · 채택본 0002
 
-[이번 비교](runs/0044/decision.md) · [독립 기록](runs/0044/review.md) · [판정 규칙](research/aloud.md) · [두 의뢰와 환경 구성](research/series14/README.md) · [배포본](exports/0002/SKILL.md)
+[이번 비교](runs/0045/decision.md) · [독립 기록](runs/0045/review.md) · [판정 규칙](research/aloud.md) · [두 의뢰와 환경 구성](research/series14/README.md) · [배포본](exports/0002/SKILL.md)
 
-첫 공 두 번째 독립 제작을 시작한다. 0045 부재와 0044 closed를 확인한 뒤 같은 입력으로 `python3 lab.py begin`을 한 번만 쓴다. 별도 [공개 예제](gallery/README.md) 작업은 청음극 기획안 잔향탕이다. `.work/bath/plan.md`와 `seats/`에 첫 4장 세 안을 본 AI 기록, `art/`에 새 장면 7개가 있다. 아직 납품본은 없다.
+이제 [한 켤레 입력](research/series14/train/brief/request.md)으로 brief와 bench를 맞춘 뒤 0046 부재와 0045 closed를 확인하고 `python3 lab.py begin`을 한 번만 쓴다. 별도 기획안 잔향탕은 `.work/bath/plan.md`와 `seats/`에 첫 4장 세 안을 본 AI 기록, `art/`에 새 장면 9개가 있다. `pitch/`와 `ledger/`에 두 편 각 11장, `table/`에 제안 비교 기록이 있다. 이쪽은 아직 납품본을 고르는 중이다.
 
 ```bash
 source tools/runtime.sh
 export FONTCONFIG_FILE="$PWD/.work/listen/fonts.conf"
 python3 lab.py status
-python3 tools/audit_run.py 0044
+python3 tools/audit_run.py 0045
 ```
 
-이 기기의 독립 산출물은 `.work/listen/0044` 아래다. 작업 환경이 바뀌면 [서체 구성](research/series14/README.md#재현)에 따라 설정한다. 닫힌 회차는 그대로 두고 필요하면 `python3 tools/replay_run.py 0044 .work/check-0044 --rebuild`를 새 경로에 실행한다. 각 회차는 같은 모델의 독립 제작자 두 명, 관람 여섯 명, 파일 검토 한 명이다. `tools/prepare_aloud.py`에서 `3 5`에 공연만 `--talk`를 더한다. 앞의 두 짝은 첫 공, 나머지 두 짝은 한 켤레이다. 네 짝의 판단은 마지막에서만 내린다.
+이 기기의 독립 산출물은 `.work/listen/0045` 아래다. 작업 환경이 바뀌면 [서체 구성](research/series14/README.md#재현)에 따라 설정한다. 닫힌 회차는 그대로 두고 필요하면 `python3 tools/replay_run.py 0045 .work/check-0045 --rebuild`를 새 경로에 실행한다. 각 회차는 같은 모델의 독립 제작자 두 명, 관람 여섯 명, 파일 검토 한 명이다. `tools/prepare_aloud.py`에서 `3 5`에 공연만 `--talk`를 더한다. 앞의 두 짝은 첫 공, 나머지 두 짝은 한 켤레이다. 네 짝의 판단은 마지막에서만 내린다.
 
 ## 환경과 진행 기록
 
@@ -180,6 +180,10 @@ python3 tools/audit_run.py 0044
 
 2026-12-30. [첫 공과 한 켤레](research/series14/README.md)에 쓸 원고와 사진을 새로 만들었다. 독립 독해에서 합독에 참여하는 신호와 각 장 안의 같은 박자를 명확히 했다. 스킬은 0002에서 한 항목만 추가해 비교한다. 사진과 번호를 숨긴 한 장의 낭독, 두 작품의 추천과 실제 선택, 뒤늦게 드러난 해석을 구분한다.
 
-### [0044 · 공이 튀는 만큼](runs/0044/decision.md)
+### [0044 · 공이 튀는 만큼](runs/0044/decision.md) · `a24a236`
 
 2026-12-30. 기준 B는 두 명 모두 독창적이고 진행 대사 뒤에 상영하겠다고 했으나 둘 다 소리 세기까지 바꿔 읽었다. 의뢰 뒤 두 명이 A를 택했다. 네 단독 첫 답은 간격을 읽고 세기는 미상이라 우세 없음. 보류. 두 6장 재제작·렌더, 4장 편집, 해시 검산과 비교 화면 일치 확인.
+
+### [0045 · 탁구대 밑의 눈높이](runs/0045/decision.md)
+
+2026-12-30. 두 번째 짝은 독창성 기준 B, 상영 후보 A로 나뉘었다. 첫 편에서는 두 사람 모두 4장 얼굴, 뒤에서는 둘 다 5장 여섯 타를 먼저 떠올렸다. 보류. 두 6장 재제작과 편집·렌더·해시 확인. 0044와 0045 전부 원본과 한 줄만 바꾼 사본의 그림 설명은 같았고 전부 다시 내보낸 추가 시험본은 사라졌다.
