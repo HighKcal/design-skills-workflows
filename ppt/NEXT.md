@@ -2,12 +2,11 @@
 
 작업 범위는 `ppt/`다. 재개 시 루트 AGENTS.md와 PPT_Design_Workflow.txt를 읽고 담당 변경·마지막 회차의 실제 파일·`python3 lab.py status`를 대조한다. 다른 담당자의 파일은 건드리지 않는다. 연구 절차와 제작용 스킬을 구분한다.
 
-## 13차 · 물건에 손을 대면
+## 시연 비교 준비
 
-2026-12-30 재개. [12월 29일의 중단 기록](https://github.com/HighKcal/design-skills-workflows/blob/87b87a6/ppt/NEXT.md)에 있는 네 개 조사 메모를 [시연 연구](research/demonstration.md)에 반영했다. 0038은 이미 닫혔다. 0002를 유지한다. [토마토트](examples/market/studio.md)는 설계 참고용이다.
+2026-12-30. [제품 시연 조사](research/demonstration.md)와 [예상과 확인을 나눈 엽서](examples/dawn/studio.md) 완료. [12월 29일의 중단 기록](https://github.com/HighKcal/design-skills-workflows/blob/87b87a6/ppt/NEXT.md)에 있는 메모 네 개는 로컬에 보존했다. 0038은 닫혔다. 0002를 유지한다. 별도 [토마토트](examples/market/studio.md)와 엽서는 판정용 입력에서 제외한다.
 
-- `.work/dawn/`에서 종이 엽서를 시연하는 7장짜리 PPTX를 만들었다. `room`은 먼저 예상한 네 독자, `screen`은 두 구도를 본 독자, `booth`는 인사말을 종이 밖에 옮긴 뒤의 독자다. 후자의 선택과 실제 파일을 대조해서 예제로 공개한다. 스킬 판정과 분리한다.
-- 다음 과제의 제품 콘셉트 작업은 `.work/r13/`에서 진행한다. 새 의뢰 2개와 평가 기준, 배포본과 후보를 확인하고 고정한 다음에만 0039를 연다. 아직 제작자에게 배정하지 않았다. 재개할 때 `source tools/runtime.sh` 후 `python3 lab.py status`로 다시 확인한다.
+`.work/r13/bird/`와 `.work/r13/tag/`의 콘셉트 사진에서 시연 자료를 고른다. 쪽지를 무는 새, 옷걸이와 맞춰 보는 표식이다. 두 새 의뢰와 판정 기준을 동결하고 0002와 시연 후보의 차이를 확인한 다음에만 0039를 연다. 재개 시 `source tools/runtime.sh` 후 `python3 lab.py status`로 중복 실행부터 막는다.
 
 ## 환경과 진행 기록
 
@@ -104,6 +103,10 @@
 
 2026-12-30. 이전 조사 메모 네 개를 대조했다. 그림에서 직접 확인하지 못한 손의 순서와 실제 동작은 추측하지 않았다. 0038의 편집 문단은 [동결본](runs/0038/frozen/draft/SKILL.md)에 남겼다. 0002에 한 항목을 더한 시연 후보를 작성했다. 후보 서명 ec5d6239dbdfb879445c2366207ae34514d3048060a6eb224b88d6d20ee804fa. 압축 구성 두 파일, 88개 단위 테스트와 0002 배포본 확인. 효과를 판정하지 않았다.
 
-### [Chime 3장의 143개 조각](research/chime_group.md)
+### [Chime 3장의 143개 조각](research/chime_group.md) · `1b15eeb`
 
 2026-12-30. [편집 시험본](research/Chime-grouped.pptx)은 143개 그림을 묶어 5,184칸을 한 번에 설명한다. 원래 140개에 같은 설명이 들어 있었다. 4장 전부 렌더 일치, 한 조각을 뒤집어 3장 50 × 50 안에서만 변화했다. 로컬에서 독립 재현했다. 전체를 LibreOfficeDev 26.8로 다시 저장하면 그룹 설명이 사라져 제외했다. 원본 2종 유지. 실제 낭독과 PowerPoint는 미확인.
+
+### [아침우편과 첫배 · 45초 엽서 두 편과 포스터](examples/dawn/README.md)
+
+2026-12-30. [관람 기록](examples/dawn/studio.md). 동작을 예상한 네 AI 중 확대만 본 두 명은 시연을 거절했다. 인사를 엽서 밖으로 옮긴 뒤 네 명 모두 무대 글로 읽었다. 독창성은 네 명 모두 두 폭, 상영은 셋이 두 폭을 골랐다. 파도와 배가 움직이지 않게 아래 사진을 고정했다. 독립 AI 총 13명. 공개 16장과 대안 29장 재제작 및 출력, 공개 네 파일 문구 수정·재개봉, 작품 목록 106개 확인. 실제 작동·현장 반응·PowerPoint 검증은 하지 않았다. 이 사례는 설계용이다.

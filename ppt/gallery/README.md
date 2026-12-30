@@ -4,12 +4,13 @@
 
 주제 이름을 누르면 대표 화면과 제작 과정이 열립니다. 장수가 붙은 링크는 해당 PowerPoint 파일입니다. 같은 주제에도 상영용과 전달용, 한 장으로 줄인 자료가 있습니다.
 
-**44개 주제의 102개 파일** 중 한 장짜리는 30개입니다. 이 페이지에서 `· 1장`이나 `세로`를 찾아보세요. `표`와 `차트` 표시는 해당 파일에 PowerPoint 표나 차트 개체가 한 개 이상 있다는 뜻입니다. 사진 출처와 대사, 서체 등은 각 주제의 안내에서 확인하세요.
+**45개 주제의 106개 파일** 중 한 장짜리는 32개입니다. 이 페이지에서 `· 1장`이나 `세로`를 찾아보세요. `표`와 `차트` 표시는 해당 파일에 PowerPoint 표나 차트 개체가 한 개 이상 있다는 뜻입니다. 사진 출처와 대사, 서체 등은 각 주제의 안내에서 확인하세요.
 
 ## 브랜드와 상품 제안
 
 | 주제와 미리보기 | 파일과 장수 |
 | --- | --- |
+| [아침우편 · 일출 엽서](campaign.md#아침우편) | [아침우편 · 7장](../examples/dawn/아침우편.pptx) · [첫배 · 7장](../examples/dawn/첫배.pptx) · [손끝 · 1장 세로](../examples/dawn/손끝.pptx) · [수평선 · 1장 세로](../examples/dawn/수평선.pptx) |
 | [토마토트 · 장바구니](campaign.md#토마토트) | [시장 시연 · 8장](../examples/market/토마토트.pptx) · [여름 시장 · 1장 세로](../examples/market/여름-시장.pptx) · [한 알로 · 1장 세로](../examples/market/한-알로.pptx) · [한 알 한가득 · 1장 세로](../examples/market/한-알-한가득.pptx) |
 | [Riva · 시식 행사](campaign.md#riva) | [매니저 제안 · 5장 표](../examples/riva/Riva.pptx) · [기록 정정 · 5장 표](../examples/riva/Riva-Updated.pptx) · [피스타치오 포스터 · 1장 세로](../examples/riva/Pistachio.pptx) · [블러드오렌지 포스터 · 1장 세로](../examples/riva/Blood-Orange.pptx) |
 | [비 오면 만나 · 우산](campaign.md#비-오면-만나) | [편집숍 제안 · 6장](../examples/rain/비-오면-만나.pptx) · [정어리 우산 · 1장](../examples/rain/정어리-우산.pptx) · [세 가지 표정 · 1장](../examples/rain/세-가지-표정.pptx) |

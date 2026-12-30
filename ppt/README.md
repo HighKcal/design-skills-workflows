@@ -20,7 +20,7 @@
 | [**Chime**](examples/chime/132.pptx) | [**폴짝!**](examples/booth/폴짝.pptx) | [**지구가 뜨는 쪽**](examples/earthrise/지구가-뜨는-쪽.pptx) |
 | 영문 발주 회의 5장 | 가족 공연 7장 | 사진전 개막 5장 |
 
-[**전체 102개 파일**](gallery/README.md)에서 장수와 표·차트 유무를 확인하세요. [휴대폰용 발주표](examples/cutoff/Press-or-Refund.pptx)나 [공연 포스터](examples/cue/Ha-Noi.pptx)처럼 세로로 보는 한 장도 있습니다.
+[**전체 106개 파일**](gallery/README.md)에서 장수와 표·차트 유무를 확인하세요. [휴대폰용 발주표](examples/cutoff/Press-or-Refund.pptx)나 [공연 포스터](examples/cue/Ha-Noi.pptx)처럼 세로로 보는 한 장도 있습니다.
 
 [일식은 NASA의 키건 바버](examples/news/README.md), [지구돋이는 아폴로 8호의 윌리엄 앤더스](examples/earthrise/README.md)가 촬영했습니다. Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center.
 
