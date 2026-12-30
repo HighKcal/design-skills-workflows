@@ -1,6 +1,6 @@
 # 웹 디자인 연구 인수인계
 
-2026-12-30 08:58 UTC. **web/ · 0007 making.** 제작 지침 미제공과 선확정 한 파일 비교.
+2026-12-30 09:01 UTC. **web/ · 0007 making.** 제작 지침 미제공과 선확정 한 파일 비교.
 
 ## 다시 시작할 때
 
@@ -162,3 +162,4 @@ AI 제작과 별도 AI 검토다. [설명문 분류](research/routing/README.md)
 - e6f48a2 원격 확인. y1 moss(08:45)와 fern(08:49) 제출본·보고서를 각각 `work/seven/confirmed/{moss,fern}`에 대조하고 `runs/0007/{before,after}/out/y1/`에 원본을 그대로 옮겼다. 08:49 UTC에 x2 기준 pine 뒤 후보 lime을 각각 새 대화 `w7product_pine`과 `w7product_lime`에 맡겼다.
 - y1은 `work/seven/y1.json`에 전체 경로를 보존했다. 20경로 596단계·TXT 196개 일치, 무수령 16경로, 키 162회와 수령 12개, 포인터 8건 및 높이 진단 16건 일치. 회전에서 닫기 가림이 있어 안내창 안쪽의 스크롤을 진단에 추가했다. 양쪽 재검사와 합성 검사 14건 통과. [제작 기록](runs/0007/making.md) 참조.
 - d18ba6e 원격 확인. 다음 연구를 위해 [그림과 비교](research/specimens/evidence.md)에 실제 비교함·수납·소장품 탐색을 조사했다. 별도 두 조사와 공개 원문 대조. `work/seven/confirmed/{shelves,measures}`, `work/seven/{nib09,rsvp02,rijks05}` 개인·원본 자료 제외. 0007에는 반영하지 않는다.
+- 32f19f9 원격 확인. `runs/0007/checks/retrace.mjs`를 390의 부스, 1440의 가방으로 사전 시험했다. `work/seven/operator-LIoGug`의 **모의 조작** 22장·4건 일치. 배부나 응답이 아니다. 수령 시점과 파일·원문을 각각 확인한다. Node 검사 16건, Python 판독 7건 통과.
