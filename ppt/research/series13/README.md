@@ -46,6 +46,10 @@ c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3 runs/0002/froze
 8547ea712c9b8e27ce60e0d4fa72738311f62fa7008f779fa343ad1a8137a1ac  tools/prepare_reading.py
 ```
 
+## 첫 시행에서 발견한 사전 단서
+
+[0039는 비교 불성립](../../runs/0039/decision.md)이다. 두 제작자와 두 비교자가 무엇을 미리 알았는지, 어느 쪽에서 어떤 시안이 나온 것인지를 남겼다. 아래 명령 중 재제작은 유효한 회차에만 쓴다. 0039의 보존 자료는 `python3 tools/audit_run.py 0039`로 확인할 수 있다.
+
 ## 재현
 
 [연구 도구](../protocol.md)의 환경을 갖춘 뒤 `ppt/`에서 Bash로 실행한다. 저작 시 Noto CJK와 Liberation 계열도 시스템에 있었다. [공통 모듈](../../examples/photographs.mjs)에서 원본 그림과 잘라내기를 별도로 다룬다.

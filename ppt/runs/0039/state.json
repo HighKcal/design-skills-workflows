@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0039",
+  "inputs": {
+    "brief": "1d82f6f5520e5adea794f25334902d0e1d4b415f6d5b6b82ff220fa34f2ba2d2",
+    "bench": "97e2531f88f63b965148ea2fb7a97fa4db11dc2e13db347b32d661a9a8a06cc1",
+    "draft": "ec5d6239dbdfb879445c2366207ae34514d3048060a6eb224b88d6d20ee804fa",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-30T06:56:38.313898+00:00",
+  "preview": "638f16896dcd34c5f896c20179e3d5fae97b6be3015f08de2d6c83e0f2a898d9",
+  "outputs": {
+    "after/out": "b6f2ff1398e1256f8384a1eddc59e14079d09f2274305f2f3027d734440ab135",
+    "after/views": "bf7e8998ecf38b64ee06d17309430eae7d7a5456d752d9e2dfe76abf917dbc3e",
+    "before/out": "bdce78fb57b69db11b8deba115ac6c79ae5865d0e26b9cbba249e2a13383723a",
+    "before/views": "6fa787feaaf0606f39b3fae90dbda2c1b6f5192c86a763c3dc3b83dd2c03504c",
+    "pair": "68e08ff1c0859f26cf450f41b1b032d58e82d0db4fc8923d23290afe9a800e37"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "6b45e8f7ddc25fa07544a0aa9a40248846dfcf37890505a8e97ee219531b0d52",
+  "decision": "invalid",
+  "reason": "두 제작자 모두 배정 폴더를 열기 전 접점과 상태를 잇는 행동 및 검토 순서를 알고 있었다. 비교자도 두 명 모두 연구 주제를 알았다. 제작 행동의 효과를 분리할 수 없어 네 짝에서 제외한다. 근거는 runs/0039/decision.md 및 공개 전 검토.",
+  "next": "공통으로 알려진 조건을 명시하고 사전 단서와 구분할 좁은 행동을 정한 뒤 새 제작자와 검토자에게 배정한다.",
+  "ended": "2026-12-30T07:07:37.875377+00:00"
+}
