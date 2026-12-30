@@ -1,0 +1,29 @@
+{
+  "stage": "closed",
+  "id": "0043",
+  "inputs": {
+    "brief": "702860ddd690bae22995dda960a43057928b15aac1a16426adb864c364fad7db",
+    "bench": "b7457b4802ea68e383e0e386842efa7565b04ca1e8c423502fe61ae6e27e64bc",
+    "draft": "20dae7119f37edc7b7b7da1eba7b348cfde89b73dadc29b7e84a8549d0bf2ad1",
+    "baseline": "c18e69a4345160298eb22de93efe75ae1d34b42ca7c949df01778410d1e0dcc3"
+  },
+  "baseline": "runs/0002/frozen/draft",
+  "started": "2026-12-30T07:57:20.518695+00:00",
+  "preview": "53dc1d2c554e625f6f63d90733f5eeb8786b224d85539358cefbfa5d85b83dc8",
+  "outputs": {
+    "after/out": "fc056d567ea295364f0606398997ce4a9fd0d5cd49da6f8482fb3846e4ff7d22",
+    "after/views": "7dad52e492413f1f480e45dffc56344e195a6f7df3b02900f8cf79d5ca16d630",
+    "before/out": "db9cfbde66a28adb6857dfbe478995d00820e345d581d72f03d457c04ef41ad0",
+    "before/views": "e31b9ffc3b96ba6ccf9b555c5d9b99fd6775cf38630cfe8acd329aa5653c904c",
+    "pair": "05a5ecc7910ba2d0ea96e13580d3f6860d7955fba469642cd2b5034362684453"
+  },
+  "order": [
+    "after",
+    "before"
+  ],
+  "review": "2a31a5d32bc8701f2dda7ab4785f0bf472690ea1673ecd48530cafcedc1884f5",
+  "decision": "hold",
+  "reason": "이번은 A 후보 우세다. 두 문양과 방향을 두 마지막 화면에서 짚고 실제 전달도 A에 모였다. 네 짝에서 후보 세 번 우세했으나 0042의 두 명 모두 기준을 택했고 공연에서 후보 독창성이 일치한 짝과 시안에서부터 마지막을 되짚은 근거가 없어 보류한다. 근거는 runs/0043/decision.md 및 공개 전 검토.",
+  "next": "0002를 유지한다. 연속 관람 중 기록하지 말라는 지시를 구체화하고 공연과 안내의 시연 장면을 별도 공개 예제로 개선한다.",
+  "ended": "2026-12-30T08:11:24.100313+00:00"
+}
