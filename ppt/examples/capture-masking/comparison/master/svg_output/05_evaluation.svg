@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="ko-KR" data-pptx-page-role="content" font-family="Noto Sans CJK KR">
+  <rect id="canvas" data-pptx-role="background" width="1280" height="720" x="0" y="0" fill="#FFFFFF"/>
+  <g id="review-title" data-pptx-bounds="57 30 1180 141">
+    <text x="64" y="92" fill="#181521" font-size="48" font-weight="bold">공유 전에 남은 글자를 직접 확인하세요</text>
+    <text x="65" y="149" fill="#453E59" font-size="24">이전 버전 GUI07로 이미지 60장 속 개인정보 149개를 평가했습니다.</text>
+  </g>
+  <g id="comparison-heading" data-pptx-bounds="60 203 683 60">
+    <text x="66" y="239" fill="#181521" font-size="24" font-weight="bold">최종 이미지 판정별 항목 수(개)</text>
+  </g>
+  <g id="mask-results" data-pptx-bounds="64 259 674 307" font-size="23" fill="#181521" text-anchor="start" font-weight="normal" font-style="normal" letter-spacing="0" stroke="none" stroke-width="1" fill-opacity="1" stroke-opacity="1" data-pptx-replace-with="chart" data-pptx-fallback-sha256="446fd26a786cb36ab44a20718bf8c34e8a596c5ce2c1742bd249f9eab3321d31"><metadata type="application/json">{"x":64,"y":259,"width":674,"height":307,"style":{"colors":["#5425E0"],"font_family":"Noto Sans CJK KR","axis_font_size":23,"axis_title_font_size":23,"legend_font_size":23},"categories":["완전 가림","미가림","일부 잔존","출력 차단"],"plot_area":{"x":191.53,"y":279.7,"width":503.41,"height":234.55},"axes":{"category":{"label_position":"low","color":"#181521"},"value":{"minimum":0.0,"maximum":125.0,"major_unit":25.0,"number_format":"0","label_position":"high","major_gridlines":false,"color":"#453E59","cross_between":"between"}},"type":"bar","grouping":"clustered","gap_width":80,"overlap":-12,"series":[{"name":"개인정보 항목 수","values":[117,19,4,9]}],"data_labels":{"show_value":true,"number_format":"0","position":"outside_end","font_size":23,"color":"#181521","bold":true},"name":"mask-results"}</metadata><g id="mask-results-chartArea"><!-- chart-plot-area: object=mask-results x=191.53 y=279.7 width=503.41 height=234.55 --><g id="mask-results-value-axis"><text x="191.53" y="551.05" text-anchor="middle" fill="#453E59">0</text><line x1="191.53" x2="191.53" y1="279.7" y2="514.25" stroke="#453E59" stroke-width="1.35" /><text x="292.21" y="551.05" text-anchor="middle" fill="#453E59">25</text><text x="392.9" y="551.05" text-anchor="middle" fill="#453E59">50</text><text x="493.58" y="551.05" text-anchor="middle" fill="#453E59">75</text><text x="594.26" y="551.05" text-anchor="middle" fill="#453E59">100</text><text x="694.94" y="551.05" text-anchor="middle" fill="#453E59">125</text></g><g id="mask-results-grid" /><g id="mask-results-categories"><text x="64" y="314.77">완전 가림</text><text x="64" y="373.41">미가림</text><text x="64" y="432.04">일부 잔존</text><text x="64" y="490.68">출력 차단</text></g><g id="mask-results-bars"><rect x="191.53" y="292.73" width="471.2" height="32.58" fill="#5425E0" /><rect x="191.53" y="351.37" width="76.52" height="32.58" fill="#5425E0" /><rect x="191.53" y="410.01" width="16.11" height="32.58" fill="#5425E0" /><rect x="191.53" y="468.64" width="36.25" height="32.58" fill="#5425E0" /><text x="674.23" y="314.77" font-weight="bold">117</text><text x="279.55" y="373.41" font-weight="bold">19</text><text x="219.14" y="432.04" font-weight="bold">4</text><text x="239.28" y="490.68" font-weight="bold">9</text></g></g></g>
+  <g id="visible-count" data-pptx-bounds="800 199 438 372">
+    <text x="817" y="239" fill="#181521" font-size="24" font-weight="bold">글자가 남은 항목</text>
+    <text x="812" y="401" fill="#4C20CE" font-size="134" font-weight="bold">23</text>
+    <text x="985" y="401" fill="#4C20CE" font-size="67" font-weight="bold">개</text>
+    <text x="817" y="476" fill="#181521" font-size="25">전혀 가리지 못한 19개와<tspan x="817" dy="39">일부 글자가 남은 4개입니다.</tspan></text>
+  </g>
+  <g id="evaluation-scope" data-pptx-bounds="57 596 1172 95">
+    <line x1="65" x2="1215" y1="604" y2="604" stroke="#D5CFE3" stroke-width="1.5"/>
+    <text x="66" y="656" fill="#453E59" font-size="21">2026년 11월 14일 GUI07 평가 결과입니다. 0.1.2에서는 같은 자료로 다시 측정하지 않았습니다.</text>
+  </g>
+</svg>

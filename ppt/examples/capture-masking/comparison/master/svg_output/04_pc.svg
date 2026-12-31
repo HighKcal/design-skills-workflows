@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="ko-KR" data-pptx-page-role="content" font-family="Noto Sans CJK KR">
+  <rect id="canvas" data-pptx-role="background" width="1280" height="720" x="0" y="0" fill="#030311"/>
+  <g id="chip-art" data-pptx-bounds="0 0 1280 720">
+    <image href="../images/chip.png" x="0" y="0" width="1280" height="720" preserveAspectRatio="xMidYMid slice" data-pptx-alt="한글 글자와 캡처 표시가 있는 칩으로 PC에서의 글자 인식을 표현한 삽화"/>
+  </g>
+  <g id="local-title" data-pptx-bounds="57 54 627 176">
+    <text x="64" y="119" fill="#FFFFFF" font-size="52" font-weight="bold"><tspan fill="#BEA4FF">내 PC에서</tspan> 분석합니다</text>
+    <text x="66" y="181" fill="#F0EDFB" font-size="26">원본 이미지와 인식한 글자를<tspan x="66" dy="40">외부 분석 서비스에 보내지 않습니다.</tspan></text>
+  </g>
+  <g id="read-text" data-pptx-bounds="56 293 575 108">
+    <line x1="66" x2="586" y1="298" y2="298" stroke="#4C405D" stroke-width="1.5"/>
+    <text x="66" y="353" fill="#BEA4FF" font-size="25" font-weight="bold">글자 인식</text>
+    <text x="221" y="352" fill="#F0EDFB" font-size="23">RapidOCR이 이미지 속 글자와<tspan x="221" dy="34">위치를 읽습니다.</tspan></text>
+  </g>
+  <g id="find-matches" data-pptx-bounds="56 415 584 133">
+    <line x1="66" x2="586" y1="420" y2="420" stroke="#4C405D" stroke-width="1.5"/>
+    <text x="66" y="472" fill="#BEA4FF" font-size="25" font-weight="bold">후보 탐색</text>
+    <text x="221" y="471" fill="#F0EDFB" font-size="23">한국어 이름은 인식 모델로 찾고,<tspan x="221" dy="34">전화번호와 이메일, 계정 ID는</tspan><tspan x="221" dy="34">정해진 규칙으로 찾습니다.</tspan></text>
+  </g>
+  <g id="replace-pixels" data-pptx-bounds="56 563 586 117">
+    <line x1="66" x2="586" y1="568" y2="568" stroke="#4C405D" stroke-width="1.5"/>
+    <text x="66" y="620" fill="#BEA4FF" font-size="25" font-weight="bold">가림 처리</text>
+    <text x="221" y="619" fill="#F0EDFB" font-size="23">선택한 영역의 이미지 픽셀을<tspan x="221" dy="34">바꿔 글자를 가립니다.</tspan></text>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="ko-KR" data-pptx-page-role="cover" font-family="Noto Sans CJK KR">
+  <rect id="canvas" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#EFE8FF"/>
+  <g id="privacy-art" data-pptx-bounds="0 0 1280 720">
+    <image href="../images/cover.png" x="0" y="0" width="1280" height="720" preserveAspectRatio="xMidYMid slice" data-pptx-alt="캡처 영역의 개인정보를 검은 띠로 가린 모습을 표현한 삽화"/>
+  </g>
+  <g id="product-title" data-pptx-bounds="54 166 530 182">
+    <rect x="68" y="188" width="455" height="143" rx="7" fill="#181521"/>
+    <text x="94" y="299" fill="#FFFFFF" font-size="112" font-weight="bold">가림캡처</text>
+  </g>
+  <g id="product-purpose" data-pptx-bounds="63 365 522 116">
+    <text x="70" y="397" font-size="30" fill="#282238">캡처한 화면 속 개인정보를 찾아<tspan x="70" dy="46">공유 전에 가려 주는 데스크톱 앱</tspan></text>
+  </g>
+  <g id="team" data-pptx-bounds="65 593 398 75" data-pptx-role="footer">
+    <text x="70" y="639" fill="#4C415F" font-size="22" font-weight="bold">오픈소스기초설계 12팀</text>
+  </g>
+</svg>

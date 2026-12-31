@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="ko-KR" data-pptx-page-role="content" font-family="Noto Sans CJK KR">
+  <rect id="canvas" data-pptx-role="background" width="1280" height="720" x="0" y="0" fill="#FFFFFF"/>
+  <rect id="figure-ground" data-pptx-role="decoration" x="536" y="0" width="744" height="720" fill="#EDE8FF"/>
+  <g id="use-title" data-pptx-bounds="56 44 474 87">
+    <text x="64" y="100" font-size="46" fill="#181521" font-weight="bold">캡처부터 복사까지</text>
+  </g>
+  <g id="select-image" data-pptx-bounds="58 155 467 120">
+    <text x="66" y="191" fill="#5425E0" font-size="26" font-weight="bold">01</text>
+    <text x="122" y="191" fill="#181521" font-size="28" font-weight="bold">이미지 불러오기</text>
+    <text x="122" y="235" fill="#453E59" font-size="22">원하는 영역을 캡처하거나<tspan x="122" dy="33">PNG 파일을 엽니다.</tspan></text>
+  </g>
+  <g id="select-privacy" data-pptx-bounds="58 290 471 230">
+    <text x="66" y="330" fill="#5425E0" font-size="26" font-weight="bold">02</text>
+    <text x="122" y="330" fill="#181521" font-size="28" font-weight="bold">가림 방식 선택</text>
+    <text x="122" y="370" fill="#453E59" font-size="22">기본값인 <tspan fill="#4C20CE" font-weight="bold">완전 자동</tspan>은 앱이 찾은<tspan x="122" dy="33">항목을 모두 가립니다.</tspan></text>
+    <text x="122" y="441" fill="#453E59" font-size="22"><tspan fill="#4C20CE" font-weight="bold">개별 승인</tspan>에서는 모든 항목이<tspan x="122" dy="32">선택된 상태로 시작합니다.</tspan><tspan x="122" dy="32">남길 항목은 체크를 해제하세요.</tspan></text>
+  </g>
+  <g id="check-and-copy" data-pptx-bounds="58 534 471 151">
+    <text x="66" y="569" fill="#5425E0" font-size="26" font-weight="bold">03</text>
+    <text x="122" y="569" fill="#181521" font-size="28" font-weight="bold">결과 확인 후 복사</text>
+    <text x="122" y="612" fill="#453E59" font-size="22">미리보기에서 확인한 뒤 복사합니다.<tspan x="122" dy="33">Ubuntu에서는 PNG 저장도 됩니다.</tspan></text>
+  </g>
+  <g id="linux-preview" data-pptx-bounds="567 38 696 643">
+    <text x="577" y="76" fill="#4C20CE" font-size="21" font-weight="bold">Linux 실행 화면</text>
+    <image href="../images/source-reproduction-linux.png" x="576" y="103" width="664" height="544.62" preserveAspectRatio="xMidYMid meet" data-pptx-alt="Linux 가림 결과 창. 공개 예제의 후보 5개와 PNG 저장, 이 이미지 복사 버튼이 보입니다."/>
+    <rect x="576" y="103" width="664" height="544.62" fill="none" stroke="#D1C8EB" stroke-width="1.5"/>
+  </g>
+</svg>

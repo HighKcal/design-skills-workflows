@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "defaults": {
+    "transition": {
+      "effect": "fade",
+      "duration": 0.4,
+      "sound": null
+    },
+    "animation": {
+      "effect": "none",
+      "duration": 0.5,
+      "stagger": 0.2,
+      "trigger": "after-previous"
+    }
+  },
+  "slides": {
+    "01_cover": {
+      "groups": {
+        "product-purpose": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 1,
+          "delay": 0.1
+        }
+      }
+    },
+    "02_example": {
+      "groups": {
+        "sample-after": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 1,
+          "delay": 0.1
+        }
+      }
+    },
+    "03_use": {
+      "groups": {
+        "select-image": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 1,
+          "delay": 0.1
+        },
+        "select-privacy": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 2,
+          "delay": 0.35
+        },
+        "check-and-copy": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 3,
+          "delay": 0.6
+        }
+      }
+    },
+    "04_pc": {
+      "groups": {
+        "read-text": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 1,
+          "delay": 0.1
+        },
+        "find-matches": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 2,
+          "delay": 0.35
+        },
+        "replace-pixels": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 3,
+          "delay": 0.6
+        }
+      }
+    },
+    "05_evaluation": {
+      "groups": {
+        "visible-count": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 1,
+          "delay": 0.1
+        }
+      }
+    },
+    "06_install": {
+      "groups": {
+        "try-png": {
+          "effect": "entrance_fade",
+          "trigger": "with-previous",
+          "order": 1,
+          "delay": 0.1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="ko-KR" data-pptx-page-role="content" font-family="Noto Sans CJK KR">
+  <rect id="canvas" data-pptx-role="background" width="1280" height="720" x="0" y="0" fill="#F4F1FC"/>
+  <g id="comparison-title" data-pptx-bounds="58 24 1180 131">
+    <text x="64" y="84" font-size="47" font-weight="bold" fill="#181521">다섯 곳을 가려도 나머지 문장은 읽을 수 있습니다</text>
+    <text x="65" y="137" font-size="24" fill="#453E59">이름란의 홍길동과 본문 속 김하늘, 전화번호, 이메일, 계정 ID를 가렸습니다.</text>
+  </g>
+  <g id="sample-before" data-pptx-bounds="60 171 562 509">
+    <text x="66" y="203" font-size="25" fill="#181521" font-weight="bold">가리기 전</text>
+    <text x="615" y="202" font-size="19" fill="#575069" text-anchor="end">공개 합성 PNG</text>
+    <svg x="64" y="226" width="552" height="435.263" viewBox="0.0078125 0.15833333 0.5171875 0.725" preserveAspectRatio="none" overflow="hidden">
+      <image href="../images/synthetic.png" x="0" y="0" width="1" height="1" preserveAspectRatio="none" data-pptx-alt="공개 합성 원본에서 이름과 연락처, 이메일, 계정 ID, 회의 자료를 준비한 사람 이름이 보이는 부분"/>
+    </svg>
+    <line x1="64" y1="225" x2="616" y2="225" stroke-width="3" stroke="#958CA9"/>
+  </g>
+  <g id="sample-after" data-pptx-bounds="660 171 564 509">
+    <text x="666" y="203" font-size="25" fill="#4C20CE" font-weight="bold">가린 후</text>
+    <text x="1215" y="202" font-size="19" fill="#575069" text-anchor="end">Windows 미리보기</text>
+    <svg x="664" y="226" width="552" height="435.263" viewBox="0.04038462 0.38295318 0.31826923 0.31332533" preserveAspectRatio="none" overflow="hidden">
+      <image href="../images/source-reproduction-windows.png" x="0" y="0" width="1" height="1" preserveAspectRatio="none" data-pptx-alt="Windows 실행 결과에서 다섯 곳을 가리고 회의 자료를 준비했다는 문장을 남긴 같은 부분"/>
+    </svg>
+    <line x1="664" y1="225" x2="1216" y2="225" stroke-width="3" stroke="#5425E0"/>
+  </g>
+</svg>

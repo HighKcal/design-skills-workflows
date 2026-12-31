@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="ko-KR" data-pptx-page-role="ending" font-family="Noto Sans CJK KR">
+  <rect id="canvas" data-pptx-role="background" width="1280" height="720" x="0" y="0" fill="#E8E1FF"/>
+  <g id="download-art" data-pptx-bounds="0 0 1280 720">
+    <image href="../images/download.png" x="0" y="0" width="1280" height="720" preserveAspectRatio="xMidYMid slice" data-pptx-alt="가린 문서를 내려받는 모습을 표현한 삽화"/>
+  </g>
+  <g id="start-title" data-pptx-bounds="594 41 647 124">
+    <text x="612" y="122" font-size="48" font-weight="bold" fill="#181521">설치 후 예제로 확인하세요</text>
+  </g>
+  <g id="get-windows" data-pptx-bounds="600 179 633 107">
+    <a href="https://github.com/HighKcal/capture-masking/releases/tag/windows-v0.1.2"><text x="615" y="213" font-size="27" font-weight="bold" text-decoration="underline" fill="#421ABC">Windows 10 이상 x64용 ZIP 받기 ↗</text></a>
+    <text x="615" y="264" font-size="23" fill="#302842">압축을 모두 풀고 <tspan font-weight="bold">가림캡처.exe</tspan>를 실행합니다.</text>
+  </g>
+  <g id="get-ubuntu" data-pptx-bounds="600 311 637 143">
+    <a href="https://github.com/HighKcal/capture-masking/releases/tag/ubuntu-v0.1.2"><text x="615" y="351" font-size="27" font-weight="bold" text-decoration="underline" fill="#421ABC">Ubuntu amd64용 DEB 받기 ↗</text></a>
+    <text x="615" y="402" font-size="23" fill="#302842">APT로 설치한 뒤 <tspan font-weight="bold">garim-capture</tspan>를 실행합니다.</text>
+  </g>
+  <g id="try-png" data-pptx-bounds="600 459 636 198">
+    <line x1="615" y1="470" x2="1213" y2="470" stroke="#BEB0E1" stroke-width="1.5"/>
+    <a href="https://github.com/HighKcal/capture-masking/blob/main/assets/linux/examples/synthetic.png"><text x="615" y="537" font-size="27" font-weight="bold" text-decoration="underline" fill="#421ABC">공개 예제 PNG 열기 ↗</text></a>
+    <text x="615" y="588" font-size="24" fill="#302842">가림캡처 0.1.2 기본 설정으로 예제를 열어<tspan x="615" dy="37"><tspan font-weight="bold">다섯 곳</tspan>이 가려지는지 확인하세요.</tspan></text>
+  </g>
+</svg>
